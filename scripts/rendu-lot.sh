@@ -17,7 +17,7 @@ TMP=${TMP_RENDU:-/tmp/lot$LOT-tranches}
 rendre() { # rendre <id> <nombre_d_images>
   local id=$1 n=$2 d=$TMP/$1; mkdir -p "$d/vseul"
   # Un seul rendu complet à la fois (verrou tenu du début à la fin) ; ses tranches avancent par quatre.
-  exec 9>/tmp/rendu.lock; flock 9
+  exec 9>"${RENDER_VERROU:-/tmp/rendu.lock}"; flock 9 # RENDER_VERROU : un autre verrou, pour finir de remplir la machine pendant les derniers morceaux d'un autre rendu (cinq morceaux au plus en tout)
   export RENDER_PAQUET="$d/paquet" RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1
   # toutes les tranches partent du même code figé, même si d'autres mondes sont en travaux (pour repartir du code neuf : effacer "$d").
   # Si la copie tombe pendant qu'un autre monde s'écrit, le paquet échoue : on recopie et on recommence.

@@ -10,8 +10,8 @@ export const vers = (p: V3, q: V3, roul = 0): M4 => { const x = q[0] - p[0], y =
 export function ciseaux(L: ListeO, M: M4, o: number, e = 1): void {
   const R = tr(M, [0, 0, 0.2], undefined, e), a = 0.04 + 0.42 * o;
   for (const s of [-1, 1]) {
-    const B = tr(R, [0, 0.014 * s, 0], [0, s * a, 0]); bx(L, [s * 0.018, 0, 0.23], [0.075, 0.028, 0.46], OR, "metal", undefined, B, undefined, false); bx(L, [s * 0.006, 0, 0.47], [0.04, 0.026, 0.12], "#FFD968", "metal", [0, -s * 0.16, 0], B, undefined, false);
-    bx(L, [-s * 0.02, 0, -0.12], [0.05, 0.03, 0.22], OR, "metal", undefined, B, undefined, false); for (let k = 0; k < 8; k++) { const q = k * PI / 4; bx(L, [-s * 0.045 + 0.085 * Math.cos(q), 0, -0.28 + 0.085 * Math.sin(q)], [0.076, 0.04, 0.042], OR, "metal", [0, PI / 2 - q, 0], B, undefined, false); }
+    const B = tr(R, [0, 0.014 * s, 0], [0, s * a, 0]); bx(L, [s * 0.018, 0, 0.23], [0.1, 0.034, 0.46], OR, "metal", undefined, B, undefined, false); bx(L, [s * 0.006, 0, 0.47], [0.062, 0.032, 0.13], "#FFD968", "metal", [0, -s * 0.16, 0], B, undefined, false);
+    bx(L, [-s * 0.02, 0, -0.12], [0.062, 0.036, 0.22], OR, "metal", undefined, B, undefined, false); for (let k = 0; k < 8; k++) { const q = k * PI / 4; bx(L, [-s * 0.045 + 0.085 * Math.cos(q), 0, -0.28 + 0.085 * Math.sin(q)], [0.076, 0.04, 0.042], OR, "metal", [0, PI / 2 - q, 0], B, undefined, false); }
   }
   sp(L, [0, 0.02, 0], [0.075, 0.075, 0.075], "#FFF0B0", "metal", undefined, R);
 }

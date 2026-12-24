@@ -20,11 +20,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "soirs") { const L = [0, 1, 2].map((k) => ({ p: [0.62, ETAGE(k) + 2.95, 1.15] as V3, c: "#FFD090", i: 6.5 * k01(T, e.soirs[k] - 0.03, e.soirs[k] + 0.05), dd: 5 })); return { ...n, envI: 0.2, hemi: ["#A8A0D8", "#5A4050", 0.42], soleil: { dir: [0.3, 0.7, 0.9], c: "#FFE2C0", i: 0.75, ombre: 0.5, zone: 16 }, appoint: ["#FFE8D0", 0.16], lampes: L }; }
   // la cuisine, le soir : une seule lampe, basse, chaude
   const or = p === "s10p3" ? k01(T, e.meches[0], e.meches[0] + 0.5) : ou === "envol" ? 1 : 0, v = ou === "envol" ? k01(T, e.deborde + 0.3, e.deborde + 0.9) : 0;
-  return { ...n, envI: 0.25, hemi: ["#C8B8E8", "#8A5A4A", 0.6], soleil: { dir: [0.22, 0.8, 0.9], c: "#FFE4C4", i: 1.05, ombre: 0.55 }, appoint: ["#FFE8D0", 0.2], lampes: [{ p: [LAMPE[0] + 0.3, LAMPE[1] - 0.5, LAMPE[2] + 1.2], c: "#FFD090", i: 11 * (1 - 0.3 * v), dd: 8 }, { p: [-2.3, 3.0, -0.6], c: "#FFC078", i: 6, dd: 6 }, { p: [2.4, 3.0, -0.2], c: "#FFC078", i: 6, dd: 6 }, { p: [-1.6, 0.9, 1.6], c: OR, i: 6 * or, dd: 5 }, { p: [1.6, 0.9, 1.6], c: OR, i: 6 * or, dd: 5 }, { p: [0, 2.4, -1.7], c: OR, i: mel(0, 7, or), dd: 5 }] };
+  return { ...n, envI: 0.25, hemi: ["#C8B8E8", "#8A5A4A", 0.6], soleil: { dir: [0.22, 0.8, 0.9], c: "#FFE4C4", i: 1.05, ombre: 0.55 }, appoint: ["#FFE8D0", 0.2], lampes: [{ p: [LAMPE[0] + 0.3, LAMPE[1] - 0.5, LAMPE[2] + 1.2], c: "#FFD090", i: 11 * (1 - 0.3 * v), dd: 8 }, { p: [-2.3, 3.0, -0.6], c: "#FFC078", i: 6, dd: 6 }, { p: [2.4, 3.0, -0.2], c: "#FFC078", i: 6, dd: 6 }, { p: [-1.6, 1.2, 1.4], c: OR, i: 4 * or, dd: 5 }, p === "s9p2" ? { p: [1.35, 2.5, 0.1], c: "#FFE2BC", i: 6, dd: 5 } : { p: [1.6, 1.2, 1.4], c: OR, i: 4 * or, dd: 5 }, { p: [0, 2.4, -1.7], c: OR, i: mel(0, 7, or), dd: 5 }] };
 }
 export const DEF: DefMonde<Donnees> = {
   acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, lumiere,
   // miniatures (champ en « ,07 ») : pas d'accroche incrustée, la place du titre reste libre
   effets: (d, T, cam, ou) => { DEF.yAccroche = Math.abs((cam.fov % 1) - 0.07) < 1e-6 ? 4 : 0.125; return effets(d, T, cam, ou); },
-  accroche: ["IL COUPE QUOI ?!"], jaune: [0], yAccroche: 0.125,
+  accroche: ["IL COUPE QUOI ?!"], jaune: [], yAccroche: 0.125,
 };

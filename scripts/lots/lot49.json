@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Dans ce camping,",
    "rappel": "Règle n°35 de la ville demain sur la chaîne.",
-   "motsMin": 180
+   "motsMin": 180,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la nuit, dans une tente orange allumée, une ombre immense se redresse d'un coup, bras levés",
+      "mouvement": "la fille dehors sursaute, sa lampe torche roule, la caméra plonge vers la toile ; elle ouvre : vide",
+      "son": "toile qui claque à 0,0 s, lampe qui roule dans les aiguilles de pin",
+      "bandeau": "ELLE EST VIDE"
+     },
+     {
+      "image": "une allée de tentes allumées où toutes les ombres rejouent une scène différente",
+      "mouvement": "l'une chante, l'autre triche aux cartes",
+      "son": "guitare lointaine, cartes",
+      "bandeau": "ELLES RÉPÈTENT TOUT"
+     },
+     {
+      "image": "trois ombres à genoux, de plus en plus grandes, sur la même toile",
+      "mouvement": "elles recommencent le même geste, ratent, recommencent",
+      "son": "souffle, toile",
+      "bandeau": "IL RÉPÈTE QUOI ?"
+     }
+    ],
+    "pourquoi": "l'ombre fait peur une seconde, puis la tente vide pose la vraie question : à qui elle est ?"
+   }
   },
   "regle-attendre": {
    "n": "122",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit",
    "rappel": "Règle n°35 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 160,
-   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°35."
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°35.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon lève la main pour appeler quelqu'un et ses doigts deviennent du bronze un par un",
+      "mouvement": "clong, clong, clong ; il tape sa main contre le banc, les pigeons s'envolent",
+      "son": "« clong » de métal à 0,0 s, cloche, envol",
+      "bandeau": "ÇA REMONTE…"
+     },
+     {
+      "image": "une place pleine de statues qui regardent toutes leur montre",
+      "mouvement": "l'une d'elles tourne l'œil vers nous",
+      "son": "grincement de métal",
+      "bandeau": "ELLES ATTENDENT QUI ?"
+     },
+     {
+      "image": "un banc à deux places, une seule fesse en bronze posée dessus",
+      "mouvement": "un pigeon atterrit sur la tête du garçon et s'installe",
+      "son": "ailes, roucoulement",
+      "bandeau": "IL VIENT PAS"
+     }
+    ],
+    "pourquoi": "la transformation est en cours dès la première image et avance pendant tout le début : on veut savoir si elle s'arrête."
+   }
   },
   "humour-wifi": {
    "n": "123",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Ma mamie a",
    "rappel": "",
-   "motsMin": 140
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un parchemin dévale un escalier, traverse le salon et fonce sur un garçon qui saute par-dessus",
+      "mouvement": "la caméra dévale avec lui, le papier emporte un vase, un coussin, un chat",
+      "son": "papier qui claque à 0,0 s, marches, vase",
+      "bandeau": "ÇA CONTINUE…"
+     },
+     {
+      "image": "une vieille dame en gants blancs sort une box internet d'un coffre-fort",
+      "mouvement": "elle souffle dessus, la lumière jaillit",
+      "son": "serrure, souffle",
+      "bandeau": "TOUCHE PAS"
+     },
+     {
+      "image": "un garçon a de la barbe au milieu d'une dictée",
+      "mouvement": "il tourne la page, elle est encore plus longue",
+      "son": "page tournée",
+      "bandeau": "MAJUSCULE OU PAS ?"
+     }
+    ],
+    "pourquoi": "le gag est physique (le papier attaque) et la voix dit « wifi » et « code » : le bandeau n'a plus qu'à annoncer la suite."
+   }
   }
  }
 }

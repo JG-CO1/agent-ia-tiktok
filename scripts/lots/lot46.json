@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Dans cette horlogerie,",
    "rappel": "Règle n°32 de la ville demain sur la chaîne.",
-   "motsMin": 210
+   "motsMin": 210,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un vieil horloger tire de la poitrine d'un garçon une montre faite de lumière, au bout de sa chaîne",
+      "mouvement": "la chaîne se déroule d'un coup, dix pièces roulent en sens inverse sur le comptoir, le bocal claque",
+      "son": "chaîne qui file et tintement à 0,0 s, pièces",
+      "bandeau": "10 € L'HEURE ?!"
+     },
+     {
+      "image": "un mur de bocaux où flottent des petites lumières, chacune avec une date écrite",
+      "mouvement": "une échelle à roulettes passe à toute vitesse devant",
+      "son": "roulettes, verre qui tinte",
+      "bandeau": "CE SONT DES HEURES"
+     },
+     {
+      "image": "deux petites mains posent un bocal doré sur un comptoir trop haut",
+      "mouvement": "le bocal glisse, on ne voit pas l'enfant",
+      "son": "verre sur le bois",
+      "bandeau": "QUI ACHÈTE ÇA ?"
+     }
+    ],
+    "pourquoi": "on voit le marché entier (la lumière contre les pièces) sans un mot, et on se demande tout de suite ce qu'il vient de perdre."
+   }
   },
   "regle-masque": {
    "n": "113",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit",
    "rappel": "Règle n°32 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 200,
-   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°32."
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°32.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un masque peint fonce droit sur nous et se pose sur l'image : on passe de dehors à dedans",
+      "mouvement": "le bord du masque avale l'écran, les papiers de pensées tombent en pluie derrière",
+      "son": "brouhaha de chuchotements qui s'allume à 0,0 s, clac du masque",
+      "bandeau": "QUI PARLE ?!"
+     },
+     {
+      "image": "une cour d'école où chacun porte un masque souriant, et une seule fille a le sien à la main",
+      "mouvement": "toutes les têtes se tournent d'un bloc",
+      "son": "bruissement, silence",
+      "bandeau": "REMETS-LE"
+     },
+     {
+      "image": "des casiers qui battent comme un cœur",
+      "mouvement": "les portes se gonflent et se creusent de plus en plus vite",
+      "son": "battements sourds",
+      "bandeau": "ELLE A PEUR DE QUOI ?"
+     }
+    ],
+    "pourquoi": "la première fait vivre la règle au spectateur : c'est lui qui met le masque d'un autre."
+   }
   },
   "humour-cache-cache": {
    "n": "114",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Dans ma ville,",
    "rappel": "",
-   "motsMin": 190
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un frigo s'ouvre et un monsieur, assis entre les yaourts, fait signe de se taire",
+      "mouvement": "la porte claque, la buée roule vers nous, un yaourt tombe",
+      "son": "porte de frigo à 0,0 s, « chut » soufflé",
+      "bandeau": "IL VIT LÀ ?!"
+     },
+     {
+      "image": "un homme face à un mur couvert de mille bâtons, une barbe jusqu'aux genoux",
+      "mouvement": "il trace le bâton suivant, sa barbe balaie le sol",
+      "son": "craie sur le mur",
+      "bandeau": "IL COMPTE ENCORE"
+     },
+     {
+      "image": "une rue vide où dépassent des pieds de partout : poubelles, arbres, fontaine",
+      "mouvement": "tous les pieds rentrent d'un coup",
+      "son": "frottement collectif",
+      "bandeau": "ILS SONT OÙ ?"
+     }
+    ],
+    "pourquoi": "un monsieur dans le frigo se comprend et fait rire en une image ; la cause (la partie) n'arrive qu'après."
+   }
   }
  }
 }

@@ -52,21 +52,21 @@ function cuisine(L: ListeO, d: Donnees, T: number, cam: Cam): void {
     const u = k01(T, e.splat + 0.1, e.splat + 0.75); vide([mel(2.35, 0.62, u), 0, mel(0.4, 1.98, u)], mel(-0.5, -2.3, u), 0.66, { court: u > 0 && u < 1 ? 1 : 0, ph: T * 17, tete: [0.1, u >= 1 ? 0.7 : -0.1, 0.1 * h(T, 3)], gueule: 0.5 + 0.5 * h(T, 9) });
   }
   if (s === "s4" || s === "s5" || p === "s6p1") { vapeur(L, [-1.2, 1.35, -2.2], T, cam.pos, { n: 5, h: 1.2, r: 0.34, force: 0.3 }); for (let i = 0; i < 9; i++) { const u = (T * 0.35 + alea(i * 3)) % 1; so(L, [-1.2 + 0.8 * (alea(i) - 0.5) + 0.12 * h(T, 2, i), 1.3 + 1.5 * u, -2.15 + 0.3 * alea(i * 5)], [0.07 + 0.05 * alea(i * 7), 0.07 + 0.05 * alea(i * 7), 0.07 + 0.05 * alea(i * 7)], "#DFF4FF", "lisse"); } vide([1.95, 0, -0.9], -0.7, 0.66, { tete: [0.3 * h(T, 1.1), -0.35, 0.18] }); }
-  if (p === "s6p1") { const M = tr(null, TEL6, [-0.06, 0, 0], 1, "YXZ"); pq(L, [0, 0, 0.045], [0.33, 0.4125], texPhoto(1), { M, brut: 1.0 }); }
+  if (p === "s6p1") { const M = tr(null, TEL6, [-0.06, 0, 0], 1, "YXZ"); pq(L, [0, 0.12, 0.045], [0.33, 0.4125], texPhoto(1), { M, brut: 1.0 }); }
   if (p === "s8p1") vapeur(L, [0.45, 2.0, 0.08], T, cam.pos, { n: 4, h: 0.9, r: 0.26, force: 0.3 }); if (p === "s8p2") vapeur(L, [MAINS8[0], MAINS8[1] + 0.3, MAINS8[2]], T, cam.pos, { n: 4, h: 0.8, r: 0.24, force: 0.3 }); if (s === "s8") vide([1.98, 0, 1.1], -1.6, 0.66, { tete: [-0.2, -0.35, 0.3 + 0.1 * h(T, 2)] });
   if (s === "s9" || p === "s10p1") { const t = Math.min(T, e.flash), k = fen(t, e.bol, e.bol + 0.1, e.bol + 0.25, e.bol + 0.5); chien(L, tr(null, [2.35, 0.18 * k, -0.2], [0, -0.75, 0], 0.66), t, { tete: [-0.2, -0.45, 0.1], gueule: 0.6 + 0.4 * h(t, 13) }); }
   if (p === "s10p1") lEclair(L, d, T, cam);
   if (p === "s11p1") { DEF.yAccroche = 0.16; L.p.push({ m: repereEcran(cam, 1.2, 0.5, 0.5, 1.0, 9 / 16), tex: texCadreTel(), brut: 1, alpha: true, dessus: true }); for (let i = 0; i < 9; i++) so(L, [0.9 + 0.5 * alea(i), 2.1 + 0.9 * alea(i * 3), 0.9 + 0.9 * alea(i * 5)], [0.05, 0.06, 0.05], i % 2 ? CAFE : "#E8A23A", "lisse"); }
-  if (p === "s11p2") { poussiere(L, T * 0.5, { c: [0, 2.2, 0.4], s: [3.4, 2.6, 2.4] }, 54, "#FFDE8A", 1.5); halo(L, [M_OR[0], M_OR[1], M_OR[2]], cam, 2.3, 0.34); }
-  if (p === "s11p3") { const k = k01(T, e.c("s11p3") + 0.15, e.colle - 0.1); if (T < e.colle - 0.02) { const m = acteurs(d, T).find((a) => a.id === "sacha"), q = m ? pt(m.sq.coudeG, [0, -0.62, 0.08]) : MILIEU; tirage(L, tr(null, m3([q[0] + 0.05, q[1] + 0.14, q[2] + 0.12], [MILIEU[0], MILIEU[1], ZF + 0.05], k * k), [0, 0.2 * (1 - k), 0.05]), 0.46, texMaman(), { lum: 0.86 }); } else eclats(L, T, e.colle, [MILIEU[0], MILIEU[1], ZF + 0.15], { n: 14, v: 1.6, c: ["#FFE28A", "#FFFFFF"], k: "lum", e: 0.045, sol: 0, plat: false }); vide([0.35, 0, -0.3], 2.2, 0.66, { tete: [0.1, -0.5, 0.2], gueule: 0.9 }); }
+  if (p === "s11p2") { poussiere(L, T * 0.5, { c: [0, 2.2, 0.4], s: [3.4, 2.6, 2.4] }, 54, "#FFDE8A", 1.5); halo(L, M_OR, cam, 2.4, 0.42); }
+  if (p === "s11p3") { const k = k01(T, e.c("s11p3") + 0.15, e.colle - 0.1); if (T < e.colle - 0.02) { const m = acteurs(d, T).find((a) => a.id === "sacha"), q = m ? pt(m.sq.coudeD, [0, -0.62, 0.08]) : MILIEU; tirage(L, tr(null, m3([q[0] + 0.05, q[1] + 0.14, q[2] + 0.12], [MILIEU[0], MILIEU[1], ZF + 0.05], k * k), [0, 0.2 * (1 - k), 0.05]), 0.46, texMaman(), { lum: 0.86 }); } else eclats(L, T, e.colle, [MILIEU[0], MILIEU[1], ZF + 0.15], { n: 14, v: 1.6, c: ["#FFE28A", "#FFFFFF"], k: "lum", e: 0.045, sol: 0, plat: false }); vide([1.72, 0, -0.75], 2.9, 0.66, { tete: [0.1, -0.5, 0.2], gueule: 0.9 }); }
   if (p === "s12p1") {
-    const t = Math.min(T, e.clic), u = (t - e.chien) / 0.62; if (u > 0) { const y = -0.7 + 2.0 * Math.sin(Math.min(1.75, u * 1.75)); chien(L, tr(null, [mel(1.25, 0.62, lisse(borne(u))), y, 1.62], [0, -0.35 + 0.1 * h(t, 8), 0.12], 0.86), t, { cabre: 0.75, tete: [0.1, -0.35, 0.2], gueule: 1 }); }
+    const t = Math.min(T, e.clic), u = (t - e.chien) / 0.62; if (u > 0) { const y = -1.3 + 1.62 * Math.sin(Math.min(1.75, u * 1.75)); chien(L, tr(null, [mel(1.2, 0.36, lisse(borne(u))), y, 1.75], [0, -0.3 + 0.1 * h(t, 8), 0.12], 0.8), t, { cabre: 0.75, tete: [0.1, -0.35, 0.2], gueule: 1 }); }
     if (T > e.clic) L.p.push({ m: repereEcran(cam, 1.2, 0.5, 0.5, 1.0, 9 / 16), tex: texBord(), brut: 1, alpha: true, dessus: true });
   }
-  if (p === "s12p3") { vide([1.72, 0, 1.0], -0.35, 0.72, { tete: [0.15 * h(T, 1.3), -0.3, 0.16 * h(T, 1.7)], gueule: 0.9 }); vapeur(L, [-0.55, 2.0, -0.3], T, cam.pos, { n: 4, h: 0.8, r: 0.24, force: 0.3 }); }
+  if (p === "s12p3") { vide([1.42, 0, 0.75], -0.35, 0.72, { tete: [0.15 * h(T, 1.3), -0.3, 0.16 * h(T, 1.7)], gueule: 0.9 }); vapeur(L, [-0.55, 2.0, -0.3], T, cam.pos, { n: 4, h: 0.8, r: 0.24, force: 0.3 }); }
 }
 /** derrière elle, le matin d'or */
-const M_OR: V3 = [0.52, 2.7, -0.5];
+const M_OR: V3 = [-0.45, 2.9, -1.7];
 const texBord = () => texture("fl-bord", 540, 960, (c) => { c.clearRect(0, 0, 540, 960); c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, 540, 26); c.fillRect(0, 934, 540, 26); c.fillRect(0, 0, 26, 960); c.fillRect(514, 0, 26, 960); });
 /** Tout s'arrête ; l'onde quitte le téléphone, passe à travers elle, et franchit la vitre. */
 function lEclair(L: ListeO, d: Donnees, T: number, cam: Cam): void {

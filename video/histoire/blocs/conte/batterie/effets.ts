@@ -169,7 +169,7 @@ function viePhotos(L: ListeO, d: Donnees, T: number, cam: Cam): void { ampoules(
 function vieJour(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = planDe(d, T), da = p === "s11p1" ? k01(T, e.danse, e.danse + 0.2) : p === "s12p1" ? 0.5 : 0; aiguilles(L, 16 * 3600 + 8 + (T - e.jour), true); poussiere(L, T, { c: [0.5, 2.6, 0], s: [6, 5, 5] }, 34, "#F4F0E8", 0.8); boule(L, da > 0 ? T : 3, [1.75, 6.6, -4.4]);
   const j = trouve(d, T, "jade"); if (j) { const D = dos(j), m: V3 = [2.4, 0.08, -1.7]; cable(L, D, [mel(D[0], 2.2, 0.75), 0.08, -1.6], 0.05, 0.055, "#F6F4EE", 7); cable(L, [mel(D[0], 2.2, 0.75), 0.08, -1.6], m, 0, 0.055, "#F6F4EE", 3); cable(L, m, [2.75, 0.5, -3.4], 0, 0.055, "#F6F4EE", 5); }
-  if (p === "s10p1") { if (j) zzz(L, T, pt(j.sq.tete as M4, [-0.3, 0.9, 0.2]), cam); }
+  if (p === "s10p1") { if (j) { const q = pt(j.sq.tete as M4, [0, 0.4, 0.2]); zzz(L, T, [q[0] + 0.6, q[1] - 0.1, q[2]], cam); } }
   if (p === "s10p2") eclats(L, T, e.reveil + 0.04, [0.5, 1.3, 0.1], { n: 34, v: 3.4, dir: [0, 1, 0.1], c: CONF, k: "papier", e: 0.11, g: 5, sol: 0.03, plat: true });
   if (da > 0) { taches(L, T * 2.2, FOND + 0.32, da); for (let i = 0; i < 9; i++) { const a = T * 1.6 + i * 0.7, x = 2.6 * Math.sin(a), z = 0.2 + 2.0 * Math.cos(a * 0.8 + i); pq(L, [x, 0.03, z], [0.8, 0.8], texHalo(), { r: [-PI / 2, 0, 0], alpha: true, additif: true, opac: Math.round(6 * da) / 10, brut: 0.7 }); } }
   if (p === "s12p1") { // NOTRE batterie, accrochée en haut de l'écran
@@ -177,7 +177,7 @@ function vieJour(L: ListeO, d: Donnees, T: number, cam: Cam): void {
 }
 /** L'écran éteint : une batterie vide, au milieu ; son liseré rouge reste allumé. */
 function vieNoir(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), q = devant(cam, 0, 0.12, 6), f = devant(cam, 0, 0, 9), M = versCam(f, cam); B0(L, [0, 0, 0], [30, 40, 0.1], "#000000", "mat", M); const b = Math.max(fen(T, e.bip1, e.bip1 + 0.03, e.bip1 + 0.13, e.bip1 + 0.24), fen(T, e.bip2, e.bip2 + 0.03, e.bip2 + 0.13, e.bip2 + 0.24)), K = versCam(q, cam, 0, 1.45), c = "#FF2434", l = 0.75 + 0.45 * b;
+  const e = E(d), q = devant(cam, 0, 0.12, 6), f = devant(cam, 0, 0, 9), M = versCam(f, cam); bx(L, [0, 0, 0], [30, 40, 0.1], "#000000", "lum", undefined, M, 0, false); const b = Math.max(fen(T, e.bip1, e.bip1 + 0.03, e.bip1 + 0.13, e.bip1 + 0.24), fen(T, e.bip2, e.bip2 + 0.03, e.bip2 + 0.13, e.bip2 + 0.24)), K = versCam(q, cam, 0, 1.45), c = "#FF2434", l = 0.75 + 0.45 * b;
   for (const y of [-1, 1]) B0(L, [0, y * 0.4, 0], [1.42, 0.09, 0.05], c, "lum", K, undefined, l); for (const x of [-1, 1]) B0(L, [x * 0.71, 0, 0], [0.09, 0.89, 0.05], c, "lum", K, undefined, l); B0(L, [0.83, 0, 0], [0.13, 0.32, 0.05], c, "lum", K, undefined, l); B0(L, [-0.52, 0, 0], [0.17, 0.52, 0.05], c, "lum", K, undefined, mel(0.35, 1.25, b));
   pq(L, [0, 0, -0.1], [4.6, 3.4], texHalo(), { M: K, alpha: true, additif: true, opac: Math.round(10 * (0.1 + 0.2 * b)) / 10, brut: 0.5 });
 }

@@ -40,8 +40,11 @@ function cuisine(): ListeO {
   porte(L, [-3.14, 0, 1.4], PI / 2, 0, { l: 1.5, h: 3.2, c: "#FFFFFF" }); bn(L, [-3.0, 0.02, 0.7], [0.7, 0.04, 1.2], "#E8283A", "laine");
   // table, nappe, paquet de céréales, confiture ; la chaise
   table(L, repere(TABLE), S_TABLE, "#E89A4A"); bn(L, [TABLE[0], H_TABLE - 0.004, TABLE[2]], [S_TABLE[0] - 0.1, 0.012, S_TABLE[2] - 0.1], "#FFFFFF", "tissu"); const cr = tr(null, [-1.66, H_TABLE + 0.38, 0.14], [0, 0.22, 0]); bn(L, [0, 0, 0], [0.5, 0.74, 0.18], "#E8283A", "papier", undefined, cr); pq(L, [0, 0, 0.093], [0.5, 0.74], texCereales(), { M: cr, rug: 0.6 });
-  cn(L, [-1.62, H_TABLE + 0.13, 0.56], [0.2, 0.26, 0.2], "#C8143A", "lisse"); cn(L, [-1.62, H_TABLE + 0.28, 0.56], [0.22, 0.06, 0.22], "#FFFFFF", "tissu"); chaise(L, repere(CHAISE, PI / 2), H_CH, "#E8283A", "lisse");
-  suspension(L, [-1.05, 3.75, 0.3], 4.7, "#FFC928"); return L;
+  cn(L, [-1.62, H_TABLE + 0.13, 0.56], [0.2, 0.26, 0.2], "#C8143A", "lisse"); cn(L, [-1.62, H_TABLE + 0.28, 0.56], [0.22, 0.06, 0.22], "#FFFFFF", "tissu");
+  suspension(L, [-1.05, 3.75, 0.3], 4.7, "#FFC928");
+  // plafond : poutres claires et guirlande de dessins ; tapis rond, gamelle, chaussettes qui sèchent
+  for (const z of [-1.6, 0.9, 3.4]) bn(L, [0, 4.6, z], [6.6, 0.2, 0.26], "#F2C48A", "bois"); for (const [z, y] of [[2.3, 4.32], [-0.4, 4.36]]) for (let i = 0; i < 11; i++) { const x = -3 + i * 0.6, f = 0.26 * (1 - ((i - 5) / 5) ** 2); bn(L, [x, y - f - 0.17, z], [0.36, 0.32, 0.025], ["#FFC928", "#E8508A", "#FFFFFF", "#2EA860", "#FF7A2E"][i % 5], "papier", [0, 0, 0.1 * (i % 3 - 1)]); if (i < 10) tube(L, [x, y - f, z], [x + 0.6, y - 0.26 * (1 - ((i - 4) / 5) ** 2), z], 0.025, "#FFFFFF", "mat"); }
+  cn(L, [0.55, 0.035, 2.5], [2.7, 0.02, 2.7], "#E8508A", "laine"); cn(L, [0.55, 0.045, 2.5], [2.3, 0.02, 2.3], "#FFE9C8", "laine"); cn(L, [0.55, 0.055, 2.5], [1.3, 0.02, 1.3], "#12A898", "laine"); cn(L, [2.7, 0.08, 2.9], [0.5, 0.16, 0.5], "#2E7AE8", "lisse"); cn(L, [2.7, 0.17, 2.9], [0.4, 0.02, 0.4], "#8A4A22", "mat"); return L;
 }
 
 // ------------------------------------------------------------------ La rue du panneau
@@ -98,15 +101,15 @@ function plage(): ListeO {
 
 // ------------------------------------------------------------------ L'immeuble : six fenêtres et, en bas, le balcon du voisin
 /** centre bas de chaque ouverture (allège) ; la personne se tient derrière, à z = −1 */
-export const BAIES: V3[] = [[-1.3, 9.1, 0], [1.3, 9.1, 0], [-1.3, 6.2, 0], [1.3, 6.2, 0], [-1.3, 3.35, 0], [1.3, 3.35, 0]], L_BAIE = 1.9, H_BAIE = 2.0, BALCON: V3 = [0, 0.3, 0];
+export const BAIES: V3[] = [[-1.3, 10.35, 0], [1.3, 10.35, 0], [-1.3, 7.45, 0], [1.3, 7.45, 0], [-1.3, 4.6, 0], [1.3, 4.6, 0]], L_BAIE = 1.9, H_BAIE = 2.0, BALCON: V3 = [0, 0.3, 0];
 const INT = ["#FFD98A", "#FFC4A0", "#C8E8D8", "#FFE4B0", "#E0D0FF", "#FFD0D8"];
 function facade(): ListeO {
-  const L = liste(), Y0 = 0, Y1 = 13.2, mu = "#F2805E"; sol(L, 0, 3, 30, 12, "#EAD6B6", "pave", -0.02);
+  const L = liste(), Y0 = 0, Y1 = 14.6, mu = "#F2805E"; sol(L, 0, 3, 30, 12, "#EAD6B6", "pave", -0.02);
   // trumeaux et bandeaux (l'ouverture reste vraiment ouverte)
-  const V = (x0: number, x1: number, y0: number, y1: number, c = mu) => bn(L, [(x0 + x1) / 2, (y0 + y1) / 2, -0.12], [x1 - x0, y1 - y0, 0.36], c, "brique"); const a = 1.3 - L_BAIE / 2, b = 1.3 + L_BAIE / 2; V(-6, -b, Y0, Y1); V(b, 6, Y0, Y1); V(-a, a, 3.35 - 0.35, Y1); let y = 3.0; for (const q of [3.35, 6.2, 9.1]) { for (const s of [-1, 1]) V(s > 0 ? a : -b, s > 0 ? b : -a, y, q); y = q + H_BAIE; } for (const s of [-1, 1]) V(s > 0 ? a : -b, s > 0 ? b : -a, y, Y1); V(-b, -1.0, Y0, 3.0); V(1.0, b, Y0, 3.0); bn(L, [0, 3.0, 0.1], [6.6, 0.16, 0.5], "#FFF4E0", "pierre"); for (const q of [5.85, 8.75, 11.6]) bn(L, [0, q, 0.1], [7.4, 0.12, 0.3], "#FFF4E0", "pierre");
-  BAIES.forEach(([x, q], i) => { for (const s of [-1, 1]) { bn(L, [x + s * (L_BAIE / 2), q + H_BAIE / 2, 0.08], [0.12, H_BAIE + 0.1, 0.16], "#FFFFFF", "bois"); } bn(L, [x, q + H_BAIE, 0.08], [L_BAIE + 0.2, 0.14, 0.18], "#FFFFFF", "bois"); bn(L, [x, q, 0.18], [L_BAIE + 0.3, 0.12, 0.42], "#FFFFFF", "pierre"); bn(L, [x, q + 0.8, -2.6], [2.5, 3.8, 0.1], INT[i], "platre"); for (const s of [-1, 1]) bn(L, [x + s * 1.24, q + 0.8, -1.4], [0.08, 3.8, 2.4], INT[(i + 1) % 6], "platre"); bn(L, [x, q + 2.3, -1.4], [2.5, 0.08, 2.4], "#FFFFFF", "platre"); bn(L, [x, q - 1.35, -1.4], [2.5, 0.1, 2.4], "#A8683A", "bois"); bn(L, [x + (i % 2 ? -0.6 : 0.6), q + 1.35, -2.5], [0.7, 0.85, 0.06], C[(i + 2) % 6], "papier"); for (let k = 0; k < 7; k++) so(L, [x - 0.78 + k * 0.26, q + 0.16, 0.26], [0.24, 0.22, 0.22], k % 2 ? "#E8283A" : "#3EA04A", "laine"); });
+  const V = (x0: number, x1: number, y0: number, y1: number, c = mu) => bn(L, [(x0 + x1) / 2, (y0 + y1) / 2, -0.12], [x1 - x0, y1 - y0, 0.36], c, "brique"); const a = 1.3 - L_BAIE / 2, b = 1.3 + L_BAIE / 2; V(-6, -b, Y0, Y1); V(b, 6, Y0, Y1); V(-a, a, 3.6, Y1); let y = 3.6; for (const q of [4.6, 7.45, 10.35]) { for (const s of [-1, 1]) V(s > 0 ? a : -b, s > 0 ? b : -a, y, q); y = q + H_BAIE; } for (const s of [-1, 1]) V(s > 0 ? a : -b, s > 0 ? b : -a, y, Y1); V(-b, -1.0, Y0, 3.6); V(1.0, b, Y0, 3.6); bn(L, [0, 3.62, 0.1], [6.6, 0.16, 0.5], "#FFF4E0", "pierre"); for (const q of [7.02, 9.9, 12.85]) bn(L, [0, q, 0.1], [7.4, 0.12, 0.3], "#FFF4E0", "pierre");
+  BAIES.forEach(([x, q], i) => { for (const s of [-1, 1]) { bn(L, [x + s * (L_BAIE / 2), q + H_BAIE / 2, 0.08], [0.12, H_BAIE + 0.1, 0.16], "#FFFFFF", "bois"); } bn(L, [x, q + H_BAIE, 0.08], [L_BAIE + 0.2, 0.14, 0.18], "#FFFFFF", "bois"); bn(L, [x, q, 0.18], [L_BAIE + 0.3, 0.12, 0.42], "#FFFFFF", "pierre"); bn(L, [x, q + 0.4, -2.6], [2.5, 2.8, 0.1], INT[i], "platre"); for (const s of [-1, 1]) bn(L, [x + s * 1.24, q + 0.4, -1.4], [0.08, 2.8, 2.4], INT[(i + 1) % 6], "platre"); if (i < 2) bn(L, [x, q + 2.2, -1.4], [2.5, 0.08, 2.4], "#FFFFFF", "platre"); bn(L, [x, q - 1.03, -1.5], [2.5, 0.12, 2.3], "#FFF4E0", "platre"); bn(L, [x + (i % 2 ? -0.6 : 0.6), q + 1.35, -2.5], [0.7, 0.85, 0.06], C[(i + 2) % 6], "papier"); for (let k = 0; k < 7; k++) so(L, [x - 0.78 + k * 0.26, q + 0.16, 0.26], [0.24, 0.22, 0.22], k % 2 ? "#E8283A" : "#3EA04A", "laine"); });
   // le balcon
-  bn(L, [0, 1.6, -2.4], [3.4, 3.4, 0.1], "#BFD8F4", "platre"); for (const s of [-1, 1]) bn(L, [s * 1.6, 1.6, -1.4], [0.1, 3.4, 2.2], "#A8C8EC", "platre"); bx(L, [0, 0.15, 0.2], [2.5, 0.3, 2.4], "#FFF4E0", "pierre", undefined, null, undefined, "balcon"); for (const s of [-1, 1]) bn(L, [s * 1.0, 1.65, 0.08], [0.14, 2.7, 0.2], "#FFFFFF", "bois"); plante(L, [-1.75, 0, 1.0], 1.5, 0, "#12908A", 3); plante(L, [1.8, 0, 1.0], 1.4, 0, "#FFC928", 6); return L;
+  bn(L, [0, 1.75, -2.4], [3.4, 3.6, 0.1], "#BFD8F4", "platre"); bn(L, [0.45, 2.2, -2.3], [0.8, 1.0, 0.05], "#FFC928", "papier"); for (const s of [-1, 1]) bn(L, [s * 1.6, 1.75, -1.4], [0.1, 3.6, 2.2], "#A8C8EC", "platre"); bx(L, [0, 0.15, 0.2], [2.5, 0.3, 2.4], "#FFF4E0", "pierre", undefined, null, undefined, "balcon"); for (const s of [-1, 1]) bn(L, [s * 1.0, 1.9, 0.08], [0.14, 3.3, 0.2], "#FFFFFF", "bois"); plante(L, [-1.75, 0, 1.0], 1.5, 0, "#12908A", 3); plante(L, [1.8, 0, 1.0], 1.4, 0, "#FFC928", 6); return L;
 }
 
 // ------------------------------------------------------------------ La ville : un amphithéâtre de maisons, des centaines de fenêtres habitées
@@ -136,6 +139,8 @@ export function chaussons(d: Donnees, T: number): Array<{ p: V3; ry: number; rx:
 }
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), p = H.seg(d, T), e = E(d);
+  // la chaise : rangée au bout de la table ; tirée quand il grimpe dessus ; hors champ sur LA photo
+  if (ou === "cuisine" && p !== "s11p1") { const s = scene(p), M = s === "s9" || s === "s10" ? repere(CHAISE, PI / 2) : repere([-2.45, 0, 0.35], PI / 2); chaise(L, M, H_CH, "#E8283A", "lisse"); }
   if (ou === "palier") { const k = k01(T, e.ouvre, e.ouvre + 0.55); for (const s of [-1, 1]) { const x = ASC[0] + s * (0.43 + 0.74 * k); bn(L, [x, 1.6, -1.42 - 0.001 * s], [0.86, 3.2, 0.09], "#B8C4D0", "metal"); bn(L, [x - s * 0.36, 1.6, -1.36], [0.03, 3.1, 0.03], "#7A8694", "metal"); } for (const c of chaussons(d, T)) chausson(L, tr(null, c.p, [c.rx, c.ry, 0], 1, "YXZ")); }
   if (ou === "rue") { if (p === "s2p1" || p === "s12p2") lePanneau(L, PANO, 0.14, p === "s12p2" && T > e.n29 - 0.6, 0.012 * h(T, 3.1)); if (p === "s2p3") bancPlat(L); }
   if (ou === "plage") { // la mer respire
@@ -149,7 +154,7 @@ export { aimant, scene };
 export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const p = H.seg(d, T), e = E(d), s = scene(p), I = ECLAIRAGES.interieur, J = ECLAIRAGES.jour;
   if (ou === "rue") return { ...J, ciel: { ...J.ciel, nuages: 0.5 }, hemi: ["#DCEBFF", "#E8C49A", 1.0], soleil: { dir: [0.6, 0.74, 0.66], c: "#FFEFCB", i: 2.05, ombre: 0.55 }, appoint: ["#FFF4E6", 0.18] };
-  if (ou === "ville") { const k = k01(T, e.flash + 1.4, e.flash + 5); return { ...J, ciel: { ...J.ciel, zen: "#3A6EC0", mil: "#8ABCE8", hor: "#FFE2B4", nuages: 0.4 }, hemi: ["#E4EEFF", "#E8B88A", mel(0.82, 1.0, k)], soleil: { dir: [0.5, 0.7, 0.75], c: "#FFE6B8", i: mel(1.5, 2.0, k), ombre: 0.5, zone: 30 }, appoint: ["#FFF0D8", 0.1] }; }
+  if (ou === "ville") { const k = k01(T, e.flash + 1.4, e.flash + 5); return { ...J, ciel: { ...J.ciel, zen: "#2A4E9E", mil: "#6E96D2", hor: "#FFCF9A", nuages: 0.4 }, hemi: ["#B8CCFF", "#C89A8A", mel(0.55, 0.78, k)], soleil: { dir: [0.5, 0.6, 0.75], c: "#FFD2A0", i: mel(0.75, 1.35, k), ombre: 0.5, zone: 30 }, appoint: ["#FFE4C8", 0.06] }; }
   if (ou === "facade") return { ...J, hemi: ["#E4EEFF", "#F0C8A0", 1.0], soleil: { dir: [0.45, 0.62, 0.9], c: "#FFEFCB", i: 1.9, ombre: 0.5, zone: 9 }, appoint: ["#FFF4E6", 0.14], lampes: BAIES.map((b) => ({ p: [b[0], b[1] + 1.7, -0.45] as V3, c: "#FFE2B0", i: 2.2, dd: 3.4 })) };
   if (ou === "palier") return { ...I, envI: 0.42, hemi: ["#FFF4E2", "#E0A884", 0.95], soleil: { dir: [0.4, 0.92, 0.72], c: "#FFEFD2", i: 1.4, ombre: 0.5 }, appoint: ["#FFF4E8", 0.2], lampes: [{ p: [0.9, 3.9, 1.3], c: "#FFEBC8", i: 8, dd: 9 }, { p: [ASC[0], 2.7, -2.2], c: "#FFE6B8", i: 5, dd: 4.5 }] };
   if (ou === "ecran") return { ...I, envI: 0.3, hemi: ["#FFFFFF", "#C8C8D8", 1.5], soleil: { dir: [0.2, 0.5, 1], c: "#FFFFFF", i: 1.2, ombre: 0.2 }, appoint: ["#FFFFFF", 0.05] };
@@ -163,7 +168,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const mix = (a: string, b: string, k: number): string => (k < 0.34 ? a : k < 0.67 ? a : b);
   const lampes: Eclairage["lampes"] = [{ p: [0.3, 4.1, 1.8], c: "#FFF0D0", i: 8 * (1 - 0.5 * froid), dd: 9 }, { p: [FENETRE[0], 2.9, -1.9], c: froid > 0.5 ? "#CFE4FF" : "#FFE9B4", i: 6 + 5 * or, dd: 6 }];
   if (ecr) lampes.push({ p: p === "s4p4" ? [0.72, 1.42, 1.62] : [0.2, 1.9, 0.6], c: "#BFE0FF", i: 2.6, dd: 3.2 });
-  if (or) lampes.push({ p: p === "s11p2" ? [-1.35, 3.5, 2.3] : [0.2, 3.6, 2.2], c: "#FFCF7A", i: 8 * or, dd: 8 });
+  if (or) lampes.push({ p: p === "s11p2" ? [-0.9, 3.5, -0.9] : [0.2, 3.6, 2.2], c: "#FFCF7A", i: 8 * or, dd: 8 });
   if (w > 0.01) lampes.push({ p: [-0.3, 2.7, 1.9], c: "#FFF4D8", i: 14 * w, dd: 14 });
   return { ...I, envI: 0.42, hemi: [mix("#F4F8FF", "#D8E6FF", froid), mix("#E8B88A", "#A8A8C0", froid), 0.98 - 0.22 * froid - 0.1 * ecr], soleil: { dir: [0.42, 0.9, 0.74], c: or > 0.5 ? "#FFDf9A".toUpperCase() : "#FFF0D2", i: 1.5 - 0.5 * froid + 0.5 * or, ombre: 0.5 }, appoint: [or ? "#FFE8C4" : "#FFF6EC", 0.2], lampes: lampes.slice(0, 6) };
 }

@@ -1,6 +1,7 @@
 /** Lieu « nom » (chapitre 4, 261,7 → 341,5 s) : objets, effets et lumières. Décors fixes : `decor1.ts`, `decor2.ts` ; jeu : `jeu.ts` ; plans : `plans.ts`. PUR. */
 import { Vector3 } from "three";
 import { impacts, neige, pluie, poussiere, rai, tasse, vapeur } from "../../../atelier/decors";
+import { bx } from "../../../atelier/dessin";
 import { ECLAIRAGES, type Eclairage } from "../../../atelier/Scene";
 import type { LieuAtelier } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
@@ -141,7 +142,8 @@ function mains(L: ListeO, d: Donnees, T: number, k: KK): void {
   const A = deb(d, "BRE-4"), M: Array<[number, number, number, string]> = [[-2.5, 1.0, 0.0, "#4A5268"], [-1.5, 2.3, 0.18, "#7A4A44"], [-0.4, 2.7, 0.34, "#3E5E4A"], [0.7, 2.6, 0.1, "#6A5244"], [1.7, 2.2, 0.26, "#5E5468"], [2.6, 0.8, 0.06, "#3E4A5E"], [-2.6, -0.1, 0.42, "#8A6A3A"], [2.7, -0.2, 0.5, "#7A3E4A"]]; void k;
   M.forEach(([x, z, r, c], i) => {
     const t = T - A - r * 0.9, va = lisse(t / 0.42), part = lisse((t - 0.55) / 0.7), l = Math.hypot(x, z), D: V3 = [x / l, 0, z / l], but: V3 = [D[0] * 1.0 + 0.1 * Math.sin(i), 1.36, 0.12 + D[2] * 0.42], loin: V3 = [x * 1.55, 1.75, z * 1.3 + 0.3], m = m3(m3(loin, but, va), loin, part * 0.62), f: V3 = [m[0] - D[0] * 0.3, m[1] - 0.08, m[2] - D[2] * 0.3];
-    brasSeul(L, [m[0] + D[0] * 1.2, m[1] + 0.5, m[2] + D[2] * 1.2], m, { haut: c, poignet: "#F0E8DA", peau: ["#F2D2B4", "#E2B08A", "#EBC09A", "#D8A07A"][i % 4] }, [D[2], 0.4, -D[0]], 0.92);
+    const bras = brasSeul(L, [m[0] + D[0] * 1.2, m[1] + 0.5, m[2] + D[2] * 1.2], m, { haut: c, poignet: "#F0E8DA", peau: ["#F2D2B4", "#E2B08A", "#EBC09A", "#D8A07A"][i % 4] }, [D[2], 0.4, -D[0]], 0.92);
+    const plus = Math.abs(D[0]) > 0.7 ? 3 : 1.3; bx(L, [0, 1.7 + plus / 2, 0], [0.37, plus, 0.38], c, "tissu", undefined, bras, undefined, false); // la manche continue hors du cadre : jamais un bras coupé net
     feuille(L, tr(null, va < 0.98 ? [but[0] - D[0] * 0.3, 1.2 + 0.012 * i, but[2] - D[2] * 0.3] : f, [-PI / 2 + 0.3 * part, 0.4 * (alea(i * 3) - 0.5), 0], 1, "YXZ"), [0.56, 0.77], texMethode(i % 3));
   });
   for (let i = 0; i < 5; i++) feuille(L, aPlat([-0.5 + 0.25 * i, 1.195 + 0.004 * i, 0.05 + 0.06 * (i % 2)], 0.3 * (alea(i * 9) - 0.5)), [0.56, 0.77], texMethode(i % 3));

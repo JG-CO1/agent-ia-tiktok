@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Ce vétérinaire prête",
    "rappel": "Règle n°34 de la ville demain sur la chaîne.",
-   "motsMin": 170
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un sablier accroché au collier d'un chien se retourne d'un coup et s'allume",
+      "mouvement": "le chien sursaute de sa propre voix, le garçon recule d'un bond et fait tomber une boîte de gants",
+      "son": "sablier qui claque à 0,0 s, jappement coupé net, carton",
+      "bandeau": "IL A DIT QUOI ?!"
+     },
+     {
+      "image": "une salle d'attente où tous les animaux ont un sablier autour du cou",
+      "mouvement": "un poisson rouge s'éclaircit la voix",
+      "son": "bulles, toux",
+      "bandeau": "À QUI LE TOUR ?"
+     },
+     {
+      "image": "le dernier grain de sable tient au milieu du sablier",
+      "mouvement": "il tremble, une patte se pose sur une main",
+      "son": "silence, un tic",
+      "bandeau": "PLUS QU'UN GRAIN"
+     }
+    ],
+    "pourquoi": "la lumière, le sursaut du chien et celui du garçon disent tout ; la vraie question (qu'est-ce qu'il a dit ?) tient jusqu'au bout."
+   }
   },
   "regle-numero": {
    "n": "119",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit",
    "rappel": "Règle n°34 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 170,
-   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°34."
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°34.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une grosse tresse de fils lumineux entre deux filles claque et fouette l'air",
+      "mouvement": "les petites images qui y pendaient s'envolent, Zoé cligne des yeux et penche la tête",
+      "son": "claquement d'élastique à 0,0 s, froissement d'images",
+      "bandeau": "T'ES QUI ?"
+     },
+     {
+      "image": "une cour où tous les élèves sont reliés par des fils de lumière, et une seule n'en a plus aucun",
+      "mouvement": "un fil neuf part d'elle, traverse la cour, et retombe",
+      "son": "vibration de corde",
+      "bandeau": "PLUS PERSONNE"
+     },
+     {
+      "image": "un plateau avec deux crèmes caramel, poussé par une main toute seule",
+      "mouvement": "le deuxième dessert glisse vers nous",
+      "son": "plateau sur la table",
+      "bandeau": "SES MAINS S'EN SOUVIENNENT"
+     }
+    ],
+    "pourquoi": "le lien se voit, donc sa rupture aussi ; le visage poli de Zoé juste après fait plus mal qu'une explication."
+   }
   },
   "humour-on-y-va": {
    "n": "120",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Dans ma ville,",
    "rappel": "",
-   "motsMin": 190
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une fille emmitouflée glisse le long d'un mur en fondant, un thermomètre éclate au-dessus d'elle",
+      "mouvement": "elle coule jusqu'au sol pendant que papa, la main presque sur la porte, éclate de rire",
+      "son": "thermomètre qui éclate à 0,0 s, rire du père",
+      "bandeau": "IL A MENTI"
+     },
+     {
+      "image": "un couloir où quarante manteaux tiennent debout tout seuls",
+      "mouvement": "l'un d'eux bâille",
+      "son": "bâillement, fermeture éclair",
+      "bandeau": "ILS ATTENDENT AUSSI"
+     },
+     {
+      "image": "une main sur une poignée de porte pendant que les saisons défilent à la fenêtre",
+      "mouvement": "neige, fleurs, feuilles, neige",
+      "son": "vent accéléré",
+      "bandeau": "TOUJOURS PAS PARTIS"
+     }
+    ],
+    "pourquoi": "tout le monde a déjà cuit dans son manteau ; la fonte rend la scène folle sans qu'on ait besoin du son."
+   }
   }
  }
 }

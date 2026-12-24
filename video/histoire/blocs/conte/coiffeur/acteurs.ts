@@ -9,7 +9,7 @@ import { OR, balai, cape, casque, casqueCou, ciseaux, peigne, vers } from "./obj
 
 const PAPI: Style = { peau: "#D09A70", poil: "#F6F2EA", coupe: "chauve", iris: "#4A2C18", tenue: "costume", haut: "#D9A04E", bas: "#5A463C", pied: "#8A4526", c3: "#2468D8", acc: ["noeud"], semelle: "#2A1E18" };
 const NOUR: Style = { peau: "#C08A5E", poil: "#1D1514", coupe: "boucles", iris: "#3A2214", tenue: "manteau", haut: "#2EA55C", bas: "#3C4A78", pied: "#F2B030", c2: "#F4EAD0", semelle: "#FFFFFF" };
-const MIREILLE: Style = { peau: "#F2C8A6", poil: "#A23E22", coupe: "chignon", iris: "#3E6A3A", tenue: "blouse", haut: "#F27FAC", bas: "#4E4668", pied: "#FFFFFF", c2: "#FFFFFF", c3: "#F2C040", acc: ["boucles"] };
+const MIREILLE: Style = { peau: "#F2C8A6", poil: "#B24E28", coupe: "meche", iris: "#3E6A3A", tenue: "blouse", haut: "#F27FAC", bas: "#4E4668", pied: "#FFFFFF", c2: "#FFFFFF", c3: "#F2C040", acc: ["boucles"] };
 const JEUNE: Style = { ...PAPI, poil: "#2A1A12", coupe: "meche", haut: "#F2B83A", bas: "#7A3A5A" };
 const ELEVES: Style[] = [
   { peau: "#F2C8A6", poil: "#C8742A", coupe: "petard", tenue: "hoodie", haut: "#E8483A", bas: "#3A4A6A", pied: "#FFFFFF", iris: "#3A6A9A" },
@@ -49,7 +49,10 @@ function nour(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: ON = {}): Ac
 function mireille(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: O = {}): ActeurM {
   const { blanc, vent, style = MIREILLE, crane, ...r } = o; void blanc; void vent; void crane;
   return acteur(r.id ?? "mireille", p, ry, EM, pose, style, yeux(c.T, { ...face, traits: ["cils", ...(face.traits ?? [])] }, 0.87), { ...r, ouv: r.ouv ?? parle(c.d, c.T, "mireille"), plus: (L, sq, T) => {
-    // poche à outils : un second peigne, une fleur au revers
+    // un haut chignon de coiffeuse, piqué de deux baguettes dorées, une boucle devant chaque oreille
+    const H_ = sq.tete, c1 = "#B24E28", c2 = "#C8683A"; sp(L, [0, 1.06, -0.12], [0.72, 0.4, 0.66], c1, "laine", undefined, H_); sp(L, [0.02, 1.27, -0.14], [0.54, 0.36, 0.52], c2, "laine", [0, 0, 0.2], H_); sp(L, [0, 1.44, -0.14], [0.32, 0.24, 0.32], c1, "laine", undefined, H_);
+    for (const s of [-1, 1]) { bx(L, [0, 1.3, -0.1], [0.9, 0.045, 0.045], OR, "metal", [0, 0.25 * s, 0.55 * s], H_, undefined, false); sp(L, [s * 0.4, 1.3 + 0.24, -0.1], [0.09, 0.09, 0.09], "#FFF0C0", "lisse", undefined, H_); sp(L, [s * 0.45, 0.42, 0.24], [0.13, 0.32, 0.14], c2, "laine", undefined, H_); sp(L, [s * 0.46, 0.22, 0.26], [0.12, 0.13, 0.13], c1, "laine", undefined, H_); }
+    // poche à outils : un second peigne
     bx(L, [-0.27, 0.3, 0.29], [0.26, 0.24, 0.05], "#D8568C", "tissu", undefined, sq.torse, undefined, false); bx(L, [-0.3, 0.45, 0.3], [0.05, 0.16, 0.03], "#3A8AD8", "lisse", undefined, sq.torse, undefined, false); r.plus?.(L, sq, T); } });
 }
 // ------------------------------------------------------------------ Les gestes
@@ -79,8 +82,8 @@ function coupeSalon(c: Ctx, F0: V3, o: { face?: Face; tete?: Pose["tete"]; faceM
 }
 /** Nour derrière la vitre, vue de l'intérieur : `k` = collée. */
 function nourVitre(c: Ctx, k: number, face: Face): ActeurM {
-  const { T } = c, P: V3 = [NOUR_VITRE[0] + 0.04 * h(T, 2.1), 0, VITRE_Z - mel(0.66, 0.5, k)], q = pieds(P, 0, EN, { ...respire(debout(T, 2), T, 2), torse: mel(0.03, 0.1, k), tete: [0.12 * h(T, 1.7) * (1 - 0.6 * k), mel(-0.02, -0.06, k), 0.1 * h(T, 1.3)] }), y = 1.6 + 0.05 * h(T, 6) * (1 - k);
-  return nour(c, P, 0, saisir(P, 0, EN, q, { g: [P[0] + 0.62, y, VITRE_Z - 0.05], d: [P[0] - 0.62, y + 0.04, VITRE_Z - 0.05] }, 1), face);
+  const { T } = c, P: V3 = [NOUR_VITRE[0] + 0.04 * h(T, 2.1), 0, VITRE_Z - mel(0.72, 0.62, k)], q = pieds(P, 0, EN, { ...respire(debout(T, 2), T, 2), torse: mel(0.03, 0.1, k), tete: [0.12 * h(T, 1.7) * (1 - 0.6 * k), mel(-0.02, -0.06, k), 0.1 * h(T, 1.3)] }), y = 1.6 + 0.05 * h(T, 6) * (1 - k);
+  return nour(c, P, 0, saisir(P, 0, EN, q, { g: [P[0] + 0.62, y, VITRE_Z - 0.17], d: [P[0] - 0.62, y + 0.04, VITRE_Z - 0.17] }, 1), face);
 }
 function salon(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
@@ -149,7 +152,7 @@ function entree(c: Ctx): ActeurM[] {
   const u = ((T - e.coiffe) / 0.42) % 1, s = lisse(Math.max(0, u)); if (co > 0.01) q = saisir(P, 0, EP, q, { d: pt(sq.tete, [-0.2, 0.98 + 0.05 * Math.sin(PI * s), mel(0.42, -0.3, s)]) }, co);
   const goutte = Math.max(fen(T, e.parfum1 - 0.1, e.parfum1, e.parfum1 + 0.08, e.parfum1 + 0.2), fen(T, e.parfum2 - 0.1, e.parfum2, e.parfum2 + 0.08, e.parfum2 + 0.2)); if (pa_ > 0.01) q = saisir(P, 0, EP, q, { d: m3(pt(sq.torse, [-0.62, 0.92 + 0.05 * goutte, 0.44]), pt(sq.torse, [0.3, 0.8 + 0.05 * goutte, 0.62]), g2) }, pa_);
   const f = noeud > 0.5 ? F("bas", "haut", "pince", [0, 0.4]) : pa_ > 0.5 ? F("ferme", "haut", "sourire", [0, 0], ["joues"]) : F("joie", "haut", "sourire", [0, 0]);
-  return [papi(c, P, 0, q, f, { ouv: 0, plus: (L, s_) => { if (pa_ > 0.1) { const M = tr(paume(s_, "d"), [0, -0.02, 0.1], [0, 0, 0]); bx(L, [0, 0.12, 0], [0.2, 0.24, 0.13], "#B45AD8", "lisse", undefined, M, undefined, false); cy(L, [0, 0.29, 0], [0.09, 0.1, 0.09], OR, "metal", undefined, M, undefined, false); sp(L, [0, 0.38, 0], [0.11, 0.11, 0.11], OR, "metal", undefined, M); } } })];
+  return [papi(c, P, 0, q, f, { ouv: 0, plus: (L, s_) => { if (pa_ > 0.1) { const M = tr(paume(s_, "d"), [0, -0.02, 0.1], [0, 0, 0]); bx(L, [0, 0.2, 0.06], [0.24, 0.3, 0.15], "#B45AD8", "lisse", undefined, M, undefined, false); cy(L, [0, 0.4, 0.06], [0.1, 0.1, 0.1], OR, "metal", undefined, M, undefined, false); sp(L, [0, 0.49, 0.06], [0.11, 0.11, 0.11], OR, "metal", undefined, M); } } })];
 }
 /** Petit pas de danse : `b` = phase, `k` = ampleur. */
 function danse(b: number, k = 1): Pose { const s = Math.sin(b), c = Math.cos(b), p = Math.max(0, s), n = Math.max(0, -s); return { y: -0.03 + 0.07 * k * Math.abs(c) * 0.6, torse: -0.04, roulis: 0.13 * k * s, tete: [0.16 * s, -0.12, -0.12 * k * s], jg: [-0.95 * p * k, 0.12 + 0.18 * p * k, 0.75 * p * k], jd: [-0.95 * n * k, 0.12 + 0.18 * n * k, 0.75 * n * k], bg: [-1.5 - 0.9 * p * k, 0.55 + 0.35 * n, -0.35], bd: [-1.5 - 0.9 * n * k, 0.55 + 0.35 * p, -0.35], pg: 0.3 * p, pd: 0.3 * n }; }
@@ -195,7 +198,7 @@ function rue(c: Ctx): ActeurM[] {
 /** Papi sur la chaise, Nour sur l'escabeau : le salon de Mireille, en plus petit. */
 function duo(c: Ctx, o: { y?: number; face?: Face; faceN?: Face; tete?: Pose["tete"]; ouvre?: number; id?: string; figurant?: boolean; k?: number; torseN?: number; serviette?: boolean; vent?: number; n?: number } = {}): ActeurM[] {
   const { T } = c, y = o.y ?? 0, PP: V3 = [CHAISE[0], y, CHAISE[2] + 0.02], PN: V3 = [ESC[0], y + H_ESC, ESC[2]], s = o.id ?? "";
-  const pa = papi(c, PP, 0, { ...assisP(T, H_CH, EP, 0.3), tete: o.tete ?? [0.06 * h(T, 1.8), -0.04, 0.03 * h(T, 2.3)] }, o.face ?? F("normal", "doux", "doux"), { posture: "assis", blanc: o.serviette === false ? undefined : "serviette", vent: o.vent }), w = auTravail(c, PN, 0, EN, pa.sq as Sqt, pieds(PN, 0, EN, { ...respire(debout(T, 2), T, 2), torse: o.torseN ?? 0.2 }), { k: o.k, n: o.n });
+  const pa = papi(c, PP, 0, { ...assisP(T, H_CH, EP, 0.3), tete: o.tete ?? [0.06 * h(T, 1.8), -0.04, 0.03 * h(T, 2.3)] }, o.face ?? F("normal", "doux", "doux"), { posture: "assis", blanc: o.serviette === false ? undefined : "serviette", vent: o.vent }), w = auTravail(c, PN, 0, EN, pa.sq as Sqt, pieds(PN, 0, EN, { ...respire(debout(T, 2), T, 2), torse: o.torseN ?? 0.12 }), { k: o.k, n: o.n });
   const no = nour(c, PN, 0, w.pose, o.faceN ?? F("bas", "doux", "doux", [0, 0.4]), { cas: "non", plus: w.plus, etat: { touche: [`papi${s}`] } });
   if (s) { pa.id = `papi${s}`; no.id = `nour${s}`; pa.ouv = 0; no.ouv = 0; if (o.figurant) { pa.figurant = no.figurant = true; pa.etat = { ...pa.etat, fond: true }; no.etat = { ...no.etat, fond: true }; } } return [pa, no];
 }
@@ -228,7 +231,7 @@ function cuisine(c: Ctx): ActeurM[] {
     return [papi(c, P, 0.12, q, F("joie", "haut", "sourire", [0, 0], ["joues", "sueur"]), { ouv: 0, etat: { apparait: true, touche: ["chaise"] } }), nour(c, NOUR_SCENE, -1.05, qn, F("grand", "haut", "o", [-0.6, 0], ["joues"], 1), { cas: "non", ouv: 1, etat: { apparait: true } })];
   }
   const acc = p === "s9p4" ? 1 : 0, toute = p === "s10p2" ? k01(T, e.nuit - 0.4, e.nuit - 0.05) : 0, oh = p === "s10p1" ? 1 : 0, eff = p === "s10p3" ? k01(T, e.meches[0], e.meches[0] + 0.3) : p === "s10p4" ? 1 : 0;
-  return duo(c, { torseN: acc ? 0.1 : 0.2, faceN: acc ? F("normal", "haut", "force", [0, 0.1], ["joues"]) : toute > 0.4 ? F("joie", "doux", "doux", [0, 0.2], ["joues"]) : eff ? F("grand", "haut", "o", [0, 0.4], ["joues"]) : F("bas", "doux", "doux", [0, 0.5]), face: oh ? F(T > e.c("s10p1") + 0.75 ? "normal" : "haut", "haut", "doux", [0, -0.2], ["joues"]) : eff ? F("ferme", "haut", "sourire", [0, 0], ["joues"]) : acc ? F("normal", "haut", "pince", [0.4 * h(T, 2), -0.3]) : F("joie", "doux", "sourire", [0, 0], ["joues"]), tete: oh ? [0.18 * h(T, 1.7), -0.1, 0.06 * h(T, 2)] : eff ? [0.16 * h(T, 2.2), -0.14, 0.05] : undefined });
+  return duo(c, { torseN: acc ? 0.05 : 0.12, faceN: acc ? F("normal", "haut", "force", [0, 0.1], ["joues"]) : toute > 0.4 ? F("joie", "doux", "doux", [0, 0.2], ["joues"]) : eff ? F("grand", "haut", "o", [0, 0.4], ["joues"]) : F("bas", "doux", "doux", [0, 0.5]), face: oh ? F(T > e.c("s10p1") + 0.75 ? "normal" : "haut", "haut", "doux", [0, -0.2], ["joues"]) : eff ? F("ferme", "haut", "sourire", [0, 0], ["joues"]) : acc ? F("normal", "haut", "pince", [0.4 * h(T, 2), -0.3]) : F("joie", "doux", "sourire", [0, 0], ["joues"]), tete: oh ? [0.18 * h(T, 1.7), -0.1, 0.06 * h(T, 2)] : eff ? [0.16 * h(T, 2.2), -0.14, 0.05] : undefined });
 }
 // ------------------------------------------------------------------ 5. La scène immense
 export const DANSEUR: V3 = [-1.05, 0, 1.0], JEUNE_P: V3 = [0.64, 0, 0.0], NOUR_SCENE: V3 = [1.55, 0, 1.75];
@@ -254,7 +257,7 @@ function voisins(c: Ctx): ActeurM[] {
   return [...A, voisin(c, 0, Q(0), 0.5, true, { cible: ci }), voisin(c, 1, Q(1), -0.5, true, { cible: ci }), voisin(c, 3, [-1.42, 0, -1.15], 0.4, false, { cible: ci }), mireille(c, PM, -0.4, qm, F("normal", "haut", "sourire", [-0.5, 0.2], ["joues"]), { ouv: 0, figurant: true, etat: { fond: true } })];
 }
 /** Le casque posé sur la table (de côté, sur les cerises). */
-export const CASQUE_TABLE: M4 = tr(null, [TABLE[0] - 0.32, H_TABLE + 0.05, TABLE[2] - 0.1], [-1.36, 0, 0.0], 0.82);
+export const CASQUE_TABLE: M4 = tr(null, [TABLE[0] - 0.32, H_TABLE + 0.05, TABLE[2] - 0.5], [1.36, 0, 0.0], 0.82);
 
 const memo = new Map<number, { d: Donnees; a: ActeurM[] }>();
 export function acteurs(d: Donnees, T: number): ActeurM[] {

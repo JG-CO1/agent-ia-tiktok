@@ -14,7 +14,7 @@ export const DECOUPE = [
   ["s5p1", 4, 0], ["s5p2", 4, 6], ["s5p3", 4, 11],
   ["s6p1", 5, 0], ["s6p2", 5, 5], ["s6p3", 5, 10], ["s6p4", 5, 13],
   ["s7p1", 6, 0], ["s7p2", 6, 6],
-  ["s8p1", 7, 0], ["s8p2", 7, 4],
+  ["s8p1", 7, 0], ["s8p2", 7, 5],
   ["s9p1", 8, 0], ["s9p2", 8, 5], ["s9p3", 8, 13],
   ["s10p1", 9, 0], ["s10p2", 9, 1], ["s10p3", 9, 6], ["s10p4", 9, 14],
   ["s11p1", 10, 0], ["s11p2", 10, 14], ["s11p3", 10, 21],
@@ -78,15 +78,15 @@ export const ECH = { sacha: 0.84, mere: 1.0, petit: 0.56 } as const;
 /** La table du petit déjeuner : centre, taille (dessus à `H_TABLE`) ; la chaise où il grimpe */
 export const TABLE: V3 = [-1.05, 0, 0.3], S_TABLE: V3 = [1.7, 1.1, 0.95], H_TABLE = 1.1, CHAISE: V3 = [-0.95, 0, 1.62], H_CH = 0.5;
 export const BOL: V3 = [-0.5, H_TABLE, 0.42], TACHE: V3 = [-1.02, H_TABLE, 0.12];
-export const M1: V3 = [-1.05, 0, -0.95], S1: V3 = [0.86, 0, 0.9];
+export const M1: V3 = [-1.0, 0, -0.95], S1: V3 = [0.66, 0, 1.0];
 /** elle fait la vaisselle, dos à nous */
 export const EVIER: V3 = [-1.2, 0, -1.4], S4: V3 = [0.72, 0, 0.7], S5: V3 = [0.86, 0, 0.75];
 /** elle s'efface, tasse en main ; il s'avance */
-export const M8: V3 = [0.8, 0, -0.55], S8: V3 = [-0.8, 0, 1.75], M8B: V3 = [0.02, 0, -1.5];
+export const M8: V3 = [0.8, 0, -0.55], S8: V3 = [-0.62, 0, 1.55], M8B: V3 = [0.42, 0, -1.3];
 /** « Bouge pas ! » : lui sur la chaise, elle en face */
-export const S9: V3 = [CHAISE[0], H_CH, CHAISE[2]], M9: V3 = [0.95, 0, 1.55], M9B: V3 = [1.22, 0, 1.5];
+export const S9: V3 = [CHAISE[0], H_CH, CHAISE[2]], M9: V3 = [0.74, 0, 1.55], M9B: V3 = [1.0, 0, 1.5];
 /** devant le frigo */
-export const FRIGO: V3 = [1.85, 0, -2.36], S_FRIGO: V3 = [1.6, 3.55, 0.95], S11: V3 = [1.26, 0, -1.22], M11: V3 = [2.5, 0, -0.45], S13: V3 = [0.62, 0, 0.15], M13: V3 = [-1.0, 0, -0.95];
+export const FRIGO: V3 = [1.85, 0, -2.36], S_FRIGO: V3 = [1.6, 3.55, 0.95], S11: V3 = [2.72, 0, -1.3], M11: V3 = [0.5, 0, -0.95], S13: V3 = [0.62, 0, 0.15], M13: V3 = [-1.0, 0, -0.95];
 /** devant le téléphone tenu à bout de bras */
 export const S12: V3 = [-0.42, 0, 1.25], M12: V3 = [0.5, 0, 0.55];
 /** rue */

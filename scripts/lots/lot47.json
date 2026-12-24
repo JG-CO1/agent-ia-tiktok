@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Ce cordonnier répare",
    "rappel": "Règle n°33 de la ville demain sur la chaîne.",
-   "motsMin": 170
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "des baskets bordeaux tirent une fille dans une rue en pente, talons en avant, natte à l'horizontale",
+      "mouvement": "elle descend en glissade, bras en moulinet, une dame et son chien s'écartent",
+      "son": "semelles qui crissent à 0,0 s, feuilles mortes, aboiement",
+      "bandeau": "MES PIEDS ?!"
+     },
+     {
+      "image": "un mur de chaussures dépareillées qui battent toutes du pied en rythme",
+      "mouvement": "une seule paire s'arrête et se tourne vers nous",
+      "son": "tapotements, silence",
+      "bandeau": "ELLES T'ATTENDENT"
+     },
+     {
+      "image": "deux empreintes d'or au pied d'un arbre, et personne dedans",
+      "mouvement": "elles s'allument une par une jusqu'à la grille",
+      "son": "carillon doux",
+      "bandeau": "QUI ÉTAIT LÀ ?"
+     }
+    ],
+    "pourquoi": "l'action la plus folle est la plus simple à lire : ce sont les chaussures qui décident."
+   }
   },
   "regle-vu": {
    "n": "116",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit",
    "rappel": "Règle n°33 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 170,
-   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°33."
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°33.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon mange ses céréales, un œil énorme à dix centimètres de son nez",
+      "mouvement": "la cuillère se fige en l'air ; il se décale à gauche, l'œil aussi ; à droite, l'œil aussi",
+      "son": "« plop » d'apparition à 0,0 s, cuillère, lait qui goutte",
+      "bandeau": "IL CLIGNE PAS"
+     },
+     {
+      "image": "un bus entier rempli d'yeux flottants, un seul passager debout",
+      "mouvement": "tous les yeux suivent sa main quand il touche son téléphone",
+      "son": "vibration, glissement",
+      "bandeau": "TOUS POUR LUI"
+     },
+     {
+      "image": "un message sans réponse gonfle dans le téléphone jusqu'à soulever l'écran",
+      "mouvement": "l'écran se déforme et quelque chose cligne derrière",
+      "son": "vibration grave",
+      "bandeau": "ÇA POUSSE"
+     }
+    ],
+    "pourquoi": "le jeu de l'œil qui le suit est drôle et gênant, et il fait bouger toute l'image dès la première demi-seconde."
+   }
   },
   "humour-maman-trouve": {
    "n": "117",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Dans ma ville,",
    "rappel": "",
-   "motsMin": 170
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon casqué descend en rappel une falaise… de t-shirts",
+      "mouvement": "la corde file, un pull géant lui tombe dessus, la caméra plonge avec lui",
+      "son": "corde qui file à 0,0 s, avalanche de tissu",
+      "bandeau": "ALLÔ, MAMAN ?"
+     },
+     {
+      "image": "un camp de base éclairé à la lampe torche entre deux piles de jeans",
+      "mouvement": "un vieux monsieur sort de derrière une écharpe",
+      "son": "vent, sac à dos",
+      "bandeau": "IL CHERCHE DEPUIS LE CP"
+     },
+     {
+      "image": "une mère tend un doigt, et le pull est juste devant",
+      "mouvement": "tout le canyon se range d'un claquement",
+      "son": "« pop »",
+      "bandeau": "ET LÀ ?"
+     }
+    ],
+    "pourquoi": "l'expédition de montagne dans une armoire se comprend sans le son, et tout le monde a vécu la chute."
+   }
   }
  }
 }

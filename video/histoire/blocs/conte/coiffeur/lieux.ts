@@ -3,7 +3,7 @@ import { PI, alea, tr, type V3 } from "../fleurs/poses";
 import { arbre, bx, cadre, canape, chaise, commode, cy, fenetre, fondre, lampadaire, lampadaireSalon, liste, maison, mur, nuance, pileLivres, plante, porte, pq, repere, sol, sp, suspension, tapis, tasse, touffes, tube, type ListeO } from "./outils";
 import { CHAISE, ESC, FAUT, FAUT_F, FAUT_M, H_CH, H_ESC, H_PIED, H_SIEGE, H_TABLE, LAMPE, MUR_F, MUR_M, PATERE, TABLE, TAB_M, VITRE_Z } from "./histoire";
 import { ORANGE, ROUGE, chat, fauteuil, nappe } from "./objets";
-import { texEnseigne, texHaloChaud, texMiroir, texNuit, texPapier, texPetit, texPhoto, texTarif } from "./toile";
+import { texEnseigne, texHaloChaud, texMiroir, texNuit, texPapier, texPetit, texPhoto, texTarif, texVitre } from "./toile";
 
 const CREME = "#F6D58C", SARCELLE = "#2B8580", BLANC = "#F6EEDC";
 const damier = (L: ListeO, x0: number, z0: number, nx: number, nz: number, a: number, c: string, y = 0): void => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if ((i + j) % 2) bx(L, [x0 + (i + 0.5) * a, y + 0.008, z0 + (j + 0.5) * a], [a, 0.016, a], c, "carrelage", undefined, null, undefined, false); };
@@ -28,9 +28,9 @@ function salon(gris: boolean): ListeO {
   sol(L, 0, 2, 9.6, 11.3, "#F4EEE2", "carrelage"); damier(L, -4.8, Z + 0.1, 12, 12, 0.8, "#2B6E6A");
   mur(L, [-5, Z], [4.2, Z], 7.4, { c: CREME, k: "platre", plinthe: BLANC, cadre: "#F6EEDC", soubassement: { h: 0.55, c: SARCELLE, k: "bois" }, ouv: [{ d: 1.3, l: 4.5, h: 2.65, y: 0.55 }, { d: 6.1, l: 1.5, h: 3.3 }] });
   for (const x of [-4.8, 4.2]) mur(L, x < 0 ? [x, 7] : [x, Z], x < 0 ? [x, Z] : [x, 7], 7.4, { c: nuance(CREME, 0.95), k: "platre", plinthe: BLANC, soubassement: { h: 1.0, c: SARCELLE, k: "bois" } });
-  bx(L, [-1.45, 1.87, Z], [4.4, 2.6, 0.03], "#CFE8EE", "verre", undefined, null, undefined, "vitre"); bx(L, [-1.05, 1.87, Z], [0.09, 2.6, 0.12], BLANC, "bois", undefined, null, undefined, false); bx(L, [-1.45, 0.58, Z + 0.36], [4.5, 0.08, 0.5], "#C88A4A", "bois", undefined, null, undefined, "appui");
+  L.p.push({ m: tr(null, [-1.45, 1.87, Z], undefined, [4.4, 2.6, 1]), tex: texVitre(), alpha: true, opac: 1, brut: 0.9 }); bx(L, [-1.05, 1.87, Z], [0.09, 2.6, 0.12], BLANC, "bois", undefined, null, undefined, false); bx(L, [-1.45, 0.58, Z + 0.36], [4.5, 0.08, 0.5], "#C88A4A", "bois", undefined, null, undefined, "appui");
   // plantes et guirlande d'ampoules au-dessus de la vitrine
-  plante(L, [-3.45, 0.62, Z + 0.36], 0.9, 0, "#E8564A", 1); plante(L, [0.42, 0.62, Z + 0.36], 0.8, 0, "#3AA8D8", 4); for (let i = 0; i < 13; i++) sp(L, [-3.6 + i * 0.36, 3.42 - 0.1 * Math.sin((i * PI) / 3), Z + 0.24], [0.11, 0.11, 0.11], "#FFE4A4", "lum", undefined, null, 1.5);
+  plante(L, [-3.72, 0.62, Z + 0.36], 0.8, 0, "#E8564A", 1); plante(L, [0.42, 0.62, Z + 0.36], 0.8, 0, "#3AA8D8", 4); for (let i = 0; i < 13; i++) sp(L, [-3.6 + i * 0.36, 3.42 - 0.1 * Math.sin((i * PI) / 3), Z + 0.24], [0.11, 0.11, 0.11], "#FFE4A4", "lum", undefined, null, 1.5);
   pq(L, [-1.45, 4.06, Z + 0.2], [3.5, 0.75], texPetit(["LA COUPE : 1 SOURIRE"], "#24433E", "#FFD85A", 0.214), { rug: 0.8 }); bx(L, [-1.45, 4.06, Z + 0.17], [3.62, 0.87, 0.05], "#C88A4A", "bois", undefined, null, undefined, false); pq(L, [3.3, 2.4, Z + 0.2], [1.1, 1.38], texTarif(), { rug: 0.9 });
   suspension(L, [-3.0, 3.9, -1.4], 7.4, "#E8564A", 0.8); suspension(L, [1.5, 3.9, -1.2], 7.4, "#E8564A", 0.8); fauteuil(L, repere(FAUT, 0), H_PIED, H_SIEGE); fauteuil(L, repere([-3.9, 0, -0.7], 0.5), H_PIED, H_SIEGE); marchepied(L, [FAUT[0], 0, -0.96]);
   // dehors
@@ -51,7 +51,7 @@ function feuilles(): ListeO {
 function facade(): ListeO {
   const L = liste(), F = "#1E7F7B";
   sol(L, 0, 2.2, 16, 4.4, "#D8CBB4", "pave", 0, 0.3); for (let i = 0; i < 7; i++) bx(L, [-6 + i * 2, -0.018, 2.2], [0.06, 0.06, 4.3], "#B8A88C", "pave", undefined, null, undefined, false); sol(L, 0, 7.4, 16, 6, "#7E8492", "pave", -0.12, 0.2);
-  mur(L, [-6, 0], [6, 0], 5.4, { c: F, k: "bois", plinthe: "#145854", cadre: "#F6D27A", corniche: "#F6D27A", ouv: [{ d: 3.55, l: 4.5, h: 2.6, y: 0.5 }, { d: 8.5, l: 1.5, h: 3.2 }] }); bx(L, [-0.2, 1.8, 0], [4.4, 2.5, 0.03], "#CFE8EE", "verre", undefined, null, undefined, "vitre"); porte(L, [2.52, 0, 0], 0, 0, { l: 1.46, h: 3.16, c: "#B81E3C", vitre: true });
+  mur(L, [-6, 0], [6, 0], 5.4, { c: F, k: "bois", plinthe: "#145854", cadre: "#F6D27A", corniche: "#F6D27A", ouv: [{ d: 3.55, l: 4.5, h: 2.6, y: 0.5 }, { d: 8.5, l: 1.5, h: 3.2 }] }); L.p.push({ m: tr(null, [-0.2, 1.8, 0], undefined, [4.4, 2.5, 1]), tex: texVitre(), alpha: true, opac: 1, brut: 0.9 }); porte(L, [2.52, 0, 0], 0, 0, { l: 1.46, h: 3.16, c: "#B81E3C", vitre: true });
   bx(L, [-0.1, 3.86, 0.2], [4.6, 1.24, 0.1], "#F6D27A", "metal", undefined, null, undefined, false); pq(L, [-0.1, 3.86, 0.27], [4.45, 1.16], texEnseigne(), { rug: 0.5 }); for (const s of [-1, 1]) { bx(L, [-0.1 + s * 1.5, 4.66, 0.4], [0.08, 0.08, 0.5], "#2A2A32", "metal", undefined, null, undefined, false); cy(L, [-0.1 + s * 1.5, 4.6, 0.62], [0.34, 0.2, 0.34], "#2A2A32", "metal", undefined, null, undefined, false); }
   plante(L, [-2.75, 0, 0.55], 1.1, 0, "#E8564A", 2); plante(L, [2.05, 0, 0.55], 1.0, 0, "#F2B830", 5); pq(L, [-3.05, 2.2, 0.17], [0.92, 1.15], texTarif(), { rug: 0.9 }); for (const x of [-7.2, 7.2]) maison(L, tr(null, [x + Math.sign(x) * 1.4, 0, 0]), { l: 5, h: 5.4, p: 4, c: x < 0 ? "#F0B8A0" : "#F6DE9A", toit: "#B8483A", volets: "#4A6A9A", porte: "#7E48C4" });
   sol(L, 0, -2.75, 9, 5.2, "#F4EEE2", "carrelage", 0.004); damier(L, -4.4, MUR_F, 11, 6, 0.8, "#2B6E6A", 0.004); murMiroirs(L, MUR_F, 0.35); fauteuil(L, repere(FAUT_F, 0), H_PIED, H_SIEGE); marchepied(L, [FAUT_F[0], 0, FAUT_F[2] - 0.96]); suspension(L, [-1.4, 3.7, -2.6], 7.4, "#E8564A", 0.8); suspension(L, [2.1, 3.7, -2.6], 7.4, "#E8564A", 0.8); bx(L, [0, 4.95, -2.7], [9, 0.1, 5.2], BLANC, "platre", undefined, null, undefined, false); return L;
