@@ -152,6 +152,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) 
     if (miniature.cam) etat.cam = miniature.cam; // sans `cam` : on garde la caméra du plan à l'instant t
     if (miniature.brouillard) etat.brouillard = miniature.brouillard;
     etat.fx = { vignette: miniature.vignette ?? 0 };
+    (etat as { texte?: number }).texte = 0; // jamais le bandeau d'ouverture : le texte des miniatures est posé ensuite (scripts/miniatures/)
   }
   const ciel = miniature?.ciel ?? mes.ciel(etat);
 

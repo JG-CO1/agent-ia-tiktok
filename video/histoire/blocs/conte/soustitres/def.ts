@@ -7,7 +7,7 @@ import type { ActeurM } from "../atelier/persos";
 import { texHalo, texture } from "../atelier/toile";
 import { PIGEONS, envol, oiseau, vie } from "../atelier/oiseaux";
 import { ASSIS, avec, chat, monde, souffleC, versC, type PoseC, type VieC } from "../cravate/chat";
-import { acteurs, bosse, decale, tours, voitureA } from "./acteurs";
+import { E_V, acteurs, bosse, decale, tours, voitureA } from "./acteurs";
 import { E, ECH, E_CHAT, H, H_TRONE, MOMO0, S9, TRONE, barreDe, deroule, lieuDe, ouvre, scene, type Donnees } from "./histoire";
 import { barre, barreGeante, bn, couronne, enseigne, m3, poussiereCourse, ressort, so, sousTitre, spirale, voiture, type Cam, type SqP } from "./objets";
 import { PANNEAU_BUS, decor, lumiere, mobile } from "./lieux";
@@ -48,7 +48,7 @@ function barres(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   for (const a of A) {
     if (sansBarre(d, T, a) || (a.figurant && Math.hypot(a.p[0] - cam.pos[0], a.p[2] - cam.pos[2]) < 1.8)) continue;
     const w = barreDe(d, T, a.id), p = H.seg(d, T), fin = a.id === "sacha" && T >= e.boucle ? 1 : ouvre(w, T), conduit = a.id === "passager" || a.id === "soeur";
-    const o = a.id === "sacha" ? { haut: decale(d, T), avant: p === "s13p2" ? 0.2 : undefined } : a.id === "prof" && p === "s4p3" ? { vers: 0.5 } : conduit ? { avant: 1.28, haut: 0.12, vers: 0.6, cote: a.id === "passager" ? -0.12 : 0.62 } : {};
+    const o = a.id === "sacha" ? { haut: decale(d, T), avant: p === "s13p2" ? 0.2 : undefined } : a.id === "prof" && p === "s4p3" ? { vers: 0.5 } : conduit ? { avant: 1.28, haut: 0.12, vers: 0.6, cote: a.id === "passager" ? -0.12 : 0.34 } : {};
     sousTitre(L, a.sq.tete, a.ech, w ? (a.id === "passager" ? { ...w, cap: 0.2 } : w) : null, a.id === "sacha" && scene(p) === "s1" ? 1 : fin, T, cam, { ...o, g: a.id.length * 1.7 });
   }
   // une seule barre pour deux : ils se serrent la main, aucun ne sait comment l'autre s'appelle
@@ -93,7 +93,7 @@ function laRue(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   if (s !== "s8" && s !== "s2") PG.forEach(([q, r], i) => { const t0 = e.eff + 0.06 + 0.05 * i; if (T < t0 || s === "s9") oiseau(L, tr(null, [q[0] + 0.12 * Math.sin(T * 0.8 + i), 0, q[2]], [0, r + 0.5 * Math.sin(T * 0.6 + i), 0], 0.62), PIGEONS[i % PIGEONS.length], vie(T, i * 3, {}, 0.9)); else if (T < t0 + 2.2 && fuite) envol(L, T, t0, q, PIGEONS[i % PIGEONS.length], { cap: PI + (q[0] > 0 ? -0.9 : 0.9) + 0.2 * (i - 2), ry0: r, g: i + 3, v: 0.85 }); });
   if (s === "s2" || s === "s12") [0, 1, 2].forEach((i) => oiseau(L, tr(null, [[-3.4, 0, -5.2], [3.2, 0, -6.0], [-3.0, 0, -1.6]][i] as V3, [0, i * 1.7, 0], 0.62), PIGEONS[i], vie(T, i * 5, {}, 0.8)));
   // la sœur au volant
-  if (s === "s8" || p === "s10p3" || p === "s11p1" || p === "s11p2") { const v = voitureA(d, T), f = p === "s10p3" ? k01(T, e.eff + 0.1, e.eff + 0.2) : 0; voiture(L, tr(null, v.p, [0, v.ry, 0]), "#E8283A", v.s, v.pique, f); if (p === "s10p3" && T > e.eff + 0.12) for (const q of [-1, 1]) for (let i = 0; i < 8; i++) { const u = T - e.eff - 0.14 - 0.035 * i; if (u < 0) continue; const r = (0.16 + 0.4 * k01(u, 0, 0.5)) * Math.exp(-u / 0.8); so(L, [v.p[0] + q * 0.92 + 0.3 * (alea(i * 3) - 0.5), 0.14 + 0.5 * u, v.p[2] - 1.2 - 0.16 * i], [r, r * 0.8, r], "#F4F0EA", "laine"); } }
+  if (s === "s8" || p === "s10p3" || p === "s11p1" || p === "s11p2") { const v = voitureA(d, T), f = p === "s10p3" ? k01(T, e.eff + 0.1, e.eff + 0.2) : 0; voiture(L, tr(null, v.p, [0, v.ry, 0], E_V), "#E8283A", v.s, v.pique, f); if (p === "s10p3" && T > e.eff + 0.12) for (const q of [-1, 1]) for (let i = 0; i < 8; i++) { const u = T - e.eff - 0.14 - 0.035 * i; if (u < 0) continue; const r = (0.16 + 0.4 * k01(u, 0, 0.5)) * Math.exp(-u / 0.8); so(L, [v.p[0] + q * 0.92 + 0.3 * (alea(i * 3) - 0.5), 0.14 + 0.5 * u, v.p[2] - 1.2 - 0.16 * i], [r, r * 0.8, r], "#F4F0EA", "laine"); } }
   // paillettes de soleil d'hiver autour de Lise
   if (s === "s9" || s === "s12") poussiere(L, T * 0.45, { c: [0.3, 1.9, 0.6], s: [4.2, 3.0, 3.0] }, 46, "#FFE28A", 1.35);
   if (!sac) return;

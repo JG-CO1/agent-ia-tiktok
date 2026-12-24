@@ -9,8 +9,8 @@ import { f, horloge, t, type Donnees } from "../atelier/temps";
 
 export const DECOUPE = [
   ["face", 0, 0], ["museau", 0, 4], ["arret", 1, 0], ["douze", 1, 7],
-  ["pere", 2, 0], ["leve", 2, 8], ["rentre", 2, 13],
-  ["gare", 3, 0], ["mains", 3, 7],
+  ["pere", 2, 0], ["leve", 2, 8],
+  ["gare", 3, 0], ["mains", 3, 7], ["repart", 3, 12],
   ["potes", 4, 0], ["rire", 4, 6], ["crie", 4, 11], ["honte", 4, 20],
   ["lendemain", 5, 0], ["passe", 5, 5], ["couru", 6, 1], ["chaussettes", 6, 3], ["effet", 6, 8],
   ["monte", 7, 0], ["dame", 7, 2], ["cestoi", 7, 13], ["gars", 8, 0], ["maths", 8, 10],
@@ -34,7 +34,7 @@ const calc = (d: Donnees) => {
   const c = (n: Plan) => H.bornes(d, n)[0];
   return {
     c, fin: d.fin,
-    essuie: c("museau") + 0.3, dort: t(d, 2, 11), part: t(d, 2, 15), phares: t(d, 3, 4) - 0.35, main: t(d, 3, 7) + 0.25, coucou: t(d, 3, 11), repart: t(d, 3, 14) - 0.3,
+    essuie: c("museau") + 0.3, dort: t(d, 2, 11), part: t(d, 2, 15), phares: t(d, 3, 4) - 0.35, main: t(d, 3, 7) + 0.25, coucou: t(d, 3, 11),
     arrive: c("potes") + 0.55, tete: t(d, 4, 3), cri: t(d, 4, 16), cri2: t(d, 4, 20), baisse: t(d, 4, 23) + 0.1,
     loin: t(d, 5, 4) - 0.1, ralenti: t(d, 5, 8), accel: t(d, 5, 9) - 0.05, passe: t(d, 5, 12), noir: f(d, 5, 12) + 0.25,
     detale: c("couru") - 0.5, bond: c("couru") + 0.42, vague: c("effet") + 0.12, ouvre: c("monte") + 0.02,
@@ -49,10 +49,10 @@ export const E = (d: Donnees) => { let e = mem.get(d); if (!e) mem.set(d, (e = c
 // ------------------------------------------------------------------ Où se passe quoi
 /** « bus » : la voiture entière ; « busD » : sans son flanc droit ; « busA » : sans son nez (parois retirées derrière la caméra, jamais visibles). */
 export type Lieu = "chambre" | "coupe" | "route" | "bus" | "busD" | "busA" | "busT";
-const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", rentre: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busA", gars: "busA", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busA", ligne: "bus" };
+const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busA", gars: "busA", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busA", ligne: "bus" };
 export const lieu = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)] ?? "chambre";
 /** Plans tournés dans la chambre (la caméra est dedans). */
-export const DEDANS: Plan[] = ["face", "museau", "gare", "mains", "potes", "rire", "honte", "lendemain", "passe", "encore", "tous", "question"];
+export const DEDANS: Plan[] = ["face", "museau", "gare", "mains", "repart", "potes", "rire", "honte", "lendemain", "passe", "encore", "tous", "question"];
 /** Miniatures : un temps hors du film garde la pose du plan qu'on lui donne. */
 export const horsGrille = (T: number) => T >= 200;
 
@@ -68,7 +68,8 @@ export function bus(d: Donnees, T: number): EtatBus {
   if (pl === "face") { const k = vif((T + 0.1) / 0.62); z = mel(4.6, NEZ, k); pit = -0.02 * (1 - k) + tangue(0.46); buee = 0.85; ess = 0.5 + 0.5 * Math.sin(T * 5); v = 1 - k; }
   else if (pl === "museau" || pl === "arret" || pl === "douze") { buee = 0.85; trou = k01(T, e.essuie, e.essuie + 0.45); ess = 0.5 + 0.5 * Math.sin(T * 4.2); pit = pl === "museau" ? tangue(c + 0.1, 0.012) : 0; }
   else if (pl === "gare") { const k = vif((T - e.phares + 0.55) / 1.75); z = mel(46, NEZ, k); vis = T > e.phares - 0.5; pit = tangue(e.phares + 0.75, 0.016); v = 1 - k; }
-  else if (pl === "mains") { const w = Math.max(0, T - e.repart); z = NEZ + 5.4 * w * w; v = w > 0 ? -1 : 0; pit = 0.01 * borne(w * 4); ess = w > 0 ? 0.5 : 0.5 + 0.5 * Math.sin((T - c) * 7.5); }
+  else if (pl === "mains") ess = 0.5 + 0.5 * Math.sin((T - c) * 7.5);
+  else if (pl === "repart") { const w = u + 0.28; z = NEZ + 4.6 * w * w; v = -1; pit = 0.01; ess = 0.5 + 0.5 * Math.sin(u * 7.5); }
   else if (pl === "potes") { const k = vif((T - e.arrive + 0.3) / 0.9); z = mel(24, NEZ, k); vis = T > e.arrive - 0.3; }
   else if (pl === "rire") ess = 0.5 + 0.5 * Math.sin((T - c) * 8);
   else if (pl === "lendemain" || pl === "passe" || pl === "couru") {

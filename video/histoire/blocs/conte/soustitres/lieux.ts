@@ -30,7 +30,7 @@ function sdb(): ListeO {
   fenetre(L, [1.55, 2.95, -1.82], 0, 1.1, 1.2, { c: "#FFF4E0", dehors: "#BFE6FF", lum: 1.05 });
   for (let i = 0; i < 6; i++) bn(L, [1.62, 0.55 + i * 0.24, -1.72], [1.0, 0.07, 0.07], "#FFFFFF", "metal"); bn(L, [1.5, 1.2, -1.62], [0.62, 0.95, 0.09], "#7A3ABE", "tissu"); bn(L, [1.5, 0.95, -1.56], [0.64, 0.09, 0.03], "#FFD42A", "tissu");
   cn(L, [2.0, 0.6, 0.1], [0.62, 0.1, 0.62], "#C8854A", "bois"); for (let i = 0; i < 3; i++) cn(L, [2.0 + 0.2 * Math.sin(i * 2.1), 0.28, 0.1 + 0.2 * Math.cos(i * 2.1)], [0.07, 0.56, 0.07], "#A8663A", "bois"); for (let i = 0; i < 3; i++) bn(L, [2.0, 0.71 + i * 0.13, 0.1], [0.46, 0.12, 0.4], ["#FF6A4A", "#FFFFFF", "#FFC23A"][i], "tissu");
-  affiche(L, [-0.15, 3.86, -1.86], 0, [1.5, 0.72], texPanneau({ lignes: ["SOURIS !"], fond: "#FFF27A", encre: "#C8283A", bord: "#C8283A", ratio: 0.48, neuf: true }), -0.04);
+  affiche(L, [-1.22, 3.12, -1.82], 0, [1.15, 0.55], texPanneau({ lignes: ["SOURIS !"], fond: "#FFF27A", encre: "#C8283A", bord: "#C8283A", ratio: 0.48, neuf: true }), -0.04);
   for (let i = 0; i < 5; i++) cn(L, [-2.2 + i * 0.24, 2.42 - 0.02 * (i % 2), -1.7], [0.14, 0.4 - 0.05 * (i % 3), 0.14], ["#FF6A8A", "#2E7AE8", "#FFC81E", "#12B098", "#FFFFFF"][i], "lisse"); bn(L, [-1.72, 2.18, -1.72], [1.3, 0.06, 0.28], "#FFF4E0", "bois");
   suspensionPlafond(L, [0, 4.55, 1.2]); return L;
 }

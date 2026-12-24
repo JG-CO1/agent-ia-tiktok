@@ -150,13 +150,15 @@ function s8(c: Ctx): ActeurM[] {
 }
 // ---- la sœur qui conduit
 /** la voiture : [z, vitesse, freinage 0..1] ; elle avance derrière lui, puis freine d'un coup sous la barre géante */
+/** échelle de la décapotable : deux adultes côte à côte */
+export const E_V = 1.24;
 export function voitureA(d: Donnees, T: number): { p: V3; ry: number; s: number; pique: number } {
   const e = E(d), a = e.c("s8p2"), p = H.seg(d, T);
   if (p.startsWith("s8")) { const u = T - a, z = -6.7 + 1.15 * u, x = 2.0 + 0.2 * h(T, 3.6); return { p: [x, 0, z], ry: 0.13 * Math.cos(T * 3.6), s: z / 0.38, pique: 0.012 * h(T, 11) }; }
   const f0 = e.eff + 0.12, f1 = e.eff + 0.55, u = T < f0 ? T - f0 : T < f1 ? ((T - f0) - (T - f0) ** 2 / (2 * (f1 - f0))) : (f1 - f0) / 2, z = -6.9 + 6 * Math.max(-0.5, u); return { p: [2.75, 0, z], ry: -0.1 * k01(T, f0, f1), s: z / 0.38, pique: 0.075 * fen(T, f0, f0 + 0.14, f1, f1 + 0.22) };
 }
 function conducteurs(c: Ctx): ActeurM[] {
-  const { d, T, e } = c, v = voitureA(d, T), haut = c.p.startsWith("s10") || c.p.startsWith("s11"), M = tr(null, v.p, [0, v.ry, 0]), k = haut ? k01(T, e.eff + 0.15, e.eff + 0.4) : 0;
+  const { d, T, e } = c, v = voitureA(d, T), haut = c.p.startsWith("s10") || c.p.startsWith("s11"), M = tr(null, v.p, [0, v.ry, 0], E_V), k = haut ? k01(T, e.eff + 0.15, e.eff + 0.4) : 0;
   return [["soeur", 0], ["passager", 1]].map(([id0, i0]) => { const id = id0 as string, i = i0 as number, q = pt(M, SIEGE_V[i]), po = assisSur(T, 0.52, EC[id], i); po.bg = i ? [-1.35 + 0.05 * h(T, 19), -0.42, -0.5] : [-1.3 + 0.2 * h(T, 3.6), -0.3, -0.55]; po.bd = i ? [-1.35 - 0.05 * h(T, 19), -0.1, -0.5] : [-1.3 - 0.2 * h(T, 3.6), -0.42, -0.55]; po.tete = [i ? 0.35 * h(T, 5) * (1 - k) : 0.1, mel(i ? 0.02 : -0.02, -0.5, k), i ? 0.04 * h(T, 21) : 0.1 * h(T, 3.6)]; return gens(c, id, q, v.ry, po, i ? F("grand", "inquiet", k > 0.5 ? "o" : "force", [0, 0], ["sueur"]) : k > 0.5 ? F("grand", "haut", "o") : F("joie", "haut", "rire"), { figurant: true, posture: "assis", etat: { glisse: true, enLair: true, touche: ["soeur", "passager"] } }); });
 }
 // ------------------------------------------------------------------ Scènes 9 à 12 : Lise

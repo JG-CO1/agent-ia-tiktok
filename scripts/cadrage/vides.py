@@ -26,7 +26,7 @@ for i in range(0, len(T), N):
         if r.returncode == 0: break
         time.sleep(20)
     else: sys.exit("croquis impossible après six essais")
-    im = Image.open(f); w = im.width / min(C, len(lot)); h = im.height / -(-len(lot) // C)
+    im = Image.open(f); w = im.width / (C if im.width > 0.95 * C * W else min(C, len(lot))); h = im.height / -(-len(lot) // C)
     for k, (p, t) in enumerate(lot):
         x, y = (k % C) * w, (k // C) * h; u, b = uni(im.crop((int(x) + 3, int(y) + 3, int(x + w) - 3, int(y + h) - 3)))
         if suspect(u, b): mal += 1; print(f"{ID} {p} à {t} s : image presque vide (teinte {u:.0%}, bords {b:.1%})")
