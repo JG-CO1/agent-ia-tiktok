@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Dans cet ascenseur",
    "rappel": "Règle n°31 de la ville demain sur la chaîne.",
-   "motsMin": 175
+   "motsMin": 175,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un petit garçon perdu dans un immense costume bleu, cravate jusqu'aux genoux, en larmes dans une cabine dorée, bouton 10 allumé",
+      "mouvement": "les manches glissent, la larme tombe, les portes s'ouvrent sur sa fille plus grande que lui",
+      "son": "« ding » d'ascenseur à 0,0 s",
+      "bandeau": "C'EST SON COSTUME ?!"
+     },
+     {
+      "image": "un tableau de boutons d'ascenseur qui monte jusqu'à 99",
+      "mouvement": "un doigt ridé hésite devant le 7",
+      "son": "cliquetis",
+      "bandeau": "QUEL ÂGE ?"
+     },
+     {
+      "image": "un vieux monsieur entre, un bébé en grenouillère géante ressort",
+      "mouvement": "les portes se referment et se rouvrent",
+      "son": "ding, ding",
+      "bandeau": "IL EST MONTÉ OÙ ?"
+     }
+    ],
+    "pourquoi": "on comprend sans un mot que l'enfant est l'adulte ; le bouton 10 donne l'indice, pas la réponse."
+   }
   },
   "regle-dessin": {
    "n": "110",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit de",
    "rappel": "Règle n°31 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 185,
-   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°31."
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°31.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "au bout d'un couloir de nuit, plat et lumineux, un bonhomme en crayon à trois bras fait coucou",
+      "mouvement": "il s'avance en papier qui se plie, Noah recule d'un pas",
+      "son": "craie sur du papier à 0,0 s, pas de papier",
+      "bandeau": "IL A TROIS BRAS"
+     },
+     {
+      "image": "une poubelle qui tremble, une main dessinée au feutre en sort",
+      "mouvement": "le couvercle saute",
+      "son": "couvercle",
+      "bandeau": "ÇA BOUGE"
+     },
+     {
+      "image": "un mur où les traits de crayon se dessinent tout seuls",
+      "mouvement": "ils écrivent un prénom",
+      "son": "crayon rapide",
+      "bandeau": "QUI DESSINE ?"
+     }
+    ],
+    "pourquoi": "la première est à la fois inquiétante et tendre, ce qui est exactement le ton de l'histoire."
+   }
   },
   "humour-passer": {
    "n": "111",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "J'ai un bouton",
    "rappel": "",
-   "motsMin": 170
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une tante en plein récit, bras en croix, et à côté de sa tête un énorme bouton « PASSER ▸ »",
+      "mouvement": "le bouton clignote et rebondit, le doigt de Rayan s'approche",
+      "son": "« ding » de publicité à 0,0 s, compte à rebours",
+      "bandeau": "J'APPUIE ?!"
+     },
+     {
+      "image": "un prof coupé au milieu d'une phrase, la classe déjà dehors",
+      "mouvement": "saut d'image, la salle est vide",
+      "son": "zip",
+      "bandeau": "COURS PASSÉ"
+     },
+     {
+      "image": "un tapis rouge de souvenirs qui défile en accéléré sous un garçon affolé",
+      "mouvement": "il court à contresens",
+      "son": "accéléré",
+      "bandeau": "PAS CELUI-LÀ !"
+     }
+    ],
+    "pourquoi": "tout le monde connaît ce bouton ; le voir à côté d'une vraie personne suffit à faire sourire et à donner envie d'appuyer."
+   }
   }
  }
 }

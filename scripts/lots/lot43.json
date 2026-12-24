@@ -2,8 +2,105 @@
  "lot": 43,
  "regle": 28,
  "videos": {
-  "coiffeur-papi": {"n": "103", "dossier": "video_A_coiffeur", "fichier": "VIDEO_A_COIFFEUR_PAPI.mp4", "lettre": "A", "debutTitre": "Mon grand-père va chez le coiffeur", "rappel": "Règle n°29 de la ville demain sur la chaîne.", "motsMin": 190},
-  "regle-floue": {"n": "104", "dossier": "video_B_regle_28", "fichier": "VIDEO_B_REGLE_28.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°29 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°29."},
-  "humour-negocie": {"n": "105", "dossier": "video_C_negocie", "fichier": "VIDEO_C_NEGOCIE.mp4", "lettre": "C", "debutTitre": "Dans ma ville, on négocie TOUT", "rappel": "", "motsMin": 150}
+  "coiffeur-papi": {
+   "n": "103",
+   "dossier": "video_A_coiffeur",
+   "fichier": "VIDEO_A_COIFFEUR_PAPI.mp4",
+   "lettre": "A",
+   "debutTitre": "Mon grand-père va chez le coiffeur",
+   "rappel": "Règle n°29 de la ville demain sur la chaîne.",
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un papi chauve, très sérieux sous une grande cape blanche, et des ciseaux dorés qui coupent… rien au-dessus de son crâne",
+      "mouvement": "les lames claquent dans le vide, la caméra tourne autour du crâne qui brille",
+      "son": "clac de ciseaux à 0,0 s, puis deux autres",
+      "bandeau": "IL COUPE QUOI ?!"
+     },
+     {
+      "image": "un petit tas de rien balayé très sérieusement sur un damier",
+      "mouvement": "le balai passe, la coiffeuse souffle sur sa lame",
+      "son": "balai, souffle",
+      "bandeau": "Y'A RIEN"
+     },
+     {
+      "image": "une ado, nez et mains collés à la vitrine, buée en rond",
+      "mouvement": "la buée grandit, elle s'essuie un carreau",
+      "son": "souffle sur la vitre",
+      "bandeau": "ELLE ESPIONNE QUI ?"
+     }
+    ],
+    "pourquoi": "la première est drôle et bizarre sans aucun son ; la question (pourquoi il y va ?) porte toute l'histoire."
+   }
+  },
+  "regle-floue": {
+   "n": "104",
+   "dossier": "video_B_regle_28",
+   "fichier": "VIDEO_B_REGLE_28.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°29 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 185,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°29.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une cuisine parfaitement nette, et une mère entièrement floue qui verse le café à côté du bol",
+      "mouvement": "le café coule sur la table, Sacha se retourne, tartine en l'air",
+      "son": "café qui coule à 0,0 s, tartine qui tombe",
+      "bandeau": "T'AS VU SON VISAGE ?"
+     },
+     {
+      "image": "un mur de photos où une seule personne est floue partout",
+      "mouvement": "la caméra passe d'un cadre à l'autre, de plus en plus vite",
+      "son": "déclencheurs d'appareil photo",
+      "bandeau": "TOUJOURS LA MÊME"
+     },
+     {
+      "image": "deux chaussons à carreaux bien nets qui marchent sous une silhouette effacée",
+      "mouvement": "ils traversent le palier et s'arrêtent",
+      "son": "pas feutrés",
+      "bandeau": "Y'A QUELQU'UN ?"
+     }
+    ],
+    "pourquoi": "le contraste entre le décor net et la mère floue se voit en une image ; on cherche d'abord si c'est la vidéo qui bugue."
+   }
+  },
+  "humour-negocie": {
+   "n": "105",
+   "dossier": "video_C_negocie",
+   "fichier": "VIDEO_C_NEGOCIE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, on négocie TOUT",
+   "rappel": "",
+   "motsMin": 150,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un marchand déjà à l'horizontale qui tombe dans sa pyramide de pommes rouges, un garçon lui tend une pièce",
+      "mouvement": "la pyramide explose, les pommes roulent vers nous, toute la foule porte les mains à sa tête",
+      "son": "avalanche de pommes à 0,0 s, cri de la foule",
+      "bandeau": "POUR UN EURO ?!"
+     },
+     {
+      "image": "deux grands-mères négocient un bonjour comme un tapis",
+      "mouvement": "elles se tapent dans la main, la foule applaudit",
+      "son": "claque de mains",
+      "bandeau": "BONJOUR : 2 €"
+     },
+     {
+      "image": "un chat repart avec un poisson après avoir levé la patte",
+      "mouvement": "le marchand calcule, soupire et signe",
+      "son": "calculette",
+      "bandeau": "MÊME LE CHAT"
+     }
+    ],
+    "pourquoi": "la première commence au milieu de la catastrophe, et la cause est absurde : il a payé le prix."
+   }
+  }
  }
 }

@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "La radio",
    "rappel": "Règle n°30 de la ville demain sur la chaîne.",
-   "motsMin": 175
+   "motsMin": 175,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une vieille radio allumée dans le noir crache une bande de papier lumineuse : « TU M'MANQUES »",
+      "mouvement": "la bande jaillit du haut-parleur et vient flotter sous le nez d'Ilyes",
+      "son": "grésillement coupé net à 0,0 s, papier qui se déroule",
+      "bandeau": "QUI A ÉCOUTÉ ?!"
+     },
+     {
+      "image": "une cuisine remplie de bandes de papier qui bougent toutes seules",
+      "mouvement": "une bande se colle sur la bouche du garçon",
+      "son": "froissements",
+      "bandeau": "TOUT CE QU'IL A TU"
+     },
+     {
+      "image": "un doigt sur « supprimer », et la radio qui s'allume derrière",
+      "mouvement": "le bouton rouge s'enfonce, l'aiguille tourne seule",
+      "son": "bip, souffle radio",
+      "bandeau": "TROP TARD"
+     }
+    ],
+    "pourquoi": "le message effacé sort d'un objet qui ne devrait pas le connaître : l'impossible et l'intime dans la même image."
+   }
   },
   "regle-retourne": {
    "n": "107",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit de",
    "rappel": "Règle n°30 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 185,
-   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°30."
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°30.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une ado tient par l'épaule sa grande sœur de six ans, et la même sœur, adulte, s'éloigne au portail avec sa valise",
+      "mouvement": "la grande marche, la petite agite la main ; même mèche, même bouton jaune",
+      "son": "roulettes de valise à 0,0 s, portail",
+      "bandeau": "C'EST LA MÊME ?!"
+     },
+     {
+      "image": "une rue pleine d'enfants immobiles tournés vers des gens qui partent",
+      "mouvement": "un enfant disparaît quand quelqu'un revient",
+      "son": "pas, souffle",
+      "bandeau": "ILS ATTENDENT QUI ?"
+     },
+     {
+      "image": "une valise d'adulte, et une main d'enfant qui sort de la poignée",
+      "mouvement": "la main lâche, la valise repart",
+      "son": "clic de poignée",
+      "bandeau": "ELLE A LÂCHÉ"
+     }
+    ],
+    "pourquoi": "la ressemblance se voit sans un mot (mèche, bouton) et pose la question tout de suite."
+   }
   },
   "humour-gps": {
    "n": "108",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Tout le monde",
    "rappel": "",
-   "motsMin": 170
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une fille en plein élan vers un chien rond comme un ballon, une énorme flèche barrée de rouge sous ses pieds : « BÊTISE : 3 M »",
+      "mouvement": "le compteur descend, trois, deux, un ; le voisin est déjà vexé",
+      "son": "« ding » de guidage à 0,0 s, alarme",
+      "bandeau": "FAIS DEMI-TOUR !"
+     },
+     {
+      "image": "un salon traversé de flèches bleues qui évitent toutes une seule tante",
+      "mouvement": "les flèches se redessinent quand elle bouge",
+      "son": "recalcul",
+      "bandeau": "ITINÉRAIRE BIS"
+     },
+     {
+      "image": "un garçon devant une fille, la flèche dit « TOUT DROIT », il part à gauche",
+      "mouvement": "il tourne en rond",
+      "son": "recalcul en boucle",
+      "bandeau": "IL EST PERDU"
+     }
+    ],
+    "pourquoi": "la flèche au sol se lit comme un vrai GPS, et la chute (elle dit la bêtise quand même) arrive en trois secondes."
+   }
   }
  }
 }
