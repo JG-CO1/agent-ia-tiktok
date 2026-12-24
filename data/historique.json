@@ -2779,6 +2779,27 @@
         "permalien": "https://www.instagram.com/reel/DhUpKr-BXez/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-24-2-claude-watch-video-resumes-service",
+      "date": "2026-12-24T13:00:00+01:00",
+      "titre": "Claude répond sur tes vidéos et peut citer la minute",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "claude-watch-video : idée de service à tester, comptes rendus de vidéos avec minutes citées",
+      "sources": [
+        "https://github.com/clipy-recorder/claude-watch-video"
+      ],
+      "youtube": {
+        "id": "wjjIVl6FNzs",
+        "url": "https://youtube.com/shorts/wjjIVl6FNzs",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18110492600373687",
+        "permalien": "https://www.instagram.com/reel/DhVSXnhhJT4/",
+        "statut": "publie"
+      }
     }
   ]
 }

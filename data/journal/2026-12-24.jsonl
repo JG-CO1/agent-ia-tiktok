@@ -8,5 +8,7 @@
 {"date":"2026-12-24T08:00:57.180Z","niveau":"ok","etape":"legendes","message":"105 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
 {"date":"2026-12-24T12:45:14.704Z","niveau":"ok","etape":"viral","message":"YouTube : 12/12 recherches, 718 vidéos lues, 90 nouvelles, 596 suivies, 141 des nôtres, 1221 unités"}
 {"date":"2026-12-24T12:45:15.089Z","niveau":"ok","etape":"viral","message":"radar automatique → data/viral/radar/2026-12-24.md (17 éléments)"}
-{"date":"2026-12-24T13:15:28.221Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
-{"date":"2026-12-24T13:15:34.943Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-24T13:14:51.130Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-24T13:15:54.994Z","niveau":"warn","etape":"publication","message":"2026-12-24-2-claude-watch-video-resumes-service : YouTube : encore private (programmée 2026-12-24T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhVSXnhhJT4/"}
+{"date":"2026-12-24T13:15:55.005Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-24T13:15:55.635Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
