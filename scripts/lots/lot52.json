@@ -1,0 +1,106 @@
+{
+ "lot": 52,
+ "regle": 37,
+ "videos": {
+  "arcade-souvenir": {
+   "n": "130",
+   "dossier": "video_A_arcade",
+   "fichier": "VIDEO_A_ARCADE.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans cette salle",
+   "rappel": "Règle n°38 de la ville demain sur la chaîne.",
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une borne d'arcade aspire une petite boule de lumière qui sort de la main d'un garçon ; dedans, on voit une scène minuscule",
+      "mouvement": "la boule s'étire comme un chewing-gum, claque, file dans la fente ; le garçon se gratte la tête",
+      "son": "aspiration à 0,0 s, claquement, jingle de borne",
+      "bandeau": "ELLE A MANGÉ QUOI ?!"
+     },
+     {
+      "image": "un garçon saute de joie à côté d'un autre qui le regarde comme un inconnu",
+      "mouvement": "confettis de lumière, le sourire du premier tombe d'un coup",
+      "son": "fanfare qui déraille",
+      "bandeau": "C'EST QUI, LUI ?"
+     },
+     {
+      "image": "un écran d'arcade montre deux petits dans une cabane ; un pixel après l'autre, l'un des deux s'efface",
+      "mouvement": "les pixels tombent comme du sable dans la fente à souvenirs",
+      "son": "pixels qui dégringolent",
+      "bandeau": "IL S'EFFACE"
+     }
+    ],
+    "pourquoi": "on voit un souvenir se faire avaler avant de savoir que c'en est un, et le garçon a déjà oublié ce que c'était : la question est posée des deux côtés de l'écran."
+   }
+  },
+  "regle-pas": {
+   "n": "131",
+   "dossier": "video_B_regle_37",
+   "fichier": "VIDEO_B_REGLE_37.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°38 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 170,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°38.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une vague fonce sur des traces de pas géantes et s'ouvre en deux autour de chacune, comme devant un rocher invisible",
+      "mouvement": "la caméra glisse au ras du sable entre deux petits murs d'eau, jusqu'à deux pieds nus d'enfant arrêtés juste avant la première",
+      "son": "vague à 0,0 s, eau qui se fend, mouette",
+      "bandeau": "ELLE FAIT LE TOUR ?!"
+     },
+     {
+      "image": "un facteur en équilibre sur le faîte d'un toit, à quatre pattes, la sacoche au cou",
+      "mouvement": "il se lèche le dos de la main, s'arrête, nous voit",
+      "son": "tuiles, miaulement d'homme",
+      "bandeau": "PLUS JAMAIS LE CHAT"
+     },
+     {
+      "image": "un pied d'enfant se pose au milieu d'une empreinte immense",
+      "mouvement": "le sable s'allume sous ses orteils",
+      "son": "sable, souffle grave",
+      "bandeau": "NE FAIS PAS ÇA"
+     }
+    ],
+    "pourquoi": "la mer qui contourne une trace est impossible et belle à la fois, et la taille des pas pose tout de suite la question : qui est passé là ?"
+   }
+  },
+  "humour-pouce": {
+   "n": "132",
+   "dossier": "video_C_pouce",
+   "fichier": "VIDEO_C_POUCE.mp4",
+   "lettre": "C",
+   "debutTitre": "Mon POUCE",
+   "rappel": "",
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un gros pouce à casque de chantier, valise à la main, descend d'un téléphone comme d'un camion et jette son badge",
+      "mouvement": "le badge claque sur l'écran, le téléphone continue de défiler tout seul une seconde, puis s'arrête net",
+      "son": "pas de bottes à 0,0 s, badge, défilement qui freine",
+      "bandeau": "IL VA OÙ ?!"
+     },
+     {
+      "image": "une fille essaie de téléphoner avec son nez",
+      "mouvement": "son nez rebondit sur l'écran, un cœur géant apparaît, ses yeux s'ouvrent",
+      "son": "boing, notification",
+      "bandeau": "SURTOUT PAS LUI"
+     },
+     {
+      "image": "deux jambes lèvent la main au milieu d'un salon",
+      "mouvement": "elles sautillent sur place comme à l'école",
+      "son": "baskets qui couinent",
+      "bandeau": "ELLES SONT LIBRES"
+     }
+    ],
+    "pourquoi": "un pouce qui rend son badge, c'est drôle avant même la première phrase, et on veut savoir comment elle va tenir son téléphone."
+   }
+  }
+ }
+}

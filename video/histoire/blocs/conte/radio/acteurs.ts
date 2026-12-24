@@ -27,7 +27,7 @@ function cuisine(d: Donnees, T: number, s: string): ActeurM[] {
   const e = E(d);
   if (s === "jaillit" || s === "cadran") {
     // la bande jaillit : il recule d'un bond, bouche ouverte, mains à la tête
-    const r = elan(T, 0.02, 0.14), h = k01(T, 0.06, 0.34), p: V3 = [mel(0.05, IL0[0], r), 0, mel(-0.12, IL0[2], r)], w = 0.03 * Math.sin(T * 9) * Math.exp(-T);
+    const r = elan(T, 0.02, 0.14), h = k01(T, 0.06, 0.34), p: V3 = [mel(0.05, IL0[0], r) + (s === "cadran" ? 0.55 : 0), 0, mel(-0.12, IL0[2], r)], w = 0.03 * Math.sin(T * 9) * Math.exp(-T);
     const po = tenue(p, -0.24, EI, { ...debout(T, 1), y: -0.05 - 0.1 * (1 - r) * Math.sin(r * PI), torse: mel(0.16, -0.12, r) + w, tete: [-0.12 + 0.1 * Math.sin(T * 4), mel(-0.1, 0.12, k01(T, 0.3, 0.7)), 0.05], bg: mixM([-1.1, 0.75, -1.5], G.tete(0.15), h), bd: mixM([0.35, 0.42, -0.5], G.tete(0.15), h) }, T);
     return [ilyes(p, -0.24, po, F("grand", "haut", "o", [-0.3, 0.55], JO), { ouv: 2, etat: { glisse: true } })];
   }

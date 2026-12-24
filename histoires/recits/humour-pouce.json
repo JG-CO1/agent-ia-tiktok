@@ -1,0 +1,262 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "pouce",
+  "episode": "humour-pouce",
+  "id": "humour-pouce",
+  "titre": "MON POUCE A DÉMISSIONNÉ… ET MES JAMBES VEULENT SON POSTE 😂",
+  "publication": {
+    "titre": "Mon POUCE a démissionné… et mes jambes veulent son poste 😂",
+    "bio": [
+      "Mon pouce a fait sa valise. Quatorze kilomètres de scroll par semaine, il en peut plus.",
+      "Mes jambes, elles, elles sont libres depuis juillet."
+    ],
+    "question": "Et toi, c'est quoi qui démissionnerait en premier ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Telephone",
+      "#Famille",
+      "#Scroll",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon pouce vient de démissionner.",
+      "gardee": true
+    },
+    {
+      "texte": "Mes jambes sont libres. Depuis juillet."
+    },
+    {
+      "texte": "Quatorze kilomètres. Avec un seul pouce."
+    },
+    {
+      "texte": "J'ai scrollé avec le nez. Grosse erreur."
+    },
+    {
+      "texte": "Mon index a lu son contrat. C'est non."
+    }
+  ],
+  "twist": "Ambre (14 ans, héroïne) scrolle sur le canapé quand son pouce descend du téléphone, casque de chantier et petite valise : « Quatorze kilomètres. Par semaine. J'suis un pouce, pas un marathonien ! » L'index refuse le poste (« C'est pas dans mon contrat »). Elle essaie avec le nez : elle met un cœur sur une photo de deux-mille-dix-neuf. Alors ses jambes lèvent la main : « Nous, on est libres. Depuis juillet. » Elles se lèvent toutes seules, elles ont un programme : dehors. Un arbre, du vent, des gens en entier. « Franchement, dehors, c'est super bien fait. » Sur un banc, le pouce, lunettes de soleil : il tient une glace. « Ça, c'est un métier. » Ils signent : une heure par jour, et le dimanche, il ne fait que des pouces levés. À la maison, le petit frère Milan demande : « Et ta bouche, elle démissionne quand ? » Sa bouche a une valise ; il lui tient la porte. Corps de dessin animé : rien ne fait mal, rien n'est coupé, aucun rapport avec un handicap ; on se moque seulement du téléphone.",
+  "cloture": "Et toi, c'est quoi qui démissionnerait en premier ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "pouce",
+    "libres",
+    "Dehors",
+    "glace",
+    "métier",
+    "bouche",
+    "jambes"
+  ],
+  "mots_rouges": [
+    "démissionner",
+    "Quatorze",
+    "contrat",
+    "nez",
+    "juillet",
+    "Signe"
+  ],
+  "voix_persos": {
+    "ambre": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.1,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "pouce": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.64
+    },
+    "index": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.5,
+      "style": 0.45
+    },
+    "jambes": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.68
+    },
+    "milan": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.62
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Il démissionne",
+      "texte": "Mon pouce vient de démissionner.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Mon pouce vient de démissionner.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Quatorze kilomètres",
+      "texte": "Quatorze kilomètres de scroll. Par semaine ! J'suis un pouce, moi, pas un marathonien !",
+      "repliques": [
+        {
+          "qui": "pouce",
+          "texte": "Quatorze kilomètres de scroll. Par semaine ! J'suis un pouce, moi, pas un marathonien !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le contrat",
+      "texte": "Il a pris sa valise. J'ai demandé à l'index. Scroller ? C'est pas dans mon contrat.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Il a pris sa valise. J'ai demandé à l'index.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "index",
+          "texte": "Scroller ? C'est pas dans mon contrat.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le nez",
+      "texte": "Alors j'ai essayé avec le nez. J'ai mis un cœur sur une photo de deux-mille-dix-neuf. J'ai lancé le téléphone.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Alors j'ai essayé avec le nez. J'ai mis un cœur sur une photo de deux-mille-dix-neuf.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "ambre",
+          "texte": "J'ai lancé le téléphone.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Libres",
+      "texte": "Et là, mes jambes ont levé la main. Nous, on est libres ! Depuis juillet !",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Et là, mes jambes ont levé la main.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "jambes",
+          "texte": "Nous, on est libres ! Depuis juillet !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le programme",
+      "texte": "Wesh, elles se sont levées toutes seules. Elles avaient un programme. Page un : dehors.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Wesh, elles se sont levées toutes seules. Elles avaient un programme. Page un : dehors.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Dehors",
+      "texte": "Un arbre. Du vent. Des gens, en entier. Dehors, j'te jure, c'est super bien fait.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Un arbre. Du vent. Des gens, en entier. Dehors, j'te jure, c'est super bien fait.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La glace",
+      "texte": "Et sur un banc… mon pouce. Il tenait une glace. Tenir une glace. Ça, c'est un métier.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Et sur un banc… mon pouce. Il tenait une glace.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "pouce",
+          "texte": "Tenir une glace. Ça, c'est un métier.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "On a signé",
+      "texte": "Alors on a signé. Une heure de téléphone par jour. Et le dimanche, il fait que des pouces levés.",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Alors on a signé. Une heure de téléphone par jour. Et le dimanche, il fait que des pouces levés.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Ta bouche",
+      "texte": "Je rentre. Mon petit frère me regarde. Et ta bouche, elle démissionne quand ?",
+      "repliques": [
+        {
+          "qui": "ambre",
+          "texte": "Je rentre. Mon petit frère me regarde.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "milan",
+          "texte": "Et ta bouche, elle démissionne quand ?",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La valise",
+      "texte": "Oh. Elle a déjà sa valise. Vas-y, signe.",
+      "repliques": [
+        {
+          "qui": "milan",
+          "texte": "Oh. Elle a déjà sa valise. Vas-y, signe.",
+          "pause_avant": 1.2
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'est quoi qui démissionnerait en premier ?",
+      "repliques": [
+        {
+          "qui": "milan",
+          "texte": "Et toi, c'est quoi qui démissionnerait en premier ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

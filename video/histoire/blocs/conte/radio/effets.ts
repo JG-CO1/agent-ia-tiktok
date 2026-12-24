@@ -60,7 +60,7 @@ export function vie(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number
   if (ou === "mini2") { lueur(L, [BOITE[0], 0.9, BOITE[2] - 0.1], 2.6, c, 0.5); etincelles(L, 1.2, 0, [BOITE[0], 0.8, BOITE[2]], 30, 3); return L; }
   const e = E(d), s = H.seg(d, T);
   if (ou === "cuisine") {
-    pylone(L, [-6, 11.0, -62], 9, T, { e: 1.6 }); const on = allumee(d, T); if (on > 0.05) { lueur(L, enR(RADIO, 0, ER, [0.24, 0.43, 0.34]), 1.25, c, 0.38 * on); lueur(L, enR(RADIO, 0, ER, [-0.25, 0.35, 0.34]), 0.9, c, 0.32 * on * (0.8 + 0.2 * Math.sin(T * 11))); }
+    pylone(L, [-6, 11.0, -62], 9, T, { e: 1.6 }); const on = allumee(d, T) * (s === "allume" ? 0.5 : 1); if (on > 0.05) { lueur(L, enR(RADIO, 0, ER, [0.24, 0.43, 0.34]), 1.25, c, 0.38 * on); lueur(L, enR(RADIO, 0, ER, [-0.25, 0.35, 0.34]), 0.9, c, 0.32 * on * (0.8 + 0.2 * Math.sin(T * 11))); }
     if (s === "jaillit" || s === "cadran" || s === "efface0" || (s === "sort" && T > e.sort)) { lueur(L, [0.2, 1.43, 0.14], 2.5, c, 0.2); etincelles(L, T, s === "sort" ? e.sort : -0.12, [-1.2, 1.5, -1.3], 16, 1.1); }
     if (s === "vieille" || s === "allume") { rai(L, [-1.0, 3.2, -2.5], [0.4, 0.1, 0.6], 1.5, c, 0.16); poussiere(L, T, { c: [-0.4, 1.8, -0.6], s: [2.6, 2.4, 2.4] }, 26, "#C8D8FF", 0.9); }
     if (s === "vieille") for (let i = 0; i < 3; i++) { const p = devant(cam, -0.92 + i * 0.12, -0.86, 1.7); sp(L, p, [0.34, 0.4, 0.34], "#7A5A8A", "lisse"); } // une rangée de tasses, floues
@@ -77,8 +77,8 @@ export function vie(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number
     poussiere(L, T, { c: [0, 3, 0], s: [7, 6, 6] }, 46, "#FFE0A8", 1.15); rai(L, [0, 14.8, -0.6], [0.2, 0.2, -0.2], 3.0, c, 0.12); voyant(L, s === "parle" ? 1 : 0);
     if (s === "parle") { const m: V3 = [MICRO[0], H_TETE_MIC + 0.1, MICRO[2]]; lueur(L, m, 3.0, c, 0.4); for (let i = 0; i < 3; i++) { const u = T - e.rouge - 0.1 - i * 0.28; if (u > 0) anneau(L, [m[0], m[1] + 2.4 * u, m[2]], 0.5 + 3.4 * u, 0.55 * (1 - borne(u / 1.1))); } }
     if (s === "pose" || s === "prenom") { const b = s === "pose" ? boiteA(d, T) : BOITE; lueur(L, [b[0], b[1] + 0.8, b[2]], 1.6, c, 0.3); }
-    if (s === "ouvre" || s === "nuage") { const o = k01(T, e.ouvre, e.ouvre + 0.25); lueur(L, [BOITE[0], 0.9, BOITE[2] - 0.2], 3.4, c, 0.5 * o); lueur(L, [0.35, 4.6, -1.2], 8.5, c, 0.28 * k01(T, e.monte, e.haut)); rai(L, [BOITE[0], 0.7, BOITE[2] - 0.1], [0.35, 9, -0.6], 2.2, c, 0.2 * o); etincelles(L, T, e.ouvre, [BOITE[0], 0.7, BOITE[2]], 60, 5); }
-    if (s === "memes") { lueur(L, [-0.05, 1.4, 2.3], 2.6, c, 0.18 + 0.4 * fen(T, e.colle, e.colle + 0.08, e.colle + 0.25, e.colle + 0.9)); etincelles(L, T, e.colle, [-0.05, 1.4, 2.55], 26, 1.2); }
+    if (s === "ouvre" || s === "nuage") { const o = k01(T, e.ouvre, e.ouvre + 0.25); lueur(L, [BOITE[0], 0.9, BOITE[2] - 0.2], 3.4, c, 0.5 * o); lueur(L, [0.35, 4.6, -1.2], 8.5, c, 0.28 * k01(T, e.monte, e.haut)); rai(L, [BOITE[0], 0.7, BOITE[2] - 0.1], [0.35, 9, -0.6], 2.2, c, 0.2 * o); etincelles(L, T, e.ouvre, [BOITE[0], 0.7, BOITE[2]], 60, 5, undefined, [0.35, 1.7, 4.4, 0.62]); }
+    if (s === "memes") { lueur(L, [-0.05, 1.4, 2.3], 2.6, c, 0.18 + 0.4 * fen(T, e.colle, e.colle + 0.08, e.colle + 0.25, e.colle + 0.9)); etincelles(L, T, e.colle, [-0.05, 1.4, 2.55], 30, 1.4, undefined, [-0.05, 1.62, 3.0, 0.62]); }
   } else if (ou === "globe") {
     // la neige du souvenir tourne dans la boule
     for (let i = 0; i < 90; i++) { const a = i * 2.4 + T * (0.25 + 0.2 * alea(i)), y = 5.4 - ((T * (0.35 + 0.3 * alea(i * 3)) + 5.4 * alea(i * 7)) % 5.4), r = Math.min(3.1, Math.sqrt(Math.max(0.1, 3.9 ** 2 - (y - 1.7) ** 2)) * 0.92) * Math.sqrt(alea(i * 11)), p: V3 = [Math.sin(a) * r, y, Math.cos(a) * r], b = 0.055 + 0.04 * alea(i); if (Math.abs(p[0]) < 1.4 && p[2] > 0.3 && y < 2.4 && y > 0.7) continue; sp(L, p, [b, b, b], "#F4F8FF", "lum", undefined, null, 1.25); }

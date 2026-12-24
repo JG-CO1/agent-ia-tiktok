@@ -40,7 +40,7 @@ export const SOFA: V3 = [-1.15, 0, -1.95], ASS = 0.44;
 export const LIT: V3 = [0.45, 0, -1.8], HLIT = 0.5, ZLIT = -1.12, /** gond de la porte */ PCH: V3 = [-2.9, 0, -1.7], TABLE: V3 = [1.72, 0, -0.55];
 export const BANQ = 0.4, ZB = -0.55, LT: V3 = [-0.5, 0, 0.0], PT: V3 = [0.52, 0, 0.02];
 /** Chambre : où se tiennent les deux Zoé quand la porte s'ouvre. */
-export const Z_CH: V3 = [0.62, 0, 0.3], P_CH: V3 = [-1.12, 0, 0.0], L_CH: V3 = [-1.85, 0, -0.95];
+export const Z_CH: V3 = [0.62, 0, 0.3], P_CH: V3 = [-0.98, 0, 0.1], L_CH: V3 = [-1.66, 0, -1.15];
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {

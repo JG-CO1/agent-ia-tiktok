@@ -27,7 +27,7 @@ export const PLANS_RADIO: PlanGen[] = [
   // 0 — la bande jaillit du haut-parleur et file sous son nez ; la caméra recule d'un coup
   P("jaillit", "La radio lit mon message", 0, 0, (c) => { const z = 1 - Math.exp(-c.T / 0.24); return v(plus([mel(-1.0, 0.0, z), mel(0.95, 1.75, z), mel(4.1, 6.3, z)], secousse(c.T, 0.014 * (1 - z))), [mel(-0.32, -0.1, z), mel(1.4, 1.28, z), mel(-0.6, 0, z)], mel(56, 46, z), NUIT, { sy: mel(0.48, 0.53, z), texte: c.T < 1.02 ? 1 : 0 }); }),
   // 1 — le cadran, l'aiguille, la fente qui crache le papier
-  P("cadran", "Le cadran", 0, 4, (c) => v([mel(-0.35, -0.85, lisse(c.p)), mel(2.2, 1.95, lisse(c.p)), mel(1.5, 0.85, lisse(c.p))], [-0.9, 1.58, -1.4], 47, NUIT, { gros: true, sy: 0.48 })),
+  P("cadran", "Le cadran", 0, 4, (c) => v([mel(-0.35, -0.85, lisse(c.p)), mel(2.2, 1.95, lisse(c.p)), mel(1.65, 1.36, lisse(c.p))], [-0.8, 1.58, -1.4], 47, NUIT, { gros: true, sy: 0.4 })),
   // 2 — « j'l'avais effacé » : le téléphone, preuve à l'appui
   P("efface0", "J'l'avais effacé", 0, 6, (c) => v(L3(c.p, [1.7, 1.55, 5.3], [1.0, 1.65, 5.8]), [0.22, 1.3, -0.4], 46, NUIT, { sy: 0.53 })),
   // 3 — le lit, trois heures du matin
@@ -71,7 +71,7 @@ export const PLANS_RADIO: PlanGen[] = [
   // 22 — la seule boîte qui déborde
   P("pose", "Elle a posé une boîte", 6, 5, (c) => v(L3(c.p, [-1.7, 1.75, 6.7], [-1.3, 1.7, 6.5]), [mel(1.35, 1.15, lisse(c.p)), 1.32, 0.2], 52, SALLE, { sy: 0.52 })),
   // 23 — mon prénom dessus
-  P("prenom", "Mon prénom dessus", 6, 12, (c) => v(L3(c.p, [0.0, 1.75, 5.6], [0.4, 1.7, 4.9]), [0.35, 1.0, 0.3], 44, SALLE, { sy: 0.5 })),
+  P("prenom", "Mon prénom dessus", 6, 12, (c) => v(L3(c.p, [0.0, 1.75, 5.6], [0.4, 1.7, 4.9]), [0.35, 1.0, 0.3], 46, SALLE, { sy: 0.56 })),
   // 24 — trois cent douze messages : elles jaillissent
   P("ouvre", "Trois cent douze messages", 7, 0, (c) => { const e = E(D(c)), k = lisse(borne((c.T - e.ouvre) / 1.5)); return v([mel(0.7, -0.4, k), mel(1.35, 1.7, k), mel(5.0, 6.9, k)], [0.35, mel(1.35, 2.3, k), 0.1], mel(46, 52, k), OR, { sy: mel(0.52, 0.52, k), flou: 0.0024 }); }),
   // 25 — tous de lui, tous effacés : on part de son visage, et la salle entière s'ouvre d'un seul mouvement

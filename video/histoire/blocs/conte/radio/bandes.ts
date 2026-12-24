@@ -12,17 +12,20 @@ const GRIB = [RANG.g1, RANG.g2, RANG.g3];
 // ------------------------------------------------------------------ La cuisine : du haut-parleur jusque sous le nez d'Ilyes
 const C_NEZ = courbe([HP, plus(HP, [0.02, 0.03, 0.42]), [-1.2, 1.56, -0.42], [-0.92, 1.47, 0.06], [-0.4, 1.43, 0.3], [0.35, 1.43, 0.32], [0.95, 1.46, 0.22], [1.2, 1.5, 0.05]], 12);
 export const H_NEZ = 0.32;
+/** Gros plan du cadran : la bande tourne au ras du meuble, son texte entier tient dans le cadre. */
+const C_CAD = courbe([HP, plus(HP, [0.02, -0.02, 0.3]), [-1.3, 1.33, -0.95], [-1.02, 1.27, -0.8], [-0.6, 1.26, -0.8], [-0.2, 1.3, -0.95]], 12);
 function nez(d: Donnees, T: number, s: string): Ruban[] {
   const e = E(d); let tete: number, vg = 0.02;
+  if (s === "cadran") return [bande(C_CAD, 0, C_CAD.l * (0.96 + 0.03 * Math.sin(T * 7)), RANG.manque, 0.17, { T, vague: 0.012, n: 36, lum: 1.12, marge: 0.05 })];
   if (s === "jaillit" || s === "cadran" || s === "efface0") { const k = 1 - Math.exp(-(T + 0.13) / 0.13); tete = C_NEZ.l * (k + 0.05 * Math.exp(-T * 3) * Math.sin(T * 16)); vg = 0.03 + 0.05 * Math.exp(-T * 2.2); }
   else if (T < e.sort) { const k = k01(T, e.c("annonce") + 0.05, e.sort); if (k <= 0) return []; tete = 0.12 + 0.55 * k + 0.03 * Math.sin(T * 9); }
   else tete = 0.67 + (C_NEZ.l - 0.67) * elan(T, e.sort, 0.17);
-  return [bande(C_NEZ, 0, Math.min(tete, C_NEZ.l * 1.02), RANG.manque, H_NEZ, { T, vague: vg, n: 36, lum: 1.12, marge: 0.14 })];
+  return [bande(C_NEZ, 0, Math.min(tete, C_NEZ.l * 1.02), RANG.manque, H_NEZ, { T, vague: vg, n: 36, lum: 1.2, marge: 0.14 })];
 }
 // ------------------------------------------------------------------ Dehors
-const C_FEN = courbe([[2.35, 2.5, -0.6], [2.2, 2.6, 0.7], [1.2, 2.9, 2.0], [0.1, 3.35, 3.2], [-1.0, 4.6, 5.2], [-2.2, 7.5, 8.5]], 10);
+const C_FEN = courbe([[2.4, 2.45, 0.7], [1.75, 3.05, 1.0], [1.05, 3.42, 1.2], [0.2, 3.55, 1.25], [-0.65, 3.6, 1.2], [-1.6, 4.3, 1.7], [-3.2, 6.8, 3.2]], 12);
 const HAUT: V3 = [PYL[0], PYL[1] + HPYL * 0.94, PYL[2]];
-const C_VILLE: Courbe[] = MAISONS.map((m, i) => { const a = cheminee(m), q = mv(a, HAUT, 0.45); return courbe([a, [a[0], a[1] + 1.6, a[2]], [mel(a[0], q[0], 0.4) + 2 * (alea(i) - 0.5), a[1] + 4.5 + 2 * alea(i * 3), mel(a[2], q[2], 0.4)], [q[0] + 2.5 * (alea(i * 5) - 0.5), Math.max(q[1], 11) + 3 * alea(i * 7), q[2]], [mel(q[0], HAUT[0], 0.7), HAUT[1] + 0.8, mel(q[2], HAUT[2], 0.7)], HAUT], 8); });
+const C_VILLE: Courbe[] = MAISONS.map((m, i) => { const a = cheminee(m), q = mv(a, HAUT, 0.45); const o = q[0] - PYL[0], w = Math.max(0, 3.4 - Math.abs(o)) * (o < 0 || (o === 0 && i % 2) ? -1 : 1); q[0] += w; return courbe([a, [a[0], a[1] + 1.6, a[2]], [mel(a[0], q[0], 0.4) + 2 * (alea(i) - 0.5), a[1] + 4.5 + 2 * alea(i * 3), mel(a[2], q[2], 0.4)], [q[0] + 2.5 * (alea(i * 5) - 0.5), Math.max(q[1], 11) + 3 * alea(i * 7), q[2]], [mel(q[0], HAUT[0], 0.5), HAUT[1] + 0.9, mel(q[2], HAUT[2], 0.7)], HAUT], 8); });
 const versPylone = (T: number): Ruban[] => C_VILLE.flatMap((C, i) => [0, 1, 2].map((k) => { const l = 3.0 + alea(i + k), u = ((T * (3.6 + alea(i * 3)) + (k * C.l) / 3 + alea(i) * 9) % (C.l + l)) - 0; return bande(C, Math.max(0, u - l), Math.min(C.l, u), GRIB[(i + k) % 3], 0.5 * k01(C.l - u + l, 0, 3), { T, n: 10, vague: 0.22, g: i, up: [0, 0.8, 0.6], lum: 1.35, txt: "milieu" }); })).filter((r) => r.h > 0.03 && r.S[r.S.length - 1] > 0.2);
 /** Le long message d'Ilyes, qui part du pylône et court vers la vallée. */
 const C_ONDE = courbe([HAUT, [5.5, 21.5, -20], [0, 20.4, -13], [-5, 17.6, -7], [-7, 14.2, -1], [-3, 11.6, 4], [4, 9.5, 9], [14, 8, 16]], 12);
@@ -46,7 +49,7 @@ export function nuage(d: Donnees, T: number, cam: V3, n = NB_BANDES, t0 = E(d).o
     const dx = c[0] + Math.sin(th) * r - cam[0], dz = c[2] + Math.cos(th) * r - cam[2], pr = k01(Math.hypot(dx, yc - cam[1], dz), 1.3, 2.6) * cache * (1 - devant * (1 - k01(Math.max(y0 - 0.05 - yc - pousse, yc + pousse - yf - 0.55), 0, 0.3))); if (pr * h < 0.02) continue;
     const m = 7, P: V3[] = []; for (let j = 0; j <= m; j++) { const q = th - ((1 - j / m) * l) / Math.max(0.55, r); P.push([c[0] + Math.sin(q) * r, yc + pousse + 0.06 * Math.sin(q * 5 + i + T * 1.7) + 0.1 * (a3 - 0.5) * (j - m / 2), c[2] + Math.cos(q) * r]); }
     if (P.some((p) => p[1] < 0.12)) for (const p of P) p[1] = Math.max(p[1], 0.14 + 0.04 * alea(i));
-    R.push(bande(courbeDe(P), 0, 1e9, rang, h * pr, { n: m, T, vague: 0.02, g: i, up: [0.35 * (a1 - 0.5), 1, 0.35 * (a3 - 0.5)], lum: 1.22 + 0.22 * a2, txt: "milieu" }));
+    R.push(bande(courbeDe(P), 0, 1e9, rang, h * pr, { n: m, T, vague: 0.02, g: i, up: [0.35 * (a1 - 0.5), 1, 0.35 * (a3 - 0.5)], lum: 1.04 + 0.16 * a2, txt: "milieu" }));
   }
   return R;
 }
@@ -67,7 +70,7 @@ export function rubans(d: Donnees, T: number, cam: V3): Ruban[] {
   const e = E(d), s = H.seg(d, T);
   switch (s) {
     case "jaillit": case "cadran": case "efface0": case "annonce": case "sort": return nez(d, T, s);
-    case "lahaut": { const u = 7.2 * (T - e.dehors + 0.24); return [bande(C_FEN, Math.max(0, u - 2.6), Math.min(u, C_FEN.l * 1.2), RANG.manque, 0.34, { T, n: 26, vague: 0.05, lum: 1.15 })]; }
+    case "lahaut": { const l = 2.25, u = 3.4 * (1 - Math.exp(-(T - e.dehors + 0.22) / 0.13)) + 0.2 * (T - e.dehors) + 9 * Math.max(0, T - H.bornes(d, "lahaut")[1] + 0.3) ** 1.5; return [bande(C_FEN, Math.max(0, u - l), Math.min(u, C_FEN.l), RANG.manque, 0.34, { T, n: 26, vague: 0.04, lum: 1.15, txt: "milieu" })]; }
     case "station": return versPylone(T);
     case "onde": { const u = 13 * (T - e.onde); return [...versPylone(T).filter((_, i) => i % 3 === 0), ...(u > 0.4 ? [bande(C_ONDE, Math.max(0, u - 26), Math.min(u, C_ONDE.l), RANG.manque, 0.95, { T, n: 40, vague: 0.25, txt: "rep", up: [0, 1, 0.25], lum: 1.4 })] : [])]; }
     case "velo": { const z = zVelo(d, T), y = solRoute(z); return C_ROUTE.map((C, i) => { const D: Courbe = { ...C, P: C.P.map((p): V3 => [p[0], p[1] + y, p[2] + z]) }, l = 3.4, u = (T * (6 + 2 * alea(i * 3)) + i * 11.3) % (C.l + l); return bande(D, Math.max(0, u - l), Math.min(C.l, u), GRIB[i % 3], 0.34, { T, n: 16, vague: 0.1, g: i, lum: 1.3, txt: "milieu", up: [0, 1, 0.3] }); }).filter((r) => r.S[r.S.length - 1] > 0.3); }
@@ -86,8 +89,8 @@ export function rubans(d: Donnees, T: number, cam: V3): Ruban[] {
     case "prenom": return [...ranger(T, 1.1), ...debord(d, T, BOITE)];
     case "ouvre": case "nuage": return nuage(d, T, cam);
     case "anniv": return [...derive(T, 26), ...banderole(T, e.c("anniv") + 0.02, RANG.anniv, [0, 3.12, 0.5], 0.29)];
-    case "devant": return banderole(T, e.front - 0.2, RANG.ose, [0.35, 3.75, 8.6], 0.44, -0.12);
-    case "pouce": return [...derive(T, 26), ...banderole(T, e.c("pouce") + 0.02, RANG.manque, [0, 3.12, 0.6], 0.34)];
+    case "devant": return banderole(T, e.front - 0.2, RANG.ose, [0.52, 3.75, 8.6], 0.4, -0.12);
+    case "pouce": return [...derive(T, 26), ...banderole(T, e.c("pouce") + 0.02, RANG.manque, [-0.06, 3.12, 0.6], 0.29)];
     case "memes": { // la sienne à gauche, celle de Karim à droite : elles se rejoignent, et les lettres tombent pile l'une sur l'autre
       const k = lisse(borne((T - e.colle + 0.5) / 0.55)), ar = elan(T, e.c("memes") - 0.25, 0.35), y = 1.4, l = longueur(RANG.manque, 0.27) + 0.2, L = (sg: number): Ruban => { const dx = sg * mel(mel(3.6, 0.0, ar), 0, k), dy = sg * mel(0.26, 0.0, k), f = (1 - k) * 0.05; return bande(courbeDe(Array.from({ length: 15 }, (_, j): V3 => { const x = (j / 14 - 0.5) * l; return [-0.05 + x + dx, y + dy + 0.03 * Math.cos(x * 1.4) + f * Math.sin(T * 2.4 + x * 2 + sg), 2.5 + (sg > 0 ? 0.012 : 0) + 0.12 * (x * x) * -0.35 + f * Math.sin(x * 3 + T * 3)]; })), 0, 1e9, RANG.manque, 0.27, { n: 14, T, vague: 0, txt: "milieu", lum: 1.12 + 0.35 * fen(T, e.colle, e.colle + 0.08, e.colle + 0.2, e.colle + 0.7) }); };
       return [...nuage(d, T, cam, 110, e.ouvre, 0.2, 1.5, true).map((r) => ({ ...r, lum: 1.05 })), ...(k < 0.999 ? [L(-1)] : []), L(1)];

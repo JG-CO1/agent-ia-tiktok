@@ -30,7 +30,7 @@ export const PLANS_RETOURNE: PlanGen[] = [
   // 0 — l'image qui dit tout : Lila, le bras autour de la petite ; derrière, la grande s'en va ; même mèche, même bouton, même rire
   P("meme", "C'est la même", 0, 0, (c) => { const z = 1 - Math.exp(-c.T / 0.22), k = lisse(borne((c.T - 0.6) / 0.8)); return v(plus([mel(-1.95, -1.1, z) + 0.1 * k, mel(4.75, 2.2, z), mel(-4.3, -5.0, z) - 0.25 * k], secousse(c.T, 0.01 * (1 - z))), [mel(-0.58, -0.4, z) - 0.2 * k, mel(1.12, 1.6, z), 1.6], mel(55, 51, z), JOUR, { sx: mel(0.5, 0.5, z), sy: mel(0.64, 0.62, z), focus: mel(5.2, 7.2, z), flou: 0.0014, texte: c.T < 0.95 ? 1 : 0 }); }),
   // 1 — côté rue : elle vient vers nous, son rire s'éteint, ses couleurs aussi
-  P("partie", "Partie ce matin", 0, 5, tv([-0.1, 1.9, ZG + 7.5], [0.0, 1.8, ZG + 7.5], [-0.5, 1.5, ZG + 1.2], [-0.3, 1.5, ZG + 2.0], 47, 47, JOUR, { sy: 0.53, flou: 0.0022 })),
+  P("partie", "Partie ce matin", 0, 5, tv([-0.1, 1.9, ZG + 7.5], [0.0, 1.8, ZG + 7.5], [-0.62, 1.5, ZG + 1.2], [-0.5, 1.5, ZG + 2.0], 49, 50, JOUR, { sy: 0.53, flou: 0.0022 })),
   // 2 — elle est encore là : même geste, elle saute de joie
   P("encore", "Elle est encore là", 0, 7, tv([0.4, 1.7, 8.0], [0.1, 1.55, 7.6], [-0.17, 1.5, 1.5], [-0.2, 1.5, 1.5], 47, 47, JOUR, { sy: 0.54 })),
   // 3 — la toise
@@ -96,23 +96,23 @@ export const PLANS_RETOURNE: PlanGen[] = [
   // 33 — j'voulais pas la rendre
   P("rendre", "J'voulais pas la rendre", 8, 13, tv([0.1, 1.75, 5.2], [0.0, 1.85, 5.7], [-0.03, 1.65, -0.1], [-0.03, 1.8, -0.1], 50, 51, DEDANS, { sy: 0.5, flou: 0.0022 })),
   // 34 — c'est moi, ça ?
-  P("porte", "C'est moi, ça ?", 9, 0, tv([-0.45, 1.75, 7.2], [-0.2, 1.7, 6.9], [-0.42, 1.5, -0.1], [-0.3, 1.5, 0.0], 49, 48, FROID, { sy: 0.53, flou: 0.002 })),
+  P("porte", "C'est moi, ça ?", 9, 0, tv([-0.6, 1.95, 7.3], [-0.4, 1.9, 7.1], [-0.46, 1.5, -0.1], [-0.42, 1.5, 0.0], 50, 50, FROID, { sy: 0.53, flou: 0.002 })),
   // 35 — elle lui a sauté dans les bras
   P("saute", "Dans les bras", 9, 4, (c) => { const e = E(D(c)), k = lisse(borne((c.T - e.court) / (e.choc - e.court))); return v(plus([mel(-0.6, 0.2, k), mel(1.5, 1.55, k), mel(7.3, 6.6, k)], boum(c.T, e.choc, 0.09)), [mel(-0.45, -0.18, k), 1.5, 0.15], mel(51, 51, k), mix(FROID, OR, 0.7 * k), { sy: 0.55, flou: 0.0022 }); }),
   // 36 — y'en avait plus qu'une : la gerbe, l'onde qui repeint tout
   P("une", "Plus qu'une", 9, 11, (c) => { const e = E(D(c)), k = lisse(borne((c.T - e.onde + 0.1) / 1.0)); return v(plus([mel(0.35, 0.05, k), mel(1.55, 1.85, k), mel(6.2, 7.2, k)], boum(c.T, e.onde, 0.12)), [mel(-0.16, -0.2, k), mel(1.5, 1.7, k), mel(0.15, -0.3, k)], mel(51, 52, k), OR, { sy: 0.55, flou: 0.0016 }); }),
   // 37 — elle a éclaté de rire
-  P("rire", "Éclaté de rire", 9, 16, tv([-0.1, 1.5, 7.5], [0.1, 1.6, 7.1], [0.16, 1.6, 0.1], [0.16, 1.6, 0.1], 50, 50, OR, { sy: 0.54, flou: 0.002 })),
+  P("rire", "Éclaté de rire", 9, 16, tv([-0.1, 1.5, 7.9], [0.1, 1.6, 7.5], [0.14, 1.65, 0.1], [0.14, 1.65, 0.1], 51, 51, OR, { sy: 0.54, flou: 0.002 })),
   // 38 — l'immeuble, étage après étage
   P("immeuble", "Étage après étage", 9, 20, (c) => { const k = lisse(borne(c.p * 1.05)); return v(m3([0.6, 6.5, 8.2], [0.2, 7.6, 19.5], k), m3([0, 7.4, 0.5], [0, 7.7, 0], k), mel(46, 50, k), OR, { sy: 0.5, flou: 0.001 }); }),
   // 39 — à moi de partir : elle lui donne le bouton jaune
   P("partir", "À moi d'partir", 10, 0, tv([0.55, 1.75, 1.3], [0.2, 1.65, 0.8], [0.03, 1.5, -5.0], [0.03, 1.5, -5.0], 47, 47, OR, { sy: 0.53, flou: 0.0022 })),
   // 40 — tout droit : elle vient vers nous, elle ne se retourne pas
-  P("droit", "J'me suis pas retournée", 10, 6, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.0, 0.95, k), mel(1.45, 1.5, k), m[2] + mel(6.1, 5.7, k)], [m[0] + 0.46, 1.42, m[2]], 48, OR, { sy: 0.54, flou: 0.0044, ouverture: 0.0009 }); }),
+  P("droit", "J'me suis pas retournée", 10, 6, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.0, 0.95, k), mel(1.45, 1.5, k), m[2] + mel(6.1, 5.7, k)], [m[0] + 0.46, 1.42, m[2]], 48, OR, { sy: 0.54, flou: 0.0075, ouverture: 0.0018 }); }),
   // 41 — allez, file !
   P("file", "Allez, file !", 10, 11, tv([0.1, 1.65, 0.9], [0.35, 1.7, 0.5], [0.6, 1.6, -5.7], [0.6, 1.6, -5.7], 49, 49, OR, { sy: 0.53, flou: 0.0024 })),
   // 42 — et regarde devant : la main levée, sans tourner la tête
-  P("devant", "Regarde devant", 10, 14, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.15, 0.85, k), 1.5, m[2] + mel(5.6, 5.5, k)], [m[0] + mel(0.36, 0.14, k), 1.45, m[2]], 48, OR, { sy: 0.54, flou: 0.0044, ouverture: 0.0009 }); }),
+  P("devant", "Regarde devant", 10, 14, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.15, 0.85, k), 1.5, m[2] + mel(5.6, 5.5, k)], [m[0] + mel(0.36, 0.14, k), 1.45, m[2]], 48, OR, { sy: 0.54, flou: 0.0075, ouverture: 0.0018 }); }),
   // 43 — abonne-toi : t'es d'la ville
   P("abonne", "T'es d'la ville", 11, 0, tv([-0.5, 1.55, 5.6], [0.05, 1.7, 6.0], [0, 1.6, -2.2], [0, 1.6, -2.2], 48, 48, JOUR, { sy: 0.53, flou: 0.002 })),
   // 44 — demain, règle 30
