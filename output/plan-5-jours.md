@@ -26,6 +26,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
 | 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites, décors à faire | |
+| 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits, décors à faire | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
