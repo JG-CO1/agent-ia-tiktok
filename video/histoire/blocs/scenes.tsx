@@ -315,6 +315,8 @@ import { sonsPhrases } from "./conte/phrases/sons";
 import { preparer as preparerPhrases } from "./conte/phrases/mise";
 import { BATTERIE } from "./conte/batterie/Decor";
 import { sonsBatterie } from "./conte/batterie/sons";
+import { GPS } from "./conte/gps/Decor";
+import { sonsGps } from "./conte/gps/sons";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -435,6 +437,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   bus: { ...BUS, sons: sonsBus, preparer: preparerAtelier },
   radio: { ...RADIO, sons: sonsRadio, preparer: preparerAtelier },
   batterie: { ...BATTERIE, sons: sonsBatterie, preparer: preparerAtelier },
+  gps: { ...GPS, sons: sonsGps, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

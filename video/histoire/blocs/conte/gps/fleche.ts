@@ -14,7 +14,7 @@ export type FaceF = { yeux: "ouvert" | "grand" | "plisse" | "ferme" | "joie" | "
 export type Fl = {
   p: V3; ry: number; leve?: number; ech?: number; /** lacet, tangage, roulis de la pointe */ tete?: V3; /** le corps penche sur le côté */ pench?: number; /** le corps penche en avant (debout) */ avant?: number;
   /** dégonflée 0..1 */ mou?: number; bg?: Mb; bd?: Mb; /** mains posées sur des points du monde */ mains?: { g?: V3; d?: V3 }; face: FaceF;
-  /** ruban au sol jusqu'aux pieds de Kenza */ lien?: V3 | null; /** barre rouge en travers */ barre?: number; /** phase de marche (petites jambes) */ pas?: number; /** chaussure gauche perdue */ nu?: boolean; saut?: number; opac?: number; larmes?: number; sueur?: number;
+  /** ruban au sol : points de passage depuis les pieds de Kenza */ lien?: V3[] | null; /** barre rouge en travers */ barre?: number; /** phase de marche (petites jambes) */ pas?: number; /** chaussure gauche perdue */ nu?: boolean; saut?: number; opac?: number; larmes?: number; sueur?: number;
   /** les bras croisés */ croise?: boolean; /** éteinte : grise */ gris?: number;
 };
 const H1 = 1.18, HT = 1.16, W = 0.98;
@@ -39,18 +39,20 @@ export const mainF = (f: Fl, c: "g" | "d"): M4 => { const s = sqF(f); return tr(
 /** Boîtes pour les contrôles de cadrage : tête, bassin, pieds. */
 export function boitesF(f: Fl): Array<{ c: V3; h: V3 }> { const s = sqF(f), k = f.ech ?? 1, l = f.leve ?? 1, t = pt(s.tete, [0, 0.5, 0]), b = pt(s.base, [0, 0.5, 0]); return [{ c: t, h: [0.62 * k, mel(0.3, 0.5, l) * k, mel(0.5, 0.2, l) * k] }, { c: b, h: [0.42 * k, mel(0.12, 0.4, l) * k, 0.2 * k] }, { c: [f.p[0], f.p[1] + 0.12, f.p[2]], h: [0.4 * k, 0.12, 0.2 * k] }]; }
 
-/** Ruban au sol, comme une ombre : des pieds de Kenza à la flèche. */
-function ruban(L: ListeO, a: V3, b: V3, w: number, T: number, c: string): void {
-  const l = Math.hypot(b[0] - a[0], b[2] - a[2]); if (l < 0.12) return; const M = tr(null, [a[0], 0, a[2]], [0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0]);
-  const y0 = a[1] + 0.03, y1 = b[1] + 0.03; bx(L, [0, (y0 + y1) / 2, l / 2], [w, 0.03, l], c, "lisse", [-Math.atan2(y1 - y0, l), 0, 0], M, undefined, N); for (const s of [-1, 1]) bx(L, [s * w * 0.5, (y0 + y1) / 2 + 0.004, l / 2], [0.055, 0.036, l], CREME, "lisse", [-Math.atan2(y1 - y0, l), 0, 0], M, undefined, N);
-  const n = Math.max(1, Math.floor(l / 0.42)); for (let i = 0; i < n; i++) { const u = ((i + T * 0.9) % n) / n * l; if (u < 0.1 || u > l - 0.1) continue; const y = mel(y0, y1, u / l) + 0.022; for (const s of [-1, 1]) bx(L, [s * w * 0.14, y, u], [w * 0.36, 0.012, 0.075], CREME, "lisse", [0, s * 0.62, 0], M, undefined, N); }
+/** Ruban au sol, comme une ombre : des pieds de Kenza à la flèche (il enjambe ce qu'il faut). */
+function ruban(L: ListeO, P: V3[], w: number, T: number, c: string): void {
+  for (let j = 0; j + 1 < P.length; j++) {
+    const a = P[j], b = P[j + 1], d = Math.hypot(b[0] - a[0], b[2] - a[2]); if (d + Math.abs(b[1] - a[1]) < 0.1) continue; const dy = b[1] - a[1], l = Math.hypot(d, dy), M = tr(tr(null, [a[0], a[1] + 0.03, a[2]], [0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0]), [0, 0, 0], [-Math.atan2(dy, d), 0, 0]);
+    bx(L, [0, 0, l / 2], [w, 0.03, l + 0.03], c, "lisse", undefined, M, undefined, N); for (const s of [-1, 1]) bx(L, [s * w * 0.5, 0.004, l / 2], [0.055, 0.036, l + 0.03], CREME, "lisse", undefined, M, undefined, N);
+    const n = Math.max(1, Math.floor(l / 0.42)); for (let i = 0; i < n; i++) { const u = (((i + T * 0.9) % n) / n) * l; if (u < 0.1 || u > l - 0.1) continue; for (const s of [-1, 1]) bx(L, [s * w * 0.14, 0.022, u], [w * 0.36, 0.012, 0.075], CREME, "lisse", [0, s * 0.62, 0], M, undefined, N); }
+  }
 }
 const gris = (c: string, k: number): string => { if (k <= 0) return c; const n = parseInt(c.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255], g = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2] + 26; return `#${v.map((x) => Math.round(mel(x, g, k)).toString(16).padStart(2, "0")).join("")}`; };
 
 /** Dessine la flèche. `cam` : pour que ses yeux nous trouvent quand elle ne regarde rien de précis. */
 export function fleche(L: ListeO, f: Fl, T: number, cam: V3): void {
   const S = sqF(f), { base: B, tete: H, e } = S, l = f.leve ?? 1, m = f.mou ?? 0, g = f.gris ?? 0, I = gris(INDIGO, g), D = gris(FONCE, g), C = CREME, X = (p: V3, s: V3, c: string, M: M4, r?: V3, k: Parameters<typeof bx>[4] = "lisse") => bx(L, p, s, c, k, r, M, undefined, N);
-  if (f.lien) ruban(L, f.lien, f.p, 0.5 * (f.ech ?? 1), T, I);
+  if (f.lien) ruban(L, [...f.lien, f.p], 0.5 * Math.min(1.1, f.ech ?? 1), T, I);
   // jambes et baskets : elles n'existent que quand elle se lève
   const j = borne(l * 2 - 0.6);
   if (j > 0.05) for (const s of [1, -1] as const) { const a = f.pas === undefined ? 0 : 0.75 * Math.sin(f.pas + (s > 0 ? 0 : PI)), Q = tr(B, [s * 0.24, 0.06, 0], [a, 0, 0]); X([0, -0.1 * j, 0], [0.13, 0.26 * j, 0.13], D, Q, undefined, "tissu"); if (s > 0 && f.nu) { X([0, -0.225 * j, 0.05], [0.2, 0.1, 0.3], "#FFE0E8", Q, undefined, "laine"); X([0.07, -0.21 * j, 0.18], [0.07, 0.07, 0.08], "#E8A8B8", Q, undefined, "laine"); } else { X([0, -0.21 * j, 0.06], [0.25, 0.14, 0.38], s > 0 ? "#FF5A3E" : "#FFC22E", Q); X([0, -0.275 * j, 0.06], [0.28, 0.04, 0.43], C, Q); } }

@@ -19,7 +19,7 @@ function perron(L: ListeO): void {
   bx(L, [0, HP / 2 - 0.05, ZPER / 2 - 0.75], [5.4, HP - 0.1, ZPER + 1.5], "#B4824A", "bois", undefined, null, undefined, "perron"); bx(L, [0, HM / 2, (ZPER + ZMAR) / 2], [5.4, HM, ZMAR - ZPER], "#C8945A", "bois", undefined, null, undefined, "marche"); bx(L, [0, HM - 0.02, ZMAR - 0.02], [5.44, 0.06, 0.1], "#E8BE88", "bois", undefined, null, undefined, N); bx(L, [0, HP - 0.02, ZPER - 0.02], [5.44, 0.07, 0.1], "#F0CA94", "bois", undefined, null, undefined, N);
 }
 function jardinet(L: ListeO, cloture = true): void {
-  for (const s of [-1, 1]) sol(L, s * 5.3, 1.6, 9.4, 9.4, "#8CC46E", "herbe"); sol(L, -0.3, 4.6, 1.9, 3.4, "#8CC46E", "herbe", -0.004);
+  for (const s of [-1, 1]) sol(L, s * 5.3, 1.6, 9.4, 9.4, "#8CC46E", "herbe"); sol(L, -0.3, 4.6, 2.3, 3.4, "#8CC46E", "herbe", 0.012);
   // allée de dalles jusqu'au portail
   for (let i = 0; i < 5; i++) bx(L, [XG + (i === 0 ? 0.35 : 0.08 * (i % 2)), 0.02, ZMAR + 0.42 + i * 0.6], [1.5 - 0.12 * (i % 2), 0.07, 0.52], i % 2 ? "#E2D6C0" : "#D4C6AE", "pierre", [0, 0.05 * (i % 3 - 1), 0], null, undefined, N);
   if (cloture) barriere(L, -7, XG - 1.25, ZG); if (cloture) barriere(L, XG + 1.25, 7, ZG);
@@ -30,7 +30,7 @@ function jardinet(L: ListeO, cloture = true): void {
 function boite(L: ListeO, x: number, z: number, ry: number): void { const M = rep([x, 0, z], ry); cy(L, [0, 0.6, 0], [0.11, 1.2, 0.11], "#8A5A34", "bois", undefined, M, undefined, N); bx(L, [0, 1.36, 0], [0.92, 0.6, 0.5], "#2E8A7A", "tole", undefined, M, undefined, N); bx(L, [0, 1.7, 0], [1.0, 0.1, 0.58], "#1F6A5E", "tole", undefined, M, undefined, N); pq(L, [0, 1.36, 0.257], [0.8, 0.49], texBoite(), { M }); bx(L, [0.5, 1.6, 0.05], [0.05, 0.34, 0.12], ROUGE, "tole", undefined, M, undefined, N); }
 /** La rue devant chez elles : trottoir, chaussée, maisons d'en face. */
 function enFace(L: ListeO): void {
-  for (let i = 0; i < 3; i++) { sol(L, (i - 1) * 7, ZG + 1.75, 7, 3.1, i % 2 ? "#DDD6C8" : "#D6CFC0", "beton"); sol(L, (i - 1) * 7, ZG + 6.0, 7, 5.4, i % 2 ? "#A2A8B0" : "#9AA0AA", "pave", -0.06); sol(L, (i - 1) * 7, ZG + 10.2, 7, 3.0, "#D8D2C4", "beton"); } bx(L, [0, -0.01, ZG + 3.32], [21, 0.1, 0.16], "#EFEAE0", "pierre", undefined, null, undefined, N);
+  for (let i = 0; i < 3; i++) { sol(L, (i - 1) * 7, ZG + 1.75, 7, 3.1, i % 2 ? "#DDD6C8" : "#D6CFC0", "beton", 0.024); sol(L, (i - 1) * 7, ZG + 6.0, 7, 5.4, i % 2 ? "#A2A8B0" : "#9AA0AA", "pave", -0.06); sol(L, (i - 1) * 7, ZG + 10.2, 7, 3.0, "#D8D2C4", "beton"); } bx(L, [0, -0.01, ZG + 3.32], [21, 0.1, 0.16], "#EFEAE0", "pierre", undefined, null, undefined, N);
   const G: Array<[number, number, number, string, string, string]> = [[-8.3, 7.0, 6.2, "#E8A07A", "#5E4A66", "#F2E6D0"], [-1.2, 7.0, 6.9, "#F2D08A", "#8A4438", "#3E8A8E"], [5.9, 7.0, 6.0, "#A9CFE0", "#7A4438", "#F2E6D0"]]; G.forEach(([x, l, h, c, t, v], i) => maison(L, rep([x, 0, ZG + 11.6], PI), { l: l - 0.3, h, p: 4.4, c, toit: t, volets: v, porte: ["#7A3A2E", "#2E6A5E", "#5A2350"][i], lum: (k) => (k % 3 === 0 ? 0.35 : 0), etages: 2 }));
   arbre(L, [3.9, 0, ZG + 3.0], 4.8, 0, { g: 2, c: "#6AA84E" }); arbre(L, [-6.2, 0, ZG + 3.0], 5.2, 0, { g: 5, c: "#7AB45A" }); lampadaire(L, [-3.9, 0, ZG + 3.0], PI, 0, 5.0);
   { const M = rep([1.55, 0, ZG + 9.3], PI + 0.2); bx(L, [0, 1.9, 0], [2.7, 1.0, 0.1], "#5A2350", "bois", undefined, M, undefined, N); pq(L, [0, 1.9, 0.06], [2.6, 0.9], texEnseigne("TOUT DROIT !", "#5A2350", "#FFF3DA", 1024, 350), { M }); for (const x of [-1, 1]) cy(L, [x, 0.8, -0.05], [0.1, 1.6, 0.1], "#6A6E76", "metal", undefined, M, undefined, N); }
@@ -54,7 +54,7 @@ function facade(L: ListeO, cloture = true): void {
   bx(L, [XPORTE, HP + 0.03, 0.75], [1.4, 0.06, 0.8], "#8A5A34", "laine", undefined, null, undefined, N); cy(L, [2.2, HP + 0.22, 0.5], [0.34, 0.44, 0.34], "#3E8ACB", "tole", undefined, null, undefined, N); for (const x of [-2.42, -2.2]) bx(L, [x, HP + 0.2, 0.42], [0.17, 0.4, 0.34], JAUNE, "lisse", undefined, null, undefined, N);
 }
 /** Rue côté maison (vue de la rue : on n'a besoin que du trottoir). */
-const enFace2 = (L: ListeO): void => { for (let i = 0; i < 3; i++) { sol(L, (i - 1) * 7, ZG + 1.75, 7, 3.1, i % 2 ? "#DDD6C8" : "#D6CFC0", "beton"); sol(L, (i - 1) * 7, ZG + 6.0, 7, 5.4, i % 2 ? "#A2A8B0" : "#9AA0AA", "pave", -0.06); } arbre(L, [4.6, 0, 3.9], 4.4, 0, { g: 2, c: "#6AA84E" }); arbre(L, [-6.0, 0, 2.6], 5.0, 0, { g: 5, c: "#7AB45A" }); };
+const enFace2 = (L: ListeO): void => { for (let i = 0; i < 3; i++) { sol(L, (i - 1) * 7, ZG + 1.75, 7, 3.1, i % 2 ? "#DDD6C8" : "#D6CFC0", "beton", 0.024); sol(L, (i - 1) * 7, ZG + 6.0, 7, 5.4, i % 2 ? "#A2A8B0" : "#9AA0AA", "pave", -0.06); } arbre(L, [4.6, 0, 3.9], 4.4, 0, { g: 2, c: "#6AA84E" }); arbre(L, [-6.0, 0, 2.6], 5.0, 0, { g: 5, c: "#7AB45A" }); };
 
 // ------------------------------------------------------------------ La rue des règles
 export function rue(L: ListeO, fin = false): void {
