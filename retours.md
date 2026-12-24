@@ -15,3 +15,8 @@
 - La voix locale est REFUSÉE. Rendus arrêtés : image, son, miniatures et bios des 5 vidéos sont prêts, il ne manque que la nouvelle voix, puis `voix.json` à recaler, `son.py` et `rendu.sh <id> v2`.
 - Proposé : ElevenLabs (son abonnement, comme In This Town et Vox) ou une autre voix gratuite parmi 8 envoyées. Réponse à 13 h 02 : « Nan vois avec elevenlabs » → accord. Voix choisies : Léo et Adina (Étienne n'est plus dans son compte). Crédits après les 5 vidéos : environ 5 000 sur 121 000.
 
+
+## 23 déc. 2026, 23 h 48
+« fais des videos longues aussi dans ce style, on doit gratter des vues sur videos longues » ; « je veux 2 shorts par jours et des videos longues a la demande » ; longue = « entre 5 a 10 mins ».
+- Longue 1 livrée le 24 décembre : « L'ascenseur aux 5 duels », 7 min 13, avec les 5 premiers épisodes. Pas encore commentée par lui.
+- Crédits ElevenLabs : 1 638 restants le 24 décembre, remise à zéro le 14 janvier.

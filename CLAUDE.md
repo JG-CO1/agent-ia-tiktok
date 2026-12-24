@@ -78,6 +78,8 @@ Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video
 - Commentaire épinglé : à la main dans son Chrome (l'accès ne le permet pas). Une ou deux vidéos par jour au maximum.
 
 ## Pièges déjà réglés
+- Erreur React 300 au rendu (pas visible sur les images seules) : un `use…()` placé après un `return null` ou dans un `?:`. Toujours appeler les hooks en haut du composant.
+- Rendu long : la commande s'arrête au bout de 2 h, relancer la même ligne, elle reprend. Copie de livraison d'une longue : 6 600k (363 Mo pour 7 min, limite 400 Mo sur le Mac), environ 25 min.
 - Crête du son au-dessus de -0,9 dB après encodage : refaire seulement l'audio avec `alimiter=limit=0.74:level=false`, AAC 256k, image copiée.
 - Couleurs : pour juger une image tirée de la vidéo, l'extraire en PNG (en JPG, ffmpeg fausse le jaune).
 - Deux étiquettes voisines se chevauchent vite : écarter avec le 2e argument de `lab()`.
