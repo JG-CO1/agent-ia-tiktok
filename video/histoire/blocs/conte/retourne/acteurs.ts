@@ -322,8 +322,8 @@ function affiche(T: number): ActeurM[] {
     const lb = deb(l, r, EL, T, 0, { torse: 0.02, tete: [0, -0.02, 0], bg: [-0.5, 0.8, -1.6], bd: [-0.5, 0.8, -1.6] });
     return [lila(l, r, { ...lb, bg: [-1.1, 1.05, -0.5], bd: [-1.35, 1.15, -0.3] }, F("grand", "haut", "o"), T, { non: true, ouv: 1.7 }), zoe(z, r + 0.16, { ...zb, bd: [-0.2, 0.16, -0.5] }, RIRE(), T, { k: 0, non: true, elan: 0.2 }), petite(p, r - 0.12, deb(p, r - 0.12, EP, T, 1, { torse: -0.02, tete: [0, -0.06, 0.1], bg: coucou(0.17), bd: [0.1, 0.7, -1.6] }), RIRE(), T, { non: true, elan: 0.2 })];
   }
-  const p: V3 = [0.58, HP, 0.9], ry = -PI + 0.12, m = suit(trajet([[-1.0, ZG - 0.6], [-1.5, ZG + 5]], 208, 1.4), 209.3 + (T - 210) * 0.0, EZ), x = tire({ ...m, pose: { ...m.pose, tete: [0, 0.12, 0] } }, EZ);
-  return [petite(p, ry, deb(p, ry, EP, T, 1, { torse: -0.02, tete: [0, -0.08, 0.1], bg: coucou(0.17), bd: [-0.15, 0.2, -0.4] }), RIRE(), T, { non: true, elan: 0.3 }), zoe(m.p, m.ry, x.pose, F("normal", "triste", "ferme"), T, { k: 0.75, plus: x.plus })];
+  const p: V3 = [0.58, HP, 0.9], ry = -PI + 0.12, m = suit(trajet([[-1.15, ZG - 2.3], [-1.6, ZG + 5]], 208, 1.4), 209.3 + (T - 210) * 0.0, EZ), x = tire({ ...m, pose: { ...m.pose, tete: [0, 0.12, 0] } }, EZ);
+  return [petite(p, ry, deb(p, ry, EP, T, 1, { torse: -0.02, tete: [0, -0.08, 0.1], bg: coucou(0.17), bd: [-0.15, 0.2, -0.4] }), RIRE(), T, { non: true, elan: 0.3 }), zoe(m.p, m.ry, x.pose, F("normal", "triste", "ferme"), T, { k: 0.15, plus: x.plus })];
 }
 export { alea, carnet, note, oreiller, SOFA, CIBLE, EV };
 /** Le reflet doré qui se détache d'elle quand elle se retourne : il rapetisse, vole, et se pose sur la marche. `k` : 1 = lumière, 0 = petite fille. */
