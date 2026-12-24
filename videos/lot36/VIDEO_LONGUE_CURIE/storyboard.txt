@@ -1,0 +1,303 @@
+# Storyboard minuté — On avait même pas écrit son nom… elle devient Marie Curie ⚛️ Sa vie racontée en blocs
+
+Récit `vie-curie` · mise en scène `curie` · minutage de la VRAIE voix · durée 516.2 s · 1920×1080, 30 i/s.
+
+## Découpage par plan
+
+| # | Plan | Scène | Début (s) | Durée (s) | Narration | Mots affichés | Caméra et action | Transition |
+|---|---|---|---|---|---|---|---|---|
+| 1 | OUV-1 | 1 | 0.00 | 2.28 | Elle dort à côté d'un | ELLE · DORT · À · CÔTÉ · D'UN | Première image : le tube brille plein cadre, la caméra recule d'un coup, elle dort juste à côté | coupe franche |
+| 2 | OUV-1B | 1 | 2.28 | 1.69 | truc qui brille dans le noir. | TRUC · QUI · BRILLE · DANS · LE · NOIR | Le truc qui brille dans le noir : la caméra tourne autour du tube | coupe franche |
+| 3 | OUV-2 | 1 | 3.97 | 1.36 | Elle trouve ça joli. | ELLE · TROUVE · ÇA · JOLI | Très gros plan : elle trouve ça joli | coupe franche |
+| 4 | OUV-3 | 1 | 5.34 | 3.59 | Sauf que ce truc… il est en train de la rendre malade. | SAUF · QUE · CE · TRUC · IL · EST · EN · TRAIN · DE · LA · RENDRE · MALADE | Elle dort ; sur le mur, son ombre grandit | coupe franche |
+| 5 | OUV-4 | 1 | 8.92 | 1.86 | Elle, c'est Marie Curie. | ELLE · C'EST · MARIE · CURIE | Gros plan : elle, c'est Marie Curie | coupe franche |
+| 6 | OUV-5 | 1 | 10.78 | 1.15 | Deux prix Nobel. | DEUX · PRIX · NOBEL | Deux médailles d'or dans le noir | coupe franche |
+| 7 | OUV-6 | 1 | 11.93 | 1.94 | Et la première fois, on avait même pas | ET · LA · PREMIÈRE · FOIS · ON · AVAIT · MÊME · PAS | La première médaille, et à côté : une étiquette vide | coupe franche |
+| 8 | OUV-7 | 1 | 13.87 | 5.36 | écrit son nom. | ÉCRIT · SON · NOM | L'étiquette vide dans la lumière verte, le visage derrière ; la chambre respire (carton-titre) | coupe franche |
+| 9 | VAR-01 | 2 | 19.23 | 3.67 | Varsovie, le 7 novembre 1867. | VARSOVIE · LE · 7 · NOVEMBRE · 1867 | Varsovie sous la neige, 1867 | coupe franche |
+| 10 | VAR-02 | 2 | 22.90 | 1.47 | Un bébé arrive : | UN · BÉBÉ · ARRIVE | Un bébé arrive | coupe franche |
+| 11 | VAR-03 | 2 | 24.37 | 1.46 | Maria Skłodowska. | MARIA · SKŁODOWSKA | L'étiquette : Maria Skłodowska | coupe franche |
+| 12 | VAR-04 | 2 | 25.83 | 3.22 | C'est la petite dernière, après quatre frères et sœurs. | C'EST · LA · PETITE · DERNIÈRE · APRÈS · QUATRE · FRÈRES · ET · SŒURS | Quatre têtes au bord du berceau | coupe franche |
+| 13 | VAR-05 | 2 | 29.05 | 2.19 | Chez elle, papa et maman sont profs. | CHEZ · ELLE · PAPA · ET · MAMAN · SONT · PROFS | Papa et maman sont profs | coupe franche |
+| 14 | VAR-06 | 2 | 31.23 | 2.39 | Et la gamine, elle est curieuse de tout. | ET · LA · GAMINE · ELLE · EST · CURIEUSE · DE · TOUT | L'œil dans la loupe | coupe franche |
+| 15 | VAR-07 | 2 | 33.62 | 1.94 | Et puis elle a onze ans… et elle | ET · PUIS · ELLE · A · ONZE · ANS · ET · ELLE | Onze ans, entre deux chaises vides | coupe franche |
+| 16 | VAR-08 | 2 | 35.56 | 2.43 | perd sa mère, de la tuberculose. | PERD · SA · MÈRE · DE · LA · TUBERCULOSE | La chaise de sa mère | coupe franche |
+| 17 | VAR-09 | 2 | 38.00 | 2.85 | Sa grande sœur aussi est partie, du typhus. | SA · GRANDE · SŒUR · AUSSI · EST · PARTIE · DU · TYPHUS | Le ruban de sa grande sœur | coupe franche |
+| 18 | VAR-10 | 2 | 40.84 | 2.97 | Franchement, à onze ans, y'a de quoi tout lâcher. | FRANCHEMENT · À · ONZE · ANS · Y'A · DE · QUOI · TOUT · LÂCHER | Sa main sur la nappe | coupe franche |
+| 19 | VAR-11 | 2 | 43.81 | 1.57 | Elle, elle s'accroche. | ELLE · ELLE · S'ACCROCHE | Elle s'accroche | coupe franche |
+| 20 | VAR-12 | 2 | 45.38 | 2.10 | À l'école, elle est super forte. | À · L'ÉCOLE · ELLE · EST · SUPER · FORTE | Premier rang, le doigt levé | coupe franche |
+| 21 | VAR-13 | 2 | 47.48 | 2.24 | Sauf qu'au moment d'aller à l'université… | SAUF · QU'AU · MOMENT · D'ALLER · À · L'UNIVERSITÉ | La grande porte de l'université | coupe franche |
+| 22 | VAR-14 | 2 | 49.72 | 0.85 | c'est non. | C'EST · NON | C'est non | coupe franche |
+| 23 | VAR-15 | 2 | 50.57 | 1.81 | À Varsovie, l'université, c'est | À · VARSOVIE · L'UNIVERSITÉ · C'EST | La porte se referme sur elle | coupe franche |
+| 24 | VAR-16 | 2 | 52.39 | 1.44 | réservé aux garçons. | RÉSERVÉ · AUX · GARÇONS | Immense | coupe franche |
+| 25 | VAR-17 | 2 | 53.83 | 1.64 | Alors elle fait un truc de film. | ALORS · ELLE · FAIT · UN · TRUC · DE · FILM | Elle file dans la nuit | coupe franche |
+| 26 | VAR-18 | 2 | 55.47 | 2.20 | Elle va en cours… en cachette. | ELLE · VA · EN · COURS · EN · CACHETTE | Trois coups à une porte | coupe franche |
+| 27 | VAR-19 | 2 | 57.67 | 2.31 | Ça s'appelle l'université volante. | ÇA · S'APPELLE · L'UNIVERSITÉ · VOLANTE | L'université volante | coupe franche |
+| 28 | VAR-20 | 2 | 59.97 | 1.03 | Des cours secrets, | DES · COURS · SECRETS | Chut : une patrouille | coupe franche |
+| 29 | VAR-21 | 2 | 61.01 | 1.53 | pour apprendre quand même. | POUR · APPRENDRE · QUAND · MÊME | Les formules s'envolent | coupe franche |
+| 30 | VAR-22 | 2 | 62.53 | 2.86 | Et avec sa sœur Bronia, elles ont le même rêve : | ET · AVEC · SA · SŒUR · BRONIA · ELLES · ONT · LE · MÊME · RÊVE | Avec sa sœur Bronia | coupe franche |
+| 31 | VAR-23 | 2 | 65.39 | 2.25 | partir étudier à l'étranger. | PARTIR · ÉTUDIER · À · L'ÉTRANGER | Partir étudier à l'étranger | coupe franche |
+| 32 | VAR-24 | 2 | 67.65 | 3.05 | Mais y'a pas d'argent. Alors elles passent un marché. | MAIS · Y'A · PAS · D'ARGENT · ALORS · ELLES · PASSENT · UN · MARCHÉ | Quelques pièces, c'est tout | coupe franche |
+| 33 | VAR-25 | 2 | 70.70 | 1.73 | Un vrai pacte de sœurs. | UN · VRAI · PACTE · DE · SŒURS | Le pacte des deux doigts | coupe franche |
+| 34 | VAR-26 | 2 | 72.43 | 1.40 | Toi, tu pars étudier, | TOI · TU · PARS · ÉTUDIER | Bronia part la première | coupe franche |
+| 35 | VAR-27 | 2 | 73.83 | 1.98 | et moi, je bosse pour te payer ça. | ET · MOI · JE · BOSSE · POUR · TE · PAYER · ÇA | Je bosse pour te payer ça | coupe franche |
+| 36 | VAR-28 | 2 | 75.81 | 1.69 | Et après, on échange. | ET · APRÈS · ON · ÉCHANGE | Et après, on échange | coupe franche |
+| 37 | VAR-29 | 2 | 77.50 | 2.52 | Et elle tient parole. Pendant à peu près cinq ans, | ET · ELLE · TIENT · PAROLE · PENDANT · À · PEU · PRÈS · CINQ · ANS | Des enfants qui courent | coupe franche |
+| 38 | VAR-30 | 2 | 80.02 | 2.43 | elle donne des cours, et elle est gouvernante. | ELLE · DONNE · DES · COURS · ET · ELLE · EST · GOUVERNANTE | Elle donne des cours | coupe franche |
+| 39 | VAR-31 | 2 | 82.45 | 2.64 | Et dès qu'elle a une minute, elle ouvre ses livres. | ET · DÈS · QU'ELLE · A · UNE · MINUTE · ELLE · OUVRE · SES · LIVRES | Une minute, un livre | coupe franche |
+| 40 | VAR-32 | 2 | 85.09 | 2.49 | De la physique, de la chimie, des maths. | DE · LA · PHYSIQUE · DE · LA · CHIMIE · DES · MATHS | Physique, chimie, maths | coupe franche |
+| 41 | VAR-33 | 2 | 87.58 | 1.14 | Toute seule. | TOUTE · SEULE | Toute seule | coupe franche |
+| 42 | VAR-34 | 2 | 88.72 | 1.65 | Cinq ans, c'est long. | CINQ · ANS · C'EST · LONG | Cinq ans, cinq bougies | coupe franche |
+| 43 | VAR-35 | 2 | 90.37 | 1.69 | Mais en 1891… | MAIS · EN · 1891 | 1891 | coupe franche |
+| 44 | VAR-36 | 2 | 92.06 | 1.36 | c'est enfin son tour. | C'EST · ENFIN · SON · TOUR | C'est enfin son tour | coupe franche |
+| 45 | VAR-37 | 2 | 93.42 | 1.44 | Elle fait sa valise. | ELLE · FAIT · SA · VALISE | Elle fait sa valise | coupe franche |
+| 46 | VAR-38 | 2 | 94.86 | 2.12 | Direction Paris. | DIRECTION · PARIS | Direction Paris | coupe franche |
+| 47 | SOR-01 | 3 | 96.99 | 2.39 | À Paris, elle s'inscrit à la Sorbonne. | À · PARIS · ELLE · S'INSCRIT · À · LA · SORBONNE | 1891. La cour de la Sorbonne au soleil : Marie arrive, valise à la main, et lève les yeux | coupe franche |
+| 48 | SOR-02 | 3 | 99.38 | 1.32 | Et petit à petit, | ET · PETIT · À · PETIT | Au bureau des inscriptions, elle écrit son nom dans le grand registre | coupe franche |
+| 49 | SOR-03 | 3 | 100.70 | 1.90 | Maria devient Marie. | MARIA · DEVIENT · MARIE | Sur la ligne : « Maria ». Un trait barre le a, un e s'écrit : « Marie » | coupe franche |
+| 50 | MAN-01 | 3 | 102.59 | 1.73 | Elle a presque pas un rond. | ELLE · A · PRESQUE · PAS · UN · ROND | Une mansarde sous les toits de zinc : elle retourne sa bourse, une seule pièce tombe | coupe franche |
+| 51 | MAN-02 | 3 | 104.33 | 2.80 | Elle mange des tartines de beurre, et elle boit du thé. | ELLE · MANGE · DES · TARTINES · DE · BEURRE · ET · ELLE · BOIT · DU · THÉ | Pain beurré, puis thé brûlant : c'est tout le menu | coupe franche |
+| 52 | MAN-03 | 3 | 107.13 | 2.14 | Des fois, sa santé suit pas. | DES · FOIS · SA · SANTÉ · SUIT · PAS | Certains jours le corps lâche : assise au bord du lit sous un châle, elle frissonne | coupe franche |
+| 53 | MAN-04 | 3 | 109.27 | 1.07 | Mais elle bosse. | MAIS · ELLE · BOSSE | La bougie s'allume : ses yeux se posent sur le livre. Elle s'y remet | coupe franche |
+| 54 | MAN-05 | 3 | 110.35 | 0.82 | Elle bosse, | ELLE · BOSSE | Elle bosse : le soir, la pile monte | coupe franche |
+| 55 | MAN-06 | 3 | 111.17 | 0.78 | elle bosse, | ELLE · BOSSE | Elle bosse : en pleine nuit, la bougie a fondu | coupe franche |
+| 56 | MAN-07 | 3 | 111.95 | 1.11 | elle bosse ! | ELLE · BOSSE ! | Elle bosse : l'aube se lève, la pile la dépasse | coupe franche |
+| 57 | DIP-01 | 3 | 113.07 | 3.63 | En 1893, elle décroche son diplôme de physique. | EN · 1893 · ELLE · DÉCROCHE · SON · DIPLÔME · DE · PHYSIQUE | Sur les marches de la Sorbonne, elle déroule son diplôme de physique : 1893 | coupe franche |
+| 58 | DIP-02 | 3 | 116.70 | 2.64 | Et l'année d'après, un deuxième. En maths. | ET · L'ANNÉE · D'APRÈS · UN · DEUXIÈME · EN · MATHS | Au mur de la mansarde, une main épingle le deuxième : mathématiques, 1894 | coupe franche |
+| 59 | DIP-03 | 3 | 119.34 | 0.99 | Tranquille. | TRANQUILLE | Bras croisés devant ses deux diplômes, petit sourire : tranquille | coupe franche |
+| 60 | PIE-01 | 3 | 120.33 | 2.97 | Et puis on lui demande d'étudier l'acier, et ses aimants. | ET · PUIS · ON · LUI · DEMANDE · D'ÉTUDIER · L'ACIER · ET · SES · AIMANTS | Un gros aimant descend sur l'établi : les clous lui sautent dessus | coupe franche |
+| 61 | PIE-02 | 3 | 123.29 | 1.90 | Pour ça, il lui faut un labo. | POUR · ÇA · IL · LUI · FAUT · UN · LABO | La mansarde est trop petite pour étudier l'acier : l'aimant attrape la bouilloire | coupe franche |
+| 62 | PIE-03 | 3 | 125.19 | 2.23 | Alors un collègue lui présente un physicien. | ALORS · UN · COLLÈGUE · LUI · PRÉSENTE · UN · PHYSICIEN | Au labo, un collègue fait les présentations : Marie, Pierre | coupe franche |
+| 63 | PIE-04 | 3 | 127.42 | 1.86 | Il s'appelle Pierre Curie. | IL · S'APPELLE · PIERRE · CURIE | Pierre Curie : barbe courte, regard doux | coupe franche |
+| 64 | PIE-05 | 3 | 129.27 | 0.95 | Et là… | ET · LÀ | Leurs mains sur le même aimant : clac. Ils lèvent les yeux | coupe franche |
+| 65 | PIE-06 | 3 | 130.22 | 1.48 | bah ils tombent amoureux. | BAH · ILS · TOMBENT · AMOUREUX | Le soir, sous les réverbères, ils marchent côte à côte sans s'arrêter de parler | coupe franche |
+| 66 | MAR-01 | 3 | 131.71 | 2.47 | Le 26 juillet 1895, | LE · 26 · JUILLET · 1895 | 26 juillet 1895 : au registre, une plume écrit un nom : « Marie Curie » | coupe franche |
+| 67 | MAR-02 | 3 | 134.18 | 1.15 | ils se marient. | ILS · SE · MARIENT | Robe bleu sombre, petit bouquet, pétales : ils se marient dans un jardin | coupe franche |
+| 68 | IRE-01 | 3 | 135.34 | 3.05 | En 1897, leur première fille arrive | EN · 1897 · LEUR · PREMIÈRE · FILLE · ARRIVE | 1897 : penchés sur le berceau d'osier, ils découvrent leur première fille | coupe franche |
+| 69 | IRE-02 | 3 | 138.39 | 2.23 | : Irène. Retiens bien ce prénom. | IRÈNE · RETIENS · BIEN · CE · PRÉNOM | Le bébé ouvre les yeux. Sur la couverture, un prénom brodé : Irène | coupe franche |
+| 70 | RAY-01 | 3 | 140.61 | 2.68 | À cette époque, un physicien, Henri Becquerel, | À · CETTE · ÉPOQUE · UN · PHYSICIEN · HENRI · BECQUEREL | Dans son cabinet, Henri Becquerel pose un caillou d'uranium sur une plaque photo | coupe franche |
+| 71 | RAY-02 | 3 | 143.29 | 1.77 | a remarqué un truc bizarre : | A · REMARQUÉ · UN · TRUC · BIZARRE | La plaque est tachée. Il n'en revient pas | coupe franche |
+| 72 | RAY-03 | 3 | 145.07 | 3.22 | l'uranium, il envoie des rayons. Tout seul. | L'URANIUM · IL · ENVOIE · DES · RAYONS · TOUT · SEUL | Au ras de la plaque : la tache grandit toute seule, des traits dorés sortent du caillou | coupe franche |
+| 73 | MES-01 | 3 | 148.28 | 3.09 | Et Marie, ça la rend dingue. Elle veut comprendre. | ET · MARIE · ÇA · LA · REND · DINGUE · ELLE · VEUT · COMPRENDRE | Marie tourne le caillou devant ses yeux : ça la rend dingue | coupe franche |
+| 74 | MES-02 | 3 | 151.38 | 3.18 | Elle mesure, elle recommence, elle mesure encore. | ELLE · MESURE · ELLE · RECOMMENCE · ELLE · MESURE · ENCORE | Elle mesure, le jour, le soir, le lendemain : l'aiguille revient au même endroit | coupe franche |
+| 75 | MES-03 | 3 | 154.55 | 2.72 | Elle change la forme de l'uranium, elle change tout. | ELLE · CHANGE · LA · FORME · DE · L'URANIUM · ELLE · CHANGE · TOUT | Le caillou écrasé, chauffé, mouillé : toujours les mêmes rayons | coupe franche |
+| 76 | MES-04 | 3 | 157.27 | 2.35 | Et les rayons, eux, ils bougent pas ! | ET · LES · RAYONS · EUX · ILS · BOUGENT · PAS ! | Elle tapote l'appareil : l'aiguille ne bouge pas d'un trait | coupe franche |
+| 77 | ATO-01 | 3 | 159.62 | 1.86 | Alors elle a une idée de génie : | ALORS · ELLE · A · UNE · IDÉE · DE · GÉNIE | Vue depuis le caillou : une lueur d'or monte sur son visage. L'idée | coupe franche |
+| 78 | ATO-02 | 3 | 161.48 | 2.12 | et si ça venait de l'intérieur | ET · SI · ÇA · VENAIT · DE · L'INTÉRIEUR ? | Le caillou s'ouvre, on plonge dedans, vers la lumière | coupe franche |
+| 79 | ATO-03 | 3 | 163.60 | 1.48 | ? De l'atome lui-même | DE · L'ATOME · LUI-MÊME ? | Au cœur de tout : un atome d'or qui tourne et rayonne | coupe franche |
+| 80 | ATO-04 | 3 | 165.08 | 1.22 | ? C'est énorme. | C'EST · ÉNORME | Marie, toute petite devant l'atome géant : c'est énorme | coupe franche |
+| 81 | MOT-01 | 3 | 166.30 | 2.43 | Et comme y'a pas de mot pour ça, elle en trouve un. | ET · COMME · Y'A · PAS · DE · MOT · POUR · ÇA · ELLE · EN · TROUVE · UN | Devant le tableau noir vide, la craie en l'air : il n'y a pas de mot pour ça | coupe franche |
+| 82 | MOT-02 | 3 | 168.74 | 1.53 | La radioactivité. | LA · RADIOACTIVITÉ | La craie écrit, lettre après lettre : RADIOACTIVITÉ | coupe franche |
+| 83 | MOT-03 | 3 | 170.26 | 2.27 | Ouais, ce mot-là, c'est le sien. | OUAIS · CE · MOT-LÀ · C'EST · LE · SIEN | Sous le mot, elle fixe son nom. Ce mot-là, c'est le sien | coupe franche |
+| 84 | AID-01 | 3 | 172.53 | 3.24 | Et Pierre, quand il voit ça, il fait un truc très fort : | ET · PIERRE · QUAND · IL · VOIT · ÇA · IL · FAIT · UN · TRUC · TRÈS · FORT | À son bureau, Pierre lève la tête de ses calculs et regarde Marie mesurer | coupe franche |
+| 85 | AID-02 | 3 | 175.78 | 2.16 | il met ses propres recherches de côté… | IL · MET · SES · PROPRES · RECHERCHES · DE · CÔTÉ | Il referme son cahier et le pousse de côté | coupe franche |
+| 86 | AID-03 | 3 | 177.93 | 2.58 | et il vient l'aider, elle. | ET · IL · VIENT · L'AIDER · ELLE | Il vient se mettre à côté d'elle. Elle sourit | coupe franche |
+| 87 | CAB-1 | 4 | 180.51 | 2.06 | Leur labo, faut que je t'explique. | LEUR · LABO · FAUT · QUE · JE · T'EXPLIQUE | La cour : un hangar de planches, et un visiteur très digne | coupe franche |
+| 88 | CAB-2 | 4 | 182.57 | 3.22 | Un chimiste allemand super respecté vient le visiter. | UN · CHIMISTE · ALLEMAND · SUPER · RESPECTÉ · VIENT · LE · VISITER | Ostwald entre, chapeau sur la tête | coupe franche |
+| 89 | CAB-3 | 4 | 185.79 | 1.40 | Et il croit que c'est une blague. | ET · IL · CROIT · QUE · C'EST · UNE · BLAGUE ! | Gros plan : il cherche le vrai labo | coupe franche |
+| 90 | CAB-4 | 4 | 187.19 | 1.26 | J'te jure ! | — | Contrechamp : non, ce n'est pas une blague | coupe franche |
+| 91 | CAB-5 | 4 | 188.46 | 2.57 | Il dit que ça ressemble à un mélange entre une écurie… | IL · DIT · QUE · ÇA · RESSEMBLE · À · UN · MÉLANGE · ENTRE · UNE · ÉCURIE | « Une écurie » : un cheval passe la tête | coupe franche |
+| 92 | CAB-6 | 4 | 191.03 | 1.61 | et une cabane à patates. | ET · UNE · CABANE · À · PATATES | Gros plan : des cailloux… ou des patates | coupe franche |
+| 93 | CAB-7 | 4 | 192.63 | 1.15 | Le toit fuit. | LE · TOIT · FUIT | Gros plan : le toit fuit, le seau déborde | coupe franche |
+| 94 | CAB-8 | 4 | 193.79 | 1.81 | Y'a des courants d'air partout. | Y'A · DES · COURANTS · D'AIR · PARTOUT | Courant d'air : les papiers s'envolent | coupe franche |
+| 95 | CHA-1 | 4 | 195.60 | 2.31 | Et c'est là-dedans que Marie passe ses journées, | ET · C'EST · LÀ-DEDANS · QUE · MARIE · PASSE · SES · JOURNÉES | Une barre de fer aussi grande qu'elle | coupe franche |
+| 96 | CHA-2 | 4 | 197.91 | 1.95 | devant des chaudrons qui bouillent. | DEVANT · DES · CHAUDRONS · QUI · BOUILLENT | Gros plan : la pâte noire bout | coupe franche |
+| 97 | CHA-3 | 4 | 199.86 | 2.83 | Dedans, y'a un minerai : la pechblende. | DEDANS · Y'A · UN · MINERAI · LA · PECHBLENDE | La pechblende dans ses mains | coupe franche |
+| 98 | CHA-4 | 4 | 202.70 | 1.03 | Et elle remue. | ET · ELLE · REMUE | Le matin : elle remue | coupe franche |
+| 99 | CHA-5 | 4 | 203.73 | 1.15 | Et elle remue. | ET · ELLE · REMUE | Sous la pluie : elle remue | coupe franche |
+| 100 | CHA-6 | 4 | 204.88 | 1.77 | Des journées entières. | DES · JOURNÉES · ENTIÈRES | Sous la neige : des journées entières | coupe franche |
+| 101 | CHA-7 | 4 | 206.66 | 2.64 | Le soir, elle est cassée de fatigue. | LE · SOIR · ELLE · EST · CASSÉE · DE · FATIGUE | Le soir : cassée de fatigue | coupe franche |
+| 102 | CHA-8 | 4 | 209.29 | 1.32 | Au total, il en passe | AU · TOTAL · IL · EN · PASSE | Gros plan : des tonnes entre ses mains | coupe franche |
+| 103 | CHA-9 | 4 | 210.61 | 2.67 | des tonnes entre ses mains. Des tonnes ! | DES · TONNES · ENTRE · SES · MAINS · DES · TONNES ! | La montagne de sacs monte jusqu'au toit | coupe franche |
+| 104 | POL-1 | 4 | 213.28 | 2.94 | Pour trouver un truc que personne a jamais vu. | POUR · TROUVER · UN · TRUC · QUE · PERSONNE · A · JAMAIS · VU | Gros plan : elle cherche ce que personne n'a vu | coupe franche |
+| 105 | POL-2 | 4 | 216.22 | 2.97 | Et en 1898… ça paye. | ET · EN · 1898 · ÇA · PAYE | Le cahier : 1898. Et une étincelle | coupe franche |
+| 106 | POL-3 | 4 | 219.19 | 1.57 | Un élément tout neuf. | UN · ÉLÉMENT · TOUT · NEUF | Un élément tout neuf : deux visages au-dessus de l'étincelle | coupe franche |
+| 107 | POL-4 | 4 | 220.76 | 1.90 | Elle l'appelle le polonium. | ELLE · L'APPELLE · LE · POLONIUM | Elle écrit son nom : polonium | coupe franche |
+| 108 | POL-5 | 4 | 222.66 | 2.02 | Pour la Pologne. Son pays. | POUR · LA · POLOGNE · SON · PAYS | La Pologne au crayon, puis son visage | coupe franche |
+| 109 | POL-6 | 4 | 224.68 | 2.35 | Et juste après, ils en repèrent un deuxième. | ET · JUSTE · APRÈS · ILS · EN · REPÈRENT · UN · DEUXIÈME | L'aiguille saute : il y en a un deuxième | coupe franche |
+| 110 | POL-7 | 4 | 227.03 | 1.32 | Le radium. | LE · RADIUM | Gros plan : la première lueur du radium | coupe franche |
+| 111 | RET-1 | 4 | 228.35 | 3.05 | Sauf que le repérer, ça suffit pas. Faut le montrer. | SAUF · QUE · LE · REPÉRER · ÇA · SUFFIT · PAS · FAUT · LE · MONTRER | « Faut le montrer » : une main tendue, vide | coupe franche |
+| 112 | RET-2 | 4 | 231.40 | 1.24 | Alors elle y retourne. | ALORS · ELLE · Y · RETOURNE | Gros plan : elle reprend la barre | coupe franche |
+| 113 | RET-3 | 4 | 232.63 | 2.97 | Les chaudrons, les courants d'air, la fatigue. | LES · CHAUDRONS · LES · COURANTS · D'AIR · LA · FATIGUE | Le même geste, plus lourd | coupe franche |
+| 114 | POU-1 | 4 | 235.60 | 2.56 | Et en 1902, les Curie l'annoncent : | ET · EN · 1902 · LES · CURIE · L'ANNONCENT | 1902 : les Curie l'annoncent | coupe franche |
+| 115 | POU-2 | 4 | 238.16 | 2.47 | ils en ont. Du radium pur. | ILS · EN · ONT · DU · RADIUM · PUR | Elle soulève le couvercle : la lumière | coupe franche |
+| 116 | POU-3 | 4 | 240.63 | 1.24 | Un décigramme. | UN · DÉCIGRAMME | Très gros plan : un décigramme sur la balance | coupe franche |
+| 117 | POU-4 | 4 | 241.87 | 3.05 | Des tonnes de cailloux… pour une poussière. | DES · TONNES · DE · CAILLOUX · POUR · UNE · POUSSIÈRE | Toute la montagne… pour un grain | coupe franche |
+| 118 | POU-5 | 4 | 244.92 | 1.79 | Mais quelle poussière | MAIS · QUELLE · POUSSIÈRE ! | La lampe s'éteint : le hangar entier s'illumine | coupe franche |
+| 119 | POU-6 | 4 | 246.71 | 1.35 | ! Elle brille dans le noir. | ELLE · BRILLE · DANS · LE · NOIR | Gros plan : les reflets dans leurs yeux | coupe franche |
+| 120 | POU-7 | 4 | 248.06 | 1.81 | Elle chauffe toute seule. | ELLE · CHAUFFE · TOUTE · SEULE | Elle chauffe toute seule : ses mains autour | coupe franche |
+| 121 | POC-1 | 4 | 249.87 | 1.40 | Pierre en garde dans sa poche, | PIERRE · EN · GARDE · DANS · SA · POCHE | Gros plan : la poche de Pierre luit | coupe franche |
+| 122 | POC-2 | 4 | 251.27 | 1.36 | pour la montrer aux gens. | POUR · LA · MONTRER · AUX · GENS | Les gens se penchent | coupe franche |
+| 123 | VEI-1 | 4 | 252.63 | 3.92 | Et Marie, le soir, elle en met à côté de son lit. Comme une veilleuse. | ET · MARIE · LE · SOIR · ELLE · EN · MET · À · CÔTÉ · DE · SON · LIT · COMME · UNE · VEILLEUSE | Le soir : elle en pose à côté de son lit | coupe franche |
+| 124 | VEI-2 | 4 | 256.55 | 3.42 | Tu te souviens ? Et personne sait que c'est dangereux. | TU · TE · SOUVIENS ? · ET · PERSONNE · SAIT · QUE · C'EST · DANGEREUX | Le cadre du début : on comprend | coupe franche |
+| 125 | VEI-3 | 4 | 259.97 | 1.67 | Personne. | PERSONNE | La lumière, seule | coupe franche |
+| 126 | LET-1 | 5 | 261.65 | 2.23 | 1903. À Paris, | 1903 · À · PARIS | 1903. Un salon tout doré : six savants de l'Académie écrivent ensemble | coupe franche |
+| 127 | LET-2 | 5 | 263.87 | 2.14 | des membres de l'Académie des sciences écrivent | DES · MEMBRES · DE · L'ACADÉMIE · DES · SCIENCES · ÉCRIVENT | Au ras de la table : les visages penchés, les plumes qui courent | coupe franche |
+| 128 | LET-3 | 5 | 266.02 | 3.19 | une lettre en Suède. Pour le prix Nobel de physique. | UNE · LETTRE · EN · SUÈDE · POUR · LE · PRIX · NOBEL · DE · PHYSIQUE | L'enveloppe pour la Suède : le cachet de la poste tombe | coupe franche |
+| 129 | LET-4 | 5 | 269.20 | 4.69 | Dedans, y'a la radioactivité. Y'a Pierre Curie. Y'a Henri Becquerel. | DEDANS · Y'A · LA · RADIOACTIVITÉ · Y'A · PIERRE · CURIE · Y'A · HENRI · BECQUEREL | La plume descend la lettre : la radioactivité, Pierre Curie, Henri Becquerel | coupe franche |
+| 130 | ABS-1 | 5 | 273.89 | 3.42 | Et Marie ? Rien. Son nom, il y est même pas. | ET · MARIE ? · RIEN · SON · NOM · IL · Y · EST · MÊME · PAS | La liste, et sa quatrième ligne : vide. Rien, silence | coupe franche |
+| 131 | ABS-2 | 5 | 277.32 | 0.74 | Attends. | ATTENDS | « Attends. » Tout se fige : les plumes, les feuilles, la goutte d'encre | coupe franche |
+| 132 | ABS-3 | 5 | 278.06 | 1.65 | Les chaudrons, c'était elle. | LES · CHAUDRONS · C'ÉTAIT · ELLE | Dans la lettre même : les chaudrons, c'est elle | coupe franche |
+| 133 | ABS-4 | 5 | 279.71 | 2.52 | Le mot radioactivité, c'était elle. | LE · MOT · RADIOACTIVITÉ · C'ÉTAIT · ELLE | Le tableau noir : RADIOACTIVITÉ, et la main qui l'écrit, c'est la sienne | coupe franche |
+| 134 | ABS-5 | 5 | 282.22 | 1.42 | Et y'a pas son nom | ET · Y'A · PAS · SON · NOM ! | Elle tient une étiquette vide : ils n'ont pas mis son nom | coupe franche |
+| 135 | SUE-1 | 5 | 283.64 | 2.14 | ! Heureusement, en Suède, un prof de maths | HEUREUSEMENT · EN · SUÈDE · UN · PROF · DE · MATHS | Stockholm, la neige : le professeur Mittag-Leffler lit la lettre | coupe franche |
+| 136 | SUE-2 | 5 | 285.78 | 1.47 | trouve ça abusé. | TROUVE · ÇA · ABUSÉ | De tout près : il trouve ça abusé | coupe franche |
+| 137 | SUE-3 | 5 | 287.25 | 3.71 | Il s'appelle Gösta Mittag-Leffler, et il prévient Pierre. | IL · S'APPELLE · GÖSTA · MITTAG-LEFFLER · ET · IL · PRÉVIENT · PIERRE | Il pose la lettre, attrape sa plume et prévient Pierre | coupe franche |
+| 138 | COM-1 | 5 | 290.96 | 2.60 | Et Pierre, il fait exactement ce qu'il faut : | ET · PIERRE · IL · FAIT · EXACTEMENT · CE · QU'IL · FAUT | Pierre lit la lettre de Suède, debout, et regarde Marie qui travaille | coupe franche |
+| 139 | COM-2 | 5 | 293.56 | 1.61 | il écrit au comité, et il | IL · ÉCRIT · AU · COMITÉ · ET · IL | Penché sur la table, il écrit au comité | coupe franche |
+| 140 | COM-3 | 5 | 295.17 | 2.64 | demande qu'on les regarde ensemble. Tous les deux. | DEMANDE · QU'ON · LES · REGARDE · ENSEMBLE · TOUS · LES · DEUX | Il pousse la feuille vers elle : « Tous les deux » | coupe franche |
+| 141 | NOB-1 | 5 | 297.81 | 1.86 | Et cette année-là… Marie Curie | ET · CETTE · ANNÉE-LÀ · MARIE · CURIE | La plume géante écrit enfin son nom, en or | coupe franche |
+| 142 | NOB-2 | 5 | 299.67 | 1.73 | devient la première femme de l'histoire | DEVIENT · LA · PREMIÈRE · FEMME · DE · L'HISTOIRE | L'encre se répand en vague dorée ; la lumière monte sur son visage | coupe franche |
+| 143 | NOB-3 | 5 | 301.40 | 1.86 | à recevoir un prix Nobel. | À · RECEVOIR · UN · PRIX · NOBEL | La vague se dresse et devient la médaille | coupe franche |
+| 144 | BRE-1 | 5 | 303.25 | 2.46 | Le radium, d'un coup, tout le monde en veut. | LE · RADIUM · D'UN · COUP · TOUT · LE · MONDE · EN · VEUT | Tout le monde tend la main vers le tube qui brille | coupe franche |
+| 145 | BRE-2 | 5 | 305.71 | 3.16 | Ils pourraient déposer un brevet, et gagner un paquet d'argent. | ILS · POURRAIENT · DÉPOSER · UN · BREVET · ET · GAGNER · UN · PAQUET · D'ARGENT | D'un côté les billets, qui montent ; de l'autre la feuille du brevet | coupe franche |
+| 146 | BRE-3 | 5 | 308.87 | 1.64 | Ils disent non. Leur méthode, | ILS · DISENT · NON · LEUR · MÉTHODE | Ils se regardent, et ils disent non | coupe franche |
+| 147 | BRE-4 | 5 | 310.51 | 1.48 | ils la donnent à tout le monde. | ILS · LA · DONNENT · À · TOUT · LE · MONDE | Leur méthode, ils la donnent : des mains de partout prennent les feuilles | coupe franche |
+| 148 | BRE-5 | 5 | 312.00 | 2.89 | Alors qu'eux, ils ont à peine de quoi payer leurs cailloux. | ALORS · QU'EUX · ILS · ONT · À · PEINE · DE · QUOI · PAYER · LEURS · CAILLOUX | Trois pièces dans la bourse, un tas de cailloux à payer | coupe franche |
+| 149 | EVE-1 | 5 | 314.88 | 1.94 | En 1904, leur deuxième fille | EN · 1904 · LEUR · DEUXIÈME · FILLE | 1904 : toute la famille autour du berceau | coupe franche |
+| 150 | EVE-2 | 5 | 316.82 | 1.65 | arrive : Ève. | ARRIVE · ÈVE | Ève rit ; sa grande sœur se penche | coupe franche |
+| 151 | RUE-1 | 5 | 318.47 | 2.68 | Et puis, le 19 avril 1906, | ET · PUIS · LE · 19 · AVRIL · 1906 | 19 avril 1906. Une rue de Paris sous la pluie, les pavés luisants | coupe franche |
+| 152 | RUE-2 | 5 | 321.15 | 2.52 | à Paris, Pierre traverse une rue. | À · PARIS · PIERRE · TRAVERSE · UNE · RUE | Pierre traverse sous son parapluie ; au fond, une voiture approche | coupe franche |
+| 153 | RUE-3 | 5 | 323.67 | 1.03 | Il glisse… | IL · GLISSE | La semelle glisse sur le pavé mouillé | coupe franche |
+| 154 | RUE-4 | 5 | 324.70 | 0.87 | et il tombe sous une | ET · IL · TOMBE · SOUS · UNE | Une roue énorme passe | coupe franche |
+| 155 | RUE-5 | 5 | 325.56 | 2.89 | voiture à cheval. Il avait quarante-six ans. | VOITURE · À · CHEVAL · IL · AVAIT · QUARANTE-SIX · ANS | Son chapeau tourne sur le pavé, puis s'arrête. Un parapluie roule. La pluie | coupe franche |
+| 156 | SEU-1 | 5 | 328.45 | 1.53 | Marie perd son mari. | MARIE · PERD · SON · MARI | À la maison, son manteau pend au crochet. Marie tient la manche | coupe franche |
+| 157 | SEU-2 | 5 | 329.97 | 1.32 | Et son coéquipier. | ET · SON · COÉQUIPIER | Deux tabourets, une seule place prise | coupe franche |
+| 158 | SEU-3 | 5 | 331.29 | 1.25 | Et tu sais ce qu'elle fait | ET · TU · SAIS · CE · QU'ELLE · FAIT ? | De près : elle relève les yeux | coupe franche |
+| 159 | AMP-1 | 5 | 332.55 | 2.91 | ? Elle reprend le poste de Pierre, à la Sorbonne. | ELLE · REPREND · LE · POSTE · DE · PIERRE · À · LA · SORBONNE | Sur la porte de l'amphi, une étiquette remplace l'autre : Marie Curie | coupe franche |
+| 160 | AMP-2 | 5 | 335.46 | 1.20 | Elle entre dans l'amphi, | ELLE · ENTRE · DANS · L'AMPHI | Elle entre. Seule dans la lumière, devant les gradins combles | coupe franche |
+| 161 | AMP-3 | 5 | 336.66 | 1.24 | et elle fait cours. | ET · ELLE · FAIT · COURS | Elle pose son cahier là où il avait posé le sien | coupe franche |
+| 162 | AMP-4 | 5 | 337.89 | 1.40 | C'est la toute première femme | C'EST · LA · TOUTE · PREMIÈRE · FEMME | Elle lève la tête, et elle commence | coupe franche |
+| 163 | AMP-5 | 5 | 339.29 | 2.16 | prof de la Sorbonne. | PROF · DE · LA · SORBONNE | Première femme professeure à la Sorbonne : seule au tableau, au bout de l'allée | coupe franche |
+| 164 | ACA-01 | 6 | 341.46 | 2.53 | 1911. Marie se présente | 1911 · MARIE · SE · PRÉSENTE | 1911 : la grande porte s'ouvre | coupe franche |
+| 165 | ACA-02 | 6 | 343.99 | 3.45 | à l'Académie des sciences. Et là, ça part en vrille. | À · L'ACADÉMIE · DES · SCIENCES · ET · LÀ · ÇA · PART · EN · VRILLE | La table immense : ça part en vrille | coupe franche |
+| 166 | ACA-03 | 6 | 347.44 | 2.89 | Y'en a qui disent que la science, faut laisser ça aux hommes. | Y'EN · A · QUI · DISENT · QUE · LA · SCIENCE · FAUT · LAISSER · ÇA · AUX · HOMMES | La science, aux hommes | coupe franche |
+| 167 | ACA-04 | 6 | 350.33 | 2.31 | Et d'autres, qu'elle a qu'à rentrer en Pologne. | ET · D'AUTRES · QU'ELLE · A · QU'À · RENTRER · EN · POLOGNE | Les doigts montrent la porte | coupe franche |
+| 168 | ACA-05 | 6 | 352.63 | 1.98 | Et au vote… elle perd. | ET · AU · VOTE · ELLE · PERD | Le vote : une boule noire de trop | coupe franche |
+| 169 | ACA-06 | 6 | 354.61 | 1.57 | De pas grand-chose. | DE · PAS · GRAND-CHOSE | De pas grand-chose | coupe franche |
+| 170 | SOL-01 | 6 | 356.18 | 3.13 | À l'automne, elle est à Bruxelles, au congrès Solvay. | À · L'AUTOMNE · ELLE · EST · À · BRUXELLES · AU · CONGRÈS · SOLVAY | Bruxelles, le congrès Solvay | coupe franche |
+| 171 | SOL-02 | 6 | 359.32 | 3.23 | Les plus grands physiciens du monde, dans une seule pièce. | LES · PLUS · GRANDS · PHYSICIENS · DU · MONDE · DANS · UNE · SEULE · PIÈCE | Les plus grands physiciens du monde dans une seule pièce | coupe franche |
+| 172 | SOL-03 | 6 | 362.55 | 3.62 | Ils sont vingt-quatre. Et y'a qu'une seule femme. Elle. | ILS · SONT · VINGT-QUATRE · ET · Y'A · QU'UNE · SEULE · FEMME · ELLE | Un visage après l'autre, jusqu'à elle | coupe franche |
+| 173 | EIN-01 | 6 | 366.16 | 2.14 | Y'a aussi un certain Albert Einstein. | Y'A · AUSSI · UN · CERTAIN · ALBERT · EINSTEIN | Un certain Albert Einstein | coupe franche |
+| 174 | EIN-02 | 6 | 368.30 | 2.10 | Et il est scotché par elle. | ET · IL · EST · SCOTCHÉ · PAR · ELLE | Gros plan : scotché | coupe franche |
+| 175 | JOU-01 | 6 | 370.41 | 2.19 | Alors quand les journaux s'acharnent sur Marie, | ALORS · QUAND · LES · JOURNAUX · S'ACHARNENT · SUR · MARIE | Les journaux s'acharnent | coupe franche |
+| 176 | JOU-02 | 6 | 372.59 | 2.21 | il lui écrit une lettre. En gros : | IL · LUI · ÉCRIT · UNE · LETTRE · EN · GROS | Il lui écrit une lettre | coupe franche |
+| 177 | JOU-03 | 6 | 374.81 | 1.99 | ces bêtises-là, les lis même pas. | CES · BÊTISES-LÀ · LES · LIS · MÊME · PAS | Ces bêtises, elle les laisse tomber | coupe franche |
+| 178 | NOB-01 | 6 | 376.80 | 2.68 | Et au milieu de tout ça, y'a une nouvelle qui tombe. | ET · AU · MILIEU · DE · TOUT · ÇA · Y'A · UNE · NOUVELLE · QUI · TOMBE | Un télégramme tombe | coupe franche |
+| 179 | NOB-02 | 6 | 379.48 | 2.93 | Deuxième prix Nobel ! De chimie, cette fois. | DEUXIÈME · PRIX · NOBEL ! · DE · CHIMIE · CETTE · FOIS | Deuxième prix Nobel | coupe franche |
+| 180 | NOB-03 | 6 | 382.41 | 1.69 | Et pour elle toute seule. | ET · POUR · ELLE · TOUTE · SEULE | Pour elle toute seule | coupe franche |
+| 181 | NOB-04 | 6 | 384.10 | 3.26 | Dans son discours, elle partage quand même l'honneur avec Pierre. | DANS · SON · DISCOURS · ELLE · PARTAGE · QUAND · MÊME · L'HONNEUR · AVEC · PIERRE | Elle partage l'honneur avec Pierre | coupe franche |
+| 182 | NOB-05 | 6 | 387.36 | 2.60 | Deux prix Nobel, dans deux sciences différentes. | DEUX · PRIX · NOBEL · DANS · DEUX · SCIENCES · DIFFÉRENTES | Deux tubes, deux médailles | coupe franche |
+| 183 | NOB-06 | 6 | 389.95 | 3.22 | Et aujourd'hui encore, c'est la seule personne à l'avoir fait. | ET · AUJOURD'HUI · ENCORE · C'EST · LA · SEULE · PERSONNE · À · L'AVOIR · FAIT | La seule personne à l'avoir fait | coupe franche |
+| 184 | GUE-01 | 6 | 393.17 | 2.97 | Et puis 1914. C'est la guerre. | ET · PUIS · 1914 · C'EST · LA · GUERRE | 1914 : le labo se vide | coupe franche |
+| 185 | GUE-02 | 6 | 396.14 | 1.98 | Marie met ses recherches en pause. | MARIE · MET · SES · RECHERCHES · EN · PAUSE | Ses recherches en pause | coupe franche |
+| 186 | BAN-01 | 6 | 398.12 | 2.34 | Son radium, elle va le mettre à l'abri elle-même, | SON · RADIUM · ELLE · VA · LE · METTRE · À · L'ABRI · ELLE-MÊME | Seule dans un train bondé, une caissette très lourde | coupe franche |
+| 187 | BAN-02 | 6 | 400.46 | 2.24 | dans le coffre d'une banque, à Bordeaux. | DANS · LE · COFFRE · D'UNE · BANQUE · À · BORDEAUX | Le coffre d'une banque, à Bordeaux | coupe franche |
+| 188 | VOI-01 | 6 | 402.70 | 1.61 | Et elle a une idée. Pour enlever | ET · ELLE · A · UNE · IDÉE · POUR · ENLEVER | Elle a une idée | coupe franche |
+| 189 | VOI-02 | 6 | 404.30 | 2.80 | une balle, un chirurgien, faut qu'il voie où elle est. | UNE · BALLE · UN · CHIRURGIEN · FAUT · QU'IL · VOIE · OÙ · ELLE · EST | Voir où est la balle | coupe franche |
+| 190 | VOI-03 | 6 | 407.11 | 1.65 | Alors elle met des appareils à rayons | ALORS · ELLE · MET · DES · APPAREILS · À · RAYONS | La voiture se déplie | coupe franche |
+| 191 | VOI-04 | 6 | 408.76 | 1.65 | X… dans des voitures. | X · DANS · DES · VOITURES | Une main, blanche sur noir | coupe franche |
+| 192 | VOI-05 | 6 | 410.41 | 1.21 | Plus de vingt | PLUS · DE · VINGT ! | Les phares s'allument un par un | coupe franche |
+| 193 | VOI-06 | 6 | 411.62 | 2.21 | ! On les appelle les petites Curies. | ON · LES · APPELLE · LES · PETITES · CURIES | Vingt voitures démarrent ensemble | coupe franche |
+| 194 | VOL-01 | 6 | 413.83 | 2.80 | Et elle reste pas au bureau, hein. Elle forme des jeunes femmes, | ET · ELLE · RESTE · PAS · AU · BUREAU · HEIN · ELLE · FORME · DES · JEUNES · FEMMES | Elle forme des jeunes femmes | coupe franche |
+| 195 | VOL-02 | 6 | 416.63 | 2.80 | et elle prend le volant elle-même, pas loin des combats. | ET · ELLE · PREND · LE · VOLANT · ELLE-MÊME · PAS · LOIN · DES · COMBATS | Elle prend le volant elle-même | coupe franche |
+| 196 | VOL-03 | 6 | 419.44 | 1.98 | Et sa fille Irène vient l'aider. | ET · SA · FILLE · IRÈNE · VIENT · L'AIDER | Irène, la carte sur les genoux | coupe franche |
+| 197 | MIL-01 | 6 | 421.42 | 2.80 | À la fin, on estime que son matériel a peut-être | À · LA · FIN · ON · ESTIME · QUE · SON · MATÉRIEL · A · PEUT-ÊTRE | Une fenêtre s'allume | coupe franche |
+| 198 | MIL-02 | 6 | 424.22 | 2.27 | sauvé un million de soldats. | SAUVÉ · UN · MILLION · DE · SOLDATS | Leurs visages dans la lumière | coupe franche |
+| 199 | MIL-03 | 6 | 426.49 | 3.03 | Un million. | UN · MILLION | Un million | coupe franche |
+| 200 | GRA-1 | 7 | 429.52 | 3.13 | Après la guerre, y'a un truc complètement absurde. | APRÈS · LA · GUERRE · Y'A · UN · TRUC · COMPLÈTEMENT · ABSURDE | Paris, un soir : Marie, cheveux gris, longe la rue et s'arrête devant une vitrine éclairée | coupe franche |
+| 201 | GRA-2 | 7 | 432.66 | 2.93 | Un gramme de radium, ça coûte cent mille dollars. | UN · GRAMME · DE · RADIUM · ÇA · COÛTE · CENT · MILLE · DOLLARS | Sous une cloche de verre, un tube qui luit ; l'étiquette se remplit zéro après zéro : 100 000 $ | coupe franche |
+| 202 | GRA-3 | 7 | 435.58 | 3.26 | Et celle qui l'a découvert… elle peut pas se le payer. | ET · CELLE · QUI · L'A · DÉCOUVERT · ELLE · PEUT · PAS · SE · LE · PAYER | Vue de l'intérieur de la vitrine : elle retourne ses poches, vides, avec un petit sourire triste | coupe franche |
+| 203 | AME-1 | 7 | 438.84 | 2.39 | En 1921, elle part aux États-Unis, | EN · 1921 · ELLE · PART · AUX · ÉTATS-UNIS | 1921 : un paquebot fend la mer dorée, New York au loin | coupe franche |
+| 204 | AME-2 | 7 | 441.23 | 2.89 | pour trouver de quoi continuer. Et elle regrette rien. | POUR · TROUVER · DE · QUOI · CONTINUER · ET · ELLE · REGRETTE · RIEN | Au bastingage, elle regarde l'horizon, puis nous : elle ne regrette rien | coupe franche |
+| 205 | AME-3 | 7 | 444.12 | 2.56 | Pour elle, le radium, il est à tout le monde. | POUR · ELLE · LE · RADIUM · IL · EST · À · TOUT · LE · MONDE | La cloche est levée : le tube passe de main en main, et chaque visage s'éclaire de vert à son tour | coupe franche |
+| 206 | MAI-1 | 7 | 446.68 | 2.93 | Mais ses mains tremblent. Ses doigts sont tout abîmés. | MAIS · SES · MAINS · TREMBLENT · SES · DOIGTS · SONT · TOUT · ABÎMÉS | Gros plan : la main aux petits pansements tremble, la ligne d'encre aussi ; l'autre main vient la calmer | coupe franche |
+| 207 | MAI-2 | 7 | 449.60 | 1.90 | Elle est fatiguée, tout le temps. | ELLE · EST · FATIGUÉE · TOUT · LE · TEMPS | À son bureau, sous la lampe, ses yeux se ferment tout seuls | coupe franche |
+| 208 | MAI-3 | 7 | 451.50 | 2.31 | Et elle fait pas le lien. Toutes ces années, | ET · ELLE · FAIT · PAS · LE · LIEN · TOUTES · CES · ANNÉES | Elle passe devant la fenêtre du soir ; la poche de sa blouse luit, elle ne le voit pas | coupe franche |
+| 209 | MAI-4 | 7 | 453.81 | 2.85 | avec des tubes de radium dans la poche de sa blouse… | AVEC · DES · TUBES · DE · RADIUM · DANS · LA · POCHE · DE · SA · BLOUSE | Très près de la poche : trois tubes à travers la toile, vert doux ; sa main en glisse un de plus | coupe franche |
+| 210 | DEP-1 | 7 | 456.66 | 3.18 | Marie Curie est morte le 4 juillet 1934. | MARIE · CURIE · EST · MORTE · LE · 4 · JUILLET · 1934 | Le même labo, au matin, vide : le rideau bouge, la chaise attend, la blouse est au crochet | coupe franche |
+| 211 | DEP-2 | 7 | 459.83 | 2.97 | Une maladie du sang. Sûrement à cause des rayonnements. | UNE · MALADIE · DU · SANG · SÛREMENT · À · CAUSE · DES · RAYONNEMENTS | La blouse au crochet : dans la poche, la petite lumière brille encore | coupe franche |
+| 212 | DEP-3 | 7 | 462.80 | 1.61 | Elle avait soixante-six ans. | ELLE · AVAIT · SOIXANTE-SIX · ANS | Ses lunettes repliées sur le cahier ouvert, dans le soleil | coupe franche |
+| 213 | FIL-1 | 7 | 464.41 | 3.13 | Et un an plus tard, y'a un nouveau prix Nobel de chimie. | ET · UN · AN · PLUS · TARD · Y'A · UN · NOUVEAU · PRIX · NOBEL · DE · CHIMIE | Stockholm, 1935 : la grande salle applaudit ; au premier rang, une chaise vide sous la lumière | coupe franche |
+| 214 | FIL-2 | 7 | 467.54 | 3.05 | Et dessus, à côté de son mari, y'a une femme. | ET · DESSUS · À · CÔTÉ · DE · SON · MARI · Y'A · UNE · FEMME | Sur la scène, du mari à la femme : deux médailles, et le sourire d'Irène | coupe franche |
+| 215 | FIL-3 | 7 | 470.59 | 2.47 | Irène Joliot-Curie. Sa fille. | IRÈNE · JOLIOT-CURIE · SA · FILLE | Irène Joliot-Curie, son nom devant elle ; ses yeux trouvent la place vide | coupe franche |
+| 216 | PAN-1 | 7 | 473.07 | 1.98 | En 1995, Marie et | EN · 1995 · MARIE · ET | Paris, 1995 : le Panthéon en contre-plongée, colonnes et coupole dans le soleil | coupe franche |
+| 217 | PAN-2 | 7 | 475.05 | 2.23 | Pierre entrent au Panthéon, à Paris. | PIERRE · ENTRENT · AU · PANTHÉON · À · PARIS | La caméra descend de la coupole pleine de soleil jusqu'aux deux cercueils sous leur voile | coupe franche |
+| 218 | PAN-3 | 7 | 477.27 | 3.75 | Et elle, c'est la première femme à y entrer pour son propre travail. | ET · ELLE · C'EST · LA · PREMIÈRE · FEMME · À · Y · ENTRER · POUR · SON · PROPRE · TRAVAIL | Du cercueil de Pierre à celui de Marie, devant, dans la lumière ; son nom | coupe franche |
+| 219 | PAN-4 | 7 | 481.03 | 1.90 | Leurs tombes sont doublées de plomb. | LEURS · TOMBES · SONT · DOUBLÉES · DE · PLOMB | Dans la crypte, une petite porte de plomb se ferme sur une lueur verte | coupe franche |
+| 220 | PAN-5 | 7 | 482.92 | 2.97 | Parce que même là… ils sont encore radioactifs. | PARCE · QUE · MÊME · LÀ · ILS · SONT · ENCORE · RADIOACTIFS | Gros plan : sous la porte fermée, un liseré vert s'allonge sur les dalles | coupe franche |
+| 221 | CAH-1 | 7 | 485.89 | 1.61 | Et ses cahiers ? Pareil. | ET · SES · CAHIERS ? · PAREIL | Des gants blancs soulèvent le couvercle d'une boîte de plomb : un cahier noir, son nom, une lueur | coupe franche |
+| 222 | CAH-2 | 7 | 487.50 | 2.19 | On peut toujours pas les ouvrir tranquille. | ON · PEUT · TOUJOURS · PAS · LES · OUVRIR · TRANQUILLE | L'aiguille du compteur saute ; la main gantée s'arrête au-dessus de la boîte | coupe franche |
+| 223 | CAH-3 | 7 | 489.69 | 2.31 | Cent ans après, ils rayonnent encore. | CENT · ANS · APRÈS · ILS · RAYONNENT · ENCORE | Les pages ouvertes : lignes à l'encre, un schéma, et la lumière verte qui monte encore | coupe franche |
+| 224 | PET-1 | 7 | 492.00 | 2.85 | La petite fille qui avait pas le droit d'aller à l'université. | LA · PETITE · FILLE · QUI · AVAIT · PAS · LE · DROIT · D'ALLER · À · L'UNIVERSITÉ | La grande porte de Varsovie, sous la neige ; la petite Maria, onze ans, toute seule devant | coupe franche |
+| 225 | PET-2 | 7 | 494.84 | 2.35 | La femme dont on avait même pas écrit le nom. | LA · FEMME · DONT · ON · AVAIT · MÊME · PAS · ÉCRIT · LE · NOM | À hauteur de ses yeux, une étiquette vide ; elle serre son livre et pousse | coupe franche |
+| 226 | PET-3 | 7 | 497.19 | 2.19 | Aujourd'hui… tout le monde le connaît. | AUJOURD'HUI · TOUT · LE · MONDE · LE · CONNAÎT | La porte s'ouvre à la volée : derrière, son nom s'allume partout, de façade en façade, jusqu'à l'horizon | coupe franche |
+| 227 | QUE-1 | 7 | 499.38 | 1.15 | Alors dis-moi : | ALORS · DIS-MOI | On redescend entre les noms, vers une petite silhouette au milieu de la rue | coupe franche |
+| 228 | QUE-2 | 7 | 500.53 | 1.86 | toi, on t'a déjà dit que c'était pas pour | TOI · ON · T'A · DÉJÀ · DIT · QUE · C'ÉTAIT · PAS · POUR | Maria, son livre contre elle, la petite lumière verte dans la main, nous regarde | coupe franche |
+| 229 | QUE-3 | 7 | 502.39 | 1.57 | toi… et tu l'as fait quand même | TOI · ET · TU · L'AS · FAIT · QUAND · MÊME ? | Son visage, tout près : un sourire, à peine | coupe franche |
+| 230 | QUE-4 | 7 | 503.95 | 12.27 | ? | — | Dans sa main la lumière s'éteint doucement ; au bout de la rue, l'aube se lève sur tous les noms | fin : question finale à l'écran |
+
+## Détail par scène
+
+### Scène 1 — Ouverture (0.00 → 19.29 s, 19.3 s)
+
+- **Narration** : Elle dort à côté d'un truc qui brille dans le noir. Elle trouve ça joli. Sauf que ce truc… il est en train de la rendre malade. Elle, c'est Marie Curie. Deux prix Nobel. Et la première fois, on avait même pas écrit son nom.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : OUV-1, OUV-1B, OUV-2, OUV-3, OUV-4, OUV-5, OUV-6, OUV-7
+
+### Scène 2 — Chapitre 1 : L'école interdite (19.29 → 97.05 s, 77.8 s)
+
+- **Narration** : Varsovie, le 7 novembre 1867. Un bébé arrive : Maria Skłodowska. C'est la petite dernière, après quatre frères et sœurs. Chez elle, papa et maman sont profs. Et la gamine, elle est curieuse de tout. Et puis elle a onze ans… et elle perd sa mère, de la tuberculose. Sa grande sœur aussi est partie, du typhus. Franchement, à onze ans, y'a de quoi tout lâcher. Elle, elle s'accroche. À l'école, elle est super forte. Sauf qu'au moment d'aller à l'université… c'est non. À Varsovie, l'université, c'est réservé aux garçons. Alors elle fait un truc de film. Elle va en cours… en cachette. Ça s'appelle l'université volante. Des cours secrets, pour apprendre quand même. Et avec sa sœur Bronia, elles ont le même rêve : partir étudier à l'étranger. Mais y'a pas d'argent. Alors elles passent un marché. Un vrai pacte de sœurs. Toi, tu pars étudier, et moi, je bosse pour te payer ça. Et après, on échange. Et elle tient parole. Pendant à peu près cinq ans, elle donne des cours, et elle est gouvernante. Et dès qu'elle a une minute, elle ouvre ses livres. De la physique, de la chimie, des maths. Toute seule. Cinq ans, c'est long. Mais en 1891… c'est enfin son tour. Elle fait sa valise. Direction Paris.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : VAR-01, VAR-02, VAR-03, VAR-04, VAR-05, VAR-06, VAR-07, VAR-08, VAR-09, VAR-10, VAR-11, VAR-12, VAR-13, VAR-14, VAR-15, VAR-16, VAR-17, VAR-18, VAR-19, VAR-20, VAR-21, VAR-22, VAR-23, VAR-24, VAR-25, VAR-26, VAR-27, VAR-28, VAR-29, VAR-30, VAR-31, VAR-32, VAR-33, VAR-34, VAR-35, VAR-36, VAR-37, VAR-38
+
+### Scène 3 — Chapitre 2 : Des tartines et des rayons (97.05 → 180.57 s, 83.5 s)
+
+- **Narration** : À Paris, elle s'inscrit à la Sorbonne. Et petit à petit, Maria devient Marie. Elle a presque pas un rond. Elle mange des tartines de beurre, et elle boit du thé. Des fois, sa santé suit pas. Mais elle bosse. Elle bosse, elle bosse, elle bosse ! En 1893, elle décroche son diplôme de physique. Et l'année d'après, un deuxième. En maths. Tranquille. Et puis on lui demande d'étudier l'acier, et ses aimants. Pour ça, il lui faut un labo. Alors un collègue lui présente un physicien. Il s'appelle Pierre Curie. Et là… bah ils tombent amoureux. Le 26 juillet 1895, ils se marient. En 1897, leur première fille arrive : Irène. Retiens bien ce prénom. À cette époque, un physicien, Henri Becquerel, a remarqué un truc bizarre : l'uranium, il envoie des rayons. Tout seul. Et Marie, ça la rend dingue. Elle veut comprendre. Elle mesure, elle recommence, elle mesure encore. Elle change la forme de l'uranium, elle change tout. Et les rayons, eux, ils bougent pas ! Alors elle a une idée de génie : et si ça venait de l'intérieur ? De l'atome lui-même ? C'est énorme. Et comme y'a pas de mot pour ça, elle en trouve un. La radioactivité. Ouais, ce mot-là, c'est le sien. Et Pierre, quand il voit ça, il fait un truc très fort : il met ses propres recherches de côté… et il vient l'aider, elle.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : SOR-01, SOR-02, SOR-03, MAN-01, MAN-02, MAN-03, MAN-04, MAN-05, MAN-06, MAN-07, DIP-01, DIP-02, DIP-03, PIE-01, PIE-02, PIE-03, PIE-04, PIE-05, PIE-06, MAR-01, MAR-02, IRE-01, IRE-02, RAY-01, RAY-02, RAY-03, MES-01, MES-02, MES-03, MES-04, ATO-01, ATO-02, ATO-03, ATO-04, MOT-01, MOT-02, MOT-03, AID-01, AID-02, AID-03
+
+### Scène 4 — Chapitre 3 : La cabane à patates (180.57 → 261.71 s, 81.1 s)
+
+- **Narration** : Leur labo, faut que je t'explique. Un chimiste allemand super respecté vient le visiter. Et il croit que c'est une blague. Il dit que ça ressemble à un mélange entre une écurie… et une cabane à patates. Le toit fuit. Y'a des courants d'air partout. Et c'est là-dedans que Marie passe ses journées, devant des chaudrons qui bouillent. Dedans, y'a un minerai : la pechblende. Et elle remue. Et elle remue. Des journées entières. Le soir, elle est cassée de fatigue. Au total, il en passe des tonnes entre ses mains. Des tonnes ! Pour trouver un truc que personne a jamais vu. Et en 1898… ça paye. Un élément tout neuf. Elle l'appelle le polonium. Pour la Pologne. Son pays. Et juste après, ils en repèrent un deuxième. Le radium. Sauf que le repérer, ça suffit pas. Faut le montrer. Alors elle y retourne. Les chaudrons, les courants d'air, la fatigue. Et en 1902, les Curie l'annoncent : ils en ont. Du radium pur. Un décigramme. Des tonnes de cailloux… pour une poussière. Mais quelle poussière ! Elle brille dans le noir. Elle chauffe toute seule. Pierre en garde dans sa poche, pour la montrer aux gens. Et Marie, le soir, elle en met à côté de son lit. Comme une veilleuse. Tu te souviens ? Et personne sait que c'est dangereux. Personne.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : CAB-1, CAB-2, CAB-3, CAB-4, CAB-5, CAB-6, CAB-7, CAB-8, CHA-1, CHA-2, CHA-3, CHA-4, CHA-5, CHA-6, CHA-7, CHA-8, CHA-9, POL-1, POL-2, POL-3, POL-4, POL-5, POL-6, POL-7, RET-1, RET-2, RET-3, POU-1, POU-2, POU-3, POU-4, POU-5, POU-6, POU-7, POC-1, POC-2, VEI-1, VEI-2, VEI-3
+
+### Scène 5 — Chapitre 4 : Le nom oublié (261.71 → 341.52 s, 79.8 s)
+
+- **Narration** : 1903. À Paris, des membres de l'Académie des sciences écrivent une lettre en Suède. Pour le prix Nobel de physique. Dedans, y'a la radioactivité. Y'a Pierre Curie. Y'a Henri Becquerel. Et Marie ? Rien. Son nom, il y est même pas. Attends. Les chaudrons, c'était elle. Le mot radioactivité, c'était elle. Et y'a pas son nom ! Heureusement, en Suède, un prof de maths trouve ça abusé. Il s'appelle Gösta Mittag-Leffler, et il prévient Pierre. Et Pierre, il fait exactement ce qu'il faut : il écrit au comité, et il demande qu'on les regarde ensemble. Tous les deux. Et cette année-là… Marie Curie devient la première femme de l'histoire à recevoir un prix Nobel. Le radium, d'un coup, tout le monde en veut. Ils pourraient déposer un brevet, et gagner un paquet d'argent. Ils disent non. Leur méthode, ils la donnent à tout le monde. Alors qu'eux, ils ont à peine de quoi payer leurs cailloux. En 1904, leur deuxième fille arrive : Ève. Et puis, le 19 avril 1906, à Paris, Pierre traverse une rue. Il glisse… et il tombe sous une voiture à cheval. Il avait quarante-six ans. Marie perd son mari. Et son coéquipier. Et tu sais ce qu'elle fait ? Elle reprend le poste de Pierre, à la Sorbonne. Elle entre dans l'amphi, et elle fait cours. C'est la toute première femme prof de la Sorbonne.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : LET-1, LET-2, LET-3, LET-4, ABS-1, ABS-2, ABS-3, ABS-4, ABS-5, SUE-1, SUE-2, SUE-3, COM-1, COM-2, COM-3, NOB-1, NOB-2, NOB-3, BRE-1, BRE-2, BRE-3, BRE-4, BRE-5, EVE-1, EVE-2, RUE-1, RUE-2, RUE-3, RUE-4, RUE-5, SEU-1, SEU-2, SEU-3, AMP-1, AMP-2, AMP-3, AMP-4, AMP-5
+
+### Scène 6 — Chapitre 5 : Seule au milieu des hommes (341.52 → 429.58 s, 88.1 s)
+
+- **Narration** : 1911. Marie se présente à l'Académie des sciences. Et là, ça part en vrille. Y'en a qui disent que la science, faut laisser ça aux hommes. Et d'autres, qu'elle a qu'à rentrer en Pologne. Et au vote… elle perd. De pas grand-chose. À l'automne, elle est à Bruxelles, au congrès Solvay. Les plus grands physiciens du monde, dans une seule pièce. Ils sont vingt-quatre. Et y'a qu'une seule femme. Elle. Y'a aussi un certain Albert Einstein. Et il est scotché par elle. Alors quand les journaux s'acharnent sur Marie, il lui écrit une lettre. En gros : ces bêtises-là, les lis même pas. Et au milieu de tout ça, y'a une nouvelle qui tombe. Deuxième prix Nobel ! De chimie, cette fois. Et pour elle toute seule. Dans son discours, elle partage quand même l'honneur avec Pierre. Deux prix Nobel, dans deux sciences différentes. Et aujourd'hui encore, c'est la seule personne à l'avoir fait. Et puis 1914. C'est la guerre. Marie met ses recherches en pause. Son radium, elle va le mettre à l'abri elle-même, dans le coffre d'une banque, à Bordeaux. Et elle a une idée. Pour enlever une balle, un chirurgien, faut qu'il voie où elle est. Alors elle met des appareils à rayons X… dans des voitures. Plus de vingt ! On les appelle les petites Curies. Et elle reste pas au bureau, hein. Elle forme des jeunes femmes, et elle prend le volant elle-même, pas loin des combats. Et sa fille Irène vient l'aider. À la fin, on estime que son matériel a peut-être sauvé un million de soldats. Un million.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : ACA-01, ACA-02, ACA-03, ACA-04, ACA-05, ACA-06, SOL-01, SOL-02, SOL-03, EIN-01, EIN-02, JOU-01, JOU-02, JOU-03, NOB-01, NOB-02, NOB-03, NOB-04, NOB-05, NOB-06, GUE-01, GUE-02, BAN-01, BAN-02, VOI-01, VOI-02, VOI-03, VOI-04, VOI-05, VOI-06, VOL-01, VOL-02, VOL-03, MIL-01, MIL-02, MIL-03
+
+### Scène 7 — Chapitre 6 : La lumière (429.58 → 504.72 s, 75.1 s)
+
+- **Narration** : Après la guerre, y'a un truc complètement absurde. Un gramme de radium, ça coûte cent mille dollars. Et celle qui l'a découvert… elle peut pas se le payer. En 1921, elle part aux États-Unis, pour trouver de quoi continuer. Et elle regrette rien. Pour elle, le radium, il est à tout le monde. Mais ses mains tremblent. Ses doigts sont tout abîmés. Elle est fatiguée, tout le temps. Et elle fait pas le lien. Toutes ces années, avec des tubes de radium dans la poche de sa blouse… Marie Curie est morte le 4 juillet 1934. Une maladie du sang. Sûrement à cause des rayonnements. Elle avait soixante-six ans. Et un an plus tard, y'a un nouveau prix Nobel de chimie. Et dessus, à côté de son mari, y'a une femme. Irène Joliot-Curie. Sa fille. En 1995, Marie et Pierre entrent au Panthéon, à Paris. Et elle, c'est la première femme à y entrer pour son propre travail. Leurs tombes sont doublées de plomb. Parce que même là… ils sont encore radioactifs. Et ses cahiers ? Pareil. On peut toujours pas les ouvrir tranquille. Cent ans après, ils rayonnent encore. La petite fille qui avait pas le droit d'aller à l'université. La femme dont on avait même pas écrit le nom. Aujourd'hui… tout le monde le connaît. Alors dis-moi : toi, on t'a déjà dit que c'était pas pour toi… et tu l'as fait quand même ?
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : GRA-1, GRA-2, GRA-3, AME-1, AME-2, AME-3, MAI-1, MAI-2, MAI-3, MAI-4, DEP-1, DEP-2, DEP-3, FIL-1, FIL-2, FIL-3, PAN-1, PAN-2, PAN-3, PAN-4, PAN-5, CAH-1, CAH-2, CAH-3, PET-1, PET-2, PET-3, QUE-1, QUE-2, QUE-3, QUE-4
