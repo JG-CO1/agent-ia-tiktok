@@ -1,0 +1,308 @@
+# Storyboard minuté — On lui vole son vélo… il devient Muhammad Ali 🥊 Sa vie racontée en blocs
+
+Récit `sportif-ali` · mise en scène `ali` · minutage de la VRAIE voix · durée 492.9 s · 1920×1080, 30 i/s.
+
+## Découpage par plan
+
+| # | Plan | Scène | Début (s) | Durée (s) | Narration | Mots affichés | Caméra et action | Transition |
+|---|---|---|---|---|---|---|---|---|
+| 1 | OUV-01 | 1 | 0.00 | 2.17 | Ce mec se laisse | CE · MEC · SE · LAISSE | Le gant part | coupe franche |
+| 2 | OUV-02 | 1 | 2.17 | 1.05 | taper dessus. | TAPER · DESSUS | Taper dessus | coupe franche |
+| 3 | OUV-03 | 1 | 3.22 | 0.93 | Exprès. | EXPRÈS | Exprès | coupe franche |
+| 4 | OUV-04 | 1 | 4.15 | 2.22 | En face, t'as le champion du monde : | EN · FACE · T'AS · LE · CHAMPION · DU · MONDE | Le champion du monde | coupe franche |
+| 5 | OUV-05 | 1 | 6.36 | 2.62 | plus jeune, plus massif, jamais battu. | PLUS · JEUNE · PLUS · MASSIF · JAMAIS · BATTU | Plus jeune, plus massif | coupe franche |
+| 6 | OUV-06 | 1 | 8.99 | 2.27 | Et lui, il reste dans les cordes… | ET · LUI · IL · RESTE · DANS · LES · CORDES | Enfoncé dans les cordes | coupe franche |
+| 7 | OUV-07 | 1 | 11.26 | 2.48 | et il attend. Parce que c'est un piège. | ET · IL · ATTEND · PARCE · QUE · C'EST · UN · PIÈGE | Il attend | coupe franche |
+| 8 | OUV-08 | 1 | 13.75 | 1.94 | Ce mec, c'est Muhammad Ali. | CE · MEC · C'EST · MUHAMMAD · ALI | Muhammad Ali | coupe franche |
+| 9 | OUV-09 | 1 | 15.68 | 1.22 | Et tout a commencé | ET · TOUT · A · COMMENCÉ | Les lampes s'éteignent | coupe franche |
+| 10 | OUV-10 | 1 | 16.90 | 5.85 | avec un vélo volé. | AVEC · UN · VÉLO · VOLÉ | Un vélo volé | coupe franche |
+| 11 | LOU-01 | 2 | 22.76 | 2.11 | Louisville, dans le Kentucky. | LOUISVILLE · DANS · LE · KENTUCKY | Louisville sous la neige | coupe franche |
+| 12 | LOU-02 | 2 | 24.86 | 2.23 | Le 17 janvier 1942, | LE · 17 · JANVIER · 1942 | 17 janvier 1942 | coupe franche |
+| 13 | LOU-03 | 2 | 27.09 | 1.31 | un bébé arrive. | UN · BÉBÉ · ARRIVE | Un bébé | coupe franche |
+| 14 | LOU-04 | 2 | 28.40 | 3.20 | Son nom : Cassius Marcellus Clay Junior. | SON · NOM · CASSIUS · MARCELLUS · CLAY · JUNIOR | Son nom : Cassius | coupe franche |
+| 15 | LOU-05 | 2 | 31.60 | 3.12 | Ouais, à l'époque, il s'appelle pas encore Muhammad Ali. | OUAIS · À · L'ÉPOQUE · IL · S'APPELLE · PAS · ENCORE · MUHAMMAD · ALI | Le petit poing, l'ombre du champion | coupe franche |
+| 16 | LOU-06 | 2 | 34.72 | 1.89 | Il grandit dans le sud des États-Unis, | IL · GRANDIT · DANS · LE · SUD · DES · ÉTATS-UNIS | Il grandit | coupe franche |
+| 17 | LOU-07 | 2 | 36.61 | 2.61 | et là-bas, on sépare les Noirs et les Blancs. | ET · LÀ-BAS · ON · SÉPARE · LES · NOIRS · ET · LES · BLANCS | Deux fontaines | coupe franche |
+| 18 | LOU-08 | 2 | 39.22 | 1.43 | Le racisme, il se le prend | LE · RACISME · IL · SE · LE · PREND | NOIRS | coupe franche |
+| 19 | LOU-09 | 2 | 40.65 | 1.64 | en pleine face, tout petit. | EN · PLEINE · FACE · TOUT · PETIT | En pleine face | coupe franche |
+| 20 | LOU-10 | 2 | 42.29 | 1.81 | Et puis un jour, il a douze ans, | ET · PUIS · UN · JOUR · IL · A · DOUZE · ANS | Le vélo rouge | coupe franche |
+| 21 | LOU-11 | 2 | 44.10 | 1.68 | et on lui vole son vélo. | ET · ON · LUI · VOLE · SON · VÉLO | On lui vole | coupe franche |
+| 22 | LOU-12 | 2 | 45.79 | 1.11 | Son vélo | SON · VÉLO ! | Son vélo ! | coupe franche |
+| 23 | LOU-13 | 2 | 46.90 | 1.71 | ! Le gamin est fou de rage. | LE · GAMIN · EST · FOU · DE · RAGE | La rage | coupe franche |
+| 24 | LOU-14 | 2 | 48.61 | 1.98 | Il va voir un policier, Joe Martin, | IL · VA · VOIR · UN · POLICIER · JOE · MARTIN | Trouver un policier | coupe franche |
+| 25 | LOU-15 | 2 | 50.59 | 2.53 | et il lui dit qu'il veut mettre une raclée au voleur. | ET · IL · LUI · DIT · QU'IL · VEUT · METTRE · UNE · RACLÉE · AU · VOLEUR | Je vais le taper ! | coupe franche |
+| 26 | LOU-16 | 2 | 53.12 | 1.89 | Sauf que ce policier, coup de bol, | SAUF · QUE · CE · POLICIER · COUP · DE · BOL | Ce policier-là | coupe franche |
+| 27 | LOU-17 | 2 | 55.01 | 2.86 | il entraîne aussi des jeunes boxeurs, dans une salle du coin. | IL · ENTRAÎNE · AUSSI · DES · JEUNES · BOXEURS · DANS · UNE · SALLE · DU · COIN | La petite salle de boxe | coupe franche |
+| 28 | LOU-18 | 2 | 57.87 | 3.23 | Et d'après ce qu'on raconte, il lui répond un truc tout simple : | ET · D'APRÈS · CE · QU'ON · RACONTE · IL · LUI · RÉPOND · UN · TRUC · TOUT · SIMPLE | Il se penche | coupe franche |
+| 29 | LOU-19 | 2 | 61.10 | 1.32 | avant de défier les gens, | AVANT · DE · DÉFIER · LES · GENS | Avant de défier | coupe franche |
+| 30 | LOU-20 | 2 | 62.42 | 1.77 | apprends déjà à te battre. | APPRENDS · DÉJÀ · À · TE · BATTRE | La porte s'ouvre | coupe franche |
+| 31 | LOU-21 | 2 | 64.19 | 1.60 | Franchement, imagine. | FRANCHEMENT · IMAGINE | Imagine la scène | coupe franche |
+| 32 | LOU-22 | 2 | 65.79 | 2.36 | Pas de vélo volé… pas de Muhammad Ali. | PAS · DE · VÉLO · VOLÉ · PAS · DE · MUHAMMAD · ALI | Pas encore le champion | coupe franche |
+| 33 | LOU-23 | 2 | 68.15 | 1.64 | Le petit enfile les gants. | LE · PETIT · ENFILE · LES · GANTS | Les gants trop grands | coupe franche |
+| 34 | LOU-24 | 2 | 69.79 | 2.23 | Et la même année, en 1954, | ET · LA · MÊME · ANNÉE · EN · 1954 | Premier combat | coupe franche |
+| 35 | LOU-25 | 2 | 72.02 | 2.44 | il gagne son tout premier combat amateur. | IL · GAGNE · SON · TOUT · PREMIER · COMBAT · AMATEUR | Il gagne | coupe franche |
+| 36 | LOU-26 | 2 | 74.46 | 1.85 | C'est serré, les juges sont même pas | C'EST · SERRÉ · LES · JUGES · SONT · MÊME · PAS | Trois juges | coupe franche |
+| 37 | LOU-27 | 2 | 76.32 | 1.81 | tous d'accord. Mais c'est gagné. | TOUS · D'ACCORD · MAIS · C'EST · GAGNÉ | Il a gagné | coupe franche |
+| 38 | LOU-28 | 2 | 78.13 | 2.06 | À l'école, par contre, c'est chaud. | À · L'ÉCOLE · PAR · CONTRE · C'EST · CHAUD | En classe | coupe franche |
+| 39 | LOU-29 | 2 | 80.19 | 1.05 | Il rêve en classe, | IL · RÊVE · EN · CLASSE | Il rêve | coupe franche |
+| 40 | LOU-30 | 2 | 81.24 | 2.02 | et il boxe dans le vide dans les couloirs. | ET · IL · BOXE · DANS · LE · VIDE · DANS · LES · COULOIRS | Il boxe dans les couloirs | coupe franche |
+| 41 | LOU-31 | 2 | 83.26 | 1.47 | Ses notes sont tellement nulles | SES · NOTES · SONT · TELLEMENT · NULLES | Le bulletin | coupe franche |
+| 42 | LOU-32 | 2 | 84.74 | 2.23 | que des profs veulent pas lui donner son diplôme. | QUE · DES · PROFS · VEULENT · PAS · LUI · DONNER · SON · DIPLÔME | Des profs veulent lui refuser son diplôme | coupe franche |
+| 43 | LOU-33 | 2 | 86.97 | 2.65 | Et là, c'est le directeur qui prend sa défense. | ET · LÀ · C'EST · LE · DIRECTEUR · QUI · PREND · SA · DÉFENSE | Le directeur refuse | coupe franche |
+| 44 | LOU-34 | 2 | 89.62 | 1.68 | Parce que lui, il a compris. | PARCE · QUE · LUI · IL · A · COMPRIS | Ce gamin-là | coupe franche |
+| 45 | LOU-35 | 2 | 91.30 | 1.77 | Ce gamin-là, il ira loin. | CE · GAMIN-LÀ · IL · IRA · LOIN | Il ira loin | coupe franche |
+| 46 | LOU-36 | 2 | 93.07 | 2.34 | Très, très loin. | TRÈS · TRÈS · LOIN | Très loin | coupe franche |
+| 47 | VOY-01 | 3 | 95.41 | 1.68 | 1960. | 1960 | 1960 : une enveloppe glisse par la porte | coupe franche |
+| 48 | VOY-02 | 3 | 97.09 | 2.44 | Cassius a dix-huit ans, et il gagne sa place | CASSIUS · A · DIX-HUIT · ANS · ET · IL · GAGNE · SA · PLACE | Cassius, dix-huit ans, gagne sa place | coupe franche |
+| 49 | VOY-03 | 3 | 99.54 | 2.74 | pour les Jeux olympiques de Rome. Le rêve, quoi. | POUR · LES · JEUX · OLYMPIQUES · DE · ROME · LE · RÊVE · QUOI | Gros plan : Rome… puis son sourire | coupe franche |
+| 50 | VOY-04 | 3 | 102.27 | 2.99 | Sauf qu'il y a un souci. Un gros souci. | SAUF · QU'IL · Y · A · UN · SOUCI · UN · GROS · SOUCI | Sauf qu'il y a un souci… un gros souci | coupe franche |
+| 51 | VOY-05 | 3 | 105.26 | 2.27 | Le mec a peur de personne sur un ring… | LE · MEC · A · PEUR · DE · PERSONNE · SUR · UN · RING | Sur un ring, il n'a peur de personne | coupe franche |
+| 52 | VOY-06 | 3 | 107.54 | 3.03 | mais il a une peur bleue de l'avion. J'te jure. | MAIS · IL · A · UNE · PEUR · BLEUE · DE · L'AVION · J'TE · JURE | Gros plan : une peur bleue | coupe franche |
+| 53 | VOY-07 | 3 | 110.57 | 1.47 | Un vol qui a trop secoué, | UN · VOL · QUI · A · TROP · SECOUÉ | Le vol secoué : tout saute | coupe franche |
+| 54 | VOY-08 | 3 | 112.04 | 2.69 | et depuis, il veut plus jamais remonter dedans. | ET · DEPUIS · IL · VEUT · PLUS · JAMAIS · REMONTER · DEDANS | Jamais il ne remontera dedans | coupe franche |
+| 55 | VOY-09 | 3 | 114.74 | 1.67 | Il est prêt à lâcher les Jeux ! | IL · EST · PRÊT · À · LÂCHER · LES · JEUX ! | Gros plan : le billet qu'il lâche | coupe franche |
+| 56 | VOY-10 | 3 | 116.41 | 1.87 | Son entraîneur arrive à le convaincre. | SON · ENTRAÎNEUR · ARRIVE · À · LE · CONVAINCRE | Son entraîneur vient le convaincre | coupe franche |
+| 57 | VOY-11 | 3 | 118.27 | 2.82 | Et tu sais ce qu'il fait ? Il va dans un surplus de l'armée, | ET · TU · SAIS · CE · QU'IL · FAIT ? · IL · VA · DANS · UN · SURPLUS · DE · L'ARMÉE | Un surplus de l'armée | coupe franche |
+| 58 | VOY-12 | 3 | 121.09 | 1.39 | il s'achète un parachute… | IL · S'ACHÈTE · UN · PARACHUTE | Gros plan : le parachute tombe sur le comptoir | coupe franche |
+| 59 | VOY-13 | 3 | 122.48 | 1.78 | et il monte dans l'avion avec | ET · IL · MONTE · DANS · L'AVION · AVEC ! | Dans l'avion… avec son parachute | coupe franche |
+| 60 | VOY-14 | 3 | 124.27 | 1.71 | ! À Rome, il serre des mains, | À · ROME · IL · SERRE · DES · MAINS | Rome : il serre toutes les mains | coupe franche |
+| 61 | VOY-15 | 3 | 125.98 | 2.53 | il échange des pin's, il parle à tout le monde. | IL · ÉCHANGE · DES · PIN'S · IL · PARLE · À · TOUT · LE · MONDE | Gros plan : les épinglettes, puis tout le monde | coupe franche |
+| 62 | VOY-16 | 3 | 128.50 | 3.12 | On finit par le surnommer le maire du village olympique. | ON · FINIT · PAR · LE · SURNOMMER · LE · MAIRE · DU · VILLAGE · OLYMPIQUE | Le maire du village olympique | coupe franche |
+| 63 | ROM-01 | 3 | 131.62 | 2.06 | Mais sur le ring, il rigole plus. | MAIS · SUR · LE · RING · IL · RIGOLE · PLUS | Rome : la coupole, le ring, il s'échauffe | coupe franche |
+| 64 | ROM-02 | 3 | 133.68 | 1.39 | Un mètre quatre-vingt-dix, et | UN · MÈTRE · QUATRE-VINGT-DIX · ET | Un mètre quatre-vingt-dix : la toise | coupe franche |
+| 65 | ROM-03 | 3 | 135.07 | 1.43 | des jambes qui dansent. | DES · JAMBES · QUI · DANSENT | Gros plan : des jambes qui dansent | coupe franche |
+| 66 | ROM-04 | 3 | 136.50 | 1.77 | Il gagne ses trois premiers combats. | IL · GAGNE · SES · TROIS · PREMIERS · COMBATS | Trois combats, trois victoires | coupe franche |
+| 67 | ROM-05 | 3 | 138.27 | 1.98 | En finale, il tombe sur un Polonais | EN · FINALE · IL · TOMBE · SUR · UN · POLONAIS | En finale : le Polonais, plus vieux | coupe franche |
+| 68 | ROM-06 | 3 | 140.25 | 2.74 | plus vieux, plus costaud, plus expérimenté. | PLUS · VIEUX · PLUS · COSTAUD · PLUS · EXPÉRIMENTÉ | Gros plan : plus vieux, plus costaud | coupe franche |
+| 69 | ROM-07 | 3 | 142.99 | 2.02 | Le premier round, c'est mal barré. | LE · PREMIER · ROUND · C'EST · MAL · BARRÉ | Premier round : Cassius dans les cordes | coupe franche |
+| 70 | ROM-08 | 3 | 145.01 | 2.53 | Mais au troisième… y'a plus qu'un seul boxeur | MAIS · AU · TROISIÈME · Y'A · PLUS · QU'UN · SEUL · BOXEUR | Troisième round : il danse, on ne voit plus que lui | coupe franche |
+| 71 | ROM-09 | 3 | 147.54 | 2.05 | sur le ring. Médaille d'or ! | SUR · LE · RING · MÉDAILLE · D'OR ! | Médaille d'or ! Le podium | coupe franche |
+| 72 | LOU-40 | 3 | 149.59 | 1.53 | Il est tellement fier qu'il la | IL · EST · TELLEMENT · FIER · QU'IL · LA | La médaille autour du cou | coupe franche |
+| 73 | LOU-41 | 3 | 151.12 | 2.65 | garde sur lui partout. Dans les rues de New York. | GARDE · SUR · LUI · PARTOUT · DANS · LES · RUES · DE · NEW · YORK | New York | coupe franche |
+| 74 | LOU-42 | 3 | 153.77 | 2.02 | Au défilé, chez lui, à Louisville. | AU · DÉFILÉ · CHEZ · LUI · À · LOUISVILLE | Le défilé | coupe franche |
+| 75 | LOU-43 | 3 | 155.79 | 2.99 | Et puis il entre dans un restaurant, avec sa médaille. | ET · PUIS · IL · ENTRE · DANS · UN · RESTAURANT · AVEC · SA · MÉDAILLE | Il entre au restaurant | coupe franche |
+| 76 | LOU-44 | 3 | 158.78 | 1.73 | Et on refuse de le servir. | ET · ON · REFUSE · DE · LE · SERVIR | On refuse de le servir | coupe franche |
+| 77 | LOU-45 | 3 | 160.50 | 2.48 | Parce qu'il est noir. Champion olympique… | PARCE · QU'IL · EST · NOIR · CHAMPION · OLYMPIQUE | Champion olympique | coupe franche |
+| 78 | LOU-46 | 3 | 162.99 | 1.68 | et même pas le droit de manger là. | ET · MÊME · PAS · LE · DROIT · DE · MANGER · LÀ | Même pas une place à table | coupe franche |
+| 79 | LOU-47 | 3 | 164.67 | 2.97 | Voilà à quoi ça ressemblait, l'époque. | VOILÀ · À · QUOI · ÇA · RESSEMBLAIT · L'ÉPOQUE | La vitre embuée | coupe franche |
+| 80 | VOY-20 | 4 | 167.64 | 2.02 | Cassius passe pro, et il enchaîne. | CASSIUS · PASSE · PRO · ET · IL · ENCHAÎNE | Il passe pro, il enchaîne : les affiches claquent | coupe franche |
+| 81 | VOY-21 | 4 | 169.66 | 1.52 | Personne tient devant lui. | PERSONNE · TIENT · DEVANT · LUI | Personne ne tient devant lui | coupe franche |
+| 82 | VOY-22 | 4 | 171.18 | 1.60 | Et surtout, il parle. | ET · SURTOUT · IL · PARLE | Gros plan : et surtout, il parle | coupe franche |
+| 83 | VOY-23 | 4 | 172.78 | 2.36 | Il parle, il parle, il parle ! | IL · PARLE · IL · PARLE · IL · PARLE ! | Il parle, il parle : les journalistes débordés | coupe franche |
+| 84 | VOY-24 | 4 | 175.14 | 2.32 | Avant ses combats, il se vante, | AVANT · SES · COMBATS · IL · SE · VANTE | Avant ses combats, il se vante : le crayon fume | coupe franche |
+| 85 | VOY-25 | 4 | 177.45 | 2.13 | il répète que le plus grand, c'est lui. | IL · RÉPÈTE · QUE · LE · PLUS · GRAND · C'EST · LUI | Le plus grand, c'est lui | coupe franche |
+| 86 | VOY-26 | 4 | 179.58 | 2.87 | Il raconte aux journalistes qu'il flotte comme un papillon, et | IL · RACONTE · AUX · JOURNALISTES · QU'IL · FLOTTE · COMME · UN · PAPILLON · ET | Il flotte comme un papillon | coupe franche |
+| 87 | VOY-27 | 4 | 182.45 | 1.50 | qu'il pique comme une abeille. | QU'IL · PIQUE · COMME · UNE · ABEILLE | Il pique comme une abeille | coupe franche |
+| 88 | MIA-01 | 4 | 183.95 | 2.25 | Et en février 1964, | ET · EN · FÉVRIER · 1964 | Miami : le hangar noir, un seul projecteur | coupe franche |
+| 89 | MIA-02 | 4 | 186.20 | 1.66 | il faut assumer. En face, | IL · FAUT · ASSUMER · EN · FACE | Gros plan : il faut assumer | coupe franche |
+| 90 | MIA-03 | 4 | 187.85 | 2.02 | c'est Sonny Liston, le champion | C'EST · SONNY · LISTON · LE · CHAMPION | Sonny Liston entre dans la lumière | coupe franche |
+| 91 | MIA-04 | 4 | 189.87 | 1.88 | du monde des poids lourds. Un monstre. | DU · MONDE · DES · POIDS · LOURDS · UN · MONSTRE | Gros plan : les gants qui se cognent | coupe franche |
+| 92 | MIA-05 | 4 | 191.75 | 3.28 | Avant le combat, les gens le croient quasiment imbattable. | AVANT · LE · COMBAT · LES · GENS · LE · CROIENT · QUASIMENT · IMBATTABLE | Au premier rang : personne n'y croit | coupe franche |
+| 93 | MIA-06 | 4 | 195.04 | 2.35 | Cassius, lui, il a vingt-deux ans. | CASSIUS · LUI · IL · A · VINGT-DEUX · ANS | Par-dessus l'épaule de Liston : le gamin sourit | coupe franche |
+| 94 | MIA-07 | 4 | 197.39 | 1.87 | Le 25 février, | LE · 25 · FÉVRIER | L'affiche : 25 février 1964 | coupe franche |
+| 95 | MIA-08 | 4 | 199.26 | 1.94 | à Miami, la cloche sonne. | À · MIAMI · LA · CLOCHE · SONNE | Gros plan : la cloche sonne | coupe franche |
+| 96 | MIA-09 | 4 | 201.20 | 2.36 | Et le gamin danse. Il tourne, | ET · LE · GAMIN · DANSE · IL · TOURNE | Et le gamin danse : orbite | coupe franche |
+| 97 | MIA-10 | 4 | 203.56 | 1.68 | il pique, il repart. | IL · PIQUE · IL · REPART | Il pique, il repart | coupe franche |
+| 98 | MIA-11 | 4 | 205.24 | 2.44 | Un round. Deux rounds. Trois rounds… | UN · ROUND · DEUX · ROUNDS · TROIS · ROUNDS | Vu du projecteur : un, deux, trois rounds | coupe franche |
+| 99 | MIA-12 | 4 | 207.68 | 1.73 | Et au moment d'attaquer le septième, | ET · AU · MOMENT · D'ATTAQUER · LE · SEPTIÈME | Avant le septième : Liston épuisé | coupe franche |
+| 100 | MIA-13 | 4 | 209.41 | 1.94 | la cloche sonne… et Liston | LA · CLOCHE · SONNE · ET · LISTON | La cloche… et Liston, au fond, reste assis | coupe franche |
+| 101 | MIA-14 | 4 | 211.35 | 1.60 | reste assis sur son tabouret. | RESTE · ASSIS · SUR · SON · TABOURET | Assis sur son tabouret, les gants posés | coupe franche |
+| 102 | MIA-15 | 4 | 212.95 | 1.47 | Il se relève pas. C'est | IL · SE · RELÈVE · PAS · C'EST | Gros plan : il ne se relève pas | coupe franche |
+| 103 | MIA-16 | 4 | 214.42 | 2.11 | fini ! Le gamin au vélo volé | FINI ! · LE · GAMIN · AU · VÉLO · VOLÉ | C'est fini ! La joie explose | coupe franche |
+| 104 | MIA-17 | 4 | 216.53 | 1.26 | est champion du monde des poids | EST · CHAMPION · DU · MONDE · DES · POIDS | Champion du monde | coupe franche |
+| 105 | MIA-18 | 4 | 217.79 | 1.78 | lourds. Dix ans après | LOURDS · DIX · ANS · APRÈS ! | Dix ans après : le gamin au vélo | coupe franche |
+| 106 | VOY-30 | 4 | 219.57 | 1.88 | ! Et le lendemain, il annonce qu'il a rejoint | ET · LE · LENDEMAIN · IL · ANNONCE · QU'IL · A · REJOINT | 26 février 1964 : la même salle, le calme | coupe franche |
+| 107 | VOY-31 | 4 | 221.45 | 2.57 | la Nation of Islam, un mouvement musulman. | LA · NATION · OF · ISLAM · UN · MOUVEMENT · MUSULMAN | Gros plan : grave, il explique | coupe franche |
+| 108 | VOY-32 | 4 | 224.02 | 2.02 | Et bientôt, il change même de nom. | ET · BIENTÔT · IL · CHANGE · MÊME · DE · NOM | Le panneau : Cassius Clay | coupe franche |
+| 109 | VOY-33 | 4 | 226.04 | 1.94 | Cassius Clay, c'est terminé. | CASSIUS · CLAY · C'EST · TERMINÉ | Cassius Clay, c'est terminé : les lettres tombent | coupe franche |
+| 110 | VOY-34 | 4 | 227.98 | 1.39 | Maintenant, il s'appelle | MAINTENANT · IL · S'APPELLE | Gros plan : la première lettre du nouveau nom | coupe franche |
+| 111 | VOY-35 | 4 | 229.37 | 2.00 | Muhammad Ali. | MUHAMMAD · ALI | Il s'appelle Muhammad Ali | coupe franche |
+| 112 | ARM-01 | 5 | 231.37 | 4.04 | 1967. Les États-Unis sont en guerre au Vietnam. | 1967 · LES · ÉTATS-UNIS · SONT · EN · GUERRE · AU · VIETNAM | 1967 : la file des appelés | coupe franche |
+| 113 | ARM-02 | 5 | 235.41 | 2.48 | En avril, Ali est appelé à l'armée. | EN · AVRIL · ALI · EST · APPELÉ · À · L'ARMÉE | Un pas en avant : tous, sauf lui | coupe franche |
+| 114 | ARM-03 | 5 | 237.89 | 1.01 | Et il dit non. | ET · IL · DIT · NON | Gros plan : non | coupe franche |
+| 115 | ARM-04 | 5 | 238.90 | 3.45 | Il explique que sa religion lui interdit d'aller se battre là-bas. | IL · EXPLIQUE · QUE · SA · RELIGION · LUI · INTERDIT · D'ALLER · SE · BATTRE · LÀ-BAS | Au guichet : sa religion le lui interdit | coupe franche |
+| 116 | PER-01 | 5 | 242.36 | 2.74 | Et là, tout tombe d'un coup. On l'arrête. | ET · LÀ · TOUT · TOMBE · D'UN · COUP · ON · L'ARRÊTE | Tout lui tombe dessus, il est arrêté | coupe franche |
+| 117 | PER-02 | 5 | 245.09 | 2.32 | On lui enlève son titre de champion du monde. | ON · LUI · ENLÈVE · SON · TITRE · DE · CHAMPION · DU · MONDE | La ceinture quitte la vitrine | coupe franche |
+| 118 | PER-03 | 5 | 247.41 | 1.94 | On lui enlève sa licence de boxe. | ON · LUI · ENLÈVE · SA · LICENCE · DE · BOXE | La licence : « SUSPENDUE » | coupe franche |
+| 119 | PER-04 | 5 | 249.35 | 3.07 | Et en juin, il est condamné à cinq ans de prison. | ET · EN · JUIN · IL · EST · CONDAMNÉ · À · CINQ · ANS · DE · PRISON | Le tribunal : cinq ans de prison | coupe franche |
+| 120 | PER-05 | 5 | 252.42 | 2.32 | Il fait appel, donc il reste libre. | IL · FAIT · APPEL · DONC · IL · RESTE · LIBRE | En appel : la grille se relève, il reste libre | coupe franche |
+| 121 | POR-01 | 5 | 254.74 | 1.89 | Mais les combats pros, c'est mort. | MAIS · LES · COMBATS · PROS · C'EST · MORT | On lui prend la boxe : le ring s'éteint | coupe franche |
+| 122 | POR-02 | 5 | 256.63 | 1.64 | Pendant plus de trois ans. | PENDANT · PLUS · DE · TROIS · ANS | Trois ans : les pages tombent | coupe franche |
+| 123 | POR-03 | 5 | 258.27 | 2.82 | Trois ans, frère ! Et pas n'importe lesquels : | TROIS · ANS · FRÈRE ! · ET · PAS · N'IMPORTE · LESQUELS | Vingt-cinq ans, vingt-six ans : le banc, trois saisons | coupe franche |
+| 124 | POR-04 | 5 | 261.09 | 2.02 | les meilleures années d'un boxeur. | LES · MEILLEURES · ANNÉES · D'UN · BOXEUR | Les plus belles années : il boxe son ombre | coupe franche |
+| 125 | POR-05 | 5 | 263.12 | 1.98 | Imagine : t'es le meilleur du monde, | IMAGINE · T'ES · LE · MEILLEUR · DU · MONDE | La porte commence à se refermer | coupe franche |
+| 126 | POR-06 | 5 | 265.09 | 1.68 | et on te ferme la porte. | ET · ON · TE · FERME · LA · PORTE | Elle claque | coupe franche |
+| 127 | CHI-01 | 5 | 266.78 | 1.52 | Lui, il lâche pas. | LUI · IL · LÂCHE · PAS | Chicago : le sac | coupe franche |
+| 128 | CHI-02 | 5 | 268.29 | 2.18 | À Chicago, il continue de s'entraîner, | À · CHICAGO · IL · CONTINUE · DE · S'ENTRAÎNER | La corde à sauter, la neige à la fenêtre | coupe franche |
+| 129 | CHI-03 | 5 | 270.47 | 1.15 | dans des petites salles, | DANS · DES · PETITES · SALLES | Boxeur contre boxeur | coupe franche |
+| 130 | CHI-04 | 5 | 271.62 | 1.47 | contre tous ceux qui veulent bien. | CONTRE · TOUS · CEUX · QUI · VEULENT · BIEN | Le suivant | coupe franche |
+| 131 | ATL-01 | 5 | 273.09 | 2.61 | Et le 26 octobre 1970, | ET · LE · 26 · OCTOBRE · 1970 | Atlanta : le petit théâtre attend | coupe franche |
+| 132 | ATL-02 | 5 | 275.70 | 2.32 | à Atlanta, la porte se rouvre. | À · ATLANTA · LA · PORTE · SE · ROUVRE | Le rideau s'ouvre | coupe franche |
+| 133 | ATL-03 | 5 | 278.02 | 1.64 | Il remonte sur un ring… | IL · REMONTE · SUR · UN · RING | Il remonte sur un ring | coupe franche |
+| 134 | ATL-04 | 5 | 279.66 | 1.14 | et il gagne. | ET · IL · GAGNE | Et il gagne | coupe franche |
+| 135 | NYC-01 | 5 | 280.80 | 3.24 | Quelques mois plus tard, le 8 mars 1971, | QUELQUES · MOIS · PLUS · TARD · LE · 8 · MARS · 1971 | New York : l'arène géante | coupe franche |
+| 136 | NYC-02 | 5 | 284.04 | 2.61 | à New York, il affronte Joe Frazier. | À · NEW · YORK · IL · AFFRONTE · JOE · FRAZIER | Face à face : Joe Frazier | coupe franche |
+| 137 | NYC-03 | 5 | 286.65 | 2.23 | On appelle ça le combat du siècle. | ON · APPELLE · ÇA · LE · COMBAT · DU · SIÈCLE | Le combat du siècle | coupe franche |
+| 138 | NYC-04 | 5 | 288.88 | 1.31 | Ça dure quinze rounds. | ÇA · DURE · QUINZE · ROUNDS | Quinze rounds : la pancarte défile, ils tiennent | coupe franche |
+| 139 | NYC-05 | 5 | 290.19 | 2.44 | Et au quinzième, un crochet du gauche… | ET · AU · QUINZIÈME · UN · CROCHET · DU · GAUCHE | Quinzième round : le crochet du gauche | coupe franche |
+| 140 | NYC-06 | 5 | 292.63 | 1.56 | et Ali est au tapis ! | ET · ALI · EST · AU · TAPIS ! | Au ralenti : Ali au tapis | coupe franche |
+| 141 | NYC-07 | 5 | 294.19 | 1.43 | Il se relève direct. | IL · SE · RELÈVE · DIRECT | Il se relève, tout de suite | coupe franche |
+| 142 | NYC-08 | 5 | 295.62 | 0.88 | Mais les juges donnent | MAIS · LES · JUGES · DONNENT | Les juges | coupe franche |
+| 143 | NYC-09 | 5 | 296.50 | 1.43 | la victoire à Frazier. | LA · VICTOIRE · À · FRAZIER | Le bras de Frazier | coupe franche |
+| 144 | NYC-10 | 5 | 297.94 | 2.32 | Trente-et-une victoires, et voilà sa toute | TRENTE-ET-UNE · VICTOIRES · ET · VOILÀ · SA · TOUTE | Trente-et-une victoires, une défaite | coupe franche |
+| 145 | NYC-11 | 5 | 300.25 | 1.66 | première défaite chez les pros. | PREMIÈRE · DÉFAITE · CHEZ · LES · PROS | Gros plan : digne | coupe franche |
+| 146 | COU-01 | 5 | 301.91 | 2.05 | Sauf que trois mois après, en juin, | SAUF · QUE · TROIS · MOIS · APRÈS · EN · JUIN | Juin 1971 : la Cour suprême | coupe franche |
+| 147 | COU-02 | 5 | 303.96 | 2.15 | il gagne un combat encore plus gros. | IL · GAGNE · UN · COMBAT · ENCORE · PLUS · GROS | Il monte les marches | coupe franche |
+| 148 | COU-03 | 5 | 306.10 | 1.81 | La Cour suprême des États-Unis | LA · COUR · SUPRÊME · DES · ÉTATS-UNIS | La condamnation, immense | coupe franche |
+| 149 | COU-04 | 5 | 307.92 | 1.43 | annule sa condamnation. | ANNULE · SA · CONDAMNATION | Annulée ! | coupe franche |
+| 150 | COU-05 | 5 | 309.35 | 3.43 | C'est fini. Il peut boxer partout. | C'EST · FINI · IL · PEUT · BOXER · PARTOUT | Il peut de nouveau boxer | coupe franche |
+| 151 | KIN-01 | 6 | 312.78 | 2.69 | 30 octobre 1974. | 30 · OCTOBRE · 1974 | 30 octobre 1974 | coupe franche |
+| 152 | KIN-02 | 6 | 315.47 | 1.64 | Kinshasa, au Zaïre. | KINSHASA · AU · ZAÏRE | La banderole | coupe franche |
+| 153 | KIN-03 | 6 | 317.12 | 1.39 | Aujourd'hui, c'est la République | AUJOURD'HUI · C'EST · LA · RÉPUBLIQUE | La fête | coupe franche |
+| 154 | KIN-04 | 6 | 318.50 | 1.43 | démocratique du Congo. | DÉMOCRATIQUE · DU · CONGO | L'entrée | coupe franche |
+| 155 | KIN-04b | 6 | 319.94 | 1.26 | Tu te souviens du tout début ? | TU · TE · SOUVIENS · DU · TOUT · DÉBUT ? | Le tout début | coupe franche |
+| 156 | KIN-04c | 6 | 321.20 | 0.93 | Bah on y est. | BAH · ON · Y · EST | On y est | coupe franche |
+| 157 | KIN-05 | 6 | 322.13 | 2.36 | En face d'Ali, y'a George Foreman. | EN · FACE · D'ALI · Y'A · GEORGE · FOREMAN | George Foreman | coupe franche |
+| 158 | KIN-06 | 6 | 324.48 | 2.91 | Champion du monde, jamais battu, vingt-cinq ans, | CHAMPION · DU · MONDE · JAMAIS · BATTU · VINGT-CINQ · ANS | Champion du monde | coupe franche |
+| 159 | KIN-07 | 6 | 327.39 | 2.23 | et des poings qui démolissent tout le monde. | ET · DES · POINGS · QUI · DÉMOLISSENT · TOUT · LE · MONDE | Les poings qui démolissent | coupe franche |
+| 160 | KIN-08 | 6 | 329.62 | 1.56 | Ali, il en a trente-deux. | ALI · IL · EN · A · TRENTE-DEUX | Ali, trente-deux ans | coupe franche |
+| 161 | KIN-09 | 6 | 331.18 | 2.23 | Et pour une fois, c'est pas lui le favori. | ET · POUR · UNE · FOIS · C'EST · PAS · LUI · LE · FAVORI | Face à face | coupe franche |
+| 162 | KIN-10 | 6 | 333.41 | 2.53 | Et là, il fait un truc complètement dingue. | ET · LÀ · IL · FAIT · UN · TRUC · COMPLÈTEMENT · DINGUE | Il recule tout seul | coupe franche |
+| 163 | KIN-11 | 6 | 335.94 | 2.40 | Il s'adosse aux cordes. Il se protège. | IL · S'ADOSSE · AUX · CORDES · IL · SE · PROTÈGE | Il s'adosse | coupe franche |
+| 164 | KIN-12 | 6 | 338.34 | 1.60 | Et il laisse Foreman taper. | ET · IL · LAISSE · FOREMAN · TAPER | Il le laisse taper | coupe franche |
+| 165 | KIN-13 | 6 | 339.94 | 2.06 | Et taper. Et taper encore. | ET · TAPER · ET · TAPER · ENCORE | Et taper encore | coupe franche |
+| 166 | KIN-14 | 6 | 342.00 | 1.14 | Les cordes plient, | LES · CORDES · PLIENT | Les cordes plient | coupe franche |
+| 167 | KIN-15 | 6 | 343.14 | 1.22 | et les coups glissent. | ET · LES · COUPS · GLISSENT | Les coups glissent | coupe franche |
+| 168 | KIN-16 | 6 | 344.36 | 2.78 | Foreman balance tout ce qu'il a, dans tous les sens. | FOREMAN · BALANCE · TOUT · CE · QU'IL · A · DANS · TOUS · LES · SENS | Dans tous les sens | coupe franche |
+| 169 | KIN-17 | 6 | 347.14 | 1.80 | Cette technique, elle a même un nom : | CETTE · TECHNIQUE · ELLE · A · MÊME · UN · NOM | Il observe | coupe franche |
+| 170 | KIN-18 | 6 | 348.93 | 1.15 | le rope-a-dope. | LE · ROPE-A-DOPE | Le rope-a-dope | coupe franche |
+| 171 | KIN-19 | 6 | 350.08 | 1.05 | Huitième round. | HUITIÈME · ROUND | Huitième round | coupe franche |
+| 172 | KIN-20 | 6 | 351.14 | 1.43 | D'un coup, Ali sort des | D'UN · COUP · ALI · SORT · DES | Il sort des cordes | coupe franche |
+| 173 | KIN-21 | 6 | 352.57 | 1.14 | cordes. Gauche ! | CORDES · GAUCHE ! | Gauche | coupe franche |
+| 174 | KIN-22 | 6 | 353.70 | 0.76 | Droite ! Et | DROITE ! · ET | Droite | coupe franche |
+| 175 | KIN-23 | 6 | 354.46 | 1.52 | Foreman s'écroule ! | FOREMAN · S'ÉCROULE ! | Le géant s'écroule | coupe franche |
+| 176 | KIN-24 | 6 | 355.98 | 1.01 | K.O. ! | K.O ! | K.O. | coupe franche |
+| 177 | KIN-25 | 6 | 356.99 | 1.77 | Sept ans après qu'on lui a tout pris, | SEPT · ANS · APRÈS · QU'ON · LUI · A · TOUT · PRIS | Sept ans après | coupe franche |
+| 178 | KIN-26 | 6 | 358.76 | 2.32 | Muhammad Ali récupère sa couronne. | MUHAMMAD · ALI · RÉCUPÈRE · SA · COURONNE | La couronne | coupe franche |
+| 179 | MAN-01 | 6 | 361.07 | 1.73 | Un an plus tard, aux Philippines, | UN · AN · PLUS · TARD · AUX · PHILIPPINES | Aux Philippines | coupe franche |
+| 180 | MAN-02 | 6 | 362.80 | 2.61 | il retrouve Joe Frazier pour la troisième fois. | IL · RETROUVE · JOE · FRAZIER · POUR · LA · TROISIÈME · FOIS | Son pire adversaire | coupe franche |
+| 181 | MAN-03 | 6 | 365.41 | 1.56 | Et là, c'est la guerre. | ET · LÀ · C'EST · LA · GUERRE | Une guerre | coupe franche |
+| 182 | MAN-04 | 6 | 366.97 | 1.05 | Quatorze rounds. | QUATORZE · ROUNDS | Quatorze rounds | coupe franche |
+| 183 | MAN-05 | 6 | 368.02 | 1.39 | Les deux se donnent tout. | LES · DEUX · SE · DONNENT · TOUT | Vidés | coupe franche |
+| 184 | MAN-06 | 6 | 369.41 | 0.93 | Vraiment tout. | VRAIMENT · TOUT | Vraiment vidés | coupe franche |
+| 185 | MAN-07 | 6 | 370.34 | 3.16 | Et avant le dernier round, l'entraîneur de Frazier dit stop | ET · AVANT · LE · DERNIER · ROUND · L'ENTRAÎNEUR · DE · FRAZIER · DIT · STOP | Stop | coupe franche |
+| 186 | MAN-08 | 6 | 373.49 | 2.19 | : son boxeur y voit presque plus. | SON · BOXEUR · Y · VOIT · PRESQUE · PLUS | Il ne voyait presque plus | coupe franche |
+| 187 | MAN-09 | 6 | 375.68 | 1.18 | Ali a gagné. | ALI · A · GAGNÉ | Ali gagne | coupe franche |
+| 188 | MAN-10 | 6 | 376.86 | 2.53 | Plus tard, il dira que de tout ce qu'il a connu, | PLUS · TARD · IL · DIRA · QUE · DE · TOUT · CE · QU'IL · A · CONNU | Il se rassoit | coupe franche |
+| 189 | MAN-11 | 6 | 379.39 | 2.40 | c'était ce qui ressemblait le plus à mourir. | C'ÉTAIT · CE · QUI · RESSEMBLAIT · LE · PLUS · À · MOURIR | Le plus proche de mourir | coupe franche |
+| 190 | SPI-01 | 6 | 381.79 | 1.73 | Et en 1978, | ET · EN · 1978 | 1978 | coupe franche |
+| 191 | SPI-02 | 6 | 383.52 | 2.32 | il perd son titre contre Leon Spinks… | IL · PERD · SON · TITRE · CONTRE · LEON · SPINKS | Il perd son titre | coupe franche |
+| 192 | SPI-03 | 6 | 385.83 | 1.98 | et il le reprend sept mois après. | ET · IL · LE · REPREND · SEPT · MOIS · APRÈS | Et le reprend | coupe franche |
+| 193 | SPI-04 | 6 | 387.81 | 2.78 | Champion du monde des poids lourds pour la troisième fois. | CHAMPION · DU · MONDE · DES · POIDS · LOURDS · POUR · LA · TROISIÈME · FOIS | Champion pour la troisième fois | coupe franche |
+| 194 | SPI-05 | 6 | 390.59 | 3.26 | Personne l'avait fait avant lui. | PERSONNE · L'AVAIT · FAIT · AVANT · LUI | Personne avant lui | coupe franche |
+| 195 | VES-01 | 7 | 393.85 | 2.99 | En 1981, il raccroche les gants. | EN · 1981 · IL · RACCROCHE · LES · GANTS | Les gants au clou | coupe franche |
+| 196 | VES-02 | 7 | 396.84 | 3.20 | Le bilan ? Cinquante-six victoires, cinq défaites. | LE · BILAN ? · CINQUANTE-SIX · VICTOIRES · CINQ · DÉFAITES | Cinquante-six victoires, cinq défaites | coupe franche |
+| 197 | VES-03 | 7 | 400.04 | 3.16 | Et puis en 1984, il l'annonce : | ET · PUIS · EN · 1984 · IL · L'ANNONCE | 1984 : il l'annonce lui-même | coupe franche |
+| 198 | VES-04 | 7 | 403.20 | 1.94 | il a la maladie de Parkinson. | IL · A · LA · MALADIE · DE · PARKINSON | Gros plan : son visage | coupe franche |
+| 199 | VES-05 | 7 | 405.14 | 2.57 | Petit à petit, son corps lui obéit moins. | PETIT · À · PETIT · SON · CORPS · LUI · OBÉIT · MOINS | Gros plan : une main posée sur l'autre | coupe franche |
+| 200 | VES-06 | 7 | 407.70 | 1.89 | Il pourrait se cacher. Bah non. | IL · POURRAIT · SE · CACHER · BAH · NON | Il relève la tête | coupe franche |
+| 201 | ENF-01 | 7 | 409.60 | 1.68 | Il voyage, il aide, | IL · VOYAGE · IL · AIDE | Il voyage, il aide | coupe franche |
+| 202 | ENF-02 | 7 | 411.28 | 1.35 | il soutient des associations | IL · SOUTIENT · DES · ASSOCIATIONS | La salle de jeux de l'hôpital | coupe franche |
+| 203 | ENF-03 | 7 | 412.63 | 1.31 | pour les enfants malades. | POUR · LES · ENFANTS · MALADES | Gros plan : le petit boxeur rit | coupe franche |
+| 204 | VAS-01 | 7 | 413.94 | 3.62 | Et arrive le 19 juillet 1996. | ET · ARRIVE · LE · 19 · JUILLET · 1996 | Atlanta, le stade dans la nuit | coupe franche |
+| 205 | VAS-02 | 7 | 417.56 | 2.99 | Atlanta. La cérémonie d'ouverture des Jeux olympiques. | ATLANTA · LA · CÉRÉMONIE · D'OUVERTURE · DES · JEUX · OLYMPIQUES | La vasque attend sa flamme | coupe franche |
+| 206 | VAS-03 | 7 | 420.55 | 2.74 | Il reste plus qu'une seule personne pour allumer le feu. | IL · RESTE · PLUS · QU'UNE · SEULE · PERSONNE · POUR · ALLUMER · LE · FEU | La dernière relayeuse | coupe franche |
+| 207 | VAS-04 | 7 | 423.28 | 1.98 | Et cette personne, c'est lui. | ET · CETTE · PERSONNE · C'EST · LUI | Dans la lumière, c'est lui | coupe franche |
+| 208 | VAS-05 | 7 | 425.26 | 2.23 | Muhammad Ali, avec sa maladie, | MUHAMMAD · ALI · AVEC · SA · MALADIE | Gros plan : Muhammad Ali, la torche | coupe franche |
+| 209 | VAS-06 | 7 | 427.49 | 1.73 | debout devant le monde entier. | DEBOUT · DEVANT · LE · MONDE · ENTIER | Le monde entier le regarde | coupe franche |
+| 210 | VAS-07 | 7 | 429.22 | 1.64 | Il lève la torche… | IL · LÈVE · LA · TORCHE | Il lève la torche | coupe franche |
+| 211 | VAS-08 | 7 | 430.86 | 1.56 | et la vasque s'enflamme. | ET · LA · VASQUE · S'ENFLAMME | La vasque s'embrase | coupe franche |
+| 212 | VAS-09 | 7 | 432.42 | 2.19 | Trente-six ans après l'or de Rome. | TRENTE-SIX · ANS · APRÈS · L'OR · DE · ROME | Son visage dans l'or | coupe franche |
+| 213 | VAS-10 | 7 | 434.61 | 1.94 | Sa vieille médaille, il l'avait plus. | SA · VIEILLE · MÉDAILLE · IL · L'AVAIT · PLUS | L'écrin vide de Rome | coupe franche |
+| 214 | VAS-11 | 7 | 436.55 | 2.36 | Alors pendant ces Jeux, on lui en redonne une. | ALORS · PENDANT · CES · JEUX · ON · LUI · EN · REDONNE · UNE | On lui repasse la médaille au cou | coupe franche |
+| 215 | PAI-01 | 7 | 438.90 | 2.53 | En 1998, les Nations unies le | EN · 1998 · LES · NATIONS · UNIES · LE | 1998 : messager de la paix | coupe franche |
+| 216 | PAI-02 | 7 | 441.43 | 1.64 | nomment messager de la paix. | NOMMENT · MESSAGER · DE · LA · PAIX | La colombe s'envole | coupe franche |
+| 217 | LOU-50 | 7 | 443.07 | 2.57 | Et en 2005, dans sa ville, à Louisville, | ET · EN · 2005 · DANS · SA · VILLE · À · LOUISVILLE | Le centre | coupe franche |
+| 218 | LOU-51 | 7 | 445.64 | 1.64 | il ouvre un centre à son nom. | IL · OUVRE · UN · CENTRE · À · SON · NOM | Il ouvre son centre | coupe franche |
+| 219 | LOU-52 | 7 | 447.28 | 2.06 | Pas juste un musée pour ses souvenirs, non. | PAS · JUSTE · UN · MUSÉE · POUR · SES · SOUVENIRS · NON | Les gants, le peignoir | coupe franche |
+| 220 | LOU-53 | 7 | 449.35 | 1.85 | Un endroit pour donner envie aux gens de | UN · ENDROIT · POUR · DONNER · ENVIE · AUX · GENS · DE | Un endroit pour les jeunes | coupe franche |
+| 221 | LOU-54 | 7 | 451.20 | 2.27 | devenir la meilleure version d'eux-mêmes. | DEVENIR · LA · MEILLEURE · VERSION · D'EUX-MÊMES | Devenir grand | coupe franche |
+| 222 | LOU-55 | 7 | 453.47 | 2.74 | Muhammad Ali est mort le 3 juin 2016. | MUHAMMAD · ALI · EST · MORT · LE · 3 · JUIN · 2016 | 3 juin 2016 | coupe franche |
+| 223 | LOU-56 | 7 | 456.21 | 1.67 | Il avait soixante-quatorze ans. | IL · AVAIT · SOIXANTE-QUATORZE · ANS | Le tabouret vide | coupe franche |
+| 224 | LOU-57 | 7 | 457.88 | 2.03 | Et pour lui dire au revoir, à Louisville, | ET · POUR · LUI · DIRE · AU · REVOIR · À · LOUISVILLE | Le cortège | coupe franche |
+| 225 | LOU-58 | 7 | 459.92 | 2.61 | des dizaines de milliers de gens sont sortis dans la rue. | DES · DIZAINES · DE · MILLIERS · DE · GENS · SONT · SORTIS · DANS · LA · RUE | Des dizaines de milliers | coupe franche |
+| 226 | LOU-59 | 7 | 462.53 | 1.31 | Ils ont lancé des fleurs, | ILS · ONT · LANCÉ · DES · FLEURS | Des fleurs sur la voiture | coupe franche |
+| 227 | LOU-60 | 7 | 463.83 | 1.31 | ils ont crié son nom. | ILS · ONT · CRIÉ · SON · NOM | Ils ont crié son nom | coupe franche |
+| 228 | LOU-61 | 7 | 465.14 | 2.74 | Le cortège est passé devant sa maison d'enfance. | LE · CORTÈGE · EST · PASSÉ · DEVANT · SA · MAISON · D'ENFANCE | Devant sa maison d'enfance | coupe franche |
+| 229 | LOU-62 | 7 | 467.87 | 1.01 | Devant son lycée. | DEVANT · SON · LYCÉE | Devant son lycée | coupe franche |
+| 230 | LOU-63 | 7 | 468.88 | 2.06 | Et devant une petite salle de boxe. | ET · DEVANT · UNE · PETITE · SALLE · DE · BOXE | La petite salle de boxe | coupe franche |
+| 231 | LOU-64 | 7 | 470.95 | 1.01 | La première. | LA · PREMIÈRE | La première | coupe franche |
+| 232 | LOU-65 | 7 | 471.96 | 3.20 | Celle où un gamin de douze ans était entré, un jour… | CELLE · OÙ · UN · GAMIN · DE · DOUZE · ANS · ÉTAIT · ENTRÉ · UN · JOUR | Un gamin entre | coupe franche |
+| 233 | LOU-66 | 7 | 475.16 | 1.77 | parce qu'on lui avait volé son vélo. | PARCE · QU'ON · LUI · AVAIT · VOLÉ · SON · VÉLO | Le vélo rouge | coupe franche |
+| 234 | LOU-67 | 7 | 476.93 | 3.12 | Alors dis-moi : toi, si demain on te prend un truc… | ALORS · DIS-MOI · TOI · SI · DEMAIN · ON · TE · PREND · UN · TRUC | Et toi ? | coupe franche |
+| 235 | LOU-68 | 7 | 480.04 | 12.86 | t'en fais quoi ? | T'EN · FAIS · QUOI ? | T'en fais quoi ? | fin : question finale à l'écran |
+
+## Détail par scène
+
+### Scène 1 — Ouverture (0.00 → 22.82 s, 22.8 s)
+
+- **Narration** : Ce mec se laisse taper dessus. Exprès. En face, t'as le champion du monde : plus jeune, plus massif, jamais battu. Et lui, il reste dans les cordes… et il attend. Parce que c'est un piège. Ce mec, c'est Muhammad Ali. Et tout a commencé avec un vélo volé.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : OUV-01, OUV-02, OUV-03, OUV-04, OUV-05, OUV-06, OUV-07, OUV-08, OUV-09, OUV-10
+
+### Scène 2 — Chapitre 1 : Le vélo volé (22.82 → 95.47 s, 72.7 s)
+
+- **Narration** : Louisville, dans le Kentucky. Le 17 janvier 1942, un bébé arrive. Son nom : Cassius Marcellus Clay Junior. Ouais, à l'époque, il s'appelle pas encore Muhammad Ali. Il grandit dans le sud des États-Unis, et là-bas, on sépare les Noirs et les Blancs. Le racisme, il se le prend en pleine face, tout petit. Et puis un jour, il a douze ans, et on lui vole son vélo. Son vélo ! Le gamin est fou de rage. Il va voir un policier, Joe Martin, et il lui dit qu'il veut mettre une raclée au voleur. Sauf que ce policier, coup de bol, il entraîne aussi des jeunes boxeurs, dans une salle du coin. Et d'après ce qu'on raconte, il lui répond un truc tout simple : avant de défier les gens, apprends déjà à te battre. Franchement, imagine. Pas de vélo volé… pas de Muhammad Ali. Le petit enfile les gants. Et la même année, en 1954, il gagne son tout premier combat amateur. C'est serré, les juges sont même pas tous d'accord. Mais c'est gagné. À l'école, par contre, c'est chaud. Il rêve en classe, et il boxe dans le vide dans les couloirs. Ses notes sont tellement nulles que des profs veulent pas lui donner son diplôme. Et là, c'est le directeur qui prend sa défense. Parce que lui, il a compris. Ce gamin-là, il ira loin. Très, très loin.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : LOU-01, LOU-02, LOU-03, LOU-04, LOU-05, LOU-06, LOU-07, LOU-08, LOU-09, LOU-10, LOU-11, LOU-12, LOU-13, LOU-14, LOU-15, LOU-16, LOU-17, LOU-18, LOU-19, LOU-20, LOU-21, LOU-22, LOU-23, LOU-24, LOU-25, LOU-26, LOU-27, LOU-28, LOU-29, LOU-30, LOU-31, LOU-32, LOU-33, LOU-34, LOU-35, LOU-36
+
+### Scène 3 — Chapitre 2 : L'or et le parachute (95.47 → 167.70 s, 72.2 s)
+
+- **Narration** : 1960. Cassius a dix-huit ans, et il gagne sa place pour les Jeux olympiques de Rome. Le rêve, quoi. Sauf qu'il y a un souci. Un gros souci. Le mec a peur de personne sur un ring… mais il a une peur bleue de l'avion. J'te jure. Un vol qui a trop secoué, et depuis, il veut plus jamais remonter dedans. Il est prêt à lâcher les Jeux ! Son entraîneur arrive à le convaincre. Et tu sais ce qu'il fait ? Il va dans un surplus de l'armée, il s'achète un parachute… et il monte dans l'avion avec ! À Rome, il serre des mains, il échange des pin's, il parle à tout le monde. On finit par le surnommer le maire du village olympique. Mais sur le ring, il rigole plus. Un mètre quatre-vingt-dix, et des jambes qui dansent. Il gagne ses trois premiers combats. En finale, il tombe sur un Polonais plus vieux, plus costaud, plus expérimenté. Le premier round, c'est mal barré. Mais au troisième… y'a plus qu'un seul boxeur sur le ring. Médaille d'or ! Il est tellement fier qu'il la garde sur lui partout. Dans les rues de New York. Au défilé, chez lui, à Louisville. Et puis il entre dans un restaurant, avec sa médaille. Et on refuse de le servir. Parce qu'il est noir. Champion olympique… et même pas le droit de manger là. Voilà à quoi ça ressemblait, l'époque.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : VOY-01, VOY-02, VOY-03, VOY-04, VOY-05, VOY-06, VOY-07, VOY-08, VOY-09, VOY-10, VOY-11, VOY-12, VOY-13, VOY-14, VOY-15, VOY-16, ROM-01, ROM-02, ROM-03, ROM-04, ROM-05, ROM-06, ROM-07, ROM-08, ROM-09, LOU-40, LOU-41, LOU-42, LOU-43, LOU-44, LOU-45, LOU-46, LOU-47
+
+### Scène 4 — Chapitre 3 : Le gamin qui parlait trop (167.70 → 231.43 s, 63.7 s)
+
+- **Narration** : Cassius passe pro, et il enchaîne. Personne tient devant lui. Et surtout, il parle. Il parle, il parle, il parle ! Avant ses combats, il se vante, il répète que le plus grand, c'est lui. Il raconte aux journalistes qu'il flotte comme un papillon, et qu'il pique comme une abeille. Et en février 1964, il faut assumer. En face, c'est Sonny Liston, le champion du monde des poids lourds. Un monstre. Avant le combat, les gens le croient quasiment imbattable. Cassius, lui, il a vingt-deux ans. Le 25 février, à Miami, la cloche sonne. Et le gamin danse. Il tourne, il pique, il repart. Un round. Deux rounds. Trois rounds… Et au moment d'attaquer le septième, la cloche sonne… et Liston reste assis sur son tabouret. Il se relève pas. C'est fini ! Le gamin au vélo volé est champion du monde des poids lourds. Dix ans après ! Et le lendemain, il annonce qu'il a rejoint la Nation of Islam, un mouvement musulman. Et bientôt, il change même de nom. Cassius Clay, c'est terminé. Maintenant, il s'appelle Muhammad Ali.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : VOY-20, VOY-21, VOY-22, VOY-23, VOY-24, VOY-25, VOY-26, VOY-27, MIA-01, MIA-02, MIA-03, MIA-04, MIA-05, MIA-06, MIA-07, MIA-08, MIA-09, MIA-10, MIA-11, MIA-12, MIA-13, MIA-14, MIA-15, MIA-16, MIA-17, MIA-18, VOY-30, VOY-31, VOY-32, VOY-33, VOY-34, VOY-35
+
+### Scène 5 — Chapitre 4 : Celui qui a dit non (231.43 → 312.84 s, 81.4 s)
+
+- **Narration** : 1967. Les États-Unis sont en guerre au Vietnam. En avril, Ali est appelé à l'armée. Et il dit non. Il explique que sa religion lui interdit d'aller se battre là-bas. Et là, tout tombe d'un coup. On l'arrête. On lui enlève son titre de champion du monde. On lui enlève sa licence de boxe. Et en juin, il est condamné à cinq ans de prison. Il fait appel, donc il reste libre. Mais les combats pros, c'est mort. Pendant plus de trois ans. Trois ans, frère ! Et pas n'importe lesquels : les meilleures années d'un boxeur. Imagine : t'es le meilleur du monde, et on te ferme la porte. Lui, il lâche pas. À Chicago, il continue de s'entraîner, dans des petites salles, contre tous ceux qui veulent bien. Et le 26 octobre 1970, à Atlanta, la porte se rouvre. Il remonte sur un ring… et il gagne. Quelques mois plus tard, le 8 mars 1971, à New York, il affronte Joe Frazier. On appelle ça le combat du siècle. Ça dure quinze rounds. Et au quinzième, un crochet du gauche… et Ali est au tapis ! Il se relève direct. Mais les juges donnent la victoire à Frazier. Trente-et-une victoires, et voilà sa toute première défaite chez les pros. Sauf que trois mois après, en juin, il gagne un combat encore plus gros. La Cour suprême des États-Unis annule sa condamnation. C'est fini. Il peut boxer partout.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : ARM-01, ARM-02, ARM-03, ARM-04, PER-01, PER-02, PER-03, PER-04, PER-05, POR-01, POR-02, POR-03, POR-04, POR-05, POR-06, CHI-01, CHI-02, CHI-03, CHI-04, ATL-01, ATL-02, ATL-03, ATL-04, NYC-01, NYC-02, NYC-03, NYC-04, NYC-05, NYC-06, NYC-07, NYC-08, NYC-09, NYC-10, NYC-11, COU-01, COU-02, COU-03, COU-04, COU-05
+
+### Scène 6 — Chapitre 5 : Le piège de Kinshasa (312.84 → 393.91 s, 81.1 s)
+
+- **Narration** : 30 octobre 1974. Kinshasa, au Zaïre. Aujourd'hui, c'est la République démocratique du Congo. Tu te souviens du tout début ? Bah on y est. En face d'Ali, y'a George Foreman. Champion du monde, jamais battu, vingt-cinq ans, et des poings qui démolissent tout le monde. Ali, il en a trente-deux. Et pour une fois, c'est pas lui le favori. Et là, il fait un truc complètement dingue. Il s'adosse aux cordes. Il se protège. Et il laisse Foreman taper. Et taper. Et taper encore. Les cordes plient, et les coups glissent. Foreman balance tout ce qu'il a, dans tous les sens. Cette technique, elle a même un nom : le rope-a-dope. Huitième round. D'un coup, Ali sort des cordes. Gauche ! Droite ! Et Foreman s'écroule ! K.O. ! Sept ans après qu'on lui a tout pris, Muhammad Ali récupère sa couronne. Un an plus tard, aux Philippines, il retrouve Joe Frazier pour la troisième fois. Et là, c'est la guerre. Quatorze rounds. Les deux se donnent tout. Vraiment tout. Et avant le dernier round, l'entraîneur de Frazier dit stop : son boxeur y voit presque plus. Ali a gagné. Plus tard, il dira que de tout ce qu'il a connu, c'était ce qui ressemblait le plus à mourir. Et en 1978, il perd son titre contre Leon Spinks… et il le reprend sept mois après. Champion du monde des poids lourds pour la troisième fois. Personne l'avait fait avant lui.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : KIN-01, KIN-02, KIN-03, KIN-04, KIN-04b, KIN-04c, KIN-05, KIN-06, KIN-07, KIN-08, KIN-09, KIN-10, KIN-11, KIN-12, KIN-13, KIN-14, KIN-15, KIN-16, KIN-17, KIN-18, KIN-19, KIN-20, KIN-21, KIN-22, KIN-23, KIN-24, KIN-25, KIN-26, MAN-01, MAN-02, MAN-03, MAN-04, MAN-05, MAN-06, MAN-07, MAN-08, MAN-09, MAN-10, MAN-11, SPI-01, SPI-02, SPI-03, SPI-04, SPI-05
+
+### Scène 7 — Chapitre 6 : La flamme (393.91 → 481.40 s, 87.5 s)
+
+- **Narration** : En 1981, il raccroche les gants. Le bilan ? Cinquante-six victoires, cinq défaites. Et puis en 1984, il l'annonce : il a la maladie de Parkinson. Petit à petit, son corps lui obéit moins. Il pourrait se cacher. Bah non. Il voyage, il aide, il soutient des associations pour les enfants malades. Et arrive le 19 juillet 1996. Atlanta. La cérémonie d'ouverture des Jeux olympiques. Il reste plus qu'une seule personne pour allumer le feu. Et cette personne, c'est lui. Muhammad Ali, avec sa maladie, debout devant le monde entier. Il lève la torche… et la vasque s'enflamme. Trente-six ans après l'or de Rome. Sa vieille médaille, il l'avait plus. Alors pendant ces Jeux, on lui en redonne une. En 1998, les Nations unies le nomment messager de la paix. Et en 2005, dans sa ville, à Louisville, il ouvre un centre à son nom. Pas juste un musée pour ses souvenirs, non. Un endroit pour donner envie aux gens de devenir la meilleure version d'eux-mêmes. Muhammad Ali est mort le 3 juin 2016. Il avait soixante-quatorze ans. Et pour lui dire au revoir, à Louisville, des dizaines de milliers de gens sont sortis dans la rue. Ils ont lancé des fleurs, ils ont crié son nom. Le cortège est passé devant sa maison d'enfance. Devant son lycée. Et devant une petite salle de boxe. La première. Celle où un gamin de douze ans était entré, un jour… parce qu'on lui avait volé son vélo. Alors dis-moi : toi, si demain on te prend un truc… t'en fais quoi ?
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : VES-01, VES-02, VES-03, VES-04, VES-05, VES-06, ENF-01, ENF-02, ENF-03, VAS-01, VAS-02, VAS-03, VAS-04, VAS-05, VAS-06, VAS-07, VAS-08, VAS-09, VAS-10, VAS-11, PAI-01, PAI-02, LOU-50, LOU-51, LOU-52, LOU-53, LOU-54, LOU-55, LOU-56, LOU-57, LOU-58, LOU-59, LOU-60, LOU-61, LOU-62, LOU-63, LOU-64, LOU-65, LOU-66, LOU-67, LOU-68

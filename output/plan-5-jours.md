@@ -8,7 +8,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 |---|---|---|---|
 | 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
 | 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | **livré** (23 décembre 2026) : trois vidéos, six miniatures, contrôles réels | deux MP4 dépassaient 100 Mo : réencodés en deux passes (fidélité SSIM 0,99) |
-| 2 | Longue Muhammad Ali (8 min 13) | **en finition** : vidéo encodée et contrôlée, deux passages corrigés en cours de recollage, livraison juste après ; aucun crédit | |
+| 2 | Longue Muhammad Ali (8 min 13) | **livrée** (24 décembre 2026) : vidéo, quatre miniatures, sources, contrôles réels, 6 instants de coupe ; aucun crédit | |
 | 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | **livré** (23 décembre 2026, pour le 24) : trois vidéos, six miniatures, contrôles réels | |
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors, miniatures et mixage finis : rendue après Zidane, aucun crédit | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | **livré** (23 décembre 2026, pour le 25) : trois vidéos, six miniatures, contrôles réels | règle n°22 : premier rendu refusé (visage effacé par la lumière), moteur corrigé et plans recalculés |
