@@ -1,0 +1,14 @@
+{
+ "lot": "test",
+ "regle": 30,
+ "videos": {
+  "test-reel": {
+   "n": "test",
+   "dossier": "test-reel",
+   "fichier": "VIDEO_TEST_REEL.mp4",
+   "lettre": "C",
+   "motsMin": 0
+  }
+ },
+ "remarques": {}
+}
