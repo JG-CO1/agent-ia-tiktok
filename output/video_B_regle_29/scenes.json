@@ -1,0 +1,520 @@
+{
+ "titre": "Dans ma ville, il est interdit de se retourner quand on part… Règle n°29",
+ "duree_s": 79.94,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 198,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Encore là",
+   "debut_s": 0,
+   "fin_s": 4.59,
+   "texte": "Ma grande sœur est partie ce matin. Elle est encore là. Elle a six ans.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Ma grande sœur est partie ce matin. Elle est encore là. Elle a six ans.",
+     "debut_s": 0.11,
+     "fin_s": 4.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "meme",
+     "debut_s": 0,
+     "duree_s": 1.2,
+     "image": "C'est la même"
+    },
+    {
+     "id": "partie",
+     "debut_s": 1.2,
+     "duree_s": 0.81,
+     "image": "Partie ce matin"
+    },
+    {
+     "id": "encore",
+     "debut_s": 2.01,
+     "duree_s": 1.15,
+     "image": "Elle est encore là"
+    },
+    {
+     "id": "sixans",
+     "debut_s": 3.17,
+     "duree_s": 1.37,
+     "image": "Elle a six ans"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°29",
+   "debut_s": 4.59,
+   "fin_s": 12.25,
+   "texte": "C'est la règle n°29, dans ma ville. Quand tu pars, tu t'retournes pas. Sinon… y'a un bout d'toi qui reste.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "C'est la règle n°29, dans ma ville. Quand tu pars, tu t'retournes pas. Sinon… y'a un bout d'toi qui reste.",
+     "debut_s": 4.59,
+     "fin_s": 12.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 4.53,
+     "duree_s": 2.65,
+     "image": "La règle n°29"
+    },
+    {
+     "id": "marche",
+     "debut_s": 7.19,
+     "duree_s": 2.04,
+     "image": "On ne se retourne pas"
+    },
+    {
+     "id": "sinon",
+     "debut_s": 9.22,
+     "duree_s": 1.19,
+     "image": "Sinon…"
+    },
+    {
+     "id": "reste",
+     "debut_s": 10.42,
+     "duree_s": 1.78,
+     "image": "Un bout de toi qui reste"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le portail",
+   "debut_s": 12.25,
+   "fin_s": 18.89,
+   "texte": "Elle partait faire ses études. La valise, le portail, tout. Et elle s'est r'tournée. Une seconde.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Elle partait faire ses études. La valise, le portail, tout. Et elle s'est r'tournée. Une seconde.",
+     "debut_s": 12.25,
+     "fin_s": 18.73
+    }
+   ],
+   "plans": [
+    {
+     "id": "partait",
+     "debut_s": 12.19,
+     "duree_s": 1.69,
+     "image": "Elle partait"
+    },
+    {
+     "id": "valise",
+     "debut_s": 13.89,
+     "duree_s": 2.5,
+     "image": "La valise, le portail"
+    },
+    {
+     "id": "tourne",
+     "debut_s": 16.39,
+     "duree_s": 1.27,
+     "image": "Elle s'est retournée"
+    },
+    {
+     "id": "seconde",
+     "debut_s": 17.66,
+     "duree_s": 1.17,
+     "image": "Une seconde"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le perron",
+   "debut_s": 18.89,
+   "fin_s": 24.71,
+   "texte": "Et sur l'perron, y'avait elle. En p'tite. Avec deux dents en moins. On joue ?",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et sur l'perron, y'avait elle. En p'tite. Avec deux dents en moins.",
+     "debut_s": 18.89,
+     "fin_s": 23.6
+    },
+    {
+     "qui": "petite",
+     "texte": "On joue ?",
+     "debut_s": 23.61,
+     "fin_s": 24.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "perron",
+     "debut_s": 18.83,
+     "duree_s": 2.08,
+     "image": "Sur le perron"
+    },
+    {
+     "id": "ptite",
+     "debut_s": 20.91,
+     "duree_s": 1,
+     "image": "En p'tite"
+    },
+    {
+     "id": "dents",
+     "debut_s": 21.91,
+     "duree_s": 1.64,
+     "image": "Deux dents en moins"
+    },
+    {
+     "id": "joue",
+     "debut_s": 23.55,
+     "duree_s": 1.1,
+     "image": "On joue ?"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le rêve",
+   "debut_s": 24.71,
+   "fin_s": 32.53,
+   "texte": "Franchement ? C'était trop bien. On a r'fait la cabane. On a mangé des crêpes par terre. J'avais ma sœur pour moi toute seule.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Franchement ? C'était trop bien. On a r'fait la cabane. On a mangé des crêpes par terre. J'avais ma sœur pour moi toute seule.",
+     "debut_s": 24.71,
+     "fin_s": 32.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "oreillers",
+     "debut_s": 24.65,
+     "duree_s": 2.23,
+     "image": "C'était trop bien"
+    },
+    {
+     "id": "cabane",
+     "debut_s": 26.88,
+     "duree_s": 1.35,
+     "image": "On a refait la cabane"
+    },
+    {
+     "id": "crepes",
+     "debut_s": 28.22,
+     "duree_s": 1.77,
+     "image": "Des crêpes par terre"
+    },
+    {
+     "id": "dodo",
+     "debut_s": 29.99,
+     "duree_s": 2.48,
+     "image": "Ma sœur pour moi toute seule"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le téléphone",
+   "debut_s": 32.53,
+   "fin_s": 40.05,
+   "texte": "Et l'soir, l'autre m'a appelée. La grande. Ouais… ça va. J'sais pas. J'ai plus envie d'rien.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et l'soir, l'autre m'a appelée. La grande.",
+     "debut_s": 32.53,
+     "fin_s": 35.7
+    },
+    {
+     "qui": "soeur",
+     "texte": "Ouais… ça va. J'sais pas. J'ai plus envie d'rien.",
+     "debut_s": 35.86,
+     "fin_s": 39.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "soir",
+     "debut_s": 32.47,
+     "duree_s": 2.15,
+     "image": "L'autre m'a appelée"
+    },
+    {
+     "id": "grande",
+     "debut_s": 34.63,
+     "duree_s": 2.71,
+     "image": "La grande"
+    },
+    {
+     "id": "jsais",
+     "debut_s": 37.34,
+     "duree_s": 0.92,
+     "image": "J'sais pas"
+    },
+    {
+     "id": "envie",
+     "debut_s": 38.26,
+     "duree_s": 1.73,
+     "image": "Plus envie d'rien"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Il lui manque",
+   "debut_s": 40.05,
+   "fin_s": 46.69,
+   "texte": "Elle rigolait plus. Elle dessinait plus. Sa chanson, celle qu'elle chante tout l'temps ? Oubliée.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Elle rigolait plus. Elle dessinait plus. Sa chanson, celle qu'elle chante tout l'temps ? Oubliée.",
+     "debut_s": 40.05,
+     "fin_s": 46.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "rigolait",
+     "debut_s": 39.99,
+     "duree_s": 1.35,
+     "image": "Elle rigolait plus"
+    },
+    {
+     "id": "dessinait",
+     "debut_s": 41.34,
+     "duree_s": 1.5,
+     "image": "Elle dessinait plus"
+    },
+    {
+     "id": "chanson",
+     "debut_s": 42.84,
+     "duree_s": 2.23,
+     "image": "Sa chanson"
+    },
+    {
+     "id": "oubliee",
+     "debut_s": 45.07,
+     "duree_s": 1.56,
+     "image": "Oubliée"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Moi",
+   "debut_s": 46.69,
+   "fin_s": 51.13,
+   "texte": "Parce que tout ça, c'est moi qui l'avais. Là. À la maison.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Parce que tout ça, c'est moi qui l'avais. Là. À la maison.",
+     "debut_s": 46.69,
+     "fin_s": 50.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "moi",
+     "debut_s": 46.63,
+     "duree_s": 2.46,
+     "image": "C'est moi qui l'avais"
+    },
+    {
+     "id": "la",
+     "debut_s": 49.09,
+     "duree_s": 1.98,
+     "image": "Là, à la maison"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le train",
+   "debut_s": 51.13,
+   "fin_s": 57.67,
+   "texte": "Alors j'ai pris l'train. Trois heures. Avec sa p'tite main dans la mienne. J'voulais pas la rendre.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Alors j'ai pris l'train. Trois heures. Avec sa p'tite main dans la mienne. J'voulais pas la rendre.",
+     "debut_s": 51.13,
+     "fin_s": 57.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "train",
+     "debut_s": 51.07,
+     "duree_s": 1.69,
+     "image": "J'ai pris le train"
+    },
+    {
+     "id": "heures",
+     "debut_s": 52.76,
+     "duree_s": 1.08,
+     "image": "Trois heures"
+    },
+    {
+     "id": "main",
+     "debut_s": 53.84,
+     "duree_s": 1.85,
+     "image": "Sa p'tite main"
+    },
+    {
+     "id": "rendre",
+     "debut_s": 55.69,
+     "duree_s": 1.92,
+     "image": "J'voulais pas la rendre"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Les deux",
+   "debut_s": 57.67,
+   "fin_s": 64.98,
+   "texte": "C'est moi, ça ? Elle lui a sauté dans les bras. Et y'en avait plus qu'une. Et elle a éclaté d'rire.",
+   "repliques": [
+    {
+     "qui": "petite",
+     "texte": "C'est moi, ça ?",
+     "debut_s": 57.67,
+     "fin_s": 58.99
+    },
+    {
+     "qui": "lila",
+     "texte": "Elle lui a sauté dans les bras. Et y'en avait plus qu'une. Et elle a éclaté d'rire.",
+     "debut_s": 59.34,
+     "fin_s": 64.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "porte",
+     "debut_s": 57.61,
+     "duree_s": 1.67,
+     "image": "C'est moi, ça ?"
+    },
+    {
+     "id": "saute",
+     "debut_s": 59.28,
+     "duree_s": 1.81,
+     "image": "Dans les bras"
+    },
+    {
+     "id": "une",
+     "debut_s": 61.09,
+     "duree_s": 1.31,
+     "image": "Plus qu'une"
+    },
+    {
+     "id": "rire",
+     "debut_s": 62.4,
+     "duree_s": 1.08,
+     "image": "Éclaté de rire"
+    },
+    {
+     "id": "immeuble",
+     "debut_s": 63.47,
+     "duree_s": 1.44,
+     "image": "Étage après étage"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Tout droit",
+   "debut_s": 64.98,
+   "fin_s": 71.96,
+   "texte": "Et après, c'était à moi d'partir. Et j'me suis pas r'tournée. Allez, file ! Et regarde devant !",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et après, c'était à moi d'partir. Et j'me suis pas r'tournée.",
+     "debut_s": 64.98,
+     "fin_s": 68.91
+    },
+    {
+     "qui": "soeur",
+     "texte": "Allez, file ! Et regarde devant !",
+     "debut_s": 68.98,
+     "fin_s": 71.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "partir",
+     "debut_s": 64.92,
+     "duree_s": 2.31,
+     "image": "À moi d'partir"
+    },
+    {
+     "id": "droit",
+     "debut_s": 67.22,
+     "duree_s": 1.69,
+     "image": "J'me suis pas retournée"
+    },
+    {
+     "id": "file",
+     "debut_s": 68.92,
+     "duree_s": 1.26,
+     "image": "Allez, file !"
+    },
+    {
+     "id": "devant",
+     "debut_s": 70.17,
+     "duree_s": 1.72,
+     "image": "Regarde devant"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Et toi",
+   "debut_s": 71.96,
+   "fin_s": 78.92,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°30. Et toi, quand tu pars, tu t'retournes ?",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°30. Et toi, quand tu pars, tu t'retournes ?",
+     "debut_s": 71.96,
+     "fin_s": 78.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 71.9,
+     "duree_s": 2,
+     "image": "T'es d'la ville"
+    },
+    {
+     "id": "demain",
+     "debut_s": 73.9,
+     "duree_s": 2.31,
+     "image": "Règle n°30"
+    },
+    {
+     "id": "question",
+     "debut_s": 76.2,
+     "duree_s": 3.71,
+     "image": "Et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, quand tu pars, tu t'retournes ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°30."
+}

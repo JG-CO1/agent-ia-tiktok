@@ -112,6 +112,15 @@
     "De 48,5 à 53 s, des dizaines de rubans tournent autour d'Ilyes : quelques-uns passent brièvement devant son visage, c'est la tempête de messages.",
     "À 60 s, le ruban « TU M'MANQUES » passe au ras de son menton."
    ]
+  },
+  "regle-retourne": {
+   "corrections": [],
+   "limites": [
+    "De 17,7 à 18,3 s, Lila est coupée par le bord gauche du cadre.",
+    "Vers 23,5 s, un plan rapproché voulu d'une seconde sur la petite Zoé : ses bras et ses jambes sortent du cadre, son visage reste entier.",
+    "Vers 9,8 s, le facteur glisse légèrement en se retournant.",
+    "Des pétales de glycine passent parfois devant les personnages."
+   ]
   }
  }
 }
