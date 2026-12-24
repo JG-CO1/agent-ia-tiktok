@@ -1,0 +1,446 @@
+{
+ "titre": "Dans ma ville, il est interdit de revendre un cadeau… Règle n°23",
+ "duree_s": 75.35,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 204,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "À pied",
+   "debut_s": 0,
+   "fin_s": 3.54,
+   "texte": "J'ai vendu mon pull cinq euros. Il est revenu à pied.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "J'ai vendu mon pull cinq euros. Il est revenu à pied.",
+     "debut_s": 0.12,
+     "fin_s": 3.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "retour",
+     "debut_s": 0,
+     "duree_s": 1.9,
+     "image": "IMAGE 0 — « J'ai vendu mon pull cinq euros » (accroche, plan serré) : un pull VIDE serre Lou tout seul sur le pas de la porte ; son visage, le col noir où il n'y a personne, le billet encore à la main"
+    },
+    {
+     "id": "pied",
+     "debut_s": 1.9,
+     "duree_s": 1.58,
+     "image": "« Il est revenu. À pied » (plan large, plongée) : le pull vide avance vers nous, entier, le col creux et noir ; Lou entière sur le seuil ; derrière lui, deux longues traces"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°23",
+   "debut_s": 3.54,
+   "fin_s": 14.99,
+   "texte": "C'est la règle n°23, dans ma ville. Un cadeau, tu l'revends pas. Sinon, il rentre chez toi. Tout seul. Hier, dans ma rue, y'avait un grille-pain qui marchait dans la neige. Il boudait.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "C'est la règle n°23, dans ma ville. Un cadeau, tu l'revends pas. Sinon, il rentre chez toi. Tout seul. Hier, dans ma rue, y'avait un grille-pain qui marchait dans la neige. Il boudait.",
+     "debut_s": 3.54,
+     "fin_s": 14.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 3.48,
+     "duree_s": 2.51,
+     "image": "« C'est la règle n°23, dans ma ville » : le panneau (un cadeau barré), les passants habitués"
+    },
+    {
+     "id": "cadeau",
+     "debut_s": 5.99,
+     "duree_s": 3.41,
+     "image": "« Un cadeau, tu l'revends pas. Sinon il rentre » (plan serré) : un monsieur compte ses billets ; la grosse peluche qu'il a vendue se plante derrière lui"
+    },
+    {
+     "id": "grillepain",
+     "debut_s": 9.4,
+     "duree_s": 3.02,
+     "image": "« Hier, dans ma rue, y'avait un grille-pain qui marchait dans la neige » : tartine au vent, une trottinette et un réveil derrière lui ; le voisin ne lève même pas le nez"
+    },
+    {
+     "id": "boude",
+     "debut_s": 12.42,
+     "duree_s": 2.51,
+     "image": "« Il boudait » (gros plan) : sourcils, joues gonflées, une bouffée de miettes"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Il était moche",
+   "debut_s": 14.99,
+   "fin_s": 22.38,
+   "texte": "Mais moi, ce pull, j'en voulais plus. Il était moche. Mais moche, frère ! Et les manches, elles traînaient par terre.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Mais moi, ce pull, j'en voulais plus. Il était moche. Mais moche, frère ! Et les manches, elles traînaient par terre.",
+     "debut_s": 14.99,
+     "fin_s": 22.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "veux",
+     "debut_s": 14.93,
+     "duree_s": 2.51,
+     "image": "« Mais moi, ce pull, j'en voulais plus » : elle le tient à bout de bras ; son col retombe"
+    },
+    {
+     "id": "miroir",
+     "debut_s": 17.44,
+     "duree_s": 2.56,
+     "image": "« Il était moche. Mais moche, frère ! » : dans la glace, Lou engloutie dans le pull ; les manches tombent jusqu'aux pieds (1re fois qu'on montre leur longueur)"
+    },
+    {
+     "id": "traine",
+     "debut_s": 20,
+     "duree_s": 2.32,
+     "image": "« Et les manches, elles traînaient par terre » (ras du sol) : deux traînes de laine sur le parquet, elle marche dessus"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Sur son bateau",
+   "debut_s": 22.38,
+   "fin_s": 26.66,
+   "texte": "C'est papa qui l'a tricoté. Sur son bateau. Il rentre qu'au printemps.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "C'est papa qui l'a tricoté. Sur son bateau. Il rentre qu'au printemps.",
+     "debut_s": 22.38,
+     "fin_s": 26.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "bateau",
+     "debut_s": 22.32,
+     "duree_s": 2.67,
+     "image": "« C'est papa qui l'a tricoté. Sur son bateau » : en pleine tempête, un géant, la langue tirée, deux aiguilles minuscules ; ça tangue"
+    },
+    {
+     "id": "mesure",
+     "debut_s": 24.99,
+     "duree_s": 1.62,
+     "image": "« Il rentre qu'au printemps » (plan serré) : il déroule la manche le long de SON bras : pile du col au poignet (2e fois)"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Plus loin",
+   "debut_s": 26.66,
+   "fin_s": 32.66,
+   "texte": "Alors j'l'ai vendu plus loin. À une dame, à l'autre bout du pays. J'me suis dit : là, c'est bon.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Alors j'l'ai vendu plus loin. À une dame, à l'autre bout du pays. J'me suis dit : là, c'est bon.",
+     "debut_s": 26.66,
+     "fin_s": 32.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "vend",
+     "debut_s": 26.6,
+     "duree_s": 1.45,
+     "image": "« Alors j'l'ai vendu plus loin » : elle bourre le carton ; une manche s'accroche à son poignet ; scotch"
+    },
+    {
+     "id": "carte",
+     "debut_s": 28.06,
+     "duree_s": 2.04,
+     "image": "« À une dame, à l'autre bout du pays » : le pays en relief, le colis file sur la route, des montagnes jusqu'à la mer ; la dame l'attrape"
+    },
+    {
+     "id": "bon",
+     "debut_s": 30.09,
+     "duree_s": 3.84,
+     "image": "« J'me suis dit : là, c'est bon. Trois jours après… » : vautrée sur son lit, le billet en éventail ; une, deux, trois pages du calendrier tombent"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Toc toc toc",
+   "debut_s": 32.66,
+   "fin_s": 36.37,
+   "texte": "Trois jours après. Toc. Toc. Toc.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Trois jours après. Toc. Toc. Toc.",
+     "debut_s": 32.66,
+     "fin_s": 36.21
+    }
+   ],
+   "plans": [
+    {
+     "id": "toc1",
+     "debut_s": 33.94,
+     "duree_s": 0.71,
+     "image": "« Toc. » (serré) : la manche mouillée frappe à la porte"
+    },
+    {
+     "id": "toc2",
+     "debut_s": 34.64,
+     "duree_s": 0.63,
+     "image": "« Toc. » : Lou s'arrête net, sa tasse à la main ; derrière elle, la porte tremble"
+    },
+    {
+     "id": "toc3",
+     "debut_s": 35.27,
+     "duree_s": 1.04,
+     "image": "(suite) « Toc. » (très gros plan) : le bout de laine contre le bois, l'eau qui gicle"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le ticket de bus",
+   "debut_s": 36.37,
+   "fin_s": 41.88,
+   "texte": "Il était trempé. Il avait un trou au coude. Et dans sa manche, y'avait un ticket d'bus.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Il était trempé. Il avait un trou au coude. Et dans sa manche, y'avait un ticket d'bus.",
+     "debut_s": 36.37,
+     "fin_s": 41.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "trempe",
+     "debut_s": 36.31,
+     "duree_s": 1.33,
+     "image": "« Il était trempé » (plan large de trois quarts) : la porte s'ouvre sur la nuit ; Lou et lui, entiers, face à face ; il dégouline, le col bas"
+    },
+    {
+     "id": "trou",
+     "debut_s": 37.64,
+     "duree_s": 1.49,
+     "image": "« Il avait un trou au coude » (très gros plan) : il tourne la manche pour montrer ; rien dedans"
+    },
+    {
+     "id": "ticket",
+     "debut_s": 39.13,
+     "duree_s": 2.69,
+     "image": "« Et dans sa manche, y'avait un ticket d'bus » (très gros plan) : il le tend, tout humble"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pourquoi tu reviens",
+   "debut_s": 41.88,
+   "fin_s": 45.33,
+   "texte": "Mais pourquoi tu reviens ?! T'es même pas à ma taille !",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Mais pourquoi tu reviens ?! T'es même pas à ma taille !",
+     "debut_s": 41.88,
+     "fin_s": 44.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "pourquoi",
+     "debut_s": 41.82,
+     "duree_s": 1.33,
+     "image": "LOU (gros plan) : « Mais pourquoi tu reviens ?! » : elle crie, les yeux mouillés"
+    },
+    {
+     "id": "taille",
+     "debut_s": 43.15,
+     "duree_s": 2.12,
+     "image": "LOU : « T'es même pas à ma taille ! » (de côté, tous les deux entiers) : elle, grande et fâchée ; lui baisse le col, les manches retombent"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Les manches",
+   "debut_s": 45.33,
+   "fin_s": 52.31,
+   "texte": "Et là… il a levé ses manches. Ses manches beaucoup trop longues. Et il les a passées autour de moi.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Et là… il a levé ses manches. Ses manches beaucoup trop longues. Et il les a passées autour de moi.",
+     "debut_s": 45.33,
+     "fin_s": 51.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "leve",
+     "debut_s": 45.27,
+     "duree_s": 2.75,
+     "image": "EFFET — « Et là… il a levé ses manches » (contre-plongée, tous les deux entiers) : la laine s'allume, les fils dorés montent en spirale, la neige se fige en l'air"
+    },
+    {
+     "id": "autour",
+     "debut_s": 48.02,
+     "duree_s": 4.24,
+     "image": "EFFET — « Ses manches beaucoup trop longues. Et il les a passées autour de moi » : elle tombe à genoux, le tourbillon se resserre avec les manches"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Pile le tour",
+   "debut_s": 52.31,
+   "fin_s": 54.49,
+   "texte": "Elles faisaient pile le tour.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Elles faisaient pile le tour.",
+     "debut_s": 52.31,
+     "fin_s": 54.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "tour",
+     "debut_s": 52.25,
+     "duree_s": 2.18,
+     "image": "EFFET — « Elles faisaient pile le tour » (vue de dessus) : les deux bouts se rejoignent dans son dos, exactement"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Ses bras",
+   "debut_s": 54.49,
+   "fin_s": 58.41,
+   "texte": "Elles étaient pas ratées, les manches. C'était la taille des bras d'papa.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Elles étaient pas ratées, les manches. C'était la taille des bras d'papa.",
+     "debut_s": 54.49,
+     "fin_s": 57.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "comprend",
+     "debut_s": 54.43,
+     "duree_s": 1.69,
+     "image": "« Elles étaient pas ratées, les manches » (très gros plan) : ses yeux s'ouvrent ; elle comprend"
+    },
+    {
+     "id": "papa",
+     "debut_s": 56.11,
+     "duree_s": 2.24,
+     "image": "« C'était la taille des bras d'papa » (tous entiers) : fondu doré, le vrai papa la serre avant de partir ; puis le pull, à la même place"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Il serre assez fort",
+   "debut_s": 58.41,
+   "fin_s": 61.76,
+   "texte": "Alors, ma grande… il serre assez fort ?",
+   "repliques": [
+    {
+     "qui": "papa",
+     "texte": "Alors, ma grande… il serre assez fort ?",
+     "debut_s": 58.41,
+     "fin_s": 61.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "visio",
+     "debut_s": 58.35,
+     "duree_s": 3.35,
+     "image": "PAPA : « Alors, ma grande… il serre assez fort ? » (gros plan) : l'appel vidéo, le téléphone tenu contre le ventre du pull ; le hublot derrière lui"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Huit heures",
+   "debut_s": 61.76,
+   "fin_s": 67.16,
+   "texte": "Depuis, tous les soirs, à huit heures, il m'serre. Pile à l'heure où papa rentrait.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Depuis, tous les soirs, à huit heures, il m'serre. Pile à l'heure où papa rentrait.",
+     "debut_s": 61.76,
+     "fin_s": 66.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "huit",
+     "debut_s": 61.7,
+     "duree_s": 2.47,
+     "image": "« Depuis, tous les soirs, à huit heures » : 19:59 bascule sur 20:00 ; sur le lit, le pull ouvre les bras"
+    },
+    {
+     "id": "serre",
+     "debut_s": 64.17,
+     "duree_s": 2.93,
+     "image": "« Il m'serre. Pile à l'heure où papa rentrait » : elle s'y jette ; il la serre, il la berce"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Et toi",
+   "debut_s": 67.16,
+   "fin_s": 74.33,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°24. Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°24. Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+     "debut_s": 67.16,
+     "fin_s": 74.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 67.1,
+     "duree_s": 4.31,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°24 » : le pull, Lou, le panneau de demain, les cadeaux rentrés à la maison"
+    },
+    {
+     "id": "question",
+     "debut_s": 71.42,
+     "duree_s": 3.91,
+     "image": "« Et toi, c'est quoi l'cadeau moche que t'as gardé ? » (plus serré) : le pull nous fait signe ; le grille-pain fait sauter sa tartine"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°24."
+}
