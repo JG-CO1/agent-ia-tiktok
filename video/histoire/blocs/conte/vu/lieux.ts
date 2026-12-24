@@ -28,7 +28,7 @@ function cuisine(): ListeO {
   for (let i = 0; i < 4; i++) { cy(L, [2.1 + i * 0.47, 2.62, -1.86], [0.05, 0.14, 0.05], "#D8B44A", "metal", [1.2, 0, 0], null, N, false); } bx(L, [2.12, 2.12, -1.86], [0.42, 0.95, 0.16], "#F7C531", "tissu", [0, 0, 0.05], null, N, false); bx(L, [3.5, 2.05, -1.86], [0.4, 1.1, 0.16], "#4F8AD8", "tissu", [0, 0, -0.04], null, N, false); sp(L, [2.6, 2.45, -1.82], [0.4, 0.26, 0.3], "#E0506A", "laine");
   cadre(L, [2.8, 3.45, -1.93], 0, [0.9, 0.62], texAffiche(["ICI", "ON RÉPOND"], "#FFF6E2", "#C8452F", 0.68));
   table(L, tr(null, TABLE.p), TABLE.s, "#C98A4C"); for (let i = 0; i < 5; i++) bx(L, [-0.92 + i * 0.46, 1.026, 1.03], [0.2, 0.012, 1.1], i % 2 ? "#FFFFFF" : "#F0705A", "tissu", N, null, N, false);
-  chaise(L, tr(null, [0, 0, -0.05]), H_CH, "#E8A23A"); chaise(L, repere([1.75, 0, 1.4], -1.4), H_CH, "#58B7A8");
+  chaise(L, tr(null, [0, 0, -0.05]), H_CH, "#E8A23A"); chaise(L, repere([-1.78, 0, 1.15], 1.4), H_CH, "#58B7A8"); bx(L, [CART[0], CART[1] - 0.05, CART[2]], [1.15, 0.1, 0.72], "#A8743E", "bois", N, null, N, "tabouret"); for (const x of [-1, 1]) for (const z of [-1, 1]) bx(L, [CART[0] + x * 0.47, 0.21, CART[2] + z * 0.26], [0.1, 0.42, 0.1], "#8A5A34", "bois", N, null, N, false);
   // le bol, le lait, la boîte de céréales sans marque
   cy(L, [-0.05, 1.09, 0.72], [0.34, 0.12, 0.34], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.18, 0.72], [0.5, 0.12, 0.5], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.236, 0.72], [0.44, 0.02, 0.44], "#FFFDF6", "lisse", N, null, N, false);
   for (let i = 0; i < 9; i++) cy(L, [-0.05 + 0.15 * Math.sin(i * 2.4) * Math.sqrt((i + 1) / 9), 1.25, 0.72 + 0.15 * Math.cos(i * 2.4) * Math.sqrt((i + 1) / 9)], [0.075, 0.03, 0.075], ["#F0B040", "#E0673A", "#F2D060"][i % 3], "mat", [0.2 * (i % 3), 0, 0.2], null, N, false);
@@ -115,6 +115,7 @@ function bus(): ListeO {
   }
   for (const [x, z] of [[-0.72, 2.0], [0.72, -0.6], [-0.72, -3.2], [0.72, -5.8]]) cy(L, [x, 1.85, z], [0.07, 3.66, 0.07], "#FFD23A", "metal", N, null, N, false);
   // la barre et ses poignées, au milieu
+  for (const z of [1.6, 0.75, -0.1, -0.95, -1.8, -2.65, -3.5]) { tube(L, [-0.36, 3.26, z], [-0.36, 2.52, z], 0.045, "#2A2E38"); bx(L, [-0.36, 2.38, z], [0.05, 0.05, 0.3], "#FFFFFF", "lisse", N, null, N, false); for (const s of [-1, 1]) bx(L, [-0.36, 2.46, z + s * 0.09], [0.045, 0.2, 0.045], "#FFFFFF", "lisse", [s * 0.5, 0, 0], null, N, false); }
   for (let i = 0; i < 3; i++) bx(L, [-0.36, 3.28, 2.6 - i * 4.4], [0.06, 0.06, 4.38], "#FFD23A", "metal", N, null, N, false);
   bx(L, [0, 1.85, -8.7], [4.5, 3.8, 0.16], T0, "tole", N, null, N, "fond"); bx(L, [0, 2.35, -8.6], [3.4, 1.5, 0.03], "#DDF2FF", "lum", N, null, 1.05, false); pq(L, [0, 3.42, -8.58], [1.5, 0.44], texAffiche(["LIGNE 32"], "#FFD23A", "#22305F", 0.29), {});
   return L;
@@ -128,7 +129,7 @@ function soir(): ListeO {
   for (let i = 0; i < 3; i++) sol(L, 5.0, -8 - i * 6.2, 4.4, 6.2, "#A8A098", "pave");
   rangee(L, [-13.4, -8.9, -4.4, 0.4], -4.75, 0, 1, 2); rangee(L, [9.6, 14.1], -4.75, 0, 1, 5);
   // la petite rue : ses façades, ses fenêtres allumées, tout au bout une maison
-  rangee(L, [8.0, 12.4], 0, 0, 1, 1); L.b.length = L.b.length; for (let i = 0; i < 2; i++) { maison(L, repere([7.35, 0, -12.2 - i * 4.8], -PI / 2), { l: 4.6, h: 6.6 + i, p: 4, c: COUL[(i * 2 + 3) % 8][0], toit: COUL[i][1], volets: COUL[i + 2][2], etages: 2, lum: (k) => (k % 2 ? 0.7 : 0) }); maison(L, repere([2.65, 0, -12.2 - i * 4.8], PI / 2), { l: 4.6, h: 6.8 - i, p: 4, c: COUL[(i * 2 + 5) % 8][0], toit: COUL[i + 3][1], volets: COUL[i][2], etages: 2, lum: (k) => (k % 3 ? 0.7 : 0) }); }
+  for (let i = 0; i < 2; i++) { maison(L, repere([7.35, 0, -12.2 - i * 4.8], -PI / 2), { l: 4.6, h: 6.6 + i, p: 4, c: COUL[(i * 2 + 3) % 8][0], toit: COUL[i][1], volets: COUL[i + 2][2], etages: 2, lum: (k) => (k % 2 ? 0.7 : 0) }); maison(L, repere([2.65, 0, -12.2 - i * 4.8], PI / 2), { l: 4.6, h: 6.8 - i, p: 4, c: COUL[(i * 2 + 5) % 8][0], toit: COUL[i + 3][1], volets: COUL[i][2], etages: 2, lum: (k) => (k % 3 ? 0.7 : 0) }); }
   maison(L, repere([5, 0, -21], 0), { l: 6, h: 7, p: 4, c: "#F2C08A", toit: "#7A4A3A", volets: "#3F8F86", etages: 2, lum: () => 0.7 });
   // l'abri
   const v = "#3E7FA0"; for (const x of [-1.98, 1.98]) for (const z of [-1.02, 0.72]) cy(L, [x, TOIT / 2, z], [0.12, TOIT, 0.12], "#33405A", "metal", N, null, N, "poteau");

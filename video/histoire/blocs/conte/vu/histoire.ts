@@ -49,6 +49,9 @@ export const BANC: V3 = [0, 0, 0], H_BANC = 0.44, X_SAMIR = -0.66, X_PAPA = 0.72
 /** Le coin de la rue, où le père apparaît. */
 export const COIN: V3 = [4.9, 0, -4.6];
 
+/** Le hublot (l'œil de tout près) : rayon du globe, bord de l'iris, rayon de la petite fenêtre, centre, avancée de l'anneau. */
+export const HB = { R: 2.37, iris: 1.74, r: 1.5, y: 1.62, z: 0.12, zi: Math.sqrt(2.37 ** 2 - 1.74 ** 2) } as const;
+
 // ------------------------------------------------------------------ Événements (s)
 const calcul = (d: Donnees) => {
   const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1], e0 = f(d, 11, 6) + 0.02, e1 = Math.max(e0 + 1.6, t(d, 12, 3) + 0.35);
@@ -96,7 +99,7 @@ export const J_SUIT2 = garde("suit2", (d) => passe([[6, 0.2], [13, 0.3]], 0, E(d
 /** Les gens de la rue : le facteur et son œil, la dame et ses trois. */
 export const J_FACTEUR = garde("facteur", (d) => passe([[-6, 0.35], [8, 0.35]], 5.6, E(d).c("gens"), 1.9));
 export const J_DAME = garde("dame", (d) => passe([[9, -0.75], [-6, -0.75]], 6.2, E(d).c("gens"), 1.7));
-export const J_COPINE = garde("cop", (d) => trajet([[-7.5, 0.75], [-2.75, 0.62]], E(d).c("copine") - 0.75, 3.8, { ryFin: 1.05, arrivee: E(d).c("copine") + 0.5 }));
+export const J_COPINE = garde("cop", (d) => trajet([[-6.5, 0.8], [-0.92, 0.66]], E(d).c("copine") - 0.75, 3.8, { ryFin: 1.05, arrivee: E(d).c("copine") + 0.5 }));
 export const J_VEDETTE = garde("vedette", (d) => passe([[-12, 0.2], [16, 0.2]], 11, E(d).c("vedette"), 1.75));
 /** Le père rentre : il tourne au coin de la rue. */
 export const J_PAPA = garde("papa", (d) => trajet([[COIN[0] + 0.3, COIN[2] - 9], [COIN[0], COIN[2]]], E(d).aussi - 3.6, 2.2, { ry0: 0, ryFin: -0.12, arrivee: E(d).aussi + 0.35 }));

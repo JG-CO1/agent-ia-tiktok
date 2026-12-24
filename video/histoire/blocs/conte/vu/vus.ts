@@ -53,6 +53,8 @@ const md = new WeakMap<Donnees, number[]>();
 function departs(d: Donnees): number[] { let r = md.get(d); if (!r) { r = Array.from({ length: NVUS }, (_, i) => { let a = E(d).e0, b = E(d).e1 + 3; for (let k = 0; k < 18; k++) { const m = (a + b) / 2; if (paupiere(d, m, i) > 0.995) b = m; else a = m; } return b; }); md.set(d, r); } return r; }
 
 // ------------------------------------------------------------------ La douche, le bus, le calendrier
+/** Le tabouret où est posé le cartable. */
+export const CART: V3 = [2.62, 0.52, 0.2];
 export const TRINGLE = 3.05;
 export const DOUCHE: ReadonlyArray<{ p: V3; e: number }> = [...range(7, 0.47).map((x, k) => ({ p: [x, TRINGLE + 0.1 + 0.05 * alea(k), -1.06] as V3, e: 0.68 })), ...range(5, 0.5).map((x, k) => ({ p: [x, TRINGLE + 0.56 + 0.05 * alea(k + 9), -1.5] as V3, e: 0.68 }))];
 /** Bus : rangées de sièges (z), un œil ceinturé par siège, deux colonnes ; H_SIEGE = hauteur d'assise. */
@@ -122,6 +124,6 @@ export function vus(d: Donnees, T: number, R: Repere): Vu[] {
   }
   return L.map((v) => fini(d, T, v));
 }
-export const CART: V3 = [2.86, 0.5, -1.12];
+
 export const mixV = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 export { RV };

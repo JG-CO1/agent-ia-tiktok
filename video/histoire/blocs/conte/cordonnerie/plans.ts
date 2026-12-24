@@ -45,7 +45,7 @@ export const PLANS_CORDONNERIE: PlanGen[] = [
   P("s5p2", "les baskets démarrent sans elle", 4, 7, (c) => { const M = manon(c), k = lisse(c.p); return v([M[0] * 0.92 + mel(1.6, 3.0, k), mel(1.7, 1.85, k), M[2] + mel(6.0, 5.6, k)], [M[0] + 0.15, 1.3, M[2]], 49, 0.5, 0.46, { flou: 0.12 }); }),
   // 6. LE CINÉMA, L'AMOUREUX
   P("s6p1", "le cinéma ? elles s'arrêtent pas", 5, 0, (c) => { const M = manon(c), k = lisse(c.p); return v([M[0] + mel(2.8, 2.2, k), mel(2.0, 1.9, k), 6.7], [M[0] + 0.1, 1.55, -0.2], 51, 0.5, 0.48, { flou: 0.02 }); }),
-  P("s6p2", "l'amoureux tend une fleur… elles accélèrent", 5, 6, (c) => { const M = manon(c), e = E(N(c)), k = k01(c.T, e.accel + 0.05, e.fc("s6p2")), X = Math.min(M[0], 12.0); return v([X + mel(1.5, 1.0, k), 1.9, mel(6.4, 5.9, k)], [mel(X + 0.35, 12.36, k), 1.4, -0.2], 50, 0.5, 0.46, { flou: 0.1 }); }),
+  P("s6p2", "l'amoureux tend une fleur… elles accélèrent", 5, 6, (c) => { const M = manon(c), e = E(N(c)), k = k01(c.T, e.accel + 0.05, e.fc("s6p2")), X = Math.min(M[0], 12.0); return v([X + mel(1.5, 1.0, k), 1.9, mel(7.0, 5.9, k)], [mel(X + 0.4, 12.36, k), 1.4, -0.2], 50, 0.5, 0.46, { flou: 0.1 }); }),
   // 7. DERRIÈRE UN ARBRE
   P("s7p1", "elles ralentissent, sur la pointe… arrêt sec derrière l'arbre", 6, 0, (c) => { const M = manon(c), X = Math.min(3.4, M[0]), e = E(N(c)); return v(plusV([mel(-0.9, -1.55, lisse(c.p)), 1.95, -3.2], secousse(c.T, 0.02 * fen(c.T, e.arret, e.arret + 0.02, e.arret + 0.08, e.arret + 0.25))), [X * 0.8 + 0.15, 1.3, 2.2], 50, 0.5, 0.46, { flou: 0.1 }); }),
   P("s7p2", "contrechamp : en face, SON école ; un bonnet jaune, seul sur le banc", 6, 7, (c) => v(m3([-1.6, 1.75, 6.8], [-1.95, 2.45, 7.8], pose(c, 1.1)), m3([-0.5, 1.6, 1.6], [-0.78, 1.8, 0.2], pose(c, 1.1)), 50, 0.5, 0.46, { flou: 0.0 })),
@@ -71,7 +71,7 @@ export const PLANS_CORDONNERIE: PlanGen[] = [
   // 12. LE PETIT DU CP
   P("s12p1", "ce matin : un petit, tout seul sur le banc ; derrière l'arbre, Manon", 11, 0, (c) => v(m3([-0.1, 2.35, -13.6], [-0.35, 2.15, -12.9], lisse(c.p)), m3([-0.75, 1.4, -7.0], [-0.82, 1.35, -7.4], lisse(c.p)), 47, 0.5, 0.48, { flou: 0.04 })),
   P("s12p2", "les baskets se tournent ; elle regarde ses pieds, puis le petit", 11, 10, (c) => { const e = E(N(c)), k = k01(c.T, e.tourne2 + 0.15, e.tourne2 + 0.75); return v(m3([-0.95, 1.25, -2.6], [-1.05, 1.75, -2.9], k), m3([0.14, 0.95, 1.1], [0.14, 1.3, 1.1], k), 49, 0.5, 0.47, { flou: 0.2 }); }),
-  P("s12p3", "« je les ai laissées faire » : elle passe la grille", 11, 15, (c) => { const M = manon(c); return v([mel(0.3, -0.1, lisse(c.p)), mel(2.4, 2.2, lisse(c.p)), -13.8], [mel(M[0], -0.95, 0.8), 1.2, mel(M[2], -8.4, 0.4)], 50, 0.5, 0.47, { flou: 0.04 }); }),
+  P("s12p3", "« je les ai laissées faire » : elle passe la grille", 11, 15, (c) => { const M = manon(c); return v([mel(0.3, -0.1, lisse(c.p)), mel(2.4, 2.2, lisse(c.p)), -13.8], [mel(M[0], -0.98, 0.95), 1.2, mel(M[2], -8.4, 0.4)], 50, 0.5, 0.47, { flou: 0.04 }); }),
   // 13. LA QUESTION
   P("s13p1", "sur le banc rouge, les baskets battent la mesure ; derrière l'arbre, les empreintes d'or", 12, 0, (c) => v(m3([-0.4, 2.5, -15.1], [-0.46, 2.25, -14.2], lisse(c.p)), m3([-0.42, 1.25, -8.2], [-0.42, 1.15, -8.4], lisse(c.p)), 48, 0.5, 0.47, { flou: 0.06 })),
 ];
