@@ -8,21 +8,21 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 |---|---|---|---|
 | 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
 | 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | **livré** (23 décembre 2026) : trois vidéos, six miniatures, contrôles réels | deux MP4 dépassaient 100 Mo : réencodés en deux passes (fidélité SSIM 0,99) |
-| 2 | Longue Muhammad Ali (8 min 13) | **livrée** (24 décembre 2026) : vidéo, quatre miniatures, sources, contrôles réels, 6 instants de coupe ; aucun crédit | |
+| 2 | Longue Muhammad Ali (8 min 13) | **livrée** (24 décembre 2026) : vidéo, quatre miniatures, sources, contrôles réels, 6 instants de coupe ; aucun crédit | deux plans où la caméra traversait un décor (2:32 et 5:13), vus après le premier envoi : corrigés, **c'est la version poussée le 24 décembre à 3 h 21 (UTC) qui compte** ; contrôle automatique de caméra ajouté |
 | 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | **livré** (23 décembre 2026, pour le 24) : trois vidéos, six miniatures, contrôles réels | |
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors, miniatures et mixage finis : rendue après Zidane, aucun crédit | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | **livré** (23 décembre 2026, pour le 25) : trois vidéos, six miniatures, contrôles réels | règle n°22 : premier rendu refusé (visage effacé par la lumière), moteur corrigé et plans recalculés |
 | 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés, décors, quatre miniatures et mixage finis : **rendu en cours**, aucun crédit | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
 | 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | **livré** (24 décembre 2026, pour le 26) : trois vidéos, six miniatures, contrôles réels, aucune alerte grave | compliments : un premier recollage figeait l'image, vu avant livraison et refait ; contrôle automatique de cadence ajouté |
 | 8 | Longue Albert Einstein (9 min 44) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
-| 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors finis : prêt à rendre | |
+| 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors finis : **en file de rendu**, juste après Zidane | |
 | 10 | Longue Léonard de Vinci (8 min 38) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com (autres sites bloqués par le réseau) |
 | 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, les trois décors finis : prêt à rendre | |
 | 12 | Longue Mozart | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com |
 | 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, les trois décors et les six miniatures finis : prêt à rendre | |
 | 14 | Longue Usain Bolt | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com et Guinness World Records |
-| 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites, les trois décors en cours | |
-| 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
+| 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites ; bus et carton finis, avec leurs miniatures ; batterie en cours | |
+| 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, les trois décors en cours | |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
 | 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites, décors à faire | |
