@@ -56,13 +56,18 @@ function enseigne(L: ListeO, d: Donnees, T: number, p: Plan): void {
 /** Plumes au ralenti autour d'un choc. */
 function plumes(L: ListeO, T: number, t0: number, c: V3, n: number): void { const v = Math.max(0, T - t0), f = 1 - Math.exp(-v * 3.2); for (let i = 0; i < n; i++) { const a = alea(i) * 2 * PI, r = (0.75 + 1.7 * alea(i * 3)) * f, y = c[1] + (0.2 + 1.7 * alea(i * 5)) * f - 0.32 * v * v * (0.4 + alea(i * 7)); if (v <= 0 && i > 5) continue; plume(L, [c[0] + Math.cos(a) * r, Math.max(0.06, y + (v <= 0 ? 0.6 * alea(i) : 0)), c[2] + Math.sin(a) * r * 0.6 - 0.75], [0.5 * h(T, 2.6, i), 0.7 * h(T, 1.7, i * 3), i * 2.4 + 0.9 * h(T, 2.1, i * 2)], 0.8 + 0.5 * alea(i * 11)); } }
 
+/** Image de miniature : champ en « ,07 ». */
+const estMini = (cam: Cam): boolean => Math.abs((cam.fov % 1) - 0.07) < 1e-6;
+/** Le gros bouton dix de la miniature 2 ; papa est à côté, hors du champ du plan filmé (voir acteurs.ts). */
+const DIX_MINI: V3 = [1.17, 1.68, -2.3];
+
 export function effets(d: Donnees, T: number, cam: Cam, ouN: string): ListeO {
   const L = liste(), e = E(d), p = plan(d, T), ou = lieuDe(d, T), u = T - e.c(p), a = affiche(d, T); void ouN;
   if (ou === "cab" || ou === "devant" || ou === "hall" || ou === "chateau" || ou === "lasso") {
     const loin = ou === "chateau" || ["s7p1", "s7p2", "s7p3", "s7p5"].includes(p), dos = ["s8p1", "s8p2"].includes(p);
     if (!dos) {
       const o = ou === "devant" ? 1 : battants(d, T);
-      if (o > 0.02) { boutons(L, lumiereBoutons(d, T, p), p === "s4p3" ? 10 : p === "s10p2" ? 42 : 0, p === "s10p2" ? k01(T, e.appuie42 - 0.05, e.appuie42) : k01(T, e.appuie - 0.04, e.appuie + 0.02)); aiguille(L, a.aiguille, [TAB.c[0], 3.66, -4.5], 0.92); fondre(L, reflet()); if (!loin) { for (const x of acteurs(d, T)) if (x.p[2] < 0.1 && !x.id.endsWith("bebe")) personnage(L, image(x), T); } L.p.push({ m: tr(null, [(MIR.x0 + MIR.x1) / 2, (MIR.y0 + MIR.y1) / 2, CAB.z + 0.02], undefined, [MIR.x1 - MIR.x0, MIR.y1 - MIR.y0, 1]), tex: texReflet(), alpha: true, opac: loin ? 0.5 : 0.2, brut: 1 }); }
+      if (o > 0.02) { boutons(L, lumiereBoutons(d, T, p), p === "s4p3" ? 10 : p === "s10p2" ? 42 : 0, p === "s10p2" ? k01(T, e.appuie42 - 0.05, e.appuie42) : k01(T, e.appuie - 0.04, e.appuie + 0.02)); if (p !== "s4p3" || !estMini(cam)) aiguille(L, a.aiguille, [TAB.c[0], 3.66, -4.5], 0.92); fondre(L, reflet()); if (!loin) { for (const x of acteurs(d, T)) if (x.p[2] < 0.1 && !x.id.endsWith("bebe")) personnage(L, image(x), T); } L.p.push({ m: tr(null, [(MIR.x0 + MIR.x1) / 2, (MIR.y0 + MIR.y1) / 2, CAB.z + 0.02], undefined, [MIR.x1 - MIR.x0, MIR.y1 - MIR.y0, 1]), tex: texReflet(), alpha: true, opac: loin ? 0.5 : 0.2, brut: 1 }); }
       if (ou !== "devant") { lentille(L, a.n, a.bat); aiguille(L, a.aiguille); enseigne(L, d, T, p); if (a.bat > 0.05) halo(L, [2.12, 2.42, 0.3], cam, 2.4, 0.8 * a.bat); }
     }
     if (!["s2p3", "s4p2", "s4p3"].includes(p)) poussiere(L, T, { c: [0, 2.2, -2.2], s: [4.4, 4, 4] }, 22, "#FFE0A0", 1.2);
@@ -74,8 +79,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ouN: string): ListeO {
   switch (p) {
     case "s1p1": {
       // premier plan : le montant de laiton près de la porte, le 10 allumé, énorme ; la caméra s'en éloigne
-      const M = tr(null, [0.0, 1.2, 0.5], [0, -0.35, 0], 0.35); bx(L, [0.36, 0, -0.05], [1.5, 3.6, 0.12], "#8A4A26", "bois", undefined, M, undefined, N); bx(L, [0.0, 0, 0.02], [0.66, 3.4, 0.06], "#F2D28A", "tole", undefined, M, undefined, N);
-      [12, 11, 10, 9, 8].forEach((n, i) => { const y = 0.92 - i * 0.5, on = n === 10; cy(L, [-0.07, y, 0.06], [0.45, 0.06, 0.45], CUIVRE, "metal", [PI / 2, 0, 0], M, undefined, N); pq(L, [-0.07, y, 0.1], [0.4, 0.4], texGros(n, on), { M, alpha: true, brut: on ? 1.2 : 0.75 }); if (on) L.p.push({ m: tr(M, [-0.07, y, 0.13], undefined, [1.0, 1.0, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.55 + 0.15 * h(T, 7)), brut: 1 }); });
+      const mini = estMini(cam), M = tr(null, mini ? [0.045, 1.25, -0.9] : [0.0, 1.2, 0.5], [0, -0.35, 0], 0.35); bx(L, [0.36, 0, -0.05], [1.5, 3.6, 0.12], "#8A4A26", "bois", undefined, M, undefined, N); bx(L, [0.0, 0, 0.02], [0.66, 3.4, 0.06], "#F2D28A", "tole", undefined, M, undefined, N);
+      [12, 11, 10, 9, 8].forEach((n, i) => { if (mini && n === 12) return; const y = 0.92 - i * 0.5, on = n === 10; cy(L, [-0.07, y, 0.06], [0.45, 0.06, 0.45], CUIVRE, "metal", [PI / 2, 0, 0], M, undefined, N); pq(L, [-0.07, y, 0.1], [0.4, 0.4], texGros(n, on), { M, alpha: true, brut: on ? 1.2 : 0.75 }); if (on) L.p.push({ m: tr(M, [-0.07, y, 0.13], undefined, [1.0, 1.0, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.55 + 0.15 * h(T, 7)), brut: 1 }); });
       const t = teteDe(d, T, "petit"); for (let i = 0; i < 4; i++) gouttes(L, T, 0.02 + i * 0.36, add(t, [i % 2 ? 0.14 : -0.14, -0.08, 0.3]), { n: 5, v: 1.1, dir: [i % 2 ? 0.5 : -0.5, 0.6, 1], c: "#BFE6FF", e: 0.075, g: i * 9 }); break;
     }
     case "s2p2": case "s2p4": { const t = teteDe(d, T, "papa"); halo(L, [t[0], t[1] - 0.45, t[2] + 0.65], cam, 1.5, 0.35 + 0.06 * h(T, 9), false); break; }
@@ -84,16 +89,20 @@ export function effets(d: Donnees, T: number, cam: Cam, ouN: string): ListeO {
       halo(L, [0, y, 0.8], cam, 9, 0.75); for (let i = 1; i < 9; i++) { const q = y - (n ? -1 : 1) * i * 0.85; if (u > 0.1) halo(L, [0.2 * h(T, 9, i), q, 0.6], cam, 2.6 - 0.2 * i, 0.5 - 0.05 * i); } void TOUR; break;
     }
     case "s4p3": {
+      if (estMini(cam)) {
+        // miniature (champ en « ,07 ») : papa, les yeux sur son écran, appuie du doigt sur un dix énorme ; au-dessus, l'aiguille s'affole : on la voit partout à la fois
+        const [x, y, z] = DIX_MINI, dy = 2.23, r = 0.5, D = tr(null, [x, dy, z], undefined, r), A = acteurs(d, T).find((q) => q.id === "papa");
+        bx(L, [x, 1.6, z - 0.12], [1.06, 3.2, 0.12], "#8A4A26", "bois", undefined, null, undefined, N); bx(L, [x, 1.6, z - 0.05], [0.94, 3.1, 0.06], "#F2D28A", "tole", undefined, null, undefined, N);
+        aiguille(L, 0.09, [x, dy, z], r); [0.28, 0.5, 0.72, 0.93].forEach((w, i) => bx(L, [0, 0.29, 0], [0.07, 0.56, 0.03], i % 2 ? "#FF6A4A" : "#FFA23A", "lum", undefined, tr(D, [0, 0.04, 0.06], [0, 0, PI / 2 - PI * w]), 0.8, N));
+        [10, 9].forEach((n, i) => { const on = n === 10, Y = y - i * 0.66; cy(L, [x, Y, z], [0.6, 0.07, 0.6], CUIVRE, "metal", [PI / 2, 0, 0], null, undefined, N); pq(L, [x, Y, z + 0.04], [0.53, 0.53], texGros(n, on), { alpha: true, brut: on ? 1.2 : 0.75 }); });
+        halo(L, [x, y, z + 0.1], cam, 1.4, 0.5);
+        if (A) { const m = pt(A.sq.coudeG, [0, -0.5, 0.02]), o: V3 = [m[0] + 0.02, m[1] + 0.06, m[2] - 0.02], q: V3 = [x - 0.17, y - 0.01, z + 0.09], c: V3 = [mel(o[0], q[0], 0.55), mel(o[1], q[1], 0.55) + 0.04, mel(o[2], q[2], 0.55)]; tube(L, o, c, 0.15, PEAU, "peau"); tube(L, c, q, 0.13, PEAU, "peau"); }
+        break;
+      }
       // la main entière, qui sort du bord du cadre : le pouce glisse le long du rang du bas et s'enfonce sur le dix
-      const k = lisse((T - e.glisse) / Math.max(0.1, e.appuie - e.glisse - 0.06)), a = k01(T, e.appuie - 0.06, e.appuie), b = bouton(10), mini = Math.abs((cam.fov % 1) - 0.07) < 1e-6, M = tr(null, [TAB.c[0] + mel(b[0] - 0.72, b[0], k) - (mini ? 0.17 : 0.09), b[1] + 0.05 * Math.sin(PI * k) + (mini ? 0.03 : 0), TAB.c[2] + b[2] + mel(0.15, 0.03, a) + (mini ? 0.08 : 0)], [0, 0.1, -0.34], mini ? 1.4 : 1);
+      const k = lisse((T - e.glisse) / Math.max(0.1, e.appuie - e.glisse - 0.06)), a = k01(T, e.appuie - 0.06, e.appuie), b = bouton(10), M = tr(null, [TAB.c[0] + mel(b[0] - 0.72, b[0], k) - 0.09, b[1] + 0.05 * Math.sin(PI * k), TAB.c[2] + b[2] + mel(0.15, 0.03, a)], [0, 0.1, -0.34]);
       const B = (q: V3, t: V3, c: string, r?: V3, f: "peau" | "tissu" = "peau") => bx(L, q, t, c, f, r, M, undefined, N); B([-0.075, 0, 0.045], [0.19, 0.1, 0.1], PEAU, [0, 0.12, 0]); B([-0.23, 0.02, 0.085], [0.2, 0.125, 0.125], PEAU, [0, 0.25, 0]); B([-0.47, -0.03, 0.16], [0.36, 0.36, 0.2], PEAU);
       for (let i = 0; i < 4; i++) B([-0.33 - 0.012 * i, -0.055 - i * 0.082 + 0.03, 0.2], [0.21, 0.074, 0.2 - 0.012 * i], PEAU, [0, 0.12, 0]); B([-0.71, -0.02, 0.16], [0.14, 0.42, 0.34], "#F6F4EE", undefined, "tissu"); B([-1.55, -0.02, 0.17], [1.62, 0.46, 0.42], BLEU, undefined, "tissu"); for (let i = 0; i < 2; i++) sp(L, [-0.85 - i * 0.12, 0.06, 0.39], [0.055, 0.055, 0.03], LAITON, "metal", undefined, M);
-      // miniature (champ en « ,07 ») : le 10 en grand, et le cadran descendu au-dessus de la main ; son aiguille s'affole, on la voit partout à la fois
-      if (mini) {
-        const D = tr(null, [TAB.c[0] + 0.45, 1.95, -4.28], undefined, 1.12), q: V3 = [TAB.c[0] + b[0], b[1], TAB.c[2] + b[2]]; bx(L, [0, 0.4, -0.05], [1.78, 1.06, 0.1], CUIVRE, "metal", undefined, D, undefined, N); aiguille(L, 0.09, [TAB.c[0] + 0.45, 1.95, -4.26], 1.12);
-        [0.28, 0.5, 0.72, 0.93].forEach((x, i) => bx(L, [0, 0.29, 0], [0.06, 0.56, 0.03], i % 2 ? "#FF6A4A" : "#FFA23A", "lum", undefined, tr(D, [0, 0.04, 0.06], [0, 0, PI / 2 - PI * x]), 0.8, N));
-        cy(L, [q[0], q[1], q[2] + 0.05], [0.3, 0.08, 0.3], "#FFC23E", "lum", [PI / 2, 0, 0], null, 1.1, N); pq(L, [q[0], q[1], q[2] + 0.1], [0.27, 0.27], texGros(10, true), { alpha: true, brut: 1.2 }); halo(L, [q[0], q[1], q[2] + 0.12], cam, 1.1, 0.55);
-      }
       break;
     }
     case "s5p1": {

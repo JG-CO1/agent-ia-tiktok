@@ -1,0 +1,11 @@
+{
+ "relu": [
+  "Six planches (plus de 280 images : une par plan, deux pour les plans longs) relues en entier sur le vrai rendu : dates et noms lisibles (1903, 1911, 4 juillet 1934, 1995, Pierre Curie, Henri Becquerel, Gösta Mittag-Leffler, Irène Joliot-Curie), sous-titres dans la zone, aucun visage caché par un sous-titre."
+ ],
+ "corrections": [
+  "5:11, « tout le monde » : les bras qui se tendent vers les feuilles étaient coupés net dans le décor ; ils sortent maintenant du bord du cadre (corrigé avant le rendu)."
+ ],
+ "limites": [
+  "Sites nobelprize.org, institut-curie.org et paris-pantheon.fr fermés par le réseau de travail : les faits viennent des sources ouvertes listées dans sources.txt."
+ ]
+}

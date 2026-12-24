@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "mot-secret": { n: "01", slug: "mot-secret", dossier: "motsecret" },
@@ -165,7 +165,16 @@ fs.rmSync(dir, { recursive: true, force: true });
 for (const d of ["assets", "audio"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
 
 // vidéo : flux vidéo copié, piste audio repassée par un limiteur (crête < 0 dBFS)
-execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-c:v", "copy", "-af", "alimiter=limit=0.9:level=disabled", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", path.join(dir, "final.mp4")]);
+// L'encodeur AAC crée parfois un claquement d'une milliseconde qui n'est pas dans la source : on mesure la crête et on réencode si besoin.
+for (const [i, debit] of ["192k", "256k", "320k"].entries()) {
+  const sortie = path.join(dir, "final.mp4");
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-c:v", "copy", "-af", "alimiter=limit=0.9:level=disabled", "-c:a", "aac", "-b:a", debit, "-movflags", "+faststart", sortie]);
+  const mesure = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", sortie, "-vn", "-af", "astats=measure_perchannel=none", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+  const crete = Number(/Peak level dB:\s*(-?[\d.]+)/.exec(mesure)?.[1] ?? NaN);
+  if (Number.isNaN(crete)) throw new Error("Crête sonore non mesurée");
+  if (crete <= -0.4) { if (i) console.log(`Son réencodé en ${debit} (claquement de l'encodeur évité), crête ${crete} dB`); break; }
+  if (i === 2) throw new Error(`Crête sonore ${crete} dB même en ${debit}`);
+}
 const dureeFinale = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(dir, "final.mp4")]).toString().trim());
 
 // script.md

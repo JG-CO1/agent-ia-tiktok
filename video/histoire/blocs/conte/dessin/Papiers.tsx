@@ -48,9 +48,12 @@ function matiere(plat: boolean): Mat {
         if ( ! gl_FrontFacing ) enc = mix( pap * 0.97, enc, uDos );
         diffuseColor.rgb *= enc; diffuseColor.a = alp;
       #endif`)
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * uLum;");
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * uLum;")
+      // près d'une lampe, le papier blanc brûlait et le dessin disparaissait : la lumière reçue est écrasée en douceur au-dessus de 0,55 (0,9 au plus), la teinte est gardée
+      .replace("#include <opaque_fragment>", `float lR = dot( outgoingLight, vec3( 0.3333 ) ) / max( dot( diffuseColor.rgb, vec3( 0.3333 ) ), 0.03 ); float lK = lR < 0.55 ? lR : 0.55 + 0.35 * ( 1.0 - exp( - ( lR - 0.55 ) / 0.35 ) ); outgoingLight *= lK / max( lR, 0.001 );
+      #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `papier-${plat ? "f" : "l"}`; return m;
+  m.customProgramCacheKey = () => `papier2-${plat ? "f" : "l"}`; return m;
 }
 const profondeurPleine = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
 const NX = 16, NY = 22;

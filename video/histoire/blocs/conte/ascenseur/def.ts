@@ -17,7 +17,7 @@ function lumiere(d: Donnees, T: number, _ou: string): Eclairage {
   L.push({ p: [0.2, 4.0, -2.0], c: tel ? "#FFD9A8" : OR, i: (tel ? 9 : 14) * mel(1, 0.55, ef) * (0.25 + 0.75 * o), dd: 8 });
   if (ou === "devant" || ou === "cab" || ou === "fond") L.push({ p: [0.0, 3.2, -7.4], c: OR, i: ou === "fond" ? 0 : 8 * mel(1, 0.6, ef), dd: 7 });
   if (p === "s5p1") { const q = tour(TOURS * k01(v, 0, DUREE_TOUR)); L.push({ p: [q[0] * 0.72, 1.9, mel(q[2], -2.4, 0.25)], c: "#FFC43A", i: 34 * ef, dd: 8 }, { p: [PEFFET[0] + 0.3, 1.1, PEFFET[2] + 1.5], c: "#FFE09A", i: 7 * ef, dd: 5 }); }
-  if (p === "s2p2" || p === "s2p4") L.push({ p: [PLACE[0] - 0.1, 1.55, PLACE[2] + 0.95], c: BLEU, i: 6, dd: 3.4 }); if (p === "s4p2") L.push({ p: [1.2, 1.6, -2.8], c: BLEU, i: 5, dd: 3 }); if (p === "s4p3") L.push({ p: [1.5, 2.0, -2.6], c: CH, i: 3, dd: 4 });
+  if (p === "s2p2" || p === "s2p4") L.push({ p: [PLACE[0] - 0.1, 1.55, PLACE[2] + 0.95], c: BLEU, i: 6, dd: 3.4 }); if (p === "s4p2") L.push({ p: [1.2, 1.6, -2.8], c: BLEU, i: 5, dd: 3 }); if (p === "s4p3") L.push({ p: [1.5, 2.0, -2.6], c: CH, i: 3, dd: 4 }, { p: [0.15, 2.35, -0.95], c: "#FFE9CC", i: 2.2, dd: 2.3 });
   if (p === "s2p3" && T > e.tel - 0.06) L.push({ p: [PLACE[0] - 0.05, 1.5, PLACE[2] + 0.95], c: BLEU, i: 9, dd: 3.6 });
   if (ou !== "devant") {
     if (["s8p1", "s8p2"].includes(p)) { const k = (j: number) => applique(d, T, j); L.push({ p: [-1.2, 3.2, 3.0], c: CH, i: 7, dd: 8 }, { p: [0, 3.0, 8.9], c: OR, i: 20 * k(1), dd: 10 }, { p: [0, 3.0, 16.9], c: OR, i: 26 * k(3), dd: 11 }, { p: [0, 3.0, 24], c: OR, i: 24 * k(5), dd: 10 }); }

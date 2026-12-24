@@ -140,7 +140,7 @@ export function entree(): ListeO {
   // dehors : le trottoir d'en face, la neige, les façades
   bx(L, [0, -0.15, -9], [34, 0.3, 14.7], "#C4BCB4", "pave", undefined, null, undefined, "sol"); for (let i = 0; i < 9; i++) sp(L, [-10 + i * 2.6, 0, -11.2 + alea(i)], [3, 0.7 + 0.4 * alea(i * 3), 1.6], NG, "neige"); for (const s of [-1, 1]) sp(L, [s * 2.5, 0, -2.7], [2.6, 0.7, 1.2], NG, "neige");
   for (let i = 0; i < 5; i++) { const M = repere([-15 + i * 7.5, 0, -12.6], 0), h = 5.6 + 1.6 * alea(i * 9 + 2); maison(L, M, { l: 7.2, h, p: 6, c: PASTEL[(i * 3 + 2) % 8], toit: TOITS[i % 4], volets: VOLETS[(i + 1) % 5], lum: () => 0 }); neigeToit(L, M, 7.2, h, 6); }
-  bx(L, [0, 5.4, 0.9], [6.4, 0.2, 5.2], "#F6EEDD", "platre", undefined, null, undefined, F);
+  bx(L, [0, 5.09, 0.9], [6.5, 0.2, 5.3], "#F6EEDD", "platre", undefined, null, undefined, F);
   return L;
 }
 

@@ -18,7 +18,7 @@ export function poursuite(d: Donnees, T: number): { p: V3; ry: number; v: number
 export function flecheK(d: Donnees, T: number): Fl | null {
   const e = E(d), p = planDe(d, T), K = trouve(d, T, "kenza"), k: V3 = K ? [K.p[0], 0, K.p[2]] : [0, 0, 0], tk: V3 = K ? pt(K.sq.tete, [0, 0.45, 0.2]) : [0, 2, 0], ouv = parle(d, T, "gps"), c0 = e.c(p), V = (f: Fl): Fl => ({ ...f, face: { ...f.face, ouv } }), fr = h(T, 34);
   if (T >= 201.9) return { p: [0.55, 0, 1.5], ry: 0, face: Q("grand", -0.4, "o"), bg: OUV, bd: OUV };
-  if (T >= 200) { const p0: V3 = [1.02, 0, 2.05]; return { p: p0, ry: -0.18, ech: 0.98, tete: [0, 0.02, 0.1], bg: TETE, bd: TETE, face: Q("grand", -0.75, "cri", [-0.4, 2.0, 7]), lien: parLeBord(k, p0), sueur: 1 }; }
+  if (T >= 200) { const p0: V3 = [0.74, 0.5, 0.02]; return { p: p0, ry: -0.1, ech: 0.76, tete: [0, 0.02, 0.1], bg: TETE, bd: TETE, face: Q("grand", -0.75, "cri", [0.1, 2.2, 7]), lien: null, sueur: 1 }; }
   switch (p) {
     case "chienrond": {
       // couchée sous ses pieds, barrée de rouge ; déjà elle relève le nez, les yeux ronds, pour l'arrêter

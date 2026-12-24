@@ -130,7 +130,11 @@ function scene(c: Ctx): ActeurM[] {
       const m = suit(trajet([[-1.05, -2.1], [1.0, -3.35]], T - u + 0.15, 1.75, { ry0: 1.4, ryFin: -0.1 }), T, EPAPA, () => 0, { amp: 0.25, haut: { bd: auTel(T).bd, tete: [0, 0.5, 0] } });
       return [pere(c, m.p, m.ry, m.pose, F("bas", "plat", "ferme", [0, 0.9]), { age: 42, tel: "d" })];
     }
-    case "s4p3": return []; // la main seule, en très gros plan (voir effets.ts)
+    case "s4p3": {
+      // la main seule, en très gros plan (voir effets.ts) ; papa, lui, est hors du champ, à gauche, là où l'effet le trouvera : on ne le voit que sur la miniature 2
+      const P = PEFFET;
+      return [pere(c, P, 0.1, saisir(P, 0.1, EPAPA, tient(T, P, 0.1, EPAPA, { ...auTel(T, [-0.06, 0.3, 0]), bd: [-0.2, -0.6, -1.2], torse: 0.05 }), { g: [0.6, 1.55, -1.95] }, 1), F("bas", "plat", "ferme", [0, 0.9]), { age: 42, tel: "d" })];
+    }
     case "s4p2": {
       // la main gauche part toute seule vers le tableau, dans son dos ; les yeux restent sur l'écran
       const cible = mainGlisse(e, T), k = k01(T, e.glisse - 0.32, e.glisse + 0.02), P = PAPPUI, ry = -0.3;

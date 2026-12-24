@@ -6,16 +6,16 @@ export const RAYAN: Style = { peau: "#D09A6C", poil: "#1C1210", coupe: "degrade"
 /** la scène : justaucorps bleu nuit, collants étoilés */
 export const RAYAN_SC: Style = { ...RAYAN, tenue: "tshirt", mhaut: "lisse", haut: "#7A2AD8", c2: "#FFD23A", bas: "#7A2AD8", mbas: "lisse", pied: "#FFD23A", semelle: "#C88A1E" };
 /** l'hiver, il a un manteau */
-export const RAYAN_H: Style = { ...RAYAN, tenue: "manteau", mhaut: "laine", haut: "#1E8A4A", c2: "#F2E8D2", c3: "#E8452E", acc: ["bonnet", "echarpe"], bras: false };
+export const RAYAN_H: Style = { ...RAYAN, /* rien ne dépasse du bonnet */ coupe: "tonsure", tenue: "manteau", mhaut: "laine", haut: "#1E8A4A", c2: "#F2E8D2", c3: "#E8452E", acc: ["bonnet", "echarpe"], bras: false };
 /** la tante : chemise à perroquets, grandes boucles d'oreilles */
 export const TANTE: Style = { peau: "#E8B48C", poil: "#8A3A1E", coupe: "boucles", tenue: "chemise", mhaut: "tissu", haut: "#FF7A2E", c2: "#FFE24A", c3: "#FFD23A", bas: "#FFF6E6", pied: "#12A8A0", semelle: "#FFFFFF", iris: "#2E7A4A", acc: ["boucles"], bras: true };
 /** le soir : un coup de soleil */
-export const TANTE2: Style = { ...TANTE, peau: "#F0745A", haut: "#1EA8D8", c2: "#FFE24A", bas: "#FF5A8A" };
+export const TANTE2: Style = { ...TANTE, peau: "#F2876C", haut: "#1EA8D8", c2: "#FFE24A", bas: "#FF5A8A" };
 /** la photo du jour neuf : sous la douche, bonnet de bain et rideau */
 export const TANTE_D: Style = { ...TANTE, coupe: "chauve", tenue: "robe", haut: "#BFEFFF", jupe: "#BFEFFF", c2: "#FFFFFF", bas: "#E8B48C", pied: "#FF8AB8", acc: [] };
 export const INES: Style = { peau: "#A8683E", poil: "#1E1210", coupe: "queue", tenue: "veste", mhaut: "tissu", haut: "#FF6AA8", c2: "#FFFFFF", bas: "#3A5AA8", pied: "#FFFFFF", semelle: "#FF6AA8", iris: "#3A2214" };
-export const INES_H: Style = { ...INES, tenue: "manteau", mhaut: "laine", haut: "#F03A8A", c3: "#FFFFFF", acc: ["bonnet", "echarpe"] };
-export const KEVIN: Style = { peau: "#F2C6A0", poil: "#D8862E", coupe: "petard", tenue: "hoodie", mhaut: "tissu", haut: "#FFC81E", c2: "#FFFFFF", c3: "#E8452E", bas: "#4A4E60", pied: "#E8452E", semelle: "#FFFFFF", iris: "#2E6AA8", acc: ["bonnet"] };
+export const INES_H: Style = { ...INES, coupe: "tonsure", tenue: "manteau", mhaut: "laine", haut: "#F03A8A", c3: "#FFFFFF", acc: ["bonnet", "echarpe"] };
+export const KEVIN: Style = { peau: "#E6AE86", poil: "#D8862E", coupe: "tonsure", tenue: "hoodie", mhaut: "tissu", haut: "#FFC81E", c2: "#FFFFFF", c3: "#E8452E", bas: "#4A4E60", pied: "#E8452E", semelle: "#FFFFFF", iris: "#2E6AA8", acc: ["bonnet"] };
 /** Papy : moustache blanche, gilet marron, yeux clairs */
 export const PAPY: Style = { peau: "#EBC09C", poil: "#F4F2EC", coupe: "couronne", tenue: "pull", mhaut: "laine", haut: "#8A5432", c2: "#F2E4C8", bas: "#5A6478", pied: "#A8683E", semelle: "#5A3A22", iris: "#6AB4DC", acc: ["noeud"], c3: "#C83A2E" };
 export const ONCLE: Style = { peau: "#D8A078", poil: "#3A2418", coupe: "tonsure", tenue: "chemise", haut: "#FFFFFF", c2: "#2E7AE8", bas: "#4A3A2E", pied: "#2A2020", iris: "#3A2418", carrure: 1.16 };

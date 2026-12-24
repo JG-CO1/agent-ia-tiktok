@@ -50,7 +50,7 @@ const assis = (p: V3, w = 0.8, h = 2.35, av = 1.05): B6 => [p[0] - w, p[0] + w, 
 const bt = (p: V3, e = 1): B6 => [p[0] - 0.84 * e, p[0] + 0.84 * e, p[1] - 0.36 * e, p[1] + 0.38 * e, p[2] - 0.05, p[2] + 0.05];
 
 // ---- ce qui doit tenir dans le cadre
-const TA: B6 = [TANTE[0] - 1.12, TANTE[0] + 0.6, 0, 2.95, -0.3, 0.5], R1: B6 = [RAY1[0] - 0.6, RAY1[0] + 0.6, 0, 2.5, -0.3, 0.6], TOUS1: B6[] = [TA, R1, bt(BT.tante)], S1: V3 = [0.1, 2.0, 0.3];
+const TA: B6 = [TANTE[0] - 1.22, TANTE[0] + 0.6, 0, 2.95, -0.3, 0.5], R1: B6 = [RAY1[0] - 0.6, RAY1[0] + 0.6, 0, 2.5, -0.3, 0.6], TOUS1: B6[] = [TA, R1, bt(BT.tante)], S1: V3 = [0.1, 2.0, 0.3];
 const TOUS2: B6[] = [corps(RAY2, 0.75, 2.55, 0.5), [-1.4, 0.0, 0, 2.7, -0.4, 0.5], bt(BT.boul, 0.92)], TOUS4: B6[] = [assis(RAY4, 0.75, 2.2, 0.9), corps(KEV, 0.85, 2.85, 0.6), bt(BT.kevin, 0.94)], TOUS5: B6[] = [corps(RAY5, 0.75, 2.5, 0.5), corps(INES5, 0.8, 2.55, 0.5), bt(BT.ines, 0.92)];
 const TOUS7: B6[] = [assis(PAPY, 0.82, 2.4), assis(RAY7, 0.78, 2.2), bt(BT.papy, 0.76), [-2.25, -1.7, 0.7, 1.7, 0.2, 0.7]], DUO7: B6[] = [assis(PAPY, 0.82, 2.4), assis(RAY7, 0.78, 2.2)], S7: V3 = [0, 1.7, -0.3], TOUS11: B6[] = [corps(RAY11, 0.85, 2.6, 0.5), corps(INES11, 0.78, 2.5, 0.5), bt(BT.sien, 0.92)], S11: V3 = [0, 1.9, 0.2];
 const DUO10: B6[] = [assis(TANTE10, 1.0, 2.55, 1.05), assis(RAY10B, 0.75, 2.25, 0.95)], S10: V3 = [0, 1.8, 0.3];
@@ -66,13 +66,13 @@ export const PLANS_PASSER: PlanGen[] = [
   P("s1p4", "« nos vacances ! » : elle raconte à grands gestes, il ne regarde que le bouton", 0, 12, (c) => ent([-1.4, 1.9, 5.2], [-0.8, 1.85, 4.8], lisse(c.p), TOUS1, S1, 0.5, { flou: 0.05 })),
   P("s1p5", "« jour un, six heures du matin » : l'album s'ouvre ; Rayan bâille derrière sa main", 0, 15, (c) => ent([1.5, 2.2, 4.9], [0.9, 2.0, 4.5], lisse(c.p), TOUS1, S1, 0.5, { flou: 0.05 })),
   // 2. COMME SUR LES PUBS
-  P("s2p1", "« J'te jure ! » : la main sur le cœur, face à nous", 1, 0, (c) => ent([1.9, 1.7, 3.9], [1.6, 1.75, 3.5], lisse(c.p), [[RAY1[0] - 0.85, RAY1[0] + 0.85, 0, 2.65, -0.3, 0.6], bt([RAY1[0], 2.5, 0], 0.5)], [1.1, 2.0, 0.3], 0.45, { flou: 0.18 })),
+  P("s2p1", "« J'te jure ! » : la main sur le cœur, face à nous", 1, 0, (c) => ent([0.55, 1.7, 4.1], [0.85, 1.75, 3.7], lisse(c.p), [[RAY1[0] - 0.62, RAY1[0] + 0.98, 0, 2.95, -0.3, 0.6]], [1.1, 2.0, 0.3], 0.45, { flou: 0.18 })),
   P("s2p2", "« à côté de sa tête » : elle se penche, le bouton suit ; de l'autre côté, il suit encore", 1, 3, (c) => ent([-0.9, 1.8, 5.0], [-0.2, 1.85, 4.7], lisse(c.p), [...TOUS1, [-1.6, 1.75, 1.5, 3.0, 0, 0.4]], S1, 0.5, { flou: 0.05 })),
-  P("s2p3", "« comme sur les pubs » : trois, deux, un ; la main entière s'approche", 1, 9, (c) => ent([1.3, 2.15, 3.8], [0.95, 2.25, 3.2], lisse(c.p), [[-0.95, 1.5, 1.6, 3.1, 0.2, 0.5]], [0.5, 2.4, 0.5], 0.46, { flou: 0.18 })),
+  P("s2p3", "« comme sur les pubs » : trois, deux, un ; la main entière s'approche", 1, 9, (c) => ent([1.3, 2.15, 3.8], [0.95, 2.25, 3.2], lisse(c.p), [[-1.2, 1.72, 1.35, 3.15, 0.2, 0.5]], [0.5, 2.4, 0.5], 0.46, { flou: 0.18 })),
   P("s2p4", "PASSER : la paume appuie, la bande de vitesse… il fait nuit", 1, 14, (c) => { const e = E(N(c)); return saute(c, e.c("s2p4"), e.appui1, e.fc("s2p4"), [0.12, 1.9, 5.3], [0.1, 1.9, 5.1], [0.1, 1.9, 5.1], TOUS1, S1, 0.5, { flou: 0.05 }); }),
   // 3. ELLE ÉTAIT DÉJÀ AU DESSERT
   P("s3p1", "même cadre, un cran plus tard : la tante a un coup de soleil et une part de tarte ; tout le monde a changé de place ; son bras à lui n'a pas bougé", 2, 0, (c) => { const e = E(N(c)); return saute(c, e.c("s3p1") - 1, e.appui1, e.fc("s3p1"), [0.1, 1.9, 5.1], [0.1, 1.9, 5.1], [-0.35, 1.95, 4.5], TOUS1, S1, 0.5, { flou: 0.05 }); }),
-  P("s3p2", "« elle était déjà au dessert ! » : il a de la crème sur le nez", 2, 9, (c) => ent([2.1, 1.75, 4.0], [1.6, 1.8, 3.4], lisse(c.p), [[RAY1[0] - 0.85, RAY1[0] + 0.85, 0, 2.65, -0.3, 0.6]], [1.1, 2.0, 0.3], 0.44, { flou: 0.16 })),
+  P("s3p2", "« elle était déjà au dessert ! » : il a de la crème sur le nez", 2, 9, (c) => ent([0.35, 1.75, 4.0], [0.75, 1.8, 3.4], lisse(c.p), [[RAY1[0] - 0.62, RAY1[0] + 0.95, 0, 2.7, -0.3, 0.6]], [1.1, 2.0, 0.3], 0.44, { flou: 0.16 })),
   // 4. J'PASSE TOUT
   P("s4p1", "la rue bavarde : tout le monde a son bouton ; il avance vers nous, bras ouverts", 3, 0, (c) => { const e = E(N(c)), a = pos(c, "rayan", e.c("s4p1") + 0.02), b = pos(c, "rayan", e.fc("s4p1") - 0.02), W = (q: V3): B6[] => [corps(q, 1.15, 2.5, 0.6), [q[0] - 1.9, q[0] + 1.9, 2.4, 3.3, q[2] - 0.8, q[2] - 0.7]]; return ent([0.75, 1.6, a[2] + 5.2], [0.3, 1.65, b[2] + 4.6], lisse(c.p), W(a), m3([a[0], 1.8, a[2]], [b[0], 1.8, b[2]], c.p), 0.47, { flou: 0.05 }, W(b)); }),
   P("s4p2", "la queue à la boulangerie : PASSER ; il est premier, six baguettes dans les bras", 3, 5, (c) => { const e = E(N(c)); return saute(c, e.c("s4p2"), e.appui2, e.fc("s4p2"), [0.9, 1.9, 5.1], [0.35, 1.9, 4.8], [0.1, 1.85, 4.5], TOUS2, [0.2, 1.9, 0.2], 0.48, { flou: 0.05 }); }),

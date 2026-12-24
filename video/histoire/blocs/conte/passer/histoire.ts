@@ -38,10 +38,10 @@ export const planDe = (d: Donnees, T: number): Plan => (T >= 200 ? (T < 201.9 ? 
 export const scene = (p: Plan): string => (p.startsWith("mini") ? p : p.slice(0, p.indexOf("p")));
 
 /** Un lieu par état du monde : le chiffre monte d'un cran à chaque saut. */
-export type Lieu = "table1" | "table2" | "table3" | "rue1" | "rue2" | "rue3" | "boul1" | "boul2" | "parc1" | "parc2" | "parc3" | "parc4" | "couloir1" | "couloir2" | "theatre" | "theatreF" | "papy1" | "papy2" | "papy3" | "facade" | "douche";
+export type Lieu = "table1" | /** miniature : sans écriteau ni lampe */ "tableM" | "table2" | "table3" | "rue1" | "rue2" | "rue3" | "boul1" | "boul2" | "parc1" | "parc2" | "parc3" | "parc4" | "couloir1" | "couloir2" | "theatre" | "theatreF" | "papy1" | "papy2" | "papy3" | "facade" | "douche";
 export function lieuDe(d: Donnees, T: number): Lieu {
   const p = planDe(d, T), s = scene(p), e = E(d);
-  if (p === "mini1") return "table1"; if (p === "mini2") return "theatreF";
+  if (p === "mini1") return "tableM"; if (p === "mini2") return "theatreF";
   if (s === "s1" || s === "s2") return T < e.saut1 ? "table1" : "table2"; if (s === "s3") return "table2";
   if (p === "s4p1") return "rue1"; if (p === "s4p2") return T < e.saut2 ? "boul1" : "boul2"; if (p === "s4p3") return T < e.saut3 ? "rue2" : "rue3"; if (s === "s4") return T < e.saut4 ? "parc1" : "parc2";
   if (s === "s5") return T < e.saut5 ? "couloir1" : "couloir2"; if (s === "s6") return p === "s6p2" ? "theatre" : "theatreF"; if (s === "s7") return T < e.saut6 ? "papy1" : "papy2"; if (s === "s8" || s === "s9") return "papy2";
@@ -69,7 +69,7 @@ function calcul(d: Donnees) {
     /** il touche la crème */ nez: t(d, 2, 11) - 0.1,
     /** « TOUT » : il fait craquer ses doigts */ tout: t(d, 3, 4), chute: a3 + D + 0.14, cheval: t(d, 3, 25) - 0.1,
     /** Inès dit oui ; « à QUOI ?! » */ oui: t(d, 4, 15), quoi: t(d, 4, 19),
-    /** LA SCÈNE : le rideau s'ouvre, le projecteur claque, les confettis partent */ rideau: c("s6p1") + 0.06, projo: c("s6p1") + 0.42, grelot: t(d, 5, 10) + 0.42, clap: f(d, 5, 10) + 0.26,
+    /** LA SCÈNE : le rideau s'ouvre, le projecteur claque, les confettis partent */ rideau: c("s6p1") + 0.06, projo: c("s6p1") + 0.42, grelot: f(d, 5, 10) - 0.48, clap: f(d, 5, 10) + 0.23,
     /** Papy : il se tourne, pose sa main ; la main de Rayan se retire */ tourne: c("s7p1") + 0.25, pose: t(d, 6, 4) + 0.05, part: t(d, 6, 18) - 0.1,
     /** Papy sourit ; « qu'une fois » */ sourit: t(d, 7, 6) - 0.25, epaule: t(d, 7, 11) - 0.05,
     /** il cherche ; il attrape le bouton */ derriere: c("s9p1") + 0.25, cote2: c("s9p1") + 0.95, souleve: c("s9p2") + 0.2, attrape: t(d, 8, 11) + 0.32,
@@ -121,7 +121,7 @@ export const BT = { tante: [0.62, 2.76, 0.28] as V3, boul: [0.62, 2.76, 0.3] as 
 export function boutonDe(d: Donnees, T: number): Bouton | null {
   const p = planDe(d, T), s = scene(p), e = E(d), bob = (a = 0.035) => a * Math.sin(T * 3.1), plus = (q: V3, x = 0, y = 0, z = 0): V3 => [q[0] + x, q[1] + y, q[2] + z];
   /** plus il est près d'être touché, moins il bouge */ const pose = (t0: number, a?: number) => bob(a) * (1 - k01(T, t0 - 0.45, t0 - 0.1));
-  if (p === "mini1") return { p: [0.62, 2.76, 0.28], e: 0.95, n: 0, u: 1, appui: 0, k: 1, queue: -1 };
+  if (p === "mini1") return { p: [0.5, 3.0, 0.4], e: 0.74, n: 0, u: 1, appui: 0, k: 1, queue: -1 };
   if (s === "s1") {
     const cyc = (T * 0.62) % 1, saute = 0.13 * Math.abs(Math.sin(T * 7.5)) * Math.exp(-T / 0.55) + 0.1 * Math.abs(Math.sin((T - e.pop) * 9)) * (T > e.pop ? Math.exp(-(T - e.pop) / 0.28) : 0), n = T < 1.34 ? 3 : T < 2.6 ? 2 : T < 4.1 ? 1 : 0;
     return { p: plus(BT.tante, 0, bob() + saute), e: 1 + 0.12 * Math.exp(-T / 0.16) + 0.1 * (T > e.pop ? Math.exp(-(T - e.pop) / 0.12) : 0), n, u: n ? (T < 1.34 ? T / 1.34 : T < 2.6 ? (T - 1.34) / 1.26 : (T - 2.6) / 1.5) : cyc, appui: 0, k: 1, rz: 0.05 * Math.sin(T * 9) * Math.exp(-T / 0.4), queue: -1 };
