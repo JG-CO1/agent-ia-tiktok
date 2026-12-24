@@ -41,7 +41,7 @@ function foule(c: Ctx, F0: Fig[]): ActeurM[] {
 const Y_BARRE = 1.37, Z_BARRE = 0.5;
 /** `u` = temps depuis l'image 0 (négatif juste avant, à la fin) ; `serre` 0..1 : les mains se rapprochent pour la cacher. */
 function pose0(u: number, serre: number): Pose {
-  const w = 0.018 * h(u, 31), x = mel(0.9, 0.42, serre); let po: Pose = { ...respire(debout(u, 1), u, 1), torse: 0.03 + 0.02 * h(u, 9), roulis: 0.03 * h(u, 4.6), tete: [0.05 * h(u, 5.2), 0.03 + 0.02 * h(u, 11), 0.1 * h(u, 4.6)] };
+  const w = 0.018 * h(u, 31), x = mel(1.12, 0.5, serre); let po: Pose = { ...respire(debout(u, 1), u, 1), torse: 0.03 + 0.02 * h(u, 9), roulis: 0.03 * h(u, 4.6), tete: [0.05 * h(u, 5.2), 0.03 + 0.02 * h(u, 11), 0.1 * h(u, 4.6)] };
   po = plante(S1, 0, ECH.sacha, po); return saisir(S1, 0, ECH.sacha, po, { g: [x, Y_BARRE - 0.06 + w, Z_BARRE + 0.2], d: [-x, Y_BARRE - 0.06 - w, Z_BARRE + 0.2] }, 1);
 }
 const FORCE = F("grand", "inquiet", "force", [0, 0], ["sueur"]);
@@ -60,14 +60,14 @@ function s1(c: Ctx): ActeurM[] {
 }
 // ------------------------------------------------------------------ Scène 2 : toute la ville
 /** l'affamé, devant chez Sacha puis devant la boulangerie */
-function affame(c: Ctx, p: V3, ry: number, o: O = {}): ActeurM { const { T } = c; let po: Pose = { ...respire(debout(T, 5), T, 5), torse: 0.1, tete: [0.08 * h(T, 2.1), 0.1, 0.12 * h(T, 1.7)] }; po = plante(p, ry, EC.affame, po); po.bg = [-0.55, -0.42, -1.75 + 0.1 * h(T, 7)]; po.bd = [-0.55, -0.42, -1.75 - 0.1 * h(T, 7)]; return gens(c, "affame", p, ry, po, F("bas", "triste", "triste"), { figurant: true, ...o }); }
-export const AFFAME2: V3 = [1.72, 0, 0.1];
+function affame(c: Ctx, p: V3, ry: number, o: O = {}): ActeurM { const { T } = c; let po: Pose = { ...respire(debout(T, 5), T, 5), torse: 0.1, tete: [0.08 * h(T, 2.1), 0.1, 0.12 * h(T, 1.7)] }; po = plante(p, ry, EC.affame, po); const R = tr(null, p, [0, ry, 0]); po = saisir(p, ry, EC.affame, po, { g: pt(R, [0.3, 0.92 + 0.05 * h(T, 7), 0.56]), d: pt(R, [-0.3, 0.92 - 0.05 * h(T, 7), 0.56]) }, 1); return gens(c, "affame", p, ry, po, F("bas", "triste", "triste"), { figurant: true, ...o }); }
+export const AFFAME2: V3 = [1.84, 0, 0.1];
 function s2(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, pl = dit(d, T, 1, 0, 16);
   if (p === "s2p1") {
     const v = k01(T, e.c("s2p1") + 0.1, e.c("s2p1") + 0.4), ry = -0.14; let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.05 + 0.03 * h(T, 4), tete: [0.12 * h(T, 3.1), -0.03 + 0.03 * h(T, 6), 0.06 * h(T, 4)] }; po = plante(S1, ry, ECH.sacha, po);
-    po = saisir(S1, ry, ECH.sacha, po, { d: m3([-0.95, 1.2, 0.55], [-0.84, 0.92 + 0.05 * h(T, 13), 0.72], v), g: m3([0.95, 1.2, 0.55], [1.08, 1.42 + 0.05 * h(T, 6), 0.55], v) }, 1);
-    return [gens(c, "sacha", S1, ry, po, F("grand", "inquiet", "o"), { ouv: pl, fixe: true, mains: "", plus: (L, sq) => { montre(L, sq, "d", [-0.3, 1.38, 0.52], SACHA.peau, ECH.sacha); ouverte(L, sq, "g", SACHA.peau, ECH.sacha, 0.3, -0.9); } })];
+    po = saisir(S1, ry, ECH.sacha, po, { d: m3([-1.0, 1.1, 0.55], [-0.98, 0.8 + 0.05 * h(T, 13), 0.7], v), g: m3([0.95, 1.2, 0.55], [1.08, 1.42 + 0.05 * h(T, 6), 0.55], v) }, 1);
+    return [gens(c, "sacha", S1, ry, po, F("grand", "inquiet", "o"), { ouv: pl, fixe: true, mains: "", plus: (L, sq) => { montre(L, sq, "d", [-0.6, 1.24, 0.52], SACHA.peau, ECH.sacha); ouverte(L, sq, "g", SACHA.peau, ECH.sacha, 0.3, -0.9); } })];
   }
   if (p === "s2p2") {
     const m = suit(jSort(d), T, ECH.sacha, undefined, { amp: 0.7 }), a = k01(T, e.ouvre + 0.75, e.ouvre + 1.05); let po = m.pose; po = { ...po, tete: [mel(0, 0.42, a), -0.02, 0.05] }; if (!m.enMarche) po = plante(m.p, m.ry, ECH.sacha, po);
@@ -105,8 +105,8 @@ function s4(c: Ctx): ActeurM[] {
   A.push(gens(c, "prof", PROF, ry, po, p === "s4p3" ? F(T > e.c("s4p3") + 0.5 ? "ferme" : "grand", "triste", "pince") : p === "s4p2" && T > e.si ? F("normal", "doux", "sourire", [T > e.celle + 0.45 ? 0.8 : 0, 0]) : F("normal", "doux", "sourire", [0.4, 0]), { ouv: pp, fixe: p === "s4p2", mains: p === "s4p1" ? "" : "gd", plus: (L, sq) => { if (p === "s4p1") { ouverte(L, sq, "g", ST_PROF.peau, ECH.prof, 0.3, -0.9); ouverte(L, sq, "d", ST_PROF.peau, ECH.prof, 0.3, 0.7); } } }));
   if (p === "s4p2") return A;
   const pl = dit(d, T, 3, 5, 8), rs = -0.42, w = 0.05 * h(T, 9); let q: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.03, tete: [-0.3 + 0.04 * h(T, 3), -0.06, 0.07 * h(T, 2.3)] }; q = plante(S4, rs, ECH.sacha, q);
-  q = p === "s4p1" ? saisir(S4, rs, ECH.sacha, q, { g: [S4[0] + 0.72, 2.42 + w, S4[2] + 0.12], d: [S4[0] - 0.68, 0.95, S4[2] + 0.42] }, 1) : saisir(S4, rs, ECH.sacha, q, { d: [S4[0] - 0.5, 1.2 + 0.04 * h(T, 11), S4[2] + 0.55], g: [S4[0] + 0.68, 0.95, S4[2] + 0.14] }, 1);
-  A.push(gens(c, "sacha", S4, rs, q, p === "s4p1" ? F("grand", "haut", "sourire", [-0.4, 0]) : F("plisse", "plat", "pince", [-0.6, 0]), { ouv: pl, mains: p === "s4p1" ? "d" : "g", plus: (L, sq) => { if (p === "s4p1") { const m = main(sq, "g"); indexPointe(L, tr(null, [m[0], m[1] + 0.06, m[2]], [-PI / 2, 0, 0], ECH.sacha), SACHA.peau); } else montre(L, sq, "d", [PROF[0] + 0.3, 1.6, 0.85], SACHA.peau, ECH.sacha); } })); return A;
+  q = p === "s4p1" ? saisir(S4, rs, ECH.sacha, q, { g: [S4[0] + 0.72, 2.42 + w, S4[2] + 0.12], d: [S4[0] - 0.68, 0.95, S4[2] + 0.42] }, 1) : saisir(S4, rs, ECH.sacha, q, { d: [S4[0] - 0.36, 1.06 + 0.04 * h(T, 11), S4[2] + 0.55], g: [S4[0] + 0.68, 0.95, S4[2] + 0.14] }, 1);
+  A.push(gens(c, "sacha", S4, rs, q, p === "s4p1" ? F("grand", "haut", "sourire", [-0.4, 0]) : F("plisse", "plat", "pince", [-0.6, 0]), { ouv: pl, mains: p === "s4p1" ? "d" : "g", plus: (L, sq) => { if (p === "s4p1") { const m = main(sq, "g"); indexPointe(L, tr(null, [m[0], m[1] + 0.06, m[2]], [-PI / 2, 0, 0], ECH.sacha), SACHA.peau); } else montre(L, sq, "d", [PROF[0] + 0.5, 1.42, 0.85], SACHA.peau, ECH.sacha); } })); return A;
 }
 // ------------------------------------------------------------------ Scène 5 : à l'envers
 function s5(c: Ctx): ActeurM[] {
@@ -159,7 +159,7 @@ export function voitureA(d: Donnees, T: number): { p: V3; ry: number; s: number;
 }
 function conducteurs(c: Ctx): ActeurM[] {
   const { d, T, e } = c, v = voitureA(d, T), haut = c.p.startsWith("s10") || c.p.startsWith("s11"), M = tr(null, v.p, [0, v.ry, 0], E_V), k = haut ? k01(T, e.eff + 0.15, e.eff + 0.4) : 0;
-  return [["soeur", 0], ["passager", 1]].map(([id0, i0]) => { const id = id0 as string, i = i0 as number, q = pt(M, SIEGE_V[i]), po = assisSur(T, 0.52, EC[id], i); po.bg = i ? [-1.35 + 0.05 * h(T, 19), -0.42, -0.5] : [-1.3 + 0.2 * h(T, 3.6), -0.3, -0.55]; po.bd = i ? [-1.35 - 0.05 * h(T, 19), -0.1, -0.5] : [-1.3 - 0.2 * h(T, 3.6), -0.42, -0.55]; po.tete = [i ? 0.35 * h(T, 5) * (1 - k) : 0.1, mel(i ? 0.02 : -0.02, -0.5, k), i ? 0.04 * h(T, 21) : 0.1 * h(T, 3.6)]; return gens(c, id, q, v.ry, po, i ? F("grand", "inquiet", k > 0.5 ? "o" : "force", [0, 0], ["sueur"]) : k > 0.5 ? F("grand", "haut", "o") : F("joie", "haut", "rire"), { figurant: true, posture: "assis", etat: { glisse: true, enLair: true, touche: ["soeur", "passager"] } }); });
+  return [["soeur", 0], ["passager", 1]].map(([id0, i0]) => { const id = id0 as string, i = i0 as number, q = pt(M, SIEGE_V[i]), po = assisSur(T, 0.7, EC[id], i); po.bg = i ? [-1.35 + 0.05 * h(T, 19), -0.42, -0.5] : [-1.3 + 0.2 * h(T, 3.6), -0.3, -0.55]; po.bd = i ? [-1.35 - 0.05 * h(T, 19), -0.1, -0.5] : [-1.3 - 0.2 * h(T, 3.6), -0.42, -0.55]; po.tete = [i ? 0.35 * h(T, 5) * (1 - k) : 0.1, mel(i ? 0.02 : -0.02, -0.5, k), i ? 0.04 * h(T, 21) : 0.1 * h(T, 3.6)]; return gens(c, id, q, v.ry, po, i ? F("grand", "inquiet", k > 0.5 ? "o" : "force", [0, 0], ["sueur"]) : k > 0.5 ? F("grand", "haut", "o") : F("joie", "haut", "rire"), { figurant: true, posture: "assis", etat: { glisse: true, enLair: true, touche: ["soeur", "passager"] } }); });
 }
 // ------------------------------------------------------------------ Scènes 9 à 12 : Lise
 function lise(c: Ctx): ActeurM | null {

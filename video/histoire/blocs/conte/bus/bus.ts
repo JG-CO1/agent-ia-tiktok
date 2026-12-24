@@ -62,7 +62,7 @@ function volant(L: ListeO): void {
 }
 /** Photos et dessins : [x, y, penché, largeur, numéro]. L'image regarde la cabine, le dos se devine de dehors. */
 export const PHOTOS: Array<[number, number, number, number, number]> = [[-2.12, 1.42, 0.08, 0.42, 0], [-1.66, 1.5, -0.07, 0.46, 1], [-0.42, 1.46, 0.06, 0.5, 3], [0.14, 1.5, -0.05, 0.46, 2], [0.66, 1.42, 0.09, 0.44, 4], [1.18, 1.5, -0.06, 0.48, 5], [1.74, 1.45, 0.05, 0.5, 6]];
-function nez(L: ListeO): void {
+function nez(L: ListeO, photos = true): void {
   bx(L, [0, 0.33, 0.09], [2 * W, 1.6, 0.18], BLEU, "lisse", undefined, null, undefined, "nez du bus"); bx(L, [0, 0.86, -0.01], [2 * W + 0.01, 0.2, 0.05], JAUNE, "lisse", undefined, null, undefined, N);
   bx(L, [0, -0.62, 0.02], [2 * W + 0.02, 0.46, 0.44], "#2B3040", "lisse", undefined, null, undefined, "pare-chocs");
   for (let i = 0; i < 9; i++) bx(L, [-2.2 + i * 0.55, -0.36 + 0.04 * alea(i), -0.1 - 0.05 * alea(i * 3)], [0.62, 0.16 + 0.16 * alea(i * 5), 0.36], "#EEF4FF", "neige", [0.1 * alea(i), 0.3 * (alea(i * 7) - 0.5), 0.12 * (alea(i * 9) - 0.5)], null, undefined, N);
@@ -76,7 +76,7 @@ function nez(L: ListeO): void {
   bx(L, [0, 1.13, 0.08], [2 * W - 0.1, 0.08, 0.2], "#2B3040", "mat", undefined, null, undefined, N); bx(L, [0, 2.24, 0.06], [0.07, 2.24, 0.07], "#2B3040", "mat", undefined, null, undefined, N);
   bx(L, [0, 3.86, 0.18], [2 * W, 1.02, 0.36], "#141A30", "lisse", undefined, null, undefined, "girouette");
   for (let i = 0; i < 9; i++) sp(L, [-2.2 + i * 0.55, 4.3, -0.05], [0.13, 0.13, 0.13], "#FFD98A", "lum", undefined, null, 1.5);
-  for (const [x, y, r, l, n] of PHOTOS) { pq(L, [x, y, 0.1], [l, l * 1.2], texPhoto(n), { r: [0, 0, r], rug: 0.7 }); pq(L, [x, y, 0.03], [l, l * 1.2], texDosPhoto(), { r: [0, PI, -r], rug: 0.8 }); bx(L, [x, y + l * 0.6, 0.112], [0.16, 0.07, 0.012], "#F2E4A8", "papier", [0, 0, r + 0.3], null, undefined, N); }
+  if (photos) for (const [x, y, r, l, n] of PHOTOS) { pq(L, [x, y, 0.1], [l, l * 1.2], texPhoto(n), { r: [0, 0, r], rug: 0.7 }); pq(L, [x, y, 0.03], [l, l * 1.2], texDosPhoto(), { r: [0, PI, -r], rug: 0.8 }); bx(L, [x, y + l * 0.6, 0.112], [0.16, 0.07, 0.012], "#F2E4A8", "papier", [0, 0, r + 0.3], null, undefined, N); }
   // grand rétroviseur intérieur
   tube(L, [RETRO[0], 3.42, 0.34], [RETRO[0], RETRO[1] + 0.3, RETRO[2] - 0.05], 0.07, "#20242F", "metal"); bx(L, [RETRO[0], RETRO[1], RETRO[2] - 0.05], [1.62, 0.86, 0.1], "#20242F", "lisse", undefined, null, undefined, "rétroviseur");
 }
@@ -109,7 +109,8 @@ export const dehors = entier;
 /** Sans le flanc droit : la caméra est dans la rue, côté porte. */
 export const sansDroite = memo(() => garde(entier(), (c, h) => !(c[0] > 2.2 && h[0] < 0.4)));
 /** Sans le nez : la caméra regarde l'habitacle de face. Volant, siège et rétroviseur restent. */
-export const sansNez = memo(() => { const L = liste(); dedans(L); poste(L); flancs(L); arriere(L); toit(L); const G = garde(L, (c, h) => !(c[2] < 0.85 && c[1] < 1.2 && h[2] < 0.5 && Math.abs(c[0]) < 2.3 && c[1] > -0.05)); volant(G); return G; });
+const ouvert = (photos: boolean) => { const L = liste(); dedans(L); poste(L); nez(L, photos); flancs(L); arriere(L); toit(L); const G = garde(L, (c, h) => !(c[2] < 0.85 && c[1] < 3.3 && c[1] > -0.05 && h[2] < 0.5 && Math.abs(c[0]) < 2.4)); volant(G); bx(G, [RETRO[0], RETRO[1], RETRO[2] - 0.05], [1.62, 0.6, 0.1], "#20242F", "lisse", undefined, null, undefined, "rétroviseur"); return G; };
+export const sansNez = memo(() => ouvert(true)), sansPhotos = memo(() => ouvert(false));
 /** Sans le nez ni le toit : vue plongeante. */
 export const sansToit = memo(() => garde(sansNez(), (c) => c[1] < 3.3));
 export const texteGir = (g: "chez" | "sans" | "coucou") => (g === "chez" ? texGir("12", "PAR CHEZ TOI") : g === "sans" ? texGir("12", "SANS ARRÊT") : texGir("12", "COUCOU ILYAN"));

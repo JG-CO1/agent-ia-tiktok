@@ -115,6 +115,17 @@
     "sur cinq plans, une partie d'un corps sort du cadre (Léo à 1,6 s et 9,0 s, les jumeaux à 47,3 s pour les chaussures sous le rideau, la famille à 63,8 s et 66,5 s serrée dans la cabine)",
     "sur la photo de famille, les pompons des bonnets passent devant la bouche des parents pendant une seconde"
    ]
+  },
+  "regle-pull": {
+   "corrections": [
+    "ouverture refaite après le premier contrôle : 17 % de l'image seulement bougeait entre 0,0 et 0,5 s ; la caméra plonge maintenant vers Lou et le pull dès l'image 0, avec un souffle de vent à 0,0 s (les 57 premières images et le son ont été recalculés, le reste est inchangé)",
+    "les 32 plans ont été relus sur planche : le pull, le ticket de bus, le panneau de la règle et l'appel de papa sont lisibles",
+    "les trois changements brusques signalés ont été regardés image par image : un éclair de l'orage derrière papa à 23,4 s, deux coupes franches qui resserrent la même action à 40,4 s et 55,1 s"
+   ],
+   "limites": [
+    "quatre plans coupent une partie d'un corps (17,4 s devant la glace, 40,4 s le ticket, 41,8 s et 55,1 s les gros plans de Lou), aucun visage coupé",
+    "deux contacts légers relevés par le détecteur de physique, aucun grave"
+   ]
   }
  },
  "transcrit": false

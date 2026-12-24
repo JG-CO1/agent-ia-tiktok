@@ -49,7 +49,9 @@ const PL: Record<Plan, [string, Fn]> = {
   // ---------------------------------------------------------------- 1 Il est revenu
   retour: ["IMAGE 0 — « J'ai vendu mon pull cinq euros » (accroche, plan serré) : un pull VIDE serre Lou tout seul sur le pas de la porte ; son visage, le col noir où il n'y a personne, le billet encore à la main", (c) => {
     const k = lisse(c.p), h = tete(N(c), c.T, "lou");
-    return vue("soir", mv([3.05, 2.75, 2.75], [2.85, 2.62, 2.5], k), [PORTE_X + 0.06, 1.62, 0.4], 48, 0.545, { ouverture: 0.0009, flou: 0.0065 }, { texte: c.T < 1.42 ? 1 : Math.max(0, 1 - (c.T - 1.42) / 0.1), foyer: h });
+    // la caméra plonge vers eux dès l'image 0 (elle arrive en 0,7 s), puis avance doucement
+    const e = 1 - Math.pow(1 - Math.min(1, c.T / 0.7), 3);
+    return vue("soir", mv([0.7, 4.3, 4.6], mv([3.05, 2.75, 2.75], [2.85, 2.62, 2.5], k), e), mv([PORTE_X - 0.5, 1.2, 0.9], [PORTE_X + 0.06, 1.62, 0.4], e), mel(56, 48, e), 0.545, { ouverture: 0.0009, flou: 0.0065 }, { texte: c.T < 1.42 ? 1 : Math.max(0, 1 - (c.T - 1.42) / 0.1), foyer: h });
   }],
   pied: ["« Il est revenu. À pied » (plan large, plongée) : le pull vide avance vers nous, entier, le col creux et noir ; Lou entière sur le seuil ; derrière lui, deux longues traces", (c) => trv(c, "soir", [0.2, 2.7, 6.9], [0.35, 3.1, 7.9], [0.5, 0.7, 1.0], [0.5, 0.7, 1.3], 53, 0.45, { ouverture: 0.0003, flou: 0.003 }, { foyer: add(pullDe(N(c), c.T)!.p, [0, 0.5, 0.2]) })],
   // ---------------------------------------------------------------- 2 La règle

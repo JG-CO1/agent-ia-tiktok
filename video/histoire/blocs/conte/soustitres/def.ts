@@ -48,7 +48,7 @@ function barres(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   for (const a of A) {
     if (sansBarre(d, T, a) || (a.figurant && Math.hypot(a.p[0] - cam.pos[0], a.p[2] - cam.pos[2]) < 1.8)) continue;
     const w = barreDe(d, T, a.id), p = H.seg(d, T), fin = a.id === "sacha" && T >= e.boucle ? 1 : ouvre(w, T), conduit = a.id === "passager" || a.id === "soeur";
-    const o = a.id === "sacha" ? { haut: decale(d, T), avant: p === "s13p2" ? 0.2 : undefined } : a.id === "prof" && p === "s4p3" ? { vers: 0.5 } : conduit ? { avant: 1.28, haut: 0.12, vers: 0.6, cote: a.id === "passager" ? -0.12 : 0.34 } : {};
+    const o = a.id === "sacha" ? { haut: decale(d, T), avant: p === "s13p2" ? 0.2 : undefined } : a.id === "prof" && p === "s4p3" ? { vers: 0.5 } : conduit ? { avant: 1.28, haut: 0.12, vers: 0.6, cote: a.id === "passager" ? 0.06 : 0.36 } : {};
     sousTitre(L, a.sq.tete, a.ech, w ? (a.id === "passager" ? { ...w, cap: 0.2 } : w) : null, a.id === "sacha" && scene(p) === "s1" ? 1 : fin, T, cam, { ...o, g: a.id.length * 1.7 });
   }
   // une seule barre pour deux : ils se serrent la main, aucun ne sait comment l'autre s'appelle

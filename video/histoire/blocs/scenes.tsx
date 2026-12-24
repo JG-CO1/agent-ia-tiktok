@@ -292,6 +292,8 @@ import { PULL } from "./conte/pull/Decor";
 import { sonsPull } from "./conte/pull/sons";
 import { PLANETARIUM } from "./conte/planetarium/Decor";
 import { sonsPlanetarium } from "./conte/planetarium/sons";
+import { BUS } from "./conte/bus/Decor";
+import { sonsBus } from "./conte/bus/sons";
 import { preparerAtelier } from "./conte/atelier/temps";
 import { MondeRires, cielRires } from "./conte/rires/Decor";
 import { sonsRires } from "./conte/rires/sons";
@@ -411,6 +413,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },
   planetarium: { ...PLANETARIUM, sons: sonsPlanetarium, preparer: preparerAtelier },
+  bus: { ...BUS, sons: sonsBus, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

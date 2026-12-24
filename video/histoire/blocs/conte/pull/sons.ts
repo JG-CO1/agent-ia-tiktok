@@ -54,7 +54,9 @@ export function sonsPull(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   H("etire", 0.42, 0.34, { duck: 0.35 });
   H("laine-molle", 1.12, 0.26);
   H("pas-laine", q.pied + 0.02, 0.36, { duck: 0.35 });
-  H("rafale", 0.05, 0.16);
+  H("attrape", 0, 0.42, { duck: 0.95 }); // les manches l'attrapent : un bruit franc dès l'image 0
+  H("whoosh", 0, 0.3, { duck: 0.8 });
+  H("rafale", 0, 0.3, { duck: 0.7 });
   H("sursaut", 0.52, 0.2);
   H("whoosh", q.pied - 0.12, 0.16);
   H("traine-neige", q.pied, 0.3, { duck: 0.45, duree: 1.55 });

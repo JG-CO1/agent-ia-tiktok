@@ -27,7 +27,7 @@ export const CH = { x: 3.3, z0: -8.2, z1: -0.25, h: 4.6 };
 /** nez du bus garé, plancher du bus dans la rue */ export const NEZ = 1.7, YB = 0.05;
 export const EI = 0.82;
 /** Seconde rue (« route ») : trottoir y = 0, chaussée −0,15 ; le bus roule vers +x, porte du côté du trottoir (+z). */
-export const RT = { yb: 0.8, zb: -3.6, flaque: 21.4, stop: 42, abri: 45.2 };
+export const RT = { yb: 0.8, zb: -3.6, flaque: 16.4, stop: 42, abri: 45.2 };
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {
@@ -47,9 +47,9 @@ const mem = new WeakMap<Donnees, ReturnType<typeof calc>>();
 export const E = (d: Donnees) => { let e = mem.get(d); if (!e) mem.set(d, (e = calc(d))); return e; };
 
 // ------------------------------------------------------------------ Où se passe quoi
-/** « bus » : la voiture entière ; « busD » : sans son flanc droit ; « busA » : sans son nez (parois retirées derrière la caméra, jamais visibles). */
-export type Lieu = "chambre" | "coupe" | "route" | "bus" | "busD" | "busA" | "busT";
-const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busA", gars: "busA", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busA", ligne: "bus" };
+/** « bus » : la voiture entière ; « busD » : sans son flanc droit ; « busA » : sans son nez (« busB » : ni ses photos) (parois retirées derrière la caméra, jamais visibles). */
+export type Lieu = "chambre" | "coupe" | "route" | "bus" | "busD" | "busA" | "busB" | "busT";
+const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busB", gars: "busB", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busA", ligne: "bus" };
 export const lieu = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)] ?? "chambre";
 /** Plans tournés dans la chambre (la caméra est dedans). */
 export const DEDANS: Plan[] = ["face", "museau", "gare", "mains", "repart", "potes", "rire", "honte", "lendemain", "passe", "encore", "tous", "question"];
@@ -65,7 +65,7 @@ export function bus(d: Donnees, T: number): EtatBus {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl), u = T - c;
   let z = NEZ, pit = 0, vis = true, ph = 1, gir: EtatBus["gir"] = "chez", buee = 0, trou = 0, ess = 0, x = 0, ry = 0, v = 0;
   const tangue = (t0: number, k = 0.022) => (T > t0 ? k * Math.exp(-(T - t0) / 0.28) * Math.cos((T - t0) * 11) : 0);
-  if (pl === "face") { const k = vif((T + 0.1) / 0.62); z = mel(4.6, NEZ, k); pit = -0.02 * (1 - k) + tangue(0.46); buee = 0.85; ess = 0.5 + 0.5 * Math.sin(T * 5); v = 1 - k; }
+  if (pl === "face") { const k = vif((T + 0.1) / 0.62); z = mel(3.0, NEZ, k); pit = -0.02 * (1 - k) + tangue(0.46); buee = 0.85; ess = 0.5 + 0.5 * Math.sin(T * 5); v = 1 - k; }
   else if (pl === "museau" || pl === "arret" || pl === "douze") { buee = 0.85; trou = k01(T, e.essuie, e.essuie + 0.45); ess = 0.5 + 0.5 * Math.sin(T * 4.2); pit = pl === "museau" ? tangue(c + 0.1, 0.012) : 0; }
   else if (pl === "gare") { const k = vif((T - e.phares + 0.55) / 1.75); z = mel(46, NEZ, k); vis = T > e.phares - 0.5; pit = tangue(e.phares + 0.75, 0.016); v = 1 - k; }
   else if (pl === "mains") ess = 0.5 + 0.5 * Math.sin((T - c) * 7.5);
@@ -96,8 +96,8 @@ export function jaune(d: Donnees, T: number): { k: number; dir: V3 } {
 export const ralenti = (d: Donnees, T: number): number => { const e = E(d), u = T - e.c("effet"); return u < 0.12 ? u : 0.12 + (u - 0.12) * 0.36; };
 export function busRoute(d: Donnees, T: number): { M: M4; nez: number; porte: number } {
   const pl = H.seg(d, T), e = E(d); let x = RT.stop;
-  if (pl === "chaussettes") { const u = T - e.c(pl); x = 31.2 + 7.2 * u - 0.6 * u * u; }
-  else if (pl === "effet") x = 35.6 + 6 * ralenti(d, T);
+  if (pl === "chaussettes") { const u = T - e.c(pl); x = 19.6 + 7.2 * u - 0.6 * u * u; }
+  else if (pl === "effet") x = 30.4 + 6 * ralenti(d, T);
   return { M: tr(null, [x, RT.yb, RT.zb], [0, -PI / 2, 0]), nez: x, porte: pl === "monte" ? vif((T - e.ouvre) / 0.42) : 0 };
 }
 /** Vitesse du décor derrière les vitres (0 = arrêté) et distance parcourue, pour les plans dans le bus. */

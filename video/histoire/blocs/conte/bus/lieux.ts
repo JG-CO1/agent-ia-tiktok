@@ -6,7 +6,7 @@ import { memoLieu } from "../atelier/Scene";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { affiche, arbre, banc, cadre, commode, etagere, lampadaire, lit, maison, mur, pancarte, pileLivres, radiateur, repere, sol, tapis } from "../atelier/decors";
 import { CH, FEN, N, PI, RT, YR, alea, nuance, tr, type V3 } from "./communs";
-import { entier, sansDroite, sansNez, sansToit } from "./bus";
+import { entier, sansDroite, sansNez, sansPhotos, sansToit } from "./bus";
 import { texAffiche, texArret, texBoite, texHeure, texPanneau, texPhoto } from "./toile";
 
 const MURB = "#4C68B4", BOISB = "#F1E9D8", NEIGE = "#E9F0FF";
@@ -126,11 +126,11 @@ function route(): ListeO {
     for (let k = 0; k < 5; k++) bx(L, [-2.0 + k * 0.6, 0.75 + 0.2 * alea(i * 7 + k), 0.3], [0.38, 0.4 + 0.5 * alea(i + k * 3), 0.1], COUL[(i + k) % 6], "papier", undefined, M, undefined, N);
     bx(L, [0, 3.2, 0.28], [5.1, 0.72, 0.3], c, "bois", undefined, M, undefined, N); pq(L, [0, 3.2, 0.44], [4.7, 0.62], texPanneau({ lignes: [n], fond: c, encre: e, bord: c, ratio: 0.132, neuf: true }), { M, brut: 0.95 }); for (let k = 0; k < 6; k++) bx(L, [-2.13 + k * 0.85, 2.72, 0.62], [0.86, 0.06, 0.8], k % 2 ? "#F6F0E2" : c, "tissu", [0.42, 0, 0], M, undefined, N); bx(L, [0, 3.62, 0.3], [5.2, 0.16, 0.44], NEIGE, "neige", undefined, M, undefined, N);
   });
-  for (let i = 0; i < 6; i++) { lampadaire(L, [4 + i * 11, 0, -7.0], 0, 0.35, 6.4); if (i !== 3) lampadaire(L, [9.5 + i * 11, 0, 3.0], PI, 0.35, 6.4); }
+  for (let i = 0; i < 6; i++) { lampadaire(L, [4 + i * 11, 0, -7.0], 0, 0.35, 6.4); if (i !== 3 && i > 0) lampadaire(L, [9.5 + i * 11, 0, 3.0], PI, 0.35, 6.4); }
   for (const [X, g] of [[1, 1], [15, 4], [34, 7], [52, 9]] as const) arbre(L, [X, 0, -7.4], 6.2, 0, { nu: true, g, tronc: "#4A3A3A" });
   // le vrai arrêt : abri vitré, banc, panneau
   const A = RT.abri; for (const x of [-1.6, 1.6]) bx(L, [A + x, 1.55, 2.6], [0.12, 3.1, 0.12], "#2E5AA0", "metal", undefined, null, undefined, "abri"); for (const x of [-1.6, 1.6]) bx(L, [A + x, 1.55, 1.2], [0.1, 3.1, 0.1], "#2E5AA0", "metal", undefined, null, undefined, "abri"); bx(L, [A, 1.6, 2.62], [3.1, 2.4, 0.05], "#CFE0FF", "verre", undefined, null, undefined, "abri"); bx(L, [A, 3.16, 1.85], [3.7, 0.14, 1.9], "#2E5AA0", "lisse", undefined, null, undefined, "abri"); bx(L, [A, 3.32, 1.85], [3.8, 0.24, 2.0], NEIGE, "neige", undefined, null, undefined, N); bx(L, [A, 3.04, 1.85], [2.6, 0.06, 0.3], "#FFE2A8", "lum", undefined, null, 1.0, N); banc(L, repere([A, 0, 2.05], PI), 2.4, "#C98B4E");
   pancarte(L, [38.2, 0, 0.35], 0.25, [1.05, 1.4], texArret(), 3.0); bx(L, [38.2, 3.82, 0.35], [1.3, 0.18, 0.3], NEIGE, "neige", [0, 0.25, 0], null, undefined, N);
   return L;
 }
-export const fixe = memoLieu((ou) => (ou === "chambre" ? chambre() : ou === "coupe" ? coupe() : ou === "route" ? route() : ou === "busD" ? sansDroite() : ou === "busA" ? sansNez() : ou === "busT" ? sansToit() : entier()));
+export const fixe = memoLieu((ou) => (ou === "chambre" ? chambre() : ou === "coupe" ? coupe() : ou === "route" ? route() : ou === "busD" ? sansDroite() : ou === "busA" ? sansNez() : ou === "busB" ? sansPhotos() : ou === "busT" ? sansToit() : entier()));

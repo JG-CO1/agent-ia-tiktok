@@ -50,7 +50,7 @@ function seuil(): ListeO {
 const C = ["#FF9A6A", "#FFD27A", "#7AC8C0", "#F28A7A", "#C8A8E8", "#F6B8A0"], VO = ["#12908A", "#C8485A", "#3E7AB8"];
 function rue(bus: boolean): ListeO {
   const L = liste(); sol(L, 0, -12, 60, 64, "#E6D3B4", "pave"); bn(L, [0, 0.004, -20], [6.2, 0.008, 32], "#8A8E9A", "beton"); for (let i = 0; i < 8; i++) bn(L, [0, 0.012, -6 - i * 3.4], [0.16, 0.012, 1.6], "#FFF8E8", "sans"); for (const s of [-1, 1]) bn(L, [s * 3.2, 0.03, -20], [0.2, 0.06, 32], "#C8BCA6", "beton");
-  if (!bus) { for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2 === 0) bn(L, [-6.4 + i * 1.6, -0.02, -3.4 + j * 1.6], [1.56, 0.052, 1.56], "#F2B48A", "sans"); }
+  if (!bus) { for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2 === 0) bn(L, [-6.4 + i * 1.6, -0.02, -3.4 + j * 1.6], [1.56, 0.052, 1.56], "#F0B890", "pave"); }
   for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { const k = i * 2 + (s > 0 ? 1 : 0); if (s < 0 && i === 0 && !bus) continue; maison(L, repere([s * 6.4, 0, -8.2 - i * 6.8], -s * PI / 2), { l: 6.6, h: 5.0 + 1.6 * alea(k * 3 + 1), p: 6, c: C[k % 6], toit: k % 2 ? "#B8583E" : "#8A4A5A", volets: VO[k % 3], porte: ["#C8283A", "#2E6A8A", "#8A5A2A"][k % 3], k: k % 3 === 1 ? "brique" : "platre" }); }
   // le collège au bout
   { const M = repere([0, 0, -35.5]); bx(L, [0, 3.6, -3], [13, 7.2, 6], "#FFE2A8", "platre", undefined, M, undefined, "maison"); bn(L, [0, 7.4, -3], [13.6, 0.4, 6.6], "#C8583A", "pierre", undefined, M); for (let e = 0; e < 2; e++) for (let i = 0; i < 6; i++) bn(L, [-5.2 + i * 2.08, 2.2 + e * 2.7, 0.03], [1.3, 1.5, 0.08], "#6AB4D8", "lisse", undefined, M); bn(L, [0, 1.6, 0.08], [2.4, 3.2, 0.12], "#C8283A", "bois", undefined, M); enseigne(L, tr(M, [0, 6.35, 0.3]), "COLLÈGE", [6.4, 1.3], "#2E5AA8", "#FFFFFF", null, 0.2); }
@@ -65,7 +65,7 @@ function rue(bus: boolean): ListeO {
   return L;
 }
 /** place du panneau de bus */
-export const PANNEAU_BUS: V3 = [0.02, 0, -1.25];
+export const PANNEAU_BUS: V3 = [-0.26, 0, -1.25];
 
 // ------------------------------------------------------------------ Le salon de tata
 function salon(): ListeO {

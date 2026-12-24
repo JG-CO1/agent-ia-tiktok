@@ -1,0 +1,239 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cordonnerie",
+  "episode": "cordonnerie-soeur",
+  "id": "cordonnerie-soeur",
+  "titre": "CE CORDONNIER RÉPARE TES CHAUSSURES… ET APRÈS, C'EST ELLES QUI T'EMMÈNENT 👟",
+  "publication": {
+    "titre": "Ce cordonnier répare tes chaussures… et après, c'est ELLES qui t'emmènent 👟",
+    "bio": [
+      "Ma sœur m'a laissé ses vieilles chaussures. Elles marchent toutes seules.",
+      "Je croyais qu'elles allaient me montrer ses secrets. Elles se sont arrêtées devant mon école."
+    ],
+    "question": "Et toi, tes chaussures, elles te ramèneraient où ?",
+    "rappel": "Règle n°33 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#GrandeSoeur",
+      "#Chaussures",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mes chaussures marchent toutes seules. Et moi, je suis dedans.",
+      "gardee": true
+    },
+    {
+      "texte": "Mes chaussures ont tourné à gauche. Pas moi."
+    },
+    {
+      "texte": "Ces chaussures me ramènent toujours derrière le même arbre."
+    },
+    {
+      "texte": "Je porte les chaussures de ma sœur. Elles savent tout."
+    },
+    {
+      "texte": "J'ai voulu m'arrêter. Mes pieds ont dit non."
+    }
+  ],
+  "twist": "Manon (10 ans, narratrice) hérite des vieilles baskets trouées de sa grande sœur Anaïs, partie loin pour ses études. Le cordonnier les répare et prévient : des chaussures, ça se souvient, elles vont là où elles sont allées le plus. Manon jubile : elle va connaître les secrets de sa sœur, les fêtes, l'amoureux. Les chaussures passent devant le cinéma, devant l'amoureux, sans s'arrêter, et finissent derrière un arbre, en face de l'école de Manon. Par terre, l'herbe est usée : deux pieds creusés dans la terre. Au CP, Manon était toute seule à la récré ; sa sœur disait « ça va aller » et partait au collège. Elle ne partait pas : elle restait derrière l'arbre, tous les matins, jusqu'à ce que quelqu'un joue avec Manon. Au téléphone : « T'aurais regardé l'arbre. Fallait que tu regardes les autres. » Aujourd'hui, un petit de CP est tout seul dans la cour, et Manon laisse ses chaussures faire. Aucun mort, pas de mère.",
+  "cloture": "Et toi, tes chaussures, elles te ramèneraient où ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chaussures",
+    "arbre",
+    "sœur",
+    "secrets",
+    "matins",
+    "école"
+  ],
+  "mots_rouges": [
+    "trouées",
+    "seule",
+    "seul",
+    "creusés",
+    "MON"
+  ],
+  "voix_persos": {
+    "manon": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.58
+    },
+    "cordonnier": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.46,
+      "style": 0.42
+    },
+    "soeur": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Toutes seules",
+      "texte": "Mes chaussures marchent toutes seules. Et moi, je suis dedans.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Mes chaussures marchent toutes seules. Et moi, je suis dedans.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "À gauche",
+      "texte": "Elles tournent à gauche ? Je tourne à gauche. J'ai pas le choix.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Elles tournent à gauche ? Je tourne à gauche. J'ai pas le choix.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Les baskets de ma sœur",
+      "texte": "C'était celles de ma grande sœur. Elle est partie loin, pour ses études. Elle m'a laissé son vélo, et ses vieilles baskets trouées.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "C'était celles de ma grande sœur. Elle est partie loin, pour ses études. Elle m'a laissé son vélo, et ses vieilles baskets trouées.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le cordonnier",
+      "texte": "Je répare le trou. Mais attention. Des chaussures, ça se souvient. Elles vont là où elles sont allées le plus.",
+      "repliques": [
+        {
+          "qui": "cordonnier",
+          "texte": "Je répare le trou. Mais attention. Des chaussures, ça se souvient. Elles vont là où elles sont allées le plus.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Ses secrets",
+      "texte": "J'allais enfin connaître tous ses secrets ! Les fêtes. L'amoureux.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "J'allais enfin connaître tous ses secrets ! Les fêtes. L'amoureux.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Sans s'arrêter",
+      "texte": "Le cinéma ? Elles s'arrêtent pas. L'amoureux ? Elles accélèrent.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Le cinéma ? Elles s'arrêtent pas. L'amoureux ? Elles accélèrent.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "L'arbre",
+      "texte": "Et puis, elles ralentissent. Derrière un arbre. En face de… MON école.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Et puis, elles ralentissent. Derrière un arbre. En face de… MON école.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Deux pieds",
+      "texte": "Et par terre, y'avait plus d'herbe. Juste la place de deux pieds. Creusés.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Et par terre, y'avait plus d'herbe. Juste la place de deux pieds. Creusés.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le CP",
+      "texte": "Au CP, à la récré, j'étais toute seule. Ma sœur me disait : ça va aller. Et elle partait au collège.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Au CP, à la récré, j'étais toute seule. Ma sœur me disait : ça va aller. Et elle partait au collège.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Elle partait pas",
+      "texte": "Elle partait pas. Elle restait là. Tous les matins. Jusqu'à ce que quelqu'un joue avec moi.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Elle partait pas. Elle restait là. Tous les matins. Jusqu'à ce que quelqu'un joue avec moi.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Au téléphone",
+      "texte": "Je l'ai appelée. Pourquoi tu me l'as jamais dit ? T'aurais regardé l'arbre. Fallait que tu regardes les autres.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Je l'ai appelée. Pourquoi tu me l'as jamais dit ?",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "soeur",
+          "texte": "T'aurais regardé l'arbre. Fallait que tu regardes les autres.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le petit du CP",
+      "texte": "Ce matin, y'a un petit, tout seul, dans la cour. Et mes chaussures ont tourné. Je les ai laissées faire.",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Ce matin, y'a un petit, tout seul, dans la cour. Et mes chaussures ont tourné. Je les ai laissées faire.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, tes chaussures, elles te ramèneraient où ?",
+      "repliques": [
+        {
+          "qui": "manon",
+          "texte": "Et toi, tes chaussures, elles te ramèneraient où ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}
