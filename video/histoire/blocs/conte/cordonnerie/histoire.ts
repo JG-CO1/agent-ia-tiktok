@@ -88,8 +88,8 @@ export const J_PART = garde("part", (d) => trajet([[0.15, 0.35], [1.0, -0.9], [1
 /** Devant la cordonnerie : les baskets démarrent sans elle. */
 export const J_DEM = garde("dem", (d) => trajet([[-0.75, 1.6], [0.2, 1.75], [9, 2.0]], E(d).demarre, 4.0, { ry0: 0 }));
 /** Cinéma, puis l'amoureux : on ralentit devant lui… et on accélère. */
-export const J_Q1 = garde("q1", (d) => trajet([[-3.2, 0], [6.5, 0.1], [X_AM - 0.9, 0.95]], E(d).c("s6p1") - 0.75, 3.4, { arrivee: E(d).amour + 0.12 }));
-export const J_Q2 = garde("q2", (d) => trajet([[X_AM - 0.9, 0.95], [X_AM + 1.5, 1.05], [X_AM + 22, 0.9]], E(d).accel - 0.15, 5.2));
+export const J_Q1 = garde("q1", (d) => trajet([[-3.2, 0], [6.5, 0.1], [X_AM - 0.9, 1.1]], E(d).c("s6p1") - 0.75, 3.4, { arrivee: E(d).amour + 0.12 }));
+export const J_Q2 = garde("q2", (d) => trajet([[X_AM - 0.9, 1.1], [X_AM + 1.5, 1.3], [X_AM + 22, 0.9]], E(d).accel - 0.15, 5.2));
 /** Elle arrive au platane par le trottoir, sur la pointe. */
 export const J_ARBRE = garde("arbre", (d) => trajet([[-5.4, 2.7], [-1.3, 2.6], [EMP[0], EMP[2] + 0.95]], E(d).c("s7p1") - 0.7, 2.4, { ryFin: PI + 0.0, arrivee: E(d).arret }));
 /** Anaïs s'en va au collège (souvenir), puis revient sur la pointe se cacher derrière l'arbre. */

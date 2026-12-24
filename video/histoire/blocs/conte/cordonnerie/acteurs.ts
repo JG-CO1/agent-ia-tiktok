@@ -128,7 +128,7 @@ export function basketCord(d: Donnees, T: number): { M: M4; k: number } {
   const e = E(d), p = H.seg(d, T), sur = tr(null, [ENCL[0] + 0.02, H_ENCL + 0.137 * EM, ENCL[2] - 0.02], [0, 0.35, 0], EM);
   if (p === "s4p1") return { M: sur, k: 0 };
   const k = p === "s4p2" ? k01(T, e.renifle - 0.45, e.renifle - 0.05) : 1, sn = p === "s4p2" ? 0.035 * h(T, 17) * fen(T, e.renifle, e.renifle + 0.1, e.sourit - 0.3, e.sourit) : 0, bas = p === "s4p3" ? k01(T, e.c("s4p3"), e.c("s4p3") + 0.4) : 0;
-  const nez: V3 = [mel(0.0, 0.42, bas), mel(1.74, 1.6, bas) + sn, mel(0.34, 0.5, bas)]; // sous le nez, semelle en l'air ; puis présentée à Manon
+  const nez: V3 = [mel(0.0, 0.3, bas), mel(1.74, 1.6, bas) + sn, mel(0.34, 0.5, bas)]; // sous le nez, semelle en l'air ; puis présentée à Manon
   return { M: tr(null, m3([ENCL[0] + 0.02, H_ENCL + 0.11, ENCL[2] - 0.02], nez, k), [mel(0, mel(-0.45, -0.2, bas), k), mel(0.35, mel(0.25, 0.5, bas), k), PI * k], EM, "YXZ"), k };
 }
 function cordonnerie(c: Ctx): ActeurM[] {

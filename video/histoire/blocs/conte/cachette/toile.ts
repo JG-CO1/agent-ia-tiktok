@@ -21,9 +21,11 @@ function trait(c: CanvasRenderingContext2D, x: number, y: number, dx: number, dy
   const n = 26; for (let k = 0; k < 3; k++) { c.strokeStyle = `rgba(255,252,240,${0.5 + 0.2 * k})`; c.lineWidth = ep * (1 - 0.26 * k); c.lineCap = "round"; c.beginPath(); for (let i = 0; i <= n; i++) { const u = i / n, w = 2.6 * (al(g * 31 + i * 3 + k * 7) - 0.5); if (i) c.lineTo(x + dx * u + w, y + dy * u); else c.moveTo(x + w, y); } c.stroke(); }
 }
 /** Une plaque de bâtons : quatre droits, un en travers, bien rangés en lignes. Fond transparent : la brique reste visible. */
-export const texBatons = (k: number, serre = false): THREE.CanvasTexture => texture(`ca-batons|${k}|${serre}`, 1024, 1024, (c) => {
+export type Trou = readonly [i0: number, i1: number, j0: number, j1: number];
+/** `trou` : les cases laissées propres, là où quelqu'un est en train d'écrire. */
+export const texBatons = (k: number, serre = false, trou?: Trou): THREE.CanvasTexture => texture(`ca-batons|${k}|${serre}|${trou?.join() ?? ""}`, 1024, 1024, (c) => {
   c.clearRect(0, 0, 1024, 1024); const lig = serre ? 9 : 6, col = serre ? 7 : 5, H = 1024 / lig, W = 1024 / col;
-  for (let j = 0; j < lig; j++) for (let i = 0; i < col; i++) { const g = k * 997 + j * 41 + i * 7, x0 = (i + 0.5) * W + 8 * (al(g) - 0.5), y0 = (j + 0.5) * H + 8 * (al(g + 1) - 0.5), hh = H * 0.66, p = W * 0.155; for (let q = 0; q < 4; q++) trait(c, x0 + (q - 1.5) * p + 3 * (al(g + q) - 0.5), y0 - hh / 2 + 7 * (al(g + q * 3) - 0.5), 4 * (al(g + q * 5) - 0.5), hh, g + q, serre ? 9 : 12); trait(c, x0 - W * 0.36, y0 + hh * 0.3, W * 0.72, -hh * 0.6, g + 9, serre ? 9 : 12); }
+  for (let j = 0; j < lig; j++) for (let i = 0; i < col; i++) { if (trou && i >= trou[0] && i <= trou[1] && j >= trou[2] && j <= trou[3]) continue; const g = k * 997 + j * 41 + i * 7, x0 = (i + 0.5) * W + 8 * (al(g) - 0.5), y0 = (j + 0.5) * H + 8 * (al(g + 1) - 0.5), hh = H * 0.66, p = W * 0.155; for (let q = 0; q < 4; q++) trait(c, x0 + (q - 1.5) * p + 3 * (al(g + q) - 0.5), y0 - hh / 2 + 7 * (al(g + q * 3) - 0.5), 4 * (al(g + q * 5) - 0.5), hh, g + q, serre ? 9 : 12); trait(c, x0 - W * 0.36, y0 + hh * 0.3, W * 0.72, -hh * 0.6, g + 9, serre ? 9 : 12); }
 });
 /** L'ardoise du compteur. */
 export const texArdoise = (n: string): THREE.CanvasTexture => texture(`ca-ardoise|${n}`, 900, 300, (c) => { c.fillStyle = "#24303A"; c.fillRect(0, 0, 900, 300); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${0.02 + 0.03 * al(i)})`; c.fillRect(al(i * 3) * 900, al(i * 5) * 300, 160, 14); } ecrire(c, n, 450, 158, 820, 190, "#FFFBEA", undefined, MAIN); });

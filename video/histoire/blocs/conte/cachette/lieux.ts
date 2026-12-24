@@ -3,7 +3,7 @@ import { memoLieu } from "../atelier/Scene";
 import { ASSISE, B, C, S, alea, arbre, banc, bx, cable, carton, cy, etagere, fenetre, lampadaire, liste, mur, nuance, pancarte, pq, repere, sol, sp, suspension, tapis, touffes, tr, tube, type ListeO, type M4, type V3 } from "./outils";
 import { ARBRE, BOITE, FR, H_BAC, H_FR, H_TR, LAMPE, L_FR, PIANO, PI, PL, RANG, RX, STATUE, X_BORD, Z_MUR, Z_TR } from "./histoire";
 import { CARRO, CARRO2 } from "./styles";
-import { texBanderole, texBatons, texEnseigne, texFeutre, texNuages, texSigne } from "./toile";
+import { texBanderole, texBatons, texEnseigne, texFeutre, texNuages, texSigne, type Trou } from "./toile";
 
 // ------------------------------------------------------------------ Petites choses
 export function yaourt(L: ListeO, M: M4 | null, p: V3, c: string, e = 1, r?: V3): void { const Q = tr(M, p, r, e); C(L, [0, 0.14, 0], [0.28, 0.28, 0.28], "#FFFDF6", "lisse", Q); C(L, [0, 0.13, 0], [0.292, 0.14, 0.292], c, "papier", Q); C(L, [0, 0.29, 0], [0.32, 0.03, 0.32], "#DCE6F0", "metal", Q); S(L, [0.05, 0.14, 0.14], [0.1, 0.1, 0.03], "#FFFFFF", "lisse", Q); }
@@ -149,11 +149,11 @@ function salle(): ListeO {
 const Z0 = 0.02;
 // ------------------------------------------------------------------ Le mur de Gégé
 /** Pose les plaques de bâtons sur une face : `n` colonnes de 3 u, `r` rangées, à partir du sol. */
-function batons(L: ListeO, M: M4, n: number, r: number, vide?: (i: number, j: number) => boolean): void { for (let j = 0; j < r; j++) for (let i = 0; i < n; i++) if (!vide?.(i, j)) pq(L, [(i - (n - 1) / 2) * 3, 0.35 + 1.5 + j * 3, 0.012], [3, 3], texBatons((i * 5 + j * 3) % 6, j > 1), { M, alpha: true, rug: 0.95 }); }
+function batons(L: ListeO, M: M4, n: number, r: number, propre: number, trou: Trou): void { for (let j = 0; j < r; j++) for (let i = 0; i < n; i++) pq(L, [(i - (n - 1) / 2) * 3, 0.35 + 1.5 + j * 3, 0.012], [3, 3], texBatons((i * 5 + j * 3) % 6, j > 1, j === 0 && i === propre ? trou : undefined), { M, alpha: true, rug: 0.95 }); }
 export const HMUR = 13.2;
 function murG(): ListeO {
   const L = liste(); chaussee(L, null, 3, 0, 1, 11);
-  bx(L, [0, HMUR / 2, Z_MUR - 0.5], [15, HMUR, 1], "#D8744E", "brique", undefined, null, undefined, "mur"); B(L, [0, 0.16, Z_MUR + 0.06], [6.6, 0.32, 0.14], "#A8503A", "pierre"); batons(L, tr(null, [0, 0, Z_MUR]), 4, 4);
+  bx(L, [0, HMUR / 2, Z_MUR - 0.5], [15, HMUR, 1], "#D8744E", "brique", undefined, null, undefined, "mur"); B(L, [0, 0.16, Z_MUR + 0.06], [6.6, 0.32, 0.14], "#A8503A", "pierre"); batons(L, tr(null, [0, 0, Z_MUR]), 4, 4, 2, [0, 1, 1, 2]);
   // au pied du mur : douze ans de vie. Craies usées, tasses, pantoufles, plaid, pousses entre les pavés
   for (let i = 0; i < 26; i++) B(L, [-2.4 + 4.8 * alea(i * 3), 0.05, Z_MUR + 0.35 + 0.7 * alea(i * 5)], [0.09, 0.08, 0.24], ["#FFFFFF", "#FFE08A", "#FFB8C4"][i % 3], "mat", null, [0, 3 * alea(i), 0]); for (let i = 0; i < 6; i++) { C(L, [1.75 + 0.02 * i, 0.14 + i * 0.22, Z_MUR + 0.6], [0.32, 0.22, 0.32], ["#4A9ED8", "#FFC23A", "#F0607A"][i % 3], "lisse"); }
   touffes(L, -2.2, Z_MUR + 0.5, 1.6, 0.6, 14, 0, "#5EAE46"); touffes(L, 2.4, Z_MUR + 0.5, 1.0, 0.6, 9, 0, "#6ABE50", 0, 4); bac(L, [-3.6, 0, 1.2], 1.1); for (let i = 0; i < 7; i++) motif(L, -2.31 + i * 0.77, 7.0, 0.44, 1.9, "#FFF8E8");
@@ -166,7 +166,7 @@ function face(): ListeO {
 /** Le mur de profil : à gauche, la brique et ses bâtons ; derrière, la petite place où tout le monde se recache. */
 function bord(): ListeO {
   const L = liste(); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) sol(L, -4 + i * 5, 5 - j * 5, 5, 5, (i + j) % 2 ? "#D8BE98" : "#E4CCA8", "pave");
-  bx(L, [X_BORD - 0.5, HMUR / 2, 1.0], [1, HMUR, 9], "#D8744E", "brique", undefined, null, undefined, "mur"); B(L, [X_BORD + 0.05, 0.16, 1.0], [0.12, 0.32, 9], "#A8503A", "pierre"); batons(L, tr(null, [X_BORD, 0, 1.0], [0, PI / 2, 0]), 3, 5);
+  bx(L, [X_BORD - 0.5, HMUR / 2, 1.0], [1, HMUR, 9], "#D8744E", "brique", undefined, null, undefined, "mur"); B(L, [X_BORD + 0.05, 0.16, 1.0], [0.12, 0.32, 9], "#A8503A", "pierre"); batons(L, tr(null, [X_BORD, 0, 1.0], [0, PI / 2, 0]), 3, 5, 1, [2, 2, 2, 3]);
   for (let i = 0; i < 4; i++) facade(L, tr(null, [-7.4 + i * 5.7, 0, -13]), FAC[(i + 1) % 6], 7.4 + 0.5 * (i % 2), 5.6, 1); for (let i = 0; i < 2; i++) facade(L, tr(null, [7.6, 0, -8 + i * 6], [0, -PI / 2, 0]), FAC[(i + 4) % 6], 7.2, 5.8, 1);
   marelle(L, 0.95, 4.3, -0.12); arbre(L, [-3.6, 0, -8.8], 5, 0, { c: "#7AC862", g: 1 }); lampadaire(L, [2.75, 0, -2.75], -0.5, 1, 5.4); bac(L, [3.4, 0, -4.8], 1.2); banc(L, repere([1.0, 0, -8.2], 0.1), 2.4, "#C87A3E", ASSISE(0.95)); touffes(L, X_BORD + 0.4, -1.6, 0.6, 2.2, 12, 0, "#5EAE46"); fanions(L, [-8, 6.6, -11.6], [8, 6.6, -11.6], 17);
   for (let i = 0; i < 9; i++) B(L, [X_BORD + 0.35 + 0.5 * alea(i * 3), 0.05, 0.2 + 2.2 * alea(i * 5)], [0.09, 0.08, 0.24], ["#FFFFFF", "#FFE08A", "#FFB8C4"][i % 3], "mat", null, [0, 3 * alea(i), 0]); return L;
