@@ -1,0 +1,472 @@
+{
+ "titre": "Dans ma ville, on paye tout en compliments… et j'suis trop nulle 😂",
+ "duree_s": 73.98,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 166,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Beaux cheveux",
+   "debut_s": 0,
+   "fin_s": 3.48,
+   "texte": "T'as d'beaux cheveux, chef ! Le mec est chauve.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "T'as d'beaux cheveux, chef !",
+     "debut_s": 0.06,
+     "fin_s": 1.93
+    },
+    {
+     "qui": "lina",
+     "texte": "Le mec est chauve.",
+     "debut_s": 1.84,
+     "fin_s": 3.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.78,
+     "image": "le crâne-miroir : Lina s'y reflète, sourire forcé"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.78,
+     "duree_s": 1.64,
+     "image": "la mouche patine sur le crâne"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Faux billet",
+   "debut_s": 3.48,
+   "fin_s": 11.54,
+   "texte": "C'est un FAUX, ça ! Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "C'est un FAUX, ça !",
+     "debut_s": 3.48,
+     "fin_s": 5.57
+    },
+    {
+     "qui": "lina",
+     "texte": "Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
+     "debut_s": 5.66,
+     "fin_s": 11.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.42,
+     "duree_s": 2.18,
+     "image": "FAUX ! gyrophare, Dédé vexé"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.6,
+     "duree_s": 1.93,
+     "image": "Lina prend le public à témoin ; toute la file la fusille du regard"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 7.52,
+     "duree_s": 1.56,
+     "image": "un client paye : VRAI, et la baguette arrive"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 9.08,
+     "duree_s": 2.4,
+     "image": "« j'suis nulle » : le porte-compliments est vide"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Dix centimes",
+   "debut_s": 11.54,
+   "fin_s": 19.99,
+   "texte": "La baguette, c'est deux compliments. Des vrais. Euh… t'as… une belle porte ? Ça, c'est dix centimes.",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "La baguette, c'est deux compliments. Des vrais.",
+     "debut_s": 11.54,
+     "fin_s": 14.37
+    },
+    {
+     "qui": "lina",
+     "texte": "Euh… t'as… une belle porte ?",
+     "debut_s": 14.47,
+     "fin_s": 17.6
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Ça, c'est dix centimes.",
+     "debut_s": 17.82,
+     "fin_s": 19.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 11.48,
+     "duree_s": 2.94,
+     "image": "la baguette : deux compliments"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 14.41,
+     "duree_s": 3.35,
+     "image": "« t'as une belle porte ? » : la porte se dégonde"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 17.76,
+     "duree_s": 2.17,
+     "image": "dix centimes : la piécette roule, roule, roule"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Mamie Rose",
+   "debut_s": 19.99,
+   "fin_s": 30.61,
+   "texte": "Mon Dédé… quand tu ris, y'a toute la rue qui s'réchauffe. Oh ! Prenez tout ! Prenez l'FOUR, madame Rose ! Elle a jamais bossé d'sa vie. Elle est milliardaire.",
+   "repliques": [
+    {
+     "qui": "rose",
+     "texte": "Mon Dédé… quand tu ris, y'a toute la rue qui s'réchauffe.",
+     "debut_s": 19.99,
+     "fin_s": 24.31
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Oh ! Prenez tout ! Prenez l'FOUR, madame Rose !",
+     "debut_s": 24.36,
+     "fin_s": 27.27
+    },
+    {
+     "qui": "lina",
+     "texte": "Elle a jamais bossé d'sa vie. Elle est milliardaire.",
+     "debut_s": 27.28,
+     "fin_s": 30.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 19.93,
+     "duree_s": 4.37,
+     "image": "entrée de star"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 24.3,
+     "duree_s": 1.36,
+     "image": "Dédé fond : deux jets de larmes"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 25.66,
+     "duree_s": 1.56,
+     "image": "« prenez l'FOUR ! » ; elle chausse ses lunettes de soleil"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 27.22,
+     "duree_s": 3.33,
+     "image": "la limousine-caddie pleine de croissants"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Kévin",
+   "debut_s": 30.61,
+   "fin_s": 37.38,
+   "texte": "Et lui, c'est Kévin. Il critique tout. Du coup, il dort dans un carton. Il est pas ouf, l'carton.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et lui, c'est Kévin. Il critique tout. Du coup, il dort dans un carton.",
+     "debut_s": 30.61,
+     "fin_s": 35.52
+    },
+    {
+     "qui": "kevin",
+     "texte": "Il est pas ouf, l'carton.",
+     "debut_s": 35.53,
+     "fin_s": 37.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 30.55,
+     "duree_s": 2.81,
+     "image": "Kévin note tout, même les pigeons"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 33.37,
+     "duree_s": 2.1,
+     "image": "il dort dans un carton"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 35.47,
+     "duree_s": 1.85,
+     "image": "« Il est pas ouf, l'carton »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le loyer",
+   "debut_s": 37.38,
+   "fin_s": 48.13,
+   "texte": "Et moi, j'avais l'loyer à payer. J't'écoute. Vous avez… deux oreilles. Bien symétriques. T'as jusqu'à demain.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et moi, j'avais l'loyer à payer.",
+     "debut_s": 37.38,
+     "fin_s": 40.44
+    },
+    {
+     "qui": "proprio",
+     "texte": "J't'écoute.",
+     "debut_s": 40.4,
+     "fin_s": 41.6
+    },
+    {
+     "qui": "lina",
+     "texte": "Vous avez… deux oreilles.",
+     "debut_s": 41.87,
+     "fin_s": 44.48
+    },
+    {
+     "qui": "lina",
+     "texte": "Bien symétriques.",
+     "debut_s": 44.7,
+     "fin_s": 46.28
+    },
+    {
+     "qui": "proprio",
+     "texte": "T'as jusqu'à demain.",
+     "debut_s": 46.59,
+     "fin_s": 47.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 37.32,
+     "duree_s": 3.02,
+     "image": "trente compliments à trouver, et la porte s'ouvre"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 40.34,
+     "duree_s": 1.47,
+     "image": "« J't'écoute »"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 41.81,
+     "duree_s": 1.41,
+     "image": "« Vous avez… »"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 43.22,
+     "duree_s": 3.31,
+     "image": "elle vérifie une oreille, puis l'autre"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 46.53,
+     "duree_s": 1.54,
+     "image": "« T'as jusqu'à demain »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le vrai",
+   "debut_s": 48.13,
+   "fin_s": 59.93,
+   "texte": "Alors j'suis retournée voir l'boulanger. Et j'ai arrêté d'chercher. J'ai dit un truc vrai. Chef… tous les matins, j'fais un détour. Parce que vous, vous m'dites bonjour comme si j'étais quelqu'un.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Alors j'suis retournée voir l'boulanger. Et j'ai arrêté d'chercher. J'ai dit un truc vrai.",
+     "debut_s": 48.13,
+     "fin_s": 52.89
+    },
+    {
+     "qui": "lina",
+     "texte": "Chef… tous les matins, j'fais un détour. Parce que vous, vous m'dites bonjour comme si j'étais quelqu'un.",
+     "debut_s": 53.08,
+     "fin_s": 59.32
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 48.07,
+     "duree_s": 3.33,
+     "image": "retour : elle ne cherche plus"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 51.4,
+     "duree_s": 1.62,
+     "image": "Dédé relève la tête"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 53.02,
+     "duree_s": 3.04,
+     "image": "« Chef… tous les matins, j'fais un détour »"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 56.06,
+     "duree_s": 0.94,
+     "image": "« parce que vous, vous… »"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 57,
+     "duree_s": 2.88,
+     "image": "Dédé ne bouge plus : une larme, une seule"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "L'avalanche",
+   "debut_s": 59.93,
+   "fin_s": 62.62,
+   "texte": "Oh là là là…",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "Oh là là là…",
+     "debut_s": 59.93,
+     "fin_s": 61.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 59.87,
+     "duree_s": 2.69,
+     "image": "« Oh là là là… » : la machine tremble, VRAI explose, la vague déferle"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La monnaie",
+   "debut_s": 62.62,
+   "fin_s": 67.29,
+   "texte": "Attends ! Attends ! J'te rends la monnaie. T'es pas nulle, Lina.",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "Attends ! Attends ! J'te rends la monnaie.",
+     "debut_s": 62.62,
+     "fin_s": 65.23
+    },
+    {
+     "qui": "boulanger",
+     "texte": "T'es pas nulle, Lina.",
+     "debut_s": 65.47,
+     "fin_s": 66.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 62.56,
+     "duree_s": 1.41,
+     "image": "Lina surfe sur le comptoir ; Kévin trouve que ça manque de sel"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 63.97,
+     "duree_s": 1.44,
+     "image": "seule la tête de Dédé dépasse"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 65.41,
+     "duree_s": 1.81,
+     "image": "« T'es pas nulle, Lina »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Pas de poche",
+   "debut_s": 67.29,
+   "fin_s": 69.71,
+   "texte": "J'avais même pas d'poche assez grande.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "J'avais même pas d'poche assez grande.",
+     "debut_s": 67.29,
+     "fin_s": 69.38
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 67.23,
+     "duree_s": 2.43,
+     "image": "le compliment brille entre ses mains"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La question",
+   "debut_s": 69.71,
+   "fin_s": 72.95,
+   "texte": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+     "debut_s": 69.71,
+     "fin_s": 72.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 69.65,
+     "duree_s": 4.3,
+     "image": "Lina, Dédé et Mamie Rose, un croissant dans les cheveux"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?"
+}

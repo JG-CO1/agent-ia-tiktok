@@ -1,0 +1,294 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "compliments",
+  "episode": "humour-compliments",
+  "id": "humour-compliments",
+  "titre": "DANS MA VILLE, ON PAYE TOUT EN COMPLIMENTS… ET J'SUIS TROP NULLE 😂",
+  "publication": {
+    "titre": "Dans ma ville, on paye tout en compliments… et j'suis trop nulle 😂",
+    "bio": [
+      "Dans ma ville, frérot, y'a pas d'argent. La baguette, c'est deux compliments.",
+      "Sauf que j'viens de dire « beaux cheveux » à un chauve… et ça, c'est un faux billet."
+    ],
+    "question": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Compliment",
+      "#Boulangerie",
+      "#Absurde",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "« T'as d'beaux cheveux, chef ! » Le mec est chauve.",
+      "gardee": true
+    },
+    {
+      "texte": "Ici, l'loyer, ça s'paye pas. Ça s'récite."
+    },
+    {
+      "texte": "Mamie Rose a jamais bossé. Elle est milliardaire."
+    },
+    {
+      "texte": "J'ai payé ma baguette avec un mensonge. L'alarme a sonné."
+    },
+    {
+      "texte": "Kévin critique tout. Du coup, il dort dans un carton."
+    }
+  ],
+  "twist": "Une ville sans argent : tout se paye en compliments. Lina (13 ans, héroïne) est nulle : elle dit « beaux cheveux » au boulanger chauve, et c'est un faux billet, l'alarme sonne. « T'as… une belle porte. — Ça, c'est dix centimes. » Mamie Rose, elle, est milliardaire : une phrase, et le boulanger pleure et lui donne le four. Kévin critique tout, donc il dort dans un carton, et il critique le carton. Pour le loyer : « Vous avez… deux oreilles. Bien symétriques. » Alors Lina arrête de chercher et dit un truc vrai : elle fait un détour tous les matins, parce qu'il dit bonjour comme si elle était quelqu'un. Avalanche de baguettes. « Attends ! J'te rends la monnaie. T'es pas nulle, Lina. » Aucune autorité, aucun groupe visé, aucune marque.",
+  "cloture": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "compliments",
+    "cheveux",
+    "baguette",
+    "milliardaire",
+    "oreilles",
+    "monnaie",
+    "Rose",
+    "vrai",
+    "bonjour"
+  ],
+  "mots_rouges": [
+    "chauve",
+    "FAUX",
+    "nulle",
+    "centimes",
+    "carton",
+    "loyer",
+    "symétriques"
+  ],
+  "voix_persos": {
+    "lina": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.62
+    },
+    "boulanger": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.62
+    },
+    "rose": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.08,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "proprio": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "kevin": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "Beaux cheveux",
+      "texte": "T'as d'beaux cheveux, chef ! Le mec est chauve.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "T'as d'beaux cheveux, chef !",
+          "pause_avant": 0.05
+        },
+        {
+          "qui": "lina",
+          "texte": "Le mec est chauve.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Faux billet",
+      "texte": "C'est un FAUX, ça ! Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
+      "repliques": [
+        {
+          "qui": "boulanger",
+          "texte": "C'est un FAUX, ça !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "lina",
+          "texte": "Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Dix centimes",
+      "texte": "La baguette, c'est deux compliments. Des vrais. Euh… t'as… une belle porte ? Ça, c'est dix centimes.",
+      "repliques": [
+        {
+          "qui": "boulanger",
+          "texte": "La baguette, c'est deux compliments. Des vrais.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "lina",
+          "texte": "Euh… t'as… une belle porte ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "boulanger",
+          "texte": "Ça, c'est dix centimes.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Mamie Rose",
+      "texte": "Mon Dédé… quand tu ris, y'a toute la rue qui s'réchauffe. Oh ! Prenez tout ! Prenez l'FOUR, madame Rose ! Elle a jamais bossé d'sa vie. Elle est milliardaire.",
+      "repliques": [
+        {
+          "qui": "rose",
+          "texte": "Mon Dédé… quand tu ris, y'a toute la rue qui s'réchauffe.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "boulanger",
+          "texte": "Oh ! Prenez tout ! Prenez l'FOUR, madame Rose !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "lina",
+          "texte": "Elle a jamais bossé d'sa vie. Elle est milliardaire.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Kévin",
+      "texte": "Et lui, c'est Kévin. Il critique tout. Du coup, il dort dans un carton. Il est pas ouf, l'carton.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et lui, c'est Kévin. Il critique tout. Du coup, il dort dans un carton.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "kevin",
+          "texte": "Il est pas ouf, l'carton.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le loyer",
+      "texte": "Et moi, j'avais l'loyer à payer. J't'écoute. Vous avez… deux oreilles. Bien symétriques. T'as jusqu'à demain.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et moi, j'avais l'loyer à payer.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "proprio",
+          "texte": "J't'écoute.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "lina",
+          "texte": "Vous avez… deux oreilles.",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "lina",
+          "texte": "Bien symétriques.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "proprio",
+          "texte": "T'as jusqu'à demain.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le vrai",
+      "texte": "Alors j'suis retournée voir l'boulanger. Et j'ai arrêté d'chercher. J'ai dit un truc vrai. Chef… tous les matins, j'fais un détour. Parce que vous, vous m'dites bonjour comme si j'étais quelqu'un.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Alors j'suis retournée voir l'boulanger. Et j'ai arrêté d'chercher. J'ai dit un truc vrai.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "lina",
+          "texte": "Chef… tous les matins, j'fais un détour. Parce que vous, vous m'dites bonjour comme si j'étais quelqu'un.",
+          "pause_avant": 0.55
+        }
+      ]
+    },
+    {
+      "titre": "L'avalanche",
+      "texte": "Oh là là là…",
+      "repliques": [
+        {
+          "qui": "boulanger",
+          "texte": "Oh là là là…",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "La monnaie",
+      "texte": "Attends ! Attends ! J'te rends la monnaie. T'es pas nulle, Lina.",
+      "repliques": [
+        {
+          "qui": "boulanger",
+          "texte": "Attends ! Attends ! J'te rends la monnaie.",
+          "pause_avant": 1.3
+        },
+        {
+          "qui": "boulanger",
+          "texte": "T'es pas nulle, Lina.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pas de poche",
+      "texte": "J'avais même pas d'poche assez grande.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "J'avais même pas d'poche assez grande.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et toi, c'est quoi l'plus beau compliment qu'on t'a fait ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}
