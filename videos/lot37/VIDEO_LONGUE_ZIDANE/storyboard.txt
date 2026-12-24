@@ -1,0 +1,334 @@
+# Storyboard minuté — Ses 2 points faibles lui ont fait gagner 2 finales ⚽ Zinédine Zidane, sa vie racontée en blocs
+
+Récit `sportif-zidane` · mise en scène `zidane` · minutage de la VRAIE voix · durée 495.8 s · 1920×1080, 30 i/s.
+
+## Découpage par plan
+
+| # | Plan | Scène | Début (s) | Durée (s) | Narration | Mots affichés | Caméra et action | Transition |
+|---|---|---|---|---|---|---|---|---|
+| 1 | OUV-01 | 1 | 0.00 | 3.56 | Il a deux points faibles : la tête, | IL · A · DEUX · POINTS · FAIBLES · LA · TÊTE | La tête suspendue | coupe franche |
+| 2 | OUV-02 | 1 | 3.56 | 1.07 | et le pied gauche. | ET · LE · PIED · GAUCHE | Le pied gauche | coupe franche |
+| 3 | OUV-03 | 1 | 4.63 | 2.23 | C'est lui qui le dit. Bah écoute bien. | C'EST · LUI · QUI · LE · DIT · BAH · ÉCOUTE · BIEN | C'est lui qui le dit | coupe franche |
+| 4 | OUV-04 | 1 | 6.86 | 1.40 | La finale de la Coupe du monde, | LA · FINALE · DE · LA · COUPE · DU · MONDE | La finale de la Coupe du monde | coupe franche |
+| 5 | OUV-05 | 1 | 8.26 | 1.11 | il la gagne… | IL · LA · GAGNE | Il arrive | coupe franche |
+| 6 | OUV-06 | 1 | 9.38 | 0.95 | de la tête. | DE · LA · TÊTE | De la tête | coupe franche |
+| 7 | OUV-07 | 1 | 10.33 | 0.82 | Deux fois. | DEUX · FOIS | Deux fois | coupe franche |
+| 8 | OUV-G1 | 1 | 11.15 | 1.69 | Et la finale de la Ligue des champions, | ET · LA · FINALE · DE · LA · LIGUE · DES · CHAMPIONS | Sous le ballon qui tombe | coupe franche |
+| 9 | OUV-G2 | 1 | 12.84 | 0.99 | il la gagne… | IL · LA · GAGNE | La chaussure monte | coupe franche |
+| 10 | OUV-G3 | 1 | 13.83 | 1.20 | du pied gauche. | DU · PIED · GAUCHE | Du pied gauche | coupe franche |
+| 11 | OUV-08 | 1 | 15.03 | 2.06 | Ce mec, c'est Zinédine Zidane. | CE · MEC · C'EST · ZINÉDINE · ZIDANE | Ce mec, c'est Zinédine Zidane | coupe franche |
+| 12 | LUN-01 | 1 | 17.09 | 1.57 | Et tout a commencé en bas d'un | ET · TOUT · A · COMMENCÉ · EN · BAS · D'UN | Un ballon passe devant la Lune et tombe le long de l'immeuble | coupe franche |
+| 13 | LUN-02 | 1 | 18.66 | 5.11 | immeuble. | IMMEUBLE | Rebond, semelle, et tout l'immeuble au-dessus de lui | coupe franche |
+| 14 | BEB-01 | 2 | 23.77 | 3.42 | Marseille. Le 23 juin 1972, | MARSEILLE · LE · 23 · JUIN · 1972 | Marseille : le linge, puis la mer entre deux tours | coupe franche |
+| 15 | BEB-02 | 2 | 27.19 | 3.71 | un bébé arrive. Zinédine Yazid Zidane. | UN · BÉBÉ · ARRIVE · ZINÉDINE · YAZID · ZIDANE | Le bébé tape dans la pelote | coupe franche |
+| 16 | BEB-03 | 2 | 30.90 | 2.65 | Ses parents viennent d'Algérie, c'est une famille kabyle, | SES · PARENTS · VIENNENT · D'ALGÉRIE · C'EST · UNE · FAMILLE · KABYLE | La photo des montagnes, puis les parents penchés | coupe franche |
+| 17 | BEB-04 | 2 | 33.56 | 2.64 | cinq enfants, et lui, c'est le petit dernier. | CINQ · ENFANTS · ET · LUI · C'EST · LE · PETIT · DERNIER | Au-dessus du berceau : les grands apparaissent un par un | coupe franche |
+| 18 | RUE-01 | 2 | 36.19 | 1.80 | Ils habitent à La Castellane, un quartier | ILS · HABITENT · À · LA · CASTELLANE · UN · QUARTIER | La Castellane | coupe franche |
+| 19 | RUE-02 | 2 | 38.00 | 1.65 | où c'est pas facile tous les jours. | OÙ · C'EST · PAS · FACILE · TOUS · LES · JOURS | L'ascenseur est en panne : le petit prend un sac | coupe franche |
+| 20 | RUE-03 | 2 | 39.65 | 2.23 | Le foot, il l'apprend là, dans la rue. | LE · FOOT · IL · L'APPREND · LÀ · DANS · LA · RUE | La semelle sur le ballon, puis son regard | coupe franche |
+| 21 | RUE-04 | 2 | 41.87 | 2.64 | Un ballon, une dizaine de potes, et c'est parti. | UN · BALLON · UNE · DIZAINE · DE · POTES · ET · C'EST · PARTI | Le cercle vu du ciel, le ballon monte jusqu'à nous | coupe franche |
+| 22 | GES-01 | 2 | 44.51 | 2.06 | Et leur délire, c'est même pas de marquer. | ET · LEUR · DÉLIRE · C'EST · MÊME · PAS · DE · MARQUER | Le but est vide : il s'arrête sur la ligne | coupe franche |
+| 23 | GES-02 | 2 | 46.57 | 1.77 | Leur délire, c'est le geste. | LEUR · DÉLIRE · C'EST · LE · GESTE | La semelle caresse le ballon | coupe franche |
+| 24 | GES-03 | 2 | 48.35 | 1.59 | Le truc que personne fait. | LE · TRUC · QUE · PERSONNE · FAIT | Le geste, dessiné à la craie | coupe franche |
+| 25 | GES-04 | 2 | 49.94 | 2.65 | Ils le bossent dans leur coin, encore et encore. | ILS · LE · BOSSENT · DANS · LEUR · COIN · ENCORE · ET · ENCORE | Encore, et encore : huit essais, huit lumières | coupe franche |
+| 26 | GES-05 | 2 | 52.59 | 2.43 | Et ils le montrent aux autres que quand il est parfait. | ET · ILS · LE · MONTRENT · AUX · AUTRES · QUE · QUAND · IL · EST · PARFAIT | La démonstration : roulette, coup du sombrero, ballon mort | coupe franche |
+| 27 | GES-06 | 2 | 55.03 | 0.85 | Pas avant ! | PAS · AVANT ! | « Pas avant ! » | coupe franche |
+| 28 | GES-07 | 2 | 55.88 | 1.66 | Plus tard, il dira que l'essentiel | PLUS · TARD · IL · DIRA · QUE · L'ESSENTIEL | La folie des copains | coupe franche |
+| 29 | GES-08 | 2 | 57.54 | 2.14 | de ce qu'il sait faire, il l'a appris là. | DE · CE · QU'IL · SAIT · FAIRE · IL · L'A · APPRIS · LÀ | Son ombre est déjà celle d'un grand joueur | coupe franche |
+| 30 | CDC-01 | 2 | 59.69 | 2.60 | Et comme tous les gamins, ils ont leur Coupe du monde à eux. | ET · COMME · TOUS · LES · GAMINS · ILS · ONT · LEUR · COUPE · DU · MONDE · À · EUX | Une boîte de conserve, du papier alu | coupe franche |
+| 31 | CDC-02 | 2 | 62.28 | 1.44 | Une Coupe du monde inventée, | UNE · COUPE · DU · MONDE · INVENTÉE | Le tableau de la Coupe du monde des copains | coupe franche |
+| 32 | CDC-03 | 2 | 63.73 | 1.44 | avec les copains du quartier. | AVEC · LES · COPAINS · DU · QUARTIER | Le podium de cagettes | coupe franche |
+| 33 | CDC-04 | 2 | 65.17 | 1.81 | Retiens bien ça, ça va compter. | RETIENS · BIEN · ÇA · ÇA · VA · COMPTER | Retiens bien cette coupe | coupe franche |
+| 34 | STA-01 | 2 | 66.99 | 1.86 | Et puis un jour, il a quatorze ans, | ET · PUIS · UN · JOUR · IL · A · QUATORZE · ANS | Même semelle, même ballon : il a quatorze ans | coupe franche |
+| 35 | STA-02 | 2 | 68.84 | 1.57 | il est dans un stage de la fédé. | IL · EST · DANS · UN · STAGE · DE · LA · FÉDÉ | Cinq grands gaillards, et lui | coupe franche |
+| 36 | STA-03 | 2 | 70.41 | 2.06 | Et y'a un recruteur de Cannes qui regarde. | ET · Y'A · UN · RECRUTEUR · DE · CANNES · QUI · REGARDE | Derrière la barrière, un recruteur | coupe franche |
+| 37 | STA-04 | 2 | 72.47 | 1.40 | Il s'appelle Jean Varraud. | IL · S'APPELLE · JEAN · VARRAUD | Jean Varraud | coupe franche |
+| 38 | STA-05 | 2 | 73.87 | 2.06 | Il voit un gamin qui est pas le plus costaud. | IL · VOIT · UN · GAMIN · QUI · EST · PAS · LE · PLUS · COSTAUD | L'épaule du géant | coupe franche |
+| 39 | DRI-01 | 2 | 75.93 | 1.32 | Pas le plus rapide non plus. | PAS · LE · PLUS · RAPIDE · NON · PLUS | Au sprint, il arrive dernier | coupe franche |
+| 40 | DRI-02 | 2 | 77.25 | 1.48 | Et qui pense qu'à dribbler. | ET · QUI · PENSE · QU'À · DRIBBLER | Lui, il pense qu'à dribbler | coupe franche |
+| 41 | DRI-03 | 2 | 78.74 | 3.39 | Un joueur. Deux. Trois. Cinq. Six | UN · JOUEUR · DEUX · TROIS · CINQ · SIX ! | Six joueurs, un seul mouvement | coupe franche |
+| 42 | DRI-04 | 2 | 82.13 | 1.10 | ! Le recruteur dira que | LE · RECRUTEUR · DIRA · QUE | Le crayon du recruteur tombe | coupe franche |
+| 43 | DRI-05 | 2 | 83.23 | 1.77 | ses pieds parlaient avec le ballon. | SES · PIEDS · PARLAIENT · AVEC · LE · BALLON | Ses pieds parlaient avec le ballon | coupe franche |
+| 44 | SAC-01 | 2 | 85.01 | 2.10 | Et voilà. Le petit fait son sac. | ET · VOILÀ · LE · PETIT · FAIT · SON · SAC | La coupe des copains dans le sac | coupe franche |
+| 45 | SAC-02 | 2 | 87.11 | 1.96 | Direction Cannes. | DIRECTION · CANNES | Le train part | coupe franche |
+| 46 | ARR-1 | 3 | 89.07 | 2.93 | Cannes. Il a quinze ans, il est loin de chez lui, | CANNES · IL · A · QUINZE · ANS · IL · EST · LOIN · DE · CHEZ · LUI | Il arrive, valise à la main | coupe franche |
+| 47 | ARR-2 | 3 | 92.00 | 3.30 | et personne l'appelle Zizou. Là-bas, c'est Yazid. | ET · PERSONNE · L'APPELLE · ZIZOU · LÀ-BAS · C'EST · YAZID | Là-bas, c'est Yazid | coupe franche |
+| 48 | FRI-1 | 3 | 95.29 | 1.73 | Il est logé dans une famille d'accueil. | IL · EST · LOGÉ · DANS · UNE · FAMILLE · D'ACCUEIL | La chambre d'accueil | coupe franche |
+| 49 | FRI-2 | 3 | 97.03 | 2.27 | Un gentil gamin, avec une technique bien à lui | UN · GENTIL · GAMIN · AVEC · UNE · TECHNIQUE · BIEN · À · LUI | Le plat géant | coupe franche |
+| 50 | FRI-3 | 3 | 99.29 | 1.43 | pour les frites du mercredi : | POUR · LES · FRITES · DU · MERCREDI | Derrière la montagne de frites | coupe franche |
+| 51 | FRI-4 | 3 | 100.72 | 1.37 | il les mange entre deux tranches de | IL · LES · MANGE · ENTRE · DEUX · TRANCHES · DE | Une par une | coupe franche |
+| 52 | FRI-5 | 3 | 102.10 | 1.48 | pain. J'te jure. | PAIN | L'énorme bouchée | coupe franche |
+| 53 | FRI-6 | 3 | 103.58 | 2.12 | Et de tous les jeunes que cette famille a hébergés, | ET · DE · TOUS · LES · JEUNES · QUE · CETTE · FAMILLE · A · HÉBERGÉS | Tous les jeunes hébergés | coupe franche |
+| 54 | FRI-7 | 3 | 105.70 | 2.01 | c'est le seul qui a gardé contact. | C'EST · LE · SEUL · QUI · A · GARDÉ · CONTACT | Le seul qui a gardé contact | coupe franche |
+| 55 | FRI-8 | 3 | 107.71 | 1.15 | Le seul. Par | LE · SEUL · PAR | Le seul | coupe franche |
+| 56 | SUS-1 | 3 | 108.86 | 2.06 | contre, sur le terrain, y'a un souci. | CONTRE · SUR · LE · TERRAIN · Y'A · UN · SOUCI | Sur le terrain | coupe franche |
+| 57 | SUS-2 | 3 | 110.92 | 2.52 | Quand t'es trop fort, les autres te mettent des coups. | QUAND · T'ES · TROP · FORT · LES · AUTRES · TE · METTENT · DES · COUPS | Les autres te mettent des coups | coupe franche |
+| 58 | SUS-3 | 3 | 113.44 | 1.40 | Et lui, il les rend. | ET · LUI · IL · LES · REND | Et lui, il les rend | coupe franche |
+| 59 | SUS-3B | 3 | 114.84 | 1.11 | Résultat : | RÉSULTAT | Le carton | coupe franche |
+| 60 | SUS-4 | 3 | 115.95 | 0.74 | suspendu. | SUSPENDU | Suspendu (soleil) | coupe franche |
+| 61 | SUS-5 | 3 | 116.70 | 1.07 | Suspendu. | SUSPENDU | Suspendu (pluie) | coupe franche |
+| 62 | SUS-6 | 3 | 117.77 | 1.48 | Encore suspendu ! | ENCORE · SUSPENDU ! | Encore suspendu (neige) | coupe franche |
+| 63 | LAC-1 | 3 | 119.25 | 1.86 | Alors son formateur, Guy Lacombe, | ALORS · SON · FORMATEUR · GUY · LACOMBE | Guy Lacombe arrive | coupe franche |
+| 64 | LAC-2 | 3 | 121.11 | 2.87 | il le prend à part. En gros, il lui explique : | IL · LE · PREND · À · PART · EN · GROS · IL · LUI · EXPLIQUE | Deux dos et le terrain | coupe franche |
+| 65 | LAC-3 | 3 | 123.98 | 3.81 | des coups, t'en prendras toute ta carrière, c'est comme ça quand on est doué comme toi. | DES · COUPS · T'EN · PRENDRAS · TOUTE · TA · CARRIÈRE · C'EST · COMME · ÇA · QUAND · ON · EST · DOUÉ · COMME · TOI | Toute ta carrière : le banc s'allonge | coupe franche |
+| 66 | LAC-4 | 3 | 127.79 | 1.24 | Si tu te venges à chaque fois, | SI · TU · TE · VENGES · À · CHAQUE · FOIS | À chaque fois | coupe franche |
+| 67 | LAC-5 | 3 | 129.03 | 2.80 | tu vas passer ta vie sur la touche, à regarder les autres. | TU · VAS · PASSER · TA · VIE · SUR · LA · TOUCHE · À · REGARDER · LES · AUTRES | Sur la touche, à regarder les autres | coupe franche |
+| 68 | LAC-6 | 3 | 131.83 | 1.98 | Et si t'as besoin de te défouler… | ET · SI · T'AS · BESOIN · DE · TE · DÉFOULER | Si t'as besoin de te défouler | coupe franche |
+| 69 | LAC-7 | 3 | 133.81 | 2.38 | bah nettoie le vestiaire. Et tu sais quoi ? | BAH · NETTOIE · LE · VESTIAIRE · ET · TU · SAIS · QUOI ? | Bah nettoie le vestiaire | coupe franche |
+| 70 | SEA-1 | 3 | 136.19 | 1.66 | Dès le lendemain, il le fait. | DÈS · LE · LENDEMAIN · IL · LE · FAIT | Dès le lendemain | coupe franche |
+| 71 | SEA-2 | 3 | 137.85 | 2.39 | Un seau, une éponge, et il frotte. | UN · SEAU · UNE · ÉPONGE · ET · IL · FROTTE | Un seau, une éponge | coupe franche |
+| 72 | SEA-3 | 3 | 140.24 | 2.24 | Et après d'autres matchs, il recommence. | ET · APRÈS · D'AUTRES · MATCHS · IL · RECOMMENCE | Il recommence | coupe franche |
+| 73 | SEA-4 | 3 | 142.48 | 1.76 | Pendant toutes ses années à Cannes. | PENDANT · TOUTES · SES · ANNÉES · À · CANNES | Toutes ses années à Cannes | coupe franche |
+| 74 | SEA-5 | 3 | 144.24 | 2.35 | Le futur meilleur joueur du monde, frère… | LE · FUTUR · MEILLEUR · JOUEUR · DU · MONDE | Le miroir : ce qu'il deviendra | coupe franche |
+| 75 | SEA-6 | 3 | 146.59 | 1.48 | il lave le vestiaire. | IL · LAVE · LE · VESTIAIRE | Il lave le vestiaire | coupe franche |
+| 76 | DEB-1 | 3 | 148.08 | 0.95 | Et ça paye. | ET · ÇA · PAYE | Le carrelage brille, il jongle | coupe franche |
+| 77 | DEB-2 | 3 | 149.03 | 2.28 | En 1989, il a dix-sept ans, | EN · 1989 · IL · A · DIX-SEPT · ANS | 1989 : le tunnel | coupe franche |
+| 78 | DEB-3 | 3 | 151.31 | 2.42 | et il joue son premier match en première division. | ET · IL · JOUE · SON · PREMIER · MATCH · EN · PREMIÈRE · DIVISION | Premier match en première division | coupe franche |
+| 79 | DEB-4 | 3 | 153.73 | 0.87 | Contre Nantes. | CONTRE · NANTES | Contre Nantes | coupe franche |
+| 80 | NAN-1 | 3 | 154.59 | 2.19 | Et son premier but ? Deux ans plus tard. | ET · SON · PREMIER · BUT ? · DEUX · ANS · PLUS · TARD | Et son premier but ? | coupe franche |
+| 81 | NAN-2 | 3 | 156.78 | 1.36 | Contre Nantes aussi. | CONTRE · NANTES · AUSSI | Contre Nantes aussi | coupe franche |
+| 82 | NAN-3 | 3 | 158.14 | 1.84 | Les pauvres. | LES · PAUVRES | Les pauvres | coupe franche |
+| 83 | BDX-01 | 4 | 159.97 | 2.60 | 1992, il part à Bordeaux. | 1992 · IL · PART · À · BORDEAUX | Sur les toits de Bordeaux, vers lui | coupe franche |
+| 84 | BDX-02 | 4 | 162.57 | 2.19 | Et là, les gens commencent à comprendre. | ET · LÀ · LES · GENS · COMMENCENT · À · COMPRENDRE | Les gens commencent à comprendre | coupe franche |
+| 85 | BDX-03 | 4 | 164.76 | 1.07 | Les roulettes. | LES · ROULETTES | La roulette, vue du ciel | coupe franche |
+| 86 | BDX-04 | 4 | 165.83 | 1.73 | Les coups francs au millimètre. | LES · COUPS · FRANCS · AU · MILLIMÈTRE | Le coup franc, au millimètre | coupe franche |
+| 87 | BDX-06 | 4 | 167.56 | 0.99 | Les buts. | LES · BUTS | Les buts | coupe franche |
+| 88 | TAL-01 | 4 | 168.55 | 1.53 | Mais le vrai Zidane, il est pas | MAIS · LE · VRAI · ZIDANE · IL · EST · PAS | Devant les caméras : personne | coupe franche |
+| 89 | TAL-02 | 4 | 170.08 | 1.11 | devant les caméras. | DEVANT · LES · CAMÉRAS | Ils attendent toujours | coupe franche |
+| 90 | TAL-03 | 4 | 171.19 | 1.51 | Un soir, dans le vestiaire, | UN · SOIR · DANS · LE · VESTIAIRE | Un soir, dans le vestiaire | coupe franche |
+| 91 | TAL-04 | 4 | 172.70 | 2.08 | c'est le bazar, tout le monde se bouscule. | C'EST · LE · BAZAR · TOUT · LE · MONDE · SE · BOUSCULE | Tout le monde se bouscule | coupe franche |
+| 92 | TAL-05 | 4 | 174.78 | 3.26 | Et lui, en plein milieu, il jongle. Tranquille. | ET · LUI · EN · PLEIN · MILIEU · IL · JONGLE · TRANQUILLE | Et lui, en plein milieu, il jongle | coupe franche |
+| 93 | TAL-06 | 4 | 178.04 | 1.24 | Juste avec le talon. | JUSTE · AVEC · LE · TALON | Juste avec le talon | coupe franche |
+| 94 | TAL-07 | 4 | 179.27 | 1.90 | Son entraîneur, Rolland Courbis, | SON · ENTRAÎNEUR · ROLLAND · COURBIS | Rolland Courbis | coupe franche |
+| 95 | TAL-08 | 4 | 181.17 | 1.24 | dira qu'il aurait pu passer la | DIRA · QU'IL · AURAIT · PU · PASSER · LA | Passer la nuit | coupe franche |
+| 96 | TAL-09 | 4 | 182.41 | 1.32 | nuit à le regarder. | NUIT · À · LE · REGARDER | À le regarder | coupe franche |
+| 97 | BLE-01 | 4 | 183.73 | 2.31 | Et arrive 1994. | ET · ARRIVE · 1994 | Et arrive 1994 | coupe franche |
+| 98 | BLE-02 | 4 | 186.04 | 1.86 | Son tout premier match avec les Bleus. | SON · TOUT · PREMIER · MATCH · AVEC · LES · BLEUS | Son tout premier match avec les Bleus | coupe franche |
+| 99 | BLE-03 | 4 | 187.89 | 2.32 | Et en plus, c'est à Bordeaux, chez lui. | ET · EN · PLUS · C'EST · À · BORDEAUX · CHEZ · LUI | À Bordeaux, chez lui | coupe franche |
+| 100 | BLE-04 | 4 | 190.22 | 2.34 | Sauf que la République tchèque mène deux à zéro. | SAUF · QUE · LA · RÉPUBLIQUE · TCHÈQUE · MÈNE · DEUX · À · ZÉRO | Deux à zéro pour les autres | coupe franche |
+| 101 | BLE-05 | 4 | 192.55 | 1.94 | C'est chaud. Alors le sélectionneur, | C'EST · CHAUD · ALORS · LE · SÉLECTIONNEUR | C'est chaud : le sélectionneur longe la touche | coupe franche |
+| 102 | BLE-05B | 4 | 194.49 | 0.87 | Aimé Jacquet, | AIMÉ · JACQUET | Aimé Jacquet | coupe franche |
+| 103 | BLE-06 | 4 | 195.36 | 1.40 | fait rentrer le petit nouveau. | FAIT · RENTRER · LE · PETIT · NOUVEAU | Il fait rentrer le petit nouveau | coupe franche |
+| 104 | BLE-07 | 4 | 196.76 | 2.02 | Et là, le mec met deux buts. | ET · LÀ · LE · MEC · MET · DEUX · BUTS | Le mec entre sur le terrain | coupe franche |
+| 105 | BLE-08 | 4 | 198.78 | 1.09 | En deux minutes | EN · DEUX · MINUTES ! | En deux minutes | coupe franche |
+| 106 | BLE-09 | 4 | 199.86 | 1.97 | ! Deux partout ! Et devine comment. | DEUX · PARTOUT ! · ET · DEVINE · COMMENT | Deux partout. Et devine comment… | coupe franche |
+| 107 | BLE-10 | 4 | 201.83 | 0.99 | Un coup de tête… | UN · COUP · DE · TÊTE | Un coup de tête | coupe franche |
+| 108 | BLE-11 | 4 | 202.82 | 1.40 | et une frappe du pied gauche. | ET · UNE · FRAPPE · DU · PIED · GAUCHE | Une frappe du pied gauche | coupe franche |
+| 109 | BLE-12 | 4 | 204.22 | 1.73 | Ouais. Ses deux points faibles. | OUAIS · SES · DEUX · POINTS · FAIBLES | Ses deux points faibles | coupe franche |
+| 110 | BLE-13 | 4 | 205.95 | 1.07 | Et c'est pas fini. | ET · C'EST · PAS · FINI | Et c'est pas fini | coupe franche |
+| 111 | LOB-01 | 4 | 207.03 | 1.73 | Coupe d'Europe, avec Bordeaux, | COUPE · D'EUROPE · AVEC · BORDEAUX | Coupe d'Europe, avec Bordeaux | coupe franche |
+| 112 | LOB-02 | 4 | 208.76 | 1.40 | contre le Betis Séville. | CONTRE · LE · BETIS · SÉVILLE | Le Betis Séville | coupe franche |
+| 113 | LOB-03 | 4 | 210.16 | 2.90 | Il est à quarante mètres du but. Quarante mètres, gros | IL · EST · À · QUARANTE · MÈTRES · DU · BUT · QUARANTE · MÈTRES ! | À quarante mètres du but | coupe franche |
+| 114 | LOB-04 | 4 | 213.06 | 4.12 | ! Et il tente un lob. Direct. Du gauche. Et ça rentre | ET · IL · TENTE · UN · LOB · DIRECT · DU · GAUCHE · ET · ÇA · RENTRE ! | Le lob | coupe franche |
+| 115 | MIL-01 | 4 | 217.18 | 1.31 | ! Au tour d'après, ils prennent | AU · TOUR · D'APRÈS · ILS · PRENNENT | Le grand Milan | coupe franche |
+| 116 | MIL-02 | 4 | 218.49 | 1.73 | deux-zéro contre le grand Milan. | DEUX-ZÉRO · CONTRE · LE · GRAND · MILAN | Deux-zéro | coupe franche |
+| 117 | MIL-03 | 4 | 220.22 | 2.31 | Au retour ? Trois-zéro pour Bordeaux. | AU · RETOUR ? · TROIS-ZÉRO · POUR · BORDEAUX | Au retour : un, deux, trois | coupe franche |
+| 118 | MUN-01 | 4 | 222.53 | 1.48 | La finale, ils la perdent, | LA · FINALE · ILS · LA · PERDENT | La coupe passe devant lui | coupe franche |
+| 119 | MUN-02 | 4 | 224.02 | 1.28 | contre le Bayern Munich. | CONTRE · LE · BAYERN · MUNICH | Contre Munich | coupe franche |
+| 120 | MUN-03 | 4 | 225.29 | 2.02 | Mais c'est trop tard : tout le monde a vu. | MAIS · C'EST · TROP · TARD · TOUT · LE · MONDE · A · VU | Tout le monde a vu | coupe franche |
+| 121 | TUR-A | 4 | 227.32 | 1.61 | Et en 1996, | ET · EN · 1996 | Une voiture s'arrête | coupe franche |
+| 122 | TUR-B | 4 | 228.92 | 2.14 | la Juventus de Turin vient le chercher. | LA · JUVENTUS · DE · TURIN · VIENT · LE · CHERCHER | La Juventus de Turin vient le chercher | coupe franche |
+| 123 | TUR-C | 4 | 231.07 | 2.06 | Et devine qui a soufflé son nom là-bas. | ET · DEVINE · QUI · A · SOUFFLÉ · SON · NOM · LÀ-BAS | Qui a soufflé son nom là-bas ? | coupe franche |
+| 124 | TUR-D | 4 | 233.13 | 2.21 | Michel Platini. | MICHEL · PLATINI | Michel Platini | coupe franche |
+| 125 | TUR-01 | 5 | 235.34 | 2.93 | Turin. Au début, il galère de ouf. | TURIN · AU · DÉBUT · IL · GALÈRE · DE · OUF | La côte | coupe franche |
+| 126 | TUR-02 | 5 | 238.26 | 2.35 | La préparation physique est ultra dure, | LA · PRÉPARATION · PHYSIQUE · EST · ULTRA · DURE | À genoux | coupe franche |
+| 127 | TUR-03 | 5 | 240.61 | 2.06 | et tout le monde le compare à Platini. | ET · TOUT · LE · MONDE · LE · COMPARE · À · PLATINI | Comparé à Platini | coupe franche |
+| 128 | TUR-04 | 5 | 242.68 | 2.97 | Son coach, Marcello Lippi, lui dit de rester tranquille, | SON · COACH · MARCELLO · LIPPI · LUI · DIT · DE · RESTER · TRANQUILLE | Marcello Lippi | coupe franche |
+| 129 | TUR-05 | 5 | 245.65 | 1.69 | et de jouer comme il sait faire. | ET · DE · JOUER · COMME · IL · SAIT · FAIRE | Rester tranquille | coupe franche |
+| 130 | JOU-01 | 5 | 247.34 | 1.07 | Alors il joue. | ALORS · IL · JOUE | Trois touches | coupe franche |
+| 131 | JOU-02 | 5 | 248.41 | 1.57 | Deux fois champion d'Italie. | DEUX · FOIS · CHAMPION · D'ITALIE | Deux fois champion d'Italie | coupe franche |
+| 132 | NUI-01 | 5 | 249.97 | 2.31 | Et des fois, le soir, vers onze heures, | ET · DES · FOIS · LE · SOIR · VERS · ONZE · HEURES | Vers onze heures | coupe franche |
+| 133 | NUI-02 | 5 | 252.28 | 2.93 | le coach sort du restaurant… et il tombe sur qui ? | LE · COACH · SORT · DU · RESTAURANT · ET · IL · TOMBE · SUR · QUI ? | Le coach sort du restaurant | coupe franche |
+| 134 | NUI-03 | 5 | 255.21 | 1.03 | Sur Zidane. | SUR · ZIDANE | Sur Zidane | coupe franche |
+| 135 | NUI-04 | 5 | 256.24 | 3.56 | En train de taper le ballon avec des potes, dans un quartier. Pourquoi | EN · TRAIN · DE · TAPER · LE · BALLON · AVEC · DES · POTES · DANS · UN · QUARTIER · POURQUOI ? | Avec des potes | coupe franche |
+| 136 | NUI-05 | 5 | 259.80 | 2.30 | ? Parce que ça lui fait plaisir. C'est tout. | PARCE · QUE · ÇA · LUI · FAIT · PLAISIR · C'EST · TOUT | Ça lui fait plaisir | coupe franche |
+| 137 | ETE-01 | 5 | 262.10 | 3.63 | Et puis arrive l'été 98. La Coupe du monde est en France, | ET · PUIS · ARRIVE · L'ÉTÉ · 98 · LA · COUPE · DU · MONDE · EST · EN · FRANCE | La France à la télé | coupe franche |
+| 138 | ETE-02 | 5 | 265.73 | 2.06 | et le numéro dix, c'est lui. | ET · LE · NUMÉRO · DIX · C'EST · LUI | Le numéro dix | coupe franche |
+| 139 | ETE-03 | 5 | 267.79 | 2.19 | Au premier tour, il prend un carton rouge. | AU · PREMIER · TOUR · IL · PREND · UN · CARTON · ROUGE | Carton rouge | coupe franche |
+| 140 | ETE-04 | 5 | 269.97 | 0.95 | Mais il revient. | MAIS · IL · REVIENT | Il revient | coupe franche |
+| 141 | FIN-01 | 5 | 270.92 | 3.13 | Et le 12 juillet, c'est la finale. Stade de France. | ET · LE · 12 · JUILLET · C'EST · LA · FINALE · STADE · DE · FRANCE | La finale | coupe franche |
+| 142 | FIN-02 | 5 | 274.06 | 1.53 | Quatre-vingt mille personnes. | QUATRE-VINGT · MILLE · PERSONNES | Quatre-vingt mille | coupe franche |
+| 143 | FIN-03 | 5 | 275.58 | 3.00 | En face, le Brésil, champion du monde en titre. | EN · FACE · LE · BRÉSIL · CHAMPION · DU · MONDE · EN · TITRE | Le Brésil | coupe franche |
+| 144 | B1-01 | 5 | 278.58 | 1.21 | Vingt-septième minute. | VINGT-SEPTIÈME · MINUTE | Vingt-septième minute | coupe franche |
+| 145 | B1-02 | 5 | 279.79 | 0.78 | Corner. | CORNER | Corner | coupe franche |
+| 146 | B1-03 | 5 | 280.57 | 1.03 | Le ballon arrive, | LE · BALLON · ARRIVE | Le ballon arrive | coupe franche |
+| 147 | B1-04 | 5 | 281.60 | 1.86 | Zidane monte plus haut que tout le monde… | ZIDANE · MONTE · PLUS · HAUT · QUE · TOUT · LE · MONDE | Plus haut que tout le monde | coupe franche |
+| 148 | B1-05 | 5 | 283.46 | 1.07 | de la tête… | DE · LA · TÊTE | De la tête | coupe franche |
+| 149 | B1-06 | 5 | 284.53 | 1.86 | but ! Juste avant la mi-temps. | BUT ! · JUSTE · AVANT · LA · MI-TEMPS | But | coupe franche |
+| 150 | B2-01 | 5 | 286.39 | 1.03 | Encore un corner. | ENCORE · UN · CORNER | Encore un corner | coupe franche |
+| 151 | B2-02 | 5 | 287.42 | 2.71 | Il monte encore… de la tête… but ! | IL · MONTE · ENCORE · DE · LA · TÊTE · BUT ! | Il monte encore | coupe franche |
+| 152 | TRU-01 | 5 | 290.13 | 1.76 | Et ce soir-là, il le dit | ET · CE · SOIR-LÀ · IL · LE · DIT | Ce soir-là, il le dit | coupe franche |
+| 153 | TRU-02 | 5 | 291.89 | 2.13 | : la tête, ça a jamais été son truc. | LA · TÊTE · ÇA · A · JAMAIS · ÉTÉ · SON · TRUC | La tête | coupe franche |
+| 154 | TRU-03 | 5 | 294.02 | 2.54 | Mais là, il l'a réussie. Deux fois. | MAIS · LÀ · IL · L'A · RÉUSSIE · DEUX · FOIS | Là, il l'a réussie | coupe franche |
+| 155 | CHA-01 | 5 | 296.56 | 1.95 | À la fin, Petit met le troisième. | À · LA · FIN · PETIT · MET · LE · TROISIÈME | Petit met le troisième | coupe franche |
+| 156 | CHA-02 | 5 | 298.51 | 0.95 | Trois à zéro. | TROIS · À · ZÉRO | Trois à zéro | coupe franche |
+| 157 | CHA-03 | 5 | 299.46 | 1.88 | La France est championne du monde ! | LA · FRANCE · EST · CHAMPIONNE · DU · MONDE ! | Championne du monde | coupe franche |
+| 158 | CHA-04 | 5 | 301.34 | 1.54 | Pour la première fois ! | POUR · LA · PREMIÈRE · FOIS ! | Pour la première fois | coupe franche |
+| 159 | CHA-05 | 5 | 302.88 | 2.52 | Presque vingt-trois millions de gens devant la télé. | PRESQUE · VINGT-TROIS · MILLIONS · DE · GENS · DEVANT · LA · TÉLÉ | Vingt-trois millions | coupe franche |
+| 160 | COP-01 | 5 | 305.40 | 2.41 | Et lui, tout en haut, à quoi il pense | ET · LUI · TOUT · EN · HAUT · À · QUOI · IL · PENSE ? | Tout en haut | coupe franche |
+| 161 | COP-02 | 5 | 307.80 | 1.22 | ? Aux copains du quartier. | AUX · COPAINS · DU · QUARTIER | La Coupe des copains | coupe franche |
+| 162 | COP-03 | 5 | 309.03 | 1.48 | À leur Coupe du monde à eux. | À · LEUR · COUPE · DU · MONDE · À · EUX | À leur Coupe du monde | coupe franche |
+| 163 | COP-04 | 5 | 310.51 | 2.76 | Il dit que, quelque part, il les représente. | IL · DIT · QUE · QUELQUE · PART · IL · LES · REPRÉSENTE | Il les représente | coupe franche |
+| 164 | OR-01 | 5 | 313.27 | 2.10 | Cette année-là, il gagne le Ballon d'or. | CETTE · ANNÉE-LÀ · IL · GAGNE · LE · BALLON · D'OR | Le Ballon d'or | coupe franche |
+| 165 | OR-02 | 5 | 315.38 | 3.09 | Et en 2000, rebelote. La France bat l'Italie. | ET · EN · 2000 · REBELOTE · LA · FRANCE · BAT · L'ITALIE | 2000, rebelote | coupe franche |
+| 166 | OR-03 | 5 | 318.47 | 2.12 | Championne d'Europe. | CHAMPIONNE · D'EUROPE | Championne d'Europe | coupe franche |
+| 167 | PER-01 | 6 | 320.59 | 2.06 | Mais y'a une coupe qui veut pas de lui. | MAIS · Y'A · UNE · COUPE · QUI · VEUT · PAS · DE · LUI | Une coupe qui veut pas de lui | coupe franche |
+| 168 | PER-02 | 6 | 322.66 | 1.32 | La Ligue des champions. | LA · LIGUE · DES · CHAMPIONS | La Ligue des champions | coupe franche |
+| 169 | PER-03 | 6 | 323.97 | 2.80 | 1997, il perd la finale. | 1997 · IL · PERD · LA · FINALE | 1997 | coupe franche |
+| 170 | PER-04 | 6 | 326.78 | 2.97 | 1998, il perd la finale. | 1998 · IL · PERD · LA · FINALE | 1998 | coupe franche |
+| 171 | PER-05 | 6 | 329.75 | 1.35 | Deux fois de suite ! | DEUX · FOIS · DE · SUITE ! | Deux fois de suite | coupe franche |
+| 172 | MAD-01 | 6 | 331.10 | 1.54 | Alors en 2001, il signe au | ALORS · EN · 2001 · IL · SIGNE · AU | Il signe | coupe franche |
+| 173 | MAD-02 | 6 | 332.63 | 0.99 | Real Madrid. | REAL · MADRID | Le numéro cinq | coupe franche |
+| 174 | MAD-03 | 6 | 333.62 | 4.12 | Et le prix, c'est du délire : c'est le transfert le plus cher du monde. | ET · LE · PRIX · C'EST · DU · DÉLIRE · C'EST · LE · TRANSFERT · LE · PLUS · CHER · DU · MONDE | Le prix : la pile qui monte | coupe franche |
+| 175 | MAD-04 | 6 | 337.75 | 1.53 | Lui, le jour où il arrive, | LUI · LE · JOUR · OÙ · IL · ARRIVE | Le jour où il arrive | coupe franche |
+| 176 | MAD-05 | 6 | 339.27 | 1.44 | il dit un truc tout simple. | IL · DIT · UN · TRUC · TOUT · SIMPLE | Un truc tout simple | coupe franche |
+| 177 | MAD-06 | 6 | 340.72 | 2.31 | La Ligue des champions, il veut la gagner. | LA · LIGUE · DES · CHAMPIONS · IL · VEUT · LA · GAGNER | La vitrine aux coupes | coupe franche |
+| 178 | MAD-07 | 6 | 343.03 | 1.81 | Et il veut la gagner ici. | ET · IL · VEUT · LA · GAGNER · ICI | Ici | coupe franche |
+| 179 | GLA-01 | 6 | 344.84 | 2.89 | 15 mai 2002. Glasgow, en Écosse. | 15 · MAI · 2002 · GLASGOW · EN · ÉCOSSE | 15 mai 2002, Glasgow | coupe franche |
+| 180 | GLA-02 | 6 | 347.73 | 0.82 | On y est. | ON · Y · EST | On y est | coupe franche |
+| 181 | GLA-03 | 6 | 348.55 | 1.07 | La finale. | LA · FINALE | La finale | coupe franche |
+| 182 | GLA-04 | 6 | 349.62 | 2.23 | Real Madrid contre Leverkusen. | REAL · MADRID · CONTRE · LEVERKUSEN | Blancs contre rouges | coupe franche |
+| 183 | GLA-05 | 6 | 351.85 | 0.82 | Un partout. | UN · PARTOUT | Un partout | coupe franche |
+| 184 | GLA-06 | 6 | 352.68 | 2.10 | Et on arrive à la fin de la première mi-temps. | ET · ON · ARRIVE · À · LA · FIN · DE · LA · PREMIÈRE · MI-TEMPS | La montre de l'arbitre | coupe franche |
+| 185 | GLA-07 | 6 | 354.78 | 1.69 | Sur la gauche, Roberto Carlos | SUR · LA · GAUCHE · ROBERTO · CARLOS | Sur la gauche, Roberto Carlos | coupe franche |
+| 186 | CLO-01 | 6 | 356.47 | 1.65 | balance un ballon trop bizarre. | BALANCE · UN · BALLON · TROP · BIZARRE | Un ballon trop bizarre | coupe franche |
+| 187 | CLO-02 | 6 | 358.12 | 0.99 | Une cloche. | UNE · CLOCHE | Une cloche | coupe franche |
+| 188 | CLO-03 | 6 | 359.11 | 0.99 | Et elle monte. | ET · ELLE · MONTE | Et elle monte | coupe franche |
+| 189 | CLO-04 | 6 | 360.10 | 0.99 | Et elle monte. | ET · ELLE · MONTE | Et elle monte | coupe franche |
+| 190 | CLO-05 | 6 | 361.09 | 1.11 | Et elle monte… | ET · ELLE · MONTE | Devant la lune | coupe franche |
+| 191 | CLO-06 | 6 | 362.20 | 1.61 | Et en dessous, y'a Zidane. | ET · EN · DESSOUS · Y'A · ZIDANE | En dessous, Zidane | coupe franche |
+| 192 | CLO-07 | 6 | 363.81 | 1.15 | Il la regarde. | IL · LA · REGARDE | Il la regarde | coupe franche |
+| 193 | CLO-08 | 6 | 364.96 | 0.74 | Il attend. | IL · ATTEND | Il attend | coupe franche |
+| 194 | VOL-01 | 6 | 365.71 | 0.99 | Et elle tombe pile | ET · ELLE · TOMBE · PILE | Et elle tombe | coupe franche |
+| 195 | VOL-02 | 6 | 366.70 | 1.07 | sur son pied gauche. | SUR · SON · PIED · GAUCHE | Sur son pied gauche | coupe franche |
+| 196 | VOL-03 | 6 | 367.77 | 0.99 | Le mauvais. | LE · MAUVAIS | Le mauvais | coupe franche |
+| 197 | VOL-04 | 6 | 368.76 | 0.78 | Volée… | VOLÉE | Volée | coupe franche |
+| 198 | VOL-05 | 6 | 369.54 | 1.44 | en pleine lucarne ! | EN · PLEINE · LUCARNE ! | En pleine lucarne | coupe franche |
+| 199 | VOL-06 | 6 | 370.99 | 1.07 | Oh là là. | OH · LÀ · LÀ | Oh là là : trois visages | coupe franche |
+| 200 | VOL-09 | 6 | 372.06 | 0.82 | Deux à un. | DEUX · À · UN | Deux à un | coupe franche |
+| 201 | CAS-01 | 6 | 372.88 | 1.57 | À la fin, les Allemands poussent, | À · LA · FIN · LES · ALLEMANDS · POUSSENT | Les Allemands poussent | coupe franche |
+| 202 | CAS-02 | 6 | 374.45 | 0.74 | mais Casillas, | MAIS · CASILLAS | Mais Casillas | coupe franche |
+| 203 | CAS-03 | 6 | 375.19 | 1.73 | le gardien, il arrête tout. | LE · GARDIEN · IL · ARRÊTE · TOUT | Le gardien, il arrête tout | coupe franche |
+| 204 | CAS-05 | 6 | 376.92 | 0.99 | C'est fini ! | C'EST · FINI ! | C'est fini | coupe franche |
+| 205 | GLA-08 | 6 | 377.91 | 1.40 | La coupe qui voulait pas de lui, | LA · COUPE · QUI · VOULAIT · PAS · DE · LUI | La vitre a disparu | coupe franche |
+| 206 | GLA-09 | 6 | 379.32 | 2.60 | il la tient dans ses mains. Et des années plus tard, | IL · LA · TIENT · DANS · SES · MAINS · ET · DES · ANNÉES · PLUS · TARD | Dans ses mains | coupe franche |
+| 207 | BEA-01 | 6 | 381.91 | 2.19 | en 2020, le magazine France Football | EN · 2020 · LE · MAGAZINE · FRANCE · FOOTBALL | En 2020, le magazine | coupe franche |
+| 208 | BEA-02 | 6 | 384.10 | 3.05 | choisit le plus beau but de l'histoire de la Ligue des champions. | CHOISIT · LE · PLUS · BEAU · BUT · DE · L'HISTOIRE · DE · LA · LIGUE · DES · CHAMPIONS | Le plus beau but | coupe franche |
+| 209 | BEA-03 | 6 | 387.15 | 1.32 | C'est lequel, à ton avis ? | C'EST · LEQUEL · À · TON · AVIS ? | C'est lequel, à ton avis ? | coupe franche |
+| 210 | BEA-04 | 6 | 388.47 | 0.91 | C'est celui-là. | C'EST · CELUI-LÀ | C'est celui-là | coupe franche |
+| 211 | BEA-05 | 6 | 389.38 | 1.44 | Le pied gauche, frère. | LE · PIED · GAUCHE | Le pied gauche, frère | coupe franche |
+| 212 | BEA-06 | 6 | 390.82 | 1.28 | Le pied gauche. | LE · PIED · GAUCHE | Le pied gauche | coupe franche |
+| 213 | MEI-01 | 6 | 392.10 | 1.32 | Et en 2003, il est | ET · EN · 2003 · IL · EST | Et en 2003 | coupe franche |
+| 214 | MEI-02 | 6 | 393.42 | 1.65 | élu meilleur joueur du monde. | ÉLU · MEILLEUR · JOUEUR · DU · MONDE | Meilleur joueur du monde | coupe franche |
+| 215 | MEI-03 | 6 | 395.07 | 3.20 | Pour la troisième fois. | POUR · LA · TROISIÈME · FOIS | Pour la troisième fois | coupe franche |
+| 216 | ADI-01 | 7 | 398.26 | 3.34 | 2006. Cette fois, c'est sa dernière année. | 2006 · CETTE · FOIS · C'EST · SA · DERNIÈRE · ANNÉE | Dernière saison : il entre, tout le stade est en blanc | coupe franche |
+| 217 | ADI-02 | 7 | 401.60 | 1.77 | Et à Madrid, pour ses adieux, | ET · À · MADRID · POUR · SES · ADIEUX | La main sur le cœur | coupe franche |
+| 218 | ADI-03 | 7 | 403.38 | 2.35 | quatre-vingt mille personnes viennent avec son maillot. | QUATRE-VINGT · MILLE · PERSONNES · VIENNENT · AVEC · SON · MAILLOT | Quatre-vingt mille numéros 5, vus de dos | coupe franche |
+| 219 | ADI-04 | 7 | 405.73 | 2.56 | Et un message : merci pour ta magie. | ET · UN · MESSAGE · MERCI · POUR · TA · MAGIE | Le message des tribunes : un cœur et un 5 | coupe franche |
+| 220 | ADI-05 | 7 | 408.28 | 1.94 | Et ce soir-là, il marque. | ET · CE · SOIR-LÀ · IL · MARQUE | Le centre arrive, il s'élance | coupe franche |
+| 221 | ADI-06 | 7 | 410.22 | 0.91 | De la tête. | DE · LA · TÊTE | De la tête | coupe franche |
+| 222 | ADI-07 | 7 | 411.13 | 0.95 | Évidemment. | ÉVIDEMMENT | « Évidemment » | coupe franche |
+| 223 | PEN-01 | 7 | 412.08 | 2.93 | L'été, la France va jusqu'en finale de la Coupe du monde. | L'ÉTÉ · LA · FRANCE · VA · JUSQU'EN · FINALE · DE · LA · COUPE · DU · MONDE | Du toit du stade jusqu'au point de penalty | coupe franche |
+| 224 | PEN-02 | 7 | 415.01 | 1.81 | Il marque un penalty tout doux, | IL · MARQUE · UN · PENALTY · TOUT · DOUX | Ras du gazon : trois pas, un tout petit coup | coupe franche |
+| 225 | PEN-03 | 7 | 416.82 | 1.07 | une petite louche. | UNE · PETITE · LOUCHE | La louche, la barre, derrière la ligne | coupe franche |
+| 226 | ROU-01 | 7 | 417.89 | 2.02 | Et puis il répond à une provocation, | ET · PUIS · IL · RÉPOND · À · UNE · PROVOCATION | Il s'arrête, seul, sous le ciel noir | coupe franche |
+| 227 | ROU-02 | 7 | 419.91 | 1.11 | et c'est carton rouge. | ET · C'EST · CARTON · ROUGE | Un carton rouge sur le ciel noir | coupe franche |
+| 228 | ROU-03 | 7 | 421.03 | 1.76 | La France perd aux tirs au but. | LA · FRANCE · PERD · AUX · TIRS · AU · BUT | Ses coéquipiers baissent la tête | coupe franche |
+| 229 | ROU-04 | 7 | 422.79 | 1.29 | C'est son dernier match. | C'EST · SON · DERNIER · MATCH | Le couloir, de dos, les chaussures à la main | coupe franche |
+| 230 | ROU-05 | 7 | 424.08 | 0.91 | C'est dur. | C'EST · DUR | Les chaussures par terre, la porte se ferme | coupe franche |
+| 231 | COU-01 | 7 | 424.99 | 1.94 | Mais l'histoire, elle s'arrête pas là. | MAIS · L'HISTOIRE · ELLE · S'ARRÊTE · PAS · LÀ | La porte se rouvre : il reprend les chaussures | coupe franche |
+| 232 | COU-02 | 7 | 426.92 | 1.94 | Parce qu'il pourrait rester tranquille chez lui. | PARCE · QU'IL · POURRAIT · RESTER · TRANQUILLE · CHEZ · LUI | Tranquille chez lui, le pied qui s'ennuie | coupe franche |
+| 233 | COU-03 | 7 | 428.86 | 0.82 | Bah non. Il | BAH · NON · IL | Bah non | coupe franche |
+| 234 | COU-04 | 7 | 429.69 | 2.03 | retourne en cours. Pour de vrai | RETOURNE · EN · COURS · POUR · DE · VRAI ! | La table est beaucoup trop petite | coupe franche |
+| 235 | COU-05 | 7 | 431.72 | 1.55 | ! Il apprend le métier d'entraîneur, | IL · APPREND · LE · MÉTIER · D'ENTRAÎNEUR | Main ouverte : moi, moi, moi | coupe franche |
+| 236 | COU-06 | 7 | 433.27 | 1.36 | il passe ses diplômes. | IL · PASSE · SES · DIPLÔMES | Trois diplômes, trois coups de tampon | coupe franche |
+| 237 | LAC-01 | 7 | 434.63 | 2.23 | Et devine qui il retrouve à la formation. | ET · DEVINE · QUI · IL · RETROUVE · À · LA · FORMATION | La porte s'ouvre dans son dos | coupe franche |
+| 238 | LAC-02 | 7 | 436.86 | 0.87 | Guy Lacombe. | GUY · LACOMBE | Guy Lacombe, cheveux blancs | coupe franche |
+| 239 | LAC-03 | 7 | 437.73 | 2.10 | Le monsieur du seau et de l'éponge ! | LE · MONSIEUR · DU · SEAU · ET · DE · L'ÉPONGE ! | Le seau, puis l'éponge, sur le bureau | coupe franche |
+| 240 | LAC-04 | 7 | 439.83 | 1.53 | Presque trente ans après. | PRESQUE · TRENTE · ANS · APRÈS | Trente ans après, les deux sourires | coupe franche |
+| 241 | ZER-01 | 7 | 441.36 | 1.39 | Et il repart de zéro. | ET · IL · REPART · DE · ZÉRO | Il pose les plots | coupe franche |
+| 242 | ZER-02 | 7 | 442.75 | 1.04 | D'abord adjoint. | D'ABORD · ADJOINT | Adjoint : c'est lui qui porte les ballons | coupe franche |
+| 243 | ZER-03 | 7 | 443.79 | 2.03 | Après, entraîneur de l'équipe réserve. | APRÈS · ENTRAÎNEUR · DE · L'ÉQUIPE · RÉSERVE | La réserve, sous la pluie, douze spectateurs | coupe franche |
+| 244 | REA-01 | 7 | 445.82 | 1.68 | Et en janvier 2016, on lui | ET · EN · JANVIER · 2016 · ON · LUI | L'immense tunnel de Madrid | coupe franche |
+| 245 | REA-02 | 7 | 447.50 | 1.79 | donne le grand Real Madrid. | DONNE · LE · GRAND · REAL · MADRID | Il débouche dans la lumière | coupe franche |
+| 246 | REA-03 | 7 | 449.29 | 2.53 | Cinq mois plus tard, il gagne la Ligue des champions. | CINQ · MOIS · PLUS · TARD · IL · GAGNE · LA · LIGUE · DES · CHAMPIONS | Une coupe tombe du ciel | coupe franche |
+| 247 | REA-04 | 7 | 451.82 | 1.83 | L'année d'après, il la regagne. | L'ANNÉE · D'APRÈS · IL · LA · REGAGNE | La deuxième, l'année d'après | coupe franche |
+| 248 | REA-05 | 7 | 453.65 | 2.52 | Et l'année d'après… il la regagne encore ! | ET · L'ANNÉE · D'APRÈS · IL · LA · REGAGNE · ENCORE ! | La troisième, plein les bras | coupe franche |
+| 249 | REA-06 | 7 | 456.16 | 1.03 | Trois d'affilée. | TROIS · D'AFFILÉE | Trois d'affilée | coupe franche |
+| 250 | REA-07 | 7 | 457.19 | 2.06 | Aucun entraîneur avait fait ça avant lui. | AUCUN · ENTRAÎNEUR · AVAIT · FAIT · ÇA · AVANT · LUI | Plus assez de mains : il reste le pied gauche | coupe franche |
+| 251 | SEL-01 | 7 | 459.25 | 2.06 | Et le 28 juillet 2026, | ET · LE · 28 · JUILLET · 2026 | 28 juillet 2026 : la salle, les flashs | coupe franche |
+| 252 | SEL-02 | 7 | 461.32 | 1.15 | la nouvelle tombe. | LA · NOUVELLE · TOMBE | La nouvelle tombe | coupe franche |
+| 253 | SEL-03 | 7 | 462.47 | 1.44 | Zinédine Zidane devient le | ZINÉDINE · ZIDANE · DEVIENT · LE | Derrière le pupitre bleu | coupe franche |
+| 254 | SEL-04 | 7 | 463.91 | 1.86 | sélectionneur de l'équipe de France. | SÉLECTIONNEUR · DE · L'ÉQUIPE · DE · FRANCE | Il lève le maillot bleu, les flashs explosent | coupe franche |
+| 255 | SEL-05 | 7 | 465.77 | 2.85 | Il avait dit non à d'autres clubs, juste pour ça. | IL · AVAIT · DIT · NON · À · D'AUTRES · CLUBS · JUSTE · POUR · ÇA | Non merci, non merci : il garde la bleue | coupe franche |
+| 256 | SEL-06 | 7 | 468.61 | 2.80 | Et ce jour-là, il parle d'un rêve qui se réalise. | ET · CE · JOUR-LÀ · IL · PARLE · D'UN · RÊVE · QUI · SE · RÉALISE | L'aube, le stade vide, il s'assoit | coupe franche |
+| 257 | GAM-01 | 7 | 471.42 | 1.61 | Tu te souviens du gamin qui s'inventait sa | TU · TE · SOUVIENS · DU · GAMIN · QUI · S'INVENTAIT · SA | La coupe en papier d'alu, posée à côté de lui | coupe franche |
+| 258 | GAM-02 | 7 | 473.03 | 2.13 | Coupe du monde, avec les copains du quartier ? | COUPE · DU · MONDE · AVEC · LES · COPAINS · DU · QUARTIER ? | Au bout du banc, un petit balance ses jambes | coupe franche |
+| 259 | GAM-03 | 7 | 475.16 | 2.74 | Bah maintenant, les Bleus, c'est lui qui les choisit. | BAH · MAINTENANT · LES · BLEUS · C'EST · LUI · QUI · LES · CHOISIT | Les copains entrent, et leurs maillots deviennent bleus | coupe franche |
+| 260 | QUE-01 | 7 | 477.89 | 2.97 | Et ses deux points faibles, ils lui ont fait gagner deux finales. | ET · SES · DEUX · POINTS · FAIBLES · ILS · LUI · ONT · FAIT · GAGNER · DEUX · FINALES | Le pied gauche de l'un, la tête de l'autre | coupe franche |
+| 261 | QUE-02 | 7 | 480.86 | 14.91 | Alors dis-moi : toi, c'est quoi, ton point faible ? | ALORS · DIS-MOI · TOI · C'EST · QUOI · TON · POINT · FAIBLE ? | « Et toi ? » : le ballon roule vers nous, puis le silence | fin : question finale à l'écran |
+
+## Détail par scène
+
+### Scène 1 — Ouverture (0.00 → 23.83 s, 23.8 s)
+
+- **Narration** : Il a deux points faibles : la tête, et le pied gauche. C'est lui qui le dit. Bah écoute bien. La finale de la Coupe du monde, il la gagne… de la tête. Deux fois. Et la finale de la Ligue des champions, il la gagne… du pied gauche. Ce mec, c'est Zinédine Zidane. Et tout a commencé en bas d'un immeuble.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : OUV-01, OUV-02, OUV-03, OUV-04, OUV-05, OUV-06, OUV-07, OUV-G1, OUV-G2, OUV-G3, OUV-08, LUN-01, LUN-02
+
+### Scène 2 — Chapitre 1 : La Coupe du monde d'en bas (23.83 → 89.13 s, 65.3 s)
+
+- **Narration** : Marseille. Le 23 juin 1972, un bébé arrive. Zinédine Yazid Zidane. Ses parents viennent d'Algérie, c'est une famille kabyle, cinq enfants, et lui, c'est le petit dernier. Ils habitent à La Castellane, un quartier où c'est pas facile tous les jours. Le foot, il l'apprend là, dans la rue. Un ballon, une dizaine de potes, et c'est parti. Et leur délire, c'est même pas de marquer. Leur délire, c'est le geste. Le truc que personne fait. Ils le bossent dans leur coin, encore et encore. Et ils le montrent aux autres que quand il est parfait. Pas avant ! Plus tard, il dira que l'essentiel de ce qu'il sait faire, il l'a appris là. Et comme tous les gamins, ils ont leur Coupe du monde à eux. Une Coupe du monde inventée, avec les copains du quartier. Retiens bien ça, ça va compter. Et puis un jour, il a quatorze ans, il est dans un stage de la fédé. Et y'a un recruteur de Cannes qui regarde. Il s'appelle Jean Varraud. Il voit un gamin qui est pas le plus costaud. Pas le plus rapide non plus. Et qui pense qu'à dribbler. Un joueur. Deux. Trois. Cinq. Six ! Le recruteur dira que ses pieds parlaient avec le ballon. Et voilà. Le petit fait son sac. Direction Cannes.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : BEB-01, BEB-02, BEB-03, BEB-04, RUE-01, RUE-02, RUE-03, RUE-04, GES-01, GES-02, GES-03, GES-04, GES-05, GES-06, GES-07, GES-08, CDC-01, CDC-02, CDC-03, CDC-04, STA-01, STA-02, STA-03, STA-04, STA-05, DRI-01, DRI-02, DRI-03, DRI-04, DRI-05, SAC-01, SAC-02
+
+### Scène 3 — Chapitre 2 : Le seau et l'éponge (89.13 → 160.03 s, 70.9 s)
+
+- **Narration** : Cannes. Il a quinze ans, il est loin de chez lui, et personne l'appelle Zizou. Là-bas, c'est Yazid. Il est logé dans une famille d'accueil. Un gentil gamin, avec une technique bien à lui pour les frites du mercredi : il les mange entre deux tranches de pain. Et de tous les jeunes que cette famille a hébergés, c'est le seul qui a gardé contact. Le seul. Par contre, sur le terrain, y'a un souci. Quand t'es trop fort, les autres te mettent des coups. Et lui, il les rend. Résultat : suspendu. Suspendu. Encore suspendu ! Alors son formateur, Guy Lacombe, il le prend à part. En gros, il lui explique : des coups, t'en prendras toute ta carrière, c'est comme ça quand on est doué comme toi. Si tu te venges à chaque fois, tu vas passer ta vie sur la touche, à regarder les autres. Et si t'as besoin de te défouler… bah nettoie le vestiaire. Et tu sais quoi ? Dès le lendemain, il le fait. Un seau, une éponge, et il frotte. Et après d'autres matchs, il recommence. Pendant toutes ses années à Cannes. Le futur meilleur joueur du monde… il lave le vestiaire. Et ça paye. En 1989, il a dix-sept ans, et il joue son premier match en première division. Contre Nantes. Et son premier but ? Deux ans plus tard. Contre Nantes aussi. Les pauvres.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : ARR-1, ARR-2, FRI-1, FRI-2, FRI-3, FRI-4, FRI-5, FRI-6, FRI-7, FRI-8, SUS-1, SUS-2, SUS-3, SUS-3B, SUS-4, SUS-5, SUS-6, LAC-1, LAC-2, LAC-3, LAC-4, LAC-5, LAC-6, LAC-7, SEA-1, SEA-2, SEA-3, SEA-4, SEA-5, SEA-6, DEB-1, DEB-2, DEB-3, DEB-4, NAN-1, NAN-2, NAN-3
+
+### Scène 4 — Chapitre 3 : Deux buts en deux minutes (160.03 → 235.40 s, 75.4 s)
+
+- **Narration** : 1992, il part à Bordeaux. Et là, les gens commencent à comprendre. Les roulettes. Les coups francs au millimètre. Les buts. Mais le vrai Zidane, il est pas devant les caméras. Un soir, dans le vestiaire, c'est le bazar, tout le monde se bouscule. Et lui, en plein milieu, il jongle. Tranquille. Juste avec le talon. Son entraîneur, Rolland Courbis, dira qu'il aurait pu passer la nuit à le regarder. Et arrive 1994. Son tout premier match avec les Bleus. Et en plus, c'est à Bordeaux, chez lui. Sauf que la République tchèque mène deux à zéro. C'est chaud. Alors le sélectionneur, Aimé Jacquet, fait rentrer le petit nouveau. Et là, le mec met deux buts. En deux minutes ! Deux partout ! Et devine comment. Un coup de tête… et une frappe du pied gauche. Ouais. Ses deux points faibles. Et c'est pas fini. Coupe d'Europe, avec Bordeaux, contre le Betis Séville. Il est à quarante mètres du but. Quarante mètres ! Et il tente un lob. Direct. Du gauche. Et ça rentre ! Au tour d'après, ils prennent deux-zéro contre le grand Milan. Au retour ? Trois-zéro pour Bordeaux. La finale, ils la perdent, contre le Bayern Munich. Mais c'est trop tard : tout le monde a vu. Et en 1996, la Juventus de Turin vient le chercher. Et devine qui a soufflé son nom là-bas. Michel Platini.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : BDX-01, BDX-02, BDX-03, BDX-04, BDX-06, TAL-01, TAL-02, TAL-03, TAL-04, TAL-05, TAL-06, TAL-07, TAL-08, TAL-09, BLE-01, BLE-02, BLE-03, BLE-04, BLE-05, BLE-05B, BLE-06, BLE-07, BLE-08, BLE-09, BLE-10, BLE-11, BLE-12, BLE-13, LOB-01, LOB-02, LOB-03, LOB-04, MIL-01, MIL-02, MIL-03, MUN-01, MUN-02, MUN-03, TUR-A, TUR-B, TUR-C, TUR-D
+
+### Scène 5 — Chapitre 4 : La tête (235.40 → 320.65 s, 85.3 s)
+
+- **Narration** : Turin. Au début, il galère de ouf. La préparation physique est ultra dure, et tout le monde le compare à Platini. Son coach, Marcello Lippi, lui dit de rester tranquille, et de jouer comme il sait faire. Alors il joue. Deux fois champion d'Italie. Et des fois, le soir, vers onze heures, le coach sort du restaurant… et il tombe sur qui ? Sur Zidane. En train de taper le ballon avec des potes, dans un quartier. Pourquoi ? Parce que ça lui fait plaisir. C'est tout. Et puis arrive l'été 98. La Coupe du monde est en France, et le numéro dix, c'est lui. Au premier tour, il prend un carton rouge. Mais il revient. Et le 12 juillet, c'est la finale. Stade de France. Quatre-vingt mille personnes. En face, le Brésil, champion du monde en titre. Vingt-septième minute. Corner. Le ballon arrive, Zidane monte plus haut que tout le monde… de la tête… but ! Juste avant la mi-temps. Encore un corner. Il monte encore… de la tête… but ! Et ce soir-là, il le dit : la tête, ça a jamais été son truc. Mais là, il l'a réussie. Deux fois. À la fin, Petit met le troisième. Trois à zéro. La France est championne du monde ! Pour la première fois ! Presque vingt-trois millions de gens devant la télé. Et lui, tout en haut, à quoi il pense ? Aux copains du quartier. À leur Coupe du monde à eux. Il dit que, quelque part, il les représente. Cette année-là, il gagne le Ballon d'or. Et en 2000, rebelote. La France bat l'Italie. Championne d'Europe.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : TUR-01, TUR-02, TUR-03, TUR-04, TUR-05, JOU-01, JOU-02, NUI-01, NUI-02, NUI-03, NUI-04, NUI-05, ETE-01, ETE-02, ETE-03, ETE-04, FIN-01, FIN-02, FIN-03, B1-01, B1-02, B1-03, B1-04, B1-05, B1-06, B2-01, B2-02, TRU-01, TRU-02, TRU-03, CHA-01, CHA-02, CHA-03, CHA-04, CHA-05, COP-01, COP-02, COP-03, COP-04, OR-01, OR-02, OR-03
+
+### Scène 6 — Chapitre 5 : Le pied gauche (320.65 → 398.32 s, 77.7 s)
+
+- **Narration** : Mais y'a une coupe qui veut pas de lui. La Ligue des champions. 1997, il perd la finale. 1998, il perd la finale. Deux fois de suite ! Alors en 2001, il signe au Real Madrid. Et le prix, c'est du délire : c'est le transfert le plus cher du monde. Lui, le jour où il arrive, il dit un truc tout simple. La Ligue des champions, il veut la gagner. Et il veut la gagner ici. 15 mai 2002. Glasgow, en Écosse. On y est. La finale. Real Madrid contre Leverkusen. Un partout. Et on arrive à la fin de la première mi-temps. Sur la gauche, Roberto Carlos balance un ballon trop bizarre. Une cloche. Et elle monte. Et elle monte. Et elle monte… Et en dessous, y'a Zidane. Il la regarde. Il attend. Et elle tombe pile sur son pied gauche. Le mauvais. Volée… en pleine lucarne ! Oh là là. Deux à un. À la fin, les Allemands poussent, mais Casillas, le gardien, il arrête tout. C'est fini ! La coupe qui voulait pas de lui, il la tient dans ses mains. Et des années plus tard, en 2020, le magazine France Football choisit le plus beau but de l'histoire de la Ligue des champions. C'est lequel, à ton avis ? C'est celui-là. Le pied gauche. Le pied gauche. Et en 2003, il est élu meilleur joueur du monde. Pour la troisième fois.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : PER-01, PER-02, PER-03, PER-04, PER-05, MAD-01, MAD-02, MAD-03, MAD-04, MAD-05, MAD-06, MAD-07, GLA-01, GLA-02, GLA-03, GLA-04, GLA-05, GLA-06, GLA-07, CLO-01, CLO-02, CLO-03, CLO-04, CLO-05, CLO-06, CLO-07, CLO-08, VOL-01, VOL-02, VOL-03, VOL-04, VOL-05, VOL-06, VOL-09, CAS-01, CAS-02, CAS-03, CAS-05, GLA-08, GLA-09, BEA-01, BEA-02, BEA-03, BEA-04, BEA-05, BEA-06, MEI-01, MEI-02, MEI-03
+
+### Scène 7 — Chapitre 6 : Repartir de zéro (398.32 → 484.27 s, 85.9 s)
+
+- **Narration** : 2006. Cette fois, c'est sa dernière année. Et à Madrid, pour ses adieux, quatre-vingt mille personnes viennent avec son maillot. Et un message : merci pour ta magie. Et ce soir-là, il marque. De la tête. Évidemment. L'été, la France va jusqu'en finale de la Coupe du monde. Il marque un penalty tout doux, une petite louche. Et puis il répond à une provocation, et c'est carton rouge. La France perd aux tirs au but. C'est son dernier match. C'est dur. Mais l'histoire, elle s'arrête pas là. Parce qu'il pourrait rester tranquille chez lui. Bah non. Il retourne en cours. Pour de vrai ! Il apprend le métier d'entraîneur, il passe ses diplômes. Et devine qui il retrouve à la formation. Guy Lacombe. Le monsieur du seau et de l'éponge ! Presque trente ans après. Et il repart de zéro. D'abord adjoint. Après, entraîneur de l'équipe réserve. Et en janvier 2016, on lui donne le grand Real Madrid. Cinq mois plus tard, il gagne la Ligue des champions. L'année d'après, il la regagne. Et l'année d'après… il la regagne encore ! Trois d'affilée. Aucun entraîneur avait fait ça avant lui. Et le 28 juillet 2026, la nouvelle tombe. Zinédine Zidane devient le sélectionneur de l'équipe de France. Il avait dit non à d'autres clubs, juste pour ça. Et ce jour-là, il parle d'un rêve qui se réalise. Tu te souviens du gamin qui s'inventait sa Coupe du monde, avec les copains du quartier ? Bah maintenant, les Bleus, c'est lui qui les choisit. Et ses deux points faibles, ils lui ont fait gagner deux finales. Alors dis-moi : toi, c'est quoi, ton point faible ?
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : ADI-01, ADI-02, ADI-03, ADI-04, ADI-05, ADI-06, ADI-07, PEN-01, PEN-02, PEN-03, ROU-01, ROU-02, ROU-03, ROU-04, ROU-05, COU-01, COU-02, COU-03, COU-04, COU-05, COU-06, LAC-01, LAC-02, LAC-03, LAC-04, ZER-01, ZER-02, ZER-03, REA-01, REA-02, REA-03, REA-04, REA-05, REA-06, REA-07, SEL-01, SEL-02, SEL-03, SEL-04, SEL-05, SEL-06, GAM-01, GAM-02, GAM-03, QUE-01, QUE-02

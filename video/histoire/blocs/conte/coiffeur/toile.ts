@@ -49,7 +49,8 @@ export const texMiroir = (n: number): THREE.CanvasTexture => texture(`co-miroir|
 /** Rond de buée sur la vitre. */
 export const texBuee = (): THREE.CanvasTexture => texture("co-buee", 256, 256, (c) => { c.clearRect(0, 0, 256, 256); const g = c.createRadialGradient(128, 128, 20, 128, 128, 126); g.addColorStop(0, "rgba(240,250,252,0.35)"); g.addColorStop(0.62, "rgba(240,250,252,0.85)"); g.addColorStop(1, "rgba(240,250,252,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); });
 /** Une vitre propre : presque rien, trois reflets en biais. */
-export const texVitre = (): THREE.CanvasTexture => texture("co-vitre", 512, 304, (c) => { c.clearRect(0, 0, 512, 304); c.fillStyle = "rgba(200,232,244,0.10)"; c.fillRect(0, 0, 512, 304); for (const [x, l, a] of [[70, 46, 0.3], [134, 16, 0.22], [388, 60, 0.26]] as const) { c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); c.moveTo(x + 90, 0); c.lineTo(x + 90 + l, 0); c.lineTo(x - 60 + l, 304); c.lineTo(x - 60, 304); c.fill(); } });
+/** `n` : 0 = la vitrine vue du salon, 1 = vue de la rue ; les reflets évitent les visages. */
+export const texVitre = (n = 0): THREE.CanvasTexture => texture(`co-vitre-${n}`, 512, 304, (c) => { c.clearRect(0, 0, 512, 304); c.fillStyle = "rgba(200,232,244,0.10)"; c.fillRect(0, 0, 512, 304); for (const [x, l, a] of (n ? [[22, 40, 0.28], [76, 14, 0.2], [456, 40, 0.26]] : [[288, 46, 0.3], [350, 16, 0.22], [452, 50, 0.24]])) { c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); c.moveTo(x + 90, 0); c.lineTo(x + 90 + l, 0); c.lineTo(x - 60 + l, 304); c.lineTo(x - 60, 304); c.fill(); } });
 export const texPetit = (lignes: string[], fond: string, encre: string, ratio = 0.5): THREE.CanvasTexture => texPanneau({ lignes, fond, encre, bord: encre, ratio, neuf: true });
 /** La ville la nuit, par la fenêtre de la cuisine. */
 export const texNuit = (): THREE.CanvasTexture => texture("co-nuit", 640, 640, (c) => {

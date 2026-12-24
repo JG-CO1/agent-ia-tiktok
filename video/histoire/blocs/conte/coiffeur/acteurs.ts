@@ -64,9 +64,9 @@ const VISE: V3[] = [[-0.1, 0.99, 0.3], [0.2, 0.98, 0.2], [-0.32, 0.96, 0.12], [0
 /** Deux mains au travail au-dessus d'un crâne : ciseaux à droite, peigne à gauche. */
 function auTravail(c: Ctx, p: V3, ry: number, ech: number, sqC: Sqt, base: Pose, o: { n?: number; k?: number; lev?: number } = {}): { pose: Pose; plus: ActeurM["plus"] } {
   const { o: ouv, n, dep } = lame(c.d, c.T), i = n + (o.n ?? 0), A = VISE[i % 5], B = VISE[(i + 1) % 5], v = m3(A, B, dep), K = pt(sqC.tete, [v[0], v[1] + 0.12 * Math.sin(PI * dep), v[2]]), k = o.k ?? 1;
-  const pk = 0.5 + 0.5 * h(c.T, 5.2), KG = pt(sqC.tete, [-0.02, 0.97, mel(0.28, -0.1, pk)]), lv = o.lev ?? 0, hd: V3 = [K[0] - 0.4 * ech - 0.42 * lv, K[1] + 0.09 + 0.3 * lv, K[2] - 0.42 * ech - 0.1 * lv], hg: V3 = [KG[0] + 0.5 * ech + 0.42 * lv, KG[1] + 0.08 + 0.05 * pk + 0.34 * lv, KG[2] - 0.16 - 0.1 * lv];
+  const pk = 0.5 + 0.5 * h(c.T, 5.2), KG = pt(sqC.tete, [-0.02, 0.97, mel(0.28, -0.1, pk)]), lv = o.lev ?? 0, hd: V3 = [K[0] - 0.4 * ech - 0.72 * lv, K[1] + 0.09 + 0.3 * lv, K[2] - 0.42 * ech - 0.1 * lv], hg: V3 = [KG[0] + 0.5 * ech + 0.42 * lv, KG[1] + 0.08 + 0.05 * pk + 0.34 * lv, KG[2] - 0.16 - 0.1 * lv];
   const reg = regarde(p, ry, ech, K, 0.9), pose = saisir(p, ry, ech, { ...base, tete: [reg[0], reg[1] + 0.05 * (1 - ouv), 0.08 * h(c.T, 1.9)] }, { g: hg, d: hd }, k);
-  return { pose, plus: (L, sq) => { const d = pt(mainDe(sq, "d"), [0, 0, 0.02]), g = pt(mainDe(sq, "g"), [0, 0, 0.02]); ciseaux(L, vers(d, lv ? [K[0] - 0.3 * lv, K[1] + 0.7 * lv, K[2] + 0.2 * lv] : K), ouv, 1.0); peigne(L, vers(g, lv ? [KG[0] + 0.3 * lv, KG[1] + 0.75 * lv, KG[2] + 0.2 * lv] : KG), 0.84); } };
+  return { pose, plus: (L, sq) => { const d = pt(mainDe(sq, "d"), [0, 0, 0.02]), g = pt(mainDe(sq, "g"), [0, 0, 0.02]); ciseaux(L, vers(d, lv ? [K[0] - 1.5 * lv, K[1] + 0.9 * lv, K[2] + 0.2 * lv] : K), ouv, 1.0); peigne(L, vers(g, lv ? [KG[0] + 0.3 * lv, KG[1] + 0.75 * lv, KG[2] + 0.2 * lv] : KG), 0.84); } };
 }
 const tetePt = (a: ActeurM, q: V3): V3 => pt(a.sq.tete, q);
 /** Le sommet du crâne de Papi (monde). */

@@ -29,7 +29,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 }
 /** Pièces qui s'envolent : plus rien n'est solide. */
 const sans = (L: ListeO): ListeO => ({ ...L, b: L.b.map((x) => ({ ...x, nom: false as const })), c: L.c.map((x) => ({ ...x, nom: false as const })) });
-export const VIDE: V3 = [1.18, 0, 1.0];
+export const VIDE: V3 = [1.06, 0, 0.95];
 
 // ------------------------------------------------------------------ Les mèches de lumière
 const OR1 = "#FFD25A", OR2 = "#FFE9A0";
@@ -40,7 +40,7 @@ const souvenir = (L: ListeO, p: V3, cam: Cam, n: number, e: number, rot: number,
 const DEST: Array<[number, number, number]> = [[-1.12, 1.15, 0], [1.12, 1.05, 1], [-1.02, 0.35, 2], [1.05, 0.2, 3]];
 function premieres(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), C = crane(d, Math.min(T, e.deborde + 0.4));
-  e.meches.forEach((t0, i) => { const u = T - t0; if (u < 0) return; const [x, z, n] = DEST[i], s = lisse(u / 0.55), tombe = Math.max(0, u - 0.28), y = Math.max(0.62, C[1] + 0.35 * Math.sin(PI * borne(u / 0.5)) - 1.15 * tombe), X = mel(C[0], x, s) + 0.12 * h(T, 2.6, i) * s, Z = mel(C[2], z, s), P: V3[] = [], lg = 0.4 + 1.0 * lisse(u / 0.5); for (let k = 0; k <= 8; k++) { const v = k / 8; P.push([X + 0.2 * Math.sin(v * 5 + T * 3 + i) * v * s, y + 0.62 - v * lg, Z + 0.1 * Math.cos(v * 4 + T * 2)]); } brins(L, P, 0.075); if (u > 0.12) souvenir(L, [X, y - 0.05, Z + 0.1], cam, n, 0.9 * lisse((u - 0.1) / 0.25), T * 1.7 + i); });
+  e.meches.forEach((t0, i) => { const u = T - t0; if (u < 0) return; const [x, z, n] = DEST[i], s = lisse(u / 0.55), tombe = Math.max(0, u - 0.28), y = Math.max(0.62, C[1] + 0.1 * Math.sin(PI * borne(u / 0.5)) - 1.15 * tombe), X0 = C[0] + 0.46 * Math.sign(x), X = mel(X0, x, s) + 0.12 * h(T, 2.6, i) * s, Z = mel(C[2], z, s), P: V3[] = [], lg = 0.4 + 1.0 * lisse(u / 0.5); for (let k = 0; k <= 8; k++) { const v = k / 8; P.push([X + 0.2 * Math.sin(v * 5 + T * 3 + i) * v * s, y + 0.1 + 0.52 * s - v * lg, Z + 0.1 * Math.cos(v * 4 + T * 2)]); } brins(L, P, 0.075); const loin = lisse((Math.abs(mel(X0, x, s)) - 0.74) / 0.26); if (loin > 0.05) souvenir(L, [X, y - 0.05, Z + 0.1], cam, n, 0.9 * loin, T * 1.7 + i); });
 }
 /** La pluie de mèches, puis le tas d'or jusqu'aux genoux. `large` = la scène. */
 function deborde(L: ListeO, d: Donnees, T: number, cam: Cam, large: boolean): void {
@@ -91,11 +91,11 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (["s9p4", "s10p1", "s10p2", "s10p3", "s11p2"].includes(p)) clics(L, d, T, crane(d, T), cam); if (p === "s10p3") premieres(L, d, T, cam);
     if (p === "s10p5") { const u = T - e.retour; for (let i = 0; i < 26; i++) { const y = 2.9 * alea(i * 3) + 0.4 - 0.9 * u; sp(L, [-2.2 + 4.4 * alea(i * 5), Math.max(0.03, y), -1.6 + 1.6 * alea(i * 7)], [0.06, 0.06, 0.06], OR2, "lum", undefined, null, 1.4 * (1 - 0.6 * borne(u))); } }
     if (p === "s11p2") { const M = volM(T, e.mouche2 - 0.75, e.mouche2, e.glisse2, crane(d, T), 1); if (M) mouche(L, M.p, T, !M.sol, 1.35); }
-    if (fin) { casque(L, tr(null, [PATERE[0] - 0.45, PATERE[1] - 0.78, PATERE[2] + 0.22], [0, 0, 0.03 * h(T, 1.6)], 0.86)); veste(L, [PATERE[0] + 0.35, PATERE[1] + 0.12, PATERE[2] + 0.14], T); for (let i = 0; i < 14; i++) { const u = (alea(i) + T * 0.1) % 1; sp(L, [-1.6 + 3.2 * alea(i * 5), 0.4 + 3.6 * u, -1.4 + 0.8 * alea(i * 7)], [0.05, 0.05, 0.05], OR2, "lum", undefined, null, 1.4 * Math.sin(PI * u)); } }
+    if (fin) { casque(L, tr(null, [PATERE[0] - 0.3, PATERE[1] - 0.78, PATERE[2] + 0.22], [0, 0, 0.03 * h(T, 1.6)], 0.86)); veste(L, [PATERE[0] + 0.55, PATERE[1] + 0.12, PATERE[2] + 0.14], T); for (let i = 0; i < 14; i++) { const u = (alea(i) + T * 0.1) % 1; sp(L, [-1.6 + 3.2 * alea(i * 5), 0.4 + 3.6 * u, -1.4 + 0.8 * alea(i * 7)], [0.05, 0.05, 0.05], OR2, "lum", undefined, null, 1.4 * Math.sin(PI * u)); } }
   }
   if (ou === "envol") { lampeCuisine(L, T, 1 - k01(T, e.deborde + 0.4, e.deborde + 0.8)); clics(L, d, T, crane(d, T), cam); premieres(L, d, T, cam); deborde(L, d, T, cam, false); }
   if (ou === "scene") { deborde(L, d, T, cam, true); for (const [q, s] of [[DANSEUR, -1], [JEUNE_P, 1]] as Array<[V3, number]>) { rai(L, [q[0] + s * 1.6, 8.6, q[2] - 5.2], [q[0], 0.4, q[2] - 0.7], 1.5, cam.pos, 0.28); L.p.push({ m: tr(null, [q[0], 0.03, q[2]], [-PI / 2, 0, 0], [2.7, 1.9, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: 0.7, brut: 1 }); } }
-  if (ou === "soirs") for (let i = 0; i < 3; i++) { const y = ETAGE(i), on = k01(T, e.soirs[i] - 0.03, e.soirs[i] + 0.05); suspension(L, [1.3, y + 3.3, 0.35], y + 3.7, ["#D8263C", "#3AA8A0", "#F2B830"][i], on, 0.06 * h(T, 1.8, i)); pq(L, [-1.05, y + 3.02, -1.7], [1.35, 0.46], texPetit([["LUNDI", "MARDI", "MERCREDI"][i]], "#FFF6DE", "#B81E3C", 0.34), { rug: 0.7 }); clics(L, d, T, [0, y + 2.3, 0.2], cam); }
+  if (ou === "soirs") for (let i = 0; i < 3; i++) { const y = ETAGE(i), on = k01(T, e.soirs[i] - 0.03, e.soirs[i] + 0.05); suspension(L, [1.3, y + 3.3, 0.35], y + 3.7, ["#D8263C", "#3AA8A0", "#F2B830"][i], on, 0.06 * h(T, 1.8, i)); pq(L, [2.35, y + 3.16, -1.7], [1.35, 0.46], texPetit([["LUNDI", "MARDI", "MERCREDI"][i]], "#FFF6DE", "#B81E3C", 0.34), { rug: 0.7 }); clics(L, d, T, [0, y + 2.3, 0.2], cam); }
   return L;
 }
 /** La veste de Papi, pendue. */

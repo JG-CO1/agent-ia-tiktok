@@ -93,7 +93,7 @@ function ecran(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   }
   // une photo par mot, plein cadre ; elle arrive en claquant, puis respire
   const V = e.vues, i = V.reduce((s, t, k) => (T >= t ? k : s), 0), F: Array<[number, number]> = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2]]; const u = T - V[i], k = 1 - Math.exp(-u / 0.06), M = tr(null, [(1 - k) * 3.6, 0.35, 0.05], [0, 0, (1 - k) * -0.12], 1.1 + 0.035 * u + 0.06 * Math.exp(-u / 0.1)); if (i > 0) pq(L, [-3.2 * k, 0.35, 0.02], [4.6, 5.75], texPhoto(...F[i - 1]), { brut: 0.8 }); pq(L, [0, 0, 0], [4.6, 5.75], texPhoto(...F[i]), { M, brut: 1.0 });
-  bn(L, [0, 4.55, 0.1], [L_ECR + 0.1, 1.2, 0.04], "#12141C", "lisse"); pq(L, [0, 4.42, 0.14], [L_ECR, 0.99], texBandeau(), { brut: 1.0 }); bn(L, [0, -4.35, 0.1], [L_ECR + 0.1, 1.9, 0.04], "#12141C", "lisse"); for (let j = -2; j < 6; j++) { const f = F[Math.min(6, Math.max(0, i + j))]; if (i + j < 0 || i + j > 6) continue; pq(L, [j * 0.86 + 0.86 * (1 - k), -3.95, 0.14], [j === 0 ? 0.92 : 0.74, j === 0 ? 1.15 : 0.92], texPhoto(...f), { brut: j === 0 ? 1.0 : 0.55 }); } void cam;
+  bn(L, [0, 4.35, 0.1], [L_ECR + 0.1, 1.7, 0.04], "#12141C", "lisse"); pq(L, [0, 3.97, 0.14], [L_ECR, 0.99], texBandeau(), { brut: 1.0 }); bn(L, [0, -4.35, 0.1], [L_ECR + 0.1, 1.9, 0.04], "#12141C", "lisse"); for (let j = -2; j < 6; j++) { const f = F[Math.min(6, Math.max(0, i + j))]; if (i + j < 0 || i + j > 6) continue; pq(L, [j * 0.86 + 0.86 * (1 - k), -3.95, 0.14], [j === 0 ? 0.92 : 0.74, j === 0 ? 1.15 : 0.92], texPhoto(...f), { brut: j === 0 ? 1.0 : 0.55 }); } void cam;
 }
 // ------------------------------------------------------------------ Dans la photo
 /** Les photos qui s'ouvrent autour de lui : place, inclinaison, numéro. */

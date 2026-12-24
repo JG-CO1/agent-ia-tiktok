@@ -1,0 +1,298 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "avis",
+  "episode": "humour-avis",
+  "id": "humour-avis",
+  "titre": "MA FAMILLE ME MET DES NOTES… MA MÈRE M'A DONNÉ 2 ÉTOILES 😂",
+  "publication": {
+    "titre": "Ma famille me met des NOTES… ma mère m'a donné 2 étoiles 😂",
+    "bio": [
+      "Chambre non conforme à la photo. C'est ma mère qui a écrit ça. Sur moi.",
+      "Le grille-pain a une meilleure note que moi."
+    ],
+    "question": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Famille",
+      "#PetitFrere",
+      "#Notes",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma mère m'a mis deux étoiles. Sur cinq.",
+      "gardee": true
+    },
+    {
+      "texte": "Le grille-pain a une meilleure note que moi."
+    },
+    {
+      "texte": "Mon chien m'a laissé un avis. Une étoile."
+    },
+    {
+      "texte": "« Bonjour tiède. Je recommande pas. » Signé : papa."
+    },
+    {
+      "texte": "Ma chambre est non conforme à la photo."
+    }
+  ],
+  "twist": "Maya (14 ans, héroïne) vit dans une ville où tout le monde note tout le monde, avec des étoiles au-dessus de la tête ; en dessous de trois, pas de dessert. Sa mère : « Chambre non conforme à la photo. » Son père : « Bonjour tiède. » Même le chien a mis une étoile : croquettes en retard de trois minutes. Elle donne tout : vaisselle, sourire, porte tenue à un escargot. Deux virgule neuf ! Elle éternue : deux virgule quatre. « On n'a pas été prévenus. » Elle craque : « MAIS JE SUIS PAS UN GRILLE-PAIN ! » Mamie : « Le grille-pain, lui, il a quatre virgule huit. » Puis, dans le silence, un avis arrive : cinq étoiles, son petit frère : « Elle me laisse gagner à la console. Elle croit que je le vois pas. » Toute la table pose son téléphone. « Merci, frérot. — De rien. C'est sponsorisé. — Par qui ?! — Par tes frites. » Aucune autorité, aucune moquerie envers un groupe ; tout le monde s'aime, mais avec des étoiles.",
+  "cloture": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "étoiles",
+    "avis",
+    "dessert",
+    "chien",
+    "grille-pain",
+    "frites",
+    "Cinq"
+  ],
+  "mots_rouges": [
+    "deux",
+    "non",
+    "GRILLE-PAIN",
+    "Une",
+    "tiède",
+    "sponsorisé"
+  ],
+  "voix_persos": {
+    "maya": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.68
+    },
+    "mere": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "pere": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.03,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.03,
+      "stabilite": 0.36,
+      "style": 0.62
+    },
+    "frere": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.08,
+      "stabilite": 0.32,
+      "style": 0.64
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Deux étoiles",
+      "texte": "Ma mère m'a mis deux étoiles. Sur cinq.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Ma mère m'a mis deux étoiles. Sur cinq.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Non conforme",
+      "texte": "Chambre non conforme à la photo. Quelle photo ?!",
+      "repliques": [
+        {
+          "qui": "mere",
+          "texte": "Chambre non conforme à la photo.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "maya",
+          "texte": "Quelle photo ?!",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le dessert",
+      "texte": "Dans ma ville, tout le monde note tout le monde. En dessous de trois étoiles… pas d'dessert.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Dans ma ville, tout le monde note tout le monde. En dessous de trois étoiles… pas d'dessert.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Tiède",
+      "texte": "Bonjour reçu à huit heures. Tiède. Tiède ?!",
+      "repliques": [
+        {
+          "qui": "pere",
+          "texte": "Bonjour reçu à huit heures. Tiède.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "maya",
+          "texte": "Tiède ?!",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Même le chien m'a notée. Une étoile. Croquettes : trois minutes de retard. Il sait même pas écrire ! Il a fait une vidéo.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Même le chien m'a notée. Une étoile. Croquettes : trois minutes de retard.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "maya",
+          "texte": "Il sait même pas écrire !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "mere",
+          "texte": "Il a fait une vidéo.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "J'ai tout donné",
+      "texte": "Alors j'ai tout donné. La vaisselle. Le sourire. J'ai tenu la porte à un escargot.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Alors j'ai tout donné. La vaisselle. Le sourire. J'ai tenu la porte à un escargot.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "L'escargot",
+      "texte": "Dix-huit minutes.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Dix-huit minutes.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Atchoum",
+      "texte": "Deux virgule neuf ! Allez, allez, allez… Atchoum ! On n'a pas été prévenus.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Deux virgule neuf ! Allez, allez, allez… Atchoum !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "pere",
+          "texte": "On n'a pas été prévenus.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le grille-pain",
+      "texte": "MAIS J'SUIS PAS UN GRILLE-PAIN ! Ah non. Lui, il a quatre virgule huit.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "MAIS J'SUIS PAS UN GRILLE-PAIN !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "mamie",
+          "texte": "Ah non. Lui, il a quatre virgule huit.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Cinq étoiles",
+      "texte": "Et là… cinq étoiles. Mon p'tit frère. Elle me laisse gagner à la console. Elle croit que je l'vois pas.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et là… cinq étoiles. Mon p'tit frère.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "frere",
+          "texte": "Elle me laisse gagner à la console. Elle croit que je l'vois pas.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Les téléphones",
+      "texte": "Plus personne a parlé. Ma mère a changé son avis. Mon père aussi.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Plus personne a parlé. Ma mère a changé son avis. Mon père aussi.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Merci",
+      "texte": "C'est trop mignon. Merci, frérot. De rien. C'est sponsorisé. Par qui ?! Par tes frites.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "C'est trop mignon. Merci, frérot.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "frere",
+          "texte": "De rien. C'est sponsorisé.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "maya",
+          "texte": "Par qui ?!",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "frere",
+          "texte": "Par tes frites.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+          "pause_avant": 0.8
+        }
+      ]
+    }
+  ]
+}

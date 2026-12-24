@@ -8,7 +8,7 @@ import { PI, borne, fen, k01, lisse, mel, pt, type V3 } from "../fleurs/poses";
 import { MAINS8, M11B, TEL6, TEL9, acteurs, tFen, tVoisin } from "./acteurs";
 import { BAIES } from "./lieux";
 import { flous } from "./flous";
-import { ASC, ASSIS, CADRE2, E, EVIER, GRAND, M1, M8, M9, M9B, M11, M12, M13, MP, PANO, S1, S2, S3, S4, S5, S8, S9, S11, S12, S13 } from "./histoire";
+import { ASC, ASSIS, CADRE2, E, EVIER, GRAND, M1, M8, M9, M9B, M11, M12, M13, MP, PANO, PANO2, S1, S2, S3, S4, S5, S8, S9, S11, S12, S13 } from "./histoire";
 
 type C = { data: unknown; T: number; p: number };
 type O = { flou?: number; texte?: number; fx?: EtatA["fx"]; focus?: number; vig?: number; chaud?: number; /** dehors : la caméra peut reculer autant qu'il faut */ ext?: boolean };
@@ -102,7 +102,7 @@ export const PLANS_FLOUE: PlanGen[] = [
   P("s11p3", "« Supprime ! » (mimé) : il la colle au milieu du frigo", 10, 21, (c) => { const e = E(N(c)); return av(ent(c, [1.0, 2.1, 3.6], [1.5, 1.95, 3.0], lisse(c.p), [corps(S11, 0.52, 2.45, 0.5), corps(M11, 0.7, 3.0, 0.6)], [1.9, 2, -1], 0.47, { flou: 0.1, chaud: 0.08 }), choc(c.T, e.colle, 0.025)); }),
   // 12. ET TOI ?
   P("s12p1", "« Abonne-toi » : tous les deux serrés devant l'objectif ; le chien saute dans le cadre ; clic", 11, 0, (c) => { const e = E(N(c)), t = Math.min(c.T, e.clic), k = lisse(borne((t - e.c("s12p1")) / (e.clic - e.c("s12p1")))), B: B6[] = [corps(S12, 0.7, 2.3, 0.7), corps(M12, 0.8, 2.95, 0.6)], u = c.T - e.clic; return av(ent({ ...c, T: t }, [-0.85, 2.7, 4.7], [-0.45, 2.5, 4.3], k, B, deux(S12, M12), 0.5, { flou: 0.1, fx: u >= 0 && u < 0.2 ? { flash: ["#FFFFFF", 0.5 * Math.exp(-u / 0.05)] } : undefined }), [0.02 * Math.sin(t * 5), 0.02 * Math.sin(t * 6.3), 0]); }),
-  P("s12p2", "« Demain, la règle n°29 » : le panneau tourne sa page ; ils passent, bien nets", 11, 5, (c) => { const e = E(N(c)), T0 = e.c("s12p2") + 0.02, T1 = e.fc("s12p2") - 0.02, a = pos(c, "sacha", T0), b = pos(c, "sacha", T1), a2 = pos(c, "mere", T0), b2 = pos(c, "mere", T1), Q: B6 = [PANO[0] - 1.1, PANO[0] + 1.0, 0, 3.75, PANO[2] - 0.2, PANO[2] + 0.2]; return ent(c, [-0.2, 2.0, 5.6], [0.35, 1.9, 5.2], lisse(c.p), [Q, corps(a, 0.6, 2.4), corps(a2, 0.7, 2.95)], m3(a, b, c.p), 0.48, { ext: true, flou: 0.1 }, [Q, corps(b, 0.6, 2.4), corps(b2, 0.7, 2.95)]); }),
+  P("s12p2", "« Demain, la règle n°29 » : le panneau tourne sa page ; ils passent, bien nets", 11, 5, (c) => { const e = E(N(c)), T0 = e.c("s12p2") + 0.02, T1 = e.fc("s12p2") - 0.02, a = pos(c, "sacha", T0), b = pos(c, "sacha", T1), a2 = pos(c, "mere", T0), b2 = pos(c, "mere", T1), Q: B6 = [PANO2[0] - 1.05, PANO2[0] + 1.0, 0, 3.75, PANO2[2] - 0.2, PANO2[2] + 0.2]; return ent(c, [-0.2, 2.0, 5.6], [0.35, 1.9, 5.2], lisse(c.p), [Q, corps(a, 0.6, 2.4), corps(a2, 0.7, 2.95)], m3(a, b, c.p), 0.48, { ext: true, flou: 0.1 }, [Q, corps(b, 0.6, 2.4), corps(b2, 0.7, 2.95)]); }),
   P("s12p3", "« Et toi, chez toi, c'est qui qu'est jamais sur les photos ? » : il lève le tél. vers nous ; le frigo est couvert d'elle", 11, 8, (c) => ent(c, [0.75, 2.15, 4.5], [-0.35, 1.95, 3.9], lisse(c.p), [corps(S13, 0.78, 2.45, 0.7), corps(M13, 0.8, 3.0, 0.5)], [S13[0], 2, S13[2]], 0.46, { flou: 0.15 })),
 ];
 void TEL9; void S3;

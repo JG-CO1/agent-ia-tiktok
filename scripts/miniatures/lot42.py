@@ -29,6 +29,15 @@ def carton(quoi=(1, 2)):
                   coupe=["212", "CARTONS"], recadrage=(0.5, 0.55, 1.08), vignette=(0.25, 0.75, 0.55), etal=(1.12, 1.2, 1.06))
 
 
+def batterie(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/humour-batterie/miniature-brut-1.png", "output/video_C_batterie/miniature.jpg", "VITE, UNE PRISE !", y=1355, taille=165, couleur=BLANC,
+                  coupe=["VITE, UNE", "PRISE !"], recadrage=(0.49, 0.55, 1.42), vignette=(0.2, 0.75, 0.5), etal=(1.12, 1.2, 1.05))
+    if 2 in quoi:
+        fabriquer(f"{S}/humour-batterie/miniature-brut-2.png", "output/video_C_batterie/miniature_b.jpg", "PAPI A BUGUÉ !", y=1370, taille=155, couleur=JAUNE,
+                  coupe=["PAPI A", "BUGUÉ !"], recadrage=(0.48, 0.55, 1.35), vignette=(0.2, 0.75, 0.5), etal=(1.12, 1.25, 1.15))
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or ["bus"]:
         nom, _, n = nom.partition(":")  # « bus:2 » : la deuxième variante seulement

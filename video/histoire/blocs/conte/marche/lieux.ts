@@ -4,7 +4,7 @@ import { affiche, arbre, banc, cadre, canape, chaise, fenetre, lampadaire, lampa
 import { bx, liste, pq, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type Eclairage } from "../atelier/Scene";
 import { texDamier, texPapier } from "../soustitres/toile";
-import { E, H, H_CAISSE, PYR, S_CANAPE, scene, type Donnees, type Lieu } from "./histoire";
+import { E, H, GUER, H_CAISSE, PYR, S_CANAPE, scene, type Donnees, type Lieu } from "./histoire";
 import { bn, caisse, cageot, cn, enseigne, etal, so, type Fruit } from "./objets";
 import { texAffiche, texEnseigne } from "./toile";
 
@@ -73,8 +73,8 @@ export const X_CANAPE = -1.62, Z_CANAPE = -1.05;
 function salon(): ListeO {
   const L = liste(); piece(L, 4.3, -2.9, 7.6, 5.4, "#FFB84A", "#B8703E", "parquet", { h: 1.1, c: "#12908A", k: "bois" }); pq(L, [0, 3.25, -2.735], [8.5, 4.2], texPapier("#FFCB6E", "#FFB843", 24, "#E8604A"), { rug: 0.9 });
   canape(L, repere([X_CANAPE, 0, Z_CANAPE]), 3.7, "#2E7AB8", S_CANAPE, ["#FFD42A", "#FF7A2E"]); bn(L, [0, 0.015, 1.2], [5.0, 0.03, 3.0], "#E0304A", "laine"); bn(L, [0, 0.022, 1.2], [4.6, 0.03, 2.6], "#FFF0D8", "laine"); bn(L, [0, 0.03, 1.2], [4.2, 0.03, 2.2], "#E0304A", "laine"); for (const x of [-1, 1]) for (let i = 0; i < 16; i++) bn(L, [x * 2.58, 0.02, -0.2 + i * 0.187], [0.18, 0.02, 0.04], "#FFF0D8", "laine");
-  cadre(L, [-1.62, 4.2, -2.72], 0, [2.5, 0.8], texEnseigne("ON NE NÉGOCIE PAS", "#FFF6DE", "#C8283A", 0.32), "#C8901E"); cadre(L, [-3.55, 3.4, -2.72], 0, [0.9, 1.12], texAffiche(1), "#7A3ABE"); lampadaireSalon(L, [3.35, 0, -2.0], 1, "#FFE2A0"); plante(L, [-3.85, 0, -1.4], 2.2, 0, "#12908A", 3);
-  { const M = repere([2.75, 0, -2.45]); bx(L, [0, 0.62, 0], [1.5, 1.24, 0.5], "#C8803E", "bois", undefined, M, undefined, "buffet"); for (const s of [-1, 1]) { bn(L, [s * 0.36, 0.64, 0.26], [0.66, 0.96, 0.04], "#D8944E", "bois", undefined, M); so(L, [s * 0.09, 0.66, 0.3], [0.08, 0.08, 0.06], "#FFD84A", "metal", undefined, M); } } fenetre(L, [3.35, 3.55, -2.7], 0, 1.3, 1.7, { c: "#FFFFFF", dehors: "#CFEFFF", lum: 1.0, rideau: "#FF7A2E" }); return L;
+  cadre(L, [-1.62, 4.2, -2.72], 0, [2.5, 0.8], texEnseigne("ON NE NÉGOCIE PAS", "#FFF6DE", "#C8283A", 0.32), "#C8901E"); cadre(L, [-3.55, 3.4, -2.72], 0, [0.9, 1.12], texAffiche(1), "#7A3ABE"); lampadaireSalon(L, [3.75, 0, -1.7], 1, "#FFE2A0"); plante(L, [-3.85, 0, -1.4], 2.2, 0, "#12908A", 3);
+  { cn(L, [GUER[0], GUER[1] - 0.04, GUER[2]], [0.62, 0.08, 0.62], "#F2C84A", "bois"); cn(L, [GUER[0], 0.48, GUER[2]], [0.1, 0.9, 0.1], "#C8901E", "bois"); cn(L, [GUER[0], 0.05, GUER[2]], [0.46, 0.06, 0.46], "#C8901E", "bois"); const M = repere([2.9, 0, -2.45]); bx(L, [0, 0.62, 0], [1.5, 1.24, 0.5], "#C8803E", "bois", undefined, M, undefined, "buffet"); for (const s of [-1, 1]) { bn(L, [s * 0.36, 0.64, 0.26], [0.66, 0.96, 0.04], "#D8944E", "bois", undefined, M); so(L, [s * 0.09, 0.66, 0.3], [0.08, 0.08, 0.06], "#FFD84A", "metal", undefined, M); } } fenetre(L, [3.62, 3.55, -2.7], 0, 1.1, 1.7, { c: "#FFFFFF", dehors: "#CFEFFF", lum: 1.0, rideau: "#FF7A2E" }); return L;
 }
 
 const cache = new Map<string, ListeO>();

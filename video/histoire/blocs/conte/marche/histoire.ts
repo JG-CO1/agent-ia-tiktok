@@ -97,6 +97,8 @@ export const M7: V3 = [-0.82, 0, 0.1], Y7: V3 = [0.92, 0, 0.05];
 export const Z9 = (d: Donnees, T: number): number => -13.5 + 2.5 * (T - E(d).c("s9p1")), X9 = 0.3, H9 = 0.38;
 /** le salon : papa et Mamie sur le MÊME canapé (les plans d'avant la laissent hors champ) */
 export const S_CANAPE = 0.5, PAPA: V3 = [-0.76, 0, -1.16], MAM: V3 = [-2.36, 0, -1.24], Y10: V3 = [1.3, 0, 0.15], Y12: V3 = [0.62, 0, 0.75];
+/** dessus du guéridon, au bout du canapé */
+export const GUER: V3 = [0.52, 0.98, -0.74];
 export const jEntre = (d: Donnees): Trajet => trajet([[3.0, 1.5], [Y10[0], Y10[2]]], E(d).c("s9p3") - 0.75, 2.2, { ryFin: -0.55 });
 export const jCave = (d: Donnees): Trajet => trajet([[Y10[0], Y10[2]], [3.0, 1.5]], E(d).cave - 0.05, 2.3, { ry0: 0.2 });
 /** les ardoises du salon */

@@ -99,7 +99,7 @@ function ouverture(c: Ctx): ActeurM[] {
   }
   // elle se tient la paupière au doigt et nous prend à témoin ; la batterie clignote
   const P: V3 = T >= 200 ? JADE1 : [JADE1[0] + 0.12, 0, JADE1[2] + 0.02], ry = 0.12, k = T >= 200 ? 1 : k01(T, 0.66, 0.9), s = h(T, 5.2), q0: Pose = { ...debout(T), torse: 0.03, roulis: 0.06 * s, tete: [0.1, mel(0.1, -0.04, k), 0.1 + 0.05 * s], bg: mM([-1.0, 0.85, -0.25], T >= 200 ? [-0.15, 0.2, -0.25] : [-1.15 + 0.1 * s, 0.4, -0.5], k), bd: [-0.7, 0.5, -0.8] };
-  return [jade(c, P, ry, paupiere(P, ry, pied(P, ry, EJ, q0, 0.05 + 0.03 * s), k), T >= 200 ? F("normal", "triste", "triste", [0, 0], ["cernes", "sueur"]) : F("grand", "triste", "triste", [0, 0], ["cernes", "sueur"]), { fixe: true, doigt: k > 0.8 }), ...rang(c, RANG_A)];
+  return [jade(c, P, ry, paupiere(P, ry, pied(P, ry, EJ, q0, 0.05 + 0.03 * s), T >= 200 ? 0 : k), T >= 200 ? F("normal", "triste", "triste", [0, 0], ["cernes", "sueur"]) : F("grand", "triste", "triste", [0, 0], ["cernes", "sueur"]), { fixe: true, doigt: k > 0.8 && T < 200 }), ...rang(c, RANG_A)];
 }
 function multi(c: Ctx): ActeurM[] {
   // la fiche à la main, elle cherche un trou : COMPLET ; elle est renvoyée en arrière

@@ -5,7 +5,7 @@ import { arbre, chaise, etagere, fenetre, lampadaire, maison, mur, plante, porte
 import { bx, cy, liste, pq, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type Eclairage } from "../atelier/Scene";
 import { texPanneau } from "../atelier/toile";
-import { ASC, CHAISE, E, FRIGO, H, H_BANC, H_CH, H_TABLE, PANO, S_FRIGO, S_TABLE, TABLE, scene, type Donnees, type Lieu } from "./histoire";
+import { ASC, CHAISE, E, FRIGO, H, H_BANC, H_CH, H_TABLE, PANO, PANO2, S_FRIGO, S_TABLE, TABLE, scene, type Donnees, type Lieu } from "./histoire";
 import { aimant, bn, chausson, cn, h, so } from "./objets";
 import { texCereales, texDamier, texHorloge, texPasDePhoto, texRegle28, texRegle29 } from "./toile";
 
@@ -65,7 +65,7 @@ function rue(): ListeO {
   return L;
 }
 /** banc sans dossier : il n'est posé que dans son plan */
-export function bancPlat(L: ListeO): void { for (let i = 0; i < 3; i++) bx(L, [0, H_BANC - 0.05, -0.3 + i * 0.27], [5.6, 0.1, 0.24], "#D8843A", "bois", undefined, null, undefined, i ? false : "banc"); for (const x of [-2.4, -0.88, 0.88, 2.4]) bx(L, [x, (H_BANC - 0.1) / 2, -0.03], [0.24, H_BANC - 0.1, 0.66], "#E8DCC8", "pierre", undefined, null, undefined, "pied de banc"); }
+export function bancPlat(L: ListeO): void { for (let i = 0; i < 3; i++) bx(L, [0, H_BANC - 0.05, -0.3 + i * 0.27], [5.6, 0.1, 0.24], "#D8843A", "bois", undefined, null, undefined, "banc"); for (const x of [-2.4, -0.88, 0.88, 2.4]) bx(L, [x, (H_BANC - 0.1) / 2, -0.03], [0.24, H_BANC - 0.1, 0.66], "#E8DCC8", "pierre", undefined, null, undefined, "pied de banc"); }
 /** le panneau de la mairie ; `k` : la bâche du lendemain glisse (0 = n° 28, 1 = n° 29) */
 export function lePanneau(L: ListeO, p: V3, ry: number, demain: boolean, bal = 0): void { const M = repere(p, ry); for (const s of [-1, 1]) cy(L, [s * 0.82, 1.55, -0.1], [0.14, 3.1, 0.14], "#7A4A2A", "bois", undefined, M, undefined, "poteau"); const N = tr(M, [0, 2.28, 0], [0, 0, bal]); bn(L, [0, 0, -0.04], [2.06, 2.36, 0.1], "#7A4A2A", "bois", undefined, N); pq(L, [0, 0, 0.02], [1.94, 2.24], demain ? texRegle29() : texRegle28(), { M: N, rug: 0.6 }); bn(L, [0, 1.28, 0.05], [2.3, 0.14, 0.4], "#C8583A", "bois", undefined, N); }
 
@@ -142,7 +142,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   // la chaise : rangée au bout de la table ; tirée quand il grimpe dessus ; hors champ sur LA photo
   if (ou === "cuisine" && p !== "s11p1") { const s = scene(p), M = s === "s9" || s === "s10" ? repere(CHAISE, PI / 2) : repere([-2.45, 0, 0.35], PI / 2); chaise(L, M, H_CH, "#E8283A", "lisse"); }
   if (ou === "palier") { const k = k01(T, e.ouvre, e.ouvre + 0.55); for (const s of [-1, 1]) { const x = ASC[0] + s * (0.43 + 0.74 * k); bn(L, [x, 1.6, -1.42 - 0.001 * s], [0.86, 3.2, 0.09], "#B8C4D0", "metal"); bn(L, [x - s * 0.36, 1.6, -1.36], [0.03, 3.1, 0.03], "#7A8694", "metal"); } for (const c of chaussons(d, T)) chausson(L, tr(null, c.p, [c.rx, c.ry, 0], 1, "YXZ")); }
-  if (ou === "rue") { if (p === "s2p1" || p === "s12p2") lePanneau(L, PANO, 0.14, p === "s12p2" && T > e.n29 - 0.6, 0.012 * h(T, 3.1)); if (p === "s2p3") bancPlat(L); }
+  if (ou === "rue") { if (p === "s2p1" || p === "s12p2") lePanneau(L, p === "s12p2" ? PANO2 : PANO, 0.14, p === "s12p2" && T > e.n29 - 0.6, 0.012 * h(T, 3.1)); if (p === "s2p3") bancPlat(L); }
   if (ou === "plage") { // la mer respire
     for (let i = 0; i < 5; i++) { const z = -7.2 - i * 2.6 + 0.5 * h(T, 0.9, i * 1.4); bn(L, [0, 0.01 - 0.01 * i, z], [70, 0.06, 0.34 - 0.04 * i], "#FFFFFF", "neige"); } }
   if (ou === "rue" || ou === "ville" || ou === "plage") for (let i = 0; i < 6; i++) { const b = ou === "ville" ? 34 : 21, x = -28 + i * 11 + 1.8 * h(T, 0.25, i), y = b + 7 * alea(i * 3), g = 1 + 0.6 * alea(i * 5), z = ou === "plage" && scene(p) === "s7" ? 70 : ou === "ville" ? -84 : -62; for (let k = 0; k < 6; k++) so(L, [x + (k - 2.5) * 1.9 * g, y + 0.9 * g * Math.sin((PI * (k + 0.5)) / 6) + 0.5 * alea(i + k * 3), z + 2 * alea(k)], [3.4 * g, (1.7 + 1.1 * Math.sin((PI * (k + 0.5)) / 6)) * g, 2.4], "#FFFFFF", "sans"); }
@@ -167,9 +167,8 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const froid = s === "s8" ? k01(T, e.c("s8p1"), e.c("s8p1") + 1.0) : s === "s5" ? 0.35 : 0, or = p === "s11p2" ? 1 : s === "s11" ? 0.6 : s === "s12" ? 0.45 : 0, ecr = p === "s4p4" || p === "s6p1" ? 1 : 0, w = fen(T, e.flash - 0.01, e.flash + 0.01, e.flash + 0.1, e.flash + 0.7);
   const mix = (a: string, b: string, k: number): string => (k < 0.34 ? a : k < 0.67 ? a : b);
   const lampes: Eclairage["lampes"] = [{ p: [0.3, 4.1, 1.8], c: "#FFF0D0", i: 8 * (1 - 0.5 * froid), dd: 9 }, { p: [FENETRE[0], 2.9, -1.9], c: froid > 0.5 ? "#CFE4FF" : "#FFE9B4", i: 6 + 5 * or, dd: 6 }];
-  if (ecr) lampes.push({ p: p === "s4p4" ? [0.72, 1.42, 1.62] : [0.2, 1.9, 0.6], c: "#BFE0FF", i: 2.6, dd: 3.2 });
+  if (ecr) lampes.push({ p: p === "s4p4" ? [0.7, 1.66, 1.22] : [0.2, 1.9, 0.6], c: "#BFE0FF", i: 1.5, dd: 2.6 });
   if (or) lampes.push({ p: p === "s11p2" ? [-0.9, 3.5, -0.9] : [0.2, 3.6, 2.2], c: "#FFCF7A", i: 8 * or, dd: 8 });
   if (w > 0.01) lampes.push({ p: [-0.3, 2.7, 1.9], c: "#FFF4D8", i: 14 * w, dd: 14 });
   return { ...I, envI: 0.42, hemi: [mix("#F4F8FF", "#D8E6FF", froid), mix("#E8B88A", "#A8A8C0", froid), 0.98 - 0.22 * froid - 0.1 * ecr], soleil: { dir: [0.42, 0.9, 0.74], c: or > 0.5 ? "#FFDf9A".toUpperCase() : "#FFF0D2", i: 1.5 - 0.5 * froid + 0.5 * or, ombre: 0.5 }, appoint: [or ? "#FFE8C4" : "#FFF6EC", 0.2], lampes: lampes.slice(0, 6) };
 }
-void PANO;

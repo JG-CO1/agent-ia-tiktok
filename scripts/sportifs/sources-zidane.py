@@ -67,7 +67,7 @@ F = [
  (6, "D'abord adjoint. Après,", "Adjoint, puis équipe réserve à partir de l'été 2014, puis équipe première en janvier 2016", [("lac", "Entraîneur de l'équipe réserve du Real Madrid à partir de l'été 2014, Zidane succède à Rafael Benitez sur le banc merengue en janvier 2016.")], ""),
  (6, "Cinq mois plus", "Ligue des champions gagnée après cinq mois", [("liz", "Zizou won the Champions League after five months")], ""),
  (6, "Trois d'affilée. Aucun", "Premier entraîneur à gagner trois Ligues des champions d'affilée", [("bio", "becoming the first manager to win two and then three consecutive Champions League titles")], ""),
- (6, "Et le 28", "Sélectionneur de l'équipe de France le 28 juillet 2026", [("oly", "was named as the new men's national team manager on Tuesday (28 July).")], "Annonce reprise le même jour par FIFA.com, France 24, Al Jazeera et ESPN (titres vus dans les résultats de recherche)."),
+ (6, "Et le 28", "Sélectionneur de l'équipe de France le 28 juillet 2026", [("oly", "was named as the new men's national team manager on Tuesday (28 July).")], "Annonce reprise le même jour par FIFA.com, France 24, Al Jazeera et ESPN (titres vus dans les résultats de recherche). Nouvelle recherche le 24/12/2026 : même fait, même date (titres du 28/07/2026 de parismatch.be, lavenir.net et lalibre.be ; page de la Fédération, www.fff.fr/article/17144, non ouverte : réseau bloqué)."),
  (6, "Il avait dit", "Offres de clubs refusées pour l'équipe de France", [("oly", "he received offers to return to club management, and he turned them all down because of the France national team")], ""),
  (6, "Et ce jour-là,", "« Un rêve qui se réalise »", [("oly", "\"Today, in a way, it's a dream come true,\"")], ""),
 ]

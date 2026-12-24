@@ -52,7 +52,7 @@ export const PLANS_COIFFEUR: PlanGen[] = [
   P("s7p3", "« J'ai parlé à personne depuis mardi »", 6, 11, (c) => v(m3([-0.9, 1.85, 7.4], [-0.5, 1.8, 6.5], lisse(c.p)), [-0.42, 1.4, -1.0], 48, 0.5, 0.46, { flou: 0.2, chaud: 0.0, vig: 0.22 })),
   P("s7p4", "on était samedi", 6, 17, (c) => { const e = E(N(c)), k = k01(c.T, e.samedi + 0.15, e.samedi + 0.75); return v(m3([0.15, 2.0, 6.0], [0.35, 1.75, 5.2], k), m3([CAL[0] + 0.6, 1.75, -0.2], [0.35, 1.5, 0.1], k), 45, 0.5, 0.45, { flou: 0.1 }); }),
   // 8. TROIS RUES
-  P("s8p1", "vu d'en haut : deux lumières, trois rues, rien qui bouge", 7, 0, (c) => { const k = lisse(c.p); return v(m3([0.9, 12.8, 9.8], [-0.3, 13.8, 8.0], k), [0, 0.2, 0.1], 47, 0.5, 0.41, { flou: 0.02 }); }),
+  P("s8p1", "vu d'en haut : deux lumières, trois rues, rien qui bouge", 7, 0, (c) => { const k = lisse(c.p); return v(m3([0.9, 12.8, 9.8], [-0.3, 13.8, 8.0], k), [0, 0.2, 0.1], 51.5, 0.5, 0.375, { flou: 0.02 }); }),
   P("s8p2", "« j'garde mon casque » : il ouvre la bouche… et la referme", 7, 8, (c) => v(m3([0.35, 1.7, 6.3], [-0.05, 1.65, 5.7], lisse(c.p)), [0.02, 1.4, -0.4], 48, 0.5, 0.47, { flou: 0.2 })),
   // 9. LA CHAISE
   P("s9p1", "elle pose une chaise sous la lampe", 8, 0, (c) => { const e = E(N(c)); return v(plusV(m3([-0.9, 2.05, 8.8], [0.0, 1.95, 7.9], lisse(c.p)), secousse(c.T, 0.025 * fen(c.T, e.pose, e.pose + 0.02, e.pose + 0.08, e.pose + 0.25))), [mel(-0.42, 0.0, lisse(c.p)), 1.55, 0], 51, 0.5, 0.47, { flou: 0.12 }); }),

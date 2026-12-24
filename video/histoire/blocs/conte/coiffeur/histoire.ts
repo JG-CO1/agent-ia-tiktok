@@ -98,7 +98,7 @@ export const CHAISE: V3 = [0, 0, 0.2], H_CH = 0.44, ESC: V3 = [0, 0, -0.68], H_E
 export const J_RUE = (d: Donnees): Trajet => trajet([[0.45, -3.4], [0.35, 0.6]], E(d).c("s4p1") - 0.45, 1.9, { ryFin: 0, arrivee: E(d).stop + 0.12 });
 export const J_ENTRE = (d: Donnees): Trajet => trajet([[PORTE_X, -4.7], [PORTE_X - 0.12, -2.4], [1.12, 0.15]], E(d).porte - 0.2, 3.4, { ryFin: -0.55 });
 export const J_FIER = (d: Donnees): Trajet => trajet([[0, -3.4], [0, 1.6]], E(d).c("s11p3") - 0.5, 1.75, { ryFin: 0 });
-export const J_CHAISE = (d: Donnees): Trajet => trajet([[-2.1, 0.8], [-1.02, 0.66]], E(d).c("s9p1") - 0.55, 1.5, { ryFin: 0.75, arrivee: E(d).pose - 0.12 });
+export const J_CHAISE = (d: Donnees): Trajet => trajet([[-2.15, 0.15], [-1.02, 0.7]], E(d).c("s9p1") - 0.55, 1.5, { ryFin: 0.75, arrivee: E(d).pose - 0.12 });
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] {

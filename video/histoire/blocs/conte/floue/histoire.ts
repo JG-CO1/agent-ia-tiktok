@@ -55,7 +55,7 @@ function calcul(d: Donnees) {
     stop: t(d, 3, 19) - 0.02,
     /** il comprend */ compris: t(d, 4, 13) - 0.02,
     /** l'ombre s'allume d'or, puis le reflet, puis toutes les photos */ ombre: t(d, 5, 12) - 0.12, reflet: t(d, 5, 17) - 0.12, or: [t(d, 6, 1) - 0.05, t(d, 6, 2), t(d, 6, 4) - 0.1, t(d, 6, 4) + 0.12, t(d, 6, 5) + 0.02],
-    /** il grimpe ; le bol vole */ grimpe: c("s9p1") + 0.02, bol: c("s9p1") + 0.42,
+    /** il grimpe ; le bol vole */ grimpe: c("s9p1") - 0.15, bol: c("s9p1") + 0.42,
     cache: t(d, 8, 6) - 0.12, recule: t(d, 8, 8) - 0.05, appuie: flash - 0.16, flash,
     /** l'onde franchit la vitre */ vitre: flash + 0.95,
     /** elle se penche sur la photo ; il la colle */ supprime: c("s11p3") + 0.35, colle: f(d, 10, 23) + 0.02,
@@ -90,7 +90,7 @@ export const FRIGO: V3 = [1.85, 0, -2.36], S_FRIGO: V3 = [1.6, 3.55, 0.95], S11:
 /** devant le téléphone tenu à bout de bras */
 export const S12: V3 = [-0.42, 0, 1.25], M12: V3 = [0.5, 0, 0.55];
 /** rue */
-export const PANO: V3 = [-0.78, 0, -0.75], S2: V3 = [1.02, 0, 0.12], CADRE2: V3 = [0, 0, 0], BANC: V3 = [0, 0, 0], ASSIS: V3[] = [[-1.78, 0, -0.02], [0, 0, -0.02], [1.78, 0, -0.02]], H_BANC = 0.48;
+export const PANO: V3 = [-0.78, 0, -0.75], PANO2: V3 = [-1.42, 0, -0.98], S2: V3 = [1.2, 0, 0.12], CADRE2: V3 = [0, 0, 0], BANC: V3 = [0, 0, 0], ASSIS: V3[] = [[-1.78, 0, -0.02], [0, 0, -0.02], [1.78, 0, -0.02]], H_BANC = 0.48;
 /** palier */
 export const ASC: V3 = [-0.72, 0, -1.3], S3: V3 = [0.88, 0, 0.35];
 /** plage : le petit Sacha au centre, sa mère à contre-jour, 5 u plus près du soleil ; le grand qui regarde */

@@ -1,0 +1,106 @@
+{
+ "lot": 50,
+ "regle": 35,
+ "videos": {
+  "fournil-souvenirs": {
+   "n": "124",
+   "dossier": "video_A_fournil",
+   "fichier": "VIDEO_A_FOURNIL_SOUVENIRS.mp4",
+   "lettre": "A",
+   "debutTitre": "Cette boulangerie",
+   "rappel": "Règle n°36 de la ville demain sur la chaîne.",
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon croque dans un croissant : la croûte se fend, de la lumière en jaillit et une fête entière se déplie autour de lui",
+      "mouvement": "ballons, table, cousins sortent du croissant les uns après les autres pendant que la caméra recule",
+      "son": "croûte qui craque à 0,0 s, souffle doré, « joyeux » étouffé",
+      "bandeau": "ÇA SORT DU PAIN ?!"
+     },
+     {
+      "image": "une vitrine la nuit : dans chaque pain, une petite scène éclairée bouge",
+      "mouvement": "un vélo traverse une baguette d'un bout à l'autre",
+      "son": "sonnette de vélo, four",
+      "bandeau": "REGARDE DEDANS"
+     },
+     {
+      "image": "un petit pain moche posé tout seul sur une grille, qui respire",
+      "mouvement": "il se tourne vers nous",
+      "son": "souffle, grille qui tinte",
+      "bandeau": "CELUI-LÀ EST POUR TOI"
+     }
+    ],
+    "pourquoi": "le mot « souvenir » n'est pas dit tout de suite : on voit une fête sortir d'un croissant, et la question est de savoir à qui elle est."
+   }
+  },
+  "regle-gant": {
+   "n": "125",
+   "dossier": "video_B_regle_35",
+   "fichier": "VIDEO_B_REGLE_35.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°36 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 170,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°36.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un petit gant rouge, vide, saute de la grille d'un parc et attrape la main d'une fille",
+      "mouvement": "il la tire d'un coup, elle part en glissant sur la neige, le bonnet s'envole",
+      "son": "laine qui claque à 0,0 s, neige qui crisse, bonnet",
+      "bandeau": "IL M'EMMÈNE OÙ ?!"
+     },
+     {
+      "image": "un porte-manteau où des dizaines de gants dorment, doigts croisés",
+      "mouvement": "l'un d'eux se réveille et salue",
+      "son": "petits ronflements de laine",
+      "bandeau": "ILS ATTENDENT QUELQU'UN"
+     },
+     {
+      "image": "un gant d'enfant posé dans une énorme main ridée",
+      "mouvement": "la grande main n'ose pas se refermer",
+      "son": "horloge de cuisine",
+      "bandeau": "TROP PETIT POUR LUI"
+     }
+    ],
+    "pourquoi": "le gant agit avant qu'on l'explique, et il tire : on part avec la fille sans savoir où."
+   }
+  },
+  "humour-avis": {
+   "n": "126",
+   "dossier": "video_C_avis",
+   "fichier": "VIDEO_C_AVIS.mp4",
+   "lettre": "C",
+   "debutTitre": "Ma famille me met",
+   "rappel": "",
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un panneau de cinq étoiles tombe du plafond et s'accroche au-dessus de la tête d'une fille ; trois étoiles s'éteignent une par une",
+      "mouvement": "clac, clac, clac ; derrière elle, sa mère appuie sur son téléphone d'un doigt très sérieux",
+      "son": "panneau qui tombe à 0,0 s, trois « clac » d'ampoules",
+      "bandeau": "AVIS VÉRIFIÉ"
+     },
+     {
+      "image": "un grille-pain sur un podium, sous une pluie de confettis",
+      "mouvement": "il salue en éjectant deux tartines",
+      "son": "tartines, applaudissements",
+      "bandeau": "LE PRÉFÉRÉ"
+     },
+     {
+      "image": "un chien derrière un bureau, lunettes sur le museau, remplit un formulaire",
+      "mouvement": "il lève la tête, déçu",
+      "son": "stylo, soupir de chien",
+      "bandeau": "TRÈS DÉÇU"
+     }
+    ],
+    "pourquoi": "tout le monde connaît les étoiles : les voir s'éteindre au-dessus d'une tête suffit, la voix n'a plus qu'à dire qui a voté."
+   }
+  }
+ }
+}

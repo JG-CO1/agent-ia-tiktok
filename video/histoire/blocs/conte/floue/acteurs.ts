@@ -69,7 +69,7 @@ function s2(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
   if (p === "s2p1") {
     const ry = -0.42; let q: Pose = { ...base(T, 1), torse: 0.03, tete: [0.16 + 0.05 * h(T, 2.3), -0.02, 0.07 * h(T, 2.1)] }; q = plante(S2, ry, ECH.sacha, q); q = saisir(S2, ry, ECH.sacha, q, { d: [S2[0] - 0.82, 1.92 + 0.05 * h(T, 4.6), S2[2] + 0.12], g: [S2[0] + 0.64, 1.0, S2[2] + 0.28] }, 1);
-    return [gens(c, "sacha", S2, ry, q, F("normal", "haut", "pince"), { mains: "g", plus: (L, sq) => montre(L, sq, "d", [PANO[0] + 0.4, 2.35, PANO[2]], SACHA.peau, ECH.sacha) }), ...foule(c, [{ id: "passante", p: [3.1, 0, -4.2], avant: [2.4, 2, -3], apres: [0, 2, 3], corps: [1.6, 0, -2.2], t0: e.c("s2p1") + 1.0, f: F("normal", "plat", "ferme"), f2: F("grand", "haut", "o") }])];
+    return [gens(c, "sacha", S2, ry, q, F("normal", "haut", "pince"), { mains: "g", plus: (L, sq) => montre(L, sq, "d", [PANO[0] + 0.4, 2.35, PANO[2]], SACHA.peau, ECH.sacha) }), ...foule(c, [{ id: "passante", p: [3.75, 0, -2.1], avant: [2.4, 2, -3], apres: [0, 2, 3], corps: [1.6, 0, -2.2], t0: e.c("s2p1") + 1.0, f: F("normal", "plat", "ferme"), f2: F("grand", "haut", "o") }])];
   }
   if (p === "s2p2") {
     // il pose devant la cabine, un cadre vide autour du visage ; il devient flou sous nos yeux
@@ -159,7 +159,7 @@ function elle9(c: Ctx, T: number): ActeurM {
   return gens({ ...c, T }, "mere", m.p, m.ry, q, clic > 0.6 ? F("ferme", "haut", "o") : rit > 0.4 ? F("joie", "haut", "rire") : F("grand", "haut", "sourire"), { fixe: true, ouv: clic > 0.6 ? 1 : dit(d, T, 8, 5, 12), fou: mel(0.5, 1.0, clic), mains: "g", plus: (L, sq) => { const a = main(sq, "d"); mainOuverte(L, tr(null, a, [-0.25, m.ry + 0.1, 0.12 + 0.5 * clic], 0.96, "YXZ"), MERE.peau, 1); const b = main(sq, "g"); tartine(L, tr(null, [b[0], b[1] + 0.12, b[2] + 0.02], [0.75 + 0.35 * clic, m.ry, 0.25 + 0.55 * clic], 1.05, "YXZ")); } });
 }
 function lui9(c: Ctx, T: number): ActeurM {
-  const { d, e, p } = c, u = borne((T - e.grimpe) / 0.36), A0: V3 = [S9[0] + 0.05, 0, S9[2] + 0.98], pos: V3 = [mel(A0[0], S9[0], u), mel(0, S9[1], u) + (u < 1 ? 0.55 * 4 * u * (1 - u) * 0.8 : 0), mel(A0[2], S9[2], u)], ry = mel(1.35, 0.92, k01(T, e.grimpe + 0.3, e.grimpe + 0.6)), arr = fen(T, e.grimpe + 0.34, e.grimpe + 0.42, e.grimpe + 0.46, e.grimpe + 0.7), lev = k01(T, e.grimpe + 0.25, e.grimpe + 0.6), app = fen(T, e.appuie - 0.06, e.appuie, e.flash + 9, e.flash + 10);
+  const { d, e, p } = c, u = borne((T - e.grimpe) / 0.36), A0: V3 = [S9[0] + 0.05, 0, S9[2] + 0.98], uh = 1 - (1 - u) ** 2.6, pos: V3 = [mel(A0[0], S9[0], uh), mel(0, S9[1], u) + (u < 1 ? 0.55 * 4 * u * (1 - u) * 0.8 : 0), mel(A0[2], S9[2], uh)], ry = mel(1.35, 0.92, u), arr = fen(T, e.grimpe + 0.34, e.grimpe + 0.42, e.grimpe + 0.46, e.grimpe + 0.7), lev = k01(T, e.grimpe + 0.25, e.grimpe + 0.6), app = fen(T, e.appuie - 0.06, e.appuie, e.flash + 9, e.flash + 10);
   let q: Pose = { ...base(T, 1), torse: 0.06 + 0.12 * arr, tete: [0.32, 0.0, 0.08 * h(T, 2.4) * (1 - app)] }; if (u < 1) { q = { ...q, jg: [-0.95 * Math.sin(PI * u) - 0.1, 0.05, 1.2 * Math.sin(PI * u)], jd: [-0.55 * Math.sin(PI * u), 0.05, 1.3 * Math.sin(PI * u)] }; } else q = pied("sacha", pos, ry, q, 0.16 * arr);
   const cible: V3 = [TEL9[0], TEL9[1] + 0.02 * h(T, 3), TEL9[2]], bas = loc(pos, ry, [0.2, 1.7, 0.62]), g = m3(bas, cible, lev); q = saisir(pos, ry, ECH.sacha, q, { g: [g[0] + 0.02, g[1] - 0.2, g[2] - 0.14], d: m3(loc(pos, ry, [-0.75, 1.5 + 0.5 * (1 - lev), 0.1]), [g[0] - 0.04, g[1] - 0.2, g[2] + 0.14], k01(T, e.grimpe + 0.5, e.grimpe + 0.85)) }, 1);
   const parle = p === "s9p1" ? dit(d, T, 8, 0, 4) : dit(d, T, 8, 13, 17); return gens({ ...c, T }, "sacha", pos, ry, q, app > 0.5 ? F("joie", "haut", "rire") : F("grand", p === "s9p3" ? "colere" : "haut", "rire", [0.4, -0.1]), { ouv: parle, fixe: true, etat: { enLair: u < 1, touche: ["chaise"] }, plus: (L) => tel(L, tr(null, g, [0.1, -PI / 2 + 0.25, 0], 1, "YXZ"), texViseur()) });
@@ -188,12 +188,12 @@ function s11(c: Ctx): ActeurM[] {
     return [gens(c, "mere", M11B, ry, q, k > 0.35 ? F("grand", "doux", "sourire", [mel(-0.3, 0, k), mel(0.3, 0, k)]) : F("bas", "haut", "sourire", [-0.2, 0.4]), { fixe: true, fou: 0.7, plus: (L) => tel(L, tr(null, P0, [0.85, ry + PI, 0], 1, "YXZ"), texPhoto(1)) })];
   }
   // « Oh non, supprime ! » (mimé) ; il la colle au milieu du frigo
-  const k = k01(T, e.c("s11p3") + 0.15, e.colle - 0.1), ry = -0.5; let s: Pose = { ...base(T, 1), torse: 0.02, tete: [mel(-0.75, -0.1, k01(T, e.colle, e.colle + 0.3)), -0.12, 0.06 * h(T, 2.2)] }; s = plante(S11, ry, ECH.sacha, s); s = saisir(S11, ry, ECH.sacha, s, { d: m3([S11[0] - 0.6, 1.4, S11[2] + 0.45], [2.04, 2.02, -1.72], k), g: [S11[0] + 0.3, 1.1, S11[2] + 0.55] }, 1);
+  const k = k01(T, e.c("s11p3") + 0.15, e.colle - 0.1), ry = -0.5; let s: Pose = { ...base(T, 1), torse: 0.02, tete: [mel(-0.75, -0.1, k01(T, e.colle, e.colle + 0.3)), -0.12, 0.06 * h(T, 2.2)] }; s = plante(S11, ry, ECH.sacha, s); s = saisir(S11, ry, ECH.sacha, s, { d: m3([S11[0] - 0.6, 1.4, S11[2] + 0.45], [2.04, 2.02, -1.72], k), g: [S11[0] + 0.02, 1.2, S11[2] + 0.62] }, 1);
   const rm = 0.42, a = fen(T, e.supprime - 0.25, e.supprime, e.colle + 0.1, e.colle + 0.4), z = a * h(T, 13); let q: Pose = { ...base(T, 2), torse: 0.06 * a, tete: [0.15 + 0.2 * z, 0.04, -0.08] }; q = plante(M11, rm, 1, q); q = saisir(M11, rm, 1, q, { d: loc(M11, rm, [-0.72 + 0.1 * z, mel(1.2, 1.9, a), 0.55]), g: loc(M11, rm, [0.72 + 0.1 * z, mel(1.4, 1.95, a), 0.55]) }, 1);
   return [gens(c, "sacha", S11, ry, s, F("joie", "haut", "rire")), gens(c, "mere", M11, rm, q, a > 0.4 ? F("plisse", "haut", "rire") : F("joie", "doux", "sourire"), { fou: 0.7, ouv: a > 0.4 ? (h(T, 16) > 0 ? 1 : 0) : 0, mains: "", plus: (L, sq) => { ouverte(L, sq, "g", MERE.peau, 1, 0.2, 0.2); ouverte(L, sq, "d", MERE.peau, 1, 0.2, -0.2); } })];
 }
 // ------------------------------------------------------------------ Scène 12 : la photo à deux, puis « et toi ? »
-export const jDuo = (d: Donnees, s: -1 | 1): Trajet => trajet([[0.95 + s * 0.8, -2.6], [0.95 + s * 0.8, 1.0]], E(d).c("s12p2") - 0.9, 1.25, { ry0: 0 });
+export const jDuo = (d: Donnees, s: -1 | 1): Trajet => trajet([[1.05 + s * 0.78, -2.6], [1.05 + s * 0.78, 1.0]], E(d).c("s12p2") - 0.9, 1.25, { ry0: 0 });
 function s12(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c;
   if (p === "s12p1") {
