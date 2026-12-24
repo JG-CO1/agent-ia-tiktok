@@ -4,3 +4,4 @@ Une consigne complète par décor, à donner telle quelle à un agent (quatre ag
 Ordre de lancement, dans l'ordre des dates de publication : armoire (47 C), veto, numero, onyva (48), camping, attendre, wifi (49),
 fournil, gant, avis (50), defauts, laisse, demain (51), arcade, pas, pouce (52), parking, cle, expressions (53).
 À ajouter au lancement : « Ne détache jamais un processus » et « au plus un seul rendu d'image à la fois ».
+Longue de hit L1 (la mer) : `longue-mer-1-promenade.md` d'abord et seul (il écrit le socle) ; ensuite place, ponton, rochers, flaque ; `dune` en dernier (elle reprend le geste du ponton et la vague de l'ouverture). À lancer entre deux lots, après les trois décors du lot 48.

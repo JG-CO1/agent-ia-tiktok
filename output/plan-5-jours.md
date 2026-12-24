@@ -41,7 +41,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
-| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres) ; décor à suivre | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
+| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres), régie et consignes des six décors écrites (`docs/consignes-mondes/longue-mer-*.md`) ; décors lancés après ceux du lot 48 | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | voix : environ 3 200 crédits ElevenLabs, en attente de recharge |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) et mise en scène écrits ; décor à suivre | voix : environ 3 650 crédits ElevenLabs, en attente de recharge |
 | L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | voix : environ 3 300 crédits ElevenLabs, en attente de recharge |
