@@ -113,21 +113,26 @@
   },
   {
     "dossier": "videos/lot9/VIDEO_A_ECOLE",
-    "statut": "a_envoyer",
+    "statut": "SEND_TO_USER_INBOX",
     "titre": "Dans cette école, plus ta voix est aiguë, plus tu vaux… et la mienne fait trembler la tour",
-    "legende": "Dans cette école, plus ta voix est aiguë, plus tu vaux… et la mienne fait trembler la tour\n\nChaque matin, une machine mesure la voix des élèves, et la mienne affiche zéro. Pourtant, dès que je parle, quelque chose se met à trembler dans la vieille tour de l'école.\nEt toi, quelle voix de ta famille reconnaîtrais-tu entre mille ?\n#InThisTown #Ecole #Storytime #TwistFinal #Emotion #roblox #histoire"
+    "legende": "Dans cette école, plus ta voix est aiguë, plus tu vaux… et la mienne fait trembler la tour\n\nChaque matin, une machine mesure la voix des élèves, et la mienne affiche zéro. Pourtant, dès que je parle, quelque chose se met à trembler dans la vieille tour de l'école.\nEt toi, quelle voix de ta famille reconnaîtrais-tu entre mille ?\n#InThisTown #Ecole #Storytime #TwistFinal #Emotion #roblox #histoire",
+    "publish_id": "v_inbox_file~v2.7722922383341832214",
+    "envoye_le": "2026-12-24T17:23:42.245Z"
   },
   {
     "dossier": "videos/lot9/VIDEO_B_REGLE1",
-    "statut": "a_envoyer",
+    "statut": "SEND_TO_USER_INBOX",
     "titre": "Règle n°1 de la ville : un enfant ne doit jamais dépasser sa mère… et il me reste un centimètre",
-    "legende": "Règle n°1 de la ville : un enfant ne doit jamais dépasser sa mère… et il me reste un centimètre\n\nDans ma ville, les mères des enfants qui ont dépassé leur mère n'ont jamais été revues, et il me reste un seul centimètre. Ma mère me fait marcher voûté, mais c'est elle qui me cache quelque chose.\nEt toi, qu'est-ce que ta mère t'a donné sans que tu le saches ?\n#InThisTown #Regle1 #Storytime #TwistFinal #Emotion #roblox #histoire"
+    "legende": "Règle n°1 de la ville : un enfant ne doit jamais dépasser sa mère… et il me reste un centimètre\n\nDans ma ville, les mères des enfants qui ont dépassé leur mère n'ont jamais été revues, et il me reste un seul centimètre. Ma mère me fait marcher voûté, mais c'est elle qui me cache quelque chose.\nEt toi, qu'est-ce que ta mère t'a donné sans que tu le saches ?\n#InThisTown #Regle1 #Storytime #TwistFinal #Emotion #roblox #histoire",
+    "publish_id": "v_inbox_file~v2.7722922461831088150",
+    "envoye_le": "2026-12-24T17:24:44.657Z"
   },
   {
     "dossier": "videos/lot10/VIDEO_A_HOTEL",
-    "statut": "a_envoyer",
+    "statut": "ERREUR",
     "titre": "Dans cet hôtel, la chambre 31 est réservée depuis 30 ans… mais personne n'y entre",
-    "legende": "Dans cet hôtel, la chambre 31 est réservée depuis 30 ans… mais personne n'y entre\n\nDepuis trente ans, la chambre 31 de mon hôtel est réservée, et personne n'a le droit d'y entrer. Cette nuit, j'ai désobéi, et j'ai découvert pourquoi sa clé n'avait jamais quitté son crochet.\nEt toi, quelle porte n'as-tu jamais osé ouvrir ?\n#InThisTown #Hotel #Storytime #TwistFinal #Emotion #roblox #histoire"
+    "legende": "Dans cet hôtel, la chambre 31 est réservée depuis 30 ans… mais personne n'y entre\n\nDepuis trente ans, la chambre 31 de mon hôtel est réservée, et personne n'a le droit d'y entrer. Cette nuit, j'ai désobéi, et j'ai découvert pourquoi sa clé n'avait jamais quitté son crochet.\nEt toi, quelle porte n'as-tu jamais osé ouvrir ?\n#InThisTown #Hotel #Storytime #TwistFinal #Emotion #roblox #histoire",
+    "detail": "TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 202612241725541BEFA2EF049ADAFF684F)"
   },
   {
     "dossier": "videos/lot12/VIDEO_A_VILLAGE",
