@@ -84,5 +84,5 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
 }
 /** Le combiné et le panneau, héros sans squelette. */
 const sujets = (d: Donnees, T: number) => seg(d, T) === "regle" ? [{ id: "panneau", boites: [{ c: [REGLE_P[0], 4.4, REGLE_P[2]] as V3, h: [1.25, 0.5, 0.1] as V3 }, { c: [REGLE_P[0], 3.0, REGLE_P[2]] as V3, h: [1.25, 0.8, 0.1] as V3 }] }] : [];
-export const DEF: DefMonde<Donnees> = { sujets, acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["AU TÉLÉPHONE", "DEPUIS 11 ANS"], jaune: [1], yAccroche: 0.14 };
+export const DEF: DefMonde<Donnees> = { sujets, acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["IL RACCROCHE", "JAMAIS ?!"], jaune: [1], yAccroche: 0.14 };
 export type { M4 };

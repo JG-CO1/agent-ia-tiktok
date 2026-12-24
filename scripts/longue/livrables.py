@@ -42,7 +42,7 @@ P = [f"PUBLICATION YOUTUBE : {NOM} (vidéo longue n°{D['numero']} de la série)
      f"Format : 16:9, 1920×1080, 30 i/s, durée réelle {int(duree // 60)} min {int(duree % 60):02d} s.", "",
      f"TITRE ({len(titre)} caractères, 100 au maximum)", titre, "", "DESCRIPTION", *D["accroche"], "", D["etapes"], "", "⏱️ CHAPITRES :",
      *[f"{mm(debuts[i])} {nets[i]}" for i in range(7)], "",
-     "Nos Shorts du jour :", *[f"• {t}" for t in shorts], "",
+     "À voir aussi sur la chaîne :", *[f"• {t}" for t in shorts], "",
      "🔔 Abonne-toi, la prochaine vie arrive très vite !", "", D["question"], "",
      D["sources"],
      f"Vidéo non officielle : aucun lien avec {D['independance']}. Personnages en blocs, scènes reconstituées, aucune photo ni image réelle, aucun logo. Voix de synthèse et animation générées par ordinateur.", "",

@@ -20,6 +20,15 @@ def planetarium(quoi=(1, 2)):
                   coupe=["TOUT S'EST", "ÉTEINT"], recadrage=(0.5, 0.5, 1.0), vignette=(0.2, 0.75, 0.5), etal=(1.12, 1.2, 1.35))
 
 
+def telephone(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/regle-telephone/miniature-brut-1.png", "output/video_B_regle_26/miniature.jpg", "DEPUIS 11 ANS", y=430, taille=215, couleur=BLANC,
+                  coupe=["DEPUIS", "11 ANS"], recadrage=(0.55, 0.56, 1.14), vignette=(0.25, 0.75, 0.62), etal=(1.12, 1.16, 1.05))
+    if 2 in quoi:
+        fabriquer(f"{S}/regle-telephone/miniature-brut-2.png", "output/video_B_regle_26/miniature_b.jpg", "QUI RÉPOND ?", y=400, taille=220, couleur=JAUNE,
+                  coupe=["QUI", "RÉPOND ?"], recadrage=(0.46, 0.5, 1.0), vignette=(0.1, 0.9, 0.4), etal=(1.12, 1.16, 1.1))
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or ["planetarium", "telephone", "soustitres"]:
         globals()[nom]()

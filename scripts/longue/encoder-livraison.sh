@@ -10,6 +10,11 @@ else
   ffmpeg -y -v error -i "$D/video-muette.mp4" -c:v libx264 -preset slow -tune animation -profile:v high -pix_fmt yuv420p -r 30 -g 60 -b:v ${KB}k -maxrate $((KB*14/10))k -bufsize $((KB*3))k -pass 1 -passlogfile "$D/x264" -an -f mp4 /dev/null
   echo "$KB" > "$D/x264-debit.txt"
 fi
-ffmpeg -y -v error -i "$D/video-muette.mp4" -c:v libx264 -preset slow -tune animation -profile:v high -pix_fmt yuv420p -r 30 -g 60 -b:v ${KB}k -maxrate $((KB*14/10))k -bufsize $((KB*3))k -pass 2 -passlogfile "$D/x264" -an "$D/video-livraison-muette.mp4"
+# Passe 2 : écrite à part puis renommée ; déjà complète (plus récente que la passe 1, même débit) elle n'est pas refaite.
+if [ -f "$D/x264-passe2.txt" ] && [ "$D/x264-passe2.txt" -nt "$D/x264-0.log" ] && [ "$(cat "$D/x264-passe2.txt")" = "$KB" ]; then echo "passe 2 déjà faite"
+else
+  ffmpeg -y -v error -i "$D/video-muette.mp4" -c:v libx264 -preset slow -tune animation -profile:v high -pix_fmt yuv420p -r 30 -g 60 -b:v ${KB}k -maxrate $((KB*14/10))k -bufsize $((KB*3))k -pass 2 -passlogfile "$D/x264" -an "$D/video-livraison-tmp.mp4"
+  mv -f "$D/video-livraison-tmp.mp4" "$D/video-livraison-muette.mp4"; echo "$KB" > "$D/x264-passe2.txt"
+fi
 ffmpeg -y -v error -i "$D/video-livraison-muette.mp4" -i "$D/mixage.m4a" -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart -shortest "$OUT"
 ls -la "$OUT"

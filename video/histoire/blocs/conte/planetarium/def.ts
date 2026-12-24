@@ -42,5 +42,5 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const dir: V3 = PORTE.includes(pl) || lend ? [0.3, 0.8, 0.9] : HAUT.includes(pl) ? [-0.75, 0.65, 0.5] : [-0.35, 0.85, 0.6];
   return { ...ECLAIRAGES.interieur, ciel: sam ? CIEL_SAM : CIEL_JOUR, envI: sam ? 0.46 : 0.42, hemi: sam ? ["#A9C0FF", "#8A5A78", 0.85] : ["#C6D6FF", "#B87A62", 0.88], soleil: { dir, c: sam ? "#CFDEFF" : "#FFEACB", i: sam ? 1.3 : 1.75, ombre: 0.6 }, appoint: [sam ? "#EAF0FF" : "#FFF0DC", 0.2], lampes: L };
 }
-export const DEF: DefMonde<Donnees> = { acteurs, lieu, fixe: (ou) => fixe(ou), mobile, effets, lumiere, accroche: ["ELLE DÉVISSE", "LE CIEL ?!"], jaune: [1], yAccroche: 0.125 };
+export const DEF: DefMonde<Donnees> = { acteurs, lieu, fixe: (ou) => fixe(ou), mobile, effets, lumiere, accroche: ["QUI ÉTEINT", "LE CIEL ?!"], jaune: [1], yAccroche: 0.125 };
 export { fen };

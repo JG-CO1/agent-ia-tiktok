@@ -174,13 +174,14 @@ export function velo(L: ListeO, M: M4, c = "#C8262E"): void {
   tube(L, P(-0.3, 0.48, 0.05), P(-0.44, 0.03, 0.3), 0.045, "#A8ACB4", "metal"); cy(L, [-0.24, 0.5, 0.08], [0.26, 0.03, 0.26], "#C8CCD4", "metal", [PI / 2, 0, 0], M, undefined, false);
 }
 /** Chapeaux et casquettes lancés en l'air à partir de `t0` (Miami). */
-export function chapeaux(L: ListeO, T: number, t0: number, c: V3, s: V3, n = 14, plafond = 6.5): void {
+export function chapeaux(L: ListeO, T: number, t0: number, c: V3, s: V3, n = 14, plafond = 6.5, cam?: V3): void {
   for (let i = 0; i < n; i++) {
     const u = T - t0 - 0.9 * alea(i * 3);
     if (u < 0) continue;
     const v = 6.2 + (plafond - 5) * alea(i * 5), y = c[1] + v * u - 4.6 * u * u;
     if (y < c[1] - 0.4) continue;
     const M = tr(null, [c[0] + (alea(i * 7) - 0.5) * s[0] + (alea(i * 9) - 0.5) * 2 * u, y, c[2] + (alea(i * 11) - 0.5) * s[2]], [u * (3 + 3 * alea(i)), u * 4 + i, u * 2]);
+    if (cam && Math.hypot(M.elements[12] - cam[0], M.elements[14] - cam[2]) < 2.6) continue; // aucun chapeau ne frôle l'objectif
     const q = ["#3A342C", "#6A5A42", "#8A8A90", "#2A2622"][i % 4];
     bx(L, [0, 0, 0], [0.82, 0.05, 0.82], q, "tissu", undefined, M, undefined, false); bx(L, [0, 0.15, 0], [0.54, 0.26, 0.54], q, "tissu", undefined, M, undefined, false);
   }

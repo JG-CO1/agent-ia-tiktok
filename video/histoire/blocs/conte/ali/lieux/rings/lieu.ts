@@ -113,7 +113,7 @@ export const LIEU: LieuAtelier = {
       if (s === "MIA-11") k.rounds.forEach((r, i) => { const fin = i < 2 ? k.rounds[i + 1] : 1e9; if (T >= r - 0.06 && T < fin - 0.06) { const u = T - r + 0.06, e = 3.5 * (1 + 0.5 * Math.exp(-u / 0.07)); pq(L, [0, S + 0.02, 0], [e, e], texLumiere(String(i + 1)), { r: [-PI / 2, 0, 0], alpha: true, brut: 1.15 }); } });
       if (s === "MIA-12") { const q = loinDerriere(C, 6.3, 0.5); panneau(L, q, Math.atan2(C.pos[0] - q[0], C.pos[2] - q[2]), [1.6, 1.76], texRound("7"), 3.95, { lum: 1.05, cadre: "#8E1E22" }); }
       if (joie) {
-        eclairs(L, T, PLACES.miami, 16, 0.24); chapeaux(L, T, k.fini + 0.05, [2, 2.2, 0], [16, 1, 17], 34, 7.5); chapeaux(L, T, k.fini + 1.6, [0, 2.2, -8], [18, 1, 8], 22, 7);
+        eclairs(L, T, PLACES.miami, 16, 0.24); chapeaux(L, T, k.fini + 0.05, [2, 2.2, 0], [16, 1, 17], 34, 7.5, cam.pos); chapeaux(L, T, k.fini + 1.6, [0, 2.2, -8], [18, 1, 8], 22, 7, cam.pos);
         if (s !== "MIA-16") { const v = qui(j, "ali"), g = point(v, "gantG"), q = point(v, "gantD"); ceinture(L, tr(null, [(g[0] + q[0]) / 2 + Math.sin(v.ry) * 0.12, (g[1] + q[1]) / 2 + 0.36, (g[2] + q[2]) / 2 + Math.cos(v.ry) * 0.12], [0, v.ry, 0.04 * Math.sin(T * 5)]), 1.1); }
         if (s === "MIA-18") velo(L, tr(null, [1.62, 0, 8.45], [0.04, PI + 0.05, 0]));
       }

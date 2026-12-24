@@ -5,7 +5,7 @@
  *
  * Trois idées d'accroche (image + mouvement + son + bandeau), avant de rendre :
  *   1. (retenue) papa dort DEBOUT, le combiné scotché à l'oreille, la barbe prise dans le fil : il tombe, le fil le retient comme une laisse, il revient ; Bilal
- *      le montre du bras ; la caméra recule d'un coup ; ronflement et fil qui grince à 0,0 s ; « AU TÉLÉPHONE DEPUIS 11 ANS ». La chose impossible se voit sans lire.
+ *      le montre du bras ; la caméra recule d'un coup ; ronflement et fil qui grince à 0,0 s ; « IL RACCROCHE JAMAIS ?! ». La chose impossible se voit sans lire.
  *   2. la rue pleine de fils, chacun son combiné : beau, mais c'est un décor, pas une situation ; et la règle arrive trop tôt.
  *   3. le combiné seul, énorme, une voix qui respire dedans : intrigant, mais aucun visage, et le tournant est grillé.
  */

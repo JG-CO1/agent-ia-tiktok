@@ -38,5 +38,5 @@ export const DEF: DefMonde<Donnees> & { prises: (d: Donnees, T: number) => Array
   // miniatures (champ en « ,07 ») : pas d'accroche incrustée, la place du titre reste libre
   effets: (d, T, cam, ou) => { DEF.yAccroche = Math.abs((cam.fov % 1) - 0.07) < 1e-6 ? 4 : 0.125; return effets(d, T, cam, ou); },
   sujets: (d, T) => vivants(d, T).filter((v) => v.sujet).map((v) => ({ id: v.id, parle: bouche(d, T, v.id) > 0 || aLaParole(d, T, v.id), boites: boitesMonde(v) })),
-  accroche: ["ENCORE TOI ?!"], jaune: [0], yAccroche: 0.125, prises: () => [],
+  accroche: ["QUI A PARLÉ ?!"], jaune: [0], yAccroche: 0.125, prises: () => [],
 };

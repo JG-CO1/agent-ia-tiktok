@@ -159,7 +159,8 @@ function effets(d: Donnees, T: number, cam0: { pos: V3; look: V3; fov: number },
       break; }
     case "couloir": {
       const z = zCouloir(d, T), k = finCouloir(d, T); poussiere(L, T, { c: [0, 2.4, k > 0 ? -20 : z + 1], s: [5, 4, 14] }, 70, k > 0.1 ? "#FFE0A0" : "#FFF0D0", k > 0.1 ? 1.7 : 1.0);
-      if (k > 0.02) { halo(L, [0, 2.3, COULOIR.z0 - 0.5], [10, 9], 0.75 * k, cam); halo(L, [0, 2.2, COULOIR.z0 + 2], [5, 6], 0.5 * k, cam); for (const x of [-1.1, 0, 1.1]) rai(L, [x, 3.6, COULOIR.z0], [x * 1.6, 0.05, COULOIR.z0 + 9], 1.8, cam.pos, 0.35 * k); for (let i = 0; i < 9; i++) bx(L, [0, 0.012 + i * 0.0005, COULOIR.z0 + 1 + i * 1.6], [3.4 + 0.1 * i, 0.004, 1.6], "#FFD890", "lum", undefined, null, 1.1 * k * (1 - i / 9), false); }
+      if (k > 0.02) { halo(L, [0, 2.3, COULOIR.z0 - 0.5], [10, 9], 0.75 * k, cam); halo(L, [0, 2.2, COULOIR.z0 + 2], [5, 6], 0.5 * k, cam); for (const x of [-1.1, 0, 1.1]) rai(L, [x, 3.6, COULOIR.z0], [x * 1.6, 0.05, COULOIR.z0 + 9], 1.8, cam.pos, 0.35 * k); // la lumière avance sur le sol depuis la porte qui s'ouvre (jamais plus sombre que le carrelage)
+        for (let i = 0; i < 9; i++) { const u = Math.min(1, Math.max(0, k * 9.4 - i)); if (u > 0.02) bx(L, [0, 0.012 + i * 0.0005, COULOIR.z0 + 0.2 + i * 1.6 + 0.8 * u], [3.4 + 0.1 * i, 0.004, 1.6 * u], "#FFE2AC", "lum", undefined, null, 1.12 - 0.034 * i, false); } }
       break;
     }
     case "conseil": poussiere(L, T, { c: [-2, 2.4, 0.3], s: [7, 3, 5] }, 60, "#FFE8BC", 1.1); rai(L, [-5.9, 3.8, 0.1], [-1.6, 0.4, 0.5], 1.7, cam.pos, 0.28); vapeur(L, [1.0, 1.4, -0.62], T, cam.pos, { n: 3, h: 0.5, r: 0.16, force: 0.3 }); break;
