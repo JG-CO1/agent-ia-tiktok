@@ -25,7 +25,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "calendrier") return { ...ECLAIRAGES.interieurNuit, envI: 0.36, hemi: ["#C8D4FF", "#A87A5A", 0.8], soleil: { dir: [0.2, 0.7, 0.9], c: "#FFE8CC", i: 1.1, ombre: 0.45, zone: 12 }, appoint: ["#FFF0DC", 0.15], lampes: [{ p: [0, 8.6, 2.6], c: CH, i: 22, dd: 9 }, { p: [0, 4.4, 3.4], c: CH, i: 18, dd: 9 }, { p: [-3.4, 1.8, 2.0], c: "#FFB060", i: 8, dd: 6 }, { p: [3.4, 1.8, 2.0], c: "#FFB060", i: 8, dd: 6 }] };
   // le soir : bleu, une lampe sous l'abri… puis les lampions
   const c = clarte(d, T), av = pl === "soir" ? 0 : 0, L: Lampe[] = [
-    { p: [0.1, 3.15, 0.85], c: CH, i: mel(8, 7, c), dd: 6 }, { p: [3.2, 4.6, -3.4], c: "#FFC070", i: mel(16, 22, c), dd: 9 }, { p: [-4.1, 5.0, 0.7], c: "#FFC070", i: 15, dd: 9 },
+    { p: [0.1, 3.15, 0.85], c: CH, i: mel(8, 7, c), dd: 6 }, { p: [3.2, 4.6, -3.4], c: "#FFC070", i: mel(16, 22, c), dd: 9 }, { p: [-3.6, 5.0, 0.7], c: "#FFC070", i: 15, dd: 9 },
     { p: [-2.0, mel(2, 5.2, c), 2.6], c: LAMP, i: 26 * c, dd: 12 }, { p: [2.4, mel(2, 5.0, c), 2.8], c: LAMP, i: 26 * c, dd: 12 }, { p: pl === "aussi" || pl === "longtemps" ? [COIN[0] - 0.4, 4.6, COIN[2] + 1.6] : [1.4, 5.6, -3.2], c: LAMP, i: 24 * c, dd: 12 },
   ];
   void av; void X_PAPA; void k01;

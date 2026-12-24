@@ -32,7 +32,7 @@ function cuisine(): ListeO {
   // le bol, le lait, la boîte de céréales sans marque
   cy(L, [-0.05, 1.09, 0.72], [0.34, 0.12, 0.34], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.18, 0.72], [0.5, 0.12, 0.5], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.236, 0.72], [0.44, 0.02, 0.44], "#FFFDF6", "lisse", N, null, N, false);
   for (let i = 0; i < 9; i++) cy(L, [-0.05 + 0.15 * Math.sin(i * 2.4) * Math.sqrt((i + 1) / 9), 1.25, 0.72 + 0.15 * Math.cos(i * 2.4) * Math.sqrt((i + 1) / 9)], [0.075, 0.03, 0.075], ["#F0B040", "#E0673A", "#F2D060"][i % 3], "mat", [0.2 * (i % 3), 0, 0.2], null, N, false);
-  { const M = repere([-0.82, 1.03, 1.2], 0.5); bx(L, [0, 0.36, 0], [0.5, 0.72, 0.2], "#F7C531", "papier", N, M, N, "boite"); pq(L, [0, 0.36, 0.103], [0.46, 0.66], texAffiche(["CROQUI", "CROQUO"], "#F7C531", "#C8452F", 1.42), { M }); }
+  { const M = repere([-0.92, 1.03, 1.36], 0.35); bx(L, [0, 0.36, 0], [0.5, 0.72, 0.2], "#F7C531", "papier", N, M, N, "boite"); pq(L, [0, 0.36, 0.103], [0.46, 0.66], texAffiche(["CROQUI", "CROQUO"], "#F7C531", "#C8452F", 1.42), { M }); }
   { cy(L, [0.96, 1.3, 0.66], [0.24, 0.54, 0.24], "#F6F8FA", "lisse", N, null, N, false); cy(L, [0.96, 1.62, 0.66], [0.14, 0.12, 0.14], "#4F8AD8", "lisse", N, null, N, false); } tasse(L, [0.94, 1.03, 1.2], "#F0705A");
   suspension(L, [0.1, 3.55, 1.2], 4.4, "#58B7A8", 0.7); plante(L, [-3.7, 0, -0.9], 1.3, 0, "#F0705A", 2); for (let i = 0; i < 9; i++) for (let k = 0; k < 8; k++) if ((i + k) % 2) bx(L, [-4 + i, 0.004, -0.7 + k], [0.98, 0.012, 0.98], "#F2B48A", "carrelage", N, null, N, false); pq(L, [-3.35, 3.3, -1.93], [0.62, 0.62], texHorloge("7:45"), { alpha: true });
   etagere(L, repere([4.15, 0, 1.2], -PI / 2), [1.8, 2.6, 0.5], 4, "#A8743E", 4, 0.8); etagere(L, repere([-4.15, 0, 1.6], PI / 2), [1.9, 2.4, 0.5], 9, "#A8743E", 4, 0.8);
@@ -141,7 +141,7 @@ function soir(): ListeO {
   banc(L, tr(null, [BANC[0], 0, BANC[2]]), 3.3, "#C98A4C", H_BANC);
   // poubelle et boîte à lettres (deux perchoirs), lampadaires, pots, fils
   cy(L, [-2.3, 0.56, -0.55], [0.62, 1.12, 0.62], "#3E7A5A", "tole", N, null, N, "poubelle"); cy(L, [-2.3, 1.13, -0.55], [0.7, 0.07, 0.7], "#2E5A44", "tole", N, null, N, false); bx(L, [2.95, 0.66, -0.55], [0.72, 1.32, 0.56], "#F2C040", "tole", N, null, N, "boite aux lettres"); bx(L, [2.95, 1.02, -0.26], [0.46, 0.06, 0.02], "#2A2A30", "mat", N, null, N, false);
-  lampadaire(L, [-4.3, 0, 1.9], PI, 0.75, 5.9); lampadaire(L, [3.35, 0, -3.6], PI / 2, 0.9, 5.4); lampadaire(L, [7.4, 0, 1.9], PI, 0.75, 5.9); lampadaire(L, [-9.6, 0, 1.9], PI, 0.75, 5.9);
+  lampadaire(L, [-3.7, 0, 1.9], PI, 0.75, 5.9); lampadaire(L, [3.35, 0, -3.6], PI / 2, 0.9, 5.4); lampadaire(L, [7.4, 0, 1.9], PI, 0.75, 5.9); lampadaire(L, [-9.6, 0, 1.9], PI, 0.75, 5.9);
   for (const y of [FIL1, FIL2]) { const P = (x: number): V3 => [x, y - 0.05 * (1 - (x / 2.8) ** 2) - 0.02, -1.5]; for (let i = 0; i < 14; i++) tube(L, P(-5.6 + i * 0.8), P(-4.8 + i * 0.8), 0.045, "#1E222C"); } for (const x of [-5.6, 5.6]) cy(L, [x, 3.3, -1.5], [0.2, 6.6, 0.2], "#5A4636", "bois", N, null, N, "poteau");
   pot(L, [-5.0, 0, -3.9], "#F0506A", 3); pot(L, [2.7, 0, -4.1], "#F7C531", 6); pot(L, [7.4, 0, -4.1], "#F0506A", 8); arbre(L, [-10.6, 0, 0.4], 5.0, 0, { g: 2, c: "#3E7A4A" }); arbre(L, [11, 0, 1.0], 5.2, 0, { g: 5, c: "#3E7A4A" });
   touffes(L, -5.0, -3.6, 1.6, 0.6, 6, 0, "#4E8A46", 0, 2);

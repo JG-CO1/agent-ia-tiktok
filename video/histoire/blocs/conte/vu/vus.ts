@@ -3,7 +3,7 @@
  * Les 46 du père portent les numéros 0 à 45 (0 = le plus vieux, 1 = celui à lunettes) ; ceux des autres habitants commencent à 100.
  * Toute fermeture vient de `paupiere` (histoire.ts) : aucun autre endroit du monde n'écrit `ferme`.
  */
-import { E, H, H_BANC, J_DAME, J_FACTEUR, J_SUIT2, J_VEDETTE, NVUS, PI, alea, borne, fen, k01, lampion, lisse, mel, paupiere, type Donnees, type V3 } from "./histoire";
+import { E, H, H_BANC, J_DAME, J_FACTEUR, J_VEDETTE, NVUS, PI, alea, borne, fen, k01, lampion, lisse, mel, paupiere, type Donnees, type V3 } from "./histoire";
 import { parcouru, suit } from "../physique/mouvement";
 import { RV, surSol, vers, type Vu } from "./objets";
 
@@ -22,12 +22,12 @@ const DOS = H_BANC + 1.0;
 export const TOIT = 3.62, FIL1 = 5.05, FIL2 = 5.95;
 export const PLACE: ReadonlyArray<{ p: V3; e: number }> = (() => {
   const P: Array<[V3, number]> = [
-    [[0.22, DOS, -0.6], 0.92], [[0.68, H_BANC, 0.1], 0.86], [[-1.75, 0, 1.0], 0.95], [[1.72, 0, 1.05], 0.95],
+    [[0.22, DOS, -0.6], 0.92], [[0.68, H_BANC, 0.1], 0.86], [[1.7, 0, 0.25], 0.78], [[1.72, 0, 1.05], 0.95],
     [[1.2, H_BANC, 0.08], 0.78], [[0.76, DOS, -0.6], 0.8], [[1.25, DOS, -0.6], 0.86], [[-1.28, DOS, -0.6], 0.82],
     ...range(8, 0.6).map((x, k): [V3, number] => [[x, TOIT, 0.62], 0.78 + 0.12 * alea(k + 3)]),
     ...range(10, 0.6).map((x, k): [V3, number] => [[x, FIL1 - 0.05 * (1 - (x / 2.8) ** 2), -1.5], 0.76 + 0.12 * alea(k + 11)]),
     ...range(9, 0.62).map((x, k): [V3, number] => [[x, FIL2 - 0.05 * (1 - (x / 2.8) ** 2), -1.5], 0.76 + 0.12 * alea(k + 31)]),
-    [[-2.42, 0, 0.3], 0.86], [[-1.55, 0, 0.2], 0.78], [[-2.55, 0, 1.25], 0.98], [[2.35, 0, 0.3], 0.86], [[2.55, 0, 1.25], 0.98], [[1.7, 0, 0.25], 0.78],
+    [[-2.42, 0, 0.3], 0.86], [[-1.55, 0, 0.2], 0.78], [[-2.55, 0, 1.25], 0.98], [[2.35, 0, 0.3], 0.86], [[2.55, 0, 1.25], 0.98], [[-1.75, 0, 1.0], 0.95],
     [[-2.3, 1.16, -0.55], 0.84], [[2.95, 1.36, -0.55], 0.84], [[-0.62, 4.32, 0.1], 0.72], [[0, 4.32, 0.1], 0.72], [[0.62, 4.32, 0.1], 0.72],
   ];
   return P.map(([p, e]) => ({ p: [p[0], surSol(p[1], e), p[2]] as V3, e }));
@@ -37,20 +37,20 @@ if (PLACE.length !== NVUS) throw new Error(`vu : ${PLACE.length} places au lieu 
 /** Où montent les lampions : semés dans le ciel de la rue tel qu'on le voit du trottoir d'en face (`OEIL`), sept colonnes, plus ou moins loin. */
 const OEIL: V3 = [0.4, 2.5, 12.2];
 const CIEL = (i: number): V3 => { const c = i % 7, r = Math.floor(i / 7), z = mel(-8.5, 0.6, alea(i * 5 + 1)), D = OEIL[2] - z; return [OEIL[0] + mel(-0.225, 0.225, (c + 0.22 + 0.56 * alea(i * 7)) / 7) * D, OEIL[1] + mel(0.12, 0.325, (r + 0.2 + 0.6 * alea(i * 11 + 2)) / 7) * D, z]; };
-export const DOTS: ReadonlyArray<V3> = [[0.02, 2.36, 1.75], [0.7, 2.36, 1.75], [1.38, 2.36, 1.75]];
+export const DOTS: ReadonlyArray<V3> = [[0.24, 2.36, 1.75], [0.92, 2.36, 1.75], [1.6, 2.36, 1.75]];
 /** Trajectoire d'un lampion depuis sa place : il s'arrache doucement, monte droit, puis dérive. */
 export function vol(d: Donnees, T: number, i: number): { p: V3; e: number } {
   const e = E(d), pl = H.seg(d, T), q = PLACE[i], l = lampion(d, T, i), u = Math.max(0, T - depart(d, i)), bob = 0.1 * Math.sin(T * 0.9 + i * 1.3);
   if (l <= 0) return { p: q.p, e: q.e };
   // les trois du trottoir : les trois petits points (jusqu'à la réponse du père), ils montent et descendent l'un après l'autre
   if (i >= 1 && i <= 3 && (pl === "effet" || pl === "points" || pl === "longtemps")) {
-    const j = [2, 0, 1].indexOf(i - 1) , D = DOTS[j], k = lisse(borne(u / 1.1)), w = 0.2 * Math.max(0, Math.sin((T - e.e0) * 3.5 - j * 0.95)) * k;
+    const j = i - 1, D = DOTS[j], k = lisse(borne(u / 1.1)), w = 0.2 * Math.max(0, Math.sin((T - e.e0) * 3.5 - j * 0.95)) * k;
     return { p: [mel(q.p[0], D[0], lisse(borne((u - 0.15) / 1.0))), mel(q.p[1], D[1], k) + w, mel(q.p[2], D[2] + 0.35 * Math.sin(PI * borne(u / 1.1)), k)], e: mel(q.e, 0.66, k) };
   }
   // le plus vieux reste sous l'abri, comme une lampe
   if (i === 0) { const a = lisse(borne(u / 1.0)), b = lisse(borne((u - 0.6) / 1.4)); return { p: [mel(q.p[0], -1.5, b), mel(q.p[1], 2.84, a) + 0.4 * bob * a, mel(q.p[2], 0.3, b)], e: mel(q.e, 0.8, a) }; }
   // ceux du trottoir et du banc sortent d'abord de sous le toit, par le côté
-  if (q.p[1] < 3.2) { const G = CIEL(i), W: V3 = [Math.sign(q.p[0]) * 3.0, 2.3, mel(q.p[2], -0.1, 0.6)], a = lisse(borne(u / 1.1)), b = lisse(borne((u - 0.85) / 2.4)); return { p: [mel(mel(q.p[0], W[0], a), G[0], b), mel(mel(q.p[1], W[1], a), G[1], b) + bob * b, mel(mel(q.p[2], W[2], a), G[2], b)], e: mel(q.e, 1.0, a) }; }
+  if (q.p[1] < 3.2) { const G = CIEL(i), W: V3 = [Math.sign(q.p[0]) * 2.72, 2.3, mel(q.p[2], -0.1, 0.6)], a = lisse(borne(u / 1.1)), b = lisse(borne((u - 0.85) / 2.4)); return { p: [mel(mel(q.p[0], W[0], a), G[0], b), mel(mel(q.p[1], W[1], a), G[1], b) + bob * b, mel(mel(q.p[2], W[2], a), G[2], b)], e: mel(q.e, 1.0, a) }; }
   const F = CIEL(i), m = 1 - Math.exp(-u / 1.1), n = lisse(borne((u - 0.3) / 2.6));
   return { p: [mel(q.p[0], F[0], n) + 0.12 * Math.sin(T * 0.6 + i), mel(q.p[1], F[1], m) + bob * m, mel(q.p[2], F[2], n)], e: mel(q.e, 1.0, m) };
 }
@@ -87,9 +87,9 @@ export function vus(d: Donnees, T: number, R: Repere): Vu[] {
     case "panneau": { const s = tete("samir"); L.push({ i: 0, p: [s[0] + 0.8, s[1] + 0.12 + 0.05 * Math.sin(T * 2.4), s[2] - 0.1], ry: 0, cible: mixV([-6.35, 2.2, 0.25], [-4.7, 1.9, 6], k01(T, e.c("panneau") + 1.3, e.c("panneau") + 1.6)), e: 0.92, pose: 0 }); break; }
     case "reste": { const k = k01(T, e.plop - 0.02, e.plop + 0.16), m = tete("monsieur"), w = lisse(borne((T - e.plop) / 0.42)), a: V3 = [m[0] - 0.42, 1.25, m[2] + 0.42], b: V3 = [m[0] - 0.74, m[1] + 0.1, m[2] + 0.06];
       if (k > 0.01) L.push({ i: 100, p: [mel(a[0], b[0], w), mel(a[1], b[1], w) + 0.55 * Math.sin(PI * w), mel(a[2], b[2], w)], ry: 0, cible: w > 0.9 ? m : [m[0] - 0.2, m[1], 6], e: 0.78 * mel(0.25, 1, k) * (1 + 0.18 * Math.exp(-Math.max(0, T - e.plop - 0.42) / 0.1) * Math.sin((T - e.plop) * 26)), pose: 1, iris: "#3E8A5A" }); break; }
-    case "nait": { const s = tete("samir"), sort = k01(T, e.sort, e.sort + 0.3), v = lisse(borne((T - e.part) / 0.5)), h0: V3 = [6.92, 1.72, 0.62], j = J_SUIT2(d), sz = parcouru(j, T), x = 6 + sz * 1.0 - 0.0;
-      const g: V3 = [Math.min(x, s[0] - 1.02), surSol(0, 0.98), 0.62];
-      if (sort > 0.01) L.push({ i: 0, p: [mel(h0[0], g[0], v), mel(mel(1.45, 1.95, sort), g[1], v * v) + 0.3 * Math.sin(PI * v) + (v >= 1 ? 0.06 * Math.abs(Math.sin(T * 13)) : 0), mel(h0[2], g[2], v)], ry: 0, cible: s, e: 0.98 * mel(0.12, 1, sort), pose: v, phase: v > 0.7 ? T * 13 : undefined }); break; }
+    case "nait": { const s = tete("samir"), sort = k01(T, e.sort, e.sort + 0.3), v = lisse(borne((T - e.part) / 0.5)), h0: V3 = [6.92, 1.72, 0.62], tombe = 1 - (1 - v) ** 2;
+      const g: V3 = [Math.max(h0[0], s[0] - 1.02), surSol(0, 0.98), 0.72];
+      if (sort > 0.01) L.push({ i: 0, p: [mel(h0[0], g[0], v), mel(mel(1.45, 1.95, sort), g[1], tombe) + (v >= 1 ? 0.06 * Math.abs(Math.sin(T * 13)) : 0), mel(h0[2], g[2], v)], ry: 0, cible: s, e: 0.98 * mel(0.12, 1, sort), pose: v, phase: v > 0.7 ? T * 13 : undefined }); break; }
     case "cligne": { const s = tete("samir"), r = 0.05 * Math.sin(Math.max(0, T - e.agite) * 16) * fen(T, e.agite, e.agite + 0.1, e.agite + 0.5, e.agite + 0.8), so = fen(T, e.souffle, e.souffle + 0.15, e.souffle + 0.5, e.souffle + 0.8); L.push({ i: 0, p: [s[0] + 1.22 + 0.14 * so, s[1] + 0.02 + 0.03 * Math.sin(T * 3), s[2] + 0.12], ry: 0, cible: [s[0], s[1], s[2]], e: 1.05, pose: 0, rz: r + 0.12 * so }); break; }
     case "gens": {
       const F = suit(J_FACTEUR(d), T, 1), D = suit(J_DAME(d), T, 0.98), hd = tete("dame"), hf = tete("facteur");
@@ -106,7 +106,7 @@ export function vus(d: Donnees, T: number, R: Repere): Vu[] {
     } break;
     case "claque": for (const [i, x, y, z, q] of [[2, -1.32, 1.18, 0.75, 0.8], [3, 1.36, 1.18, 0.75, 0.8], [5, -0.72, 1.18, 0.78, 0.66], [6, 0.76, 1.18, 0.78, 0.66], [7, -1.62, 3.34, 0.5, 0.78], [8, 1.62, 3.34, 0.5, 0.78], [9, -0.82, 3.42, 0.42, 0.76], [10, 0, 3.46, 0.42, 0.8], [11, 0.82, 3.42, 0.42, 0.76]]) L.push({ i, p: [x, surSol(y, q) + hop(T, i, 0.05), z], ry: 0, cible: [0, 2.0, -0.6], e: q }); break;
     case "douche": DOUCHE.forEach((q, i) => { const m = borne((u + 0.1 - 0.02 * i) / 0.16); L.push({ i, p: [q.p[0], q.p[1] - 0.5 * (1 - lisse(m)) + 0.02 * Math.sin(T * 3 + i), q.p[2]], ry: 0, cible: [tete("samir")[0], 2.3, 2.6], e: q.e, reg: [0, -0.1], lettres: false }); }); break;
-    case "cartable": { const k = lisse(borne((T - e.cart) / 0.22)), r = 1 + 0.14 * Math.exp(-Math.max(0, T - e.cart - 0.2) / 0.1) * Math.sin((T - e.cart) * 24); L.push({ i: 1, p: [CART[0], CART[1] + mel(0.35, 0.98, k), CART[2] + 0.02], ry: 0, cible: k > 0.9 ? tete("samir") : [CART[0] - 0.6, 2.2, 5], e: 0.88 * r, pose: 0 }); break; }
+    case "cartable": { const k = lisse(borne((T - e.cart) / 0.22)), r = 1 + 0.14 * Math.exp(-Math.max(0, T - e.cart - 0.2) / 0.1) * Math.sin((T - e.cart) * 24); L.push({ i: 1, p: [CART[0], CART[1] + mel(0.35, 0.98, k), CART[2] - 0.03], ry: 0, cible: k > 0.9 ? tete("samir") : [CART[0] - 0.6, 2.2, 5], e: 0.88 * r * mel(0.4, 1, k), pose: 0 }); break; }
     case "bus": { let i = 0; for (const [k, z] of SIEGES.entries()) for (const s of [-1, 1]) { const q = 0.98; L.push({ i, p: [s * X_SIEGE, surSol(H_SIEGE + MARCHE * k, q) - 0.12 + 0.012 * Math.sin(T * 9 + z * 3), z], ry: 0, cible: tete("samir"), e: q, pose: 1 }); i++; } break; }
     case "copine": for (let k = 0; k < 15; k++) { const c = k % 5, r = Math.floor(k / 5), x = -1.35 + 0.66 * c + 0.3 * (r % 2), z = -0.72 - 0.0 * r, y = [0, 0, 0][r]; void y; const lieu: V3 = r === 0 ? [x, 0, z] : r === 1 ? [x - 0.15, 1.28, -1.62] : [x, 2.62, -2.05]; const q = 0.84 + 0.1 * alea(k), w = k01(T, e.col, e.col + 0.2); L.push({ i: k, p: [lieu[0], surSol(lieu[1], q) + hop(T, k, 0.05), lieu[2]], ry: 0, cible: w > 0.5 ? tete("samir") : alea(k * 3 + Math.floor((T + k) * 0.7)) > 0.5 ? tete("copine") : tete("samir"), e: q }); } break;
     case "vedette": { const j = J_VEDETTE(d), x = -12 + parcouru(j, T); for (let k = 0; k < 22; k++) { const c = Math.floor(k / 3), r = k % 3, q = 0.9 + 0.16 * alea(k), X = x - 1.35 - 0.78 * c - 0.3 * alea(k * 5), Z = 0.2 + (r - 1) * 0.98 + 0.35 * (alea(k * 7) - 0.5), v = 11 + 2 * alea(k); L.push({ i: k, p: [X, surSol(0, q) + 0.1 * Math.abs(Math.sin(T * v * 0.5 + k)), Z], ry: 0, cible: [x, 1.9, 0.2], e: q, phase: T * v + k }); } break; }

@@ -54,7 +54,7 @@ export const HB = { R: 2.37, iris: 1.74, r: 1.5, y: 1.62, z: 0.12, zi: Math.sqrt
 
 // ------------------------------------------------------------------ Événements (s)
 const calcul = (d: Donnees) => {
-  const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1], e0 = f(d, 11, 6) + 0.02, e1 = Math.max(e0 + 1.6, t(d, 12, 3) + 0.35);
+  const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1], e0 = f(d, 11, 6) + 0.02, e1 = Math.max(e0 + 1.6, t(d, 12, 3) - 0.3);
   return {
     c, fc, fin: d.fin,
     /** la cuillère se fige ; il se décale à gauche, puis à droite ; ils se tournent vers nous */ fige: 0.2, g: c("gauche") + 0.06, dr: mel(c("gauche"), fc("gauche"), 0.5), nous: t(d, 0, 9) - 0.12,
@@ -74,8 +74,9 @@ const memo = new WeakMap<Donnees, ReturnType<typeof calcul>>();
 export const E = (d: Donnees): ReturnType<typeof calcul> => { let e = memo.get(d); if (!e) memo.set(d, (e = calcul(d))); return e; };
 
 // ------------------------------------------------------------------ LA paupière (la seule fonction de la vidéo qui ferme un œil)
-/** Rang de fermeture : d'abord les trois du trottoir (ils feront les trois petits points), le plus vieux (n° 0) en dernier. */
-export const RANG: readonly number[] = (() => { const o = Array.from({ length: NVUS - 4 }, (_, k) => k + 4).sort((a, b) => alea(a * 3 + 1) - alea(b * 3 + 1)), r = new Array<number>(NVUS); [1, 2, 3, ...o, 0].forEach((i, k) => (r[i] = k)); return r; })();
+/** Rang de fermeture : d'abord les trois qui feront les trois petits points, puis ceux du banc et du trottoir, puis le toit et les fils (la lumière monte) ; le plus vieux (n° 0) en dernier. */
+const BAS = [5, 38, 4, 39, 6, 42, 36, 7, 41, 35, 40, 37];
+export const RANG: readonly number[] = (() => { const o = Array.from({ length: NVUS - 4 }, (_, k) => k + 4).filter((i) => !BAS.includes(i)).sort((a, b) => alea(a * 3 + 1) - alea(b * 3 + 1)), r = new Array<number>(NVUS); [1, 2, 3, ...BAS, ...o, 0].forEach((i, k) => (r[i] = k)); return r; })();
 /** Instant où l'œil n° `i` se ferme : les premiers un par un, lentement, puis de plus en plus vite. */
 export const ferme = (d: Donnees, i: number): number => mel(E(d).e0, E(d).e1, Math.pow(RANG[i % NVUS] / (NVUS - 1), 0.62));
 /** 0 = grand ouvert, 1 = fermé. RÈGLE STRICTE : rien, absolument rien, avant l'effet. Ensuite : la fermeture ; et, tout à la fin, un clin d'œil du plus vieux. */

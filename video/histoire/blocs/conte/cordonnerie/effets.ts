@@ -37,7 +37,7 @@ export function couronne(L: ListeO, k: (i: number) => number, y = 0.03, e = 0.66
 
 /** Au-dessus d'une paire allumée : un voile d'or debout et des grains qui montent (lisibles même au ras du sol). */
 function lueur(L: ListeO, P: V3, k: number, T: number, i: number): void {
-  if (k < 0.05) return; pq(L, [P[0], P[1] + 0.52, P[2]], [0.95, 1.05 * k], texLueur(), { alpha: true, opac: Math.round(k * 0.62 * 20) / 20, brut: 1.12 });
+  if (k < 0.05) return; pq(L, [P[0], P[1] + 0.52, P[2]], [0.95, 1.05 * k], texLueur(), { r: [0, PI, 0], alpha: true, opac: Math.round(k * 0.5 * 20) / 20, brut: 1.12 });
   for (let j = 0; j < 5; j++) { const u = fr(T * (0.42 + 0.16 * alea(i * 7 + j)) + alea(i * 11 + j * 3)), s = 0.085 * k * Math.sin(PI * u) ** 0.6; if (s > 0.012) sp(L, [P[0] + 0.62 * (alea(i * 5 + j) - 0.5) + 0.05 * h(T, 2, j), P[1] + 0.08 + 1.35 * u, P[2] + 0.4 * (alea(i * 3 + j) - 0.5)], [s, s, s], "#FFC23A", "lum", undefined, null, 1.1); }
 }
 /** Éclat de la paire la plus proche d'un brin d'herbe (0 s'il n'est pas sur la couronne) : là, l'herbe s'efface. */

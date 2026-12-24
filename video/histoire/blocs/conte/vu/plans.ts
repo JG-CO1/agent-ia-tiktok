@@ -66,9 +66,9 @@ export const PLANS_VU: PlanGen[] = [
   P("ilDit", "le père, à midi : il commence une phrase, l'efface… et écrit « t'as mangé ? »", 10, 13, (c) => { const k = lisse(c.p); return v(m3([0.7, 1.95, 7.6], [0.35, 1.9, 6.9], k), [0.1, 1.95, 0.2], 47, 0.5, 0.41, { flou: 0.25 }); }),
   // 11. ET TOI ?
   P("ecrit", "il écrit ; tous les yeux se penchent", 11, 0, (c) => { const k = lisse(c.p); return v(m3([0.7, 2.0, 6.6], [0.15, 1.9, 5.7], k), [-0.25, 1.45, 0.1], 48, 0.5, 0.45, { flou: 0.15, ...SOIR }); }),
-  P("effet", "L'EFFET : ils ferment les yeux pour la première fois, un par un ; chaque paupière devient un lampion", 11, 5, (c) => { const k = lisse(c.p); return v(m3([0.2, 2.3, 13.3], [0, 2.4, 12.7], k), m3([0, 3.05, 0], [0, 3.1, 0], k), 49, 0.5, 0.385, { flou: 0.0, ...SOIR, bloom: 0.26 }); }),
+  P("effet", "L'EFFET : ils ferment les yeux pour la première fois, un par un ; chaque paupière devient un lampion", 11, 5, (c) => { const k = c.p ** 1.5; return v(m3([0.3, 2.3, 13.3], [0, 2.4, 12.8], k), m3([0, 3.05, 0], [0, 3.1, 0], k), 49, 0.5, 0.385, { flou: 0.0, ...SOIR, bloom: 0.26 }); }),
   // 12. TROIS PETITS POINTS
-  P("points", "trois lampions montent et descendent ; la rue entière s'éclaire", 12, 0, (c) => { const k = lisse(c.p); return v(m3([0.8, 2.3, 11.6], [0.9, 2.0, 8.4], k), [0.1, mel(2.7, 1.9, k), 0.3], 49, 0.5, mel(0.4, 0.44, k), { flou: 0.03, ...SOIR, bloom: 0.26 }); }),
+  P("points", "trois lampions montent et descendent ; la rue entière s'éclaire", 12, 0, (c) => { const k = 1 - (1 - c.p) ** 1.7; return v(m3([0, 2.4, 12.8], [0.3, 2.42, 12.9], k), m3([0, 3.1, 0], [0.03, 3.1, 0], k), 49, 0.5, 0.385, { flou: 0.03, ...SOIR, bloom: 0.26 }); }, { continu: true }),
   P("longtemps", "longtemps", 12, 3, (c) => { const k = lisse(c.p); return v(m3([0.95, 1.85, 7.4], [0.4, 2.5, 12.9], k), [mel(0.05, 0, k), mel(1.6, 3.1, k), 0.2], 49, 0.5, mel(0.44, 0.385, k), { flou: 0.12, ...SOIR, bloom: 0.24 }); }),
   P("aussi", "au coin de la rue, le père rentre, téléphone à l'oreille : « Moi aussi. »", 12, 4, (c) => { const k = lisse(c.p); return v(m3([-3.3, 2.05, 7.5], [-3.0, 2.0, 6.9], k), [1.42, 1.5, -2.2], 47, 0.5, 0.45, { flou: 0.0, focus: 9.5, ...SOIR, bloom: 0.22 }); }),
   // 13. ET CHEZ TOI ?
