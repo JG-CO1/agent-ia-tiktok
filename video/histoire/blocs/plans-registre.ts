@@ -95,6 +95,7 @@ import { PLANS_CABINE } from "./conte/cabine/plans";
 import { PLANS_CRAVATE } from "./conte/cravate/plans";
 import { PLANS_PLANETARIUM } from "./conte/planetarium/plans";
 import { PLANS_BUS } from "./conte/bus/plans";
+import { PLANS_RADIO } from "./conte/radio/plans";
 import { PLANS_OBJETS } from "./conte/objets/plans";
 import { PLANS_COIFFEUR } from "./conte/coiffeur/plans";
 import { PLANS_PROMIS } from "./conte/promis/plans";
@@ -228,6 +229,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "cravate") return PLANS_CRAVATE;
   if (nom === "planetarium") return PLANS_PLANETARIUM;
   if (nom === "bus") return PLANS_BUS;
+  if (nom === "radio") return PLANS_RADIO;
   if (nom === "objets") return PLANS_OBJETS;
   if (nom === "coiffeur") return PLANS_COIFFEUR;
   if (nom === "promis") return PLANS_PROMIS;

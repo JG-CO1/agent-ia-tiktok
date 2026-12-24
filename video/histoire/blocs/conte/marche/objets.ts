@@ -156,7 +156,7 @@ export function sacRoulettes(L: ListeO, M: M4, roule: number, penche = 0.42): V3
   for (const s of [-1, 1]) tube(L, pt(B, [s * 0.2, 0.05, -0.12]), pt(B, [s * 0.2, 1.26, -0.12]), 0.045, "#D8DEE8", "metal"); bn(L, [0, 1.28, -0.12], [0.46, 0.07, 0.07], "#22222A", "cuir", undefined, B); return pt(B, [0, 1.28, -0.12]);
 }
 /** Ficelle qui ondule entre deux points. */
-export function ficelle(L: ListeO, a: V3, b: V3, creux: number, T: number, ep = 0.05, n = 9): void { let q: V3 = a; for (let i = 1; i <= n; i++) { const u = i / n, p = m3(a, b, u); p[1] -= creux * 4 * u * (1 - u); p[1] += 0.03 * Math.sin(T * 9 + i * 1.4) * Math.sin(PI * u); tube(L, q, p, ep, "#F2E2B8", "laine"); q = p; } }
+export function ficelle(L: ListeO, a: V3, b: V3, creux: number, T: number, ep = 0.05, n = 9, c1 = "#F2E2B8", c2 = c1): void { let q: V3 = a; for (let i = 1; i <= n; i++) { const u = i / n, p = m3(a, b, u); p[1] -= creux * 4 * u * (1 - u); p[1] += 0.03 * Math.sin(T * 9 + i * 1.4) * Math.sin(PI * u); tube(L, q, p, ep, i % 2 ? c1 : c2, "laine"); q = p; } }
 /** Plateau à roulettes sous chaque chose tirée. */
 export const plateau = (L: ListeO, M: M4, l: number, p: number, roule: number): void => { bn(L, [0, 0.24, 0], [l, 0.12, p], "#A8602A", "bois", undefined, M); for (const x of [-1, 1]) for (const z of [-1, 1]) { cn(L, [x * (l / 2 - 0.1), 0.16, z * (p / 2 - 0.25)], [0.32, 0.12, 0.32], "#22222A", "mat", [0, 0, PI / 2], M); bn(L, [x * (l / 2 - 0.03), 0.16, z * (p / 2 - 0.25)], [0.02, 0.26, 0.06], "#FFD84A", "metal", [roule, 0, 0], M); } };
 /** Manège : plateau, toit pointu rayé, quatre chevaux qui montent et descendent. */

@@ -4,7 +4,7 @@ import { affiche, arbre, banc, cadre, canape, chaise, fenetre, lampadaire, lampa
 import { bx, liste, pq, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type Eclairage } from "../atelier/Scene";
 import { texDamier, texPapier } from "../soustitres/toile";
-import { E, H, GUER, H_CAISSE, PYR, S_CANAPE, scene, type Donnees, type Lieu } from "./histoire";
+import { E, H, GUER, H_CAISSE, PYR, S_CANAPE, Z_BEB, scene, type Donnees, type Lieu } from "./histoire";
 import { bn, caisse, cageot, cn, enseigne, etal, so, type Fruit } from "./objets";
 import { texAffiche, texEnseigne } from "./toile";
 
@@ -40,7 +40,7 @@ function piece(L: ListeO, x: number, z0: number, z1: number, h: number, c: strin
 export const TAB: { p: V3; s: [number, number] } = { p: [0, 3.55, -2.62], s: [4.0, 2.19] }, S_CL = 0.6;
 export const PUPITRES: Array<[number, number, number]> = [[-2.75, -0.75, 0.75], [2.75, -0.75, -0.75]];
 function classe(): ListeO {
-  const L = liste(); piece(L, 4.1, -2.9, 7.6, 5.6, "#8AD6EA", "#D89A5A", "parquet", { h: 1.2, c: "#2E7AB8", k: "bois" });
+  const L = liste(); bx(L, [0, 0.2, -1.95], [4.6, 0.4, 1.5], "#C8854A", "bois", undefined, null, undefined, "estrade"); bn(L, [0, 0.41, -1.19], [4.6, 0.05, 0.06], "#FFD84A", "bois"); piece(L, 4.1, -2.9, 7.6, 5.6, "#8AD6EA", "#D89A5A", "parquet", { h: 1.2, c: "#2E7AB8", k: "bois" });
   const [w, h] = TAB.s, q = TAB.p; bn(L, [q[0], q[1], q[2] - 0.05], [w + 0.28, h + 0.28, 0.1], "#C8803E", "bois"); bn(L, [q[0], q[1] - h / 2 - 0.16, q[2] + 0.1], [w + 0.2, 0.08, 0.26], "#C8803E", "bois"); for (let i = 0; i < 5; i++) bn(L, [-1.2 + i * 0.5, q[1] - h / 2 - 0.1, q[2] + 0.12], [0.2, 0.05, 0.05], ["#FFFFFF", "#FFE07A", "#FF9AB0"][i % 3], "mat"); bn(L, [1.5, q[1] - h / 2 - 0.06, q[2] + 0.12], [0.34, 0.12, 0.16], "#6A7AC8", "tissu");
   enseigne(L, tr(null, [0, 5.12, -2.66]), "SILENCE, ON NÉGOCIE", [3.4, 0.5], "#C8283A");
   PUPITRES.forEach(([x, z, r], i) => { const M = repere([x, 0, z], r); table(L, M, [1.4, 1.1, 0.7], i ? "#FFC86A" : "#FFB04A"); chaise(L, tr(M, [0, 0, -0.9]), S_CL, "#E8485A", "lisse"); bn(L, [-0.3, 1.13, 0.02], [0.46, 0.05, 0.34], ["#12908A", "#7A3ABE"][i], "papier", [0, 0.1, 0], M); bn(L, [0.28, 1.12, 0.05], [0.32, 0.03, 0.26], "#FFFFFF", "papier", [0, -0.1, 0], M); });
@@ -80,7 +80,7 @@ function salon(): ListeO {
 const cache = new Map<string, ListeO>();
 export function decor(ou: string): ListeO { let L = cache.get(ou); if (!L) { const F: Record<Lieu, () => ListeO> = { marche, classe, trottoir, place, salon }; cache.set(ou, (L = F[ou as Lieu]())); } return L; }
 export function nuages(L: ListeO, T: number): void { for (let i = 0; i < 7; i++) { const x = -34 + i * 11 + 1.8 * Math.sin(T * 0.25 + i), y = 21 + 9 * alea(i * 3), g = 1.1 + 0.7 * alea(i * 5); for (let k = 0; k < 6; k++) so(L, [x + (k - 2.5) * 1.9 * g, y + 0.9 * g * Math.sin((PI * (k + 0.5)) / 6) + 0.5 * alea(i + k * 3), -74 + 2 * alea(k)], [3.4 * g, (1.7 + 1.1 * Math.sin((PI * (k + 0.5)) / 6)) * g, 2.4], "#FFFFFF", "sans"); } }
-export function mobile(d: Donnees, T: number, ou: string): ListeO { const L = liste(); if (ou === "trottoir" || ou === "place" || ou === "marche") nuages(L, T); void d; return L; }
+export function mobile(d: Donnees, T: number, ou: string): ListeO { const L = liste(); if (ou === "marche" && H.seg(d, T) === "s2p1") for (const x of [-0.68, 0.68]) caisse(L, tr(null, [x, 0, Z_BEB - 0.05]), [0.86, 0.5, 0.78], "caisse"); if (ou === "trottoir" || ou === "place" || ou === "marche") nuages(L, T); void d; return L; }
 
 // ------------------------------------------------------------------ Lumières
 export function lumiere(d: Donnees, T: number, ou: string): Eclairage {

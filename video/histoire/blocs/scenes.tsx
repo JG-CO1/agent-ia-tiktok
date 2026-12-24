@@ -288,6 +288,8 @@ import { HOQUET } from "./conte/hoquet/Decor";
 import { sonsHoquet } from "./conte/hoquet/sons";
 import { SOUSTITRES } from "./conte/soustitres/Decor";
 import { sonsSoustitres } from "./conte/soustitres/sons";
+import { MARCHE } from "./conte/marche/Decor";
+import { sonsMarche } from "./conte/marche/sons";
 import { FLOUE } from "./conte/floue/Decor";
 import { sonsFloue } from "./conte/floue/sons";
 import { CAVA } from "./conte/cava/Decor";
@@ -300,6 +302,8 @@ import { PLANETARIUM } from "./conte/planetarium/Decor";
 import { sonsPlanetarium } from "./conte/planetarium/sons";
 import { BUS } from "./conte/bus/Decor";
 import { sonsBus } from "./conte/bus/sons";
+import { RADIO } from "./conte/radio/Decor";
+import { sonsRadio } from "./conte/radio/sons";
 import { preparerAtelier } from "./conte/atelier/temps";
 import { MondeRires, cielRires } from "./conte/rires/Decor";
 import { sonsRires } from "./conte/rires/sons";
@@ -419,12 +423,14 @@ export const SCENES: Record<string, MiseEnScene> = {
   garantie: { ...GARANTIE, sons: sonsGarantie, preparer: preparerAtelier },
   hoquet: { ...HOQUET, sons: sonsHoquet, preparer: preparerAtelier },
   soustitres: { ...SOUSTITRES, sons: sonsSoustitres, preparer: preparerAtelier },
+  marche: { ...MARCHE, sons: sonsMarche, preparer: preparerAtelier },
   floue: { ...FLOUE, sons: sonsFloue, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },
   planetarium: { ...PLANETARIUM, sons: sonsPlanetarium, preparer: preparerAtelier },
   bus: { ...BUS, sons: sonsBus, preparer: preparerAtelier },
+  radio: { ...RADIO, sons: sonsRadio, preparer: preparerAtelier },
   batterie: { ...BATTERIE, sons: sonsBatterie, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },

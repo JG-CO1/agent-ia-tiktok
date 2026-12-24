@@ -110,6 +110,7 @@ function plage(L: ListeO, d: Donnees, T: number, cam: Cam): void {
 /** Rayon de l'onde (u) autour de la maison de Sacha. */
 export function rayon(d: Donnees, T: number): number { const e = E(d); return T < e.fc("s10p2") + 0.01 ? mel(1.5, 15, borne((T - e.c("s10p2") + 0.1) / (e.fc("s10p2") - e.c("s10p2")))) : mel(13, 50, borne((T - e.c("s10p4")) / (0.72 * (e.fc("s10p4") - e.c("s10p4"))))); }
 function ville(L: ListeO, d: Donnees, T: number, cam: Cam): void {
+  if (!FENETRES.length) decor("ville"); // la liste des fenêtres naît avec le décor : une image rendue seule doit déjà l'avoir
   const R = rayon(d, T), G = ["#FFFFFF", "#FFC21E", "#FF8A6A", "#7ADFC0", "#FFB0D0"];
   for (const f of FENETRES) { const a = R - f.d, on = a > 0, neuf = on ? Math.exp(-a / 2.2) : 0; bn(L, f.p, [0.78, 0.98, 0.03], on ? (neuf > 0.5 ? "#FFFFFF" : "#FFE28A") : "#50708E", on ? "lum" : "lisse", undefined, null, on ? (neuf > 0.5 ? 1.7 : 1.05) : undefined); if (on && neuf < 0.5) { const q: V3 = [f.p[0], f.p[1] - 0.16 + 0.03 * h(T, 6, f.g), f.p[2] + 0.05], c = G[f.g % 5]; bn(L, [q[0], q[1] - 0.12, q[2]], [0.34, 0.4, 0.08], c, "laine"); bn(L, [q[0], q[1] + 0.2, q[2]], [0.24, 0.24, 0.1], ["#F2C6A2", "#8A5636", "#E8BC98"][f.g % 3], "peau"); if (f.g % 2) bn(L, [q[0] + 0.2, q[1] + 0.16 + 0.04 * h(T, 9, f.g), q[2]], [0.09, 0.36, 0.08], c, "laine", [0, 0, -0.4 + 0.3 * h(T, 9, f.g)]); } if (on && neuf > 0.55) halo(L, [f.p[0], f.p[1], f.p[2] + 0.2], cam, 1.6 * neuf, 0.75 * neuf); }
   onde(L, SOURCE, cam, R, 0.85 * (1 - 0.6 * borne(R / 50)), T, 40);

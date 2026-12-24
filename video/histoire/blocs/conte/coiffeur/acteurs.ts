@@ -51,7 +51,7 @@ function mireille(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: O = {}):
   return acteur(r.id ?? "mireille", p, ry, EM, pose, style, yeux(c.T, { ...face, traits: ["cils", ...(face.traits ?? [])] }, 0.87), { ...r, ouv: r.ouv ?? parle(c.d, c.T, "mireille"), plus: (L, sq, T) => {
     // un haut chignon de coiffeuse, piqué de deux baguettes dorées, une boucle devant chaque oreille
     const H_ = sq.tete, c1 = "#B24E28", c2 = "#C8683A"; sp(L, [0, 1.06, -0.12], [0.72, 0.4, 0.66], c1, "laine", undefined, H_); sp(L, [0.02, 1.27, -0.14], [0.54, 0.36, 0.52], c2, "laine", [0, 0, 0.2], H_); sp(L, [0, 1.44, -0.14], [0.32, 0.24, 0.32], c1, "laine", undefined, H_);
-    for (const s of [-1, 1]) { bx(L, [0, 1.3, -0.1], [0.9, 0.045, 0.045], OR, "metal", [0, 0.25 * s, 0.55 * s], H_, undefined, false); sp(L, [s * 0.4, 1.3 + 0.24, -0.1], [0.09, 0.09, 0.09], "#FFF0C0", "lisse", undefined, H_); sp(L, [s * 0.45, 0.42, 0.24], [0.13, 0.32, 0.14], c2, "laine", undefined, H_); sp(L, [s * 0.46, 0.22, 0.26], [0.12, 0.13, 0.13], c1, "laine", undefined, H_); }
+    for (const s of [-1, 1]) { bx(L, [0, 1.3, -0.1], [0.9, 0.045, 0.045], OR, "metal", [0, 0.25 * s, 0.55 * s], H_, undefined, false); sp(L, [s * 0.375, 1.3 + 0.235, -0.195], [0.09, 0.09, 0.09], "#FFF0C0", "lisse", undefined, H_); sp(L, [s * 0.45, 0.42, 0.24], [0.13, 0.32, 0.14], c2, "laine", undefined, H_); sp(L, [s * 0.46, 0.22, 0.26], [0.12, 0.13, 0.13], c1, "laine", undefined, H_); }
     // poche à outils : un second peigne
     bx(L, [-0.27, 0.3, 0.29], [0.26, 0.24, 0.05], "#D8568C", "tissu", undefined, sq.torse, undefined, false); bx(L, [-0.3, 0.45, 0.3], [0.05, 0.16, 0.03], "#3A8AD8", "lisse", undefined, sq.torse, undefined, false); r.plus?.(L, sq, T); } });
 }
