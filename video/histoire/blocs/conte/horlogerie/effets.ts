@@ -138,7 +138,7 @@ const OR_STYLE = <S,>(s: S): S => s;
 function bocalStar(L: ListeO, d: Donnees, T: number, p: Plan): void {
   const e = E(d);
   if (p === "claque") {
-    const j: V3 = [0.2, HC, 0.22], s = 1.3, f = k01(T, e.c("claque") - 0.12, e.clac), choc = Math.exp(-14 * Math.max(0, T - e.clac)) * (T > e.clac ? 1 : 0), M = tr(null, j, [0, 0, 0], [s * (1 + 0.05 * choc), s * (1 - 0.06 * choc), s]); bocal(L, M, T, { c: OR, sansCouvercle: true, lum: 1 }); couvercle(L, tr(null, [j[0], HC + 0.55 * s + 0.34 * (1 - f * f), j[2]], [0, 0, 0.3 * (1 - f)], s));
+    const j: V3 = [0.2, HC, 0.22], s = 1.3, f = k01(T, e.c("claque") - 0.12, e.clac), choc = Math.exp(-14 * Math.max(0, T - e.clac)) * (T > e.clac ? 1 : 0), M = tr(null, j, [0, 0, 0], [s * (1 + 0.05 * choc), s * (1 - 0.06 * choc), s]); bocal(L, M, T, { c: OR, sansCouvercle: true, lum: 0 }); montre(L, [j[0], HC + 0.68, j[2] - 0.02], 0.1, T, 0.46, 1, 0.05 * Math.sin(T * 5)); couvercle(L, tr(null, [j[0], HC + 0.55 * s + 0.34 * (1 - f * f), j[2]], [0, 0, 0.3 * (1 - f)], s));
     const k = lisse(borne((T - e.etiq + 0.12) / 0.12)); if (k > 0.02) pq(L, [j[0], HC + 0.3 + 0.12 * (1 - k), j[2] + 0.295 + 0.7 * (1 - k)], [0.6, 0.4125], texEtiquette("DIMANCHE", "15 H"), { rug: 0.85, r: [0, 0, 0.5 * (1 - k) + 0.05 * Math.exp(-12 * Math.max(0, T - e.etiq)) * Math.sin(60 * T)] });
     // « dix euros » : dix pièces s'empilent à côté du bocal, une par une
     for (let i = 0; i < 10; i++) { const a = borne((T - e.pieces - i * 0.045) / 0.1); if (a > 0) piece(L, [0.92 + 0.02 * Math.sin(i * 2.7), HC + 0.025 + 0.047 * i + 0.4 * (1 - a * a), 0.3 + 0.02 * Math.cos(i * 1.9)], { r: 0.15, ry: i, pen: 0.5 * (1 - a) }); }

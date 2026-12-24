@@ -32,7 +32,7 @@ const CLIGNE = (z: number): EtatA => v([0.2, 1.75, z], [0.2, 1.3, 0.75], 47, 0.5
 export const PLANS_HORLOGERIE: PlanGen[] = [
   // 1. 10 € L'HEURE ?!
   pl("ouvre", "l'horloger tire de sa poitrine une montre de lumière ; dix pièces roulent vers lui", (c) => { const k = pose(c, 0.7); return v(m3([-1.2, 2.2, 3.95], [-0.5, 2.0, 6.1], k), m3([-1.16, 1.84, 0.0], [-1.0, 1.72, -0.2], k), mel(51, 52, k), 0.5, mel(0.5, 0.52, k), { flou: 0.08, texte: 1 - k01(c.T, 0.62, 0.8) }); }),
-  pl("claque", "le bocal claque, l'étiquette : DIMANCHE 15 H", (c) => { const e = E(N(c)); return v(plusV(m3([0.85, 3.5, 3.7], [0.42, 3.42, 3.2], pose(c, 0.5)), secousse(c.T, 0.03 * fen(c.T, e.etiq - 0.01, e.etiq, e.etiq + 0.08, e.etiq + 0.25))), [0.3, 2.3, -0.1], 47, 0.5, 0.4, { flou: 0.2 }); }),
+  pl("claque", "le bocal claque, l'étiquette : DIMANCHE 15 H", (c) => { const e = E(N(c)); return v(plusV(m3([0.85, 3.5, 3.7], [0.42, 3.42, 3.2], pose(c, 0.5)), secousse(c.T, 0.03 * fen(c.T, e.etiq - 0.01, e.etiq, e.etiq + 0.08, e.etiq + 0.25))), [0.3, 2.3, -0.1], 47, 0.5, 0.385, { flou: 0.2 }); }),
   // 2. COMME UNE MONTRE
   pl("sort", "le geste entier : la montre sort du cœur au bout de sa chaîne", (c) => { const k = lisse(c.p); return v(m3([-1.75, 2.05, 5.7], [-0.1, 2.15, 5.7], k), [-1.08, 1.72, -0.2], 52, 0.5, 0.52, { flou: 0.12 }); }),
   pl("brille", "ça brillait : l'or sur les deux visages", (c) => v(m3([-0.75, 2.15, 5.6], [-0.95, 2.2, 5.1], lisse(c.p)), [-1.16, 2.0, -0.2], 50, 0.5, 0.42, { flou: 0.5 })),

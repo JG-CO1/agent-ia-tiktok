@@ -45,7 +45,7 @@ export const ES = 0.88, EP = 1.05, EC = 0.86;
 /** combien de « vus » : quarante-six, tous de son père */
 export const NVUS = 46;
 /** Abribus : le banc, la place de Samir et celle du père, le dossier. */
-export const BANC: V3 = [0, 0, 0], H_BANC = 0.44, X_SAMIR = -0.66, X_PAPA = 0.72;
+export const BANC: V3 = [0, 0, 0], H_BANC = 0.44, X_SAMIR = -0.76, X_PAPA = 0.9;
 /** Le coin de la rue, où le père apparaît. */
 export const COIN: V3 = [4.9, 0, -4.6];
 
@@ -98,7 +98,7 @@ export const J_SUIT = garde("suit", (d) => trajet([[6, 0.2], [13, 0.3]], E(d).pa
 export const J_SUIT2 = garde("suit2", (d) => passe([[6, 0.2], [13, 0.3]], 0, E(d).part + 0.34, 2.6));
 /** Les gens de la rue : le facteur et son œil, la dame et ses trois. */
 export const J_FACTEUR = garde("facteur", (d) => passe([[-6, 0.35], [8, 0.35]], 5.6, E(d).c("gens"), 1.9));
-export const J_DAME = garde("dame", (d) => passe([[9, -0.75], [-6, -0.75]], 6.2, E(d).c("gens"), 1.7));
+export const J_DAME = garde("dame", (d) => passe([[-6, 0.3], [12, 0.3]], 8.9, E(d).c("gens"), 1.75));
 export const J_COPINE = garde("cop", (d) => trajet([[-6.5, 0.8], [-0.92, 0.66]], E(d).c("copine") - 0.75, 3.8, { ryFin: 1.05, arrivee: E(d).c("copine") + 0.5 }));
 export const J_VEDETTE = garde("vedette", (d) => passe([[-12, 0.2], [16, 0.2]], 11, E(d).c("vedette"), 1.75));
 /** Le père rentre : il tourne au coin de la rue. */

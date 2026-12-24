@@ -68,9 +68,9 @@ void main() {
   float l = pow(clamp(dot(c, vec3(0.30, 0.59, 0.11)), 0.0, 1.0), 0.55);
   vec3 v = normalize(cameraPosition - vW); float f = 1.0 - abs(dot(normalize(vN), v)); float bord = pow(f, 2.2);
   // or clair, ambre dans les creux : on reconnaît ses boucles, sa veste, son sourire
-  vec3 o = mix(vec3(0.62, 0.22, 0.020), vec3(1.16, 0.74, 0.20), smoothstep(0.10, 0.85, l));
+  vec3 o = mix(vec3(0.62, 0.22, 0.020), vec3(1.12, 0.62, 0.11), smoothstep(0.10, 0.85, l));
   o *= 0.60 + 0.52 * max(0.0, dot(normalize(vN), normalize(vec3(0.35, 0.62, 0.70)))) + 0.07 * sin(vW.y * 9.0 - uT * 4.0 + vW.x * 3.0);
-  o += vec3(0.95, 0.66, 0.26) * bord * 0.75;
+  o += vec3(0.98, 0.60, 0.18) * bord * 0.75;
   float a = uK * (uVisage > 0.5 ? 0.96 : mix(0.84, 0.98, bord));
   gl_FragColor = vec4(o, a);
 }`;

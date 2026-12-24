@@ -71,7 +71,7 @@ export const PLANS_CORDONNERIE: PlanGen[] = [
   // 12. LE PETIT DU CP
   P("s12p1", "ce matin : un petit, tout seul sur le banc ; derrière l'arbre, Manon", 11, 0, (c) => v(m3([-0.1, 2.35, -13.6], [-0.35, 2.15, -12.9], lisse(c.p)), m3([-0.75, 1.4, -7.0], [-0.82, 1.35, -7.4], lisse(c.p)), 47, 0.5, 0.48, { flou: 0.04 })),
   P("s12p2", "les baskets se tournent ; elle regarde ses pieds, puis le petit", 11, 10, (c) => { const e = E(N(c)), k = k01(c.T, e.tourne2 + 0.15, e.tourne2 + 0.75); return v(m3([-0.95, 1.25, -2.6], [-1.05, 1.75, -2.9], k), m3([0.14, 0.95, 1.1], [0.14, 1.3, 1.1], k), 49, 0.5, 0.47, { flou: 0.2 }); }),
-  P("s12p3", "« je les ai laissées faire » : elle passe la grille", 11, 15, (c) => { const M = manon(c); return v([mel(0.3, -0.1, lisse(c.p)), mel(2.4, 2.2, lisse(c.p)), -13.8], [mel(M[0], -0.98, 0.95), 1.2, mel(M[2], -8.4, 0.4)], 50, 0.5, 0.47, { flou: 0.04 }); }),
+  P("s12p3", "« je les ai laissées faire » : elle passe la grille", 11, 15, (c) => { const M = manon(c); return v([mel(0.3, -0.1, lisse(c.p)), mel(2.4, 2.2, lisse(c.p)), -13.8], [mel(-0.98, -0.72, lisse(c.p)), 1.2, mel(M[2], -8.4, 0.4)], 50, 0.5, 0.47, { flou: 0.04 }); }),
   // 13. LA QUESTION
   P("s13p1", "sur le banc rouge, les baskets battent la mesure ; derrière l'arbre, les empreintes d'or", 12, 0, (c) => v(m3([-0.4, 2.5, -15.1], [-0.46, 2.25, -14.2], lisse(c.p)), m3([-0.42, 1.25, -8.2], [-0.42, 1.15, -8.4], lisse(c.p)), 48, 0.5, 0.47, { flou: 0.06 })),
 ];

@@ -1,0 +1,320 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "marche",
+  "episode": "humour-negocie",
+  "id": "humour-negocie",
+  "titre": "DANS MA VILLE, ON NÉGOCIE TOUT, MÊME LES NOTES… SAUF MOI 😂",
+  "publication": {
+    "titre": "Dans ma ville, on négocie TOUT, même les notes… sauf moi 😂",
+    "bio": [
+      "Ici, le prix marqué, c'est juste pour lancer la discussion. Moi, j'ai payé. Le mec s'est évanoui.",
+      "Ma mamie, elle part au marché avec un euro. Elle revient avec le marché."
+    ],
+    "question": "Et toi, frérot, c'est quoi le truc que t'as le mieux négocié ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Marche",
+      "#Mamie",
+      "#Drole",
+      "#Wesh"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai payé l'prix marqué. Le vendeur est tombé dans les pommes !",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai eu deux en maths. J'ai négocié : dix-huit."
+    },
+    {
+      "texte": "Ma mamie part avec un euro. Elle r'vient avec le marché."
+    },
+    {
+      "texte": "Mon chien veut trois croquettes pour s'asseoir."
+    },
+    {
+      "texte": "J'ai dit « OK ». Tout l'monde a crié."
+    }
+  ],
+  "twist": "Dans la ville de Yanis (héros), on négocie tout : les notes, l'heure du coucher, même le chien veut trois croquettes pour s'asseoir. Lui ne sait pas : il dit toujours « OK ». Il paie une pomme au prix marqué et le vendeur, ému, tombe à la renverse… dans les pommes. En classe, une élève passe de deux à huit avec une gomme en prime ; lui avait quinze, il repart avec neuf. Sa mamie est une légende : elle part au marché avec un euro et elle revient avec le marché, tous les stands derrière elle. Elle lui apprend le secret : tu dis rien, et tu regardes. Il essaie : le vendeur craque tout seul et lui donne les pommes, le cageot, le camion. Gonflé à bloc, il rentre et tente le silence sur son père… qui se tait aussi. Et c'est Yanis qui craque : la chambre, la vaisselle, et la cave. C'est Mamie qui avait appris à son père. Personne n'est moqué, aucun humour d'autorité.",
+  "cloture": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "pommes",
+    "négocie",
+    "marché",
+    "euro",
+    "Mamie",
+    "mamie",
+    "croquettes",
+    "camion",
+    "Vendu"
+  ],
+  "mots_rouges": [
+    "TOUT",
+    "OK",
+    "CENT",
+    "rien",
+    "neuf",
+    "cave"
+  ],
+  "voix_persos": {
+    "yanis": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "vendeur": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.28,
+      "style": 0.7
+    },
+    "prof": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "eleve": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.14,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.66
+    },
+    "papa": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Dans les pommes",
+      "texte": "J'ai payé l'prix marqué. Le vendeur est tombé dans les pommes !",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "J'ai payé l'prix marqué. Le vendeur est tombé dans les pommes !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "On négocie tout",
+      "texte": "Dans ma ville, on négocie TOUT. Tout, frère. Et moi… j'sais pas faire.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Dans ma ville, on négocie TOUT. Tout, frère. Et moi… j'sais pas faire.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Les notes",
+      "texte": "Deux sur vingt. Dix-huit. Huit, et j'te donne ma gomme. Vendu ! Moi, j'avais quinze. J'suis r'parti avec neuf.",
+      "repliques": [
+        {
+          "qui": "prof",
+          "texte": "Deux sur vingt.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "eleve",
+          "texte": "Dix-huit.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "prof",
+          "texte": "Huit, et j'te donne ma gomme.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "eleve",
+          "texte": "Vendu !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "yanis",
+          "texte": "Moi, j'avais quinze. J'suis r'parti avec neuf.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Même le chien ! Tu lui dis assis, il veut trois croquettes.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Même le chien ! Tu lui dis assis, il veut trois croquettes.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "OK",
+      "texte": "La pomme, un euro ! OK. Non mais… dix ! OK. CENT ?! OK ! Mais défends-toi, gros !",
+      "repliques": [
+        {
+          "qui": "vendeur",
+          "texte": "La pomme, un euro !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "yanis",
+          "texte": "OK.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "vendeur",
+          "texte": "Non mais… dix !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "yanis",
+          "texte": "OK.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "vendeur",
+          "texte": "CENT ?!",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "yanis",
+          "texte": "OK !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "vendeur",
+          "texte": "Mais défends-toi, gros !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Mamie",
+      "texte": "Alors que ma mamie… Elle part au marché avec un euro. Elle r'vient avec le marché.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Alors que ma mamie… Elle part au marché avec un euro. Elle r'vient avec le marché.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le secret",
+      "texte": "Écoute-moi, mon p'tit. Tu dis rien. Tu r'gardes. Et t'attends.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Écoute-moi, mon p'tit. Tu dis rien. Tu r'gardes. Et t'attends.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le silence",
+      "texte": "La pomme, cinq euros ! … Quatre ? … Deux ! Allez, c'est cadeau ! Prends l'cageot ! Prends mon camion !",
+      "repliques": [
+        {
+          "qui": "vendeur",
+          "texte": "La pomme, cinq euros !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "vendeur",
+          "texte": "… Quatre ?",
+          "pause_avant": 1.5
+        },
+        {
+          "qui": "vendeur",
+          "texte": "… Deux ! Allez, c'est cadeau ! Prends l'cageot ! Prends mon camion !",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "À la maison",
+      "texte": "Wesh ! J'suis trop fort ! J'rentre chez moi, tranquille. Range ta chambre.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Wesh ! J'suis trop fort ! J'rentre chez moi, tranquille.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "papa",
+          "texte": "Range ta chambre.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Il se tait aussi",
+      "texte": "J'ai rien dit. J'l'ai r'gardé. Et lui… il a rien dit non plus.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "J'ai rien dit. J'l'ai r'gardé. Et lui… il a rien dit non plus.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Yanis craque",
+      "texte": "OK ! La chambre ! Et la vaisselle ! Et la cave ! Vendu. Qui lui a tout appris, à ton avis ?",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "OK ! La chambre ! Et la vaisselle ! Et la cave !",
+          "pause_avant": 1.5
+        },
+        {
+          "qui": "papa",
+          "texte": "Vendu.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "mamie",
+          "texte": "Qui lui a tout appris, à ton avis ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

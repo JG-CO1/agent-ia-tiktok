@@ -100,6 +100,7 @@ import { PLANS_RADIO } from "./conte/radio/plans";
 import { PLANS_OBJETS } from "./conte/objets/plans";
 import { PLANS_COIFFEUR } from "./conte/coiffeur/plans";
 import { PLANS_CORDONNERIE } from "./conte/cordonnerie/plans";
+import { PLANS_VU } from "./conte/vu/plans";
 import { PLANS_HORLOGERIE } from "./conte/horlogerie/plans";
 import { PLANS_PROMIS } from "./conte/promis/plans";
 import { PLANS_LITS } from "./conte/lits/plans";
@@ -243,6 +244,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "objets") return PLANS_OBJETS;
   if (nom === "coiffeur") return PLANS_COIFFEUR;
   if (nom === "cordonnerie") return PLANS_CORDONNERIE;
+  if (nom === "vu") return PLANS_VU;
   if (nom === "horlogerie") return PLANS_HORLOGERIE;
   if (nom === "promis") return PLANS_PROMIS;
   if (nom === "lits") return PLANS_LITS;

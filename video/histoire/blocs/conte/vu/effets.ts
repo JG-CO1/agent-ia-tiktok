@@ -1,7 +1,7 @@
 /** « Règle n°32 » (regle-vu) — ce qui bouge : les « vus » et leurs lampions, volets, panneau qui tourne, ceintures du bus, rue qui défile, pluie, neige, brouillon du père. PUR. */
 import type { ListeO } from "../atelier/Scene";
-import { tr } from "../fleurs/poses";
-import { alea, bx, cy, fondre, gouttes, liste, neige, nuance, pluie, poussiere, pq, impacts, rai, vapeur } from "./outils";
+import { alea, tr } from "../fleurs/poses";
+import { bx, cy, fondre, gouttes, liste, neige, nuance, pluie, poussiere, pq, impacts, rai, vapeur } from "./outils";
 import { teteDe } from "./acteurs";
 import { E, H, H_BANC, PI, borne, clarte, f, fen, k01, lisse, mel, t, type Donnees, type V3 } from "./histoire";
 import { CART, SIEGES, X_SIEGE, vus } from "./vus";
@@ -62,7 +62,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
         const w = T - e.envoie; if (w > 0 && w < 1.6) { const k = lisse(borne(w / 0.2)), y = 1.75 + 1.9 * lisse(borne(w / 1.4)), x = -0.62 - 0.35 * Math.sin(w * 2.2), M = tr(null, [x, y, 1.02], [0, 0.1, 0.12 * Math.sin(w * 6)], 0.9 * k); bx(L, [0, 0, 0], [0.5, 0.32, 0.12], "#58B96A", "papier", N, M, N, false); bx(L, [-0.14, -0.19, 0], [0.14, 0.14, 0.11], "#58B96A", "papier", [0, 0, 0.785], M, N, false); for (let i = 0; i < 2; i++) bx(L, [-0.03 * i, 0.05 - 0.1 * i, 0.065], [0.34 - 0.08 * i, 0.035, 0.012], "#FFFFFF", "mat", N, M, N, false); }
         const q = T - e.plop; if (q > 0 && q < 0.4) { const m = teteDe(d, "monsieur", T)!; for (let i = 0; i < 10; i++) { const a = i * 0.63, r = 0.25 + 1.1 * q; S(L, [m[0] - 0.42 + Math.cos(a) * r, 1.4 + Math.sin(a) * r * 0.7, 0.85], [0.07 * (1 - q / 0.4), 0.07 * (1 - q / 0.4), 0.07], "#FFFDF4", "mat"); } }
       }
-      if (pl === "nait") { const q = T - e.sort; if (q > 0 && q < 0.4) for (let i = 0; i < 10; i++) { const a = i * 0.63, r = 0.25 + 1.3 * q; S(L, [6.28 + Math.cos(a) * r, 1.8 + Math.sin(a) * r, 0.86], [0.08 * (1 - q / 0.4), 0.08 * (1 - q / 0.4), 0.08], "#FFFDF4", "mat"); } }
+      if (pl === "nait") { const q = T - e.sort; if (q > 0 && q < 0.4) for (let i = 0; i < 10; i++) { const a = i * 0.63, r = 0.25 + 1.3 * q; S(L, [6.7 + Math.cos(a) * r, 1.8 + Math.sin(a) * r, 0.7], [0.08 * (1 - q / 0.4), 0.08 * (1 - q / 0.4), 0.08], "#FFFDF4", "mat"); } }
       if (pl === "cligne") { const w = T - e.souffle, h = teteDe(d, "samir", T)!; if (w > 0.05 && w < 0.75) for (let i = 0; i < 7; i++) { const k = borne((w - 0.05 - i * 0.05) / 0.4); if (k > 0 && k < 1) S(L, [h[0] + 0.5 + 0.75 * k, h[1] - 0.12 + 0.1 * Math.sin(i * 2) * k, h[2] + 0.3 + 0.12 * k], [0.16 * (0.4 + k) * (1 - k), 0.13 * (0.4 + k) * (1 - k), 0.13], "#FFFFFF", "neige"); } }
       if (pl === "vedette") { // ils se bousculent comme des photographes : deux éclairs doux par seconde, au plus
         for (let i = 0; i < 6; i++) { const t0 = e.col + 0.12 + i * 0.55, w = (T - t0) / 0.3; if (w > 0 && w < 1) { const v = V[(i * 5 + 1) % V.length]; if (v) S(L, [v.p[0] + 0.1, v.p[1] + 0.55, v.p[2]], [0.34 * Math.sin(PI * w), 0.34 * Math.sin(PI * w), 0.34], "#FFF4D0", "lum", null, 1.2); } }
@@ -92,7 +92,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
         bx(L, [x, y, z - 0.06 * p], [1.62 * k, 0.5 * k, 0.16], "#B8261E", "lisse", N, null, N, false); pq(L, [x, y, z + 0.085 - 0.06 * p], [1.6 * k, 0.47 * k], texBouton(), { alpha: true, brut: 0.9 });
         [-1, 1].forEach((q, i) => { const v: V3 = [x + q * 0.78, y - 0.62 + 0.02 * Math.sin(T * 5 + i), z - 0.12]; oeil(L, { i: 130 + i, p: v, ry: -q * 0.2 + 0, rx: -0.28, e: 0.6, ferme: 0, pose: 1, iris: ["#3F7FB8", "#5A7A3A"][i], lettres: undefined }); for (const w of [-1, 1]) cy(L, [v[0] + w * 0.16, y - 0.34, z - 0.02], [0.05, 0.26, 0.05], NUIT2, "tissu", N, null, N, false); });
       }
-      if (pl === "question") { barquette(L, [0.03, H_BANC, 0.12]); gamelle(L, tr(null, [1.36, H_BANC, 0.04]), false); }
+      if (pl === "question") { barquette(L, [0.1, H_BANC, 0.2]); gamelle(L, tr(null, [1.36, H_BANC, 0.04]), false); }
       if (pl === "aussi" || pl === "question") void 0;
       void s; void NUIT2; void nuance; void fen; void k01; void clarte; void fondre;
       break;

@@ -59,7 +59,7 @@ export function oeil(L: ListeO, v: Vu, cam?: V3): void {
   if (v.lettres !== false && k < 0.6) { const q = tr(tr(M, [0, 0, 0], [0.8, 0, 0]), [0, 0, R + 0.004]), c = "#22305F";
     B(L, [-0.075, 0, 0], [0.022, 0.1, 0.012], c, "sans", q, [0, 0, 0.27]); B(L, [-0.045, 0, 0], [0.022, 0.1, 0.012], c, "sans", q, [0, 0, -0.27]);
     B(L, [0.028, 0.008, 0], [0.022, 0.086, 0.012], c, "sans", q); B(L, [0.088, 0.008, 0], [0.022, 0.086, 0.012], c, "sans", q); B(L, [0.058, -0.04, 0], [0.07, 0.022, 0.012], c, "sans", q); }
-  if (v.i === 1) for (const s of [0]) { const G = tr(M, [s, 0, 0.36]); for (let j = 0; j < 14; j++) { const w = (j * PI) / 7; B(L, [Math.cos(w) * 0.235, Math.sin(w) * 0.235, 0.04], [0.03, 0.115, 0.03], "#D8483A", "lisse", G, [0, 0, w]); } for (const x of [-1, 1]) B(L, [x * 0.29, 0.02, -0.12], [0.03, 0.03, 0.34], "#D8483A", "lisse", G, [0, x * 0.32, 0]); }
+  if (v.i === 1) { const G = tr(M, [0, 0, 0.36]); for (let j = 0; j < 14; j++) { const w = (j * PI) / 7; B(L, [Math.cos(w) * 0.215, Math.sin(w) * 0.215, 0.03], [0.026, 0.105, 0.026], "#D8483A", "lisse", G, [0, 0, w]); } for (const x of [-1, 1]) B(L, [x * 0.29, 0.02, -0.12], [0.03, 0.03, 0.34], "#D8483A", "lisse", G, [0, x * 0.32, 0]); }
   if (v.larme) { const q = tr(tr(M, [0, 0, 0], [0.62, -0.42, 0]), [0, 0, R + 0.02]); S(L, [0, -0.02 * v.larme, 0], [0.1 * v.larme, 0.135 * v.larme, 0.07 * v.larme], "#7FC8FA", "lisse", q); S(L, [0.015, 0.012, 0.035 * v.larme], [0.026, 0.03, 0.02], "#FFFFFF", "lum", q, 0.9); }
   // --- deux petites pattes (elles restent d'aplomb quand il lève les yeux)
   const po = v.pose ?? 1, ph = v.phase;
@@ -107,7 +107,7 @@ export function bonnetBain(L: ListeO, sq: Sq): void { const M = sq.tete; S(L, [0
 export function chaussons(L: ListeO, sq: Sq, peau: string): void { for (const [g, p] of [[sq.genouG, sq.piedG], [sq.genouD, sq.piedD]] as Array<[M4, M4]>) { B(L, [0, -0.2, 0.005], [0.405, 0.34, 0.425], peau, "peau", g); B(L, [0, -0.045, 0.08], [0.49, 0.12, 0.42], "#4FB8C8", "laine", p); B(L, [0, -0.09, 0.3], [0.45, 0.06, 0.24], "#4FB8C8", "laine", p); } }
 /** Trottinette (repère : milieu du plateau au sol, avant vers +z). */
 export function trottinette(L: ListeO, M: M4, roule = 0): void {
-  B(L, [0, 0.2, 0], [0.34, 0.07, 1.3], "#2FB3A6", "tole", M); B(L, [0, 0.24, 0.0], [0.28, 0.015, 1.1], "#2A2E38", "mat", M);
+  bx(L, [0, 0.2, 0], [0.34, 0.07, 1.3], "#2FB3A6", "tole", undefined, M, undefined, "trottinette"); B(L, [0, 0.24, 0.0], [0.28, 0.015, 1.1], "#2A2E38", "mat", M);
   for (const z of [-0.68, 0.72]) { Y(L, [0, 0.16, z], [0.32, 0.09, 0.32], "#22242C", "mat", M, [0, 0, PI / 2]); Y(L, [0, 0.16, z], [0.15, 0.1, 0.15], "#F2C040", "lisse", M, [roule, 0, PI / 2]); }
   Y(L, [0, 0.98, 0.62], [0.08, 1.66, 0.08], "#C8CCD4", "metal", M, [-0.08, 0, 0]); Y(L, [0, 1.78, 0.55], [0.07, 0.84, 0.07], "#22242C", "mat", M, [0, 0, PI / 2]);
 }

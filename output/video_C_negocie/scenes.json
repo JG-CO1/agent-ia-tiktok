@@ -1,0 +1,567 @@
+{
+ "titre": "Dans ma ville, on négocie TOUT, même les notes… sauf moi 😂",
+ "duree_s": 76.14,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 159,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Dans les pommes",
+   "debut_s": 0,
+   "fin_s": 4.22,
+   "texte": "J'ai payé l'prix marqué. Le vendeur est tombé dans les pommes !",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "J'ai payé l'prix marqué. Le vendeur est tombé dans les pommes !",
+     "debut_s": 0.11,
+     "fin_s": 4.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 0.89,
+     "image": "Bruno, déjà à l'horizontale, tombe dans sa pyramide de pommes qui explose ; Yanis lui tend 1 € ; toute la foule se prend la tête"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 0.89,
+     "duree_s": 0.8,
+     "image": "Yanis, sa pièce entre deux doigts, ne comprend rien ; une pomme lui tombe sur la tête"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 1.69,
+     "duree_s": 2.48,
+     "image": "vu d'en haut : bras en croix dans les pommes, la dernière lui tombe sur le front ; Yanis tend toujours sa pièce"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "On négocie tout",
+   "debut_s": 4.22,
+   "fin_s": 9.78,
+   "texte": "Dans ma ville, on négocie TOUT. Tout, frère. Et moi… j'sais pas faire.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Dans ma ville, on négocie TOUT. Tout, frère. Et moi… j'sais pas faire.",
+     "debut_s": 4.22,
+     "fin_s": 9.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 4.16,
+     "duree_s": 0.95,
+     "image": "deux bébés : une tétine contre un doudou ; l'ardoise passe de ÉCHANGE ? à VENDU !"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.11,
+     "duree_s": 1.3,
+     "image": "un couple se marie : « oui »… mais qui fait la vaisselle ?"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 6.41,
+     "duree_s": 1.03,
+     "image": "un pigeon et un moineau négocient une miette"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 7.44,
+     "duree_s": 2.29,
+     "image": "« Et moi… j'sais pas faire » : tout le monde marchande, un passant lui colle SOLDÉ sur la doudoune"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Les notes",
+   "debut_s": 9.78,
+   "fin_s": 19.03,
+   "texte": "Deux sur vingt. Dix-huit. Huit, et j'te donne ma gomme. Vendu ! Moi, j'avais quinze. J'suis r'parti avec neuf.",
+   "repliques": [
+    {
+     "qui": "prof",
+     "texte": "Deux sur vingt.",
+     "debut_s": 9.78,
+     "fin_s": 11.1
+    },
+    {
+     "qui": "eleve",
+     "texte": "Dix-huit.",
+     "debut_s": 11.01,
+     "fin_s": 12.32
+    },
+    {
+     "qui": "prof",
+     "texte": "Huit, et j'te donne ma gomme.",
+     "debut_s": 12.32,
+     "fin_s": 14.54
+    },
+    {
+     "qui": "eleve",
+     "texte": "Vendu !",
+     "debut_s": 14.41,
+     "fin_s": 15.5
+    },
+    {
+     "qui": "yanis",
+     "texte": "Moi, j'avais quinze. J'suis r'parti avec neuf.",
+     "debut_s": 15.56,
+     "fin_s": 18.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 9.72,
+     "duree_s": 2.53,
+     "image": "« Deux sur vingt. — Dix-huit. » : le tableau change de note, Yanis tourne la tête comme au ping-pong"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 12.26,
+     "duree_s": 2.1,
+     "image": "« Huit… et j'te donne ma gomme. »"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 14.35,
+     "duree_s": 1.14,
+     "image": "« Vendu ! » : poignée de main, la classe applaudit"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 15.5,
+     "duree_s": 1.75,
+     "image": "Yanis arrive avec sa copie : 15/20"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 17.25,
+     "duree_s": 1.72,
+     "image": "il repart ; sa note tombe toute seule, 14, 12, 10… 9/20 ; il sourit, poli"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le chien",
+   "debut_s": 19.03,
+   "fin_s": 22.92,
+   "texte": "Même le chien ! Tu lui dis assis, il veut trois croquettes.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Même le chien ! Tu lui dis assis, il veut trois croquettes.",
+     "debut_s": 19.03,
+     "fin_s": 22.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 18.97,
+     "duree_s": 1.19,
+     "image": "très gros plan : le basset, en cravate, imperturbable"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 20.17,
+     "duree_s": 1.17,
+     "image": "« Tu lui dis assis » : il consulte l'ardoise"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 21.33,
+     "duree_s": 1.52,
+     "image": "une croquette, deux, trois… il s'assoit au ralenti, comme un homme d'affaires"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "OK",
+   "debut_s": 22.92,
+   "fin_s": 32.77,
+   "texte": "La pomme, un euro ! OK. Non mais… dix ! OK. CENT ?! OK ! Mais défends-toi, gros !",
+   "repliques": [
+    {
+     "qui": "vendeur",
+     "texte": "La pomme, un euro !",
+     "debut_s": 22.92,
+     "fin_s": 24.76
+    },
+    {
+     "qui": "yanis",
+     "texte": "OK.",
+     "debut_s": 24.85,
+     "fin_s": 25.78
+    },
+    {
+     "qui": "vendeur",
+     "texte": "Non mais… dix !",
+     "debut_s": 25.79,
+     "fin_s": 27.64
+    },
+    {
+     "qui": "yanis",
+     "texte": "OK.",
+     "debut_s": 27.65,
+     "fin_s": 28.58
+    },
+    {
+     "qui": "vendeur",
+     "texte": "CENT ?!",
+     "debut_s": 28.55,
+     "fin_s": 29.63
+    },
+    {
+     "qui": "yanis",
+     "texte": "OK !",
+     "debut_s": 29.67,
+     "fin_s": 30.83
+    },
+    {
+     "qui": "vendeur",
+     "texte": "Mais défends-toi, gros !",
+     "debut_s": 30.84,
+     "fin_s": 32.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 22.86,
+     "duree_s": 1.93,
+     "image": "« La pomme, un euro ! » : l'ardoise, 1 €"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 24.79,
+     "duree_s": 0.94,
+     "image": "« OK. »"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 25.73,
+     "duree_s": 2.75,
+     "image": "« Non mais… dix ? — OK. » : l'ardoise s'efface et se réécrit, 10 € ; Yanis sort son porte-monnaie, Bruno transpire"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 28.49,
+     "duree_s": 1.12,
+     "image": "« CENT ?! » : 100 € ; la foule se fige, une vieille dame s'évente"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 29.61,
+     "duree_s": 1.17,
+     "image": "« OK ! » : sa tirelire"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 30.78,
+     "duree_s": 1.92,
+     "image": "Bruno pleure et le secoue : « Mais défends-toi, gros ! »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Mamie",
+   "debut_s": 32.77,
+   "fin_s": 38.57,
+   "texte": "Alors que ma mamie… Elle part au marché avec un euro. Elle r'vient avec le marché.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Alors que ma mamie… Elle part au marché avec un euro. Elle r'vient avec le marché.",
+     "debut_s": 32.77,
+     "fin_s": 38.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 32.71,
+     "duree_s": 1.56,
+     "image": "le sol tremble, les pommes sautillent ; au bout de l'allée, une petite silhouette"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 34.27,
+     "duree_s": 2.13,
+     "image": "Mamie, son petit sac à roulettes, sa pièce d'1 €"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 36.4,
+     "duree_s": 2.11,
+     "image": "EFFET : elle revient avec TOUT le marché au bout d'une ficelle : étals, manège, vache, camion"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le secret",
+   "debut_s": 38.57,
+   "fin_s": 43.5,
+   "texte": "Écoute-moi, mon p'tit. Tu dis rien. Tu r'gardes. Et t'attends.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Écoute-moi, mon p'tit. Tu dis rien. Tu r'gardes. Et t'attends.",
+     "debut_s": 38.57,
+     "fin_s": 43.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 38.51,
+     "duree_s": 1.6,
+     "image": "« Écoute-moi, mon p'tit. » : elle lui rend sa pièce ; derrière, le marché entier l'attend"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 40.11,
+     "duree_s": 1.07,
+     "image": "« Tu r'gardes. » : elle baisse ses lunettes noires ; ses deux yeux, énormes"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 41.18,
+     "duree_s": 2.26,
+     "image": "« Et t'attends. » : derrière eux, Bruno craque et offre ses clés"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le silence",
+   "debut_s": 43.5,
+   "fin_s": 52.55,
+   "texte": "La pomme, cinq euros ! … Quatre ? … Deux ! Allez, c'est cadeau ! Prends l'cageot ! Prends mon camion !",
+   "repliques": [
+    {
+     "qui": "vendeur",
+     "texte": "La pomme, cinq euros !",
+     "debut_s": 43.5,
+     "fin_s": 45.42
+    },
+    {
+     "qui": "vendeur",
+     "texte": "… Quatre ?",
+     "debut_s": 46.53,
+     "fin_s": 47.69
+    },
+    {
+     "qui": "vendeur",
+     "texte": "… Deux ! Allez, c'est cadeau ! Prends l'cageot ! Prends mon camion !",
+     "debut_s": 48.49,
+     "fin_s": 52.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 43.44,
+     "duree_s": 3.03,
+     "image": "« La pomme, cinq euros… » ; western : Yanis baisse ses lunettes"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 46.47,
+     "duree_s": 1.96,
+     "image": "« Quatre ? » : l'ardoise s'efface toute seule ; une salade sèche passe ; la goutte de sueur"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 48.43,
+     "duree_s": 0.74,
+     "image": "« Deux… » : 2 €"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 49.17,
+     "duree_s": 2.06,
+     "image": "« Allez, c'est cadeau ! » : avalanche de cageots et de fruits"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 51.22,
+     "duree_s": 1.26,
+     "image": "« Prends mon camion ! » : à genoux, il tend ses clés ; le camion se gare derrière"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "À la maison",
+   "debut_s": 52.55,
+   "fin_s": 58.46,
+   "texte": "Wesh ! J'suis trop fort ! J'rentre chez moi, tranquille. Range ta chambre.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Wesh ! J'suis trop fort ! J'rentre chez moi, tranquille.",
+     "debut_s": 52.55,
+     "fin_s": 56.52
+    },
+    {
+     "qui": "papa",
+     "texte": "Range ta chambre.",
+     "debut_s": 56.54,
+     "fin_s": 57.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 52.49,
+     "duree_s": 2.08,
+     "image": "Yanis rentre dans un cageot tiré par le basset, il lance sa pomme et la rattrape ; TOTAL : 0 €"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 54.57,
+     "duree_s": 1.91,
+     "image": "« J'rentre chez moi, tranquille. »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 56.48,
+     "duree_s": 1.92,
+     "image": "« Range ta chambre. » : papa ne lève pas les yeux ; l'ardoise s'écrit"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Il se tait aussi",
+   "debut_s": 58.46,
+   "fin_s": 64.08,
+   "texte": "J'ai rien dit. J'l'ai r'gardé. Et lui… il a rien dit non plus.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "J'ai rien dit. J'l'ai r'gardé. Et lui… il a rien dit non plus.",
+     "debut_s": 58.46,
+     "fin_s": 62.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 58.4,
+     "duree_s": 2.13,
+     "image": "« J'ai rien dit. J'l'ai r'gardé. » : il baisse ses lunettes"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 60.53,
+     "duree_s": 0.95,
+     "image": "« Et lui… » : papa pose sa tasse"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 61.49,
+     "duree_s": 2.53,
+     "image": "il lui rend EXACTEMENT le regard de Mamie ; la pendule ; la goutte de sueur change de camp"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Yanis craque",
+   "debut_s": 64.08,
+   "fin_s": 71.72,
+   "texte": "OK ! La chambre ! Et la vaisselle ! Et la cave ! Vendu. Qui lui a tout appris, à ton avis ?",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "OK ! La chambre ! Et la vaisselle ! Et la cave !",
+     "debut_s": 64.08,
+     "fin_s": 67.52
+    },
+    {
+     "qui": "papa",
+     "texte": "Vendu.",
+     "debut_s": 67.66,
+     "fin_s": 68.74
+    },
+    {
+     "qui": "mamie",
+     "texte": "Qui lui a tout appris, à ton avis ?",
+     "debut_s": 69.07,
+     "fin_s": 71.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 64.02,
+     "duree_s": 3.58,
+     "image": "« OK ! La chambre ! Et la vaisselle ! Et la cave ! » : à genoux, puis l'aspirateur ; l'ardoise s'allonge"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 67.6,
+     "duree_s": 1.41,
+     "image": "« Vendu. » : il rouvre son journal"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 69.01,
+     "duree_s": 2.65,
+     "image": "la caméra glisse : Mamie était là depuis le début, elle tricote ; elle tope avec papa"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 71.72,
+   "fin_s": 75.11,
+   "texte": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?",
+     "debut_s": 71.72,
+     "fin_s": 74.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 71.66,
+     "duree_s": 0.96,
+     "image": "Yanis, tablier et plumeau : « Et toi, frérot… »"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 72.62,
+     "duree_s": 3.49,
+     "image": "il baisse ses lunettes noires, et attend ; sur le canapé, papa et Mamie aussi"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, frérot, c'est quoi l'truc que t'as l'mieux négocié ?"
+}
