@@ -51,8 +51,8 @@ export const PLANS_CACHETTE: PlanGen[] = [
   P("mariee", "deux rideaux, quatre souliers ; celui de gauche s'ouvre sur la mariée", 5, 0, (c) => v(m3([-0.55, 1.9, 9.4], [-0.15, 1.95, 9.0], L(c)), [0, 1.75, 0.2], 50, 0.5, 0.54, { flou: 0.15 })),
   P("marie", "celui de droite, sur le marié ; l'alliance passe de main en main", 5, 9, (c) => { const e = E(N(c)); return v(plus(m3([0.5, 1.95, 9.2], [0.0, 1.95, 8.5], L(c)), coup(c.T, e.bague + 0.35, 0.03)), [0, 1.75, 0.2], 50, 0.5, 0.54, { flou: 0.15 }); }),
   // 7. CELUI QUI COMPTE
-  P("bout", "la rue s'ouvre jusqu'au mur : Gégé, tout petit, et des bâtons jusqu'au ciel", 6, 0, (c) => { const k = L(c); return v(m3([0.4, 1.75, 16.8], [0.1, 1.7, 14.4], k), m3([-0.3, 2.6, Z_MUR], [-0.1, 4.7, Z_MUR], k), mel(48, 52, k), 0.5, mel(0.52, 0.46, k), { flou: 0 }); }),
-  P("gege", "Gégé de dos, le front contre la brique ; la caméra monte le long des bâtons", 6, 9, (c) => { const k = L(c); return v(m3([2.6, 1.7, 4.6], [1.7, 0.9, 6.0], k), m3([0, 1.55, Z_MUR + 0.9], [0, 4.8, Z_MUR], k), mel(50, 66, k), 0.5, mel(0.55, 0.46, k), { flou: 0 }); }),
+  P("bout", "la rue s'ouvre jusqu'au mur : Gégé, tout petit, et des bâtons jusqu'au ciel", 6, 0, (c) => { const k = L(c); return v(m3([0.4, 1.75, 16.8], [0.1, 1.7, 14.4], k), m3([-0.3, 1.5, Z_MUR], [-0.1, 3.1, Z_MUR], k), mel(48, 60, k), 0.5, mel(0.52, 0.48, k), { flou: 0 }); }),
+  P("gege", "Gégé de dos, le front contre la brique ; la caméra monte le long des bâtons", 6, 9, (c) => { const k = L(c); return v(m3([2.6, 1.7, 4.6], [1.7, 0.9, 6.0], k), m3([0, 1.55, Z_MUR + 0.9], [0, 3.9, Z_MUR], k), mel(50, 74, k), 0.5, mel(0.52, 0.48, k), { flou: 0 }); }),
   P("trait", "« Trois cent soixante-dix-huit millions deux… » : encore un bâton", 6, 15, (c) => v(m3([4.3, 1.9, 3.3], [4.1, 1.95, 2.9], L(c)), [0.15, 1.65, Z_MUR + 0.8], 50, 0.5, 0.54, { flou: 0.1 })),
   P("trait2", "vu depuis le mur : dans son dos, toute la rue change de cachette", 6, 20, (c) => v(m3([0.35, 1.85, -7.9], [0.0, 1.85, -7.5], L(c)), [0, 1.6, 0.2], 50, 0.5, 0.55, { flou: 0 })),
   // 8. PERSONNE M'A DIT
@@ -77,5 +77,5 @@ export const PLANS_CACHETTE: PlanGen[] = [
   P("craie", "il lui tend la craie, ravi", 11, 0, (c) => v(m3([0.95, 1.9, 9.6], [0.6, 1.9, 9.2], L(c)), [0.3, 1.55, 0.7], 50, 0.5, 0.55, { flou: 0.2 })),
   P("untrois", "« Un. Deux. Trois… » ; Gégé file se cacher sur la pointe des pieds", 11, 8, (c) => v(m3([0.75, 1.9, 8.6], [0.45, 1.9, 9.1], L(c)), [0.38, 1.55, 0.4], 50, 0.5, 0.55, { flou: 0.1 })),
   // 13. ET TOI ?
-  P("question", "Naya au mur, qui nous regarde ; derrière elle, la ville entière recachée très mal ; du mur sort une fausse barbe", 12, 0, (c) => v(m3([1.0, 1.95, 9.6], [0.55, 1.9, 9.0], L(c)), [0.27, 1.6, 0.4], 50, 0.5, 0.58, { flou: 0.1 })),
+  P("question", "Naya au mur, qui nous regarde ; derrière elle, la ville entière recachée très mal ; du mur sort une fausse barbe", 12, 0, (c) => v(m3([1.0, 1.95, 9.6], [0.55, 1.9, 9.0], L(c)), [0.27, 1.6, 0.4], 50, 0.5, 0.51, { flou: 0.1 })),
 ];

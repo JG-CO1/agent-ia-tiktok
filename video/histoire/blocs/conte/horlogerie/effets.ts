@@ -22,9 +22,10 @@ function balancier(L: ListeO, T: number, a = balance(T)): void {
   cy(L, [0, -LB, 0], [1.36, 0.12, 1.36], "#D9A544", "metal", [PI / 2, 0, 0], M, undefined, N); cy(L, [0, -LB, 0.05], [1.14, 0.08, 1.14], "#F0C468", "metal", [PI / 2, 0, 0], M, undefined, N); cy(L, [0, -LB, 0.085], [0.3, 0.06, 0.3], "#B87F28", "metal", [PI / 2, 0, 0], M, undefined, N); cy(L, [0, -LB - 0.78, 0], [0.12, 0.24, 0.08], "#C99A3E", "metal", undefined, M, undefined, N);
 }
 // ------------------------------------------------------------------ Dix pièces qui roulent en sens inverse, vers le garçon
-function pieces(L: ListeO, T: number): void {
+function pieces(L: ListeO, T: number, m = false): void {
   for (let i = 0; i < 10; i++) {
     const v = 3.1, x0 = -0.5 + i * 0.3, x = x0 - v * T, bord = CX0 - 0.02, z = 0.36 + 0.05 * Math.sin(i * 2.3), r = 0.13;
+    if (m && x > bord - 0.4 && x < 0.1) continue; // miniature : rien devant la montre
     if (x > bord) { if (x < 2.3) piece(L, [x, HC + r + 0.005, z], { roule: x / r, r }); continue; }
     const t = (bord - x) / v, c = borne(t / 0.16), a = i * 2.4, q = 0.05 * Math.sqrt(i); piece(L, [mel(bord, PAUME[0] + Math.sin(a) * q, c), mel(HC + r, PAUME[1] + 0.12 + 0.02 * i, c * c) , mel(z, PAUME[2] + 0.03 + Math.cos(a) * q, c)], c < 1 ? { roule: x / r, r } : { r: 0.11, ry: i, pen: 0.2 * Math.sin(i * 3 + T * 9) });
   }
@@ -99,7 +100,7 @@ export function effets(d: Donnees, T: number, cam: CamE, ou: string): ListeO {
       p === "cache" ? 0.2 * Math.sin(PI * (T - e.c("cache")) * 1.0 + PI) * 1.05 : balance(T)); poussiere(L, T, { c: [-0.6, 2.6, 0.6], s: [3.6, 4, 4] }, 34, "#FFD890", 0.7);
     const kx = p === "mur" ? k01(T, e.c("mur"), e.c("mur") + 1.8) : 1; echelle(L, mel(0.72, 1.72, kx), -3.25, 6.95, -3.98, kx * 9);
     if (p !== "ouvre" && p !== "claque" && p !== "bonjour" && p !== "ramene" && p !== "rend" && p !== "anniv") voiture(L, tr(null, [1.05, HC, 0.3], [0, -0.75, 0]), undefined, 0, 1.0);
-    if (p === "ouvre") pieces(L, T);
+    if (p === "ouvre") pieces(L, T, mini(cam.fov));
     if (p === "claque" || p === "range") bocalStar(L, d, T, p);
     if (p === "sort" || p === "brille" || p === "ennui") bocal(L, tr(null, [p === "ennui" ? -0.32 : 0.2, HC, p === "ennui" ? 0.12 : -0.05], [0, 0.1, 0]), T, { c: "#8FA9D8", lum: p === "ennui" ? 1 : 0, etq: p === "ennui" ? ["ENNUI"] : undefined, sansCouvercle: p !== "ennui", g: 3 });
     if (p === "alors") for (let i = 0; i < 4; i++) bocal(L, tr(null, [0.02 + 0.46 * i, HC, 0.12 - 0.12 * (i % 2)], [0, 0.1, 0]), T, { c: ["#8FA9D8", "#CFE0F0", OR, "#8FA9D8"][i], etq: [["DEVOIRS"], ["PLUIE"], ["DIMANCHE", "10 H"], ["CANTINE"]][i] as [string, string?], g: i });

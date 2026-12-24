@@ -1,0 +1,252 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "coiffeur",
+  "episode": "coiffeur-papi",
+  "id": "coiffeur-papi",
+  "titre": "MON GRAND-PÈRE VA CHEZ LE COIFFEUR TOUS LES JOURS… IL A ZÉRO CHEVEU",
+  "publication": {
+    "titre": "Mon grand-père va chez le coiffeur tous les jours… il a zéro cheveu",
+    "bio": [
+      "Tous les matins, mon papi va chez le coiffeur. Il a pas un seul cheveu sur la tête.",
+      "Un jour, je l'ai suivi. J'ai regardé par la vitre. Et j'ai arrêté de rigoler."
+    ],
+    "question": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+    "rappel": "Règle n°29 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papi",
+      "#Coiffeur",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon grand-père va chez l'coiffeur tous les jours. Il a zéro ch'veu.",
+      "gardee": true
+    },
+    {
+      "texte": "La coiffeuse coupe dans l'vide. Et elle fait payer."
+    },
+    {
+      "texte": "J'ai suivi mon papi. Il va s'faire couper du rien."
+    },
+    {
+      "texte": "Clic, clic, clic. Y'a pas un ch'veu qui tombe."
+    },
+    {
+      "texte": "J'ai coupé les ch'veux d'mon papi. Il est chauve."
+    }
+  ],
+  "twist": "Le grand-père de Nour (13 ans, narratrice) est chauve comme un caillou, et tous les matins il va chez le coiffeur. À l'école, on rigole. Un mercredi elle le suit, se colle à la vitrine, et voit la coiffeuse couper très sérieusement dans le vide : clic, clic, clic. Il ne vient pas pour ses cheveux. Le premier jour, il a dit à la coiffeuse : « J'ai parlé à personne depuis mardi. » C'était un samedi. Or Nour habite à trois rues de chez lui et, quand elle passe, elle garde son casque sur les oreilles. Le soir même, elle pose une chaise au milieu de la cuisine, une serviette autour du cou de Papi, et elle prend les ciseaux : « Alors, monsieur, qu'est-ce que vous m'racontez ? » Et à chaque coup de ciseaux, une histoire tombe : elle ne savait même pas qu'il avait été danseur. Papi est bien vivant, drôle, digne : on ne se moque jamais de lui.",
+  "cloture": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "coiffeur",
+    "ch'veu",
+    "ch'veux",
+    "ciseaux",
+    "coiffeuse",
+    "danseur",
+    "histoire",
+    "cuisine"
+  ],
+  "mots_rouges": [
+    "zéro",
+    "vide",
+    "personne",
+    "samedi",
+    "honte",
+    "Trois",
+    "mardi"
+  ],
+  "voix_persos": {
+    "nour": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "coiffeuse": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.04,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "papi": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.02,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Zéro ch'veu",
+      "texte": "Mon grand-père va chez l'coiffeur tous les jours. Il a zéro ch'veu.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Mon grand-père va chez l'coiffeur tous les jours. Il a zéro ch'veu.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le rituel",
+      "texte": "J'te jure. Zéro. Et tous les matins, il s'fait beau, il met son parfum… et il y va.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "J'te jure. Zéro. Et tous les matins, il s'fait beau, il met son parfum… et il y va.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "À l'école",
+      "texte": "À l'école, ils sont morts de rire. Il s'fait couper quoi, ton papi ? Les oreilles ? Moi, j'avais la honte.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "À l'école, ils sont morts de rire. Il s'fait couper quoi, ton papi ? Les oreilles ? Moi, j'avais la honte.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La vitre",
+      "texte": "Alors mercredi, j'l'ai suivi. J'me suis collée à la vitre.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Alors mercredi, j'l'ai suivi. J'me suis collée à la vitre.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dans le vide",
+      "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse. Et sur les côtés, on dégage ? Comme d'habitude !",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "coiffeuse",
+          "texte": "Et sur les côtés, on dégage ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "papi",
+          "texte": "Comme d'habitude !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Pas d'cheveux",
+      "texte": "J'suis rentrée. J'lui ai dit : Madame, il a pas d'cheveux, mon papi !",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "J'suis rentrée. J'lui ai dit : Madame, il a pas d'cheveux, mon papi !",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le samedi",
+      "texte": "Je sais, ma belle. Mais l'premier jour, il m'a dit : j'ai parlé à personne depuis mardi. On était samedi.",
+      "repliques": [
+        {
+          "qui": "coiffeuse",
+          "texte": "Je sais, ma belle. Mais l'premier jour, il m'a dit : j'ai parlé à personne depuis mardi.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "coiffeuse",
+          "texte": "On était samedi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Trois rues",
+      "texte": "J'habite à trois rues d'chez lui. Trois rues. Et quand j'passe le voir… j'garde mon casque.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "J'habite à trois rues d'chez lui. Trois rues. Et quand j'passe le voir… j'garde mon casque.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La chaise",
+      "texte": "Alors le soir, j'ai mis une chaise dans la cuisine. Une serviette. Et j'ai pris les ciseaux. Alors, monsieur ? Qu'est-ce que vous m'racontez ?",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Alors le soir, j'ai mis une chaise dans la cuisine. Une serviette. Et j'ai pris les ciseaux.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nour",
+          "texte": "Alors, monsieur ? Qu'est-ce que vous m'racontez ?",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Les histoires",
+      "texte": "Oh… vous avez cinq minutes ? J'avais toute la nuit. Et à chaque coup d'ciseaux, y'a une histoire qui tombait. J'savais même pas qu'il était danseur !",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "Oh… vous avez cinq minutes ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nour",
+          "texte": "J'avais toute la nuit. Et à chaque coup d'ciseaux, y'a une histoire qui tombait. J'savais même pas qu'il était danseur !",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le mieux coiffé",
+      "texte": "Maintenant, c'est tous les soirs. Il a toujours zéro ch'veu. Et c'est l'mieux coiffé du quartier.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Maintenant, c'est tous les soirs. Il a toujours zéro ch'veu. Et c'est l'mieux coiffé du quartier.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

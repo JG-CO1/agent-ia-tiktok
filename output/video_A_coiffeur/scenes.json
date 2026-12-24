@@ -1,0 +1,477 @@
+{
+ "titre": "Mon grand-père va chez le coiffeur tous les jours… il a zéro cheveu",
+ "duree_s": 77.74,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 198,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Zéro ch'veu",
+   "debut_s": 0,
+   "fin_s": 4.22,
+   "texte": "Mon grand-père va chez l'coiffeur tous les jours. Il a zéro ch'veu.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Mon grand-père va chez l'coiffeur tous les jours. Il a zéro ch'veu.",
+     "debut_s": 0.11,
+     "fin_s": 4.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.57,
+     "image": "Papi, crâne nu, très sérieux sous les ciseaux dorés ; Nour bouche bée derrière la vitrine"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.57,
+     "duree_s": 0.99,
+     "image": "tous les jours : le tour du fauteuil"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 2.56,
+     "duree_s": 1.6,
+     "image": "zéro cheveu : une mouche se pose… et glisse"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le rituel",
+   "debut_s": 4.22,
+   "fin_s": 10.14,
+   "texte": "J'te jure. Zéro. Et tous les matins, il s'fait beau, il met son parfum… et il y va.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "J'te jure. Zéro. Et tous les matins, il s'fait beau, il met son parfum… et il y va.",
+     "debut_s": 4.22,
+     "fin_s": 10.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 4.16,
+     "duree_s": 1.75,
+     "image": "elle balaie un petit tas de rien"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.91,
+     "duree_s": 3.01,
+     "image": "il s'fait beau : nœud papillon, cheveux imaginaires, deux gouttes"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 8.92,
+     "duree_s": 1.15,
+     "image": "et il y va : petit pas de danse sur le palier"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "À l'école",
+   "debut_s": 10.14,
+   "fin_s": 17.09,
+   "texte": "À l'école, ils sont morts de rire. Il s'fait couper quoi, ton papi ? Les oreilles ? Moi, j'avais la honte.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "À l'école, ils sont morts de rire. Il s'fait couper quoi, ton papi ? Les oreilles ? Moi, j'avais la honte.",
+     "debut_s": 10.14,
+     "fin_s": 16.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 10.08,
+     "duree_s": 2.29,
+     "image": "la grille : ils sont pliés"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 12.36,
+     "duree_s": 2.55,
+     "image": "« Il s'fait couper quoi ? Les oreilles ? »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 14.91,
+     "duree_s": 2.11,
+     "image": "elle remonte son casque et regarde ses chaussures"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La vitre",
+   "debut_s": 17.09,
+   "fin_s": 21.07,
+   "texte": "Alors mercredi, j'l'ai suivi. J'me suis collée à la vitre.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Alors mercredi, j'l'ai suivi. J'me suis collée à la vitre.",
+     "debut_s": 17.09,
+     "fin_s": 20.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.03,
+     "duree_s": 2.13,
+     "image": "Papi devant, Nour derrière un arbre trop fin"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.16,
+     "duree_s": 1.85,
+     "image": "nez et mains collés à la vitre"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Dans le vide",
+   "debut_s": 21.07,
+   "fin_s": 30.54,
+   "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse. Et sur les côtés, on dégage ? Comme d'habitude !",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse.",
+     "debut_s": 21.07,
+     "fin_s": 26.57
+    },
+    {
+     "qui": "coiffeuse",
+     "texte": "Et sur les côtés, on dégage ?",
+     "debut_s": 26.63,
+     "fin_s": 28.86
+    },
+    {
+     "qui": "papi",
+     "texte": "Comme d'habitude !",
+     "debut_s": 28.82,
+     "fin_s": 30.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 21.01,
+     "duree_s": 1.45,
+     "image": "« Et là, frère… » : la façade, Nour se retourne vers nous"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 22.46,
+     "duree_s": 1.75,
+     "image": "la coiffeuse, elle coupait"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 24.21,
+     "duree_s": 0.99,
+     "image": "dans l'vide : les lames claquent à trois doigts du crâne"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 25.2,
+     "duree_s": 1.37,
+     "image": "super sérieuse : elle souffle sur la lame"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 26.57,
+     "duree_s": 2.19,
+     "image": "« Et sur les côtés, on dégage ? »"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 28.76,
+     "duree_s": 1.71,
+     "image": "« Comme d'habitude ! »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Pas d'cheveux",
+   "debut_s": 30.54,
+   "fin_s": 35.24,
+   "texte": "J'suis rentrée. J'lui ai dit : Madame, il a pas d'cheveux, mon papi !",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "J'suis rentrée. J'lui ai dit : Madame, il a pas d'cheveux, mon papi !",
+     "debut_s": 30.54,
+     "fin_s": 34.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 30.48,
+     "duree_s": 1.98,
+     "image": "la clochette : elle entre, tout s'arrête"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 32.46,
+     "duree_s": 2.72,
+     "image": "« Madame, il a pas d'cheveux, mon papi ! »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le samedi",
+   "debut_s": 35.24,
+   "fin_s": 43.26,
+   "texte": "Je sais, ma belle. Mais l'premier jour, il m'a dit : j'ai parlé à personne depuis mardi. On était samedi.",
+   "repliques": [
+    {
+     "qui": "coiffeuse",
+     "texte": "Je sais, ma belle. Mais l'premier jour, il m'a dit : j'ai parlé à personne depuis mardi.",
+     "debut_s": 35.24,
+     "fin_s": 40.82
+    },
+    {
+     "qui": "coiffeuse",
+     "texte": "On était samedi.",
+     "debut_s": 41.26,
+     "fin_s": 42.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 35.18,
+     "duree_s": 1.37,
+     "image": "« Je sais, ma belle » : à sa hauteur ; derrière, Papi sourit au miroir"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 36.55,
+     "duree_s": 1.9,
+     "image": "le premier jour : la pluie, le chapeau à deux mains"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 38.46,
+     "duree_s": 2.74,
+     "image": "« J'ai parlé à personne depuis mardi »"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 41.2,
+     "duree_s": 2,
+     "image": "on était samedi"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Trois rues",
+   "debut_s": 43.26,
+   "fin_s": 49.72,
+   "texte": "J'habite à trois rues d'chez lui. Trois rues. Et quand j'passe le voir… j'garde mon casque.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "J'habite à trois rues d'chez lui. Trois rues. Et quand j'passe le voir… j'garde mon casque.",
+     "debut_s": 43.26,
+     "fin_s": 49.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 43.2,
+     "duree_s": 2.9,
+     "image": "vu d'en haut : deux lumières, trois rues, rien qui bouge"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 46.1,
+     "duree_s": 3.56,
+     "image": "« j'garde mon casque » : il ouvre la bouche… et la referme"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La chaise",
+   "debut_s": 49.72,
+   "fin_s": 58.38,
+   "texte": "Alors le soir, j'ai mis une chaise dans la cuisine. Une serviette. Et j'ai pris les ciseaux. Alors, monsieur ? Qu'est-ce que vous m'racontez ?",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Alors le soir, j'ai mis une chaise dans la cuisine. Une serviette. Et j'ai pris les ciseaux.",
+     "debut_s": 49.72,
+     "fin_s": 55.3
+    },
+    {
+     "qui": "nour",
+     "texte": "Alors, monsieur ? Qu'est-ce que vous m'racontez ?",
+     "debut_s": 55.45,
+     "fin_s": 58.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 49.66,
+     "duree_s": 1.79,
+     "image": "elle pose une chaise sous la lampe"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 51.45,
+     "duree_s": 1.03,
+     "image": "le casque se pose sur les cerises : clic"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 52.48,
+     "duree_s": 2.91,
+     "image": "une serviette… les ciseaux"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 55.39,
+     "duree_s": 2.93,
+     "image": "« Alors, monsieur ? » : l'accent de Mireille"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Les histoires",
+   "debut_s": 58.38,
+   "fin_s": 67.64,
+   "texte": "Oh… vous avez cinq minutes ? J'avais toute la nuit. Et à chaque coup d'ciseaux, y'a une histoire qui tombait. J'savais même pas qu'il était danseur !",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "Oh… vous avez cinq minutes ?",
+     "debut_s": 58.38,
+     "fin_s": 60.61
+    },
+    {
+     "qui": "nour",
+     "texte": "J'avais toute la nuit. Et à chaque coup d'ciseaux, y'a une histoire qui tombait. J'savais même pas qu'il était danseur !",
+     "debut_s": 60.94,
+     "fin_s": 67.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 58.32,
+     "duree_s": 2.55,
+     "image": "« Oh… vous avez cinq minutes ? »"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 60.88,
+     "duree_s": 1.41,
+     "image": "« J'avais toute la nuit »"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 62.29,
+     "duree_s": 1.56,
+     "image": "chaque coup d'ciseaux : une mèche de lumière tombe"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 63.85,
+     "duree_s": 1.18,
+     "image": "LES HISTOIRES : elles débordent, les murs s'en vont"
+    },
+    {
+     "id": "s10p5",
+     "debut_s": 65.03,
+     "duree_s": 2.55,
+     "image": "DANSEUR : la scène immense, jeune et vieux à la fois"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le mieux coiffé",
+   "debut_s": 67.64,
+   "fin_s": 73.64,
+   "texte": "Maintenant, c'est tous les soirs. Il a toujours zéro ch'veu. Et c'est l'mieux coiffé du quartier.",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Maintenant, c'est tous les soirs. Il a toujours zéro ch'veu. Et c'est l'mieux coiffé du quartier.",
+     "debut_s": 67.64,
+     "fin_s": 73.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 67.58,
+     "duree_s": 1.83,
+     "image": "trois soirs, trois étages : les voisins apportent leur chaise"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 69.41,
+     "duree_s": 1.87,
+     "image": "toujours zéro ch'veu : la mouche le confirme"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 71.28,
+     "duree_s": 2.3,
+     "image": "l'mieux coiffé du quartier : tout l'monde se retourne"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 73.64,
+   "fin_s": 76.73,
+   "texte": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+   "repliques": [
+    {
+     "qui": "nour",
+     "texte": "Et toi, à qui t'as pas parlé depuis trop longtemps ?",
+     "debut_s": 73.64,
+     "fin_s": 76.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 73.58,
+     "duree_s": 4.15,
+     "image": "joue contre joue : la chaise vide est pour nous"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, à qui t'as pas parlé depuis trop longtemps ?"
+}
