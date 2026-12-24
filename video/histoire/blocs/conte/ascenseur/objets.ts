@@ -4,7 +4,7 @@ import { nuance } from "../atelier/decors";
 import { squelette } from "../physique/mouvement";
 import { PI, borne, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
 import { LENT, TAB, alea } from "./histoire";
-import { NUM_L, texCadran, texFlou, texHaloChaud, texLentille, texNumeros, texPlume } from "./toile";
+import { NUM_L, texCadran, texFlou, texGros, texHaloChaud, texLentille, texNumeros, texPlume } from "./toile";
 
 export const N = false as const;
 export type Sq = ReturnType<typeof squelette>;
@@ -81,7 +81,7 @@ export function boutons(L: ListeO, lum: (n: number) => number, presse = 0, k = 0
     cy(L, p, [0.178, 0.07, 0.178], a > 0.05 ? "#FF9A1C" : "#FFF0CC", a > 0.05 ? "lum" : "lisse", [PI / 2, 0, 0], M, 0.62 + 0.4 * a, N);
   }
   L.p.push({ m: tr(M, [0, TAB.y0 - 4.5 * TAB.py, 0.171], undefined, [NUM_L[0], NUM_L[1], 1]), tex: texNumeros(), alpha: true, brut: 0.9 });
-  if (lum(10) > 0.4) L.p.push({ m: tr(M, [bouton(10)[0], bouton(10)[1], 0.2], undefined, [0.95, 0.95, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.75 * lum(10)), brut: 1 });
+  if (lum(10) > 0.4) { L.p.push({ m: tr(M, [bouton(10)[0], bouton(10)[1], 0.2], undefined, [0.95, 0.95, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.3 * lum(10)), brut: 1 }); L.p.push({ m: tr(M, [bouton(10)[0], bouton(10)[1], 0.206], undefined, [0.182, 0.182, 1]), tex: texGros(10, true), alpha: true, brut: 1.15 }); }
 }
 /** Lentille du palier (l'âge en grand) et cadran en demi-lune au-dessus de la porte. `dedans` : le cadran de la cabine, face au fond. */
 export function lentille(L: ListeO, n: number, bat = 0): void {

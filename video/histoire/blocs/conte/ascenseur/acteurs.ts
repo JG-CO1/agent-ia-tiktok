@@ -105,7 +105,7 @@ function scene(c: Ctx): ActeurM[] {
       // le même cadre, cinq minutes plus tôt : papa, l'écran bleu ; elle lui fait de grands signes
       const o = 0.5 + 0.5 * h(T, 8.5), k = k01(u, 0, 0.3);
       return [pere(c, PLACE, 0.14, tient(T, PLACE, 0.14, EPAPA, auTel(T)), F("bas", "plat", "ferme", [-0.1, 0.9]), { age: 42, tel: "d" }),
-        maya(c, [0.86, 0, 0.8], -0.8, tient(T, [0.86, 0, 0.8], -0.8, EMAYA, { torse: -0.03 * o, tete: [-0.75, -0.2, 0.1 * h(T, 4.2)], bd: mixM([-0.4, 0.2, -0.5], [-2.75, 0.05 + 0.32 * o, -0.35], k), bg: [-0.15, 0.12, -0.35] }, 1), F("joie", "haut", "sourire", [-0.6, -0.4]), { plus: (L, sq) => paumeOuverte(L, tr(sq.coudeD, [0, -0.6, 0.03], [PI, 0, 0]), 1, MAYA.peau, 0.92) })];
+        maya(c, [0.98, 0, 0.8], -0.8, tient(T, [0.98, 0, 0.8], -0.8, EMAYA, { torse: -0.03 * o, tete: [-0.75, -0.2, 0.1 * h(T, 4.2)], bd: mixM([-2.2, 0.5, -0.9], [-2.75, 0.12 + 0.3 * o, -0.35], k), bg: [-0.15, 0.12, -0.35] }, 1), F("joie", "haut", "sourire", [-0.6, -0.4]), { plus: (L, sq) => paumeOuverte(L, tr(sq.coudeD, [0, -0.6, 0.03], [PI, 0, 0]), 1, MAYA.peau, 0.92) })];
     }
     case "s2p3": {
       // costume : il lisse sa veste ; cravate : il la serre ; téléphone : l'écran le prend

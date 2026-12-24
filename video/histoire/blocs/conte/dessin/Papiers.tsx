@@ -67,8 +67,9 @@ const doublure = (g: THREE.BufferGeometry): THREE.Mesh => {
   const b = new THREE.BufferGeometry(); for (const n of ["position", "normal"]) { const a = g.getAttribute(n); if (a) b.setAttribute(n, a); } b.setIndex([]);
   const q = new THREE.Mesh(b, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false })); q.frustumCulled = false; q.castShadow = false; q.receiveShadow = false; return q;
 };
-const couverts = new WeakMap<THREE.Texture, Uint8ClampedArray>(), LC = 96, HC2 = 128;
-function cases(t: THREE.CanvasTexture, C: ReturnType<typeof cadreDe>, plein: boolean): number[] {
+const couverts = new WeakMap<THREE.Texture, Uint8ClampedArray>(), LC = 256, HC2 = 352;
+/** `NX`, `NY` : finesse du double (quatre fois plus fin que la feuille pour les héros, dont on voit les bords de près). */
+function cases(t: THREE.CanvasTexture, C: ReturnType<typeof cadreDe>, plein: boolean, NX: number, NY: number): number[] {
   let A = couverts.get(t); if (!A && !plein) { const c = document.createElement("canvas"); c.width = LC; c.height = HC2; const x = c.getContext("2d", { willReadFrequently: true })!; x.drawImage(t.image as HTMLCanvasElement, 0, 0, LC, HC2); A = x.getImageData(0, 0, LC, HC2).data; couverts.set(t, A); }
   const ix: number[] = [];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
@@ -79,7 +80,7 @@ function cases(t: THREE.CanvasTexture, C: ReturnType<typeof cadreDe>, plein: boo
 }
 const Papier: React.FC<{ f: Feuille }> = ({ f }) => {
   const plat = (f.f?.fr ?? 0) > 0.03, plein = !!f.carte || !!f.plein;
-  const o = useMemo(() => { const g = grille(NX, NY), m = matiere(plat), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q, z: doublure(g), cle: "" }; }, [plat]);
+  const o = useMemo(() => { const g = grille(NX, NY), m = matiere(plat), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q, z: doublure(g), cle: "", fin: 1 }; }, [plat]);
   useEffect(() => () => { o.g.dispose(); o.m.dispose(); o.z.geometry.dispose(); (o.z.material as THREE.Material).dispose(); }, [o]);
   const res = f.res ?? 2.5, cle = `${cleDe(f.d, f.b)}|${res}`;
   const tex = garde(cle, () => peindre(toileDe(f.d, f.b), res), f.d.k === "q" ? 130 : 14, f.d.k === "q" ? "q" : "h");
@@ -91,7 +92,11 @@ const Papier: React.FC<{ f: Feuille }> = ({ f }) => {
     o.m.userData.u.uPlein.value = plein ? 1 : 0; o.m.userData.u.uLum.value = f.lum ?? 0.12;
     o.q.castShadow = f.ombre !== false; o.q.customDepthMaterial = plein ? profondeurPleine : undefined;
     o.q.position.set(...f.p); o.q.rotation.set(f.rx ?? 0, f.ry ?? 0, f.rz ?? 0, "YXZ"); o.q.updateMatrixWorld(); o.z.position.copy(o.q.position); o.z.rotation.copy(o.q.rotation); o.z.updateMatrixWorld();
-    const k2 = `${tex.uuid}|${plein}`; if (o.cle !== k2) { o.z.geometry.setIndex(cases(tex, C, plein)); o.cle = k2; }
+    const K = plein || plat || res < 5 ? 1 : 4, nx = NX * K, ny = NY * K;
+    if (o.fin !== K) { const b = K === 1 ? o.g : grille(nx, ny); for (const n of ["position", "normal"]) o.z.geometry.setAttribute(n, b.getAttribute(n)); o.fin = K; o.cle = ""; }
+    if (K > 1) { const Q = o.z.geometry.getAttribute("position") as THREE.BufferAttribute; let q = 0; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, q++) { const p = plier(f.f ?? {}, C.x[0] + (l * i) / nx, C.y[0] + (h * j) / ny, C.x[0], l, C.y[0], h); Q.setXYZ(q, p[0], p[1], p[2]); } Q.needsUpdate = true; }
+    const k2 = `${tex.uuid}|${plein}|${K}`; if (o.cle !== k2) { o.z.geometry.setIndex(cases(tex, C, plein, nx, ny)); o.cle = k2; }
+    if (K > 1) o.z.geometry.computeVertexNormals();
   }, [f, o, tex, plein]);
   return <><primitive object={o.q} /><primitive object={o.z} /></>;
 };

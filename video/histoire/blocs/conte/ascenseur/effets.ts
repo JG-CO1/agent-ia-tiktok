@@ -83,7 +83,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ouN: string): ListeO {
       [12, 11, 10, 9, 8].forEach((n, i) => { if (mini && n === 12) return; const y = 0.92 - i * 0.5, on = n === 10; cy(L, [-0.07, y, 0.06], [0.45, 0.06, 0.45], CUIVRE, "metal", [PI / 2, 0, 0], M, undefined, N); pq(L, [-0.07, y, 0.1], [0.4, 0.4], texGros(n, on), { M, alpha: true, brut: on ? 1.2 : 0.75 }); if (on) L.p.push({ m: tr(M, [-0.07, y, 0.13], undefined, [1.0, 1.0, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.55 + 0.15 * h(T, 7)), brut: 1 }); });
       const t = teteDe(d, T, "petit"); for (let i = 0; i < 4; i++) gouttes(L, T, 0.02 + i * 0.36, add(t, [i % 2 ? 0.14 : -0.14, -0.08, 0.3]), { n: 5, v: 1.1, dir: [i % 2 ? 0.5 : -0.5, 0.6, 1], c: "#BFE6FF", e: 0.075, g: i * 9 }); break;
     }
-    case "s2p2": case "s2p4": { const t = teteDe(d, T, "papa"); halo(L, [t[0], t[1] - 0.45, t[2] + 0.65], cam, 1.5, 0.35 + 0.06 * h(T, 9), false); break; }
+    case "s2p2": case "s2p4": { const t = teteDe(d, T, "papa"); halo(L, [t[0], t[1] - 0.45, t[2] + 0.65], cam, 1.3, 0.12 + 0.03 * h(T, 9), false); break; }
     case "s3p1": case "s10p1": {
       const n = p === "s10p1", y = n ? 27 - 5.5 * lisse(u / 1.3) : mel(5.5, 24, lisse(u / 1.35)); bx(L, [0, y, 0.1], [1.5, 2.3, 0.3], "#FFE6A0", "lum", undefined, null, 1.5, N); bx(L, [0, y, 0.28], [0.08, 2.3, 0.06], CUIVRE, "metal", undefined, null, undefined, N); for (const s of [-1, 1]) bx(L, [0, y + s * 1.2, 0.2], [1.7, 0.16, 0.5], LAITON, "metal", undefined, null, undefined, N);
       halo(L, [0, y, 0.8], cam, 9, 0.75); for (let i = 1; i < 9; i++) { const q = y - (n ? -1 : 1) * i * 0.85; if (u > 0.1) halo(L, [0.2 * h(T, 9, i), q, 0.6], cam, 2.6 - 0.2 * i, 0.5 - 0.05 * i); } void TOUR; break;
