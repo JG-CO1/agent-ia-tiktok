@@ -65,7 +65,7 @@ function chambre(): ListeO {
   // le lit sans draps, des cartons
   bx(L, [LIT[0], 0.28, LIT[2]], [1.9, 0.3, 2.7], "#C8803E", "bois", undefined, null, undefined, "lit"); bx(L, [LIT[0], 0.55, LIT[2]], [1.8, 0.28, 2.6], "#F2E8D4", "tissu", undefined, null, undefined, "matelas"); for (let i = 0; i < 5; i++) bx(L, [LIT[0] - 0.72 + i * 0.36, 0.697, LIT[2]], [0.06, 0.012, 2.58], "#8AB4D8", "tissu", undefined, null, undefined, false); bx(L, [LIT[0], 0.8, LIT[2] - 1.36], [2.0, 1.5, 0.14], "#C8803E", "bois", undefined, null, undefined, "lit");
   carton(L, [-0.45, 0, -2.2], [1.1, 0.85, 0.9], 0.1); ecriteau(L, tr(null, [-0.42, 0.45, -1.72], [0, 0.1, 0]), [0.8, 0.4], ["À GARDER"], "#FFF6E4", "#3A2A20", "#E2C08E"); carton(L, [-0.5, 0.86, -2.25], [0.8, 0.6, 0.7], -0.2, true); radiateur(L, repere([-3.45, 0, 1.6], PI / 2), 1.6, 1.0);
-  suspension(L, [0.4, 4.3, 0.2], 5.6, "#F2B830", 0.6); bx(L, [0.5, 0.012, 0.9], [3.0, 0.024, 2.2], "#F08A5A", "laine", undefined, null, undefined, false); bx(L, [0.5, 0.02, 0.9], [2.5, 0.024, 1.7], "#FFD9A0", "laine", undefined, null, undefined, false); return L;
+  suspension(L, [1.2, 4.3, 0.2], 5.6, "#F2B830", 0.6); bx(L, [0.5, 0.012, 0.9], [3.0, 0.024, 2.2], "#F08A5A", "laine", undefined, null, undefined, false); bx(L, [0.5, 0.02, 0.9], [2.5, 0.024, 1.7], "#FFD9A0", "laine", undefined, null, undefined, false); return L;
 }
 // ------------------------------------------------------------------ 4. La cordonnerie
 function cordonnerie(): ListeO {
@@ -73,7 +73,7 @@ function cordonnerie(): ListeO {
   // étagères : mur du fond et deux côtés (les chaussures, vivantes, sont dessinées à part)
   for (let i = 0; i < 5; i++) { bx(L, [0, YE(i) - 0.05, Z + 0.26], [5.6, 0.09, 0.52], "#A05E30", "bois", undefined, null, undefined, "etagere"); for (const s of [-1, 1]) bx(L, [s * 2.5, YE(i) - 0.05, 1.0], [0.5, 0.09, 6.0], "#A05E30", "bois", undefined, null, undefined, "etagere"); } for (const x of [-2.72, -0.95, 0.95, 2.72]) bx(L, [x, 1.7, Z + 0.22], [0.09, 3.4, 0.44], "#8A4C26", "bois", undefined, null, undefined, false); for (const s of [-1, 1]) for (const z of [-1.6, 1.2, 3.6]) bx(L, [s * 2.52, 1.7, z], [0.42, 3.4, 0.09], "#8A4C26", "bois", undefined, null, undefined, false);
   ecriteau(L, tr(null, [0, 4.62, Z + 0.1]), [3.5, 1.02], ["LES CHAUSSURES", "ONT DE LA MÉMOIRE"], "#FFE9B8", "#8E2A1E", "#8A4C26"); ecriteau(L, tr(null, [0, 3.62, Z + 0.12]), [3.5, 0.72], ["ON RÉPARE LES TROUS,", "PAS LES SOUVENIRS"], "#2E6E62", "#FFF0C8", "#8A4C26");
-  enclume(L, ENCL, H_ENCL); suspension(L, [0.55, 4.0, -0.35], 6.2, "#2E8A80", 1);
+  enclume(L, ENCL, H_ENCL); suspension(L, [1.98, 4.0, -1.0], 6.2, "#2E8A80", 1);
   // établi bas : clous, fil, pots de cirage
   bx(L, [-1.9, 0.86, 0.55], [0.84, 0.1, 1.5], "#B87440", "bois", undefined, null, undefined, "etabli"); for (const z of [-0.1, 1.2]) bx(L, [-1.9, 0.41, z], [0.74, 0.82, 0.1], "#8A4C26", "bois", undefined, null, undefined, "etabli"); for (let i = 0; i < 6; i++) { cy(L, [-1.72 - 0.32 * (i % 2), 0.99, 0.0 + i * 0.22], [0.22, 0.16, 0.22], ["#E8483A", "#F2B830", "#2EA8A0"][i % 3], "lisse", undefined, null, undefined, false); cy(L, [-1.72 - 0.32 * (i % 2), 1.08, 0.0 + i * 0.22], [0.23, 0.04, 0.23], "#C8CCD4", "metal", undefined, null, undefined, false); }
   bx(L, [1.24, 0.09, 0.5], [0.96, 0.18, 0.8], "#C88A4A", "bois", undefined, null, undefined, "marchepied"); bx(L, [0.2, 0.012, 1.5], [2.6, 0.024, 1.5], "#B83A4A", "laine", undefined, null, undefined, false); bx(L, [0.2, 0.02, 1.5], [2.2, 0.024, 1.1], "#F2B830", "laine", undefined, null, undefined, false); return L;

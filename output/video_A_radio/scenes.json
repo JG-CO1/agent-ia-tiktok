@@ -1,0 +1,483 @@
+{
+ "titre": "La radio lit les messages que t'as écrits… et effacés 📻",
+ "duree_s": 78.61,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 190,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La radio",
+   "debut_s": 0,
+   "fin_s": 3.43,
+   "texte": "La radio vient d'lire mon message. J'l'avais effacé.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "La radio vient d'lire mon message. J'l'avais effacé.",
+     "debut_s": 0.11,
+     "fin_s": 3.32
+    }
+   ],
+   "plans": [
+    {
+     "id": "jaillit",
+     "debut_s": 0,
+     "duree_s": 1.08,
+     "image": "La radio lit mon message"
+    },
+    {
+     "id": "cadran",
+     "debut_s": 1.08,
+     "duree_s": 0.88,
+     "image": "Le cadran"
+    },
+    {
+     "id": "efface0",
+     "debut_s": 1.95,
+     "duree_s": 1.42,
+     "image": "J'l'avais effacé"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Trois heures",
+   "debut_s": 3.43,
+   "fin_s": 11.2,
+   "texte": "J'te jure. Trois heures du mat. J'écrivais à mon grand frère. Tu m'manques. Et j'ai tout effacé. Trop la honte.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "J'te jure. Trois heures du mat. J'écrivais à mon grand frère. Tu m'manques. Et j'ai tout effacé. Trop la honte.",
+     "debut_s": 3.43,
+     "fin_s": 11.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "jure",
+     "debut_s": 3.37,
+     "duree_s": 2.29,
+     "image": "Trois heures du mat"
+    },
+    {
+     "id": "ecrit",
+     "debut_s": 5.66,
+     "duree_s": 1.68,
+     "image": "J'écrivais à mon grand frère"
+    },
+    {
+     "id": "hesite",
+     "debut_s": 7.33,
+     "duree_s": 1.14,
+     "image": "Tu m'manques"
+    },
+    {
+     "id": "mange",
+     "debut_s": 8.48,
+     "duree_s": 1.37,
+     "image": "J'ai tout effacé"
+    },
+    {
+     "id": "honte",
+     "debut_s": 9.85,
+     "duree_s": 1.3,
+     "image": "Trop la honte"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Elle s'allume",
+   "debut_s": 11.2,
+   "fin_s": 19.18,
+   "texte": "Et là, la vieille radio d'la cuisine, elle s'allume toute seule. Un message d'Ilyes, pour son frère : tu m'manques.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Et là, la vieille radio d'la cuisine, elle s'allume toute seule.",
+     "debut_s": 11.2,
+     "fin_s": 15.03
+    },
+    {
+     "qui": "animatrice",
+     "texte": "Un message d'Ilyes, pour son frère : tu m'manques.",
+     "debut_s": 15.18,
+     "fin_s": 18.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "vieille",
+     "debut_s": 11.14,
+     "duree_s": 2.29,
+     "image": "La vieille radio d'la cuisine"
+    },
+    {
+     "id": "allume",
+     "debut_s": 13.43,
+     "duree_s": 1.7,
+     "image": "Elle s'allume toute seule"
+    },
+    {
+     "id": "annonce",
+     "debut_s": 15.12,
+     "duree_s": 2.59,
+     "image": "Un message d'Ilyes"
+    },
+    {
+     "id": "sort",
+     "debut_s": 17.71,
+     "duree_s": 1.41,
+     "image": "Tu m'manques"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La colline",
+   "debut_s": 19.18,
+   "fin_s": 24.23,
+   "texte": "Ça v'nait d'là-haut. La vieille station, sur la colline. Alors j'ai pris mon vélo.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Ça v'nait d'là-haut. La vieille station, sur la colline. Alors j'ai pris mon vélo.",
+     "debut_s": 19.18,
+     "fin_s": 24.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "lahaut",
+     "debut_s": 19.12,
+     "duree_s": 1.14,
+     "image": "Ça v'nait d'là-haut"
+    },
+    {
+     "id": "station",
+     "debut_s": 20.27,
+     "duree_s": 2.06,
+     "image": "La vieille station"
+    },
+    {
+     "id": "velo",
+     "debut_s": 22.32,
+     "duree_s": 1.85,
+     "image": "J'ai pris mon vélo"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Les étagères",
+   "debut_s": 24.23,
+   "fin_s": 35.36,
+   "texte": "Dedans… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque. Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Dedans… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque.",
+     "debut_s": 24.23,
+     "fin_s": 29.5
+    },
+    {
+     "qui": "animatrice",
+     "texte": "Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
+     "debut_s": 29.74,
+     "fin_s": 35.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "boites",
+     "debut_s": 24.17,
+     "duree_s": 3.47,
+     "image": "Des boîtes jusqu'au plafond"
+    },
+    {
+     "id": "dame",
+     "debut_s": 27.64,
+     "duree_s": 2.04,
+     "image": "Une dame, avec un casque"
+    },
+    {
+     "id": "ecrivent",
+     "debut_s": 29.68,
+     "duree_s": 3.66,
+     "image": "Ça arrive ici"
+    },
+    {
+     "id": "lise",
+     "debut_s": 33.33,
+     "duree_s": 1.96,
+     "image": "Faut bien qu'quelqu'un l'lise"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Un an",
+   "debut_s": 35.36,
+   "fin_s": 42.1,
+   "texte": "Avec mon frère, on s'parle plus d'puis un an. J'sais même plus pourquoi. Et lui, il m'a jamais écrit. Rien.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Avec mon frère, on s'parle plus d'puis un an. J'sais même plus pourquoi. Et lui, il m'a jamais écrit. Rien.",
+     "debut_s": 35.36,
+     "fin_s": 41.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "porte",
+     "debut_s": 35.3,
+     "duree_s": 3.89,
+     "image": "On s'parle plus d'puis un an"
+    },
+    {
+     "id": "jamais",
+     "debut_s": 39.18,
+     "duree_s": 2.86,
+     "image": "Il m'a jamais écrit"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La boîte",
+   "debut_s": 42.1,
+   "fin_s": 48.29,
+   "texte": "Rien ? T'es sûr ? Elle a posé une boîte devant moi. Y'avait mon prénom dessus.",
+   "repliques": [
+    {
+     "qui": "animatrice",
+     "texte": "Rien ? T'es sûr ?",
+     "debut_s": 42.1,
+     "fin_s": 44.02
+    },
+    {
+     "qui": "ilyes",
+     "texte": "Elle a posé une boîte devant moi. Y'avait mon prénom dessus.",
+     "debut_s": 44.25,
+     "fin_s": 47.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "sur",
+     "debut_s": 42.04,
+     "duree_s": 2.15,
+     "image": "T'es sûr ?"
+    },
+    {
+     "id": "pose",
+     "debut_s": 44.19,
+     "duree_s": 1.94,
+     "image": "Elle a posé une boîte"
+    },
+    {
+     "id": "prenom",
+     "debut_s": 46.13,
+     "duree_s": 2.1,
+     "image": "Mon prénom dessus"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Trois cent douze",
+   "debut_s": 48.29,
+   "fin_s": 53.15,
+   "texte": "Trois cent douze messages. Tous de lui. Tous effacés.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Trois cent douze messages. Tous de lui. Tous effacés.",
+     "debut_s": 48.29,
+     "fin_s": 52.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "ouvre",
+     "debut_s": 48.23,
+     "duree_s": 1.9,
+     "image": "Trois cent douze messages"
+    },
+    {
+     "id": "nuage",
+     "debut_s": 50.13,
+     "duree_s": 2.95,
+     "image": "Tous de lui, tous effacés"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Sa voix",
+   "debut_s": 53.15,
+   "fin_s": 60.16,
+   "texte": "Joyeux anniv, le p'tit. J'suis passé d'vant la maison. J'ai pas osé. Tu m'manques.",
+   "repliques": [
+    {
+     "qui": "frere",
+     "texte": "Joyeux anniv, le p'tit.",
+     "debut_s": 53.15,
+     "fin_s": 55.14
+    },
+    {
+     "qui": "frere",
+     "texte": "J'suis passé d'vant la maison. J'ai pas osé.",
+     "debut_s": 55.37,
+     "fin_s": 58.06
+    },
+    {
+     "qui": "frere",
+     "texte": "Tu m'manques.",
+     "debut_s": 58.4,
+     "fin_s": 59.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "anniv",
+     "debut_s": 53.09,
+     "duree_s": 2.23,
+     "image": "Joyeux anniv, le p'tit"
+    },
+    {
+     "id": "devant",
+     "debut_s": 55.31,
+     "duree_s": 3.03,
+     "image": "J'ai pas osé"
+    },
+    {
+     "id": "pouce",
+     "debut_s": 58.34,
+     "duree_s": 1.75,
+     "image": "Tu m'manques"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le micro",
+   "debut_s": 60.16,
+   "fin_s": 68.59,
+   "texte": "Il avait écrit les mêmes mots qu'moi. Exactement les mêmes. Alors j'ai pris l'micro. Et là, j'ai rien effacé.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Il avait écrit les mêmes mots qu'moi. Exactement les mêmes.",
+     "debut_s": 60.16,
+     "fin_s": 63.9
+    },
+    {
+     "qui": "ilyes",
+     "texte": "Alors j'ai pris l'micro. Et là, j'ai rien effacé.",
+     "debut_s": 64.16,
+     "fin_s": 68.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "memes",
+     "debut_s": 60.1,
+     "duree_s": 4,
+     "image": "Exactement les mêmes"
+    },
+    {
+     "id": "micro",
+     "debut_s": 64.1,
+     "duree_s": 1.75,
+     "image": "J'ai pris l'micro"
+    },
+    {
+     "id": "parle",
+     "debut_s": 65.85,
+     "duree_s": 0.99,
+     "image": "À l'antenne"
+    },
+    {
+     "id": "onde",
+     "debut_s": 66.84,
+     "duree_s": 1.7,
+     "image": "J'ai rien effacé"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le demi-tour",
+   "debut_s": 68.59,
+   "fin_s": 73.95,
+   "texte": "En bas, dans la vallée, y'a une voiture qui s'est arrêtée. Et elle a fait demi-tour.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "En bas, dans la vallée, y'a une voiture qui s'est arrêtée. Et elle a fait demi-tour.",
+     "debut_s": 68.59,
+     "fin_s": 73.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "vallee",
+     "debut_s": 68.53,
+     "duree_s": 2.13,
+     "image": "Dans la vallée"
+    },
+    {
+     "id": "autoradio",
+     "debut_s": 70.67,
+     "duree_s": 1.1,
+     "image": "Une voiture s'est arrêtée"
+    },
+    {
+     "id": "demitour",
+     "debut_s": 71.77,
+     "duree_s": 2.11,
+     "image": "Demi-tour"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 73.95,
+   "fin_s": 77.57,
+   "texte": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+     "debut_s": 73.95,
+     "fin_s": 77.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "etreinte",
+     "debut_s": 73.89,
+     "duree_s": 1.49,
+     "image": "Il est là"
+    },
+    {
+     "id": "question",
+     "debut_s": 75.37,
+     "duree_s": 3.2,
+     "image": "Et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?"
+}

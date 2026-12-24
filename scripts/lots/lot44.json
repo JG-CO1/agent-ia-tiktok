@@ -102,5 +102,16 @@
     "pourquoi": "la flèche au sol se lit comme un vrai GPS, et la chute (elle dit la bêtise quand même) arrive en trois secondes."
    }
   }
+ },
+ "remarques": {
+  "radio-messages": {
+   "corrections": [],
+   "limites": [
+    "L'enseigne « À L'ANTENNE » et le panneau « LA COLLINE » sont coupés par le bord du cadre dans quelques plans.",
+    "De 29,7 à 33,4 s, la dame de la radio et Ilyes touchent les bords gauche et droit du cadre ; leurs visages restent entiers.",
+    "De 48,5 à 53 s, des dizaines de rubans tournent autour d'Ilyes : quelques-uns passent brièvement devant son visage, c'est la tempête de messages.",
+    "À 60 s, le ruban « TU M'MANQUES » passe au ras de son menton."
+   ]
+  }
  }
 }

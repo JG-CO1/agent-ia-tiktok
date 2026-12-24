@@ -44,7 +44,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     const [v, cap] = allure(d, T), M = manonDe(d, T), q = M?.p ?? [0, 0, 0]; trainee(L, M, T, v, cap, ou === "pente" ? PENTE : 0); feuilles(L, T, { c: [q[0], q[1] + 3.2, q[2] - 1.5], s: [9, 6.6, 8] }, 42, ROUSSES, 1.1);
     if (p === "s1p1") { const c = chienP(T, e.c("s1p1")); chien(L, c.p, -0.75, T, c.s, Math.max(0, h(T, 15))); }
     // une branche rousse, floue, tout près de l'objectif
-    if (!mini && (p === "s5p1" || p === "s6p2")) for (let i = 0; i < 9; i++) { const c = devant(cam, -0.95 + 0.13 * i + 0.02 * h(T, 1.4, i), 0.98 - 0.09 * (i % 3), 2.2); bx(L, c, [0.26, 0.02, 0.18], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
+    if (!mini && (p === "s5p1" || p === "s6p2")) for (let i = 0; i < 9; i++) { const c = devant(cam, -0.98 + 0.13 * i + 0.02 * h(T, 1.4, i), -0.99 + 0.07 * (i % 3), 2.2); bx(L, c, [0.26, 0.02, 0.18], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
     return L;
   }
   if (ou === "chambre") {
@@ -62,7 +62,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (T >= e.coup && T < e.coup + 0.5) { eclats(L, T, e.coup, [ENCL[0] + 0.02, H_ENCL + 0.24, ENCL[2] + 0.2], { n: 16, v: 2.4, dir: [0, 0.7, 0.5], c: ["#FFE9A0", "#FFC84A"], k: "mat", e: 0.06, sol: H_ENCL }); }
     poussiere(L, T, { c: [0.3, 2.2, 0.9], s: [4, 3, 2.4] }, 44, "#FFD9A0", 1.2);
     // le film de lumière : rien que des pas, qui montent de la semelle et passent au-dessus de leurs têtes
-    if (p === "s4p3") for (let k = 0; k < 20; k++) { const a = e.film + 0.1 + k * 0.115, o = k01(T, a, a + 0.22); if (o < 0.04) continue; const u = k / 19, w = Math.min(1, u / 0.42), z = Math.max(0, (u - 0.42) / 0.58), x = 0.4 + 0.1 * Math.sin(w * 5) - 1.9 * lisse(z), y = 1.86 + 1.5 * w + 0.55 * Math.sin(z * PI * 0.75) + 0.04 * h(T, 2.4, k), tg = mel(0, 1.5, lisse(Math.min(1, z * 2.4))), s = k % 2 ? 1 : -1, c = Math.round(o * (0.72 + 0.28 * h(T, 2.2, -k * 0.6)) * 20) / 20; L.p.push({ m: tr(null, [x + s * 0.11 * Math.cos(tg), y + s * 0.11 * Math.sin(tg), 0.98 + 0.25 * z], [0, 0, tg], [0.25 * s, 0.38, 1]), tex: texEmpreinte(), alpha: true, additif: true, opac: c, brut: 1.1 }); }
+    if (p === "s4p3") for (let k = 0; k < 20; k++) { const a = e.film + 0.1 + k * 0.115, o = k01(T, a, a + 0.22); if (o < 0.04) continue; const u = k / 19, w = Math.min(1, u / 0.42), z = Math.max(0, (u - 0.42) / 0.58), x = 0.4 + 0.24 * lisse(Math.min(1, w * 4)) + 0.04 * Math.sin(w * 5) - 1.9 * lisse(z), y = 1.86 + 1.5 * w + 0.55 * Math.sin(z * PI * 0.75) + 0.04 * h(T, 2.4, k), tg = mel(0, 1.5, lisse(Math.min(1, z * 2.4))), s = k % 2 ? 1 : -1, c = Math.round(o * (0.72 + 0.28 * h(T, 2.2, -k * 0.6)) * 20) / 20; L.p.push({ m: tr(null, [x + s * 0.11 * Math.cos(tg), y + s * 0.11 * Math.sin(tg), 0.98 + 0.25 * z], [0, 0, tg], [0.25 * s, 0.38, 1]), tex: texEmpreinte(), alpha: true, additif: true, opac: c, brut: 1.1 }); }
     return L;
   }
   if (ou === "appel") { feuilles(L, T, { c: [-2.4, 3, -0.8], s: [4, 6, 3] }, 16, ROUSSES, 0.7); poussiere(L, T, { c: [1.8, 2.4, -0.4], s: [2.6, 3, 2] }, 18); suspension(L, [2.35, 3.9, -1.3], 6.6, "#F2B830", 1); return L; }
@@ -85,7 +85,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   else if (p === "s12p3") couronne(L, (i) => (i ? 0 : k01(T, e.c("s12p3") + 0.35, e.c("s12p3") + 0.8)));
   else if (p === "s13p1") couronne(L, (i) => (i ? 0.75 : 1) * pouls);
   if (!mini && p === "s11p1") { const k = 1 - (1 - Math.min(1, (T - e.c("s11p1")) / 0.3)) ** 3, C = devant(cam, 0.02, mel(-1.3, 0.1, k), 3.1), M = tr(null, C, [Math.atan2(cam.pos[1] - cam.look[1], Math.hypot(cam.pos[0] - cam.look[0], cam.pos[2] - cam.look[2])) * -1, Math.atan2(cam.pos[0] - C[0], cam.pos[2] - C[2]), 0.05 + 0.015 * h(T, 2.3)], 0.92, "YXZ"); telephoneEcran(L, M, T < e.appel - 0.1 ? 0 : 1); mainTel(L, M); }
-  if (!mini && p === "s7p2") for (let i = 0; i < 12; i++) { const q = devant(cam, 0.98 - 0.12 * i + 0.02 * h(T, 1.4, i), 0.99 - 0.08 * (i % 3), 2.1); bx(L, q, [0.28, 0.02, 0.19], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
+  if (!mini && p === "s7p2") for (let i = 0; i < 6; i++) { const q = devant(cam, -0.98 + 0.13 * i + 0.02 * h(T, 1.4, i), 1.05 - 0.05 * (i % 3), 2.1); bx(L, q, [0.28, 0.02, 0.19], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
   return L;
 }
 /** Lueur chaude autour des deux semelles posées. */
