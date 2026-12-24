@@ -34,13 +34,13 @@ export const solM = (x: number, z: number): number => (Math.abs(x) > 2.7 ? 0 : z
 // ------------------------------------------------------------------ La rue
 export const PANNEAU: V3 = [-1.95, 0, -3.3];
 /** Les trois perrons : [x, z, lacet du petit bout resté]. */
-export const PERRONS: Array<[number, number, number]> = [[-3.35, -2.1, 0.62], [3.3, -4.9, -0.5], [-3.35, -8.6, 0.42]], HPR = 0.3;
+export const PERRONS: Array<[number, number, number]> = [[3.3, -2.6, -0.72], [3.3, -5.6, -0.5], [3.3, -8.6, -0.42]], HPR = 0.3;
 // ------------------------------------------------------------------ La pièce (salon, cuisine), la chambre, le train, le quai
 export const SOFA: V3 = [-1.15, 0, -1.95], ASS = 0.44;
 export const LIT: V3 = [0.45, 0, -1.8], HLIT = 0.5, ZLIT = -1.12, /** gond de la porte */ PCH: V3 = [-2.9, 0, -1.7], TABLE: V3 = [1.72, 0, -0.55];
 export const BANQ = 0.4, ZB = -0.55, LT: V3 = [-0.5, 0, 0.0], PT: V3 = [0.52, 0, 0.02];
 /** Chambre : où se tiennent les deux Zoé quand la porte s'ouvre. */
-export const Z_CH: V3 = [0.8, 0, 0.3], P_CH: V3 = [-1.25, 0, 0.0], L_CH: V3 = [-2.1, 0, -0.75];
+export const Z_CH: V3 = [0.62, 0, 0.3], P_CH: V3 = [-1.12, 0, 0.0], L_CH: V3 = [-1.85, 0, -0.95];
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {
@@ -56,7 +56,7 @@ const calc = (d: Donnees) => {
     diable: c("rigolait") + 0.2, crayon: t(d, 6, 5) - 0.1, chante: t(d, 6, 10) - 0.05, notes: t(d, 6, 11), oublie: t(d, 6, 14),
     comprend: t(d, 7, 5) - 0.1, regarde: c("la") + 0.15,
     gare1: c("heures") + 0.42, gare2: c("heures") + 0.8, serre: t(d, 8, 9) - 0.1,
-    ouvre: c("porte") - 0.12, leve: t(d, 9, 1) - 0.1, livre: t(d, 9, 2) + 0.05, court: c("saute") + 0.02, bond: t(d, 9, 7) - 0.02, choc: t(d, 9, 10) - 0.02,
+    ouvre: c("porte") - 0.32, leve: t(d, 9, 1) - 0.1, livre: t(d, 9, 2) + 0.05, court: c("saute") + 0.02, bond: t(d, 9, 7) - 0.02, choc: t(d, 9, 10) - 0.02,
     onde: t(d, 9, 13) - 0.05, eclate: t(d, 9, 19) - 0.06, etages: c("immeuble") + 0.08,
     donne: c("partir") + 0.75, prend: c("partir") + 1.45, marche: c("droit") - 0.5, crie: t(d, 10, 11), main: t(d, 10, 15) - 0.1,
     pan: t(d, 11, 6) - 0.1, bouton: c("question") + 0.55, regardeB: t(d, 11, 11) - 0.1, revient: t(d, 11, 13), final: t(d, 11, 15) + 0.35,
@@ -66,12 +66,12 @@ const memo = new WeakMap<Donnees, ReturnType<typeof calc>>();
 export const E = (d: Donnees) => { let e = memo.get(d); if (!e) memo.set(d, (e = calc(d))); return e; };
 
 const DANS: Record<Plan, string> = {
-  meme: "seuil", partie: "facade", encore: "facade", sixans: "facade", regle: "rue", marche: "rue", sinon: "rue", reste: "rue",
-  partait: "facade", valise: "facade", tourne: "seuil", seconde: "seuil", perron: "facade", ptite: "facade", dents: "facade", joue: "facade",
+  meme: "seuil", partie: "facade", encore: "perron", sixans: "perron", regle: "rue", marche: "rue", sinon: "rue", reste: "rueFin",
+  partait: "perron", valise: "facade", tourne: "seuil", seconde: "seuil", perron: "perron", ptite: "perron", dents: "perron", joue: "perron",
   oreillers: "piece", cabane: "jardin", crepes: "piece", dodo: "jardinNuit", soir: "pieceSoir", grande: "chambre", jsais: "pieceSoir", envie: "chambre",
   rigolait: "chambre", dessinait: "chambre", chanson: "chambre", oubliee: "chambre", moi: "pieceSoir", la: "pieceSoir",
   train: "train", heures: "train", main: "train", rendre: "train", porte: "chambreP", saute: "chambreP", une: "chambreV", rire: "chambreV", immeuble: "immeuble",
-  partir: "quai", droit: "quai", file: "quai", devant: "quai", abonne: "rueFin", demain: "rueFin", question: "facade",
+  partir: "quai", droit: "quai", file: "quai", devant: "quai", abonne: "rueFin", demain: "rueFin", question: "perron",
 };
 /** T ≥ 200 : hors du film, poses des deux miniatures (perron vu de la porte). */
 export const lieuDe = (d: Donnees, T: number): string => (T >= 200 ? "seuil" : DANS[H.seg(d, T)]);

@@ -50,7 +50,7 @@ function grosTel(L: ListeO, d: Donnees, T: number): void {
 }
 function doigt(L: ListeO, a: V3, b: V3): void { const D: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...D), rz = -Math.atan2(D[0], D[1]), rx = Math.atan2(D[2], Math.hypot(D[0], D[1])); bx(L, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 + 0.06], [0.21, l + 0.14, 0.2], PE, "peau", [rx, 0, rz], null, undefined, N); bx(L, [b[0], b[1] + 0.02, b[2] + 0.17], [0.13, 0.13, 0.03], "#F2C8A8", "peau", [rx, 0, rz], null, undefined, N); }
 /** Voyant « À L'ANTENNE », suspendu dans la salle. */
-function voyant(L: ListeO, k: number): void { const p: V3 = [-0.95, 4.15, -3.3]; for (const x of [-0.8, 0.8]) tube(L, [p[0] + x, 15, p[2]], [p[0] + x, p[1] + 0.3, p[2]], 0.035, "#2A2420"); bx(L, p, [2.3, 0.72, 0.3], "#2A2024", "metal", undefined, null, undefined, N); pq(L, [p[0], p[1], p[2] + 0.16], [2.1, 0.56], texEnseigne("À L'ANTENNE", k > 0.5 ? "#D8281E" : "#4A1C1C", k > 0.5 ? "#FFF6E0" : "#A8645A", 0.267), { brut: 0.5 + 0.9 * k }); }
+function voyant(L: ListeO, k: number): void { const p: V3 = [-1.3, 4.15, -3.3]; for (const x of [-0.8, 0.8]) tube(L, [p[0] + x, 15, p[2]], [p[0] + x, p[1] + 0.3, p[2]], 0.035, "#2A2420"); bx(L, p, [2.3, 0.72, 0.3], "#2A2024", "metal", undefined, null, undefined, N); pq(L, [p[0], p[1], p[2] + 0.16], [2.1, 0.56], texEnseigne("À L'ANTENNE", k > 0.5 ? "#D8281E" : "#4A1C1C", k > 0.5 ? "#FFF6E0" : "#A8645A", 0.267), { brut: 0.5 + 0.9 * k }); }
 /** Un anneau de lumière couché, qui s'agrandit. */
 function anneau(L: ListeO, p: V3, r: number, o: number, rx = -PI / 2): void { const q = Math.round(borne(o) * 20) / 20; if (q > 0.03 && r > 0.05) pq(L, p, [2 * r, 2 * r], texOnde(), { r: [rx, 0, 0], additif: true, alpha: true, brut: 1.1, opac: q }); }
 

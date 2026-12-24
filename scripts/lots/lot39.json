@@ -102,5 +102,18 @@
     "pourquoi": "l'arrêt total donne la règle du jeu en une seconde, et la marche arrière reste une surprise."
    }
   }
+ },
+ "remarques": {
+  "metro-petit-dej": {
+   "corrections": [
+    "à 66,3 s, l'étreinte de Jade et de son père sautait d'une pose à l'autre en une seule image : le geste passe maintenant de l'élan à l'étreinte sur huit images (146 images recalculées, le reste et le son inchangés)",
+    "les 32 plans ont été relus sur trois planches : les deux portes, la table dressée dans la rame, le panneau « OUVERT » et le mot « Tu m'manques » sont lisibles",
+    "les neuf changements brusques signalés ont été regardés image par image : des lampes et des guirlandes qui s'allument d'un coup, et deux coupes franches"
+   ],
+   "limites": [
+    "quatre plans coupent une partie d'un corps (13,3 s et 16,2 s, une seconde chacun, notamment), aucun visage coupé",
+    "cinq contacts moyens et seize légers relevés par le détecteur de physique, aucun grave"
+   ]
+  }
  }
 }

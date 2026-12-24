@@ -87,7 +87,7 @@ function ecran(): ListeO { const L = liste(); bn(L, [0, 0, -0.35], [L_ECR + 1.4,
 // ------------------------------------------------------------------ La plage de la photo
 function plage(): ListeO {
   const L = liste(); sol(L, 0, 20, 90, 54, "#F4D494", "neige", 0, 0.4); bn(L, [0, -0.09, -36], [220, 0.1, 58], "#1E92C4", "lisse"); bn(L, [0, -0.05, -9.2], [90, 0.1, 5.2], "#E8C884", "beton");
-  for (let i = 0; i < 70; i++) { const x = -9 + 18 * alea(i), z = -5 + 11 * alea(i * 3); if (Math.abs(x) < 2.6 && z > 0.6 && z < 6.4) continue; /* le sable reste lisse sous l'ombre */ so(L, [x, -0.02, z], [0.5 + 0.5 * alea(i * 5), 0.09, 0.36], i % 2 ? "#EFCB88" : "#FADFA6", "neige"); }
+  for (let i = 0; i < 70; i++) { const x = -9 + 18 * alea(i), z = -5 + 11 * alea(i * 3); if (Math.abs(x) < 2.6 && z > 0.6 && z < 7.4) continue; /* le sable reste lisse sous l'ombre */ so(L, [x, -0.02, z], [0.5 + 0.5 * alea(i * 5), 0.09, 0.36], i % 2 ? "#EFCB88" : "#FADFA6", "neige"); }
   // parasol, serviette, château de sable, seau (mêmes places que sur la photo)
   { const M = tr(null, [2.1, 0, -1.5], [0.05, 0, -0.14]); cy(L, [0, 1.7, 0], [0.09, 3.4, 0.09], "#FFFFFF", "bois", undefined, M, undefined, "parasol"); for (let i = 0; i < 10; i++) { const a = (i * PI) / 5; bn(L, [0.72 * Math.sin(a), 3.28, 0.72 * Math.cos(a)], [0.92, 0.07, 1.5], i % 2 ? "#FFFFFF" : "#E8283A", "tissu", [0.36, 0, 0].map((v, j) => (j === 0 ? v : 0)) as V3, tr(M, [0, 0, 0])); } so(L, [0, 3.62, 0], [0.16, 0.16, 0.16], "#FFC928", "lisse", undefined, M); }
   bn(L, [2.35, 0.02, -0.4], [1.0, 0.04, 1.7], "#2E7AE8", "tissu", [0, 0.2, 0]); bn(L, [2.35, 0.03, -0.4], [0.3, 0.04, 1.72], "#FFFFFF", "tissu", [0, 0.2, 0]);

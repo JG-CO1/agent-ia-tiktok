@@ -177,7 +177,8 @@ function gensNuit(d: Donnees, T: number): ActeurM[] {
   PLACES.forEach(([x, z], i) => {
     if (gros && i > 2) return;
     const p: V3 = [x, 0, z], ry = cap(i), g = regarde(p, ry, E, [b[0], 0.6, b[2]], 0.85, 0.9); let q = pose0(T, p, ry, E, i, { y: -0.06, torse: 0.1, bg: [-0.35, 0.5, -0.6], bd: [-0.35, 0.5, -0.6] });
-    const tk = T0N(d) + (e.k > 0.45 ? e.i + 1 : e.i) * PAS, qui = SUITE[(e.k > 0.45 ? e.i + 1 : e.i) % SUITE.length]; if (qui === i) q = frappe(T, tk, p, ry, "d", 0.4, E, q);
+    const tk = T0N(d) + (e.k > 0.45 ? e.i + 1 : e.i) * PAS, qui = SUITE[(e.k > 0.45 ? e.i + 1 : e.i) % SUITE.length]; if (qui === i && !gros) q = frappe(T, tk, p, ry, "d", 0.4, E, q);
+    if (gros && i === 0) { const h = k01(T, w(85) - 0.18, w(85) + 0.22), r = 0.06 * Math.sin(T * 5) * (1 - h); q = { ...q, bg: [mel(-0.45, -0.75, h) + r, 0.5, mel(-0.75, -1.15, h)], bd: [mel(-0.45, -0.75, h) - r, 0.5, mel(-0.75, -1.15, h)] }; } // gros plan : il rit, puis hausse les épaules sur « C'est tout »
     const rit = i === 0 || (i + Math.floor(T * 0.8)) % 3 === 0;
     if (i === 0) A.push(acteur("zidane", p, ry, E, { ...q, tete: gros ? [0.12 * Math.sin(T * 1.3), mel(0.1, -0.03, k01(T, w(85) - 0.3, w(85))), 0.07 * Math.sin(T * 1.9)] : [g[0] * 0.8, g[1] * 0.6, 0] }, ZZ.soir, gros ? F("normal", "haut", "rire", [0, 0], ["joues", "rides"]) : F("normal", "haut", "sourire", [0, 0.25], ["joues"]), { ouv: gros ? 0.9 + 0.3 * Math.sin(T * 5) : 0 }));
     else A.push(acteur(`ami${i}`, p, ry, [1, 0.98, 1.0, 1.03, 0.97, 1][i], { ...q, tete: g }, { ...COPAINS[(i * 3) % 8], tenue: i % 2 ? "hoodie" : "tshirt", court: false }, rit ? F("joie", "haut", "rire") : F("normal", "haut", "sourire"), { ouv: rit ? 1 : 0, figurant: i > 2 }));

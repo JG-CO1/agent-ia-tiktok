@@ -33,19 +33,19 @@ type OL = O & { non?: boolean; tel?: "g" | "d"; ecran?: number };
 const lila = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: OL = {}): ActeurM => { const { non, tel, ecran, plus, ...r } = o; return acteur("lila", p, ry, EL, pose, LILA, cligne(face, T, 0.2, non), { ...r, plus: (L, sq, tt) => { rayures(L, sq); if (tel) telephone(L, sq, tel, ecran ?? 1); plus?.(L, sq, tt); } }); };
 type OZ = O & { non?: boolean; /** part de couleurs perdues */ k?: number; bouton?: boolean; sac?: boolean; elan?: number; tel?: "g" | "d"; id?: string; ech?: number };
 const memoZ = new Map<number, Style>();
-const styleZ = (k: number): Style => { const q = Math.round(borne(k) * 12); let s = memoZ.get(q); if (!s) { const f = (c?: string) => (c ? froid(c, q / 12) : c) as string; memoZ.set(q, (s = { ...ZOE, peau: froid(ZOE.peau, (q / 12) * 0.62), poil: f(ZOE.poil), haut: f(ZOE.haut), bas: f(ZOE.bas), pied: f(ZOE.pied), semelle: f(ZOE.semelle), c2: f(ZOE.c2), c3: f(ZOE.c3), iris: f(ZOE.iris) })); } return s; };
-const zoe = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: OZ = {}): ActeurM => { const { non, k = 0, bouton: b = true, sac = true, elan = 0, tel, plus, id, ech, ...r } = o, st = styleZ(k); return acteur(id ?? "soeur", p, ry, ech ?? EZ, pose, st, cligne({ ...face, traits: ["taches", ...(face.traits ?? [])] }, T, 0.55, non), { ...r, plus: (L, sq, tt) => { meche(L, sq, tt, st.poil, elan); if (sac) { const S = liste(); sacoche(S, sq, -1, b); for (const q of [...S.b, ...S.c]) q.c = froid(q.c, k * 0.8); L.b.push(...S.b); L.c.push(...S.c); } if (tel) telephone(L, sq, tel); plus?.(L, sq, tt); } }); };
+const styleZ = (k: number): Style => { const q = Math.round(borne(k) * 12); let s = memoZ.get(q); if (!s) { const f = (c?: string) => (c ? froid(c, q / 12) : c) as string; memoZ.set(q, (s = { ...ZOE, peau: froid(ZOE.peau, (q / 12) * 0.5), poil: froid(ZOE.poil, (q / 12) * 0.42), haut: f(ZOE.haut), bas: f(ZOE.bas), pied: f(ZOE.pied), semelle: f(ZOE.semelle), c2: f(ZOE.c2), c3: f(ZOE.c3), iris: f(ZOE.iris) })); } return s; };
+const zoe = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: OZ = {}): ActeurM => { const { non, k = 0, bouton: b = true, sac = true, elan = 0, tel, plus, id, ech, ...r } = o, st = styleZ(k); return acteur(id ?? "soeur", p, ry, ech ?? EZ, pose, st, cligne({ ...face, traits: ["taches", ...(face.traits ?? [])] }, T, 0.55, non), { ...r, plus: (L, sq, tt) => { meche(L, sq, tt, st.poil, elan, 0.8); if (sac) { const S = liste(); sacoche(S, sq, -1, b); for (const q of [...S.b, ...S.c]) q.c = froid(q.c, k * 0.55); L.b.push(...S.b); L.c.push(...S.c); } if (tel) telephone(L, sq, tel); plus?.(L, sq, tt); } }); };
 type OP = O & { non?: boolean; elan?: number; ech?: number };
-const petite = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: OP = {}): ActeurM => { const { non, elan = 0, plus, ech, ...r } = o; return acteur("petite", p, ry, ech ?? EP, pose, PTI, cligne({ ...face, traits: ["taches", "trou", ...(face.traits ?? [])] }, T, 0.8, non), { ...r, plus: (L, sq, tt) => { meche(L, sq, tt, PTI.poil, elan, 1.08); bouton(L, sq.torse, [0, 0.46, 0.33], 0.42); dent(L, sq, face.bouche === "rire", r.ouv ?? 0); plus?.(L, sq, tt); } }); };
+const petite = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: OP = {}): ActeurM => { const { non, elan = 0, plus, ech, ...r } = o; return acteur("petite", p, ry, ech ?? EP, pose, PTI, cligne({ ...face, traits: ["taches", "trou", ...(face.traits ?? [])] }, T, 0.8, non), { ...r, plus: (L, sq, tt) => { meche(L, sq, tt, PTI.poil, elan, 0.98); bouton(L, sq.torse, [0, 0.46, 0.33], 0.42); dent(L, sq, face.bouche === "rire", r.ouv ?? 0); plus?.(L, sq, tt); } }); };
 
 // ------------------------------------------------------------------ La valise
 export const PEN = 0.72, TIGE = 0.3, DXV = 0.74, DZV = -1.36;
 /** Repère des roues de la valise traînée derrière elle (main gauche). */
-const roues = (p: V3, ry: number, sol?: (x: number, z: number) => number) => { const q = loc(p, ry, [DXV, 0, DZV]); if (sol) q[1] = (sol(q[0], q[2]) + sol(q[0], q[2] + 0.35) + sol(q[0], q[2] - 0.35)) / 3; return rep(q, ry + PI); };
+const roues = (p: V3, ry: number, sol?: (x: number, z: number) => number, c: 1 | -1 = 1) => { const q = loc(p, ry, [c * DXV, 0, DZV]); if (sol) q[1] = (sol(q[0], q[2]) + sol(q[0], q[2] + 0.35) + sol(q[0], q[2] - 0.35)) / 3; return rep(q, ry + PI); };
 /** Elle tire sa valise : la main gauche sur la poignée. */
-export function tire(m: { p: V3; ry: number; pose: Pose }, ech: number, sol?: (x: number, z: number) => number): { pose: Pose; plus: (L: ListeO) => void } {
-  const M = roues(m.p, m.ry, sol), h = valise(liste(), M, PEN, N, TIGE);
-  return { pose: saisir(m.p, m.ry, ech, m.pose, { g: h }), plus: (L) => void valise(L, M, PEN, N, TIGE) };
+export function tire(m: { p: V3; ry: number; pose: Pose }, ech: number, sol?: (x: number, z: number) => number, c: "g" | "d" = "g"): { pose: Pose; plus: (L: ListeO) => void } {
+  const M = roues(m.p, m.ry, sol, c === "g" ? 1 : -1), h = valise(liste(), M, PEN, N, TIGE);
+  return { pose: saisir(m.p, m.ry, ech, m.pose, { [c]: h }), plus: (L) => void valise(L, M, PEN, N, TIGE) };
 }
 /** Valise debout, à sa gauche ; la main posée dessus. */
 function posee(p: V3, ry: number, ech: number, pose: Pose, dx = 0.92, dz = 0.12): { pose: Pose; plus: (L: ListeO) => void } { const M = rep(loc(p, ry, [dx, 0, dz]), ry), h = valise(liste(), M, 0, N, 0.06); return { pose: saisir(p, ry, ech, pose, { g: [h[0], h[1] + 0.06, h[2]] }), plus: (L) => void valise(L, M, 0, N, 0.06) }; }
@@ -60,7 +60,7 @@ const recule = (pts: Array<[number, number]>, t0: number, v: number, T: number, 
 export const jDepart = (d: Donnees) => trajet([[XPORTE + 0.12, 0.75], [-1.3, 2.2], [XG, 4.4]], E(d).c("partait") - 0.45, 1.75);
 export const jPortail = (d: Donnees) => trajet([[XG, 2.6], [XG, 7.4]], E(d).c("valise") - 0.75, 1.75);
 export const jQuai = (d: Donnees) => trajet([[-0.2, -4.7], [0.1, 5.2]], E(d).marche, 1.36);
-export const Q_Z: V3 = [0.42, 0, -5.75];
+export const Q_Z: V3 = [0.72, 0, -5.75];
 /** L'endroit où la grande s'est retournée, au portail. */
 export const TOURNE: V3 = [XG, 0, ZG + 0.75];
 
@@ -90,18 +90,18 @@ function duo(T: number, L0: V3, rl: number, P0: V3, rp: number, o: { saut?: numb
   const pb = deb(P0, rp, EP, T, 1, { torse: -0.03, tete: [0.0, -0.04, (w === "g" ? -1 : 1) * 0.12], bg: w === "g" ? coucou(T) : [-0.15, 0.2, -0.4], bd: w === "d" ? coucou(T) : [-0.15, 0.2, -0.4] });
   return [lila(L0, rl, saisir(L0, rl, EL, lb, { [b]: ep }), o.fl ?? F("grand", "inquiet", "ferme", [0, 0]), T, { ouv: o.ouvL ?? 0, etat: { touche: ["petite"] } }), petite(q, rp, pb, o.fp ?? RIRE(), T, { non: true, ouv: o.ouvP ?? 0, elan: 0.6 * Math.sin(T * 9), etat: { touche: ["lila"], enLair: s > 0.01 } })];
 }
-export const L0: V3 = [0.6, HP, 1.55], P0: V3 = [-0.32, HP, 1.1];
+export const L0: V3 = [0.52, HP, 1.55], P0: V3 = [-0.32, HP, 1.1];
 /** Petits sauts de joie. */
 const saute = (T: number, per = 0.46, h = 0.2): number => { const u = ((T % per) + per) % per / per; return u < 0.62 ? 4 * h * (u / 0.62) * (1 - u / 0.62) : 0; };
 function ouverture(d: Donnees, T: number): ActeurM[] {
   const e = E(d), pl = H.seg(d, T), c = e.c(pl);
   if (pl === "meme") {
-    const m = suit(trajet([[-1.0, ZG + 0.62], [-6.2, ZG - 0.5]], -0.75, 1.35), T, EZ), v = k01(T, 0.62, 0.92), x = tire({ ...m, pose: { ...m.pose, torse: 0.02, tete: [mel(-1.12, -0.1, v), 0.0, mel(-0.14, 0, v)], bd: mixM(coucou(T), [-0.3, 0.1, -0.4], v) as Mb } }, EZ);
+    const m = suit(trajet([[-0.55, ZG + 0.85], [-5.8, ZG + 0.85]], -0.75, 1.25), T, EZ), v = k01(T, 0.62, 0.92), x = tire({ ...m, pose: { ...m.pose, torse: 0.02, tete: [mel(-1.12, -0.1, v), 0.0, mel(-0.14, 0, v)], bg: mixM(coucou(T), [-0.3, 0.1, -0.4], v) as Mb } }, EZ, undefined, "d");
     return [...duo(T, L0, -2.86, P0, -2.86, { ouvL: LV(d, T, 0, 0, 4) }), zoe(m.p, m.ry, x.pose, RIRE(), T, { non: true, k: froidZ(d, T), elan: 0.6 * Math.sin(T * 9), plus: x.plus })];
   }
   if (pl === "partie") {
     const m = suit(trajet([[XG, ZG - 1.4], [XG + 0.55, ZG + 4.4]], c - 1.0, 1.95), T, EZ, solM), q = k01(T, e.fane - 0.05, e.fane + 0.3), x = tire({ ...m, pose: { ...m.pose, tete: [0.05, mel(-0.06, 0.12, q), 0.06 * Math.sin(T * 3)] } }, EZ);
-    return [...duo(T, [0.75, HP, 1.5], 0, [1.65, HP, 1.45], 0, { bras: "g", coucou: "g" }), zoe(m.p, m.ry, x.pose, q > 0.5 ? F("normal", "triste", "ferme", [0, 0.2]) : RIRE(), T, { non: true, k: froidZ(d, T), plus: x.plus })];
+    return [...duo(T, [0.42, HP, 1.5], 0, [1.24, HP, 1.45], 0, { bras: "g", coucou: "g" }), zoe(m.p, m.ry, x.pose, q > 0.5 ? F("normal", "triste", "ferme", [0, 0.2]) : RIRE(), T, { non: true, k: froidZ(d, T), plus: x.plus })];
   }
   if (pl === "encore") {
     const pp: V3 = [0.42, HP, 1.6], y = saute(T - e.boing, 0.44, 0.24), q: V3 = [pp[0], HP + y, pp[2]];
@@ -109,7 +109,7 @@ function ouverture(d: Donnees, T: number): ActeurM[] {
     return [lila(lp, 0.42, deb(lp, 0.42, EL, T, 0, { tete: [0.5, 0.2, 0.06], bg: [-0.4, 0.5, -1.3], bd: [-0.4, 0.5, -1.3] }), F("grand", "haut", "sourire", [0.4, 0.3]), T, { ouv: LV(d, T, 0, 7, 10) }), petite(q, 0, { ...deb(pp, 0, EP, T, 1, { torse: -0.04, tete: [0, -0.1, 0.12 * Math.sin(T * 7)], bg: w, bd: [w[0], w[1], w[2]] }), ...(y > 0.02 ? { jg: [-0.5, 0.05, 0.9] as Mb, jd: [-0.2, 0.05, 0.7] as Mb } : {}) }, RIRE(), T, { non: true, elan: 0.8 * Math.sin(T * 14), etat: { enLair: y > 0.01 } })];
   }
   // la toise : six ans pour toujours
-  const p: V3 = [XTOISE, HP, 0.52], l: V3 = [0.42, HP, 0.92], k = k01(T, c + 0.05, e.toise), h = 1.8 + 0.7 * (1 - k), pointe = Math.sin(T * 11) * 0.03;
+  const p: V3 = [XTOISE, HP, 0.52], l: V3 = [0.42, HP, 0.92], k = k01(T, c + 0.05, e.toise), h = 2.02 + 0.55 * (1 - k), pointe = Math.sin(T * 11) * 0.03;
   const b = deb(l, 0.62, EL, T, 0, { tete: [mel(0.4, -0.3, k01(T, e.toise + 0.25, e.toise + 0.5)), mel(0.1, 0, k), 0.05] });
   return [lila(l, 0.62, saisir(l, 0.62, EL, b, { g: [XTOISE - 0.18, HP + h, 0.62] }), F("grand", "haut", "ferme", [0, 0]), T, { ouv: LV(d, T, 0, 11, 14), etat: { touche: ["petite"] } }), petite([p[0], p[1] + Math.max(0, pointe) * 0, p[2]], 0, deb(p, 0, EP, T, 1, { torse: -0.02, tete: [0.05 * Math.sin(T * 4), -0.05, 0.05 * Math.sin(T * 5)], bg: [0.1, 0.2, -0.1], bd: [0.1, 0.2, -0.1] }), F("joie", "haut", "rire", [0, 0], ["joues"]), T, { non: true, elan: 0.5 * Math.sin(T * 8), etat: { touche: ["lila"] } })];
 }
@@ -118,23 +118,23 @@ const VAL = (L: ListeO, sq: Sq, c: "g" | "d", coul: string): void => { const M =
 const PORTE: Partial<Pose> = { bg: [0.02, 0.1, -0.08] };
 /** Ceux qui s'en vont, au fond : œillères de carton et valise, tout droit. */
 const partants = (T: number, Q: Array<[Array<[number, number]>, number, number, number]>): ActeurM[] => Q.map(([pts, v, dec, s], i) => { const l = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), Pn = l / v + 0.6, k = Math.floor((T + dec) / Pn), m = suit(trajet(pts, 0, v), T + dec - k * Pn, 0.95, undefined, { haut: PORTE }); return acteur(`partant${i}`, m.p, m.ry, 0.95, m.pose, GENS[s], F("normal", "plat", "ferme"), { figurant: true, plus: (L, sq) => { oeilleres(L, sq); VAL(L, sq, "g", ["#8A5A34", "#3E7A8E", "#B8504A", "#5A7A4A"][s]); } }); });
-const facteurEn = (d: Donnees) => trajet([[0.75, -1.0], [0.1, -6.4]], E(d).c("sinon") - 0.7, 1.5);
+const facteurEn = (d: Donnees) => trajet([[0.72, -1.2], [0.45, -2.9]], E(d).c("sinon") - 0.85, 1.6);
 function rue(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl);
   if (pl === "regle") {
     const p: V3 = [-0.42, 0, -2.45], ry = 0.12, k = k01(T, e.montre - 0.25, e.montre + 0.1), w = Math.sin(T * 4.2) * 0.05;
     const base = deb(p, ry, EL, T, 0, { torse: 0.02, tete: [mel(-0.1, -0.6, fen(T, e.montre, e.montre + 0.3, e.montre + 1.0, e.montre + 1.35)), -0.03, 0.06 * Math.sin(T * 2.3)], bg: [-0.4 + 0.1 * Math.sin(T * 3), 0.16, -0.9] });
-    return [lila(p, ry, saisir(p, ry, EL, base, { d: [-1.0, 1.62 + w, -2.78] }, k), F("normal", "inquiet", "ferme", [0, 0]), T, { ouv: LV(d, T, 1, 0, 6) }), ...partants(T, [[[[1.5, -5.4], [1.3, -17]], 1.6, 0.4, 2], [[[0.4, -9.6], [0.2, -20]], 1.5, 1.4, 1]])];
+    return [lila(p, ry, saisir(p, ry, EL, base, { d: [-1.0, 1.62 + w, -2.78] }, k), F("normal", "inquiet", "ferme", [0, 0]), T, { ouv: LV(d, T, 1, 0, 6) }), ...partants(T, [[[[1.5, -5.4], [1.3, -17]], 1.6, 0.4, 2], [[[0.4, -9.6], [0.2, -20]], 1.5, 3.02, 1]])];
   }
   if (pl === "marche") {
-    const a = suit(trajet([[0.62, -8.6], [0.35, 1.5]], c - 0.9, 2.0), T, EA, undefined, { haut: { ...PORTE, tete: [0.02, 0, 0.03 * Math.sin(T * 6)] } });
-    const b = recule([[-1.0, -4.2], [-1.35, -9.5]], c - 0.5, 1.35, T, EA, { bd: coucou(T, 0.3, 0.95), tete: [0, 0, 0.07 * Math.sin(T * 5)] });
-    return [acteur("oeilleres", a.p, a.ry, EA, a.pose, GENS[1], cligne(F("grand", "plat", "pince", [0, 0]), T, 0.3), { plus: (L, sq) => { oeilleres(L, sq); VAL(L, sq, "g", "#8A5A34"); } }), acteur("recule", b.p, b.ry, EA, b.pose, GENS[2], F("joie", "haut", "sourire"), { plus: (L, sq) => VAL(L, sq, "g", "#3E7A8E") }), ...partants(T, [[[[1.75, -10.5], [1.6, -22]], 1.5, 0.6, 0]])];
+    const a = suit(trajet([[1.0, -8.6], [0.72, 1.5]], c - 0.9, 2.0), T, EA, undefined, { haut: { ...PORTE, tete: [0.02, 0, 0.03 * Math.sin(T * 6)] } });
+    const b = recule([[-0.78, -4.4], [-0.85, -9.7]], c - 0.5, 1.35, T, EA, { bd: coucou(T, 0.3, 0.95), tete: [0, 0, 0.07 * Math.sin(T * 5)] });
+    return [acteur("oeilleres", a.p, a.ry, EA, a.pose, GENS[1], cligne(F("grand", "plat", "pince", [0, 0]), T, 0.3), { plus: (L, sq) => { oeilleres(L, sq); VAL(L, sq, "g", "#8A5A34"); } }), acteur("recule", b.p, b.ry, EA, b.pose, GENS[2], F("joie", "haut", "sourire"), { plus: (L, sq) => VAL(L, sq, "g", "#3E7A8E") }), ...partants(T, [[[[1.75, -10.5], [1.6, -22]], 1.5, 1.27, 0]])];
   }
   if (pl === "sinon") {
     const m = suit(facteurEn(d), T, EA, undefined, { haut: { ...PORTE } }), v = k01(T, e.vire, e.vire + 0.32), y = coup(T, e.eclair);
-    const q: V3 = [-1.55, 0, -5.6];
-    return [acteur("facteur", m.p, m.ry, EA, { ...m.pose, torse: 0.02 - 0.12 * y, tete: [1.12 * v, 0.02, 0.1 * v] }, FACTEUR, F(v > 0.4 ? "grand" : "normal", "haut", T > e.eclair ? "o" : "ferme", [0.3 * v, 0]), { ouv: T > e.eclair ? 1.4 : 0, plus: (L, sq) => sacocheP(L, sq, 1) }), acteur("badaud0", q, 0.75, 0.95, deb(q, 0.75, 0.95, T, 2, { tete: regarde(q, 0.75, 0.95, m.p), bg: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb, bd: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb }), GENS[3], F("grand", "haut", "o"), { figurant: true, ouv: 1.2 })];
+    const q: V3 = [3.0, HPR, -8.4], ryF = mel(PI, -0.1, k01(T, e.vire, e.vire + 0.62)), w = T >= e.vire;
+    return [acteur("facteur", m.p, w ? ryF : m.ry, EA, { ...(w ? deb(m.p, ryF, EA, T, 0, { bd: mixM([-0.1, 0.12, -0.4], [-0.9, 0.7, -0.9], y) as Mb }) : m.pose), torse: 0.02 - 0.12 * y, tete: [-0.35 * fen(T, e.vire - 0.1, e.vire + 0.1, e.vire + 0.2, e.vire + 0.45), 0.02, 0.1 * v] }, FACTEUR, F(v > 0.4 ? "grand" : "normal", "haut", T > e.eclair ? "o" : "ferme", [0.3 * v, 0]), { ouv: T > e.eclair ? 1.4 : 0, plus: (L, sq) => sacocheP(L, sq, 1) }), acteur("badaud0", q, -0.5, 0.95, deb(q, -0.5, 0.95, T, 2, { tete: regarde(q, -0.5, 0.95, m.p), bg: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb, bd: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb }), GENS[3], F("grand", "haut", "o"), { figurant: true, ouv: 1.2 })];
   }
   // trois perrons : ce qui est resté d'eux
   const G: Array<[Style, number, number]> = [[{ ...PAPI, bas: "#5A4A3A" }, 0.66, 0], [{ ...FACTEUR }, 0.55, 1], [{ ...CHEF, bas: "#C83A5E" }, 0.58, 2]];
@@ -153,7 +153,7 @@ function depart(d: Donnees, T: number): ActeurM[] {
     return [zoe(m.p, m.ry, x.pose, F("grand", "haut", "sourire", [0, 0], ["joues"]), T, { plus: x.plus }), lila(l, -0.25, deb(l, -0.25, EL, T, 0, { tete: [-0.35, -0.08, 0.05], bg: coucou(T, 0.4, 0.92), bd: [-0.2, 0.1, -0.5] }), F("grand", "triste", "sourire", [-0.3, 0]), T, { ouv: LV(d, T, 2, 0, 4) })];
   }
   if (pl === "valise") {
-    const m = suit(jPortail(d), T, EZ, solM), x = tire({ ...m, pose: { ...m.pose, tete: [0.02, -0.02, 0.04 * Math.sin(T * 3)], bd: mixM(m.pose.bd, [-1.25, 0.25, -0.4], fen(T, e.portail - 0.55, e.portail - 0.2, e.portail + 0.25, e.portail + 0.6)) as Mb } }, EZ, solM), l: V3 = [0.55, HP, 1.5];
+    const m = suit(jPortail(d), T, EZ, solM), x = tire({ ...m, pose: { ...m.pose, tete: [0.02, -0.02, 0.04 * Math.sin(T * 3)], bd: mixM(m.pose.bd, [-1.25, 0.25, -0.4], fen(T, e.portail - 0.55, e.portail - 0.2, e.portail + 0.25, e.portail + 0.6)) as Mb } }, EZ, solM), l: V3 = [1.0, HP, 1.5];
     return [zoe(m.p, m.ry, x.pose, F("grand", "haut", "sourire", [0, 0], ["joues"]), T, { plus: x.plus }), lila(l, -0.1, deb(l, -0.1, EL, T, 0, { tete: [-0.12, -0.05, 0], bg: [-0.1, 0.12, -0.3], bd: coucou(T, 0.2, 0.9) }), F("normal", "triste", "ferme"), T, { ouv: LV(d, T, 2, 5, 9) })];
   }
   // elle se retourne ; un reflet se détache (dessiné dans effets.ts)
@@ -172,18 +172,19 @@ function perron(d: Donnees, T: number): ActeurM[] {
     return [lila(l, ry, deb(l, ry, EL, T, 0, { torse: 0.12 * v, tete: [mel(0.3, -0.42, v), mel(0, 0.42, v), 0.04], bg: mixM([-0.1, 0.1, -0.3], [-0.6, 0.55, -1.0], v) as Mb, bd: mixM([-0.1, 0.1, -0.3], [-0.6, 0.55, -1.0], v) as Mb }), F("grand", "haut", v > 0.5 ? "o" : "ferme", [-0.2 * v, 0.3 * v]), T, { ouv: LV(d, T, 3, 0, 4) || 0.6 * v }),
       petite(MARCHE, 0.08, { ...assisSur(T, HP - HM, EP, 1), torse: 0.0, tete: [mel(-0.35, 0.05, a), mel(0.2, -0.1, a), 0.12 * a], bg: mixM([-0.75, 0.05, -0.7], coucou(T, 0, 1), a) as Mb, bd: [-0.75, 0.05, -0.7] }, a > 0.4 ? RIRE() : F("normal", "doux", "sourire", [0, 0.3], ["joues"]), T, { non: true, posture: "assis", elan: a * 0.8 * Math.sin(T * 10) })];
   }
-  const p: V3 = [-0.1, HM, 2.66], l: V3 = [1.15, HP, 1.35];
+  const p: V3 = [-0.1, HM, 2.66], l: V3 = [pl === "ptite" ? 1.15 : 0.98, HP, 1.35];
   if (pl === "ptite") {
     const b = bond(T, e.pirouette + 0.12, 0.5), k = lisse(borne((T - e.pirouette - 0.12) / (b.t1 - e.pirouette - 0.12))), ry = 0.05 + 2 * PI * k, q: V3 = [p[0], HM + b.y, p[2]], A: Mb = [-0.6, 1.35, -0.3];
     const pose = deb(p, ry, EP, T, 1, { torse: -0.03, tete: [0, -0.06, 0.08], bg: mixM([-0.2, 0.3, -0.3], A, b.enLair ? 1 : k01(T, b.t1, b.t1 + 0.1) * 0.8) as Mb, bd: mixM([-0.2, 0.3, -0.3], A, b.enLair ? 1 : k01(T, b.t1, b.t1 + 0.1) * 0.8) as Mb });
     return [petite(q, ry, b.enLair ? { ...pose, jg: [-0.35, 0.05, 0.6], jd: [0.1, 0.05, 0.6], pg: undefined, pd: undefined } : flechit(p, ry, EP, pose, b.plie), RIRE(), T, { non: true, elan: b.enLair ? 1.2 : 0.5 * Math.sin(T * 12), etat: { enLair: b.enLair } }), lila(l, -0.35, deb(l, -0.35, EL, T, 0, { torse: 0.1, tete: [-0.28, 0.35, 0.05], bg: [-0.5, 0.6, -1.0], bd: [-0.5, 0.6, -1.0] }), F("grand", "haut", "o", [-0.2, 0.2]), T, { ouv: LV(d, T, 3, 5, 6) || 0.8 })];
   }
   const g = pl === "joue", w = Math.sin(T * 5), dt = k01(T, e.dents, e.dents + 0.2);
-  return [petite(p, 0.04, deb(p, 0.04, EP, T, 1, { torse: g ? 0.1 : -0.02, tete: [0.05 * w, g ? -0.14 : -0.08, 0.1 + 0.05 * w], bg: g ? [-0.6, 0.35, -0.9] : [0.15, 0.85, -1.7], bd: g ? [-0.6, 0.35, -0.9] : [0.15, 0.85, -1.7] }), g ? F("grand", "haut", "rire", [0, 0], ["joues"]) : F(dt > 0.5 ? "joie" : "grand", "haut", dt > 0.2 ? "rire" : "sourire", [0, 0], ["joues"]), T, { non: true, ouv: g ? LV(d, T, 3, 12, 13) : 0, elan: 0.5 * w }), lila(l, -0.35, deb(l, -0.35, EL, T, 0, { torse: 0.16, tete: [-0.3, 0.3, 0.1], bg: [-0.5, 0.3, -0.9], bd: [-0.5, 0.3, -0.9] }), F("grand", "haut", "sourire", [-0.2, 0.2]), T, { ouv: LV(d, T, 3, 7, 11) })];
+  const S = petite(p, 0.04, deb(p, 0.04, EP, T, 1, { torse: g ? 0.1 : -0.02, tete: [0.05 * w, g ? -0.14 : -0.08, 0.1 + 0.05 * w], bg: g ? [-0.6, 0.35, -0.9] : [0.15, 0.85, -1.7], bd: g ? [-0.6, 0.35, -0.9] : [0.15, 0.85, -1.7] }), g ? F("grand", "haut", "rire", [0, 0], ["joues"]) : F(dt > 0.5 ? "joie" : "grand", "haut", dt > 0.2 ? "rire" : "sourire", [0, 0], ["joues"]), T, { non: true, ouv: g ? LV(d, T, 3, 12, 13) : 0, elan: 0.5 * w }); if (g) return [S];
+  return [S, lila(l, -0.35, deb(l, -0.35, EL, T, 0, { torse: 0.16, tete: [-0.3, 0.3, 0.1], bg: [-0.5, 0.3, -0.9], bd: [-0.5, 0.3, -0.9] }), F("grand", "haut", "sourire", [-0.2, 0.2]), T, { ouv: LV(d, T, 3, 7, 11) })];
 }
 
 // ------------------------------------------------------------------ Le rêve
-export const OR_L: V3 = [0.75, 0, -0.5], OR_P: V3 = [-1.35, ASS + 0.01, -1.78], CR_L: V3 = [-0.78, 0, 0.35], CR_P: V3 = [0.84, 0, 0.42];
+export const OR_L: V3 = [0.5, 0, -0.5], OR_P: V3 = [-1.35, ASS + 0.01, -1.78], CR_L: V3 = [-0.78, 0, 0.35], CR_P: V3 = [0.84, 0, 0.42];
 function reve(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), rit = Math.sin(T * 13);
   if (pl === "oreillers") {
@@ -210,7 +211,7 @@ function reve(d: Donnees, T: number): ActeurM[] {
 /** Combiné à l'oreille : la main près de la joue, jamais devant le visage. */
 const oreille = (p: V3, ry: number, ech: number, b: Pose, c: "g" | "d", k = 1): Pose => { const sq = squelette(p, ry, b, ech); return saisir(p, ry, ech, b, { [c]: pt(sq.tete, [c === "g" ? 0.6 : -0.6, 0.2, 0.02]) }, k); };
 const combine = (L: ListeO, sq: Sq, c: "g" | "d"): void => { const M = tr(sq.tete, [c === "g" ? 0.5 : -0.5, 0.34, 0.06], [0.35, 0, 0]); bx(L, [0, 0, 0], [0.07, 0.56, 0.28], "#22304E", "lisse", undefined, M, undefined, N); bx(L, [c === "g" ? -0.04 : 0.04, 0, 0], [0.02, 0.48, 0.23], "#CDEBFF", "lum", undefined, M, 1.1, N); };
-export const S_L: V3 = [-0.6, 0, -1.55], S_P: V3 = [1.25, 0, 0.35], AV: V3 = [0.42, 0, 1.55], SAUTE_P: V3 = [-1.55, ASS + 0.01, -1.78];
+export const S_L: V3 = [-0.6, 0, -1.55], S_P: V3 = [1.25, 0, 0.35], AV: V3 = [0.36, 0, 1.55], SAUTE_P: V3 = [-1.2, ASS + 0.01, -1.78];
 function salon(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d);
   if (pl === "soir" || pl === "jsais") {
@@ -220,9 +221,9 @@ function salon(d: Donnees, T: number): ActeurM[] {
   }
   // Lila devant, assise par terre ; derrière, la petite chante et saute sur le canapé
   const y = pl === "moi" || T < e.regarde + 0.3 ? saute(T, 0.56, 0.42) : 0, fini = pl === "la" ? k01(T, e.regarde + 0.3, e.regarde + 0.55) : 0, q: V3 = [SAUTE_P[0], SAUTE_P[1] + y, SAUTE_P[2]], s = Math.sin(T * 5.6), v = pl === "la" ? k01(T, e.regarde, e.regarde + 0.5) : 0, a = k01(T, e.comprend, e.comprend + 0.35), ry = 0.02;
-  const lb = parTerre(T, EL, 0, { torse: 0.1 - 0.06 * a, tete: [mel(0.0, 1.02, v), mel(0.3, -0.05, Math.max(a, v)), -0.05 + 0.1 * v], bg: [-1.0, -0.05, -0.55], bd: [-1.0, -0.05, -0.55] });
-  const rl = ry + 0.75 * v;
-  return [lila(AV, rl, lb, F(a > 0.4 ? "grand" : "bas", a > 0.4 ? "triste" : "plat", "ferme", [0.35 * v, a > 0.4 ? 0 : 0.4], [], v > 0.6 ? 1 : 0), T, { posture: "assis", non: a > 0.1, ouv: LV(d, T, 7) }), petite(q, 0.25, { ...deb(SAUTE_P, 0.25, EP, T, 1, { torse: -0.04, tete: [mel(0.16 * s, 0.2, fini), -0.12, 0.12 * s * (1 - fini)], bg: mixM([-2.4, 0.5 + 0.2 * s, -0.4], [-0.1, 0.15, -0.3], fini) as Mb, bd: mixM([-2.4, 0.5 - 0.2 * s, -0.4], [-0.1, 0.15, -0.3], fini) as Mb }) }, fini > 0.5 ? F("grand", "haut", "sourire", [0, 0], ["joues"]) : F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: fini > 0.5 ? 0 : 1 + Math.sin(T * 9) * 0.8, elan: s, etat: { enLair: y > 0.01 } })];
+  const lb = parTerre(T, EL, 0, { torse: 0.1 - 0.06 * a, tete: [mel(0.0, -0.6, v), mel(0.3, -0.05, Math.max(a, v)), -0.05 + 0.1 * v], bg: [-1.0, -0.05, -0.55], bd: [-1.0, -0.05, -0.55] });
+  const rl = ry - 0.6 * v;
+  return [lila(AV, rl, lb, F(a > 0.4 ? "grand" : "bas", a > 0.4 ? "triste" : "plat", "ferme", [-0.35 * v, a > 0.4 ? 0 : 0.4], [], v > 0.6 ? 1 : 0), T, { posture: "assis", non: a > 0.1, ouv: LV(d, T, 7) }), petite(q, 0.25, { ...deb(SAUTE_P, 0.25, EP, T, 1, { torse: -0.04, tete: [mel(0.16 * s, 0.2, fini), -0.12, 0.12 * s * (1 - fini)], bg: mixM([-2.4, 0.5 + 0.2 * s, -0.4], [-0.1, 0.15, -0.3], fini) as Mb, bd: mixM([-2.4, 0.5 - 0.2 * s, -0.4], [-0.1, 0.15, -0.3], fini) as Mb }) }, fini > 0.5 ? F("grand", "haut", "sourire", [0, 0], ["joues"]) : F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: fini > 0.5 ? 0 : 1 + Math.sin(T * 9) * 0.8, elan: s, etat: { enLair: y > 0.01 } })];
 }
 
 // ------------------------------------------------------------------ La grande, toute seule là-bas
@@ -232,7 +233,7 @@ function seule(d: Donnees, T: number): ActeurM[] {
   if (pl === "grande" || pl === "envie" || pl === "rigolait") {
     const ry = 0.08, tel = pl === "grande" ? 1 : pl === "envie" ? 1 - k01(T, e.baisse, e.baisse + 0.4) : 0, sou = 0.03 * Math.sin(T * 1.6), dia = pl === "rigolait";
     const b: Pose = { ...assisSur(T, HLIT, EZ, 0), torse: 0.13 + sou, tete: [dia ? 0.12 : pl === "envie" ? mel(0.1, 0.42, 1 - tel) : 0.1 + 0.12 * Math.sin(T * 1.2), dia ? 0.12 : 0.2 - 0.04 * tel, 0.09], bg: [-0.78, 0.04, -0.78], bd: [-0.78, 0.04, -0.85] };
-    const pose = dia ? saisir(Z_LIT, ry, EZ, b, { g: loc(Z_LIT, ry, [0.36, 1.1, 0.62]), d: loc(Z_LIT, ry, [-0.36, 1.1, 0.62]) }) : tel > 0.01 ? oreille(Z_LIT, ry, EZ, b, "g", tel) : b;
+    const pose = dia ? saisir(Z_LIT, ry, EZ, b, { g: loc(Z_LIT, ry, [0.34, 0.8, 0.66]), d: loc(Z_LIT, ry, [-0.38, 0.8, 0.66]) }) : tel > 0.01 ? oreille(Z_LIT, ry, EZ, b, "g", tel) : b;
     return [zoe(Z_LIT, ry, pose, F(dia ? "normal" : "normal", dia ? "plat" : "triste", dia ? "ferme" : "triste", [dia ? 0 : 0.1, dia ? 0.1 : 0.35], ["cernes"]), T, { k, posture: "assis", ouv: LV(d, T, 5, 7, 15), plus: (L, sq) => { if (tel > 0.5) combine(L, sq, "g"); else if (!dia) telephone(L, sq, "g", 0.5); } })];
   }
   if (pl === "dessinait") {
@@ -257,13 +258,13 @@ function train(d: Donnees, T: number): ActeurM[] {
 // ------------------------------------------------------------------ La chambre : « c'est moi, ça ? », et le rire qui revient
 /** Course puis bond de la petite dans ses bras : position et phase (0 course, 1 en l'air, 2 dans les bras). */
 export function envol(d: Donnees, T: number): { p: V3; ry: number; phase: 0 | 1 | 2; k: number; m: Marche } {
-  const e = E(d), t0 = e.choc - 0.44, a: V3 = [P_CH[0], 0, P_CH[2]], b: V3 = [Z_CH[0] - 1.35, 0, Z_CH[2] - 0.12], m = suit(trajet([[a[0], a[2]], [b[0] + 0.02, b[2]]], e.court, 2.6, { ry0: 1.35, arrivee: t0 - 0.02 }), T, EP, undefined, { amp: 1.6 }), k = borne((T - t0) / 0.44), but: V3 = [Z_CH[0] - 0.44, 0.86, Z_CH[2] + 0.12];
+  const e = E(d), t0 = e.choc - 0.44, a: V3 = [P_CH[0], 0, P_CH[2]], b: V3 = [Z_CH[0] - 1.35, 0, Z_CH[2] - 0.12], m = suit(trajet([[a[0], a[2]], [b[0] + 0.02, b[2]]], e.court, 2.6, { ry0: 1.35, arrivee: t0 - 0.02 }), T, EP, undefined, { amp: 1.6 }), k = borne((T - t0) / 0.44), but: V3 = [Z_CH[0] - 0.5, 0.84, Z_CH[2] + 0.14];
   return { p: k <= 0 ? m.p : [mel(m.p[0], but[0], k), 0.86 * k + 4 * 0.42 * k * (1 - k), mel(m.p[2], but[2], k)], ry: k <= 0 ? m.ry : 1.45, phase: k <= 0 ? 0 : k < 1 ? 1 : 2, k, m };
 }
 function chambre(d: Donnees, T: number): ActeurM[] {
-  const pl = H.seg(d, T), e = E(d), c = e.c(pl), k = froidZ(d, T), rz = -1.12, lp = L_CH;
-  if (pl === "immeuble") { const p: V3 = [-0.55, BALCON, 0.62], q: V3 = [0.62, BALCON, 0.62], r = Math.sin(T * 13), b = (x: V3, s: number, g: number) => deb(x, 0, s, T, g, { torse: 0.03 * r - 0.04, tete: [g ? -0.2 : 0.2, -0.1, 0.05 * r], bg: [-2.5, 0.55 + 0.08 * r, -0.3], bd: [-2.5, 0.55 - 0.08 * r, -0.3] }); return [zoe(p, 0, b(p, EZ, 0), F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: 1.2, elan: r }), lila(q, 0, b(q, EL, 1), F("joie", "haut", "rire", [0, 0], ["joues"], 1), T, { ouv: 0.8 })]; }
-  const lil = (f: Face, o: Partial<Pose> = {}, ouv = 0): ActeurM => lila(lp, 1.15, deb(lp, 1.15, EL, T, 0, { tete: [-0.45, -0.04, 0], bg: [-0.2, 0.12, -0.5], bd: [-0.2, 0.12, -0.5], ...o }), f, T, { ouv });
+  const pl = H.seg(d, T), e = E(d), c = e.c(pl), k = froidZ(d, T), rz = -1.12, lp: V3 = pl === "rire" ? [-1.02, 0, 0.0] : L_CH, rlp = pl === "rire" ? 0.42 : 1.15;
+  if (pl === "immeuble") { const p: V3 = [-0.72, BALCON, 0.92], q: V3 = [0.72, BALCON, 0.95], r = Math.sin(T * 13), b = (x: V3, s: number, g: number) => deb(x, 0, s, T, g, { torse: 0.03 * r - 0.04, tete: [g ? -0.2 : 0.2, -0.1, 0.05 * r], bg: [-2.5, 0.55 + 0.08 * r, -0.3], bd: [-2.5, 0.55 - 0.08 * r, -0.3] }); return [zoe(p, 0, b(p, EZ, 0), F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: 1.2, elan: r }), lila(q, 0, b(q, EL, 1), F("joie", "haut", "rire", [0, 0], ["joues"], 1), T, { ouv: 0.8 })]; }
+  const lil = (f: Face, o: Partial<Pose> = {}, ouv = 0): ActeurM => lila(lp, rlp, deb(lp, rlp, EL, T, 0, { tete: [pl === "rire" ? 0.15 : -0.45, -0.04, 0], bg: [-0.2, 0.12, -0.5], bd: [-0.2, 0.12, -0.5], ...o }), f, T, { ouv });
   if (pl === "porte") {
     const m = suit(trajet([[-2.35, -0.85], [P_CH[0], P_CH[2]]], c - 0.1, 1.7, { ryFin: 1.35 }), T, EP), v = k01(T, e.leve, e.leve + 0.3), l = k01(T, e.livre - 0.05, e.livre + 0.1), ml = suit(trajet([[-3.6, -0.95], [lp[0], lp[2]]], c - 0.1, 1.5, { ryFin: 1.15 }), T, EL);
     const zb = deb(Z_CH, rz, EZ, T, 0, { torse: 0.05, tete: [mel(0.35, -0.12, v), 0.32, 0.05] }), tenu = saisir(Z_CH, rz, EZ, zb, { g: loc(Z_CH, rz, [0.2, 1.36, 0.55]), d: loc(Z_CH, rz, [-0.2, 1.36, 0.55]) }), la: Pose = { ...zb, bg: [-0.55, 0.5, -0.7], bd: [-0.55, 0.5, -0.7] };
@@ -278,7 +279,7 @@ function chambre(d: Donnees, T: number): ActeurM[] {
   }
   // elle est de nouveau entière : elle éclate de rire
   const r = Math.sin(T * 14), g = k01(T, e.eclate - 0.12, e.eclate + 0.1), z0 = k01(T, e.onde + 0.1, e.onde + 0.45), ry = mel(rz, -0.18, k01(T, e.onde + 0.15, e.onde + 0.7));
-  return [zoe(Z_CH, ry, deb(Z_CH, ry, EZ, T, 0, { torse: mel(0.04, -0.12, g) + 0.05 * r * g, tete: [0.02, mel(0.1, -0.16, g), 0.08 * r * g], bg: mixM([-1.0, 0.2, -1.2], [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb, bd: mixM([-1.0, 0.2, -1.2], [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb }), g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), T, { k, non: true, ouv: g > 0.3 ? 0.9 + 0.8 * Math.abs(r) : 0.6, elan: g * r }), lil(g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), { torse: 0.04 * r * g, bg: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb, bd: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb }, LV(d, T, 9, 11, 20))];
+  return [zoe(Z_CH, ry, deb(Z_CH, ry, EZ, T, 0, { torse: mel(0.04, -0.12, g) + 0.05 * r * g, tete: [0.02, mel(0.1, -0.16, g), 0.08 * r * g], bg: mixM([-1.0, 0.2, -1.2], [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb, bd: mixM([-1.0, 0.2, -1.2], pl === "rire" ? [-0.75, -0.1, -1.5] : [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb }), g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), T, { k, non: true, ouv: g > 0.3 ? 0.9 + 0.8 * Math.abs(r) : 0.6, elan: g * r }), lil(g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), { torse: 0.04 * r * g, bg: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb, bd: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb }, LV(d, T, 9, 11, 20))];
 }
 export const BALCON = 5.8;
 
@@ -286,9 +287,9 @@ export const BALCON = 5.8;
 function quai(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d);
   if (pl === "partir") {
-    const zp: V3 = [0.62, 0, -5.1], lp: V3 = [-0.62, 0, -5.0], rz = -0.85, rl = 0.85, a = k01(T, e.donne - 0.35, e.donne), pr = k01(T, e.prend - 0.35, e.prend), m: V3 = [0.02, 1.5, -4.52], x = posee(zp, rz, EZ, deb(zp, rz, EZ, T, 0, { torse: 0.12, tete: [-0.02, 0.24, 0.05], bg: [-0.1, 0.2, -0.3] }), 0.9, -0.2);
+    const zp: V3 = [0.62, 0, -5.1], lp: V3 = [-0.62, 0, -5.0], rz = -0.85, rl = 0.85, a = k01(T, e.donne - 0.35, e.donne), pr = k01(T, e.prend - 0.35, e.prend), m: V3 = [0.02, 1.2, -4.5], x = posee(zp, rz, EZ, deb(zp, rz, EZ, T, 0, { torse: 0.12, tete: [-0.02, 0.24, 0.05], bg: [-0.1, 0.2, -0.3] }), 0.9, -0.2);
     void x;
-    return [zoe(zp, rz, saisir(zp, rz, EZ, deb(zp, rz, EZ, T, 0, { torse: 0.12, tete: [0.0, 0.24, 0.05], bg: [-0.5, 0.2, -1.0] }), { d: m }, a * (1 - 0.7 * pr)), F("grand", "doux", "sourire", [0, 0.3], ["joues"], 1), T, { bouton: false, non: true }), lila(lp, rl, saisir(lp, rl, EL, deb(lp, rl, EL, T, 1, { tete: [0.0, -0.18, -0.05], bd: [-0.2, 0.1, -0.5], bg: [-0.4, 0.1, -0.9] }), { g: [m[0] - 0.1, m[1] - 0.05, m[2] + 0.05] }, pr), F("grand", "triste", "sourire", [0.1, -0.2], [], 1), T, { ouv: LV(d, T, 10, 0, 5), non: true })];
+    return [zoe(zp, rz, saisir(zp, rz, EZ, deb(zp, rz, EZ, T, 0, { torse: 0.12, tete: [0.0, 0.24, 0.05], bg: [-0.5, 0.2, -1.0] }), { d: m }, a * (1 - 0.7 * pr)), F("grand", "doux", "sourire", [0, 0.3], ["joues"], 1), T, { bouton: false, non: true, etat: { touche: ["lila"] } }), lila(lp, rl, saisir(lp, rl, EL, deb(lp, rl, EL, T, 1, { tete: [0.0, -0.18, -0.05], bd: [-0.2, 0.1, -0.5], bg: [-0.4, 0.1, -0.9] }), { g: [m[0] - 0.1, m[1] - 0.05, m[2] + 0.05] }, pr), F("grand", "triste", "sourire", [0.1, -0.2], [], 1), T, { ouv: LV(d, T, 10, 0, 5), non: true, etat: { touche: ["soeur"] } })];
   }
   const m = suit(jQuai(d), T, EL), h = pl === "devant" ? k01(T, e.main, e.main + 0.3) : 0, r = Math.sin(T * 7.5), cr = fen(T, t(d, 10, 11) - 0.2, t(d, 10, 11), t(d, 10, 12) + 0.35, t(d, 10, 12) + 0.7);
   const bd = pl === "devant" ? mixM(m.pose.bd, [-2.72, 0.24 + 0.14 * Math.sin(T * 8), -0.3], h) as Mb : m.pose.bd;
@@ -303,12 +304,12 @@ function finale(d: Donnees, T: number): ActeurM[] {
   const e = E(d), pl = H.seg(d, T);
   if (pl === "abonne") {
     const p: V3 = [0.0, 0, -1.7], r = Math.sin(T * 7), k = k01(T, t(d, 11, 2) - 0.2, t(d, 11, 2) + 0.1);
-    const Q: Array<[Style, V3, number, number, Face]> = [[FACTEUR, [-1.75, 0, -3.1], 0.35, EA, F("joie", "haut", "rire")], [{ ...FACTEUR }, [-0.92, 0, -2.75], 0.2, 0.55, F("joie", "haut", "rire", [0, 0], ["joues", "trou"])], [CHEF, [1.72, 0, -3.3], -0.35, EA, F("joie", "haut", "rire")], [{ ...CHEF, bas: "#C83A5E" }, [0.95, 0, -2.9], -0.2, 0.58, F("grand", "haut", "rire", [0, 0], ["joues"])]];
+    const Q: Array<[Style, V3, number, number, Face]> = [[FACTEUR, [-1.5, 0, -2.62], 0.28, EA, F("joie", "haut", "rire")], [{ ...FACTEUR }, [-1.02, 0, -1.95], 0.2, 0.55, F("joie", "haut", "rire", [0, 0], ["joues", "trou"])], [CHEF, [1.5, 0, -2.75], -0.28, EA, F("joie", "haut", "rire")], [{ ...CHEF, bas: "#C83A5E" }, [1.04, 0, -2.0], -0.2, 0.58, F("grand", "haut", "rire", [0, 0], ["joues"])]];
     return [lila(p, 0.02, deb(p, 0.02, EL, T, 0, { torse: 0.02, tete: [0.03 * r, -0.03, 0.05 * r], bg: mixM([-0.9, 0.35, -1.2], [-1.35, 0.95, -0.35], k) as Mb, bd: mixM([-0.9, 0.35, -1.2], [-1.35, 0.95, -0.35], k) as Mb }), F("grand", "haut", "sourire", [0, 0], ["joues"]), T, { ouv: LV(d, T, 11, 0, 4) }), ...Q.map(([st, q, ry, s, f], i) => acteur(`ville${i}`, q, ry, s, deb(q, ry, s, T, i * 1.3, { torse: 0.03 * r, tete: [0, -0.05, 0.06 * r], bg: i % 2 ? [-0.2, 0.2, -0.4] : coucou(T, i, 0.95), bd: i % 2 ? coucou(T, i) : [-0.2, 0.2, -0.4] }), st, f, { figurant: true, plus: (L, sq) => { if (st.haut === FACTEUR.haut) sacocheP(L, sq, i === 1 ? 1.75 : 1); } }))];
   }
   if (pl === "demain") {
-    const p: V3 = [-0.42, 0, -2.4], ry = 0.12, k = k01(T, e.pan - 0.25, e.pan + 0.05), ap = k01(T, e.pan + 0.7, e.pan + 1.0), b = deb(p, ry, EL, T, 0, { torse: 0.02, tete: [mel(-0.7 * k, 0.1, ap), -0.03, 0.08 * ap], bg: mixM([-0.2, 0.05, -0.4], [-0.55, 0.05, -1.7], ap) as Mb, bd: [-0.3, 0.1, -0.5] });
-    return [lila(p, ry, saisir(p, ry, EL, b, { d: [-1.02, 1.62, -2.62] }, k * (1 - ap)), F(ap > 0.5 ? "normal" : "grand", "haut", "sourire", [mel(-0.5, 0, ap), 0]), T, { ouv: LV(d, T, 11, 5, 7) }), ...partants(T, [[[[1.5, -5.4], [1.3, -17]], 1.6, 0.4, 0], [[[0.4, -9.6], [0.2, -20]], 1.5, 1.4, 3]])];
+    const p: V3 = [-0.5, 0, -2.4], ry = 0.12, k = k01(T, e.pan - 0.25, e.pan + 0.05), ap = k01(T, e.pan + 0.7, e.pan + 1.0), b = deb(p, ry, EL, T, 0, { torse: 0.02, tete: [mel(-0.7 * k, 0.1, ap), -0.03, 0.08 * ap], bg: mixM([-0.2, 0.05, -0.4], [-0.55, 0.05, -1.7], ap) as Mb, bd: [-0.3, 0.1, -0.5] });
+    return [lila(p, ry, saisir(p, ry, EL, b, { d: [-1.02, 1.62, -2.62] }, k * (1 - ap)), F(ap > 0.5 ? "normal" : "grand", "haut", "sourire", [mel(-0.5, 0, ap), 0]), T, { ouv: LV(d, T, 11, 5, 7) }), ...partants(T, [[[[1.5, -5.4], [1.3, -17]], 1.6, 0.4, 0], [[[0.4, -9.6], [0.2, -20]], 1.5, 1.62, 3]])];
   }
   // assise sur le perron ; à côté d'elle, le bouton jaune
   const pose0 = assisSur(T, HP - HM, EL, 0), rg = fen(T, e.regardeB, e.regardeB + 0.35, e.revient, e.revient + 0.35), po = k01(T, e.bouton - 0.45, e.bouton) * (1 - k01(T, e.bouton + 0.1, e.bouton + 0.55)), av = k01(T, e.revient, e.revient + 0.5), b: Pose = { ...pose0, torse: mel(0.08, 0.16, av), tete: [-0.62 * Math.max(rg, po) + 0.03 * Math.sin(T * 1.7), mel(0.0, 0.3, Math.max(rg, po)) - 0.04 * av, 0.06 * Math.sin(T * 1.4)], bg: [-0.95, -0.05, -0.55], bd: [-0.95, -0.05, -0.55] };
@@ -325,3 +326,9 @@ function affiche(T: number): ActeurM[] {
   return [petite(p, ry, deb(p, ry, EP, T, 1, { torse: -0.02, tete: [0, -0.08, 0.1], bg: coucou(0.17), bd: [-0.15, 0.2, -0.4] }), RIRE(), T, { non: true, elan: 0.3 }), zoe(m.p, m.ry, x.pose, F("normal", "triste", "ferme"), T, { k: 0.75, plus: x.plus })];
 }
 export { alea, carnet, note, oreiller, SOFA, CIBLE, EV };
+/** Le reflet doré qui se détache d'elle quand elle se retourne : il rapetisse, vole, et se pose sur la marche. `k` : 1 = lumière, 0 = petite fille. */
+export function reflet(d: Donnees, T: number): { a: ActeurM; k: number } | null {
+  const e = E(d), u = (T - e.detache) / (e.pose - e.detache); if (u < 0) return null;
+  const k = lisse(borne(u)), s = mel(EZ, EP, lisse(borne(u * 1.15))), a0: V3 = [TOURNE[0] + 0.1, 0, TOURNE[2] - 0.2], a1: V3 = [-0.3, HP, 1.55], p: V3 = [mel(a0[0], a1[0], k), mel(a0[1], a1[1], k) + 4 * 0.75 * k * (1 - k), mel(a0[2], a1[2], k)], ry = PI + 0.1, pose: Pose = { ...debout(T, 0), torse: -0.05, tete: [0, -0.05, 0.1], bg: [-1.2, 1.1, -0.3], bd: [-1.2, 1.1, -0.3], ...(k < 0.97 ? { jg: [-0.3, 0.05, 0.6] as Mb, jd: [0.15, 0.05, 0.5] as Mb } : {}) };
+  return { a: k < 0.55 ? zoe(p, ry, pose, RIRE(), T, { ech: s, non: true, elan: 1 }) : petite(p, ry, pose, RIRE(), T, { ech: s, non: true, elan: 1 }), k: 1 - k01(u, 0.86, 1.0) };
+}

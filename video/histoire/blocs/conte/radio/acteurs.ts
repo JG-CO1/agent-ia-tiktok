@@ -127,9 +127,9 @@ function station(d: Donnees, T: number, s: string): ActeurM[] {
       po = saisir(p, 0, EI, { ...po, torse: 0.05 + 0.05 * sa }, { g: [p[0] + 0.78, 1.36, 2.42], d: [p[0] - 0.78, 1.36, 2.42] }, k); return [ilyes(p, 0, po, F(T > c + 0.3 ? "joie" : "normal", "triste", T > c + 0.2 ? "sourire" : "triste", [mel(0.4 * Math.sin((T - e.c("memes")) * 1.9), 0, k), 0.6], JO, 1), {})];
     }
     default: { // le micro : il monte sur la caisse, prend le pied, inspire, parle
-      const j = trajet([[0.05, -3.4], [-0.42, -2.45], [MARCHE[0] + 0.08, MARCHE[2] + 0.12]], e.monteMic - 0.4, 2.4, { ryFin: 0.2 }), m = suit(j, T, EI, (x) => SOL_M(x)), k = k01(T, e.prendMic - 0.35, e.prendMic + 0.08), ins = fen(T, e.prendMic, e.prendMic + 0.35, e.rouge - 0.1, e.rouge + 0.1), pa = T > e.rouge + 0.05, mic: V3 = [MICRO[0], H_TETE_MIC - 0.42, MICRO[2]];
+      const j = trajet([[-0.2, -3.4], [-0.52, -2.55], [MARCHE[0] + 0.08, MARCHE[2] + 0.12]], e.monteMic - 0.4, 2.4, { ryFin: 0.2 }), m = suit(j, T, EI, (x) => SOL_M(x)), k = k01(T, e.prendMic - 0.35, e.prendMic + 0.08), ins = fen(T, e.prendMic, e.prendMic + 0.35, e.rouge - 0.1, e.rouge + 0.1), pa = T > e.rouge + 0.05, mic: V3 = [MICRO[0], H_TETE_MIC - 0.42, MICRO[2]];
       let po: Pose = { ...m.pose, torse: (m.pose.torse ?? 0) + mel(0, 0.12, k) - 0.16 * ins, tete: [0.1 * k + (pa ? 0.08 * Math.sin(T * 3) : 0), 0.05 * k - 0.1 * ins, pa ? 0.05 * Math.sin(T * 4.1) : 0] }; po = saisir(m.p, m.ry, EI, po, { g: [mic[0] + 0.1, mic[1] + 0.12, mic[2] - 0.08], d: [mic[0] - 0.1, mic[1] - 0.06, mic[2] - 0.08] }, k);
-      const q: V3 = [0.74, 0, -2.3], ec = k01(T, e.rouge - 0.2, e.rouge + 0.2);
+      const q: V3 = [0.92, 0, -1.95], ec = k01(T, e.rouge - 0.2, e.rouge + 0.2);
       return [ilyes(m.p, m.ry, po, F(ins > 0.4 ? "ferme" : "normal", pa ? "triste" : "inquiet", pa ? "sourire" : "ferme", [0.1, 0], JO, pa ? 1 : 0), { ouv: pa ? ([1, 2, 1, 0, 2, 1, 0] as const)[Math.floor(T * 8) % 7] : ins > 0.4 ? 1 : 0, etat: { saisit: ["pied de micro", "~micro", "caisse"] } }),
         dame(q, -0.55, tenue(q, -0.55, EA, { ...debout(T, 2), tete: [-0.3 * (1 - ec), 0.08 * ec, 0.14 * ec], bg: mixM([-1.2, 0.1, -0.9], G.oreille(), ec), bd: mixM([-0.3, 0.1, -0.6], [-0.8, -0.35, -1.9], ec) }, T), F(ec > 0.5 ? "ferme" : "joie", "doux", "sourire", [-0.4, 0]), 0.6)];
     }

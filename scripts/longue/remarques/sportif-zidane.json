@@ -1,0 +1,18 @@
+{
+ "relu": [
+  "Cinq planches (271 images : une par plan, deux pour les plans longs) relues en entier sur le vrai rendu, plus 60 moments délicats regardés de près : scores, dates et noms lisibles (12 juillet 1998, 15 mai 2002, 28 juillet 2026), sous-titres dans la zone, aucun visage caché par un sous-titre.",
+  "Le trajet de la caméra a été contrôlé par calcul sur toute la vidéo."
+ ],
+ "corrections": [
+  "7:13, salle de cours : le bras qui tamponne les trois diplômes flottait, coupé net à l'épaule, et passait devant la bouche de Zidane ; la manche sort maintenant du cadre et reste sous le visage. Morceau recalculé puis recollé.",
+  "2:02, sur le banc : la tête de Zidane se tournait vers Guy Lacombe d'un seul coup ; elle tourne maintenant en quatre dixièmes de seconde.",
+  "4:21, « C'est tout » : ses bras changeaient de pose en une image ; il hausse maintenant les épaules en douceur. Ces deux plans (206 images) ont été recalculés puis greffés, le reste est inchangé."
+ ],
+ "limites": [
+  "Ouverture : 49 % de l'image change entre 0,0 et 0,5 s, sous l'objectif de 55 % ; le ballon et le joueur sont déjà en mouvement à la première image.",
+  "Voix enregistrée avant la consigne sur le langage dosé : il reste quelques tournures familières (« Bah écoute bien », « Bah maintenant »).",
+  "Nomination du 28 juillet 2026 : la page d'Olympics.com a refusé l'ouverture directe ; le fait et la date viennent de l'extrait affiché par le moteur de recherche, confirmés par les titres de plusieurs médias (détail dans sources.txt).",
+  "À 6:11, le sous-titre « LÀ » touche le numéro du maillot pendant une demi-seconde."
+ ],
+ "sauts": "27 signalés, tous regardés image par image : 24 coupes franches, un changement de pose léger et deux défauts, corrigés (2:02 et 4:21)"
+}

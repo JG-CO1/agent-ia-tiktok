@@ -19,8 +19,8 @@ const memoF = new Map<string, string>();
 export function froid(c: string, k: number): string {
   const q = Math.round(borne(k) * 12) / 12; if (q === 0) return c;
   const cle = `${c}|${q}`, m = memoF.get(cle); if (m) return m;
-  const n = parseInt(c.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, l = 0.3 * r + 0.55 * g + 0.15 * b, T = [l * 0.8 + 14, l * 0.93 + 18, l * 1.08 + 34];
-  const v = [r, g, b].map((x, i) => Math.round(borne(mel(x, mel(x, T[i], 0.74), q), 0, 255)).toString(16).padStart(2, "0")).join("");
+  const n = parseInt(c.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, l = 0.3 * r + 0.55 * g + 0.15 * b, T = [l * 0.74 + 12, l * 0.93 + 20, l * 1.14 + 44];
+  const v = [r, g, b].map((x, i) => Math.round(borne(mel(x, mel(x, T[i], 0.68), q), 0, 255)).toString(16).padStart(2, "0")).join("");
   memoF.set(cle, `#${v}`); return `#${v}`;
 }
 /** Repeint une liste : `f(centre)` = part de froid de chaque pièce. */
