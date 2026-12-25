@@ -65,7 +65,7 @@ export const PLANS: PlanLong[] = [
   pl("MAI-2", "Jamais. Même pas pour moi : sa main recule et serre la sienne", (_c, k) => vue(m([-38.9, 3.95, -4.3], [-39.4, 3.9, -4.1], k), [-43.52, 3.25, -2.8], 39, 0.5, 0.52, MOYEN)),
   pl("DET-1", "C'est là que j'ai commencé à la détester, la mer : il lui jette un caillou", (_c, k) => vue(m([-42.1, 1.6, 4.6], [-41.5, 1.75, 4.2], k), [BORD_G[0] - 0.6, 1.25, BORD_G[2] - 1.2], 40, 0.56, 0.55, MOYEN)),
   pl("DET-2", "Elle avait pris papa : la place vide, son écharpe pliée, sa tasse froide", (_c, k) => vue(m([-42.95, 3.5, -0.6], [-42.8, 3.35, -0.8], k), [PLACE_LUI[0] + 0.12, 2.5, PLACE_LUI[2] + 0.25], 34, 0.5, 0.54, PRES)),
-  pl("DET-3", "Et tout doucement, elle était en train de prendre maman : l'eau monte sans bruit autour du rocher, le garçon est resté sur le sable", (_c, k) => vue(m([-36.6, 4.6, -9.4], [-33.4, 9.2, -11.6], k), m([-42.8, 2.4, 0.4], [-41.8, 1.4, 4.0], k), 42, 0.5, 0.52, NET)),
+  pl("DET-3", "Et tout doucement, elle était en train de prendre maman : l'eau monte sans bruit autour du rocher, le garçon est resté sur le sable", (_c, k) => vue(m([-36.6, 4.6, -9.4], [-33.4, 9.2, -11.6], k), m([-42.8, 2.4, 0.4], [-43.0, 1.5, 3.0], k), 42, 0.5, 0.52, NET)),
 
   // ================================================================= Chapitre 6 : retourne-toi
   pl("BAS-1", "Et en bas, y'avait encore quelqu'un qui savait pas : papa et le garçon de dos, toute la baie arrêtée, et un rocher minuscule", (_c, k) => vue(m([6.8, ph[1] + 3.95, 64.6], [6.5, ph[1] + 3.7, 63.9], k), [-44, 3.4, -4.7], 47, 0.5, 0.33, NET)),
@@ -81,7 +81,7 @@ export const PLANS: PlanLong[] = [
   pl("TAS-1", "Sa tasse est tombée : au ralenti ; elle casse, et une goutte de thé reste en l'air avec les vagues", (c, k) => { const d = D(c), T = im(c), mains = entreMains(qui(jeu(d, T), "mere").sq as never), q = chuteTasse(d, T, [M_DEBOUT[0], M_DEBOUT[1] + 1.2, M_DEBOUT[2] - 0.6]), b = k01(T, K(d).tombe + 0.1, K(d).casse + 0.15), y = mel(3.1, 2.35, b); void mains; void q; return vue(m([-39.5, 3.15, -7.3], [-40.4, 2.75, -7.5], k), [mel(-43.95, CASSE[0] - 0.1, b), y, -5.3], 34, 0.5, 0.52, PRES, CASSE); }),
   pl("TOURNE", "LE plan : elle se retourne. La caméra tourne avec elle ; la mer sort du cadre ; la ville, la dune, puis la lampe entrent une par une", (c) => {
     const d = D(c), T = im(c), q = retournement(d, T), a0 = deb(d, "TOURNE"), av = k01(T, a0 + 0.4, K(d).et), p = autour(q.cam, mel(5.5, 5.9, Math.sin(Math.PI * av)), mel(4.0, 3.75, av)), D0 = mel(0, 1, k01(T, K(d).dos - 0.5, K(d).et + 0.1));
-    return vue(p, [MD[0], MD[1] + 0.32, MD[2]], mel(41, 42, D0), mel(0.5, 0.36, D0), mel(0.49, 0.56, D0), mixCine(D0));
+    return vue(p, [MD[0], MD[1] + 0.32, MD[2]], mel(43, 42, D0), mel(0.5, 0.36, D0), mel(0.47, 0.56, D0), mixCine(D0));
   }),
   pl("VU", "Et elle l'a vu", (c, k) => { const h = tete(c, "mere"), a = 147 * DEG; return vue([h[0] + mel(3.35, 3.0, k) * Math.sin(a - 0.42), h[1] + 0.12, h[2] - mel(3.35, 3.0, k) * Math.cos(a - 0.42)], h, 36, 0.46, 0.43, PRES); }),
   pl("PAS-1", "Papa a fait un pas vers elle", (_c, k) => vue(m([0.9, ph[1] + 0.1, 52.6], [1.5, ph[1] - 0.05, 53.0], k), [2.1, ph[1] + 1.15, 60.0], 38, 0.5, 0.54, MOYEN)),

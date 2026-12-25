@@ -87,7 +87,10 @@ function chezPapa(L: ListeO): void {
   const [cx, cy0, cz] = CABANE, z = Z_CAB_AV - 0.16; void cz;
   bx(L, [cx + CAB.porte.x - 0.1, cy0 + 2.55, z - 0.02], [1.75, 0.56, 0.07], "#F2C21E", "bois", [0, 0, 0.035], null, undefined, false); // la planche du bateau jaune
   for (const s of [-1, 1]) cy(L, [cx + CAB.porte.x - 0.1 + s * 0.78, cy0 + 2.55 + s * 0.03, z - 0.06], [0.06, 0.03, 0.06], "#8A6A2A", "metal", [PI / 2, 0, 0], null, undefined, false);
-  oeil(L, [cx + CAB.porte.x + 0.3, cy0 + 2.57, z - 0.07], 0.6, [0, PI, 0]); oeil(L, [cx + CAB.porte.x - 0.52, cy0 + 2.53, z - 0.07], 0.38, [0, PI, 0]);
+  // un seul œil, comme dans la phrase (« un œil peint dessus ») ; un bout du liston bleu de la coque et des éclats de peinture : on reconnaît un morceau de bateau
+  oeil(L, [cx + CAB.porte.x + 0.22, cy0 + 2.57, z - 0.07], 0.6, [0, PI, 0]);
+  bx(L, [cx + CAB.porte.x - 0.1, cy0 + 2.3, z - 0.035], [1.75, 0.1, 0.08], "#2F5F8A", "bois", [0, 0, 0.035], null, undefined, false);
+  for (const [x, y, l, h] of [[-0.62, 2.64, 0.26, 0.05], [-0.42, 2.5, 0.15, 0.04], [-0.78, 2.45, 0.12, 0.06], [0.66, 2.68, 0.14, 0.05]]) bx(L, [cx + CAB.porte.x + x, cy0 + y, z - 0.058], [l, h, 0.012], "#B98A4E", "bois", [0, 0, 0.035], null, undefined, false);
   bx(L, [cx - 2.55, cy0 - 0.02, z - 0.4], [0.6, 0.5, 0.5], "#A8743E", "bois", [0, 0.3, 0], null, undefined, "caisse"); bx(L, [cx - 2.55, cy0 + 0.25, z - 0.4], [0.66, 0.05, 0.56], "#8A5A36", "bois", [0, 0.3, 0], null, undefined, false);
   tube(L, [cx - 2.0, cy0 - 0.2, z - 0.12], [cx - 2.15, cy0 + 2.3, z - 0.02], 0.07, "#C8925A", "bois"); bx(L, [cx - 2.16, cy0 + 2.5, z - 0.02], [0.24, 0.6, 0.05], "#F4F0E4", "bois", [0, 0, 0.06], null, undefined, false); // l'autre rame
   for (let i = 0; i < 6; i++) cy(L, [cx + 2.35 + 0.28 * alea(i), cy0 - 0.1 + 0.02 * i, z - 0.5 + 0.25 * alea(i * 3)], [0.05, 0.9, 0.05], "#B8B070", "herbe", [0.2 * (alea(i * 5) - 0.5), 0, 0.3 * (alea(i * 7) - 0.5)], null, undefined, false);

@@ -75,7 +75,7 @@ function entree(d: Donnees, T: number): ActeurM[] {
   return [maman, petit];
 }
 /** Elle monte les marches de pierre, l'écharpe dans la main ; le petit reste en bas. */
-const J_MONTE = (d: Donnees) => trajet([[-42.9, 6.2], [-43.5, 4.2], [-43.6, 1.6], [-43.8, -0.9]], deb(d, "ECH-2") - 1.3, 1.6, { ry0: FACE_MER, ryFin: FACE_MER });
+const J_MONTE = (d: Donnees) => trajet([[-42.9, 6.2], [-43.5, 4.2], [-43.6, 1.6], [-43.8, -0.9]], deb(d, "ECH-2") - 1.25, 1.6, { ry0: FACE_MER, ryFin: FACE_MER });
 function monte(d: Donnees, T: number): ActeurM[] {
   const marche = (x: number, z: number): number => { let y = 0; for (let i = -2; i <= 2; i++) y += solRocher(x, z + 0.045 * i) / 5; return y; }, m = suit(J_MONTE(d), T, ECH.mere, marche, { amp: 0.95, haut: { torse: 0.12, tete: [0, 0.02, 0], bd: [-0.55, 0.12, -1.15] } });
   const a = perso("mere", m.p, m.ry, m.pose, F("normal", "triste", "ferme", [0, -0.1]), { plus: (L, sq) => { const M = paume(sq as Sq, "d"), p = pt(M, [0, 0, 0.05]); echarpeTenue(L, [p[0] - 0.14, p[1] + 0.02, p[2]], [p[0] + 0.14, p[1] + 0.02, p[2]], T, 0.05); } });
@@ -131,8 +131,8 @@ export function leThe(d: Donnees, T: number): The {
     const tb: V3 = T < e ? [P[0] - 0.02, P[1] - 0.42, P[2]] : [mg[0] + 0.12, mg[1] - 0.24, mg[2]];
     return { mainD: md, mainG: mg, bleue: T < f ? tb : bleueMain, jaune: T < e ? [P[0] - 0.02, P[1] - 0.42, P[2] + 0.02] : [mg[0] - 0.12, mg[1] - 0.24, mg[2] - 0.02], th: { p: thP, rx: 0 }, verseB: 0, verseJ: 0, fume: [0, 0], bout: TH };
   }
-  const p1 = k.elle + 0.42, q0 = k.lui - 0.2, p2 = k.lui + 0.5, g0 = k.verse - 0.22, v1 = k.verse + 0.12, v2 = k.verse + 0.42, v3 = k.verse + 0.62, v4 = k.verse + 0.98, r0 = k.verse + 1.32, r1 = r0 + 0.62;
-  const surB: V3 = [PLACE_ELLE[0] + 0.25, Y_AS + 0.86, PLACE_ELLE[2]], surJ: V3 = [PLACE_LUI[0] + 0.25, Y_AS + 0.86, PLACE_LUI[2]], prise: V3 = [TH[0], TH[1] + 0.06, TH[2] - 0.04];
+  const p1 = k.elle + 0.42, q0 = k.lui - 0.2, p2 = k.lui + 0.5, g0 = k.verse - 0.3, v1 = k.verse + 0.1, v2 = k.verse + 0.36, v3 = k.verse + 0.7, v4 = k.verse + 1.04, r0 = k.verse + 1.32, r1 = r0 + 0.62;
+  const surB: V3 = [PLACE_ELLE[0] + 0.23, Y_AS + 0.86, PLACE_ELLE[2] - 0.1], surJ: V3 = [PLACE_LUI[0] + 0.23, Y_AS + 0.86, PLACE_LUI[2] - 0.1], prise: V3 = [TH[0], TH[1] + 0.06, TH[2] - 0.04];
   const md = cles(T, [[s1, [bleueMain[0], bleueMain[1] + 0.13, bleueMain[2]]], [p1, dessus(PLACE_ELLE, 0.3)], [p1 + 0.08, dessus(PLACE_ELLE, 0.32)], [q0, [jauneMain[0] + 0.12, jauneMain[1] + 0.16, jauneMain[2]]], [p2, dessus(PLACE_LUI, 0.3)], [p2 + 0.08, dessus(PLACE_LUI, 0.32)], [g0, prise], [v1, surB], [v2, surB], [v3, surJ], [v4, surJ], [r0, prise], [r0 + 0.05, prise], [r1, [GIRON[0] + 0.2, GIRON[1], GIRON[2]]]]);
   const bleue: V3 = T < p1 ? vers([bleueMain[0], bleueMain[1], bleueMain[2]], PLACE_ELLE, lisse((T - s1) / (p1 - s1))) : PLACE_ELLE, jaune: V3 = T < q0 ? jauneMain : T < p2 ? vers([jauneMain[0], jauneMain[1], jauneMain[2]], PLACE_LUI, lisse((T - q0) / (p2 - q0))) : PLACE_LUI;
   const pen = -1.25 * k01(T, g0 + 0.14, v1) * (1 - k01(T, v4, v4 + 0.24)), tient = T >= g0 && T < r0;

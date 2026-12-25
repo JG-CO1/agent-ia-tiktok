@@ -78,11 +78,11 @@ export const PLANS_ATTENDRE: PlanGen[] = [
     return v(m3(m3(p1, p2, a), p3, b), m3(m3(s1, s2, a), s3, b), mel(mel(47, 44, a), 49.5, b), 0.5, mel(0.49, 0.52, b), { flou: mel(0.25, 0, b), ...NUIT, chaud: mel(0.02, 0.1, g), bloom: mel(0.2, 0.3, g), vig: mel(0.2, 0.14, g) });
   }),
   // 12. TOUTE LA VILLE
-  P("soir", "le soir, toute la ville descend", 12, 3, (c) => { const k = lisse(c.p); return v(m3([1.4, 3.4, 14.4], [0.2, 2.4, 12.8], k), [-0.1, 1.7, -0.8], 51, 0.5, 0.55, { flou: 0, ...FETE }); }),
-  P("assoit", "une voisine lit le journal au gardien de but ; on partage un thermos", 12, 7, (c) => { const k = pose(c, 1.4); return v(m3([5.3, 1.7, 11.2], [6.1, 1.7, 10.7], k), [6.55, 1.85, 1.2], 48, 0.5, 0.52, { flou: 0.08, ...FETE }); }),
-  P("trois", "des socles vides, fleuris ; il en reste trois, bien entourées", 12, 13, (c) => { const k = lisse(c.p); return v(m3([8.4, 2.6, 13.0], [9.3, 4.2, 14.0], k), m3([7.2, 1.6, 0.4], [7.3, 1.5, -0.6], k), 53, 0.5, 0.53, { flou: 0.0, ...FETE }); }),
+  P("soir", "le soir, toute la ville descend", 12, 3, (c) => { const k = lisse(c.p); return v(m3([1.4, 3.4, 14.4], [0.2, 2.4, 12.8], k), [-0.1, 1.7, -0.8], 50, 0.5, 0.59, { flou: 0, ...FETE }); }),
+  P("assoit", "une voisine lit le journal au gardien de but ; on partage un thermos", 12, 7, (c) => { const k = pose(c, 1.4); return v(m3([5.3, 1.45, 11.0], [6.1, 1.45, 10.4], k), [6.55, 1.75, 1.2], 47, 0.5, 0.56, { flou: 0.08, ...FETE }); }),
+  P("trois", "des socles vides, fleuris ; il en reste trois, bien entourées", 12, 13, (c) => { const k = lisse(c.p); return v(m3([8.4, 2.2, 12.6], [9.3, 3.3, 13.2], k), m3([7.2, 1.6, 0.4], [7.35, 1.5, -0.6], k), 52, 0.5, 0.6, { flou: 0.0, ...FETE }); }),
   // 13. ET TOI ?
-  P("abonne", "la petite plaque de bronze vissée sur le banc s'allume", 13, 0, (c) => { const k = pose(c, 1.0); return v(m3([0.7, 1.7, 10.6], [0.1, 1.5, 10.1], k), [0.04, 1.75, ZA], 45, 0.5, 0.49, { flou: 0.1, ...FETE }); }),
-  P("demain", "le panneau pivote : règle n°35", 13, 6, (c) => { const k = pose(c, 0.9); return v(m3([PAN[0] + 1.6, 2.0, PAN[2] + 9.6], [PAN[0] + 0.5, 1.8, PAN[2] + 9.0], k), [PAN[0] + 0.24, 1.76, PAN[2]], 48, 0.5, 0.48, { flou: 0.08, ...FETE }); }),
+  P("abonne", "la petite plaque de bronze vissée sur le banc s'allume", 13, 0, (c) => { const k = pose(c, 1.0); return v(m3([0.5, 1.8, 10.3], [0.1, 1.65, 9.9], k), [0.05, 1.1, ZA], 45, 0.5, 0.468, { flou: 0.1, ...FETE }); }),
+  P("demain", "le panneau pivote : règle n°35", 13, 6, (c) => { const k = pose(c, 0.9); return v(m3([PAN[0] + 1.6, 2.0, PAN[2] + 9.6], [PAN[0] + 0.5, 1.8, PAN[2] + 9.0], k), [PAN[0] + 0.16, 1.76, PAN[2]], 50, 0.5, 0.435, { flou: 0.08, ...FETE }); }),
   P("question", "le monsieur, Lucie, Malo, sur le même banc : et toi ?", 13, 9, (c) => { const k = lisse(c.p); return v(m3([0.45, 2.0, 11.2], [0.0, 1.7, 10.7], k), [-0.1, 1.9, ZA], 46, 0.5, 0.49, { flou: 0.12, ...FETE }); }),
 ];

@@ -123,7 +123,7 @@ function mouettes(L: ListeO, T: number, c: V3, n: number, dec = 0): void { VOLS.
 function feux(L: ListeO, cam: V3, s: Seg, A: ReturnType<typeof jeu>): void {
   const w: V3 = [CABANE[0] - 0.85, CABANE[1] + 1.98, Z_CAB_AV + 0.3]; bx(L, w, [1.35, 1.1, 0.04], "#FFCF70", "lum", undefined, null, 0.95, false);
   const loin = Math.hypot(cam[0] - w[0], cam[2] - w[2]) > 40; halo(L, [w[0], w[1], Z_CAB_AV - 0.3], cam, loin ? 2.6 : 1.7, loin ? 0.4 : 0.3); if (ouDe(s) === "rive") return; // au bord de l'eau, il l'a posée là-haut
-  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const m = pt(paume(p.sq as never, "d"), [0, -0.3, 0.05]), la0 = Math.hypot(cam[0] - m[0], cam[2] - m[2]) > 30; if (la0) { sp(L, m, [0.74, 0.74, 0.74], "#FFC23A", "lum", undefined, null, 1.9); halo(L, m, cam, 4.4, 0.62); } else halo(L, m, cam, 0.95, 0.5); }
+  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const h = pt(paume(p.sq as never, "d"), [0, 0, 0.06]), m: V3 = [h[0], h[1] - 0.34, h[2]], la0 = Math.hypot(cam[0] - m[0], cam[2] - m[2]) > 30; if (la0) { sp(L, m, [0.74, 0.74, 0.74], "#FFC23A", "lum", undefined, null, 1.9); halo(L, m, cam, 4.4, 0.62); } else halo(L, m, cam, 0.95, 0.5); }
 }
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T) as Seg, k = K(d), a0 = deb(d, s), v = ou as Ou, p = s.slice(0, 3), A = jeu(d, T), C = cam.pos;

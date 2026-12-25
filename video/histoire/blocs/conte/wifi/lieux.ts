@@ -74,7 +74,7 @@ function salon(soir: boolean): ListeO {
 // ------------------------------------------------------------------ Dans ma ville
 /** Neuf fenêtres : colonne 0..2, étage 0..2 (centre, face vers nous). */
 export const FEN = (i: number): V3 => [-2.35 + (i % 3) * 2.35, 3.05 + Math.floor(i / 3) * 2.75, -3.55];
-export const BANC3: V3 = [1.05, 0, -0.55];
+export const BANC3: V3 = [1.0, 0, -0.45];
 function rue(): ListeO {
   const L = liste(); sol(L, 0, 4, 40, 26, "#B8A088", "pave"); bx(L, [0, 0.07, -2.35], [16, 0.14, 2.3], "#D8CCB8", "beton", undefined, null, undefined, "trottoir");
   // la grande façade
@@ -82,6 +82,7 @@ function rue(): ListeO {
   for (let i = 0; i < 9; i++) { const [x, y, z] = FEN(i); B0(L, [x, y, z - 0.02], [1.66, 1.86, 0.06], "#FFD48A", "lum", null, undefined, 0.62); for (const s of [-1, 1]) { B0(L, [x + s * 0.88, y, z + 0.07], [0.13, 2.0, 0.18], CREME, "bois"); B0(L, [x + s * 1.02, y, z + 0.1], [0.24, 1.86, 0.1], ["#2E8AA0", "#C8443A", "#3E9A62"][Math.floor(i / 3)], "bois"); B0(L, [x + s * 0.62, y + 0.2, z + 0.05], [0.3, 1.5, 0.05], "#FFFFFF", "tissu"); } B0(L, [x, y + 0.98, z + 0.07], [1.9, 0.13, 0.18], CREME, "bois"); B0(L, [x, y - 0.98, z + 0.24], [2.0, 0.14, 0.56], CREME, "pierre"); for (let k = 0; k < 4; k++) { const X = x + (k < 2 ? -0.86 + 0.2 * k : 0.66 + 0.2 * (k - 2)); sp(L, [X, y - 0.8, z + 0.34], [0.26, 0.26, 0.26], "#4E9A46", "laine"); sp(L, [X, y - 0.7, z + 0.38], [0.17, 0.17, 0.17], FLEURS[(i + k) % 4], "laine"); } }
   bx(L, [-2.6, 1.0, -3.5], [1.3, 1.95, 0.1], "#2E6E74", "bois", undefined, null, undefined, N); B0(L, [-2.6, 1.0, -3.44], [0.9, 1.5, 0.05], "#3E8A90", "bois"); sp(L, [-2.15, 1.0, -3.38], [0.13, 0.13, 0.13], OR, "metal");
   maison(L, repere([-8.0, 0, -2.0], 0.62), { l: 6.4, h: 7.4, p: 5, c: "#7AB8C8", toit: "#8A4438", volets: "#F2E4C8", porte: "#C8443A", lum: () => 0.6, etages: 2 }); maison(L, repere([8.0, 0, -2.0], -0.62), { l: 6.4, h: 8.2, p: 5, c: "#E88A78", toit: "#7A4438", volets: "#3E7E8A", porte: "#2E6E4A", lum: () => 0.6, etages: 2 });
+  for (let i = 0; i < 6; i++) { const [x, z] = [[-0.5, 2.6], [-0.5, 3.25], [-0.83, 3.9], [-0.17, 3.9], [-0.5, 4.55], [-0.5, 5.2]][i], c = ["#FFFFFF", "#FFD84A", "#FF9AC0"][i % 3]; for (const s of [-1, 1]) { B0(L, [x + s * 0.3, 0.012, z], [0.05, 0.03, 0.62], c, "mat"); B0(L, [x, 0.012, z + s * 0.3], [0.62, 0.03, 0.05], c, "mat"); } sp(L, [x + 0.1 * (i % 2 ? 1 : -1), 0.02, z], [0.2, 0.03, 0.2], c, "mat"); }
   banc(L, repere(BANC3, -0.2), 2.5, "#9A5E34", 0.38); lampadaire(L, [-3.3, 0, 0.3], 0.5, 1, 5.4); pancarte(L, [-2.35, 0, -1.6], 0.25, [2.0, 0.92], texSigne(["RUE DES", "MAMIES"], "#1E4AA0", "#FFFFFF", 0.46), 2.3);
   arbre(L, [4.6, 0, -1.4], 5.6, 0, { c: "#5EA84A", g: 2 }); touffes(L, 4.6, -1.3, 1.6, 1.2, 10, 0, "#5E9A46", 0.02, 3); for (const x of [-1.5, 3.2]) { cy(L, [x, 0.3, -2.7], [0.6, 0.5, 0.6], "#C8643A", "beton", undefined, null, undefined, N); for (let i = 0; i < 6; i++) sp(L, [x + 0.2 * Math.sin(i), 0.68 + 0.08 * (i % 2), -2.7 + 0.2 * Math.cos(i)], [0.26, 0.26, 0.26], i % 2 ? "#4E9A46" : FLEURS[i % 4], "laine"); }
   return L;
@@ -140,9 +141,9 @@ export const PRO = 7, COTE = 2.0, RUEL = 1.35, RANGS = ["AZERTY", "QSDFGH", "WXC
 export type Touche = { l: string; x: number; z: number; j: number; i: number };
 export const TOUCHES: Touche[] = RANGS.flatMap((r, j) => [...r].map((l, i) => ({ l, x: (i - 2.5) * (COTE + RUEL) + (j % 2 ? 0.9 : 0) - 0.45, z: 0.6 - j * (COTE + RUEL), j, i })));
 /** La case vide : c'est là qu'il devrait être. */
-export const ravin = (q: Touche) => q.j === 1 && q.i === 3;
+export const ravin = (q: Touche) => q.j === 1 && q.i === 2;
 function touches(): ListeO {
-  const L = liste(); bx(L, [0, -PRO - 0.2, -8], [60, 0.4, 60], "#141A3E", "mat", undefined, null, undefined, "fond");
+  const L = liste(); bx(L, [0, -PRO - 0.2, -8], [60, 0.4, 60], "#26306A", "mat", undefined, null, undefined, "fond");
   const tour = (l: string, x: number, z: number, g: number, h: number) => { const c = ["#33408C", "#3A3680", "#2C4C96"][g % 3]; bx(L, [x, -PRO / 2 + h / 2 - 0.14, z], [COTE - 0.1, PRO + h - 0.28, COTE - 0.1], c, "lisse", undefined, null, undefined, "touche"); bx(L, [x, h - 0.17, z], [COTE + 0.06, 0.34, COTE + 0.06], "#F4E8D0", "lisse", undefined, null, undefined, "touche"); B0(L, [x, h - 0.012, z], [COTE - 0.34, 0.05, COTE - 0.34], "#FFF6E4", "lisse"); if (l) pq(L, [x, h + 0.018, z], [1.3, 1.3], texLettre(l, "#D8372E"), { r: [-PI / 2, 0, 0], alpha: true }); pq(L, [x, -PRO / 2 + h / 2 - 0.2, z + COTE / 2 - 0.045], [COTE - 0.2, PRO + h - 0.5], texFenetres(g % 4, c), { brut: 0.85 }); for (const s of [-1, 1]) if (z > -8) pq(L, [x + s * (COTE / 2 - 0.045), -PRO / 2 + h / 2 - 0.2, z], [COTE - 0.2, PRO + h - 0.5], texFenetres((g + 2) % 4, c), { r: [0, s * PI / 2, 0], brut: 0.6 }); };
   TOUCHES.forEach((q, n) => { if (!ravin(q)) tour(q.l, q.x, q.z, n, 0); }); for (let i = 0; i < 9; i++) tour("0123456789"[i], (i - 4) * (COTE + RUEL) - 0.45, 0.6 - 5 * (COTE + RUEL) - 0.6, i + 3, 1.4 + 0.9 * alea(i)); for (let i = 0; i < 9; i++) tour("", (i - 4) * (COTE + RUEL) + 0.8, 0.6 - 6.4 * (COTE + RUEL), i + 5, 3 + 2.4 * alea(i * 3));
   // l'avis de recherche, planté sur une touche

@@ -171,7 +171,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       const m = poseMalo(d, T, { leve: 0.75 * l + tir, torse: -0.14 * l + 0.04, tete: [mel(R[0] * vo, 0.02, re), mel(0.24 * (1 - vo) * (pl === "partir" ? 1 : 0.2), 0.12, re), 0], g: [0.66, HB + 0.1, 0.95], d: [-0.66, HB + 0.1, 0.95], kg: k01(T, e.leve - 0.3, e.leve), kd: k01(T, e.leve - 0.3, e.leve) });
       return [malo(d, T, m.p, 0, m.pose, pl === "partir" ? F("normal", "colere", l > 0.1 && l < 0.95 ? "force" : "pince", [0, 0.6]) : F("normal", "triste", re > 0.4 ? "doux" : "triste", [0.6 * (vo - re), 0.1], [], 1), ASSIS), V()];
     }
-    case "menton": { const m = poseMalo(d, T, { tete: [0.12, 0, 0] }), y = yx(T, [[e.c(pl), 0.8, 0], [t(d, 7, 7), 0, 0.6], [t(d, 7, 9), 0.6, 0], [e.pas0 + 0.3, -1, 0]]); return [malo(d, T, m.p, 0, m.pose, F(T > t(d, 7, 8) ? "grand" : "normal", "triste", "doux", y), ASSIS), V(), papa(d, T)]; }
+    case "menton": { const m = poseMalo(d, T, { tete: [0.12, 0, 0] }), y = yx(T, [[e.c(pl), 0.8, 0], [t(d, 7, 7), 0, 0.6], [t(d, 7, 9), 0.6, 0], [e.pas0 + 0.3, -1, 0]]); return [malo(d, T, m.p, 0, m.pose, F(T > t(d, 7, 8) ? "grand" : "normal", "triste", "pince", y), ASSIS), V(), papa(d, T)]; }
     // ---- 8. POUSSE-TOI
     case "bottes": case "petite": case "pyjama": case "onattend": case "assise": case "quandmeme": case "doigt": return banquette(d, T, pl);
     // ---- 11. LE MONSIEUR SOUS L'HORLOGE
@@ -226,7 +226,7 @@ function banquette(d: Donnees, T: number, pl: string): ActeurM[] {
   const li = pl === "doigt" ? k01(T, e.fele + 0.95, e.fele + 1.35) : 0, md: V3 = m3(GEN(xm, -1, EM), [xm - 0.2, 1.12, 1.24], li);
   const m = poseMalo(d, T, { x: xm, roulis: -R, tete: [0.12 * (1 - sourit) - 0.1 * sourit, 0.12 * li * (1 - sourit), 0], d: md });
   const bou = pl === "doigt" ? fen(T, e.bouge, e.bouge + 0.14, e.bouge + 0.22, e.bouge + 0.4) + 0.7 * fen(T, e.bouge + 0.36, e.bouge + 0.5, e.bouge + 0.56, e.bouge + 0.72) : 0;
-  const tenu = T >= e.lache, fm = pl === "onattend" ? F("normal", "triste", "doux", yeux) : sourit > 0.5 ? F("joie", "haut", "rire", [0, 0]) : pl === "doigt" && T > e.bouge ? F("grand", "haut", "o", yeux) : F("grand", pl === "bottes" ? "haut" : "inquiet", pl === "bottes" ? "pince" : "doux", yeux);
+  const tenu = T >= e.lache, fm = pl === "onattend" ? F("normal", "triste", T > tD + 0.2 ? "doux" : "pince", yeux) : sourit > 0.5 ? F("joie", "haut", "rire", [0, 0]) : pl === "doigt" && T > e.bouge ? F("grand", "haut", "o", yeux) : F("grand", pl === "bottes" ? "haut" : "inquiet", pl === "bottes" || pl === "petite" ? "pince" : "doux", yeux);
   const mal = malo(d, T, m.p, 0, m.pose, fm, { ...ASSIS, ...LV(d, T, "malo"), lev: [0, 0, 0, 0, bou], plieD: 0.3 + 0.4 * li, plus: (L, sq) => { if (tenu) gateau(L, tr(paume(sq as never, "d", [0, 0.02, 0.17]), [0, 0, 0], [1.1, 0, 0]), 1, false); } });
   // Lucie
   const xl = pl === "bottes" ? mel(XL - 0.36, XL, ps) : pl === "assise" || pl === "quandmeme" || pl === "doigt" ? mel(XL - 0.12, XL + 0.02, k01(T, e.colle, e.colle + 0.35)) : pl === "onattend" ? mel(XL, XL - 0.12, k01(T, tD + 0.25, tD + 0.55)) : XL;

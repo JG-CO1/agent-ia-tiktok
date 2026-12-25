@@ -14,7 +14,7 @@ export const Y = (L: ListeO, p: V3, s: V3, c: string, k: Fam = "mat", M: M4 | nu
 
 // ------------------------------------------------------------------ LE BRONZE
 /** Bronze neuf (sur Malo) : chaud, doré ; bronze ancien (les statues) : brun, verdi. */
-export const NEUF = ["#A9743A", "#9E6B33", "#B68246", "#95632E", "#A67038"], VIEUX = ["#946A3A", "#835B31", "#A27740"], VERT = ["#5FA08A", "#74B49A", "#4E8C7A"];
+export const NEUF = ["#B07A3E", "#A67238", "#BA864A", "#9E6A34", "#AE763C"], VIEUX = ["#946A3A", "#835B31", "#A27740"], VERT = ["#5FA08A", "#74B49A", "#4E8C7A"];
 /** Matière du bronze : satinée (la famille « metal » a un brossé qui ressemble à du bois, trop sombre la nuit). */
 const BRONZE: Fam = "tole";
 /** Une plaque sur trois est polie : elle accroche la lumière. */
@@ -34,7 +34,7 @@ const CEL: Record<Partie, Cel[]> = {
   avantD: plaques([0, -0.16, 0], [0.42, 0.4, 0.43], [2, 3, 2], 1, 11), avantG: plaques([0, -0.16, 0], [0.42, 0.4, 0.43], [2, 3, 2], 1, 51),
   hautD: plaques([0, -0.13, 0], [0.44, 0.53, 0.46], [2, 3, 2], 1, 17), hautG: plaques([0, -0.13, 0], [0.44, 0.53, 0.46], [2, 3, 2], 1, 57),
   pied: plaques([0, -0.055, 0.06], [0.485, 0.19, 0.72], [2, 1, 3], 1, 23), tibia: plaques([0, -0.16, 0], [0.445, 0.38, 0.45], [2, 3, 2], 1, 29), cuisse: plaques([0, -0.2375, 0], [0.44, 0.5, 0.45], [2, 3, 2], 1, 31),
-  torse: plaques([0, 0.45, 0], [0.97, 1.1, 0.6], [4, 5, 2], 1, 37),
+  torse: plaques([0, 0.45, 0], [0.97, 1.1, 0.6], [3, 4, 2], 1, 37),
   menton: [...plaques([0, 0.045, 0], [0.84, 0.1, 0.86], [4, 1, 2], 1, 43), ...[-1, 1].flatMap((q) => plaques([q * 0.4, 0.17, 0.02], [0.05, 0.16, 0.7], [1, 1, 3], 1, 47 + q)), { c: [0, 1.0 - 1.02, 0], s: [0.33, 0.12, 0.33], th: 0.1, g: 2 }],
 };
 const os = (sq: Sq, p: Partie): M4[] => ({ mainD: [sq.coudeD], mainG: [sq.coudeG], avantD: [sq.coudeD], avantG: [sq.coudeG], hautD: [sq.brasD], hautG: [sq.brasG], pied: [sq.piedG, sq.piedD], tibia: [sq.genouG, sq.genouD], cuisse: [sq.jambeG, sq.jambeD], torse: [sq.torse], menton: [sq.tete] })[p];
@@ -59,7 +59,7 @@ export function bronzer(L: ListeO, sq: Sq, b: Temps, T: number, o: { feuilles?: 
       for (const c of CEL[p]) {
         const a = mel(m0, m1, c.th), f = mel(t0, t1, c.th), k = lisse(borne((T - a) / 0.12));
         if (k <= 0) continue;
-        if (T < f) { const gros = 1 + 0.09 * Math.exp(-Math.max(0, T - a) * 9) * k, e = 0.012 + 0.018 * alea(c.g); B(L, c.c, [c.s[0] * k * gros + e, c.s[1] * k * gros + e * 0.6, c.s[2] * k * gros + e], c.g % 3 === 0 ? POLI : neuf(c.g + j * 3), c.g % 3 === 0 ? "metal" : BRONZE, M); }
+        if (T < f) { const gros = 1 + 0.09 * Math.exp(-Math.max(0, T - a) * 9) * k, e = 0.026 + 0.014 * alea(c.g), poli = c.g % 3 === 0 && !(p === "torse" || p === "cuisse" || p === "tibia"); B(L, c.c, [c.s[0] * k * gros + e, c.s[1] * k * gros + e * 0.6, c.s[2] * k * gros + e], poli ? POLI : c.g % 3 === 0 ? "#C08C4A" : neuf(c.g + j * 3), poli ? "metal" : BRONZE, M); }
         else if (o.feuilles !== false) feuille(L, pt(M, c.c), T - f, c.g + j * 61, sq);
       }
     });

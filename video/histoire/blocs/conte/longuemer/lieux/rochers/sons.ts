@@ -38,7 +38,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("mouette", k.soirs[1] + 0.1, 0.24); S("mouette-2", k.soirs[6] + 0.1, 0.22);
   // ------------------------------------------------------------------ Les deux tasses
   S("osier", k.thermos - 0.3, 0.34); S("tasse-1", k.deux + 0.05, 0.36); S("bouchon", k.verse - 0.42, 0.4, { duck: 0.25 }); S("tasse-1", k.elle + 0.22, 0.48, { duck: 0.22 }); S("tasse-2", k.lui + 0.22, 0.5, { duck: 0.22 });
-  S("verse-1", k.verse + 0.02, 0.5, { duck: 0.22 }); S("verse-2", k.les2 + 0.05, 0.5, { duck: 0.22 }); S("vapeur", k.regarde - 0.1, 0.44, { duck: 0.2 }); S("souffle-2", k.refroidir + 0.1, 0.24);
+  S("verse-1", k.verse + 0.02, 0.5, { duck: 0.22 }); S("verse-2", k.verse + 0.68, 0.5, { duck: 0.22 }); S("vapeur", k.regarde - 0.1, 0.44, { duck: 0.2 }); S("souffle-2", k.refroidir + 0.1, 0.24);
   // ------------------------------------------------------------------ L'hiver
   amb("amb-hiver", [[a("NEI-1") - 0.05, 0], [a("NEI-1") + 0.15, 0.6], [a("NEI-3"), 0.46], [a("NEI-4"), 0.34], [a("NEI-5"), 0.56], [a("MAI-1") + 0.2, 0.46], [a("DET-1") - 0.06, 0.46], [a("DET-1") + 0.08, 0]]);
   pas("roche", a("NEI-1") + 1.5, 3, 0.4, 0.24); S("bonnet", a("NEI-2") + 0.35, 0.36); S("bonnet", k.viens + 0.25, 0.42, { duck: 0.22 }); S("souffle", a("NEI-3") + 0.3, 0.28); S("souffle-2", a("NEI-5") + 0.5, 0.24);

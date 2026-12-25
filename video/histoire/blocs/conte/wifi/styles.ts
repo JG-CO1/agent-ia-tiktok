@@ -11,7 +11,7 @@ export const FLEURS = ["#FFD84A", "#FF7A9A", "#FFFFFF", "#FF9A3A"];
 
 const P = ["#F0C8A4", "#C98E62", "#8A5638", "#E8B48A", "#6E4228", "#D8A078"], HA = ["#3A86E0", "#E8483A", "#F2A62A", "#8A5AC8", "#2EA86A", "#E0508E", "#F4ECDC", "#22A8B4", "#5A6AD0", "#FF8A5A"], PO = ["#3A2218", "#8A4E2A", "#1E1418", "#D89A3E", "#5A3420", "#B8542E", "#2A2A3A"];
 const CO = ["court", "carre", "petard", "queue", "boucles", "meche", "couettes", "degrade", "afro", "long", "court", "tresses", "boucles", "queue"] as const, TE = ["hoodie", "tshirt", "pull", "chemise", "maillot", "hoodie", "salopette", "tshirt", "pull", "hoodie", "pyjama", "tshirt", "chemise", "maillot"] as const;
-/** Quatorze cousins. n°0 : la barbe de trois jours ; n°1 : la pile de feuilles ; n°6 : celui qui cherche le tiret du bas. */
+/** Quatorze cousins. n°9 : la barbe de trois jours ; n°4 : la pile de feuilles ; n°6 : celui qui cherche le tiret du bas ; n°10 : la petite dernière. */
 export const COUSINS: Style[] = Array.from({ length: 14 }, (_, i) => ({ peau: P[(i * 5 + 1) % 6], poil: PO[(i * 3 + 2) % 7], coupe: CO[i], iris: "#4A3426", tenue: TE[i], haut: HA[(i * 3) % 10], bas: ["#3A4A7A", "#5A4A6A", "#4A5A4A", "#6A4A3A"][i % 4], pied: ["#F4ECDC", "#E8443A", "#2E6AB8", "#F2B83A"][i % 4], c2: HA[(i * 3 + 4) % 10], c3: HA[(i * 7 + 2) % 10], semelle: "#FFFFFF" }));
 export const ECHC = [0.92, 0.84, 0.66, 0.78, 0.7, 0.88, 0.8, 0.62, 0.86, 0.74, 0.58, 0.72, 0.9, 0.8];
 /** Coques de téléphone (aucune marque). */

@@ -144,6 +144,7 @@ import { PLANS_GPS } from "./conte/gps/plans";
 import { PLANS_CACHETTE } from "./conte/cachette/plans";
 import { PLANS_VETO } from "./conte/veto/plans";
 import { PLANS_ONYVA } from "./conte/onyva/plans";
+import { PLANS_WIFI } from "./conte/wifi/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
 /** Plans d'un récit, caméra recadrée (cadrages/<id>.json, écrit par scripts/recadrer.ts : personnages entiers dans l'image). */
@@ -295,5 +296,6 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "cachette") return PLANS_CACHETTE;
   if (nom === "veto") return PLANS_VETO;
   if (nom === "onyva") return PLANS_ONYVA;
+  if (nom === "wifi") return PLANS_WIFI;
   throw new Error(`Mise en scène inconnue : « ${nom} » (connues : enchante, train, doudou, hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire, immeuble, jereviens, inventeur, rococo)`);
 }
