@@ -2,7 +2,7 @@
 
 **PAUSE ANNULÉE par Gabriel le 23 déc. au soir : MODE CONTINU, en cours.** Rien n'avait été supprimé ; les fabrications arrêtées vers 23 h 10 reprennent d'après `docs/REPRISE-APRES-PAUSE.md`.
 
-**Ordre du 24 décembre au soir : ne reprendre que les vidéos qui ont déjà leur voix ElevenLabs** (lots 44 et 45, puis la vidéo test du reel). Les décors des lots 46 à 53 et des longues de hits sont en pause, travail gardé, jusqu'à la recharge.
+**Crédits ElevenLabs rechargés le 25 décembre 2026** (55 000 crédits lus sur le compte à 15 h 48 UTC) : la production normale reprend. Voix des lots 46 à 53 dans l'ordre des dates, décors, rendus et livraisons, puis les longues de hits L1 à L6. L'ordre du 24 décembre au soir (« que les vidéos avec voix ») a été exécuté : lots 44 et 45 et vidéo test livrés.
 
 Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre, les longues sont les versions longues de nos meilleurs Shorts** (`docs/LONGUES-DE-HITS.md`) ; le format sportif et personnalités est arrêté. Un commit poussé dès qu'un lot ou une longue est fini et contrôlé.
 
@@ -28,7 +28,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | **livré** (24 décembre 2026) : trois vidéos, six miniatures, contrôles réels (0 alerte grave) | sur le GPS, le panneau « DEMI-TOUR » est en partie caché deux secondes ; la voix et le sous-titre le disent |
 | 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | **livré** (24 décembre 2026) : trois vidéos, six miniatures, contrôles réels (0 alerte grave) | sur l'ascenseur, un geste de Maya sautait à 46 s : passage refait avant l'envoi |
-| 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits ; règle n°31 finie avec ses deux miniatures (0 alerte grave, 0 traversée, minutage estimé) ; cache-cache et horlogerie finis avec leurs miniatures (0 alerte grave, 0 traversée) : le lot est prêt, il ne manque que les voix | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
+| 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits ; règle n°31 finie avec ses deux miniatures (0 alerte grave, 0 traversée, minutage estimé) ; cache-cache et horlogerie finis avec leurs miniatures (0 alerte grave, 0 traversée) : le lot est prêt ; **voix en cours le 25 décembre** | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
 | 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | textes et régie faits, trois décors commencés, **en pause** | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décor du vétérinaire commencé, **en pause** ; décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 23 | Lot 49 (règle n°34 « attendre tout seul » et retour des statues, le camping qui rejoue les ombres, le code wifi de mamie) | textes et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 290 crédits ElevenLabs, en attente de recharge |
@@ -54,7 +54,8 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 ## Crédits ElevenLabs et ordre de reprise des voix (24 décembre 2026)
 
 - **Coût réel mesuré** sur l'historique du compte : environ 0,44 crédit par signe avec le modèle des vidéos (et non 1 pour 1). Un lot de trois Shorts coûte environ 1 400 crédits, une longue de 9 minutes environ 3 700.
-- **Restant** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
+- **Recharge du 25 décembre 2026** : 55 000 crédits disponibles à 15 h 48 (UTC). Besoin estimé : environ 11 000 pour les lots 46 à 53 et 21 000 pour les longues L1 à L6, soit 32 000 au total.
+- **Avant la recharge** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
 - D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
 - **Voix déjà faites** : tous les lots jusqu'au 45, et les longues Muhammad Ali, Zidane et Marie Curie.
 - **Attendent la recharge** : les lots 46, 47, 48, 49, 50, 51, 52 et 53, puis les suivants, puis les longues de hits L1 à L6.

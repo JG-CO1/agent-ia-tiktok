@@ -1,6 +1,7 @@
 {
  "lot": 46,
  "regle": 31,
+ "transcrit": true,
  "videos": {
   "horlogerie-heures": {
    "n": "112",

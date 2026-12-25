@@ -187,11 +187,11 @@
     },
     {
       "titre": "Trois heures",
-      "texte": "Et vous l'avez retrouvé ? Trois heures après. Lui, il a oublié. Moi, non.",
+      "texte": "Et tu l'as retrouvé ? Trois heures après. Lui, il a oublié. Moi, non.",
       "repliques": [
         {
           "qui": "ines",
-          "texte": "Et vous l'avez retrouvé ?",
+          "texte": "Et tu l'as retrouvé ?",
           "pause_avant": 0.6
         },
         {

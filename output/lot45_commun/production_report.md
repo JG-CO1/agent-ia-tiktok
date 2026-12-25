@@ -40,4 +40,4 @@ Détail des mesures dans le `controles.md` de chaque dossier.
 - **C, accepté** : Les panneaux « JARDIN PUBLIC » et « CHEZ PAPY » sont coupés par le bord dans quelques plans.
 - **C, accepté** : Au dernier plan, l'épaule de Rayan cache une partie d'Inès.
 - **C, accepté** : À « collants », le plan part des jambes et remonte jusqu'au visage : la tête sort du cadre un court instant, c'est le gag.
-- Le mixage n'a pas été écouté par une personne : mesures (pas de transcription automatique : crédits de voix réservés) seulement.
+- Le mixage n'a pas été écouté par une personne : mesures et transcription automatique seulement.

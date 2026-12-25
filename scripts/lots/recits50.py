@@ -47,7 +47,7 @@ recit("regle-gant", "gant", "Dans ma ville, il est interdit de laisser un gant t
   ("Jamais la main", [(N, "Mon papi, il donne jamais la main. À personne. Même pas pour traverser.", 0.6)]),
   ("Trop grande", [(N, "Le gant est monté sur la table. Et il s'est glissé dans sa main. Bien trop grande.", 0.7)]),
   ("Une seconde", [(P, "J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde.", 1.0)]),
-  ("Trois heures", [(N, "Et vous l'avez retrouvé ?", 0.6), (P, "Trois heures après. Lui, il a oublié.", 0.6), (P, "Moi, non.", 0.7)]),
+  ("Trois heures", [(N, "Et tu l'as retrouvé ?", 0.6), (P, "Trois heures après. Lui, il a oublié.", 0.6), (P, "Moi, non.", 0.7)]),
   ("Personne", [(P, "Alors, je tiens plus personne. Comme ça… je lâche personne.", 0.7)]),
   ("La main", [(N, "Un gant, ça cherche pas l'autre gant. Ça cherche la main.", 0.9), (N, "Alors, j'ai pris la sienne.", 0.8)]),
   ("On a traversé", [(N, "Ce soir-là, on a traversé la rue. Tous les deux. Et derrière nous, toute la ville.", 1.1)]),
