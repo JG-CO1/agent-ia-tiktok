@@ -4,7 +4,7 @@ import type { EtatA } from "../atelier/Scene";
 import { N } from "../atelier/temps";
 import { P, secousse, viser, type Cam } from "../cam";
 import { locTente, teteDe, type Voisine } from "./acteurs";
-import { E, fen, k01, lisse, mel, type V3 } from "./histoire";
+import { E, k01, lisse, mel, type V3 } from "./histoire";
 
 type O = { flou?: number; texte?: number; focus?: number; vig?: number; chaud?: number; sat?: number; bloom?: number; expo?: number };
 function vue(cam: Cam, sujet: V3, o: O = {}): EtatA {
@@ -29,8 +29,8 @@ const FACE = (id: Voisine, a: V3, b: V3, k: number, s: V3, fov: number, o: O = {
 
 export const PLANS_CAMPING: PlanGen[] = [
   // 0. ELLE EST VIDE
-  P("dresse", "une ombre immense se dresse dans la tente orange, bras levés ; Alma sursaute, sa lampe lui échappe", 0, 0, (c) => { const k = pose(c, 0.6); return v(plus(m3([-0.7, 1.9, 10.8], [-1.2, 2.3, 12.6], k), secousse(c.T, 0.035 * Math.exp(-c.T / 0.12))), m3([0.15, 2.35, 0.6], [0.15, 2.1, 0.6], k), mel(50, 46, k), 0.5, 0.43, { flou: 0.05, texte: 1 }); }),
-  P("ouvre", "d'un trait, elle ouvre la fermeture : dedans, personne ; l'ombre bouge toujours", 0, 7, (c) => { const k = lisse(c.p); return v(m3([-1.9, 2.2, 11.4], [0.6, 2.0, 9.6], k), m3([0.3, 2.15, 0.2], [0.55, 1.85, 0.1], k), 47, 0.5, 0.43, { flou: 0.05, texte: 1 - k01(c.t, 0.22, 0.42) }); }),
+  P("dresse", "une ombre immense se dresse dans la tente orange, bras levés ; Alma sursaute, sa lampe lui échappe", 0, 0, (c) => { const k = pose(c, 0.6); return v(plus(m3([-1.9, 1.75, 9.3], [0.2, 2.35, 13.0], k), secousse(c.T, 0.035 * Math.exp(-c.T / 0.12))), m3([0.42, 2.2, 0.6], [0.15, 2.1, 0.6], k), mel(51, 46, k), 0.5, 0.43, { flou: 0.05, texte: 1 }); }),
+  P("ouvre", "d'un trait, elle ouvre la fermeture : dedans, personne ; l'ombre bouge toujours", 0, 7, (c) => { const k = lisse(c.p); return v(m3([-1.5, 2.2, 11.4], [0.6, 2.0, 9.6], k), m3([0.3, 2.15, 0.2], [0.55, 1.85, 0.1], k), 47, 0.5, 0.43, { flou: 0.05, texte: 1 - k01(c.t, 0.22, 0.42) }); }),
   P("vide", "vue de dedans : elle passe la tête ; deux sacs de couchage, une lampe, personne", 0, 10, (c) => { const k = pose(c, 0.9); return v(m3([0.7, 2.7, 10.6], [-0.35, 2.3, 9.4], k), m3([-0.2, 1.75, 0.6], [-0.35, 1.6, 0.6], k), 46, 0.5, 0.43, { flou: 0.05, chaud: 0.05 }); }),
   // 1. LE CAMPING
   P("rien", "l'arche du camping, l'allée des tentes allumées, le lac au bout", 1, 0, (c) => { const k = lisse(c.p); return v(m3([1.0, 6.4, 20.6], [0.5, 3.9, 19.4], k), m3([0, 4.3, 4], [0, 3.4, 4], k), 51, 0.5, 0.42, { flou: 0.0 }); }),
@@ -51,7 +51,7 @@ export const PLANS_CAMPING: PlanGen[] = [
   P("lui", "elle a compris : les deux mains sur la poitrine", 4, 7, (c) => { const h = S(c), k = pose(c, 0.9); return v([h[0] - mel(3.6, 3.0, k), 1.9, h[2] + mel(6.4, 5.5, k)], [h[0] - 0.25, 1.05, h[2]], 40, 0.5, 0.48, { flou: 0.28 }); }),
   // 5. IL RÉPÈTE
   P("bon", "la main dans les cheveux : « Bon. Alma. Je voulais te dire… »", 5, 0, (c) => TOILE(c, lisse(c.p))),
-  P("non1", "« Non. Trop sérieux. »", 5, 6, (c) => { const k = pose(c, 0.8); return v(m3([-2.6, 2.0, 10.8], [-1.9, 2.1, 10.2], k), [0.24, 2.0, 0.5], 48, 0.5, 0.42, { flou: 0.05 }); }),
+  P("non1", "« Non. Trop sérieux. »", 5, 6, (c) => { const k = pose(c, 0.8); return v(m3([-2.6, 2.0, 10.8], [-1.9, 2.1, 10.2], k), [0.4, 2.0, 0.5], 48, 0.5, 0.42, { flou: 0.05 }); }),
   P("salut", "« Salut, championne ! » le pouce, puis le check qui ne trouve personne", 5, 9, (c) => TOILE(c, 0.4 + 0.3 * lisse(c.p))),
   P("non2", "il se tape le front : « N'importe quoi. »", 5, 13, (c) => { const k = pose(c, 0.7); return v(m3([-1.6, 2.3, 11.2], [-2.6, 2.1, 10.6], k), [0.3, 2.0, 0.6], 48, 0.5, 0.42, { flou: 0.05 }); }),
   // 6. LE SAC VIDE
@@ -60,11 +60,11 @@ export const PLANS_CAMPING: PlanGen[] = [
   // 7. PAS LOIN
   P("pere", "« Je suis pas ton père. Je le sais. »", 7, 0, (c) => { const k = lisse(c.p); return v(m3([-3.9, 2.2, 11.4], [-3.2, 2.2, 10.8], k), [0.32, 2.0, 0.8], 47, 0.5, 0.42, { flou: 0.05 }); }),
   P("cherches", "« Mais si un jour tu cherches quelqu'un… »", 7, 8, (c) => TOILE(c, 0.3 + 0.7 * lisse(c.p))),
-  P("loin", "très large : la nuit, le lac, elle est toute petite devant l'ombre", 7, 15, (c) => { const k = lisse(c.p); return v(m3([-1.4, 4.6, 22.0], [-1.0, 5.0, 24.0], k), [0.7, 2.9, 0], 47, 0.5, 0.48, { flou: 0.0 }); }),
+  P("loin", "très large : la nuit, le lac, elle est toute petite devant l'ombre", 7, 15, (c) => { const k = lisse(c.p); return v(m3([-1.4, 4.6, 22.0], [-1.0, 5.0, 24.0], k), [0.98, 2.9, 0], 47, 0.5, 0.48, { flou: 0.0 }); }),
   // 8. LES ÉTÉS D'AVANT
   P("avant1", "à côté de lui, l'été d'avant : la même ombre, le même geste", 8, 0, (c) => { const k = lisse(c.p); return v(m3([-2.4, 2.3, 12.0], [-1.8, 2.3, 11.2], k), [0.1, 2.05, 0.6], 47, 0.5, 0.42, { flou: 0.05 }); }),
   P("avant2", "et celui d'avant : trois Marc côte à côte", 8, 8, (c) => { const k = pose(c, 1.0); return v(m3([-2.6, 2.2, 11.6], [-2.1, 2.45, 12.6], k), [0.05, 2.05, 0.6], 47, 0.5, 0.42, { flou: 0.05 }); }),
-  P("effet", "les ombres débordent de la toile et courent sur les pins et sur l'eau", 9, 0, (c) => { const k = 1 - (1 - Math.min(1, c.t / 2.4)) ** 2.4, q = lisse(c.p); return v(m3([-0.4, 3.0, 13.2], [mel(0.0, 0.6, q), 11.6, 20.4], k), m3([0.1, 2.2, 0.6], [-1.15, 2.6, 0], k), mel(48, 55, k), 0.5, mel(0.44, 0.56, k), { flou: 0.0, bloom: 0.22 }); }),
+  P("effet", "les ombres débordent de la toile et courent sur les pins et sur l'eau", 9, 0, (c) => { const k = 1 - (1 - Math.min(1, c.t / 2.4)) ** 2.4, q = lisse(c.p); return v(m3([-0.4, 3.0, 13.2], [mel(0.0, 0.6, q), 8.3, 20.6], k), m3([0.1, 2.2, 0.6], [-1.15, 2.6, 0], k), mel(48, 55, k), 0.5, mel(0.44, 0.465, k), { flou: 0.0, bloom: 0.22 }); }),
   // 9. BIEN DORMI ?
   P("matin1", "premier matin : il tend un bol, il sourit, il tourne la tête trop tard", 10, 0, (c) => TAB(c, 1)),
   P("matin2", "un autre été, le même matin", 10, 3, (c) => TAB(c, 1)),
@@ -82,4 +82,3 @@ export const PLANS_CAMPING: PlanGen[] = [
   P("question", "les deux devant le lac, visages vers nous ; la tente veille derrière", 14, 0, (c) => { const k = lisse(c.p); return v(m3([0.9, 3.3, 13.4], [0.3, 3.0, 12.2], k), [0.0, 1.55, 2.6], 44, 0.5, 0.46, { flou: 0.08 }); }),
   P("check", "sur la toile, derrière eux, leurs deux ombres réussissent le check", 14, 7, (c) => { const k = lisse(Math.min(1, c.t / 2.2)); return v(m3([0.4, 3.7, 14.4], [0.0, 4.2, 15.2], k), m3([0, 1.7, 1.8], [0, 1.85, 0.6], k), 44, 0.5, 0.46, { flou: 0.0 }); }),
 ];
-void fen;

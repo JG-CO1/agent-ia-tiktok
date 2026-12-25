@@ -75,9 +75,9 @@ function entree(d: Donnees, T: number): ActeurM[] {
   return [maman, petit];
 }
 /** Elle monte les marches de pierre, l'écharpe dans la main ; le petit reste en bas. */
-const J_MONTE = (d: Donnees) => trajet([[-42.9, 6.2], [-43.5, 4.2], [-43.6, 1.6], [-43.8, -0.9]], deb(d, "ECH-2") - 0.75, 1.95, { ry0: FACE_MER, ryFin: FACE_MER });
+const J_MONTE = (d: Donnees) => trajet([[-42.9, 6.2], [-43.5, 4.2], [-43.6, 1.6], [-43.8, -0.9]], deb(d, "ECH-2") - 1.3, 1.6, { ry0: FACE_MER, ryFin: FACE_MER });
 function monte(d: Donnees, T: number): ActeurM[] {
-  const m = suit(J_MONTE(d), T, ECH.mere, solRocher, { amp: 0.95, haut: { torse: 0.12, tete: [0, 0.02, 0], bd: [-0.55, 0.12, -1.15] } });
+  const marche = (x: number, z: number): number => { let y = 0; for (let i = -2; i <= 2; i++) y += solRocher(x, z + 0.045 * i) / 5; return y; }, m = suit(J_MONTE(d), T, ECH.mere, marche, { amp: 0.95, haut: { torse: 0.12, tete: [0, 0.02, 0], bd: [-0.55, 0.12, -1.15] } });
   const a = perso("mere", m.p, m.ry, m.pose, F("normal", "triste", "ferme", [0, -0.1]), { plus: (L, sq) => { const M = paume(sq as Sq, "d"), p = pt(M, [0, 0, 0.05]); echarpeTenue(L, [p[0] - 0.14, p[1] + 0.02, p[2]], [p[0] + 0.14, p[1] + 0.02, p[2]], T, 0.05); } });
   return [a, pers(T, "petit", sable(-41.5, 5.6), F("normal", "inquiet", "ferme", [0, -0.2]), { regard: corps(a, "tete"), plus: (L, sq) => lampeMorte(L, sq as Sq) })];
 }
@@ -131,11 +131,11 @@ export function leThe(d: Donnees, T: number): The {
     const tb: V3 = T < e ? [P[0] - 0.02, P[1] - 0.42, P[2]] : [mg[0] + 0.12, mg[1] - 0.24, mg[2]];
     return { mainD: md, mainG: mg, bleue: T < f ? tb : bleueMain, jaune: T < e ? [P[0] - 0.02, P[1] - 0.42, P[2] + 0.02] : [mg[0] - 0.12, mg[1] - 0.24, mg[2] - 0.02], th: { p: thP, rx: 0 }, verseB: 0, verseJ: 0, fume: [0, 0], bout: TH };
   }
-  const p1 = k.elle + 0.42, q0 = k.lui - 0.2, p2 = k.lui + 0.5, g0 = k.verse - 0.22, v1 = k.verse + 0.12, v2 = k.verse + 0.42, v3 = k.verse + 0.62, v4 = k.verse + 0.98, r0 = k.verse + 1.32, r1 = r0 + 0.35;
-  const surB: V3 = [PLACE_ELLE[0] - 0.24, Y_AS + 0.86, PLACE_ELLE[2]], surJ: V3 = [PLACE_LUI[0] - 0.24, Y_AS + 0.86, PLACE_LUI[2]], prise: V3 = [TH[0], TH[1] + 0.06, TH[2] - 0.04];
+  const p1 = k.elle + 0.42, q0 = k.lui - 0.2, p2 = k.lui + 0.5, g0 = k.verse - 0.22, v1 = k.verse + 0.12, v2 = k.verse + 0.42, v3 = k.verse + 0.62, v4 = k.verse + 0.98, r0 = k.verse + 1.32, r1 = r0 + 0.62;
+  const surB: V3 = [PLACE_ELLE[0] + 0.25, Y_AS + 0.86, PLACE_ELLE[2]], surJ: V3 = [PLACE_LUI[0] + 0.25, Y_AS + 0.86, PLACE_LUI[2]], prise: V3 = [TH[0], TH[1] + 0.06, TH[2] - 0.04];
   const md = cles(T, [[s1, [bleueMain[0], bleueMain[1] + 0.13, bleueMain[2]]], [p1, dessus(PLACE_ELLE, 0.3)], [p1 + 0.08, dessus(PLACE_ELLE, 0.32)], [q0, [jauneMain[0] + 0.12, jauneMain[1] + 0.16, jauneMain[2]]], [p2, dessus(PLACE_LUI, 0.3)], [p2 + 0.08, dessus(PLACE_LUI, 0.32)], [g0, prise], [v1, surB], [v2, surB], [v3, surJ], [v4, surJ], [r0, prise], [r0 + 0.05, prise], [r1, [GIRON[0] + 0.2, GIRON[1], GIRON[2]]]]);
   const bleue: V3 = T < p1 ? vers([bleueMain[0], bleueMain[1], bleueMain[2]], PLACE_ELLE, lisse((T - s1) / (p1 - s1))) : PLACE_ELLE, jaune: V3 = T < q0 ? jauneMain : T < p2 ? vers([jauneMain[0], jauneMain[1], jauneMain[2]], PLACE_LUI, lisse((T - q0) / (p2 - q0))) : PLACE_LUI;
-  const pen = 1.25 * k01(T, g0 + 0.14, v1) * (1 - k01(T, v4, v4 + 0.24)), tient = T >= g0 && T < r0;
+  const pen = -1.25 * k01(T, g0 + 0.14, v1) * (1 - k01(T, v4, v4 + 0.24)), tient = T >= g0 && T < r0;
   return { mainD: md, mainG: T < q0 ? [jauneMain[0] - 0.1, jauneMain[1] + 0.13, jauneMain[2]] : vers([jauneMain[0] - 0.1, jauneMain[1] + 0.13, jauneMain[2]], [GIRON[0] - 0.18, GIRON[1], GIRON[2]], k01(T, q0, q0 + 0.4)), bleue, jaune, th: { p: tient ? [md[0], md[1] - 0.06, md[2] + 0.04] : TH, rx: pen }, verseB: fen(T, v1 - 0.02, v1 + 0.06, v2 - 0.04, v2 + 0.05), verseJ: fen(T, v3 - 0.02, v3 + 0.06, v4 - 0.04, v4 + 0.05), fume: [k01(T, v1 + 0.1, v1 + 0.6), k01(T, v3 + 0.1, v3 + 0.6) * (1 - k01(T, k.refroidir - 0.3, k.refroidir + 0.72))], bout: TH };
 }
 function deuxTasses(d: Donnees, T: number, s: Seg): ActeurM[] {
@@ -147,7 +147,7 @@ function deuxTasses(d: Donnees, T: number, s: Seg): ActeurM[] {
 // --- L'hiver
 const HIVER_G: Partial<Style> = { tenue: "hoodie", haut: "#F2C21E", c2: "#F4ECD8", c3: "#3E7A9A", bas: "#2A4A80", court: false, pied: "#C2452F", semelle: "#8A2A22" };
 /** Le bonnet passe de sa tête à celle de maman : 0 sur la sienne, 1 sur celle de maman. */
-export const bonnetK = (d: Donnees, T: number): [number, number, number] => { const a = deb(d, "NEI-2"), k = K(d); return [k01(T, a + 0.15, a + 0.55), k01(T, a + 0.6, a + 1.25), k01(T, k.finViens - 0.25, k.finViens + 0.25)]; };
+export const bonnetK = (d: Donnees, T: number): [number, number, number] => { const a = deb(d, "NEI-2"), k = K(d); return [k01(T, a + 0.05, a + 0.68), k01(T, a + 0.7, a + 1.35), k01(T, k.finViens - 0.25, k.finViens + 0.25)]; };
 function hiver(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), parle = dit(d, T, 3, 183, 190), NEIGE = 1;
   if (s === "NEI-1") { const a = deb(d, s); return [mAssise(T, { face: F("normal", "triste", "ferme", [0, -0.05]), tete: [0.04 * Math.sin(T * 0.8), 0.04, 0], plus: (L, sq) => { surGiron(L); neigeSur(L, sq as Sq, mel(0.55, 1, borne((T - a) / 2.6))); } })]; }
@@ -155,7 +155,7 @@ function hiver(d: Donnees, T: number, s: Seg): ActeurM[] {
     const [leve, pose, lache] = bonnetK(d, T), v = k01(T, k.viens - 0.15, k.viens + 0.25);
     const maman = mAssise(T, { face: F("normal", "triste", "ferme", [0, -0.05]), tete: [0, 0.03 + 0.09 * pose * (1 - lache), 0], touche: ["garcon"], plus: (L, sq) => { surGiron(L); neigeSur(L, sq as Sq, 1, { tete: pose < 0.85 }); } }), M = maman.sq.tete, eg = ECH.garcon, p = G_BONNET;
     const w = (x: number, y: number, z: number): V3 => pt(M, [x, y, z]), tg = squelette(p, FACE_MER, debout(0), eg).tete, su = (x: number): V3 => pt(tg, [x, 0.92, 0.05]), air = (x: number): V3 => pt(tg, [x * 0.95, 1.12, 0.62]), pos = (x: number): V3 => w(x, 0.98, -0.12), repos = (x: number): V3 => pt(maman.sq.torse, [x * 0.9, 1.06, -0.14]);
-    const main = (x: number): V3 => (leve < 1 ? vers([p[0] + x * 0.9, p[1] + 1.15, p[2] - 0.12], su(x), leve) : pose < 1 ? (() => { const a = vers(su(x), air(x), Math.min(1, pose * 2)), b = vers(air(x), pos(x), Math.max(0, pose * 2 - 1)); return pose < 0.5 ? a : b; })() : vers(pos(x), repos(x), lache)), g = main(-0.42), dd = main(0.42), sur = leve < 0.98;
+    const main = (x: number): V3 => (leve < 1 ? (() => { const a = vers([p[0] + x * 0.9, p[1] + 1.15, p[2] - 0.3], su(x), leve), h = Math.sin(PI * leve); return [a[0] + 1.0 * x * h, a[1], a[2] - 0.3 * h] as V3; })() : pose < 1 ? (() => { const a = vers(su(x), air(x), Math.min(1, pose * 2)), b = vers(air(x), pos(x), Math.max(0, pose * 2 - 1)); return pose < 0.5 ? a : b; })() : vers(pos(x), repos(x), lache)), g = main(-0.42), dd = main(0.42), sur = leve < 0.98;
     const garcon = pers(T, "garcon", p, v > 0.5 ? F("normal", "inquiet", "doux", [0, 0.12]) : F("normal", "doux", "sourire", [0, 0.2]), { g, d: dd, torse: 0.05 + 0.2 * pose, tete: [0, mel(0.05, 0.3, pose), 0], ouv: dit(d, T, 3, 174, 177), touche: ["mere"], saisit: ["bonnet"], style: sur ? { ...HIVER_G, acc: ["bonnet"], c2: "#F2C21E" } : HIVER_G, plus: (L, sq) => { neigeSur(L, sq as Sq, 0.5, { tete: false, genoux: false }); if (sur) return; const mg = pt(paume(sq as Sq, "g"), [0, 0, 0]), md = pt(paume(sq as Sq, "d"), [0, 0, 0]); if (pose < 1) { const m: V3 = [(mg[0] + md[0]) / 2, (mg[1] + md[1]) / 2 - 0.86 * ECH.garcon, (mg[2] + md[2]) / 2]; bonnet(L, tr(null, m, [0, FACE_MER, 0], mel(eg, ECH.mere, pose))); } else bonnet(L, M); } });
     return [maman, garcon];
   }
@@ -194,10 +194,10 @@ const coeur = (p: V3, ry: number, e: number): { g: V3; d: V3 } => { const f: V3 
 /** Mains en porte-voix : `k` 0..1. */
 const porteVoix = (p: V3, ry: number, e: number, tete: [number, number, number?], torse: number, c: "g" | "d"): V3 => pt(squelette(p, ry, { ...debout(0), torse, tete }, e).tete, [c === "g" ? 0.34 : -0.34, 0.2, 0.6]);
 export const P0_PAS: V3 = P_HAUT;
-/** Les trois pas de papa sur la dune : chaque pas dure 0,55 s et tombe sur son mot. En descente, le pied avance d'abord à hauteur de l'autre, puis se pose plus bas. */
+/** Les trois pas de papa sur la dune : chaque pas dure 0,72 s et tombe sur son mot. En descente, le pied avance d'abord à hauteur de l'autre, puis se pose plus bas. */
 export function pas(d: Donnees, T: number): { s: number; g: V3; d: V3; hg: number; hd: number } {
-  const k = K(d), t1 = k.pas1 - 0.42, a = ES(t1, t1 + 0.55, T), b = ES(k.pas2 - 0.1, k.pas2 + 0.45, T), c = ES(k.pas3 - 0.1, k.pas3 + 0.45, T), l = 0.74, e = 0.24 * ECH.pere7, [x0, , z0] = P_HAUT;
-  const pied = (x: number, A: number, B: number, u: number): { p: V3; h: number } => { const z = z0 - mel(A, B, u), y0 = sol(x, z0 - A), y1 = sol(x, z0 - B), g = sol(x, z), y = Math.max(g, mel(y0, y1, lisse(borne((u - 0.8) / 0.2)))) + 0.12 * Math.sqrt(Math.max(0, Math.sin(PI * u))); return { p: [x, y, z], h: y - g }; };
+  const k = K(d), t1 = k.pas1 - 0.42, a = ES(t1, t1 + 0.72, T), b = ES(k.pas2 - 0.16, k.pas2 + 0.56, T), c = ES(k.pas3 - 0.16, k.pas3 + 0.56, T), l = 0.74, e = 0.24 * ECH.pere7, [x0, , z0] = P_HAUT;
+  const pied = (x: number, A: number, B: number, u: number): { p: V3; h: number } => { const z = z0 - mel(A, B, u), y0 = sol(x, z0 - A), y1 = sol(x, z0 - B), g = sol(x, z), y = Math.max(g, mel(y0, y1, lisse(borne((u - 0.7) / 0.3)))) + 0.12 * Math.sqrt(Math.max(0, Math.sin(PI * u))); return { p: [x, y, z], h: y - g }; };
   const D = c > 0 ? pied(x0 + e, l, l * 2.45, c) : pied(x0 + e, 0, l, a), G = pied(x0 - e, 0, l * 1.75, b);
   return { s: l * (0.55 * a + b * 0.9 + c * 0.95), g: G.p, d: D.p, hg: G.h, hd: D.h };
 }

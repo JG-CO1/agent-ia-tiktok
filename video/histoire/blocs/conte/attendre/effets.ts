@@ -41,8 +41,8 @@ function perche(L: ListeO, d: Donnees, T: number): void {
 
 // ------------------------------------------------------------------ La lueur au cœur
 function coeurs(L: ListeO, d: Donnees, T: number, k: number, ou: string): void {
-  if (k < 0.01) return; const R = 0.9 + 0.1 * Math.sin(T * 2.2), Q: V3[] = STATUES.filter((s) => ou !== "fete" || RESTE.includes(s.nom)).map((s) => pt(statue(STATUES.indexOf(s)).sq.torse, [0, 0.6, 0.31])), v = ou === "fete" ? undefined : unDe(d, "monsieur", T); if (v) Q.push(pt(v.sq.torse, [-0.16, 0.62, 0.33]));
-  for (const p of Q) { S(L, p, [0.2 * k, 0.2 * k, 0.1 * k], "#FFC24A", "lum", null, 1.2); pq(L, [p[0], p[1], p[2] + 0.1], [1.5 * k * R, 1.5 * k * R], texHalo(), { additif: true, opac: 0.42 * k }); }
+  if (k < 0.01) return; const R = 0.9 + 0.1 * Math.sin(T * 2.2), Q: V3[] = STATUES.filter((s) => ou !== "fete" || RESTE.includes(s.nom)).map((s) => pt(statue(STATUES.indexOf(s)).sq.torse, [0, 0.52, 0.31])), v = ou === "fete" ? undefined : unDe(d, "monsieur", T); if (v) Q.push(pt(v.sq.torse, [0.2, 0.52, 0.35]));
+  for (const p of Q) { S(L, p, [0.17 * k, 0.17 * k, 0.08 * k], "#FFD070", "lum", null, 1.3); pq(L, [p[0], p[1], p[2] + 0.1], [1.3 * k * R, 1.3 * k * R], texHalo(), { additif: true, opac: 0.85 * k }); }
 }
 /** Le panneau : il porte la règle, vibre quand on toque, pivote pour annoncer la suivante. */
 function panneau(L: ListeO, d: Donnees, T: number): void {
@@ -84,7 +84,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       if (pl === "vrai") { const h = unDe(d, "homme", T); if (h) { const S0 = surTete(h.sq as { tete: M4 }, "meche", { ry: 0.5 }), k = borne((T - e.pige1 + 0.4) / 0.4), q = pt(S0, [0, 0, 0]); if (k < 1) oiseau(L, tr(null, [q[0] + 1.6 * (1 - k), q[1] + 1.1 * (1 - k) ** 1.4, q[2] + 0.3 * (1 - k)], [-0.3 * (1 - k), -PI / 2 + 1.9 * k, 0], 0.76, "YXZ"), PIGEONS[4], { ...REPOS, paupiere: 0, aileG: 1 - 0.5 * k, aileD: 1 - 0.5 * k, bat: battement(T, 8) }); else oiseau(L, S0, PIGEONS[4], vie(T, 3, { tasse: 0.7 * k01(T, e.pige1 + 0.15, e.pige1 + 0.45), gonfle: 0.5 })); } }
       break;
     }
-    case "place": auSol(L, T, [[-1.4, 4.4, 0.7, 1], [0.6, 5.1, -0.4, 2], [1.7, 4.2, -1.0, 3], [-0.4, 6.0, 0.2, 4], [2.4, 5.8, -1.3, 0], [-2.4, 5.6, 1.1, 5]], e.envol2); break;
+    case "place": auSol(L, T, [[-1.4, 4.4, 0.7, 1], [0.6, 5.1, -0.4, 2], [1.7, 4.2, -1.0, 3], [-0.4, 6.0, 0.2, 4], [2.4, 5.8, -1.3, 0], [-2.4, 5.6, 1.1, 5]], e.envol2); auSol(L, T, [[-1.6, 7.4, 0.5, 2], [1.9, 8.0, -0.7, 4], [0.5, 8.9, 0.2, 1]]); break;
     case "dame": { for (let i = 0; i < 2; i++) { const a = T * (1.9 + i * 0.4) + i * 3, b = Math.sin(T * 26 + i), p: V3 = [-3.95 + 0.62 * Math.sin(a), 1.95 + 0.22 * Math.sin(a * 1.7) - 0.35, -0.75 + 0.2 * Math.cos(a)], M = tr(null, p, [0.5, a, 0], 1); for (const s of [-1, 1]) B(L, [s * 0.075, 0, 0], [0.14, 0.012, 0.17], i ? "#FFD23A" : "#8FD0FF", "mat", M, [0, 0, s * (0.2 + 0.9 * Math.abs(b))]); } auSol(L, T, [[-5.3, -0.2, 0.9, 2], [-3.1, 0.5, -0.8, 3]]); break; }
     case "gardien": { const g = statue(1).sq; [[g.coudeG, 0.1, 3], [g.coudeD, -0.1, 1]].forEach(([M, r, i]) => { const q = pt(M as M4, [0, -0.12, 0]); oiseau(L, tr(null, [q[0], q[1] + 0.21, q[2]], [0, -0.4 + (r as number) * 4, 0], 0.66), PIGEONS[i as number], vie(T, i as number, { tasse: 0.4 })); }); auSol(L, T, [[5.4, 2.5, 0.8, 4], [7.4, 2.3, -0.9, 0]]); break; }
     case "monsieur": case "quarante": if (pl === "monsieur") auSol(L, T, [[2.6, 1.0, 0.8, 1], [4.9, 0.7, -0.8, 5]]); break;
@@ -98,8 +98,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (ou === "nuit" && !mini) {
     if (pl === "menton") dodo(L, T, [[-2.0, 2.5, 0.7, 1], [2.05, 2.9, -0.6, 3], [-1.1, 5.4, 0.4, 5], [1.35, 6.0, -0.8, 4]]);
-    else if (pl === "quarante" || (pl === "effet" && T < e.repart)) dodo(L, T, [[4.75, 1.05, -0.5, 1], [3.6, 1.65, 0.3, 4]]);
-    else if (pl === "effet") auSol(L, T, [[4.75, 1.05, -0.5, 1], [3.6, 1.65, 0.3, 4]]);
+    else if (pl === "quarante" || (pl === "effet" && T < e.repart)) dodo(L, T, [[4.75, 1.05, -0.5, 1], [3.45, 0.3, 0.3, 4]]);
+    else if (pl === "effet") auSol(L, T, [[4.75, 1.05, -0.5, 1], [3.45, 0.3, 0.3, 4]]);
     else dodo(L, T, [[-2.0, 2.5, 0.7, 1], [1.95, 2.7, -0.6, 3]]);
   }
   if (pl === "demain") auSol(L, T, [[PAN[0] + 0.5, PAN[2] + 2.2, 0.6, 3], [PAN[0] - 0.9, PAN[2] + 2.9, 1.0, 5]]);

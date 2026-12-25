@@ -37,7 +37,7 @@ const LIEU: Record<Plan, Lieu> = {
 };
 /** Miniatures : deux scènes posées hors du film (T ≥ 200) ; 201 = Malo à moitié en bronze, 202 = Lucie et le monsieur. */
 export const MINI = 200;
-export const lieuDe = (d: Donnees, T: number): Lieu => (T >= MINI ? (T < 201.5 ? "soir" : "nuit") : LIEU[H.seg(d, T)]);
+export const lieuDe = (d: Donnees, T: number): Lieu => (T >= MINI ? (T < 201.5 ? "jour" : "nuit") : LIEU[H.seg(d, T)]);
 export const estAngle = (ou: string): boolean => ou.startsWith("angle");
 
 // ------------------------------------------------------------------ La place : où est quoi

@@ -41,10 +41,9 @@ export function sonsAttendre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pla
   musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * tait(x), { duck: 0.5 });
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => (x > avant0 && x < e.tic ? 0.15 * lire(pts, x) : lire(pts, x)), { periode: duree(n) - 0.02 });
-  boucle("place", 0.5, fenetres([[0.3, q("promis"), 0.38]], fin));
+  boucle("place", 0.5, fenetres([[0.3, q("promis"), 0.38], [q("pigeon"), q("nuit"), 0.26]], fin));
   boucle("coin", 0.5, fenetres([[q("promis"), q("pigeon"), 0.5], [q("nuit"), q("menton"), 0.46]], fin));
-  boucle("soir", 0.5, fenetres([[q("pigeon"), q("nuit"), 0.42]], fin));
-  boucle("nuit", 0.5, fenetres([[q("nuit"), q("soir"), 0.42]], fin));
+  boucle("nuit", 0.5, fenetres([[q("pigeon"), q("nuit"), 0.16], [q("nuit"), q("soir"), 0.42]], fin));
   boucle("fete", 0.5, fenetres([[q("soir"), fin + 1, 0.4]], fin));
 
   // ---------------------------------------------------------------- 0 En bronze : un « clong » par doigt, puis la cloche

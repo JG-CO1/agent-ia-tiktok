@@ -14,7 +14,11 @@ export const Y = (L: ListeO, p: V3, s: V3, c: string, k: Fam = "mat", M: M4 | nu
 
 // ------------------------------------------------------------------ LE BRONZE
 /** Bronze neuf (sur Malo) : chaud, doré ; bronze ancien (les statues) : brun, verdi. */
-export const NEUF = ["#D8963E", "#C67F30", "#E2A650", "#B87230", "#D08A3A"], VIEUX = ["#9C6A34", "#8A5A2C", "#AE7A40"], VERT = ["#5FA08A", "#74B49A", "#4E8C7A"];
+export const NEUF = ["#A9743A", "#9E6B33", "#B68246", "#95632E", "#A67038"], VIEUX = ["#946A3A", "#835B31", "#A27740"], VERT = ["#5FA08A", "#74B49A", "#4E8C7A"];
+/** Matière du bronze : satinée (la famille « metal » a un brossé qui ressemble à du bois, trop sombre la nuit). */
+const BRONZE: Fam = "tole";
+/** Une plaque sur trois est polie : elle accroche la lumière. */
+const POLI = "#E0A24E";
 type Cel = { c: V3; s: V3; th: number; g: number };
 /** Découpe un membre (centre, taille) en plaques irrégulières ; `th` = ordre d'arrivée 0..1 (de bas en haut du membre si `sens` = 1, de haut en bas si −1). */
 function plaques(c: V3, s: V3, n: V3, sens: 1 | -1, g: number): Cel[] {
@@ -41,10 +45,10 @@ export function doigts(L: ListeO, sq: Sq, cote: "g" | "d", b: number[], plie = 0
   const M = cote === "g" ? sq.coudeG : sq.coudeD, s = cote === "g" ? 1 : -1;
   for (let i = 1; i <= 4; i++) {
     const x = -s * (0.118 - (i - 1) * 0.079), l = [0.17, 0.195, 0.18, 0.145][i - 1], a = -1.25 * plie - 0.5 * lev[i], F = tr(M, [x, -0.505, 0.02], [a, 0, s * 0.05 * (i - 2.5)]), k = b[i], e = 0.066 + 0.022 * lisse(k) * (1 + 0.5 * Math.max(0, 1 - Math.abs(k - 0.5) * 2));
-    const c = k > 0.5 ? neuf(i + (s > 0 ? 9 : 0)) : peau, m: Fam = k > 0.5 ? "metal" : "peau";
+    const c = k > 0.5 ? (i % 2 ? POLI : neuf(i + (s > 0 ? 9 : 0))) : peau, m: Fam = k > 0.5 ? (i % 2 ? "metal" : BRONZE) : "peau";
     B(L, [0, -l * 0.32, 0], [e, l * 0.78, e + 0.03], c, m, F); B(L, [0, -l * 0.8, -0.012 * plie], [e * 0.94, l * 0.5, e + 0.02], c, m, F, [-0.5 * plie, 0, 0]);
   }
-  if (b[0] > 0.5) B(L, [-s * 0.13, -0.4, 0.195], [0.135, 0.155, 0.155], neuf(5 + s), "metal", M, [0.3, 0, 0]);
+  if (b[0] > 0.5) B(L, [-s * 0.13, -0.4, 0.195], [0.135, 0.155, 0.155], neuf(5 + s), BRONZE, M, [0.3, 0, 0]);
 }
 /** Le bronze sur un corps : chaque plaque pousse en 0,12 s à son instant, puis s'écaille au sien. Renvoie les instants d'envol pour les feuilles d'or. */
 export function bronzer(L: ListeO, sq: Sq, b: Temps, T: number, o: { feuilles?: boolean; parties?: readonly Partie[] } = {}): void {
@@ -55,7 +59,7 @@ export function bronzer(L: ListeO, sq: Sq, b: Temps, T: number, o: { feuilles?: 
       for (const c of CEL[p]) {
         const a = mel(m0, m1, c.th), f = mel(t0, t1, c.th), k = lisse(borne((T - a) / 0.12));
         if (k <= 0) continue;
-        if (T < f) { const gros = 1 + 0.09 * Math.exp(-Math.max(0, T - a) * 9) * k, e = 0.012 + 0.018 * alea(c.g); B(L, c.c, [c.s[0] * k * gros + e, c.s[1] * k * gros + e * 0.6, c.s[2] * k * gros + e], neuf(c.g + j * 3), "metal", M); }
+        if (T < f) { const gros = 1 + 0.09 * Math.exp(-Math.max(0, T - a) * 9) * k, e = 0.012 + 0.018 * alea(c.g); B(L, c.c, [c.s[0] * k * gros + e, c.s[1] * k * gros + e * 0.6, c.s[2] * k * gros + e], c.g % 3 === 0 ? POLI : neuf(c.g + j * 3), c.g % 3 === 0 ? "metal" : BRONZE, M); }
         else if (o.feuilles !== false) feuille(L, pt(M, c.c), T - f, c.g + j * 61, sq);
       }
     });
@@ -79,7 +83,7 @@ function patine(L: ListeO, sq: Sq, g: number): void {
 export function coule(L: ListeO, a: ActeurM, T: number, o: { patine?: boolean; clair?: number } = {}): void {
   const X = liste(), { plus, ...nu } = a; personnage(X, nu as ActeurM, T);
   const g = a.p[0] * 3.1 + a.p[2], sq = a.sq as Sq;
-  for (const k of ["b", "c", "s"] as const) X[k].forEach((q, i) => L[k].push({ ...q, c: VIEUX[Math.floor(alea(g + i * 1.3) * 3) % 3], k: "metal", nom: false }));
+  for (const k of ["b", "c", "s"] as const) X[k].forEach((q, i) => L[k].push({ ...q, c: VIEUX[Math.floor(alea(g + i * 1.3) * 3) % 3], k: BRONZE, nom: false }));
   for (const q of X.p) L.p.push({ ...q, rug: 0.42, metal: 0.35 });
   if (o.patine !== false) patine(L, sq, g);
   plus?.(L, sq, T);
@@ -88,7 +92,7 @@ export function coule(L: ListeO, a: ActeurM, T: number, o: { patine?: boolean; c
 export function enBronze(L: ListeO, a: ActeurM, T: number): void {
   const X = liste(), nu = { ...a, plus: undefined } as ActeurM; personnage(X, nu, T);
   const g = 5.3, sq = a.sq as Sq;
-  for (const k of ["b", "c", "s"] as const) { const n = X[k].length, d = L[k].length - n; for (let i = 0; i < n; i++) L[k][d + i] = { ...L[k][d + i], c: VIEUX[Math.floor(alea(g + i * 1.3) * 3) % 3], k: "metal", nom: false }; }
+  for (const k of ["b", "c", "s"] as const) { const n = X[k].length, d = L[k].length - n; for (let i = 0; i < n; i++) L[k][d + i] = { ...L[k][d + i], c: VIEUX[Math.floor(alea(g + i * 1.3) * 3) % 3], k: BRONZE, nom: false }; }
   const n = X.p.length, d = L.p.length - n; for (let i = 0; i < n; i++) L.p[d + i] = { ...L.p[d + i], rug: 0.42, metal: 0.35 };
   patine(L, sq, g);
 }
@@ -127,16 +131,16 @@ export function fontaine(L: ListeO, p: V3, k = 1): void {
 }
 /** L'eau : `f` = force du jet, `or` = part dorée, `lampe` = lumière du bassin. Gouttes en paraboles, jamais un éclair. */
 export function jets(L: ListeO, T: number, p: V3, f: number, or: number, lampe: number): void {
-  const c = or > 0.5 ? "#FFD468" : "#CFEAFF", m: Fam = or > 0.5 || lampe > 0.55 ? "lum" : "lisse", lu = or > 0.5 ? 1.15 : 0.95;
+  const c = or > 0.5 ? "#FFD468" : "#EAF7FF", m: Fam = or > 0.5 || lampe > 0.55 ? "lum" : "lisse", lu = or > 0.5 ? 1.15 : 0.95;
   const nappe = or > 0.5 ? "#FFB93E" : lampe > 0.3 ? "#8FE0F0" : "#5FA8D0", fl: Fam = lampe > 0.25 ? "lum" : "lisse", lf = or > 0.5 ? 0.95 * mel(0.4, 1, lampe) : 0.75 * lampe + 0.1;
   Y(L, [p[0], 0.845, p[2]], [4.05, 0.03, 4.05], lampe < 0.25 && or < 0.5 ? "#4E92BC" : nappe, fl, null, undefined, lf); Y(L, [p[0], 2.085, p[2]], [2.08, 0.03, 2.08], lampe < 0.25 && or < 0.5 ? "#5FA8D0" : nappe, fl, null, undefined, lf); Y(L, [p[0], 3.165, p[2]], [1.05, 0.03, 1.05], lampe < 0.25 && or < 0.5 ? "#5FA8D0" : nappe, fl, null, undefined, lf);
   if (f < 0.02) return;
   const n = 14, g = 7.5;
   for (let i = 0; i < n; i++) { // couronne de jets
     const a = (i / n) * 2 * PI, vy = 2.5 + 2.6 * f, vh = 0.75 + 0.5 * f, d = vy / g + Math.sqrt((vy / g) ** 2 + (2 * 0.9) / g);
-    for (let j = 0; j < 9; j++) { const u = (((T * 1.15 + j / 9 + i * 0.37) % 1) + 1) % 1 * d, y = 3.2 + vy * u - (g * u * u) / 2; const r = 0.42 + vh * u; if (y < 0.86) continue; const e = 0.1 + 0.07 * alea(i * 9 + j); S(L, [p[0] + Math.sin(a) * r, y, p[2] + Math.cos(a) * r], [e, e * 1.5, e], c, m, null, lu); }
+    for (let j = 0; j < 13; j++) { const u = (((T * 1.15 + j / 13 + i * 0.37) % 1) + 1) % 1 * d, y = 3.2 + vy * u - (g * u * u) / 2; const r = 0.42 + vh * u; if (y < 0.86) continue; const e = 0.055 + 0.045 * alea(i * 9 + j); S(L, [p[0] + Math.sin(a) * r, y, p[2] + Math.cos(a) * r], [e, e * 2.4, e], c, m, null, lu); }
   }
-  for (let j = 0; j < 16; j++) { const d = 2 * (3.0 + 3.4 * f) / g, u = (((T * 1.3 + j / 16) % 1) + 1) % 1 * d, y = 3.75 + (3.0 + 3.4 * f) * u - (g * u * u) / 2, a = j * 2.4; S(L, [p[0] + Math.sin(a) * 0.16 * u, y, p[2] + Math.cos(a) * 0.16 * u], [0.16, 0.26, 0.16], c, m, null, lu); }
+  for (let j = 0; j < 16; j++) { const d = 2 * (3.0 + 3.4 * f) / g, u = (((T * 1.3 + j / 16) % 1) + 1) % 1 * d, y = 3.75 + (3.0 + 3.4 * f) * u - (g * u * u) / 2, a = j * 2.4; S(L, [p[0] + Math.sin(a) * 0.16 * u, y, p[2] + Math.cos(a) * 0.16 * u], [0.1, 0.3, 0.1], c, m, null, lu); }
   for (let i = 0; i < 16; i++) { const u = ((T * 1.4 + i * 0.21) % 1 + 1) % 1, a = i * 0.8; Y(L, [p[0] + Math.sin(a) * 1.65, 0.868, p[2] + Math.cos(a) * 1.65], [0.5 * u, 0.012, 0.5 * u], "#FFFFFF", or > 0.5 ? "lum" : "lisse", null, undefined, 1.0 * (1 - u) + 0.2); }
 }
 

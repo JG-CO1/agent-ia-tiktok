@@ -46,7 +46,7 @@ function camp(soir: boolean): ListeO {
   }
   bx(L, [7.4, 3.5, -5.6], [0.2, 7.0, 0.2], "#8A5A34", "bois", undefined, null, undefined, "mât"); sp(L, [7.4, 7.08, -5.6], [0.32, 0.32, 0.32], "#FFD24A", "lisse"); bx(L, [7.95, 6.55, -5.6], [0.95, 0.56, 0.04], "#E8584A", "tissu", [0, 0.2, 0], null, undefined, false);
   guirlande(L, [-5.05, 6.6, -1.9], [7.4, 6.75, -5.6], 0.6, 15, soir ? 0 : 1);
-  pancarte(L, [-6.3, 0, 2.3], 0.42, [2.5, 1.45], texPlanche("ici", ["ICI, LES TENTES", "SE SOUVIENNENT"], 640, 372), 2.1);
+  pancarte(L, [-5.75, 0, 3.2], 0.42, [2.5, 1.45], texPlanche("ici", ["ICI, LES TENTES", "SE SOUVIENNENT"], 640, 372), 2.1);
   // ce qui traîne devant la tente
   if (!soir) { lanterne(L, [-2.75, 0, 2.5], 1, 1.25); chaussure(L, repere([2.62, 0, 0.95], 0.5, 0.92)); chaussure(L, repere([3.12, 0, 1.12], 0.2, 0.92)); herisson(L, [-2.1, 0, 4.7], 2.7, 0); glaciere(L, repere([-3.95, 0, 2.0], 0.5)); }
   else { glaciere(L, repere([-3.9, 0, 1.6], 0.5)); sacADos(L, repere([0.15, 0, 1.2], 0.1)); sacADos(L, repere([3.2, 0, 1.4], -0.5, 0.95), "#3A78B0"); for (let i = 0; i < 4; i++) L.b.push({ m: tr(null, [0.6 + 0.24 * i, 0.05, 4.1 + 0.1 * i], [0, 0.5 + 0.3 * i, 0], [0.07, 0.07, 0.5]), c: "#C8CCD4", k: "metal", nom: false }); }
@@ -78,7 +78,7 @@ function allee(): ListeO {
 /** Dedans : un long tunnel de toile, fermé de partout ; la toile de la porte est au fond (z = 0), la caméra vient de +z. */
 function dedans(): ListeO {
   const L = liste(), P = 13, c = "#E8782A", PANl = Math.hypot(TW, TF - TM), A = Math.atan2(TF - TM, TW);
-  bx(L, [0, -0.1, P / 2], [TW * 2 + 0.3, 0.2, P + 0.2], "#3A7AAE", "tissu", undefined, null, undefined, "sol"); for (let i = 0; i < 12; i++) bx(L, [0, 0.006, 0.6 + i * 1.05], [TW * 2, 0.014, 0.05], "#2E659A", "tissu", undefined, null, undefined, false);
+  bx(L, [0, -0.1, P / 2], [TW * 2 + 0.3, 0.2, P + 0.2], "#3A7AAE", "tissu", undefined, null, undefined, "sol"); for (let i = 0; i < 12; i++) for (let k = 0; k < 4; k++) bx(L, [-TW + TW * (0.25 + 0.5 * k), 0.006, 0.6 + i * 1.05], [TW / 2, 0.014, 0.05], "#2E659A", "tissu", undefined, null, undefined, false);
   for (const s of [-1, 1]) {
     bx(L, [s * (TW + 0.03), TM / 2, P / 2], [0.08, TM, P], nuance(c, 0.96), "tissu", undefined, null, undefined, "~toile"); bx(L, [(s * (TW + 0.02)) / 2, (TM + TF) / 2 + 0.03, P / 2], [PANl + 0.14, 0.08, P], c, "tissu", [0, 0, -s * A], null, undefined, false);
     for (let i = 0; i < 6; i++) { bx(L, [(s * TW) / 2, (TM + TF) / 2 - 0.03, 0.25 + i * 2.3], [PANl, 0.05, 0.12], "#FFD9A0", "tissu", [0, 0, -s * A], null, undefined, false); bx(L, [s * (TW - 0.03), TM / 2, 0.25 + i * 2.3], [0.05, TM, 0.12], "#FFD9A0", "tissu", undefined, null, undefined, false); }

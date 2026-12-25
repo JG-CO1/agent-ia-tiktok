@@ -11,7 +11,7 @@ import type { EtatConte } from "../lib";
 import { ombresDe, type OmbrePosee } from "./acteurs";
 import { DEF } from "./def";
 import { S_EAU, S_PINS } from "./effets";
-import { E, H, MINI, PORTE, TF, TM, TP, TW, k01, lieuDe, porteDe, pt, tr, trouPorte, type Donnees, type Lieu, type M4, type V3 } from "./histoire";
+import { PORTE, TF, TM, TP, TW, lieuDe, porteDe, tr, trouPorte, type Donnees, type Lieu, type M4, type V3 } from "./histoire";
 import { PINS_CAMP, toilesDe, type Toile } from "./lieux";
 import { boitesPin } from "./objets";
 import { enveloppe, projBoite, silhouette, type Contours, type P2 } from "./ombres";
@@ -60,7 +60,7 @@ function dessinePins(c: Ctx, w: number, h: number, o: OmbrePosee, T: number, cam
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.filter = "none"; c.clearRect(0, 0, w, h);
   c.fillStyle = "#000"; for (const P of m.pins) if (P.length > 2) { trace(c, P, v); c.fill(); } c.globalCompositeOperation = "destination-out"; for (const P of m.tente) { trace(c, P, v); c.fill(); }
   // la lumière de la tente se pose sur les branches (chaude, plus forte près de la toile), et l'ombre s'y découpe
-  const [lx, ly] = v(-3.0, 3.4), g = c.createRadialGradient(lx, ly, 20, lx, ly, w * 1.05); g.addColorStop(0, "rgba(255,176,84,0.66)"); g.addColorStop(0.5, "rgba(255,158,66,0.46)"); g.addColorStop(1, "rgba(255,140,60,0.10)");
+  const [lx, ly] = v(-3.0, 3.4), g = c.createRadialGradient(lx, ly, 20, lx, ly, w * 1.05); g.addColorStop(0, "rgba(255,176,84,0.44)"); g.addColorStop(0.5, "rgba(255,158,66,0.3)"); g.addColorStop(1, "rgba(255,140,60,0.05)");
   c.globalCompositeOperation = "source-in"; c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
   const m2 = feuille2(w, h); for (const P of m.pins) if (P.length > 2) { trace(m2, P, v); m2.fill(); } m2.globalCompositeOperation = "destination-out"; for (const P of m.tente) { trace(m2, P, v); m2.fill(); } m2.globalCompositeOperation = "source-in"; m2.filter = "blur(3px)"; m2.drawImage(brouillon!, 0, 0); c.globalAlpha = 0.9; c.drawImage(m2.canvas, 0, 0); c.globalAlpha = 1;
 }
@@ -97,4 +97,3 @@ const Toiles: React.FC<{ d: Donnees; T: number; ou: Lieu; cam: Cam }> = ({ d, T,
 const M = creerMonde(DEF);
 const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = (p) => { const d = p.data as Donnees, T = p.frame / 30, ou = lieuDe(d, T); return <><M.Monde {...p} /><Toiles d={d} T={T} ou={ou} cam={p.e.cam as Cam} /></>; };
 export const CAMPING = { Monde, ciel: M.ciel };
-void E; void H; void MINI; void k01; void pt;

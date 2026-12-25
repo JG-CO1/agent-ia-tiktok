@@ -2,15 +2,13 @@
  * « Les tentes se souviennent » (camping-ombres) — ce qui bouge : la toile de la porte, la lampe qui tombe, la casserole, les bols, le tabouret, les lucioles, la brume, et les
  * surfaces de l'effet (les pins, l'eau). Hors navigateur (croquis), les ombres sont posées ici en bandes plates ; en vrai, `Decor.tsx` les dessine.
  */
-import { brasVers } from "../physique/mouvement";
 import { acteurs, bolDe, casserole, instantBol, ombresDe, tabouretDe, torche, type OmbrePosee } from "./acteurs";
-import { E, H, H_TAB, MINI, PI, PORTE, TABLE, T_PRES, TF, alea, fen, hToile, k01, lisse, mel, porteDe, pt, tr, trouPorte, type Donnees, type Lieu, type M4, type V3 } from "./histoire";
-import { toilesDe, ORANGE } from "./lieux";
+import { E, H, H_TAB, MINI, PI, PORTE, TABLE, alea, hToile, k01, lisse, mel, porteDe, pt, tr, type Donnees, type Lieu, type M4, type V3 } from "./histoire";
+import { toilesDe } from "./lieux";
 import { bol, herisson, lattes, pans, tabouret } from "./objets";
 import { silhouette, type Contours, type P2 } from "./ombres";
 import { bx, liste, sp, tube, vapeur, type ListeO } from "./outils";
 import { texHalo, texHaloChaud } from "../atelier/toile";
-import { texReflet } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
 export const COUL_BOL = ["#3AA0D8", "#E8584A", "#FFD24A"];
@@ -27,8 +25,8 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 
 // ------------------------------------------------------------------ Les surfaces de l'effet
 /** Le plan (vertical) posé devant les pins de gauche, et la nappe posée sur l'eau : centre, taille ; et la place du géant dessus (abscisse, pied, échelle). */
-export const S_PINS = { z: 1.95, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.35, ech: 3.15 } as const;
-export const S_EAU = { y: -0.27, x0: -4, x1: 14.4, z0: -8.6, z1: -44, x: 5.2, ech: 3.5, etire: 3.0 } as const;
+export const S_PINS = { z: 2.8, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.35, ech: 3.15 } as const;
+export const S_EAU = { y: -0.27, x0: -4, x1: 14.4, z0: -8.6, z1: -44, x: 4.7, ech: 3.4, etire: 3.0 } as const;
 
 // ------------------------------------------------------------------ Croquis : une ombre en bandes
 const NODE = typeof (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement === "undefined";
@@ -87,8 +85,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
   }
   if (ou === "allee") { lucioles(L, T, [0, 3.4, -9], [12, 4.6, 22], 34); if (pl === "rejouent") { const u = T - e.c("rejouent"); herisson(L, [-1.15 + 0.62 * u, 0, 0.75], PI / 2, T); } reflets(L, T, 0.6, -41, -1, "#CFE0FF", 26, 5, 40, -0.28, 0.8); for (const t of toilesDe("allee")) { const c = pt(t.M, [0, 2.2, -0.5]); halo(L, c, 9.5, cam, 0.3, true, 7.5); } }
-  if (ou === "tente") { halo(L, [0, 3.4, 3.2], 3.4, cam, 0.42 + 0.03 * Math.sin(T * 2)); for (let i = 0; i < 24; i++) { const u = (alea(i * 3) + T * 0.03) % 1, s = 0.022 + 0.02 * alea(i); bx(L, [(alea(i * 5) - 0.5) * 4.6 + 0.15 * Math.sin(T + i), 0.4 + 3.6 * u, 1.2 + 4.4 * alea(i * 7)], [s, s, s], "#FFE0A0", "lum", [i, i, 0], null, 0.9 * Math.sin(PI * u), false); }
-    if (pl === "vide") for (let i = 0; i < 3; i++) { const u = (T * 0.5 + i / 3) % 1; void u; } }
+  if (ou === "tente") { halo(L, [0, 3.4, 3.2], 3.4, cam, 0.42 + 0.03 * Math.sin(T * 2)); for (let i = 0; i < 24; i++) { const u = (alea(i * 3) + T * 0.03) % 1, s = 0.022 + 0.02 * alea(i); bx(L, [(alea(i * 5) - 0.5) * 4.6 + 0.15 * Math.sin(T + i), 0.4 + 3.6 * u, 1.2 + 4.4 * alea(i * 7)], [s, s, s], "#FFE0A0", "lum", [i, i, 0], null, 0.9 * Math.sin(PI * u), false); } }
   if (ou === "rive") { const j = pl === "midi" ? k01(T, e.midi, e.midi + 2.6) : 0; brume(L, T, cam, 5.6, 6, 0.34 * (1 - 0.85 * j), -0.15); brume(L, T + 9, cam, -8.4, 6, 0.4 * (1 - 0.9 * j), 0.7); reflets(L, T, 0.4, 3.6, 1, "#D8F2FF", 26, 3.4, 7, -0.44, 0.62 + 0.2 * j); canards(L, T, e.c("ete1")); for (let i = 0; i < 5; i++) { const u = T * 0.5 + i * 1.3, x = -2.4 + ((u * 1.1) % 6), y = 5.6 + 0.4 * Math.sin(u * 2 + i) + 0.35 * i, b = Math.sin(T * 9 + i); for (const s of [-1, 1]) bx(L, [x + s * 0.13, y + 0.04 * b, -7], [0.28, 0.035, 0.1], "#FFFFFF", "mat", [0, 0, s * 0.5 * b], null, undefined, false); } if (pl === "midi") papillons(L, T);
     const ib = pl === "midi" ? 9 : pl === "matin4" ? T - e.c("matin4") : instantBol(d, T, pl), pb = bolDe(ib).p; vapeur(L, [pb[0], Math.max(TABLE.s[1], pb[1]) + 0.2, pb[2]], T, cam.pos, { n: 3, h: 0.6, r: 0.24, force: 0.2, vite: 0.6 }); }
   if (ou === "quai") { lucioles(L, T, [0, 2.6, -2.4], [11, 4, 5], 26); halo(L, [0, 2.2, -3.9], 11, cam, 0.42, true, 8.6); reflets(L, T, 0, 3.8, 1, "#FFB45A", 34, 3.8, 7.5, -0.44, 0.62); reflets(L, T + 5, 2.6, 4.0, 1, "#CFE0FF", 14, 2.4, 7, -0.438, 0.6); for (const x of [-1.6, 1.62]) halo(L, [x, 0.5, 3.0], 1.5, cam, 0.5);
@@ -108,4 +105,3 @@ function canards(L: ListeO, T: number, t0: number): void {
 }
 function papillons(L: ListeO, T: number): void { for (let i = 0; i < 3; i++) { const b = 0.9 * Math.sin(T * 14 + i * 2), p: V3 = [-2.4 + 1.6 * i + 0.4 * Math.sin(T * 1.4 + i), 2.9 + 0.3 * Math.sin(T * 2.2 + i * 2), -1.6]; for (const s of [-1, 1]) bx(L, [p[0] + s * 0.07, p[1], p[2]], [0.15, 0.02, 0.17], ["#FFD24A", "#FFFFFF", "#8AC8FF"][i], "mat", [0, 0.4, s * b], null, undefined, false); } }
 export type { OmbrePosee };
-void sp; void brasVers; void ORANGE; void T_PRES; void TF; void fen; void trouPorte; void texReflet;

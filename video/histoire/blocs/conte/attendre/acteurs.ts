@@ -12,7 +12,7 @@ const MALO: Style = { peau: PEAU_M, poil: "#F2C24E", coupe: "petard", iris: "#3F
 const LUCIE: Style = { peau: "#F6D0AA", poil: "#F6CC62", coupe: "couettes", iris: "#3F7FB8", tenue: "pyjama", haut: "#5C7FE0", bas: "#5C7FE0", pied: "#FFC926", c2: "#FFFFFF", c3: "#F0506A", semelle: "#D8901A" };
 const MONSIEUR: Style = { peau: "#EDBE96", poil: "#EDEAE4", coupe: "couronne", iris: "#4A6A8A", tenue: "costume", haut: "#6A7A4A", bas: "#5A4A3E", pied: "#4A2E20", c2: "#C8A24A", c3: "#6A4A32", acc: ["chapeau", "noeud"] };
 const HOMME: Style = { peau: "#E8B48C", poil: "#5A3A24", coupe: "meche", iris: "#3E8A5A", tenue: "veste", haut: "#2F8F7E", bas: "#4A4A5E", pied: "#6A3E22", c2: "#FFF3D8", mhaut: "tissu" };
-const PAPA: Style = { peau: "#F0C49A", poil: "#D8A640", coupe: "court", iris: "#3F7FB8", tenue: "pull", haut: "#D86A3A", bas: "#4A4A5E", pied: "#5A3A2A", c2: "#FFE9C4" };
+const PAPA: Style = { peau: "#F0C49A", poil: "#D8A640", coupe: "court", iris: "#3F7FB8", tenue: "pull", haut: "#7FA08A", bas: "#4A4A5E", pied: "#5A3A2A", c2: "#FFE9C4" };
 type O = Partial<ActeurM> & { rx?: number; plieD?: number; plieG?: number; lev?: number[]; sansFeuilles?: boolean };
 const kDoigt = (b: Temps, T: number, c: "D" | "G"): number[] => (c === "D" ? b.dD : b.dG).map((a, i) => k01(T, a, a + 0.09) * (1 - k01(T, (c === "D" ? b.fD : b.fG)[i], (c === "D" ? b.fD : b.fG)[i] + 0.05)));
 function malo(d: Donnees, T: number, p: V3, ry: number, pose: Pose, face: Face, o: O = {}): ActeurM {
@@ -22,7 +22,7 @@ function malo(d: Donnees, T: number, p: V3, ry: number, pose: Pose, face: Face, 
 const lucie = (p: V3, ry: number, pose: Pose, face: Face, o: O = {}): ActeurM => { const { plus, plieD: _a, plieG: _b, lev: _c, sansFeuilles: _d, ...r } = o; return acteur("lucie", p, ry, EL, pose, LUCIE, { ...face, traits: [...(face.traits ?? []), "joues"] }, { ...r, plus: (L, sq, T) => { signesLucie(L, sq); plus?.(L, sq, T); } }); };
 /** Le monsieur : de bronze (`br`) ou de chair. `lu` = lueur au cœur. */
 const monsieur = (p: V3, ry: number, pose: Pose, face: Face, br: boolean, o: O = {}): ActeurM => {
-  const { plus, plieD: _a, plieG: _b, lev: _c, sansFeuilles: _d, ...r } = o, st: Style = br ? { ...MONSIEUR, peau: "#B07A40", poil: "#7A5226", iris: "#3A2412" } : MONSIEUR;
+  const { plus, plieD: _a, plieG: _b, lev: _c, sansFeuilles: _d, ...r } = o, st: Style = br ? { ...MONSIEUR, peau: "#AC7E48", poil: "#725430", iris: "#3A2412" } : MONSIEUR;
   const a: ActeurM = acteur("monsieur", p, ry, EV, pose, st, { ...face, traits: ["moustache"] }, { ...r }); a.plus = (L, sq, T) => { if (br) enBronze(L, { ...a, plus: undefined }, T); plus?.(L, sq, T); }; return a;
 };
 const deb = (p: V3, ry: number, ech: number, T: number, g = 0, o: Partial<Pose> = {}): Pose => plante(p, ry, ech, respire({ ...debout(T, g), ...o }, T, g));
@@ -104,8 +104,8 @@ const yx = (T: number, pts: Array<[number, number, number]>): [number, number] =
 const gate = (d: Donnees, T: number, moitie: -1 | 0 | 1): O["plus"] => (L, sq) => gateau(L, tr(paume(sq as never, moitie > 0 ? "d" : "g", [0, 0.0, 0.18]), [0, 0, 0], [1.1, 0, 0]), moitie, moitie === 0);
 
 function pose200(d: Donnees, T: number): ActeurM[] {
-  if (T < 201.5) { const m = poseMalo(d, T, { tete: [0.06, -0.02, -0.05], g: [0.3, 0.86, 1.15], d: [-0.3, 0.86, 1.15] }); return [malo(d, T, m.p, 0, m.pose, F("grand", "inquiet", "pince", [0.6, -0.2]), { ...ASSIS, sansFeuilles: true })]; }
-  const l = poseLucie(0.2, { pl: surBV(-0.62, -0.08), ry: BV.ry + 0.12, tete: [0.42, -0.2, -0.1], torse: -0.02 });
+  if (T < 201.5) { const m = poseMalo(d, T, { tete: [0.06, -0.02, -0.05], g: [0.6, 1.46, 1.14], d: [-0.6, 1.46, 1.14] }); return [malo(d, T, m.p, 0, m.pose, F("grand", "inquiet", "pince", [0.6, -0.2]), { ...ASSIS, sansFeuilles: true })]; }
+  const l = poseLucie(0.2, { pl: surBV(-0.46, -0.04), ry: BV.ry + 0.12, tete: [0.42, -0.2, -0.1], torse: -0.02 });
   return [vieux(0, true, F("grand", "haut", "doux", [-1, 0.2]), { x: 0.72, tete: [-0.12, 0.08, 0.06], s: 0.4, vif: 1 }), lucie(l.p, l.ry, l.pose, F("grand", "haut", "rire", [0.6, -0.2]), { ...ASSIS, ouv: 1 })];
 }
 /** Lucie arrive, saute sur le banc, et pousse. */
@@ -124,7 +124,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       const lourd = k01(T, e.yeux, e.q("signe", 1)), w = 0.13 * Math.sin(T * 13) * (1 - 0.8 * lourd), voit = k01(T, e.yeux, e.yeux + 0.25), f = k01(T, e.frappe - 0.28, e.frappe - 0.02), reb = T > e.frappe ? 0.16 * Math.exp(-(T - e.frappe) * 5) * Math.abs(Math.sin((T - e.frappe) * 13)) : 0, tr1 = T > e.frappe ? 0.03 * Math.exp(-(T - e.frappe) * 4) * Math.sin(T * 55) : 0;
       const haut: V3 = [-0.86 + w, 1.86 - 0.05 * lourd, 1.1], bas: V3 = [-1.0, HB + 0.2 + reb, 0.98], arm = T > e.c("cloche") ? Math.sin(PI * k01(T, e.c("cloche") - 0.02, e.frappe - 0.02)) * 0.12 : 0;
       const m = poseMalo(d, T, { d: [mel(haut[0], bas[0], f), mel(haut[1] + arm, bas[1], f), mel(haut[2], bas[2], f)], torse: 0.14 * f - 0.05 * lourd * (1 - f), roulis: 0.1 * f + tr1, tete: [mel(mel(0.34, -0.5, voit), -0.42, f), mel(mel(-0.04, -0.14, voit), 0.26, f), 0.06 * lourd] });
-      return [malo(d, T, m.p, 0, m.pose, pl === "cloche" && T > e.frappe ? F("grand", "haut", "force", [-0.4, 0.4]) : voit > 0.4 ? F("grand", "haut", "o", [-0.6, -0.2]) : F("normal", "haut", "rire", [0.6, 0]), { ...ASSIS, plieD: 0.05, ouv: pl === "cloche" ? 0 : 1 }), V(), ...deux(d, T, "b").slice(0, 0)];
+      return [malo(d, T, m.p, 0, m.pose, pl === "cloche" && T > e.frappe ? F("grand", "haut", "force", [-0.4, 0.4]) : voit > 0.4 ? F("grand", "haut", "o", [-0.6, -0.2]) : F("normal", "haut", "rire", [0.6, 0]), { ...ASSIS, plieD: 0.05, ouv: pl === "cloche" ? 0 : voit > 0.4 ? 1 : undefined }), V(), ...deux(d, T, "b").slice(0, 0)];
     }
     case "doigts": {
       const k = k01(T, e.c("doigts"), e.c("doigts") + 0.35), re = k01(T, t(d, 0, 7), t(d, 0, 7) + 0.3), s = Math.sin(T * 17) * 0.02 * (1 - re), m = poseMalo(d, T, { d: [mel(-0.95, -0.66, k) + s, mel(0.95, 1.5, k), 1.24], torse: 0.05, tete: [mel(-0.4, 0.0, re), mel(0.02, -0.02, re), -0.05] });
@@ -133,7 +133,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     // ---- 1. LA RÈGLE
     case "panneau": case "interdit": {
       const p: V3 = [PAN[0] + 1.62, 0, PAN[2] + 0.28], a = k01(T, t(d, 1, 1), t(d, 1, 3)), toc = (x: number) => fen(T, x - 0.16, x, x + 0.03, x + 0.2), tk = pl === "interdit" ? Math.max(toc(e.toque), toc(e.toque2)) : 0, b = deb(p, -0.18, EM, T, 0, { tete: [mel(0.12, pl === "interdit" ? 0.05 : -0.15, a), 0, 0.05 * Math.sin(T * 1.7)], bg: [0.1, 0.1, -0.35] });
-      const cible: V3 = [mel(PAN[0] + 1.0, PAN[0] + 0.74, tk), 1.5, PAN[2] + mel(0.42, 0.2, tk)];
+      const cible: V3 = [mel(PAN[0] + 1.16, PAN[0] + 0.92, tk), 1.62, PAN[2] + mel(0.42, 0.2, tk)];
       return [malo(d, T, p, -0.18, saisir(p, -0.18, EM, b, { d: cible }, Math.max(a, pl === "interdit" ? 1 : 0)), F("normal", "haut", "doux"), { ...LV(d, T, "malo"), plieD: tk > 0.05 ? 0.9 : 0.2, etat: { saisit: ["panneau"], touche: ["panneau"] } }), ...(pl === "panneau" ? deux(d, T, "b") : [])];
     }
     case "statue": case "vrai": {
@@ -141,7 +141,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       const pose = saisir(SEUL, 0.1, 1, b, { g: [SEUL[0] + 0.3, 1.5, SEUL[2] + 0.66], d: [SEUL[0] - 0.5, 1.25, SEUL[2] + 0.55] });
       const vers = yx(T, [[e.c("vrai"), 0, 0], [e.pige1 + 0.02, 0.2, -1], [e.pige1 + 0.5, 0, 0]]);
       const bt: Temps = { monte: { mainD: [e.homme0 + 0.6, e.homme0 + 0.9], mainG: [e.homme0 + 0.6, e.homme0 + 0.9], avantD: [e.homme0 + 0.75, e.homme0 + 1.1], avantG: [e.homme0 + 0.75, e.homme0 + 1.1], hautD: [e.homme0 + 0.9, e.homme0 + 1.3], hautG: [e.homme0 + 0.9, e.homme0 + 1.3], pied: [e.homme0, e.homme0 + 0.2], tibia: [e.homme0 + 0.12, e.homme0 + 0.45], cuisse: [e.homme0 + 0.35, e.homme0 + 0.75], torse: [e.homme0 + 0.6, e.homme1 - 0.15], menton: [e.homme1 - 0.25, e.homme1] }, tombe: bronze(d, 0).tombe, dD: [], dG: [], fD: [], fG: [] };
-      const st: Style = fige ? { ...HOMME, peau: "#C98A48", poil: "#8A5426", iris: "#3A2412" } : HOMME;
+      const st: Style = fige ? { ...HOMME, peau: "#BA884A", poil: "#86602E", iris: "#3A2412" } : HOMME;
       const a: ActeurM = acteur("homme", SEUL, 0.1, 1, pose, st, fige ? F("grand", "haut", "pince", vers) : re > 0.5 ? F("grand", "haut", "o", [0, 0.4]) : F("bas", "haut", "doux"), { etat: { fond: true } });
       a.plus = (L, sq, Q) => { if (fige) enBronze(L, { ...a, plus: undefined }, Q); else bronzer(L, sq, bt, T); bouquet(L, tr(paume(sq as never, "d", [0.02, 0.05, 0.14]), [0, 0, 0], [1.35, 0, -0.1]), 7, 1.3); };
       return [a];
@@ -176,8 +176,8 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     case "bottes": case "petite": case "pyjama": case "onattend": case "assise": case "quandmeme": case "doigt": return banquette(d, T, pl);
     // ---- 11. LE MONSIEUR SOUS L'HORLOGE
     case "regarde": {
-      const k = k01(T, e.voit, e.voit + 0.4), k2 = k01(T, e.voit + 0.35, e.voit + 0.75), cib: V3 = [HORL[0], 1.9, BV.p[2]], l = poseLucie(T, { torse: 0.05, tete: regardeK([XL, 0, ZA], EL, cib, k), g: [XL + 0.2, 0.86, 1.12] }), m = poseMalo(d, T, { x: XM1, tete: regardeK([XM1, 0, ZA], EM, cib, k2), d: [XM1 - 0.12, 0.95, 1.14] });
-      return [lucie(l.p, l.ry, l.pose, F(k > 0.5 ? "grand" : "normal", "haut", k > 0.5 ? "o" : "sourire", [0.6 * k, 0]), { ...ASSIS, plus: gate(d, T, -1) }), malo(d, T, m.p, 0, m.pose, F("normal", "haut", "sourire", [0.4 * k2, 0]), { ...ASSIS, plieD: 0.6, plus: gate(d, T, 1) }), V()];
+      const k = k01(T, e.voit, e.voit + 0.4), k2 = k01(T, e.voit + 0.35, e.voit + 0.75), cib: V3 = [HORL[0], 1.9, BV.p[2]], l = poseLucie(T, { torse: 0.05, tete: regardeK([XL, 0, ZA], EL, cib, 0.55 * k), g: [XL + 0.2, 0.86, 1.12] }), m = poseMalo(d, T, { x: XM1, tete: regardeK([XM1, 0, ZA], EM, cib, 0.5 * k2), d: [XM1 - 0.12, 0.95, 1.14] });
+      return [lucie(l.p, l.ry, l.pose, F(k > 0.5 ? "grand" : "normal", "haut", k > 0.5 ? "o" : "sourire", [0.6 * k, 0]), { ...ASSIS, plus: gate(d, T, -1) }), malo(d, T, m.p, 0, m.pose, F("normal", "haut", "sourire", [0.6 * k2, 0]), { ...ASSIS, plieD: 0.6, plus: gate(d, T, 1) }), V()];
     }
     case "quarante": case "effet": {
       const av = T < e.monte, x0 = XLV, x1 = -0.6, ps = k01(T, e.colleV - 0.02, e.colleV + 0.16), xl = mel(x0, x1, ps), xv = mel(XV, XVP, ps), tic = k01(T, e.tic, e.tic + 0.1), o1 = k01(T, e.oeil, e.oeil + 0.3);
@@ -259,7 +259,7 @@ const objetsLucie = (on: number, g: boolean): O["plus"] => (L, sq) => { lampe(L,
 export function balle(d: Donnees, T: number): { p: V3; r: V3 } {
   if (T >= MINI) return T < 201.5 ? { p: [0.98, HB + 0.29, 0.9], r: [0, -0.3, 0] } : { p: [0, -50, 0], r: [0, 0, 0] };
   const e = E(d), pl = H.seg(d, T), sol: V3 = [0.62, 0.29, 1.52], assise: V3 = [1.02, HB + 0.29, 0.86];
-  if (pl === "moi") { const per = 0.52, u = (T - e.c("moi")) / per + 0.3, n = Math.floor(u), k = u - n, s = n % 2 ? 1 : -1; return { p: [s * mel(-0.3, 0.3, k), 1.0 + 0.6 * k * (1 - k), 1.26], r: [-0.2, 0.2, -s * (k + (n % 2 ? 0 : 0)) * 3.1] }; }
+  if (pl === "moi") { const per = 0.52, u = (T - e.c("moi")) / per + 0.3, n = Math.floor(u), k = u - n, s = n % 2 ? 1 : -1; return { p: [s * mel(-0.3, 0.3, k), 0.99 + 0.5 * k * (1 - k), 1.26], r: [-0.2, 0.2, -s * (k + (n % 2 ? 0 : 0)) * 3.1] }; }
   if (pl === "ami") { const k = k01(T, e.tend - 0.1, e.tend + 0.25); return { p: [0.02, mel(1.0, 1.02, k), mel(1.24, 1.42, k)], r: [-0.12, 0.35 * Math.sin((T - e.tend) * 3.2) * (1 - k01(T, e.tend + 0.3, e.tend + 0.7)), 0] }; }
   if (pl === "quatre") return { p: [0, 0.98, 1.16], r: [-0.3, 0.1, 0] };
   if (T < e.c("moi")) return { p: sol, r: [-0.4, 0.3, 0] };

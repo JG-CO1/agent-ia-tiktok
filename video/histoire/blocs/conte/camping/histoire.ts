@@ -65,7 +65,7 @@ const calcul = (d: Donnees) => {
   const ouvre = c("ouvre") - 0.28;
   return {
     c, fc, fin: d.fin,
-    /** 0 : l'ombre se dresse, Alma sursaute et lâche sa lampe */ dresse: -0.32, lache: 0.16, sol: 0.52,
+    /** 0 : l'ombre se dresse, Alma sursaute et lâche sa lampe */ dresse: -0.55, lache: 0.16, sol: 0.52,
     ouvre, zip: ouvre + 0.42, zipFin: c("ouvre") + 0.72, ecarte: c("ouvre") + 0.7, regarde: c("vide") + 0.3,
     /** 1 : les cartes, la tricheuse */ carte: t(d, 2, 12), cache: t(d, 2, 16) - 0.1, triche: t(d, 2, 18) + 0.02, vus: t(d, 2, 19) - 0.12,
     /** trois étés */ lunVrai: Math.min(fc("ete3") - 1.12, t(d, 3, 21) + 0.12), hoche3: t(d, 3, 19) + 0.05, merci: t(d, 3, 20),

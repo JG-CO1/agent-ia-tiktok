@@ -2,7 +2,7 @@
  * Bruitages du Short « Règle n°34 » (regle-attendre, monde attendre) : 100 % synthétisés (déterministes, aucun échantillon externe, AUCUN mot, aucune mélodie existante).
  *   le bronze : clong-0..5 (image 0, un par doigt), choc (la main sur le banc : cloche), plaque-1..4, monte, raclement, pousse, fele, feuilles, doigt ; les pigeons : envol, aile, roucoule, rale ;
  *   la place : pas-1/2, botte-1/2, saut, toc, panneau, clochette, rebond-1/2, roule, leve, pose, eteint, serviette, casse, tissu, lampe ; l'effet : tic, grince, rouage, heure-1..3, jaillit, plein, montee, lueur ; le soir : chaise, journal, verse, vis, bouton, question.
- *   Boucles (8 s) : place, coin, soir, nuit, fete.
+ *   Boucles (8 s) : place, coin, nuit, fete.
  * Générés par `npx tsx scripts/gen-sfx-attendre.ts` dans video/public/sfx/attendre/ (crête ≈ −3 dBFS).
  */
 import { SR, TAU, buf, expo, att, rng, ajouter, fondu, bande, bruit, reverbe, ecrireSfx, vent, murmure, cloche, PARTIELS_CHAUDE, PARTIELS_BRONZE, mf, riser, nappe, pizz, type Partiel } from "./synth-numbers";
@@ -83,13 +83,12 @@ function oiseaux(out: Float32Array, g: number, n: number, v: number) { const r =
 function grillons(out: Float32Array, g: number, v: number) { const r = rng(g); for (let k = 0; k < 15; k++) { const a = (8 * k) / 15 + 0.12 * r(), f = 4300 + 250 * r(); for (let j = 0; j < 4; j++) dansBoucle(out, osc(0.028, () => f, (t) => cloc(t, 0.028) * v), a + j * 0.045); } }
 function placeB() { const v = vent(8, 474700, 480), m = murmure(8, 474701, 10), out = new Float32Array(v.length); for (let i = 0; i < out.length; i++) out[i] = v[i] * 0.22 + (m[i] ?? 0) * 0.2; eauB(out, 474702, 0.32); oiseaux(out, 474703, 7, 0.1); return out; }
 function coinB() { const v = vent(8, 474720, 620), out = new Float32Array(v.length), r = rng(474721); for (let i = 0; i < out.length; i++) { const t = i / SR; out[i] = v[i] * (0.44 + 0.14 * Math.sin((TAU * t) / 8)); } for (let k = 0; k < 7; k++) dansBoucle(out, bande(0.09, 474722 + k, () => 2600, 1, (t) => cloc(t, 0.09) * 0.22), 7.8 * r()); return out; }
-function soirB() { const v = vent(8, 474740, 420), out = new Float32Array(v.length); for (let i = 0; i < out.length; i++) out[i] = v[i] * 0.3; eauB(out, 474741, 0.26); grillons(out, 474742, 0.05); return out; }
 function nuitB() { const v = vent(8, 474760, 300), out = new Float32Array(v.length); for (let i = 0; i < out.length; i++) out[i] = v[i] * 0.34; grillons(out, 474761, 0.12); return out; }
 function feteB() { const v = vent(8, 474780, 320), m = murmure(8, 474781, 26), out = new Float32Array(v.length), r = rng(474782); for (let i = 0; i < out.length; i++) out[i] = v[i] * 0.12 + (m[i] ?? 0) * 0.46; eauB(out, 474783, 0.24); for (let k = 0; k < 12; k++) dansBoucle(out, cloche(1400 + 900 * r(), 0.2, METAL, 0.03, { frappe: 0.4 }), 7.9 * r(), 0.08); return out; }
 
 export function genererAttendre(dir: string): void {
   const w = (n: string, b: Float32Array) => ecrireSfx(dir, n, b, 0.7); // crête ≈ −3 dBFS
-  w("place", placeB()); w("coin", coinB()); w("soir", soirB()); w("nuit", nuitB()); w("fete", feteB());
+  w("place", placeB()); w("coin", coinB()); w("nuit", nuitB()); w("fete", feteB());
   [52, 57, 60, 64, 67, 72].forEach((m, k) => w(`clong-${k}`, clong(m, 474800 + k, k ? 0 : 0.6))); w("choc", choc()); for (let n = 0; n < 4; n++) w(`plaque-${n + 1}`, plaque(n)); w("monte", monte()); w("raclement", raclement()); w("pousse", pousse()); w("doigt", doigt()); w("fele", fele()); w("feuilles", feuillesB());
   w("envol", envolB()); w("aile", aile()); w("roucoule", roucoule()); w("rale", rale());
   w("pas-1", pas(150, 474330)); w("pas-2", pas(172, 474332)); w("botte-1", botte(0)); w("botte-2", botte(1)); w("saut", saut()); w("toc", toc()); w("panneau", panneauB()); w("clochette", clochette()); w("rebond-1", rebond(0)); w("rebond-2", rebond(1)); w("roule", roule()); w("leve", leve()); w("pose", poseB()); w("eteint", eteint()); w("tissu", tissu()); w("serviette", serviette()); w("casse", casse()); w("lampe", lampe());

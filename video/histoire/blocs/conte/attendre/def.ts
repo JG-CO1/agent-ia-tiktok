@@ -11,15 +11,15 @@ type Lampe = NonNullable<Eclairage["lampes"]>[number];
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const { jour, soir, nuit } = ECLAIRAGES, pl = T >= MINI ? "mini" : H.seg(d, T);
   if (ou === "jour" || ou === "angleJ") return { ...jour, ciel: { ...jour.ciel, zen: "#3E86DC", mil: "#A8D4F0", hor: "#FFE2A8", nuages: 0.45, sol: [-0.6, 0.5, 0.5], solC: "#FFE2A0" }, envI: 0.52, hemi: ["#E4EEFF", "#E0B888", 0.86], soleil: { dir: ou === "angleJ" ? [-0.55, 0.6, 0.62] : [-0.62, 0.62, 0.62], c: "#FFDFA4", i: 2.35, ombre: 0.62, zone: pl === "place" ? 20 : 13 }, appoint: ["#FFF0DC", 0.17], lampes: [] };
-  if (ou === "soir" || ou === "angleS") return { ...soir, ciel: { ...soir.ciel, zen: "#5A4FA8", mil: "#F0886A", hor: "#FFC46A", sol: [-0.7, 0.16, -0.6] }, envI: 0.5, hemi: ["#F6BCA8", "#8A5A66", 0.78], soleil: { dir: ou === "angleS" ? [-0.7, 0.42, 0.55] : [-0.75, 0.42, 0.62], c: "#FFA05E", i: 2.35, ombre: 0.62, zone: 13 }, appoint: ["#FFDCC4", 0.24], lampes: ou === "soir" ? [{ p: [-1.9, 4.8, 0.4], c: "#FFD08A", i: 5, dd: 8 }] : [] };
+  if (ou === "soir" || ou === "angleS") return { ...soir, ciel: { ...soir.ciel, zen: "#5A4FA8", mil: "#F0886A", hor: "#FFC46A", sol: [-0.7, 0.16, -0.6] }, envI: 0.5, hemi: ["#F6D6CC", "#9A7E8A", 0.92], soleil: { dir: ou === "angleS" ? [-0.7, 0.42, 0.55] : [-0.75, 0.42, 0.62], c: "#FFBE86", i: 2.05, ombre: 0.6, zone: 13 }, appoint: ["#FFE8DA", 0.24], lampes: ou === "soir" ? [{ p: [-1.9, 4.8, 0.4], c: "#FFD08A", i: 5, dd: 8 }] : [] };
   if (ou === "angleN") return { ...nuit, envI: 0.34, hemi: ["#6E82CC", "#3A3658", 0.62], soleil: { dir: [-0.5, 0.75, 0.55], c: "#9FB4FF", i: 0.95, ombre: 0.55 }, appoint: ["#C4D0FF", 0.18], lampes: [{ p: [2.6, 4.4, -1.4], c: "#FFCB7A", i: 26, dd: 11 }, { p: [1.0, 3.2, -9], c: "#FFCB7A", i: 10, dd: 9 }] };
   if (ou === "nuit") {
     const w = eau(d, T), k = lueur(d, T), l = unDe(d, "lucie", T), v = pl === "quarante" || pl === "effet" || pl === "mini", L: Lampe[] = [
-      { p: v ? [2.6, 3.4, 2.6] : [-1.6, 4.2, 3.4], c: "#FFD9A0", i: v ? mel(11, 15, k) : 15, dd: 11 }, { p: [-1.9, 4.9, 0.2], c: "#FFCB7A", i: 9, dd: 9 }, { p: [PERE[0], PERE[1] + 1.6, PERE[2] + 0.9], c: "#FFC070", i: 12, dd: 9 },
+      { p: v ? [2.6, 3.4, 2.6] : [-1.6, 4.2, 3.4], c: "#FFD9A0", i: v ? mel(11, 15, k) : 15, dd: 11 }, { p: [-1.9, 4.9, 0.2], c: "#FFCB7A", i: 9, dd: 9 }, { p: [PERE[0], PERE[1] + 1.6, PERE[2] + 0.9], c: "#FFC070", i: 6, dd: 9 },
       { p: [FONT[0] + 0.4, 2.6, FONT[2] + 2.6], c: w.or > 0.5 ? "#FFC24A" : "#7FD8F0", i: w.or > 0.5 ? 34 * w.lampe : 9 * w.lampe, dd: w.or > 0.5 ? 15 : 9 },
     ];
     if (l && pl !== "quarante") L.push({ p: [l.p[0] - 0.35, 1.3, l.p[2] + 1.5] as V3, c: "#FFF0C4", i: 3.0, dd: 4.5 });
-    if (k > 0.01) L.push({ p: [5.2, 3.0, 1.2], c: "#FFC24A", i: 14 * k, dd: 12 });
+    if (k > 0.01) L.push({ p: [5.2, 3.0, 1.2], c: "#FFC24A", i: 20 * k, dd: 13 });
     return { ...nuit, ciel: { ...nuit.ciel, zen: "#0E1640", mil: "#24357A", hor: "#4E62A8" }, envI: mel(0.36, 0.46, k), hemi: ["#7E92DC", "#4A4468", mel(0.7, 0.8, k)], soleil: { dir: [-0.45, 0.8, 0.6], c: "#A8BCFF", i: 1.05, ombre: 0.55, zone: 13 }, appoint: ["#DDE2FF", 0.2], lampes: L };
   }
   const a = pl === "assoit" || pl === "trois", b = pl === "demain";

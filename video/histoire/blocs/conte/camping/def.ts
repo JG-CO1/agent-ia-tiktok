@@ -13,7 +13,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const pl = T >= MINI ? "mini" : H.seg(d, T), e = E(d), n = ECLAIRAGES.nuit;
   if (ou === "camp") {
     const k = pl === "effet" ? k01(T, e.deborde - 0.25, e.deborde + 1.0) : 0, L: Lampe[] = [{ p: [-0.4, 2.7, 1.7], c: OR, i: mel(13, 26, k), dd: 12 }, { p: [-2.7, 0.9, 3.2], c: MIEL, i: 5, dd: 6 }, { p: [3.4, 3.4, 5.6], c: MIEL, i: pl === "enleve" ? 9 : 11, dd: 9 }];
-    if (k > 0) L.push({ p: [-5.6, 5.2, 4.8], c: OR, i: 95 * k, dd: 19 }, { p: [6.0, 3.6, -10.5], c: OR, i: 70 * k, dd: 22 }, { p: [-9.0, 8.0, 4.6], c: OR, i: 60 * k, dd: 17 });
+    if (pl === "effet") L.push({ p: [-5.6, 5.2, 4.8], c: OR, i: 95 * k, dd: 19 }, { p: [6.0, 3.6, -10.5], c: OR, i: 70 * k, dd: 22 }, { p: [-9.0, 8.0, 4.6], c: OR, i: 60 * k, dd: 17 });
     else { L.push({ p: [-4.2, 4.4, 2.2], c: "#5F86E8", i: 16, dd: 11 }); if (pl === "dresse" || pl === "ouvre") { const t = lampeTombee(d, Math.max(T, e.lache)).p; L.push({ p: [t[0], t[1] + 0.55, t[2] + 0.5], c: "#FFE6B0", i: 3.2, dd: 5 }); } if (pl === "ouvre") L.push({ p: [1.2, 1.5, -1.0], c: "#FFD08A", i: 8 * k01(T, e.ecarte, e.ecarte + 0.4), dd: 6 }); }
     return { ...n, ciel: NUIT, envI: 0.32, hemi: ["#87A4F6", "#4A4E7E", 0.86], soleil: { dir: [-0.5, 0.8, 0.72], c: LUNE, i: 1.05, ombre: 0.5, zone: pl === "loin" || pl === "effet" ? 18 : 11 }, appoint: ["#FFE0BC", 0.2], lampes: L };
   }
