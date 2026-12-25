@@ -114,7 +114,7 @@ export const OEIL_G: V3 = [-19.99, 1.505, 8.27];
 const PEINTRE: V3 = [-19.62, 0.05 * 8.97, 8.97], ACCROUPI: V3 = [-18.75, 0.05 * 10.3, 10.3];
 export const FLOTTE_DIM = (d: Donnees, T: number): M4 => barqueA(d, T, "DIM-2")!.M;
 /** Le rang des marins, sur la grève : celui du milieu essaie de se retourner. */
-export const RANG = [0, 1, 2, 3, 4].map((i): V3 => [-22.2 + 1.84 * i, 0.05 * 3.4, 3.4]);
+export const RANG = [0, 1, 2, 3, 4].map((i): V3 => [-22.2 + 1.84 * i - (i === 1 ? 0.1 : i === 0 ? 0.16 : 0), 0.05 * 3.4, 3.4]);
 
 function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), a0 = deb(d, s), u = T - a0, B = barqueA(d, T, s)!, ep = ECH.pere, cou = (v = 0.4) => (L: ListeO, sq: Parameters<NonNullable<ActeurM["plus"]>>[1]) => echarpeCou(L, sq, T, v);

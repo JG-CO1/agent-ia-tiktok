@@ -182,10 +182,11 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     case "quarante": case "effet": {
       const av = T < e.monte, x0 = XLV, x1 = -0.6, ps = k01(T, e.colleV - 0.02, e.colleV + 0.16), xl = mel(x0, x1, ps), xv = mel(XV, XVP, ps), tic = k01(T, e.tic, e.tic + 0.1), o1 = k01(T, e.oeil, e.oeil + 0.3);
       const v = vieux(T, true, o1 > 0.02 ? F("grand", "haut", o1 > 0.6 && T > e.repart ? "sourire" : "doux", [mel(0.2, -1, o1), mel(0.2, 0.2, o1)]) : F("normal", "doux", "doux", [0.2, 0.2]), { x: xv, roulis: -0.07 * fen(T, e.colleV, e.colleV + 0.1, e.colleV + 0.16, e.colleV + 0.5), s: 0.9 + 0.105 * Math.max(0, Math.floor((T - e.tic) / 0.5) + 1) * (T > e.tic ? 1 : 0), vif: tic, tete: [mel(0.05, -0.12, o1), 0.1, 0] });
-      if (T < J_LUCIE2(d).t0) return [v];
+      const am = k01(T, e.jaillit, e.jaillit + 0.3), mm = poseMalo(d, T, { x: XM1, tete: regardeK([XM1, 0, ZA], EM, [HORL[0], 2.2, BV.p[2]], 1), d: [XM1 - 0.12, 0.95, 1.14] }), ma = malo(d, T, mm.p, 0, mm.pose, F("grand", "haut", am > 0.5 ? "rire" : "sourire", [0.4, -0.2 * am]), { ...ASSIS, plieD: 0.6, plus: gate(d, T, 1) });
+      if (T < J_LUCIE2(d).t0) return [v, ma];
       const lv = k01(T, e.assis + 0.3, e.assis + 0.6), L0 = poseLucie(T, { pl: surBV(xl, -0.08), ry: BV.ry, bal: k01(T, e.colleV + 0.3, e.colleV + 0.6), roulis: -0.22 * fen(T, e.colleV - 0.16, e.colleV + 0.04, e.colleV + 0.12, e.colleV + 0.4), tete: [mel(0.3, 0.62, lv) * (1 - 0.6 * k01(T, e.jaillit + 0.1, e.jaillit + 0.5)), mel(0, -0.3, lv), -0.05] });
       let q = L0; if (av) { const m = suit(J_LUCIE2(d), T, EL, undefined, { amp: 1.1 }); q = { p: m.p, ry: m.ry, pose: m.pose }; } else if (T < e.monte + 0.36) { const m = suit(J_LUCIE2(d), e.monte, EL); q = saute(T, (T - e.monte) / 0.36, m.p, m.ry, L0); }
-      return [v, lucie(q.p, q.ry, q.pose, T > e.oeil + 0.1 ? F("grand", "haut", "rire", [0.6, -0.2]) : F("normal", "haut", "sourire", [0.6, -0.2]), { ...ASSIS, posture: av ? undefined : "assis", etat: { ...ASSIS.etat, enLair: !av && T < e.monte + 0.36 }, ...LV(d, T, "lucie") })];
+      return [v, ma, lucie(q.p, q.ry, q.pose, T > e.oeil + 0.1 ? F("grand", "haut", "rire", [0.6, -0.2]) : F("normal", "haut", "sourire", [0.6, -0.2]), { ...ASSIS, posture: av ? undefined : "assis", etat: { ...ASSIS.etat, enLair: !av && T < e.monte + 0.36 }, ...LV(d, T, "lucie") })];
     }
     // ---- 12. TOUTE LA VILLE
     case "soir": return [...trio(d, T, false), ...descend(d, T), papa(d, T), ...veillee(T, [0, 1])];
@@ -258,7 +259,7 @@ const objetsLucie = (on: number, g: boolean): O["plus"] => (L, sq) => { lampe(L,
 export function balle(d: Donnees, T: number): { p: V3; r: V3 } {
   if (T >= MINI) return T < 201.5 ? { p: [0.98, HB + 0.29, 0.9], r: [0, -0.3, 0] } : { p: [0, -50, 0], r: [0, 0, 0] };
   const e = E(d), pl = H.seg(d, T), sol: V3 = [0.62, 0.29, 1.52], assise: V3 = [1.02, HB + 0.29, 0.86];
-  if (pl === "moi") { const per = 0.52, u = (T - e.c("moi")) / per + 0.3, n = Math.floor(u), k = u - n, s = n % 2 ? 1 : -1; return { p: [s * mel(-0.3, 0.3, k), 1.0 + 1.15 * k * (1 - k), 1.26], r: [-0.2, 0.2, -s * (k + (n % 2 ? 0 : 0)) * 3.1] }; }
+  if (pl === "moi") { const per = 0.52, u = (T - e.c("moi")) / per + 0.3, n = Math.floor(u), k = u - n, s = n % 2 ? 1 : -1; return { p: [s * mel(-0.3, 0.3, k), 1.0 + 0.6 * k * (1 - k), 1.26], r: [-0.2, 0.2, -s * (k + (n % 2 ? 0 : 0)) * 3.1] }; }
   if (pl === "ami") { const k = k01(T, e.tend - 0.1, e.tend + 0.25); return { p: [0.02, mel(1.0, 1.02, k), mel(1.24, 1.42, k)], r: [-0.12, 0.35 * Math.sin((T - e.tend) * 3.2) * (1 - k01(T, e.tend + 0.3, e.tend + 0.7)), 0] }; }
   if (pl === "quatre") return { p: [0, 0.98, 1.16], r: [-0.3, 0.1, 0] };
   if (T < e.c("moi")) return { p: sol, r: [-0.4, 0.3, 0] };

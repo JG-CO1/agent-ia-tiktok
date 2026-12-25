@@ -19,9 +19,11 @@ export function mobile(_d: Donnees, _T: number, _ou: string): ListeO { return li
 
 // ------------------------------------------------------------------ Les pigeons
 const auSol = (L: ListeO, T: number, P: Array<[number, number, number, number]>, part?: number): void => P.forEach(([x, z, ry, g]) => {
-  if (part !== undefined && T > part + 0.05 * (g % 5)) { if (T < part + 2.2) envol(L, T, part + 0.05 * (g % 5), [x, 0, z], PIGEONS[g % 6], { cap: Math.atan2(x, -1.2) + 0.3 * (alea(g) - 0.5), ry0: ry, g, v: 1.35 }); return; }
+  if (part !== undefined && T > part + 0.05 * (g % 5)) { if (T < part + 2.2) envol(L, T, part + 0.05 * (g % 5), [x, 0, z], PIGEONS[g % 6], { cap: Math.sign(x || 1) * (1.25 + 0.3 * alea(g)), ry0: ry, g, v: 1.35 }); return; }
   const c = 0.5 - 0.5 * Math.cos(T * 3.1 + g * 1.7), u = T * 0.32 + g; oiseau(L, tr(null, [x + 0.22 * Math.sin(u), 0, z + 0.14 * Math.cos(u * 1.3)], [0, ry + 0.5 * Math.sin(u), 0], 0.62), PIGEONS[g % 6], vie(T, g, { corps: [0, 0.5 * c, 0], tangage: 0.6 * c }, 0.5));
 });
+/** La nuit, les pigeons dorment autour de lui, en boule. */
+const dodo = (L: ListeO, T: number, P: Array<[number, number, number, number]>): void => P.forEach(([x, z, ry, g]) => oiseau(L, tr(null, [x, 0, z], [0, ry, 0], 0.62), PIGEONS[g % 6], { ...REPOS, paupiere: 1, gonfle: 0.7 + 0.12 * Math.sin(T * 1.7 + g), tasse: 0.95, lacet: 0.3 * Math.sin(g), tangage: 0.4 }));
 /** LE pigeon : il arrive, tourne deux fois, s'installe ; il râle quand on pousse ; il finit par dormir. */
 function perche(L: ListeO, d: Donnees, T: number): void {
   const m = unDe(d, "malo", T); if (!m) return;
@@ -70,7 +72,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "fete") { const on = pl === "abonne" && T > e.bouton - 0.02, k = pl === "abonne" ? k01(T, e.bouton - 0.02, e.bouton + 0.25) : 0, M = tr(null, [0.02, HB + 0.62, BANC[2] - 0.44], [-0.18, 0, 0]); B(L, [0, 0, -0.02], [1.5, 0.52, 0.05], "#7A4A22", "metal", M); pq(L, [0, 0, 0.012], [1.46, 0.485], texBouton(on), { M, alpha: true, brut: on ? mel(0.75, 1.1, k) : 0.7 }); if (k > 0) pq(L, [0, 0, 0.06], [2.6 * k, 1.5 * k], texHalo(), { M, additif: true, opac: 0.3 * k }); }
   switch (pl) {
     case "signe": case "cloche": case "doigts": {
-      auSol(L, T, [[-1.15, 3.1, 0.6, 1], [0.95, 3.5, -0.7, 2], [0.1, 2.75, 0.3, 3], [1.75, 2.5, -1.2, 5], [-2.0, 2.4, 1.2, 0]], e.frappe);
+      auSol(L, T, [[-1.75, 2.5, 0.6, 1], [1.9, 2.7, -0.7, 2], [-2.5, 1.9, 0.3, 3], [2.5, 1.9, -1.2, 5]], e.frappe);
       const perch: Array<[number, number]> = [[1.55, 4], [-1.75, 2]]; perch.forEach(([x, g]) => (T > e.frappe ? envol(L, T, e.frappe + 0.02 * g, [x, HB, 0.9], PIGEONS[g], { cap: x > 0 ? 1.2 : -1.2, g, v: 1.4 }) : oiseau(L, tr(null, [x, HB, 0.9], [0, x > 0 ? -0.5 : 0.5, 0], 0.7), PIGEONS[g], vie(T, g))));
       const m = unDe(d, "malo", T); if (m && pl === "signe") e.d0.forEach((x, i) => eclat(L, T, x, pt(m.sq.coudeD, i ? [0.118 - (i - 1) * 0.079, -0.78, 0.05] : [0.2, -0.45, 0.3]), 0.8));
       if (T > e.frappe && T < e.frappe + 0.7) for (let j = 0; j < 3; j++) { const q = (T - e.frappe - 0.1 * j) / 0.45; if (q > 0 && q < 1) for (let i = 0; i < 18; i++) { const a = (i / 18) * PI * 2, r = 0.25 + 1.1 * q; B(L, [-1.0 + Math.sin(a) * r, HB + 0.12 + Math.cos(a) * r * 0.55, 1.28], [0.12 * (1 - q) + 0.02, 0.03, 0.02], "#FFD468", "lum", null, [0, 0, -a], 0.95 * (1 - q) + 0.1); } }
@@ -94,6 +96,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "menton": { const m = unDe(d, "malo", T); void m; break; }
     case "soir": case "assoit": case "trois": case "question": vapeur(L, [7.7, 1.35, 1.6], T, cam.pos, { n: 3, h: 0.6, r: 0.25, force: 0.16 }); poussiere(L, T, { c: [0, 3, 0], s: [14, 5, 8] }, 34, "#FFD89A", 0.9); break;
   }
+  if (ou === "nuit" && !mini) dodo(L, T, [[-2.0, 2.5, 0.7, 1], [2.05, 2.9, -0.6, 3], [-0.75, 4.9, 0.4, 5], [1.35, 5.6, -0.8, 4]]);
+  if (pl === "demain") auSol(L, T, [[PAN[0] + 0.5, PAN[2] + 2.2, 0.6, 3], [PAN[0] - 0.9, PAN[2] + 2.9, 1.0, 5]]);
   if (ou === "nuit") poussiere(L, T, { c: [1.5, 2.4, -0.4], s: [9, 4, 5] }, pl === "effet" ? 40 : 14, "#FFE0A0", pl === "effet" ? 1.0 : 0.6);
   if (pl === "effet") { // des étincelles douces montent des statues
     const k = k01(T, e.repart, e.jaillit + 0.5); if (k > 0) STATUES.forEach((s, i) => { for (let j = 0; j < 4; j++) { const q = ((T * 0.55 + alea(i * 7 + j)) % 1), r = 0.5; S(L, [s.p[0] + Math.sin(j * 1.7 + i) * r, 0.8 + 2.8 * q, s.p[2] + 0.4 + Math.cos(j * 1.7 + i) * r * 0.5], [0.07 * k * Math.sin(PI * q), 0.07 * k * Math.sin(PI * q), 0.07], "#FFD468", "lum", null, 1.0); } });

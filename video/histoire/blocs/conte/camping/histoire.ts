@@ -75,7 +75,7 @@ const calcul = (d: Donnees) => {
     pere: t(d, 7, 0), sais: t(d, 7, 5), mais: t(d, 7, 8) - 0.12, loin: t(d, 7, 15) - 0.1, finLoin: f(d, 7, 18),
     /** les étés d'avant reviennent */ vient2: t(d, 8, 5) - 0.1, vient1: t(d, 8, 9) - 0.15, phrase: c("effet") + 0.05, deborde: c("effet") + 0.3,
     /** elle aussi */ chaussure: c("laisse") + 0.1, front2: t(d, 11, 3) - 0.62, front3: c("dehors") + 0.32,
-    revient: c("dehors") + 0.55, arrete: t(d, 12, 2) - 0.1, glisse: t(d, 12, 7) - 0.12, tombe: t(d, 12, 7) + 0.42, moi: t(d, 12, 9), loin2: t(d, 12, 14) - 0.5, ote: c("enleve") + 0.18,
+    revient: c("dehors") + 0.34, arrete: t(d, 12, 2) - 0.1, glisse: t(d, 12, 7) - 0.12, tombe: t(d, 12, 7) + 0.42, moi: t(d, 12, 9), loin2: t(d, 12, 14) - 0.5, ote: c("enleve") + 0.18,
     /** le tabouret, midi, le check réussi */ pousse: c("matin4") + 0.1, pousseFin: c("matin4") + 1.18, midi: c("midi"), toi: t(d, 14, 1), checkQ: t(d, 14, 9) + 0.05, dire2: t(d, 14, 11),
   };
 };
@@ -90,7 +90,7 @@ export function trajets(d: Donnees): Trajets {
   let q = memoT.get(d); if (q) return q as Trajets; const e = E(d);
   memoT.set(d, (q = {
     /** dans l'allée, entre les tentes */ alma: trajet([[0.5, -9.5], [0.1, -4.2]], e.c("rejouent") - 0.6, 2.0, { ryFin: 0 }),
-    /** il revient avec la vaisselle */ marc: trajet([[5.6, 4.4], [ECOUTE[0] + 0.1, ECOUTE[2] + 0.1]], e.revient, 2.2, { arrivee: e.arrete, ryFin: -1.02 }),
+    /** il revient avec la vaisselle */ marc: trajet([[4.1, 4.0], [ECOUTE[0] + 0.1, ECOUTE[2] + 0.1]], e.revient, 2.2, { arrivee: e.arrete, ryFin: -1.02 }),
   }));
   return q as Trajets;
 }

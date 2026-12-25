@@ -102,7 +102,7 @@ for f, t in {"miniature.jpg": "1280,720", "miniature_b.jpg": "1280,720", "miniat
     k = OUT / f; r = run("ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(k)).stdout.strip().strip(",") if k.exists() else "absente"
     R["livrables"]["miniatures"][f] = r
     if r != t or k.stat().st_size > 2e6: KO.append(f"{f} : {r}")
-if R["livrables"]["coupes"] != 6 or R["livrables"]["chapitres"] < 7 or not R["livrables"]["script"] or not R["livrables"]["sources"]: KO.append("textes de livraison")
+if R["livrables"]["coupes"] != 6 or R["livrables"]["chapitres"] < 7 or not R["livrables"]["script"] or not (R["livrables"]["sources"] or json.loads(Path(f"histoires/recits/{ID}.json").read_text(encoding="utf-8")).get("short_origine")): KO.append("textes de livraison")
 
 # planches : une image aux trois quarts de chaque plan, 40 par page, extraites en une passe
 im = sorted({min(n - 1, int((q[1] + q[2] * 0.75) * 30)) for q in plans})

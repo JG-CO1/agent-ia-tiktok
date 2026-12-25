@@ -75,6 +75,6 @@ export function jouer(base: Pose, C: Calque[]): Joue {
     p = { ...p, bd: c.bd ? mixM(p.bd, c.bd, c.k) : p.bd, bg: c.bg ? mixM(p.bg, c.bg, c.k) : p.bg, torse: (p.torse ?? 0) + (c.torse ?? 0) * c.k, tete: q ? [t[0] * (1 - 0.7 * c.k) + q[0] * c.k, t[1] * (1 - 0.7 * c.k) + q[1] * c.k, (t[2] ?? 0) + q[2] * c.k] : t };
     if (c.vise) V.push(c); index = Math.max(index, c.index ?? 0); pc = Math.max(pc, c.pouce ?? 0); ouverte = Math.max(ouverte, (c.ouverte ?? 0) * c.k); lun = Math.min(lun, c.lun ?? 0); avance = Math.max(avance, c.avance ?? 0);
   }
-  if (V.length) { const sq = squelette([0, 0, 0], 0, p); for (const c of V) p = { ...p, bd: mixM(p.bd, brasVers(sq, "d", pt(sq.tete, c.vise!)).m, c.k) }; }
+  if (V.length) { const sq = squelette([0, 0, 0], 0, p); for (const c of V) { const m = brasVers(sq, "d", pt(sq.tete, c.vise!)).m; p = { ...p, bd: mixM(p.bd, m[0] > 1 ? ([m[0] - 2 * PI, m[1], m[2]] as Mb) : m /* derrière la tête : on passe par le haut, jamais par le dos */, c.k) }; } }
   return { pose: p, index, pouce: pc, ouverte, lun, avance };
 }

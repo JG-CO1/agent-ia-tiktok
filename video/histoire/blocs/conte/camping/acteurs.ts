@@ -108,7 +108,7 @@ function voisins(d: Donnees, T: number): OmbrePosee[] {
   // bleue : bataille d'oreillers
   for (const [id, sens, g] of [["petit1", 1, 0], ["petit2", -1, PI]] as Array<[string, 1 | -1, number]>) { const u = Math.sin(T * 5.2 + g), b = 0.34 * Math.abs(Math.sin(T * 5.2 + g + 0.6)); pose("bleue", id, sens * -0.92, sens, 0.98, { ...debout(T), y: 0, torse: 0.12 * u, tete: [0, -0.1, 0], bd: [-1.7 - 0.95 * u, 0, -0.3], bg: [-0.8 + 0.5 * u, 0, -0.5], jg: [-0.4 * b, 0, 0.9 * b], jd: [0.2 * b, 0, 0.8 * b] }, st({ coupe: id === "petit1" ? "couettes" : "petard" }), { ouv: 1.4, ouverte: 0, tenu: (L, m, k) => plat(L, [m[0] + sens * 0.32 * k, m[1] + 0.12 * k, 0], [0.86 * k, 0.56 * k], sens * (0.9 - u)) }, 0.02 + b); }
   // jaune : il saute dans son sac de couchage
-  { const b = Math.abs(Math.sin(T * 3.4)); pose("jaune", "sauteur", 0.75 * Math.sin(T * 0.8), Math.cos(T * 0.8) > 0 ? 1 : -1, 1.18, { ...debout(T), torse: 0.12, bg: [-0.9, 0, -0.7], bd: [-0.8, 0, -0.9], tete: [0, -0.08, 0] }, st({ coupe: "afro" }), { ouv: 0.8 * b, plus: (L) => { const x = 0.75 * Math.sin(T * 0.8), y = 0.02 + 0.5 * b; plat(L, [x, y + 0.72, 0], [0.92, 1.44]); plat(L, [x, y + 0.1, 0], [1.05, 0.2]); } }, 0.02 + 0.5 * b); }
+  { const b = Math.abs(Math.sin(T * 3.4)); pose("jaune", "sauteur", 0.75 * Math.sin(T * 0.8), 1, 1.18, { ...debout(T), torse: 0.12, bg: [-0.9, 0, -0.7], bd: [-0.8, 0, -0.9], tete: [0, -0.08, 0] }, st({ coupe: "afro" }), { ouv: 0.8 * b, plus: (L) => { const x = 0.75 * Math.sin(T * 0.8), y = 0.02 + 0.5 * b; plat(L, [x, y + 0.72, 0], [0.92, 1.44]); plat(L, [x, y + 0.1, 0], [1.05, 0.2]); } }, 0.02 + 0.5 * b); }
   return R;
 }
 /** Le sac de couchage vide, en ombre, devant l'ombre à genoux. */
