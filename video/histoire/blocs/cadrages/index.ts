@@ -15,6 +15,7 @@ import R_humour_soustitres from "./humour-soustitres.json";
 import R_metro_petit_dej from "./metro-petit-dej.json";
 import R_mur_ballon from "./mur-ballon.json";
 import R_planetarium_mamie from "./planetarium-mamie.json";
+import R_regle_attendre from "./regle-attendre.json";
 import R_regle_fenetre from "./regle-fenetre.json";
 import R_regle_lits from "./regle-lits.json";
 import R_regle_mer from "./regle-mer.json";
@@ -42,6 +43,7 @@ export const CADRAGES: Record<string, Reglages | undefined> = {
   "metro-petit-dej": R_metro_petit_dej as Reglages,
   "mur-ballon": R_mur_ballon as Reglages,
   "planetarium-mamie": R_planetarium_mamie as Reglages,
+  "regle-attendre": R_regle_attendre as Reglages,
   "regle-fenetre": R_regle_fenetre as Reglages,
   "regle-lits": R_regle_lits as Reglages,
   "regle-mer": R_regle_mer as Reglages,

@@ -22,7 +22,7 @@ export const DECOUPE = [
   ["onattend", 9, 0],
   ["assise", 10, 0], ["quandmeme", 10, 4], ["doigt", 10, 6],
   ["regarde", 11, 0], ["quarante", 11, 8], ["effet", 11, 14],
-  ["soir", 12, 1], ["assoit", 12, 7], ["trois", 12, 13],
+  ["soir", 12, 3], ["assoit", 12, 7], ["trois", 12, 13],
   ["abonne", 13, 0], ["demain", 13, 6], ["question", 13, 9],
 ] as const satisfies ReadonlyArray<readonly [string, number, number]>;
 export const H = horloge(DECOUPE);
@@ -77,7 +77,7 @@ const calcul = (d: Donnees) => {
     /** les bottes : on les entend avant de les voir */ pas0: t(d, 8, 0) - 1.0, saute: q("bottes", 0.34), pousse: q("bottes", 0.62),
     colle: t(d, 10, 1), casse: t(d, 10, 3) + 0.12, donne: t(d, 10, 4) + 0.12, lache: t(d, 10, 5) + 0.25, bouge: t(d, 10, 8) + 0.02, fele: t(d, 10, 10) - 0.05,
     voit: t(d, 11, 3) - 0.1,
-    /** L'EFFET */ monte: c("effet") - 0.35, assis: t(d, 11, 15) - 0.12, colleV: t(d, 11, 15) + 0.1, tic: mel(t(d, 11, 15), t(d, 12, 0), 0.4), oeil: mel(t(d, 11, 15), t(d, 12, 0), 0.5), repart: mel(t(d, 11, 15), t(d, 12, 0), 0.7), jaillit: mel(t(d, 11, 15), t(d, 12, 0), 0.8),
+    /** L'EFFET */ monte: c("effet") - 0.35, assis: t(d, 11, 15) - 0.12, colleV: t(d, 11, 15) + 0.1, tic: mel(t(d, 11, 15), t(d, 12, 0), 0.4), oeil: mel(t(d, 11, 15), t(d, 12, 0), 0.5), repart: mel(t(d, 11, 15), t(d, 12, 0), 0.72), jaillit: mel(t(d, 11, 15), t(d, 12, 0), 0.86),
     bouton: t(d, 13, 0) + 0.15, tournePan: t(d, 13, 6) - 0.05,
   };
 };
@@ -149,15 +149,15 @@ const passe = (pts: P2[], s: number, T1: number, v: number, o: Parameters<typeof
 /** Lucie arrive dans la nuit : d'abord ses bottes. */
 export const J_LUCIE = garde("lucie", (d) => trajet([[-5.2, 3.3], [-2.2, 2.5], [XL - 0.3, 1.68]], E(d).pas0 - 0.4, 2.6, { ryFin: 0.5, arrivee: E(d).saute }));
 /** Lucie court jusqu'au banc du monsieur. */
-export const J_LUCIE2 = garde("lucie2", (d) => { const a = surBV(XLV, 0.75); return trajet([[1.4, 1.9], [a[0] - 0.4, a[2] + 0.5], [a[0], a[2]]], E(d).c("effet") - 1.7, 2.4, { ryFin: BV.ry, arrivee: E(d).monte }); });
+export const J_LUCIE2 = garde("lucie2", (d) => { const a = surBV(XLV, 0.75); return trajet([[0.5, 2.7], [2.6, 2.0], [a[0] + 0.12, a[2] + 0.9], [a[0], a[2]]], E(d).c("effet") - 1.7, 2.4, { arrivee: E(d).monte }); });
 /** Deux passants qui se dépêchent (personne n'attend seul). */
-export const J_PASSE = garde("passe", (d) => passe([[-11, -2.6], [-1, -2.3], [9, -2.6]], 4.6, E(d).c("place"), 1.7));
+export const J_PASSE = garde("passe", (d) => passe([[-11, 2.95], [-3, 2.95], [8, 2.6]], 7.6, E(d).c("place"), 1.7));
 export const J_PASSE2 = garde("passe2", (d) => passe([[-3, -0.6], [-15, -0.8]], 3.4, E(d).c("panneau"), 1.4));
 /** La ville descend : dix personnes, chacune sa chaise ou son thermos. */
-export const VILLE: Array<{ a: P2; b: P2; r: number }> = [
-  { a: [-9, -8.6], b: [-2.6, 1.0], r: 0.5 }, { a: [-7, 2.5], b: [-3.4, -3.4], r: 0.9 }, { a: [9, -9], b: [2.2, 1.6], r: -0.4 }, { a: [7.5, 5], b: [3.0, -3.6], r: -0.8 }, { a: [-10, -3], b: [-1.1, 2.6], r: 0.2 }, { a: [0.2, -10.5], b: [-0.6, -1.4], r: 0 },
+export const VILLE: Array<{ a: P2; m?: P2; b: P2; r: number }> = [
+  { a: [-8.8, 3.2], b: [-3.5, 2.1], r: 0.6 }, { a: [-8.5, 5.4], b: [-2.35, 3.7], r: 0.45 }, { a: [8.6, 5.4], b: [3.3, 2.1], r: -0.5 }, { a: [7.6, 7.2], b: [2.35, 3.7], r: -0.45 }, { a: [4.9, 0.2], m: [2.7, -0.4], b: [0.86, -1.15], r: -0.05 }, { a: [-6.6, -0.15], m: [-2.7, -0.2], b: [-0.88, -1.1], r: 0.1 },
 ];
-export const J_VILLE = (k: number) => garde(`ville${k}`, (d) => { const v = VILLE[k], l = Math.hypot(v.b[0] - v.a[0], v.b[1] - v.a[1]); return trajet([v.a, v.b], E(d).c("soir") - (l - 3.2 - 0.5 * (k % 3)) / 1.5, 1.5, { ryFin: v.r }); });
+export const J_VILLE = (k: number) => garde(`ville${k}`, (d) => { const v = VILLE[k], P: P2[] = v.m ? [v.a, v.m, v.b] : [v.a, v.b], l = P.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0); return trajet(P, E(d).c("soir") - (l - 3.2 - 0.5 * (k % 3)) / 1.5, 1.5, { ryFin: v.r }); });
 
 /** Bouche de celui ou celle qui parle à l'image : Malo nous raconte (panneau, bouton, question), et répond ; Lucie. */
 export function parle(d: Donnees, T: number, qui: "malo" | "lucie"): 0 | 1 | 2 {

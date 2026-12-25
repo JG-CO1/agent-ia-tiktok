@@ -83,7 +83,9 @@ function place(ou: string): ListeO {
     for (const [x, c] of [[-1.62, "#F0803A"], [-1.86, "#54B8A4"]] as Array<[number, string]>) { Y(L, [x, 0.2, 1.4], [0.17, 0.4, 0.17], c, "lisse"); Y(L, [x, 0.43, 1.4], [0.1, 0.07, 0.1], "#F4F0E6", "lisse"); }
   }
   if (fete) {
-    for (const [x, z] of [[-1.9, 4.7], [2.1, 5.0], [0.3, 6.0], [-11.5, 5.6], [-9.0, 6.0], [7.4, 4.6]]) lanterne(L, tr(null, [x, 0.42, z] as V3));
+    for (const [x, z] of [[-1.85, 4.2], [1.95, 4.4], [-11.6, 5.4], [-8.7, 5.7], [8.5, 3.5]]) lanterne(L, tr(null, [x, 0.5, z] as V3, undefined, 1.4));
+    // une nappe, le thé, un gâteau à partager
+    { const K = repere([6.65, 0, 3.15], 0.12); B(L, [0, 0.012, 0], [2.0, 0.02, 1.15], "#F4EEDF", "tissu", K); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) B(L, [-0.8 + i * 0.4, 0.026, -0.38 + j * 0.38], [0.4, 0.012, 0.38], "#E0506A", "tissu", K); Y(L, [0.1, 0.06, 0], [0.62, 0.05, 0.62], "#FFFFFF", "lisse", K); Y(L, [0.1, 0.17, 0], [0.5, 0.18, 0.5], "#8A4A2A", "mat", K); Y(L, [0.1, 0.28, 0], [0.52, 0.06, 0.52], "#FFD9E2", "mat", K); for (let i = 0; i < 6; i++) S(L, [0.1 + 0.18 * Math.sin(i * 1.05), 0.34, 0.18 * Math.cos(i * 1.05)], [0.08, 0.08, 0.08], ["#F0506A", "#FFD23A", "#54B8E0"][i % 3], "mat", K); for (const [x, z, c] of [[-0.62, 0.2, "#F0803A"], [-0.45, -0.28, "#54B8A4"], [0.72, 0.25, "#4F8AD8"], [0.68, -0.25, "#FFD23A"]] as Array<[number, number, string]>) Y(L, [x, 0.13, z], [0.19, 0.2, 0.19], c, "lisse", K); }
     for (const q of CHAISES) pliante(L, repere(q.p, q.ry), q.c);
     FILS.forEach(([a, b], k) => { const P = cable(L, a, b, 0.9, 0.035, "#3A2E3A", 12); P.forEach((q, i) => { if (i % 1 === 0 && i > 0 && i < P.length - 1) S(L, [q[0], q[1] - 0.14, q[2]], [0.2, 0.24, 0.2], ["#FFD070", "#FF9A6A", "#FFE9A8", "#8FE0C8"][(i + k) % 4], "lum", null, 0.95); }); });
   }

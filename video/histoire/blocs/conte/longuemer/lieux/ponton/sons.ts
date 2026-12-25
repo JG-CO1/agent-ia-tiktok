@@ -40,7 +40,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   // le soir : les lampes
   S("loquet", a("SOI-1") + 0.72, 0.36); S("flamme", a("SOI-1") + 1.6, 0.18); nage(a("SOI-2") + 0.1, a("SOI-3") - 0.2, 0.98, 0.32); S("clapot", a("SOI-3") + 0.1, 0.28); S("flamme", a("SOI-3") + 0.35, 0.34);
   S("lampe-1", k.un - 0.02, 0.5, { duck: 0.12 }); S("lampe-2", k.deux - 0.02, 0.5, { duck: 0.12 }); S("lampe-3", k.trois - 0.02, 0.5, { duck: 0.12 });
-  nage(a("SOI-4") + 0.1, a("SOI-5") - 0.2, 0.72, 0.36); S("interrupteur", k.poche - 0.12, 0.5, { duck: 0.2 }); trois(k.coups, 0.42, "reponse"); trois(k.coups + 0.31, 0.3); trois(k.coups + 0.31 + D_COUPS, 0.18);
+  nage(a("SOI-4") + 0.1, a("SOI-5") - 0.2, 0.72, 0.36); S("interrupteur", k.poche - 0.12, 0.5, { duck: 0.2 }); trois(k.coups, 0.42, "reponse"); trois(k.coups + 0.31, 0.3); S("chaud", k.attends - 0.15, 0.4, { duck: 0.25 });
   S("flamme", a("LAM-1") + 0.1, 0.2); S("sourire", a("LAM-2") + 0.1, 0.26); S("echarpe", k.moussaillon - 0.15, 0.2);
   // le dimanche
   S("hop", k.montait - 0.04, 0.42); S("choc-bateau", k.montait + 0.58, 0.54); S("rire-1", k.montait + 0.75, 0.32); S("mouette-2", a("DIM-1") + 0.15, 0.24);

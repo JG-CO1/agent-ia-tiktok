@@ -29,13 +29,13 @@ export function bisou(T: number, t0: number, o: OBisou): ActeurM[] {
   const ry = o.ry ?? FACE_MER, np = o.pere ?? "pere", nm = o.mere ?? "mere", eP = o.ech?.pere ?? ECH[np], eM = o.ech?.mere ?? ECH[nm];
   const passe = k01(T, t0, t0 + 0.45), baise = k01(T, t0 + 0.42, t0 + 0.72);
   // papa : il plie un peu les genoux, tend la joue, ferme les yeux
-  const pP = o.p; let q: Pose = { ...debout(T, 1.3), bg: [-0.12, 0.12, -0.35], bd: [-0.12, 0.12, -0.35], torse: 0.02, roulis: 0.05 * baise, tete: [0.1 * baise, 0.03, mel(0.02, 0.2, baise)] };
+  const pP = o.p; let q: Pose = { ...debout(T, 1.3), bg: [-0.12, 0.12, -0.35], bd: [0.3, 0.04, -0.4], torse: 0.02, roulis: 0.05 * baise, tete: [0.06 * baise, 0.03, mel(0.02, 0.12, baise)] };
   q = flechit(pP, ry, eP, plante(pP, ry, eP, respire(q, T, 1)), 0.1 + 0.06 * baise);
   const papa = perso(np, pP, ry, q, o.facePere ?? (baise > 0.4 ? F("joie", "doux", "sourire") : F("normal", "doux", "sourire")), { ech: eP, etat: { touche: [nm] } });
-  // maman : sur la pointe du buste, une main derrière la nuque, une main sur le pan de l'écharpe
-  const pM = place(pP, ry, -1.1, -0.3), rm = ry + 0.82, S = papa.sq, h = mel(1.98, 1.0, passe);
-  let m: Pose = { ...debout(T, 4), torse: mel(0.05, 0.17, baise), roulis: 0.02, tete: [mel(0.1, 0.3, baise), mel(-0.14, 0.04, baise), mel(0, -0.16, baise)] };
-  m = saisir(pM, rm, eM, m, { g: pt(S.torse, [-0.34, h + 0.02, -0.36]), d: pt(S.torse, [-0.42, h - mel(0.05, 0.22, passe), 0.34]) });
+  // maman : un pas devant son épaule (on voit son visage), une main à la nuque, une main sur le pan de l'écharpe
+  const pM = place(pP, ry, -1.4, 0.36), rm = ry + 1.3, S = papa.sq, h = mel(1.98, 1.0, passe);
+  let m: Pose = { ...debout(T, 4), torse: mel(0.08, 0.3, baise), roulis: 0.02, tete: [mel(-0.3, -0.26, baise), mel(-0.14, -0.14, baise), mel(0, -0.1, baise)] };
+  m = saisir(pM, rm, eM, m, { g: pt(S.torse, [-0.36, h + mel(0, 0.1, passe), -0.34]), d: pt(S.torse, [mel(-0.4, -0.3, passe), h - mel(0, 0.3, passe), mel(0.4, 0.56, passe)]) });
   const maman = perso(nm, pM, rm, plante(pM, rm, eM, m), baise > 0.4 ? F("ferme", "doux", "o") : F("joie", "haut", "sourire"), { ech: eM, etat: { touche: [np] }, plus: (L, sq, t) => { echarpeQuiPasse(L, S as Sq, t, passe); o.plus?.(L, sq, t); } });
   return [maman, papa];
 }
@@ -46,12 +46,12 @@ export function camBisou(p: V3, k: number, ry = FACE_MER): { pos: V3; sujet: V3;
 /** Papa soulève l'enfant au-dessus de sa tête : l'enfant plane, bras ouverts. Les mains le tiennent sous le ventre. `p` = les pieds de papa. */
 export function porteHaut(T: number, t0: number, o: { p: V3; ry?: number; pere?: Nom; enfant?: Nom; vol?: number }): ActeurM[] {
   const ry = o.ry ?? FACE_MER, np = o.pere ?? "pere", ne = o.enfant ?? "petit", eP = ECH[np], eE = ECH[ne], k = k01(T, t0, t0 + 0.62), v = (o.vol ?? 1) * k01(T, t0 + 0.5, t0 + 0.9);
-  const f: V3 = [Math.sin(ry), 0, Math.cos(ry)], g: V3 = [Math.cos(ry), 0, -Math.sin(ry)], bal = 0.16 * v * Math.sin((T - t0) * 3.1), H: V3 = [0, 1, 2].map((i) => o.p[i] + f[i] * (mel(0.86, 0.6, k) + 0.24 * Math.sin(PI * k)) * eP + g[i] * bal + (i === 1 ? eP * mel(1.45, 2.74, k) + 0.05 * v * Math.sin((T - t0) * 6.2) : 0)) as V3;
+  const f: V3 = [Math.sin(ry), 0, Math.cos(ry)], g: V3 = [Math.cos(ry), 0, -Math.sin(ry)], bal = 0.09 * v * Math.sin((T - t0) * 3.1), H: V3 = [0, 1, 2].map((i) => o.p[i] + f[i] * (mel(0.86, 0.6, k) + 0.24 * Math.sin(PI * k)) * eP + g[i] * bal + (i === 1 ? eP * mel(1.45, 2.74, k) + 0.05 * v * Math.sin((T - t0) * 6.2) : 0)) as V3;
   const phi = mel(0.12, 1.3, k) + 0.08 * v * Math.sin((T - t0) * 3.1 + 1), a: V3 = [f[0] * Math.sin(phi), Math.cos(phi), f[2] * Math.sin(phi)], b: V3 = [f[0] * Math.cos(phi), -Math.sin(phi), f[2] * Math.cos(phi)];
   const pE = [0, 1, 2].map((i) => H[i] - a[i] * 1.3 * eE - b[i] * 0.33 * eE) as V3, aile = 0.16 * Math.sin((T - t0) * 9);
   const enfant = perso(ne, pE, ry, { bg: [mel(-0.2, 0.15, k), mel(0.3, 1.5, k) + aile, -0.08], bd: [mel(-0.2, 0.15, k), mel(0.3, 1.5, k) + aile, -0.08], jg: [0.1 + 0.18 * v * Math.sin(T * 7), 0.12, 0.25], jd: [0.1 - 0.18 * v * Math.sin(T * 7), 0.12, 0.25], tete: [0.06 * Math.sin(T * 3), -0.62 * k, 0], roulis: 0.1 * bal }, FACE.rit, { rx: phi, etat: { enLair: true, touche: [np] }, ouv: 1 });
   let q: Pose = { ...debout(T, 2), torse: mel(0.16, -0.06, k), tete: [0, mel(0, -0.3, k), 0] };
-  q = saisir(o.p, ry, eP, q, { g: [H[0] + g[0] * 0.2, H[1], H[2] + g[2] * 0.2], d: [H[0] - g[0] * 0.2, H[1], H[2] - g[2] * 0.2] });
+  const prise = (c: number): V3 => [H[0] - f[0] * 0.42 * k + c * g[0] * mel(0.24, 0.5, k), H[1] + 0.02 * k, H[2] - f[2] * 0.42 * k + c * g[2] * mel(0.24, 0.5, k)]; q = saisir(o.p, ry, eP, q, { g: prise(1), d: prise(-1) }); // il le tient par les hanches, les bras de part et d'autre de sa tête : son visage reste dégagé
   return [perso(np, o.p, ry, flechit(o.p, ry, eP, plante(o.p, ry, eP, q), 0.22 * (1 - k)), k > 0.5 ? FACE.rit : FACE.sourit, { etat: { touche: [ne] }, ouv: k > 0.5 ? 1 : 0 }), enfant];
 }
 void tr;

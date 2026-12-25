@@ -195,7 +195,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     // ---- 13. ET TOI ?
     case "abonne": {
       const ap = k01(T, e.bouton - 0.2, e.bouton) * (1 - k01(T, e.bouton + 0.3, e.bouton + 0.6)), xm = 1.38, xl = -1.3, m = poseMalo(d, T, { x: xm, tete: [mel(-0.12, -0.5, ap), 0.02, 0.05], d: [mel(0.98, 0.74, ap), 1.1, mel(0.72, 0.52, ap)], torse: -0.02 }), l = poseLucie(T, { x: xl, tete: [0.32, 0, 0.12], g: [xl + 0.5, 1.02, 0.78] });
-      return [malo(d, T, m.p, 0, m.pose, F("normal", "haut", "sourire"), { ...ASSIS, ...LV(d, T, "malo") }), lucie(l.p, l.ry, l.pose, F("joie", "haut", "rire"), ASSIS), ...descend(d, T, [1, 3])];
+      return [malo(d, T, m.p, 0, m.pose, F("normal", "haut", "sourire"), { ...ASSIS, ...LV(d, T, "malo") }), lucie(l.p, l.ry, l.pose, F("joie", "haut", "rire"), ASSIS), ...descend(d, T, [4, 5])];
     }
     case "demain": {
       const p: V3 = [PAN[0] + 1.62, 0, PAN[2] + 0.35], q: V3 = [PAN[0] - 1.35, 0, PAN[2] + 0.45], s = k01(T, e.tournePan - 0.1, e.tournePan + 0.15), b = deb(p, -0.2, EM, T, 0, { tete: [0.1, 0, 0.06], bg: [0.1, 0.15, -0.4] }), lb = deb(q, 0.3, EL, T, 1, { tete: [mel(0.3, 0.1, s), -0.12, -0.1] });

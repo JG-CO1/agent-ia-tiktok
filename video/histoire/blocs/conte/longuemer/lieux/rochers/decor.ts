@@ -6,7 +6,7 @@
 import { fenetre, mur } from "../../../atelier/decors";
 import { bx, cy, fondre, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, type V3 } from "../../../fleurs/poses";
-import { CAB, CABANE, CREME, ROUGE_ECHARPE, Y_PROM, Z_CAB_AV, dune, oeil, plage, ySable } from "../../commun";
+import { CAB, CABANE, CREME, ROUGE_ECHARPE, Y_PROM, Z_CAB_AV, dune, oeil, plage, ySable, yDune } from "../../commun";
 import { decorFete, fixe as promenade } from "../promenade/decor";
 import type { Ou } from "./coupe";
 import { texMatin } from "./toile";
@@ -38,7 +38,7 @@ const AUTOUR: Array<[number, number, number, number, number, number]> = [
 /** Le rocher de maman. `blanc` = sous la neige. */
 function rocher(L: ListeO, blanc: boolean): void {
   pierre(L, -44, -4.66, Y_PL, 3.9, 2.3, 1); pierre(L, -44, -2.95, Y_PL, 3.7, 1.4, 2); pierre(L, -44, -0.6, Y_PL, 3.9, 3.6, 4);
-  pierre(L, -43.85, -2.55, Y_AS, 3.0, 2.3, 5);
+  pierre(L, -44.45, -2.41, Y_AS, 1.8, 2.02, 5); pierre(L, -42.95, -2.55, Y_AS, 1.2, 2.3, 5); // la dalle, un peu creusée là où pendent ses jambes
   pierre(L, -46.08, -1.2, 4.35, 1.0, 2.3, 1); pierre(L, -46.5, -3.5, 2.5, 1.2, 1.9, 6, 0.12);
   MARCHES.forEach(([x, z, y], i) => pierre(L, x, z, y, 2.4, 1.32, i + 1));
   AUTOUR.forEach(([x, z, h, l, p, ry], i) => { pierre(L, x, z, h, l, p, i, ry, 0.07 * (alea(i * 3) - 0.5)); pierre(L, x + 0.5 * (alea(i) - 0.5), z + 0.6, h * 0.55, l * 0.7, p * 0.6, i + 2, ry + 0.6, 0.1, false); });
@@ -65,11 +65,25 @@ function filtre(L: ListeO, src: ListeO, garde: (p: V3, s: V3) => boolean): void 
 }
 /** Les rochers du Short autour de celui de maman (remplacés par les miens). */
 const ancien = (p: V3): boolean => p[0] < -38 && p[2] < 10 && p[1] < 14 && (p[0] > -52.6 || p[2] < (p[0] < -86 ? -9 : -3.5));
-/** Toits et étages du second rang qui cacheraient le pied de la cabane, vue depuis les rochers. */
-const cacheDune = (p: V3): boolean => p[2] > 38.4 && p[2] < 47 && p[0] > -19 && p[0] < -9 && p[1] > 8.2;
+/** Trois maisons un peu moins hautes que dans la ville de base (un étage de moins) : depuis la dune on voit le rocher de maman, depuis le rocher on voit le pied de la cabane. */
+const BAISSE: Array<{ x: [number, number]; z: [number, number]; haut: number; dy: number }> = [{ x: [-18.9, -12.65], z: [29.6, 38.52], haut: 9, dy: 1.25 }, { x: [-12.6, -4.6], z: [29.6, 38.6], haut: 12, dy: 3 }, { x: [-17.9, -10.1], z: [38.55, 46], haut: 12, dy: 3.6 }];
+function baisser(L: ListeO): void {
+  for (const q of BAISSE) {
+    const vus = L.b; L.b = [];
+    for (const b of vus) {
+      const e = b.m.elements, dedans = e[12] > q.x[0] && e[12] < q.x[1] && e[14] > q.z[0] && e[14] < q.z[1], h = Math.hypot(e[4], e[5], e[6]);
+      if (!dedans || e[13] < q.haut - q.dy) { if (dedans && h > 6) { const m = b.m.clone(); for (const i of [4, 5, 6]) m.elements[i] *= (h - q.dy) / h; m.elements[13] -= q.dy / 2; L.b.push({ ...b, m }); } else L.b.push(b); continue; }
+      if (e[13] < q.haut) continue; const m = b.m.clone(); m.elements[13] -= q.dy; L.b.push({ ...b, m });
+    }
+  }
+}
+/** Touffes d'herbe plantées juste devant l'objectif, dans le plan d'ouverture sur la dune. */
+const herbeDevant = (p: V3): boolean => p[0] > 1.6 && p[0] < 7.4 && p[2] > 60.9 && p[2] < 66;
 
 /** La cabane de papa, son œil peint et ses affaires (la cabane elle-même vient du Short). */
 function chezPapa(L: ListeO): void {
+  // le sol de la dune sous leurs pieds : même pente que le sable modelé, 6 cm dessous (il porte les pas ; on ne le voit pas)
+  for (let x = -0.4; x < 6; x += 0.8) for (let z = 56.1; z < 62; z += 0.6) { const a = Math.atan((yDune(x, z + 0.3) - yDune(x, z - 0.3)) / 0.6), e = 0.5; bx(L, [x, yDune(x, z) - 0.06 - (e / 2) * Math.cos(a), z + (e / 2) * Math.sin(a)], [0.8, e, 0.6 / Math.cos(a)], "#D9C394", "platre", [-a, 0, 0], null, undefined, "sable"); }
   const [cx, cy0, cz] = CABANE, z = Z_CAB_AV - 0.16; void cz;
   bx(L, [cx + CAB.porte.x - 0.1, cy0 + 2.55, z - 0.02], [1.75, 0.56, 0.07], "#F2C21E", "bois", [0, 0, 0.035], null, undefined, false); // la planche du bateau jaune
   for (const s of [-1, 1]) cy(L, [cx + CAB.porte.x - 0.1 + s * 0.78, cy0 + 2.55 + s * 0.03, z - 0.06], [0.06, 0.03, 0.06], "#8A6A2A", "metal", [PI / 2, 0, 0], null, undefined, false);
@@ -108,7 +122,7 @@ export function fixe(ou: string): ListeO {
   switch (ou as Ou) {
     case "entree": return garder("entree", entree);
     case "neige": return garder("neige", (L) => { plage(L, { c: "#EEF2F8" }); filtre(L, promenade("ville"), (p, s) => !ancien(p) && !(s[0] > 200 && s[2] > 10 && p[2] < 15)); rocher(L, true); bx(L, [0, Y_PROM + 0.02, 25.5], [150, 0.06, 8.6], "#EEF2F8", "neige", undefined, null, undefined, false); });
-    case "fige": case "rive": return garder("fige", (L) => { filtre(L, decorFete("ville"), (p) => !ancien(p) && p[2] < 47.5 && !cacheDune(p)); fondre(L, dune()); chezPapa(L); rocher(L, false); });
+    case "fige": case "rive": return garder("fige", (L) => { filtre(L, decorFete("ville"), (p) => !ancien(p) && p[2] < 47.5); baisser(L); filtre(L, dune(), (p, s) => !(herbeDevant(p) && s[0] < 0.3)); chezPapa(L); rocher(L, false); });
     default: return garder("jour", (L) => { filtre(L, promenade("ville"), (p) => !ancien(p)); rocher(L, false); });
   }
 }

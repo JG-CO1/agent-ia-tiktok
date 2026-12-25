@@ -38,7 +38,7 @@ const TRISTE = F("normal", "triste", "ferme", [0, 0.06]), GRAVE = F("bas", "tris
 /** La ville, alignée au bord de l'eau : premier rang (vrais personnages), les autres en silhouettes. */
 const X_PERLE = -5.1, Z_PERLE = 6.0;
 const NOMS: Partial<Record<number, Nom>> = { 2: "glacier", 4: "facteur" };
-const RANG = Array.from({ length: 15 }, (_, i) => ({ i, x: -22.4 + 1.52 * i + 0.16 * (alea(i * 3) - 0.5), z: 5.75 + 0.5 * alea(i * 7), nom: NOMS[i], enfant: i === 7 })).filter((q) => (q.x < -7.7 || q.x > -3.7) && Math.abs(q.x - RAME[0]) > 1.0);
+const RANG = Array.from({ length: 15 }, (_, i) => ({ i, x: -22.9 + 1.78 * i + 0.1 * (alea(i * 3) - 0.5), z: 5.75 + 0.5 * alea(i * 7), nom: NOMS[i], enfant: i === 7 })).filter((q) => (q.x < -7.7 || q.x > -3.7) && Math.abs(q.x - RAME[0]) > 1.0);
 export const DERRIERE: Passant[] = Array.from({ length: 34 }, (_, i) => { const r = i % 2, x = -30 + 1.12 * i + 0.3 * (alea(i * 5) - 0.5), z = 7.7 + 1.5 * r + 0.3 * alea(i * 9); return { p: sable(x, z), ry: FACE_MER, i: i * 3 + 1, ech: 0.86 + 0.18 * alea(i * 2), g: i }; });
 /** `tourne` 0..1 : ils glissent un regard vers madame Perle (de côté : jamais vers la ville). */
 const villeAlignee = (T: number, tourne: number, x0 = -99, x1 = 99): ActeurM[] => RANG.filter((q) => q.x > x0 && q.x < x1).map((q) => {
@@ -189,24 +189,31 @@ export const G_SABLE: V3 = sable(-39.6, 13.6);
 const pDune = (x: number, z: number): V3 => [x, sol(x, z), z];
 export const P_HAUT: V3 = pDune(1.2, 60.4), G_HAUT: V3 = pDune(3.3, 59.7);
 const lampeMain = (on: number): ActeurM["plus"] => (L, sq) => lampeTempete(L, tr(null, pt(paume(sq as Sq, "d"), [0, 0, 0.06]), [0, 0.3, 0]), on);
+/** Les deux mains jointes sur la poitrine (jamais devant le visage). */
+const coeur = (p: V3, ry: number, e: number): { g: V3; d: V3 } => { const f: V3 = [Math.sin(ry), 0, Math.cos(ry)], r: V3 = [Math.cos(ry), 0, -Math.sin(ry)], q = (c: number): V3 => [p[0] + (f[0] * 0.6 + r[0] * 0.13 * c) * e, p[1] + 1.42 * e, p[2] + (f[2] * 0.6 + r[2] * 0.13 * c) * e]; return { g: q(1), d: q(-1) }; };
 /** Mains en porte-voix : `k` 0..1. */
 const porteVoix = (p: V3, ry: number, e: number, tete: [number, number, number?], torse: number, c: "g" | "d"): V3 => pt(squelette(p, ry, { ...debout(0), torse, tete }, e).tete, [c === "g" ? 0.34 : -0.34, 0.2, 0.6]);
 export const P0_PAS: V3 = P_HAUT;
-/** Les trois pas de papa sur la dune : chaque pas dure 0,5 s et tombe sur son mot. */
-export function pas(d: Donnees, T: number): { s: number; g: number; dr: number; lg: number; ld: number } { const k = K(d), t1 = k.pas1 - 0.42, a = ES(t1, t1 + 0.55, T), b = ES(k.pas2 - 0.1, k.pas2 + 0.45, T), c = ES(k.pas3 - 0.1, k.pas3 + 0.45, T), l = 0.74, w = (x: number) => Math.sin(PI * x) * 0.17; return { s: l * (0.55 * a + b * 0.9 + c * 0.95), dr: l * (1.0 * a + 1.45 * c), g: l * (1.75 * b), ld: w(a) + w(c), lg: w(b) }; }
+/** Les trois pas de papa sur la dune : chaque pas dure 0,55 s et tombe sur son mot. En descente, le pied avance d'abord à hauteur de l'autre, puis se pose plus bas. */
+export function pas(d: Donnees, T: number): { s: number; g: V3; d: V3; hg: number; hd: number } {
+  const k = K(d), t1 = k.pas1 - 0.42, a = ES(t1, t1 + 0.55, T), b = ES(k.pas2 - 0.1, k.pas2 + 0.45, T), c = ES(k.pas3 - 0.1, k.pas3 + 0.45, T), l = 0.74, e = 0.24 * ECH.pere7, [x0, , z0] = P_HAUT;
+  const pied = (x: number, A: number, B: number, u: number): { p: V3; h: number } => { const z = z0 - mel(A, B, u), y0 = sol(x, z0 - A), y1 = sol(x, z0 - B), g = sol(x, z), y = Math.max(g, mel(y0, y1, lisse(borne((u - 0.8) / 0.2)))) + 0.12 * Math.sqrt(Math.max(0, Math.sin(PI * u))); return { p: [x, y, z], h: y - g }; };
+  const D = c > 0 ? pied(x0 + e, l, l * 2.45, c) : pied(x0 + e, 0, l, a), G = pied(x0 - e, 0, l * 1.75, b);
+  return { s: l * (0.55 * a + b * 0.9 + c * 0.95), g: G.p, d: D.p, hg: G.h, hd: D.h };
+}
 function papaDescend(d: Donnees, T: number, s: Seg): ActeurM {
-  const q = pas(d, T), e = ECH.pere7, x = P_HAUT[0], z0 = P_HAUT[2], z = z0 - q.s, zg = z0 - q.g, zd = z0 - q.dr, yg = sol(x, zg) + q.lg, yd = sol(x, zd) + q.ld, p: V3 = [x, Math.min(sol(x, zg), sol(x, zd)) + 0.02, z], loin = K(d), h: V3 = [M_DEBOUT[0], 6, M_DEBOUT[2]];
-  let po: Pose = { ...debout(T, 1.3), y: -0.06 - 0.05 * Math.sin(PI * Math.max(q.ld, q.lg) * 3), torse: 0.06, tete: regarde(p, FACE_MER, e, h), bg: [-0.28 + 0.22 * Math.sin(q.s * 4), 0.3, -0.35], bd: [-0.35, 0.22, -0.5] }; po = respire(po, T, 1, 0.35);
-  const sq = squelette(p, FACE_MER, po, e); po.jg = jambeVers(sq, "g", [x - 0.24 * e, yg, zg]); po.jd = jambeVers(sq, "d", [x + 0.24 * e, yd, zd]); po.pg = 0.25 * (q.lg > 0.02 ? 1 : 0) * Math.min(1, q.lg * 8); po.pd = 0.25 * Math.min(1, q.ld * 8);
+  const q = pas(d, T), e = ECH.pere7, x = P_HAUT[0], z0 = P_HAUT[2], z = z0 - q.s, p: V3 = [x, Math.min(sol(x, q.g[2]), sol(x, q.d[2])) + 0.02, z], loin = K(d), h: V3 = [M_DEBOUT[0], 6, M_DEBOUT[2]];
+  let po: Pose = { ...debout(T, 1.3), y: -0.06 - 0.05 * Math.sin(PI * borne(Math.max(q.hd, q.hg) * 2)), torse: 0.06, tete: regarde(p, FACE_MER, e, h), bg: [-0.28 + 0.22 * Math.sin(q.s * 4), 0.3, -0.35], bd: [-0.35, 0.22, -0.5] }; po = respire(po, T, 1, 0.35);
+  const sq = squelette(p, FACE_MER, po, e); po.jg = jambeVers(sq, "g", q.g); po.jd = jambeVers(sq, "d", q.d); po.pg = 0.25 * Math.min(1, q.hg * 6); po.pd = 0.25 * Math.min(1, q.hd * 6);
   void loin; void s; return perso("pere7", p, FACE_MER, po, T < K(d).pas1 ? F("normal", "inquiet", "ferme", [0, 0.1], undefined, 1) : F("normal", "inquiet", "doux", [0, 0.08], undefined, 1), { plus: lampeMain(1) });
 }
 /** Ceux d'en haut, pour chaque plan de la nuit. */
 function enHaut(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), M: V3 = [M_DEBOUT[0], 5, M_DEBOUT[2]];
   const a0 = deb(d, "CRI-1"), crieG = k01(T, a0 + 0.2, a0 + 0.65) * (1 - k01(T, k.finCrie + 0.35, k.finCrie + 0.8)), ouvG = T > k.crie - 0.05 && T < k.finCrie + 0.25 ? dit(d, T, 6, 26, 28) || (bavarde(T, k.crie, k.finCrie) as 0 | 1 | 2) : T > a0 + 0.75 && T <= k.crie - 0.05 ? (Math.sin(T * 9) > -0.6 ? 2 : 1) : 0, tG = regarde(G_HAUT, FACE_MER, ECH.garcon, M);
-  const dansBAS = s === "BAS-1", tour = dansBAS ? 0.12 * Math.sin(T * 1.6) : 0, appel = fen(T, k.papaCrie - 0.55, k.papaCrie - 0.1, k.oublie - 1.0, k.oublie - 0.6) + 0.0, crieP = Math.max(appel, k01(T, k.oublie - 0.42, k.oublie - 0.06) * (1 - k01(T, k.echarpe6 + 1.0, k.echarpe6 + 1.5))), inspire = fen(T, k.oublie - 1.1, k.oublie - 0.7, k.oublie - 0.4, k.oublie - 0.1);
-  const garcon = pers(T, "garcon", G_HAUT, crieG > 0.4 ? F("plisse", "inquiet", "o") : F("grand", "inquiet", "ferme", [0, 0.1]), { torse: 0.02 + 0.16 * crieG * (0.7 + 0.3 * Math.sin(T * 8)), tete: [tG[0] + (s.startsWith("PAP") ? 0.5 * fen(T, k.papaCrie - 0.4, k.papaCrie, k.oublie - 0.5, k.oublie - 0.1) : 0) + tour, tG[1] - 0.18 * crieG, 0], g: porteVoix(G_HAUT, FACE_MER, ECH.garcon, [tG[0], tG[1] - 0.12, 0], 0.12, "g"), d: porteVoix(G_HAUT, FACE_MER, ECH.garcon, [tG[0], tG[1] - 0.12, 0], 0.12, "d"), kg: crieG, kd: crieG, ouv: crieG > 0.3 ? ouvG : 0, fort: 0.5, plie: 0.05 * crieG });
-  if (s === "PAS-1" || s === "PAS-2" || s === "PAS-4") { const p = pas(d, T); void p; return [papaDescend(d, T, s), pers(T, "garcon", pDune(3.0, 60.9), F("grand", "inquiet", s === "PAS-4" ? "sourire" : "ferme", [0, 0.1]), { regard: s === "PAS-1" ? [P_HAUT[0], P_HAUT[1] + 0.6, P_HAUT[2] - 0.6] : M, bg: [-1.0, -0.42, -1.75], bd: [-1.0, -0.42, -1.75], fort: 0.4 })]; }
+  const dansBAS = s === "BAS-1", GH = dansBAS ? pDune(3.5, 57.6) : G_HAUT, tour = dansBAS ? 0.12 * Math.sin(T * 1.6) : 0, appel = fen(T, k.papaCrie - 0.55, k.papaCrie - 0.1, k.oublie - 1.0, k.oublie - 0.6) + 0.0, crieP = Math.max(appel, k01(T, k.oublie - 0.42, k.oublie - 0.06) * (1 - k01(T, k.echarpe6 + 1.0, k.echarpe6 + 1.5))), inspire = fen(T, k.oublie - 1.1, k.oublie - 0.7, k.oublie - 0.4, k.oublie - 0.1);
+  const garcon = pers(T, "garcon", GH, crieG > 0.4 ? F("plisse", "inquiet", "o") : F("grand", "inquiet", "ferme", [0, 0.1]), { torse: 0.02 + 0.16 * crieG * (0.7 + 0.3 * Math.sin(T * 8)), tete: [tG[0] + (s.startsWith("PAP") ? 0.5 * fen(T, k.papaCrie - 0.4, k.papaCrie, k.oublie - 0.5, k.oublie - 0.1) : 0) + tour, tG[1] - 0.18 * crieG, 0], g: porteVoix(GH, FACE_MER, ECH.garcon, [tG[0], tG[1] - 0.12, 0], 0.12, "g"), d: porteVoix(GH, FACE_MER, ECH.garcon, [tG[0], tG[1] - 0.12, 0], 0.12, "d"), kg: crieG, kd: crieG, ouv: crieG > 0.3 ? ouvG : 0, fort: 0.5, plie: 0.05 * crieG });
+  if (s === "PAS-1" || s === "PAS-2" || s === "PAS-4") { const p = pas(d, T); void p; return [papaDescend(d, T, s), pers(T, "garcon", s === "PAS-4" ? pDune(2.5, 61.5) : pDune(3.3, 60.4), F("grand", "inquiet", s === "PAS-4" ? "sourire" : "ferme", [0, 0.1]), { regard: s === "PAS-1" ? [P_HAUT[0] - 0.4, P_HAUT[1] + 2.0, P_HAUT[2] - 3.2] : M, ...coeur(s === "PAS-4" ? pDune(2.5, 61.5) : pDune(3.3, 60.4), FACE_MER, ECH.garcon), fort: 0.4 })]; }
   const tP = regarde(P_HAUT, FACE_MER, ECH.pere7, M), ouvP = T > k.oublie - 0.05 ? dit(d, T, 6, 52, 55) : appel > 0.6 ? bavarde(T, k.papaCrie - 0.1, k.oublie - 1.0) : 0, leve = 1;
   const papa = pers(T, "pere7", P_HAUT, crieP > 0.35 ? F("plisse", "inquiet", "o") : inspire > 0.3 ? F("ferme", "inquiet", "ferme") : F("normal", "inquiet", "ferme", [0, 0.1], undefined, s === "PAP-1" || s === "PAP-2" ? 1 : 0), { torse: 0.02 + 0.2 * crieP - 0.12 * inspire, tete: [tP[0] + (dansBAS ? -0.0 : 0) + (s === "CRI-1" ? -0.32 * (1 - crieP) : 0), tP[1] - 0.2 * crieP - 0.14 * inspire, 0], g: porteVoix(P_HAUT, FACE_MER, ECH.pere7, [tP[0], tP[1] - 0.12, 0], 0.16, "g"), kg: crieP, bd: [-0.3 - 1.75 * (0.25 + 0.75 * crieP) * leve, 0.32, -0.35], fort: 0.35, plie: 0.04 * crieP, ouv: ouvP, plus: lampeMain(1) });
   return [papa, garcon];
@@ -258,7 +265,7 @@ function enBas(d: Donnees, T: number, s: Seg): ActeurM {
 
 // ------------------------------------------------------------------ La foule regarde les vagues
 type Spect = { x: number; z: number; i: number; nom?: Nom };
-const SPECT: Spect[] = [{ x: -7.2, z: 23.35, i: 4, nom: "perle" }, { x: -5.6, z: 23.3, i: 7 }, { x: -4.0, z: 23.4, i: 2, nom: "facteur" }, { x: -2.35, z: 23.3, i: 9 }, { x: -0.8, z: 23.3, i: 1, nom: "lou" }, { x: 0.8, z: 23.45, i: 12, nom: "glacier" }, { x: 2.5, z: 23.3, i: 3 }, { x: 4.2, z: 23.4, i: 6 }, { x: -6.4, z: 25.4, i: 13 }, { x: -3.2, z: 25.5, i: 0 }, { x: -1.5, z: 25.3, i: 8 }, { x: 1.7, z: 25.5, i: 5 }, { x: 3.4, z: 25.4, i: 11 }];
+const SPECT: Spect[] = [{ x: -7.75, z: 23.35, i: 4, nom: "perle" }, { x: -6.15, z: 23.3, i: 7 }, { x: -4.15, z: 23.4, i: 2, nom: "facteur" }, { x: -2.15, z: 23.3, i: 9 }, { x: -0.6, z: 23.3, i: 1, nom: "lou" }, { x: 1.0, z: 23.45, i: 12, nom: "glacier" }, { x: 2.65, z: 23.3, i: 3 }, { x: 4.55, z: 23.4, i: 6 }, { x: -6.4, z: 25.4, i: 13 }, { x: -3.2, z: 25.5, i: 0 }, { x: -1.5, z: 25.3, i: 8 }, { x: 1.7, z: 25.5, i: 5 }, { x: 3.4, z: 25.4, i: 11 }];
 export const SPECT_LOIN: Passant[] = Array.from({ length: 64 }, (_, i) => { const c = i < 40, x = c ? -46 + 1.0 * i : 6 + 1.35 * (i - 40); return { p: [x + 0.4 * (alea(i * 3) - 0.5), Y_PROM, 23.7 + 1.9 * (i % 3) + 0.3 * alea(i)] as V3, ry: FACE_MER, i: i * 5 + 2, ech: 0.88 + 0.16 * alea(i * 2), bras: i % 3 ? "lampion" as const : "bas" as const, g: i }; }).filter((q) => q.p[0] < -8.4 || q.p[0] > 5.4);
 const regardent = (d: Donnees, T: number): ActeurM[] => SPECT.map((q) => {
   const p: V3 = [q.x, Y_PROM, q.z], g = q.i * 1.7, f = [F("grand", "inquiet", "ferme", [0, -0.2]), F("grand", "inquiet", "pince", [0, -0.2]), F("grand", "haut", "ferme", [0, -0.22])][q.i % 3], tremble = 0.03 * Math.sin(T * 6 + g), h = q.i % 4, mains: Pick<O, "bg" | "bd"> = h === 0 ? { bg: [-0.9 + tremble, -0.5, -1.6], bd: [-0.9 - tremble, -0.5, -1.6] } : h === 1 ? { bd: [-1.55, -0.55, -2.1] } : h === 2 ? { bg: [-0.3, 0.2, -0.4], bd: [-0.35, 0.2, -0.45] } : {}, o: O = { ...mains, tete: [0.08 * Math.sin(T * 0.9 + g), -0.42 + 0.02 * Math.sin(T * 1.3 + g), 0], torse: -0.05, fort: 0.3 }; void d;
@@ -266,8 +273,8 @@ const regardent = (d: Donnees, T: number): ActeurM[] => SPECT.map((q) => {
 });
 
 // ------------------------------------------------------------------ Les retrouvailles, au bord de l'eau
-export const P_RIVE: V3 = sable(-31.5, 4.05), M_RIVE: V3 = sable(-30.35, 4.3), G_RIVE: V3 = sable(-33.75, 5.0);
-const J_MAMAN = (d: Donnees) => trajet([[-25.6, 3.7], [-28.4, 4.35], [-30.2, 4.35]], K(d).pieds - 0.55, 1.75, { ryFin: -PI / 2 });
+export const P_RIVE: V3 = sable(-31.5, 4.05), M_RIVE: V3 = sable(-29.95, 4.25), G_RIVE: V3 = sable(-33.75, 5.0);
+const J_MAMAN = (d: Donnees) => trajet([[-25.6, 3.7], [-28.4, 4.35], [-29.95, 4.25]], K(d).pieds - 0.55, 1.75, { ryFin: -PI / 2 });
 const FACE_P = F("normal", "doux", "sourire", [0, 0.1], undefined, 1);
 /** L'écharpe qui descend autour du cou de papa (même dessin que le bisou du ponton, chapitre 2) : `k` 0 = au-dessus de sa tête, 1 = posée. */
 function echarpePasse(L: ListeO, sq: Sq, T: number, k: number): void {
@@ -287,19 +294,19 @@ function rive(d: Donnees, T: number, s: Seg): ActeurM[] {
     const a = k.sorti - 0.45, plonge = k01(T, a, a + 0.3), sort = k01(T, k.sorti - 0.08, k.sorti + 0.6), ryM = -PI / 2, p = M_RIVE, S = squelette(p, ryM, debout(0), eM), dans0 = pt(S.torse, [-0.6, 0.22, 0.14]), dev = (x: number): V3 => [p[0] - 0.62, p[1] + 1.52, p[2] - x], md = T < k.sorti - 0.08 ? vers([p[0] - 0.1, p[1] + 1.0, p[2] - 0.5], dans0, plonge) : vers(dans0, dev(0.3), sort), mg = vers([p[0] - 0.15, p[1] + 1.0, p[2] + 0.5], dev(-0.3), k01(T, k.sorti + 0.05, k.sorti + 0.55));
     const maman = perso("mere", p, ryM, tenue(T, p, ryM, eM, 0.7, { g: mg, d: md, tete: [0, mel(0.32, -0.02, sort), 0], torse: 0.05 }), sort > 0.6 ? F("joie", "triste", "sourire", undefined, undefined, 2) : F("bas", "doux", "sourire", undefined, undefined, 1), { etat: { saisit: ["echarpe"] }, plus: (L, sq) => { sacToile(L, sq as Sq, 1 - k01(T, k.sorti, k.sorti + 0.3)); if (T < k.sorti - 0.08) return; const g = pt(paume(sq as Sq, "g"), [0, 0, 0]), q = pt(paume(sq as Sq, "d"), [0, 0, 0]), o = k01(T, k.sorti + 0.35, k.sorti + 0.55); echarpeTenue(L, vers([q[0] + 0.05, q[1] - 0.03, q[2] + 0.06], g, o), q, T, 0.05 + 0.13 * sort); } });
     const papa = pers(T, "pere7", P_RIVE, sort > 0.5 ? F("grand", "haut", "o", [0, 0.1], undefined, 1) : FACE_P, { ry: PI / 2 + 0.25, tete: [0, 0.12, 0], bg: [-0.2, 0.12, -0.4 - 0.5 * sort], bd: [-0.2, 0.12, -0.4 - 0.5 * sort], fort: 0.3 });
-    return [maman, papa, pers(T, "garcon", G_RIVE, F("joie", "haut", "rire"), { regard: [M_RIVE[0], 2.0, M_RIVE[2]], bg: [-0.9, -0.45, -1.6], bd: [-0.9, -0.45, -1.6], fort: 0.4 })];
+    return [maman, papa, pers(T, "garcon", G_RIVE, F("joie", "haut", "rire"), { regard: [M_RIVE[0], 2.0, M_RIVE[2]], ...coeur(G_RIVE, FACE_MER, ECH.garcon), fort: 0.4 })];
   }
   // le bisou de plus : mêmes places, même cadre qu'au ponton ; puis le garçon se glisse entre eux
   const tp = k.mise - 0.32, tb = k.bisou - 0.32, passe = k01(T, tp, tp + 0.55), baise = k01(T, tb, tb + 0.32), pl = (a: number, b: number): V3 => [P_RIVE[0] - a, ySable(P_RIVE[2] - b), P_RIVE[2] - b], ry = FACE_MER, pP = P_RIVE, glisse = k01(T, k.bisou + 0.25, k.bisou + 1.0);
-  let q: Pose = { ...debout(T, 1.3), bg: [-0.12, 0.12, -0.35], bd: [-0.12, 0.12, -0.35], torse: 0.02, roulis: 0.05 * baise, tete: [0.1 * baise, 0.03 + 0.1 * passe * (1 - baise), mel(0.02, 0.2, baise)] };
-  const pG = vers(pl(1.55, 0.75), pl(-0.46, 0.72), glisse), Gd = squelette(pG, ry, { ...debout(T), y: -0.14 }, ECH.garcon), epaule = glisse;
+  let q: Pose = { ...debout(T, 1.3), bg: [-0.12, 0.12, -0.35], bd: [-0.12, 0.12, -0.35], torse: 0.02, roulis: 0.05 * baise - 0.09 * glisse, tete: [0.1 * baise * (1 - glisse), 0.03 + 0.1 * passe * (1 - baise) + 0.06 * glisse, mel(0.02, 0.2, baise * (1 - glisse))] };
+  const pG = vers(pl(1.55, 0.75), pl(-0.6, 0.74), glisse), Gd = squelette(pG, ry, { ...debout(T), y: -0.14 }, ECH.garcon), epaule = glisse;
   if (epaule > 0) q = saisir(pP, ry, eP, q, { d: pt(Gd.torse, [-0.1, 0.96, -0.34]) }, epaule);
   q = flechit(pP, ry, eP, plante(pP, ry, eP, respire(q, T, 1)), 0.1 + 0.06 * baise);
   const papa = perso("pere7", pP, ry, q, baise > 0.4 ? F("joie", "doux", "sourire", undefined, undefined, 1) : F("normal", "doux", "sourire", undefined, undefined, 1), { etat: { touche: ["mere", "garcon"] } });
-  const pM = pl(-1.02, -0.3), rm = ry + 0.82, S = papa.sq, h = mel(1.98, 1.0, passe); let m: Pose = { ...debout(T, 4), torse: mel(0.05, 0.17, baise), roulis: 0.02, tete: [mel(0.1, 0.3, baise), mel(-0.14, 0.04, baise), mel(0, -0.16, baise)] };
+  const penche = baise * (1 - glisse), pM = pl(-1.2, -0.28), rm = ry + 0.82, S = papa.sq, h = mel(1.98, 1.0, passe); let m: Pose = { ...debout(T, 4), torse: mel(0.05, 0.19, penche), roulis: 0.02 - 0.04 * glisse, tete: [mel(0.1, 0.3, penche) - 0.35 * glisse, mel(-0.14, 0.02, penche) + 0.16 * glisse, mel(0, -0.16, penche)] };
   m = saisir(pM, rm, eM, m, { g: pt(S.torse, [-0.34, h + 0.02, -0.36]), d: pt(S.torse, [-0.42, h - mel(0.05, 0.22, passe), 0.34]) });
-  const maman = perso("mere", pM, rm, plante(pM, rm, eM, m), baise > 0.4 ? F("ferme", "doux", "o", undefined, undefined, 1) : F("joie", "haut", "sourire", undefined, undefined, 1), { etat: { touche: ["pere7", "garcon"] }, plus: (L, sq) => { sacToile(L, sq as Sq, 0); if (passe >= 1) echarpeCouOuPasse(L, S as Sq, T); else echarpePasse(L, S as Sq, T, passe); } });
-  const eG = ECH.garcon, garcon = perso("garcon", pG, ry, flechit(pG, ry, eG, plante(pG, ry, eG, { ...debout(T, 2), bg: [mel(-0.2, -0.35, glisse), mel(0.2, 0.75, glisse), -0.7], bd: [mel(-0.2, -0.35, glisse), mel(0.2, 0.75, glisse), -0.7], tete: [mel(-0.55, 0.05, glisse), -0.05, 0.06 * glisse], torse: 0.03 }), 0.14 + 0.1 * Math.sin(PI * glisse)), glisse > 0.5 ? F("joie", "haut", "sourire") : F("joie", "haut", "rire"), { etat: { touche: ["mere", "pere7"], glisse: true } });
+  const maman = perso("mere", pM, rm, plante(pM, rm, eM, m), baise > 0.4 && glisse < 0.5 ? F("ferme", "doux", "o", undefined, undefined, 1) : F("joie", "haut", "sourire", undefined, undefined, 1), { etat: { touche: ["pere7", "garcon"] }, plus: (L, sq) => { sacToile(L, sq as Sq, 0); if (passe >= 1) echarpeCouOuPasse(L, S as Sq, T); else echarpePasse(L, S as Sq, T, passe); } });
+  const eG = ECH.garcon, garcon = perso("garcon", pG, ry, flechit(pG, ry, eG, plante(pG, ry, eG, { ...debout(T, 2), bg: [mel(-0.2, -0.35, glisse), mel(0.2, 0.75, glisse), -0.7], bd: [mel(-0.2, -0.35, glisse), mel(0.2, 0.75, glisse), -0.7], tete: [mel(-0.55, 0.05, glisse), -0.05, 0.06 * glisse], torse: 0.03 }), 0.14 + 0.1 * Math.sin(PI * glisse) + 0.2 * glisse), glisse > 0.5 ? F("joie", "haut", "sourire") : F("joie", "haut", "rire"), { etat: { touche: ["mere", "pere7"], glisse: true } });
   return [maman, papa, garcon];
 }
 const echarpeCouOuPasse = (L: ListeO, sq: Sq, T: number): void => echarpePasse(L, sq, T, 1);

@@ -124,8 +124,8 @@ function calcule(d: Donnees, T: number): OmbrePosee[] {
   const e = E(d), pl = H.seg(d, T);
   switch (pl) {
     case "dresse": case "ouvre": case "vide": {
-      const k = k01(T, e.dresse, 0.72), v = 0.1 * Math.sin(T * 5), base = mixP({ ...genoux(T, 0, 0.75), tete: [0, 0.25, 0], bg: [-0.9, 0, -1.2], bd: [-0.7, 0, -1.4] }, { ...debout(T), torse: 0.1 + 0.3 * v, tete: [0, -0.05 - v, 0], bg: [-3.95 - v, 0.1, -0.12], bd: [-2.18 + v, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] }, k), o = ombreMarc(T, { id: "ombre", x: mel(-1.25, -0.85, k), ech: 1.36, ouv: 0.4 + 0.9 * k * (0.6 + 0.4 * Math.sin(T * 6)), base }, []);
-      return [{ ...o, ouverte: k, allonge: mel(1, 1.42, k) }];
+      const k = k01(T, e.dresse, 0.72), v = 0.1 * Math.sin(T * 5), base = mixP({ ...genoux(T, 0, 0.75), tete: [0, 0.25, 0], bg: [-0.9, 0, -1.2], bd: [-0.7, 0, -1.4] }, { ...debout(T), torse: 0.1 + 0.3 * v, tete: [0, -0.05 - v, 0], bg: [-3.72 - v, 0.1, -0.12], bd: [-1.98 + 0.6 * v, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] }, k), o = ombreMarc(T, { id: "ombre", x: mel(-1.2, -0.6, k), ech: 1.28, ouv: 0.4 + 0.9 * k * (0.6 + 0.4 * Math.sin(T * 6)), base }, []);
+      return [{ ...o, ouverte: k, allonge: mel(1, 1.34, k) }];
     }
     case "rien": case "rejouent": case "enombres": case "rouge": case "verte": case "triche": return voisins(d, T);
     case "nuit": case "ombre": case "lui": {
@@ -162,7 +162,7 @@ function calcule(d: Donnees, T: number): OmbrePosee[] {
   }
 }
 function miniOmbres(T: number): OmbrePosee[] {
-  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.5, ech: 1.36, ouv: 1.5, base: { ...debout(T), torse: 0.1, tete: [0, -0.08, 0], bg: [-3.95, 0.1, -0.12], bd: [-2.18, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1, allonge: 1.42 }];
+  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.52, ech: 1.28, ouv: 1.5, base: { ...debout(T), torse: 0.1, tete: [0, -0.08, 0], bg: [-3.72, 0.1, -0.12], bd: [-2.06, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1, allonge: 1.34 }];
   const C = [G.tend(0.9, 1)];
   return ([1, 2, 3] as Ete[]).map((ete) => ombreMarc(T, { id: `ombre${ete}`, x: ({ 1: -1.52, 2: -0.36, 3: 0.8 } as Record<Ete, number>)[ete], y: 1.2, ech: 0.8, ete, ouv: 1.2 }, C)).map((o, i) => (i ? o : { ...o, plus: (L: ListeO) => plat(L, [0, 0.62, 0], [7, 1.24]) }));
 }
@@ -235,7 +235,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "nous": {
       // chacun de son côté : quand l'un regarde, l'autre vient de détourner les yeux
       const u = T - e.c(pl), fr = (u * 1.75) % 1, h = u < 1.9 || u > 2.75 ? Math.max(0, Math.sin(fr * PI)) : 0.5, ra = k01(u, 0.7, 1.0) * (1 - k01(u, 1.7, 1.95)), rm = k01(u, 1.85, 2.15), pm: V3 = [1.45, 0, 2.2], pa: V3 = [-1.3, 0, 2.6];
-      const pmz: Pose = { ...genouxSol(T, 0, 0.3), torse: mel(0.34, 0.14, rm), tete: [mel(0.1, -0.85, rm), mel(0.2, -0.12, rm), 0], bd: [mel(-1.0, -2.1, h), 0.05, -0.5], bg: [-0.7, 0.1, -0.5] };
+      const pmz: Pose = { ...genouxSol(T, 0, 0.3), torse: mel(0.34, 0.14, rm), tete: [mel(0.1, -0.85, rm), mel(0.2, -0.12, rm), 0], bd: [mel(-0.7, -1.75, h), 0.72, -0.35], bg: [-0.7, 0.1, -0.5] };
       return [marcV(pm, 0.35, pmz, cl(fm("normal", rm > 0.5 ? "inquiet" : "plat", rm > 0.5 ? "doux" : "ferme", oeil(rm > 0.5 ? -0.8 : 0.1, rm > 0.5 ? 0 : 0.4)), T), 3, -0.03, 0, { posture: "genoux", plus: (L, sq) => maillet(L, sq.coudeD) }),
         alma(pa, 0.1, respire({ ...debout(T), tete: [mel(-0.55, 0.75, ra), 0.04, 0], bg: [-1.05, -0.24, -1.15], bd: [-1.05, -0.24, -1.15] }, T), cl(fa("normal", "inquiet", "pince", oeil(mel(-0.4, 0.8, ra))), T, 0.4), { plus: (L, sq) => rouleau(L, tr(sq.torse, [0, 0.42, 0.62])) })];
     }

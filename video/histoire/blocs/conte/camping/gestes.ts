@@ -46,7 +46,7 @@ export const T_FRONT = 0.4;
 export function front(u: number, tient = 0.6): Calque {
   const fin = T_FRONT + tient; if (u <= 0 || u >= fin + 0.4) return RIEN;
   const k = k01(u, 0, T_FRONT) * (1 - k01(u, fin, fin + 0.4)), c = k01(u, T_FRONT - 0.05, T_FRONT + 0.22), s = 0.07 * Math.sin((u - T_FRONT) * 9) * k01(u, T_FRONT + 0.2, T_FRONT + 0.45);
-  return { k, vise: [-0.2, 0.64, 0.5], ouverte: k, tete: [s, mel(-0.16, 0.3, c), 0], torse: mel(-0.02, 0.17, c) };
+  return { k, vise: [-0.46, 0.78, 0.42], ouverte: k, tete: [s, mel(-0.16, 0.3, c), 0], torse: mel(-0.02, 0.17, c) };
 }
 /** 6. « Non » de la tête. */
 export function non(u: number, d = 1.0): Calque {

@@ -19,7 +19,7 @@ export function mobile(_d: Donnees, _T: number, _ou: string): ListeO { return li
 
 // ------------------------------------------------------------------ Les pigeons
 const auSol = (L: ListeO, T: number, P: Array<[number, number, number, number]>, part?: number): void => P.forEach(([x, z, ry, g]) => {
-  if (part !== undefined && T > part + 0.05 * (g % 5)) { if (T < part + 2.2) envol(L, T, part + 0.05 * (g % 5), [x, 0, z], PIGEONS[g % 6], { cap: Math.sign(x || 1) * (1.25 + 0.3 * alea(g)), ry0: ry, g, v: 1.35 }); return; }
+  if (part !== undefined && T > part + 0.05 * (g % 5)) { if (T < part + 2.2) envol(L, T, part + 0.05 * (g % 5), [x, 0, z], PIGEONS[g % 6], { cap: Math.sign(x || 1) * (z < 0 ? 2.5 : 1.25 + 0.3 * alea(g)), ry0: ry, g, v: z < 0 ? 1.9 : 1.35 }); return; }
   const c = 0.5 - 0.5 * Math.cos(T * 3.1 + g * 1.7), u = T * 0.32 + g; oiseau(L, tr(null, [x + 0.22 * Math.sin(u), 0, z + 0.14 * Math.cos(u * 1.3)], [0, ry + 0.5 * Math.sin(u), 0], 0.62), PIGEONS[g % 6], vie(T, g, { corps: [0, 0.5 * c, 0], tangage: 0.6 * c }, 0.5));
 });
 /** La nuit, les pigeons dorment autour de lui, en boule. */
@@ -72,7 +72,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "fete") { const on = pl === "abonne" && T > e.bouton - 0.02, k = pl === "abonne" ? k01(T, e.bouton - 0.02, e.bouton + 0.25) : 0, M = tr(null, [0.02, HB + 0.62, BANC[2] - 0.44], [-0.18, 0, 0]); B(L, [0, 0, -0.02], [1.5, 0.52, 0.05], "#7A4A22", "metal", M); pq(L, [0, 0, 0.012], [1.46, 0.485], texBouton(on), { M, alpha: true, brut: on ? mel(0.75, 1.1, k) : 0.7 }); if (k > 0) pq(L, [0, 0, 0.06], [2.6 * k, 1.5 * k], texHalo(), { M, additif: true, opac: 0.3 * k }); }
   switch (pl) {
     case "signe": case "cloche": case "doigts": {
-      auSol(L, T, [[-1.75, 2.5, 0.6, 1], [1.9, 2.7, -0.7, 2], [-2.5, 1.9, 0.3, 3], [2.5, 1.9, -1.2, 5]], e.frappe);
+      auSol(L, T, [[-1.75, -0.5, 0.6, 1], [1.45, -0.6, -0.7, 2], [-0.75, -1.2, 0.3, 3], [0.7, -1.1, -1.2, 5], [-2.35, 1.9, 0.9, 0], [2.4, 2.0, -0.9, 4]], e.frappe);
       const perch: Array<[number, number]> = [[1.55, 4], [-1.75, 2]]; perch.forEach(([x, g]) => (T > e.frappe ? envol(L, T, e.frappe + 0.02 * g, [x, HB, 0.9], PIGEONS[g], { cap: x > 0 ? 1.2 : -1.2, g, v: 1.4 }) : oiseau(L, tr(null, [x, HB, 0.9], [0, x > 0 ? -0.5 : 0.5, 0], 0.7), PIGEONS[g], vie(T, g))));
       const m = unDe(d, "malo", T); if (m && pl === "signe") e.d0.forEach((x, i) => eclat(L, T, x, pt(m.sq.coudeD, i ? [0.118 - (i - 1) * 0.079, -0.78, 0.05] : [0.2, -0.45, 0.3]), 0.8));
       if (T > e.frappe && T < e.frappe + 0.7) for (let j = 0; j < 3; j++) { const q = (T - e.frappe - 0.1 * j) / 0.45; if (q > 0 && q < 1) for (let i = 0; i < 18; i++) { const a = (i / 18) * PI * 2, r = 0.25 + 1.1 * q; B(L, [-1.0 + Math.sin(a) * r, HB + 0.12 + Math.cos(a) * r * 0.55, 1.28], [0.12 * (1 - q) + 0.02, 0.03, 0.02], "#FFD468", "lum", null, [0, 0, -a], 0.95 * (1 - q) + 0.1); } }
@@ -87,7 +87,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "place": auSol(L, T, [[-1.4, 4.4, 0.7, 1], [0.6, 5.1, -0.4, 2], [1.7, 4.2, -1.0, 3], [-0.4, 6.0, 0.2, 4], [2.4, 5.8, -1.3, 0], [-2.4, 5.6, 1.1, 5]], e.envol2); break;
     case "dame": { for (let i = 0; i < 2; i++) { const a = T * (1.9 + i * 0.4) + i * 3, b = Math.sin(T * 26 + i), p: V3 = [-3.95 + 0.62 * Math.sin(a), 1.95 + 0.22 * Math.sin(a * 1.7) - 0.35, -0.75 + 0.2 * Math.cos(a)], M = tr(null, p, [0.5, a, 0], 1); for (const s of [-1, 1]) B(L, [s * 0.075, 0, 0], [0.14, 0.012, 0.17], i ? "#FFD23A" : "#8FD0FF", "mat", M, [0, 0, s * (0.2 + 0.9 * Math.abs(b))]); } auSol(L, T, [[-5.3, -0.2, 0.9, 2], [-3.1, 0.5, -0.8, 3]]); break; }
     case "gardien": { const g = statue(1).sq; [[g.coudeG, 0.1, 3], [g.coudeD, -0.1, 1]].forEach(([M, r, i]) => { const q = pt(M as M4, [0, -0.12, 0]); oiseau(L, tr(null, [q[0], q[1] + 0.21, q[2]], [0, -0.4 + (r as number) * 4, 0], 0.66), PIGEONS[i as number], vie(T, i as number, { tasse: 0.4 })); }); auSol(L, T, [[5.4, 2.5, 0.8, 4], [7.4, 2.3, -0.9, 0]]); break; }
-    case "monsieur": case "quarante": auSol(L, T, pl === "monsieur" ? [[2.6, 1.0, 0.8, 1], [4.9, 0.7, -0.8, 5]] : [[4.7, 0.9, -0.8, 5]]); break;
+    case "monsieur": case "quarante": if (pl === "monsieur") auSol(L, T, [[2.6, 1.0, 0.8, 1], [4.9, 0.7, -0.8, 5]]); break;
     case "moi": case "ami": case "quatre": auSol(L, T, [[-1.35, 2.7, 0.7, 1], [1.5, 3.1, -0.8, 3], [-0.5, 3.6, 0.3, 5]]); break;
     case "pigeon": case "six": auSol(L, T, [[-1.3, 3.0, 0.7, 3], [1.55, 2.7, -0.9, 4]]); break;
     case "pieds": { for (const m of [unDe(d, "malo", T)]) if (m) for (const s of [m.sq.piedG, m.sq.piedD] as M4[]) eclat(L, T, t(d, 5, 5) + (s === m.sq.piedD ? 0.12 : 0), pt(s, [0, 0.05, 0.5]), 1.2); break; }
@@ -96,7 +96,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "menton": { const m = unDe(d, "malo", T); void m; break; }
     case "soir": case "assoit": case "trois": case "question": vapeur(L, [7.7, 1.35, 1.6], T, cam.pos, { n: 3, h: 0.6, r: 0.25, force: 0.16 }); poussiere(L, T, { c: [0, 3, 0], s: [14, 5, 8] }, 34, "#FFD89A", 0.9); break;
   }
-  if (ou === "nuit" && !mini) dodo(L, T, [[-2.0, 2.5, 0.7, 1], [2.05, 2.9, -0.6, 3], [-0.75, 4.9, 0.4, 5], [1.35, 5.6, -0.8, 4]]);
+  if (ou === "nuit" && !mini) {
+    if (pl === "menton") dodo(L, T, [[-2.0, 2.5, 0.7, 1], [2.05, 2.9, -0.6, 3], [-1.1, 5.4, 0.4, 5], [1.35, 6.0, -0.8, 4]]);
+    else if (pl === "quarante" || (pl === "effet" && T < e.repart)) dodo(L, T, [[4.75, 1.05, -0.5, 1], [3.6, 1.65, 0.3, 4]]);
+    else if (pl === "effet") auSol(L, T, [[4.75, 1.05, -0.5, 1], [3.6, 1.65, 0.3, 4]]);
+    else dodo(L, T, [[-2.0, 2.5, 0.7, 1], [1.95, 2.7, -0.6, 3]]);
+  }
   if (pl === "demain") auSol(L, T, [[PAN[0] + 0.5, PAN[2] + 2.2, 0.6, 3], [PAN[0] - 0.9, PAN[2] + 2.9, 1.0, 5]]);
   if (ou === "nuit") poussiere(L, T, { c: [1.5, 2.4, -0.4], s: [9, 4, 5] }, pl === "effet" ? 40 : 14, "#FFE0A0", pl === "effet" ? 1.0 : 0.6);
   if (pl === "effet") { // des étincelles douces montent des statues

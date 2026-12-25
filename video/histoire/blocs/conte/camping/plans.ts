@@ -64,7 +64,7 @@ export const PLANS_CAMPING: PlanGen[] = [
   // 8. LES ÉTÉS D'AVANT
   P("avant1", "à côté de lui, l'été d'avant : la même ombre, le même geste", 8, 0, (c) => { const k = lisse(c.p); return v(m3([-2.4, 2.3, 12.0], [-1.8, 2.3, 11.2], k), [0.1, 2.05, 0.6], 47, 0.5, 0.42, { flou: 0.05 }); }),
   P("avant2", "et celui d'avant : trois Marc côte à côte", 8, 8, (c) => { const k = pose(c, 1.0); return v(m3([-2.6, 2.2, 11.6], [-2.1, 2.45, 12.6], k), [0.05, 2.05, 0.6], 47, 0.5, 0.42, { flou: 0.05 }); }),
-  P("effet", "les ombres débordent de la toile et courent sur les pins et sur l'eau", 9, 0, (c) => { const k = 1 - (1 - Math.min(1, c.t / 2.4)) ** 2.4, q = lisse(c.p); return v(m3([-0.4, 3.0, 13.2], [mel(-0.2, 0.5, q), 8.8, 22.4], k), m3([0.1, 2.2, 0.6], [-1.25, 3.7, -2.4], k), mel(48, 56, k), 0.5, mel(0.44, 0.47, k), { flou: 0.0, bloom: 0.22 }); }),
+  P("effet", "les ombres débordent de la toile et courent sur les pins et sur l'eau", 9, 0, (c) => { const k = 1 - (1 - Math.min(1, c.t / 2.4)) ** 2.4, q = lisse(c.p); return v(m3([-0.4, 3.0, 13.2], [mel(0.0, 0.6, q), 11.6, 20.4], k), m3([0.1, 2.2, 0.6], [-1.15, 2.6, 0], k), mel(48, 55, k), 0.5, mel(0.44, 0.56, k), { flou: 0.0, bloom: 0.22 }); }),
   // 9. BIEN DORMI ?
   P("matin1", "premier matin : il tend un bol, il sourit, il tourne la tête trop tard", 10, 0, (c) => TAB(c, 1)),
   P("matin2", "un autre été, le même matin", 10, 3, (c) => TAB(c, 1)),

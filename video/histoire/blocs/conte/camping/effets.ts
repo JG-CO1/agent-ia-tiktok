@@ -6,7 +6,7 @@ import { brasVers } from "../physique/mouvement";
 import { acteurs, bolDe, casserole, instantBol, ombresDe, tabouretDe, torche, type OmbrePosee } from "./acteurs";
 import { E, H, H_TAB, MINI, PI, PORTE, TABLE, T_PRES, TF, alea, fen, hToile, k01, lisse, mel, porteDe, pt, tr, trouPorte, type Donnees, type Lieu, type M4, type V3 } from "./histoire";
 import { toilesDe, ORANGE } from "./lieux";
-import { bol, lattes, pans, tabouret } from "./objets";
+import { bol, herisson, lattes, pans, tabouret } from "./objets";
 import { silhouette, type Contours, type P2 } from "./ombres";
 import { bx, liste, sp, tube, vapeur, type ListeO } from "./outils";
 import { texHalo, texHaloChaud } from "../atelier/toile";
@@ -27,8 +27,8 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 
 // ------------------------------------------------------------------ Les surfaces de l'effet
 /** Le plan (vertical) posé devant les pins de gauche, et la nappe posée sur l'eau : centre, taille ; et la place du géant dessus (abscisse, pied, échelle). */
-export const S_PINS = { z: 1.95, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.75, ech: 3.15 } as const;
-export const S_EAU = { y: -0.27, x0: 0.4, x1: 14.4, z0: -8.6, z1: -44, x: 6.6, ech: 3.9, etire: 2.75 } as const;
+export const S_PINS = { z: 1.95, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.35, ech: 3.15 } as const;
+export const S_EAU = { y: -0.27, x0: -4, x1: 14.4, z0: -8.6, z1: -44, x: 5.2, ech: 3.5, etire: 3.0 } as const;
 
 // ------------------------------------------------------------------ Croquis : une ombre en bandes
 const NODE = typeof (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement === "undefined";
@@ -54,7 +54,7 @@ function croquisOmbres(L: ListeO, d: Donnees, T: number, ou: Lieu): void {
 const face = (p: V3, cam: Cam): number => Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]);
 export function halo(L: ListeO, p: V3, s: number, cam: Cam, opac: number, chaud = true, sy = s): void { L.p.push({ m: tr(null, p, [0, face(p, cam), 0], [s, sy, 1]), tex: chaud ? texHaloChaud() : texHalo(), alpha: true, additif: true, opac: Math.round(opac * 20) / 20, brut: 0.8 }); }
 /** Lucioles : points chauds qui dérivent, jamais devant un visage (elles restent loin de la caméra). */
-function lucioles(L: ListeO, T: number, c: V3, s: V3, n: number, coul = "#FFE58A"): void { for (let i = 0; i < n; i++) { const k = 0.5 + 0.5 * Math.sin(T * (0.9 + 0.7 * alea(i)) + i * 2.1), e = 0.05 + 0.05 * k; bx(L, [c[0] + (alea(i * 3) - 0.5) * s[0] + 0.5 * Math.sin(T * 0.5 + i), c[1] + (alea(i * 5) - 0.5) * s[1] + 0.3 * Math.sin(T * 0.8 + i * 2), c[2] + (alea(i * 7) - 0.5) * s[2] + 0.4 * Math.cos(T * 0.4 + i)], [e, e, e], coul, "lum", [i, i, 0], null, 0.5 + 0.9 * k, false); } }
+function lucioles(L: ListeO, T: number, c: V3, s: V3, n: number, coul = "#FFE58A"): void { for (let i = 0; i < n; i++) { const k = 0.5 + 0.5 * Math.sin(T * (0.9 + 0.7 * alea(i)) + i * 2.1), e = 0.035 + 0.045 * k; bx(L, [c[0] + (alea(i * 3) - 0.5) * s[0] + 0.5 * Math.sin(T * 0.5 + i), c[1] + (alea(i * 5) - 0.5) * s[1] + 0.3 * Math.sin(T * 0.8 + i * 2), c[2] + (alea(i * 7) - 0.5) * s[2] + 0.4 * Math.cos(T * 0.4 + i)], [e, e, e], coul, "lum", [i, i, 0], null, 0.5 + 0.9 * k, false); } }
 /** Reflets de lune, de tente, sur l'eau : touches claires qui frémissent. */
 function reflets(L: ListeO, T: number, x: number, z0: number, sens: 1 | -1, coul: string, n: number, l: number, p: number, y: number, lum: number): void { for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, w = l * (0.4 + 0.9 * u) * (0.35 + 0.65 * alea(i * 3)), f = 0.6 + 0.4 * Math.sin(T * 1.7 + i * 1.9); bx(L, [x + (alea(i * 7) - 0.5) * l * 0.7 + 0.12 * Math.sin(T * 1.1 + i), y, z0 + sens * p * u], [w * f, 0.012, 0.08 + 0.22 * u], coul, "lum", undefined, null, lum * (0.55 + 0.45 * f), false); } }
 function brume(L: ListeO, T: number, cam: Cam, z: number, n: number, op: number, y = 0.1): void { for (let i = 0; i < n; i++) { const x = -9 + ((i * 18) / (n - 1)) + 1.2 * Math.sin(T * 0.16 + i * 1.7), q: V3 = [x, y + 0.25 * Math.sin(i * 2.3), z + 1.4 * Math.sin(i * 3.1)]; L.p.push({ m: tr(null, q, [0, face(q, cam), 0], [6.5, 1.9, 1]), tex: texHalo(), alpha: true, opac: Math.round(op * (0.8 + 0.2 * Math.sin(T * 0.4 + i)) * 20) / 20, brut: 0.85 }); } }
@@ -83,15 +83,15 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (pl === "effet") {
       // la lumière sort de la tente : des poussières dorées montent, l'eau s'allume
       const k = k01(T, e.deborde - 0.2, e.deborde + 1.0); for (let i = 0; i < 70; i++) { const u = (alea(i * 3) + (T - e.deborde) * (0.1 + 0.1 * alea(i))) % 1, a = alea(i * 7) * PI * 2, r = 1.5 + 7 * u * alea(i * 5 + 1); if (u < 0) continue; const s = 0.07 * Math.sin(PI * u) * k; if (s < 0.008) continue; bx(L, [Math.cos(a) * r, 1 + 8.5 * u, -1.2 + Math.sin(a) * r * 0.55], [s, s, s], i % 3 ? "#FFD98A" : "#FFB45A", "lum", [i, i * 2, T], null, 1.2, false); }
-      reflets(L, T, 6.2, -8.8, -1, "#FFB45A", 34, 7.5, 27, -0.279, 0.62 * k);
+      
     }
   }
-  if (ou === "allee") { lucioles(L, T, [0, 3.0, -8], [12, 5, 24], 40); reflets(L, T, 0.6, -41, -1, "#CFE0FF", 26, 5, 40, -0.28, 0.8); for (const t of toilesDe("allee")) { const c = pt(t.M, [0, 2.2, -0.5]); halo(L, c, 9.5, cam, 0.3, true, 7.5); } }
+  if (ou === "allee") { lucioles(L, T, [0, 3.4, -9], [12, 4.6, 22], 34); if (pl === "rejouent") { const u = T - e.c("rejouent"); herisson(L, [-1.15 + 0.62 * u, 0, 0.75], PI / 2, T); } reflets(L, T, 0.6, -41, -1, "#CFE0FF", 26, 5, 40, -0.28, 0.8); for (const t of toilesDe("allee")) { const c = pt(t.M, [0, 2.2, -0.5]); halo(L, c, 9.5, cam, 0.3, true, 7.5); } }
   if (ou === "tente") { halo(L, [0, 3.4, 3.2], 3.4, cam, 0.42 + 0.03 * Math.sin(T * 2)); for (let i = 0; i < 24; i++) { const u = (alea(i * 3) + T * 0.03) % 1, s = 0.022 + 0.02 * alea(i); bx(L, [(alea(i * 5) - 0.5) * 4.6 + 0.15 * Math.sin(T + i), 0.4 + 3.6 * u, 1.2 + 4.4 * alea(i * 7)], [s, s, s], "#FFE0A0", "lum", [i, i, 0], null, 0.9 * Math.sin(PI * u), false); }
     if (pl === "vide") for (let i = 0; i < 3; i++) { const u = (T * 0.5 + i / 3) % 1; void u; } }
   if (ou === "rive") { const j = pl === "midi" ? k01(T, e.midi, e.midi + 2.6) : 0; brume(L, T, cam, 5.6, 6, 0.34 * (1 - 0.85 * j), -0.15); brume(L, T + 9, cam, -8.4, 6, 0.4 * (1 - 0.9 * j), 0.7); reflets(L, T, 0.4, 3.6, 1, "#D8F2FF", 26, 3.4, 7, -0.44, 0.62 + 0.2 * j); canards(L, T, e.c("ete1")); for (let i = 0; i < 5; i++) { const u = T * 0.5 + i * 1.3, x = -2.4 + ((u * 1.1) % 6), y = 5.6 + 0.4 * Math.sin(u * 2 + i) + 0.35 * i, b = Math.sin(T * 9 + i); for (const s of [-1, 1]) bx(L, [x + s * 0.13, y + 0.04 * b, -7], [0.28, 0.035, 0.1], "#FFFFFF", "mat", [0, 0, s * 0.5 * b], null, undefined, false); } if (pl === "midi") papillons(L, T);
     const ib = pl === "midi" ? 9 : pl === "matin4" ? T - e.c("matin4") : instantBol(d, T, pl), pb = bolDe(ib).p; vapeur(L, [pb[0], Math.max(TABLE.s[1], pb[1]) + 0.2, pb[2]], T, cam.pos, { n: 3, h: 0.6, r: 0.24, force: 0.2, vite: 0.6 }); }
-  if (ou === "quai") { lucioles(L, T, [0, 2.6, -2.4], [11, 4, 5], 26); halo(L, [0, 2.2, -3.9], 11, cam, 0.42, true, 8.6); reflets(L, T, 0, 3.8, 1, "#FFB45A", 40, 4.6, 7.5, -0.44, 0.85); reflets(L, T + 5, 2.6, 4.0, 1, "#CFE0FF", 14, 2.4, 7, -0.438, 0.6); for (const x of [-1.6, 1.62]) halo(L, [x, 0.5, 3.0], 1.5, cam, 0.5);
+  if (ou === "quai") { lucioles(L, T, [0, 2.6, -2.4], [11, 4, 5], 26); halo(L, [0, 2.2, -3.9], 11, cam, 0.42, true, 8.6); reflets(L, T, 0, 3.8, 1, "#FFB45A", 34, 3.8, 7.5, -0.44, 0.62); reflets(L, T + 5, 2.6, 4.0, 1, "#CFE0FF", 14, 2.4, 7, -0.438, 0.6); for (const x of [-1.6, 1.62]) halo(L, [x, 0.5, 3.0], 1.5, cam, 0.5);
     const u = T - e.checkQ - 0.76; if (pl === "check" && u > 0 && u < 0.9) for (let i = 0; i < 12; i++) { const a = i * 0.524, r = 0.18 + 0.75 * lisse(Math.min(1, u / 0.6)), s = 0.1 * (1 - u / 0.9); bx(L, [-0.02 + r * Math.cos(a), 2.95 + r * Math.sin(a), -3.28], [s * 1.8, s * 0.6, 0.03], i % 2 ? "#FFF2C0" : "#FFC24A", "lum", [0, 0, a], null, 1.2, false); } }
   return L;
 }

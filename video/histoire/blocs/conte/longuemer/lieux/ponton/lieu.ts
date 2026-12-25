@@ -51,16 +51,16 @@ function eclairage(d: Donnees, T: number): Eclairage {
   }
   if (p === "DIM") return s === "DIM-5" ? { ...OR, ciel: { ...DIMANCHE.ciel }, hemi: DIMANCHE.hemi } : DIMANCHE;
   // ---- la tempête
-  const e = eclair(d, T), N = (o: Partial<Eclairage> = {}): Eclairage => ({ ...NOIR, ...o, ciel: { ...NOIR.ciel, eclair: 0.62 * e }, hemi: [NOIR.hemi[0], NOIR.hemi[1], NOIR.hemi[2] * (1 + 1.5 * e)], envI: NOIR.envI + 0.16 * e });
+  const e = eclair(d, T), N = (o: Partial<Eclairage> = {}): Eclairage => ({ ...NOIR, ...o, ciel: { ...NOIR.ciel, eclair: 0.62 * e }, hemi: [NOIR.hemi[0], NOIR.hemi[1], NOIR.hemi[2] * (1 + 1.5 * e)], soleil: { ...NOIR.soleil, i: NOIR.soleil.i * (1 + 2.4 * e) }, envI: NOIR.envI + 0.16 * e });
   if (s === "TEM-1") { const m = k01(T, a0 + 0.3, a0 + 2.6); return { ...LOURD, hemi: [LOURD.hemi[0], LOURD.hemi[1], mel(0.86, 0.6, m)], soleil: { ...LOURD.soleil, i: mel(1.5, 0.6, m) } }; }
   if (s === "TEM-2") { const m = k01(T, a0 + 0.1, a0 + 2.2); return { ...LOURD, envI: mel(0.32, 0.12, m), hemi: ["#8E9AA8", "#4A4A4E", mel(0.64, 0.4, m)], soleil: { ...LOURD.soleil, i: mel(0.8, 0.08, m) } }; }
   if (s === "TEM-3") { const L = autresA(d, T, s).slice(0, 3).map((b) => la(dans(b.M, [0, 2.0, 1.6]), "#FFD9A0", 5, 9)); return N({ lampes: L }); }
   if (s === "TEM-5") return N({ lampes: [la([PLACE_J[0] + 0.5, 3.6, PLACE_J[1] + 0.2], "#A8C0F4", 9, 11), la([XE + 1.1, 3.0, -18.3], "#FFD9A0", 5, 7), la([PX - 1, 4.2, -14], "#9CB4F0", 7, 12)] });
   if (s === "TEM-8") return N({ lampes: [la([FEN.x + 0.2, FEN.y0 + 1, 28.6], LAMPE, 12 * lampePetit(d, T), 14)] });
   const l = pt(corpsPaume(d, T, "petit"), [0, 0, s === "TEM-10" ? 0.3 : 0.25]), on = lampePetit(d, T);
-  const nuit = s === "TEM-9" ? 0.7 + 0.5 * Math.sin((T - a0) * 2.4) : s === "TEM-10" ? 0.7 + 0.7 * k01(T, k.eteigne, k.eteigne + 1.4) : 0.9; void fatigue;
+  const nuit = s === "TEM-9" ? 0.7 + 0.5 * Math.sin((T - a0) * 2.4) : s === "TEM-10" ? 0.75 + 1.1 * k01(T, k.eteigne - 0.1, k.eteigne + 1.1) : 0.9; void fatigue;
   if (s === "TEM-4" || s === "TEM-9") return N({ lampes: [la([FEN.x + 0.3, YC + 2.6, 32.0], "#8AA4E4", 5 * nuit, 8), la([FEN.x + 0.1, FEN.y0 + 0.8, 28.4], s === "TEM-4" ? "#B8CCF4" : LAMPE, s === "TEM-4" ? 2.6 : 5 * on, 6), la([l[0], l[1], l[2] + 0.2], LAMPE, 3.2 * on, 5)] });
-  return N({ hemi: ["#6A80B4", "#34384A", 0.62 * (1 + 1.3 * e)], lampes: [la([FEN.x + (s === "TEM-7" ? 1.6 : 0.2), YC + 2.5, 32.6], "#7A94D8", 4.5 * nuit, 8), la(s === "TEM-10" ? [l[0] - 0.1, l[1] + 0.35, l[2] - 0.35] : [l[0], l[1] + 0.1, l[2] + 0.15], LAMPE, (s === "TEM-10" ? 6 : 5) * on, 7)] });
+  return N({ hemi: ["#6A80B4", "#34384A", (s === "TEM-10" ? 0.62 + 0.3 * k01(T, k.eteigne, k.eteigne + 1.2) : 0.62) * (1 + 1.3 * e)], lampes: [la([FEN.x + (s === "TEM-7" ? 1.6 : 0.2), YC + 2.5, 32.6], "#7A94D8", 4.5 * nuit, 8), la(s === "TEM-10" ? [l[0] - 0.1, l[1] + 0.35, l[2] - 0.35] : [l[0], l[1] + 0.1, l[2] + 0.15], LAMPE, (s === "TEM-10" ? 6 : 5) * on, 7)] });
 }
 const corpsPaume = (d: Donnees, T: number, id: string) => { const a = qui(jeu(d, T), id), m = corps(a, "mainD"); return tr(null, m, [0, a.ry, 0]); };
 
@@ -122,7 +122,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
       const l = s === "SOI-4" ? dans(B.M, [0, 1.95, 2.72]) : (() => { const q = corps(qui(jeu(d, T), "pere"), "mainD"); return s === "SOI-5" ? dans(B.M, [1.12, 1.95, -0.9]) : [q[0], q[1] - 0.33, q[2]] as V3; })();
       const loin = Math.hypot(cam.pos[0] - l[0], cam.pos[2] - l[2]);
       if (s === "SOI-4") { tube(L, dans(B.M, [0, 1.1, 2.78]), dans(B.M, [0, 2.5, 2.72]), 0.07, "#8A5A36", "bois"); lampeTempete(L, tr(null, dans(B.M, [0, 2.42, 2.95]), [0.1 * Math.sin(T * 2.3), 0, 0.12 * Math.sin(T * 1.9)]), c); halo(L, dans(B.M, [0, 2.1, 2.95]), cam.pos, 1.5, 0.5 * c); }
-      else { halo(L, l, cam.pos, s === "SOI-6" ? 2.6 : loin > 25 ? 1.9 : 1.6, (s === "SOI-6" ? 1.0 : 0.7) * c); if (s === "SOI-6") { sp(L, l, [0.55, 0.55, 0.55], LAMPE, "lum", undefined, null, 0.4 + 2.6 * c); halo(L, l, cam.pos, 1.3, 0.9 * c); } }
+      else { halo(L, l, cam.pos, s === "SOI-6" ? 2.1 : loin > 25 ? 1.9 : 1.6, (s === "SOI-6" ? 0.6 : 0.7) * c); if (s === "SOI-6") { sp(L, l, [0.55, 0.55, 0.55], LAMPE, "lum", undefined, null, 0.4 + 2.6 * c); halo(L, l, cam.pos, 0.9, 0.8 * c); } }
       reflet(L, l, cam.pos, (s === "SOI-6" ? 0.8 : 0.6) * c, Math.min(20, loin * 0.55), s === "SOI-6" ? 3.2 : 2.0);
     }
     if (s === "SOI-1") { halo(L, [FEN.x, FEN.y0 + 1, ZM - 0.5], cam.pos, 2.6, 0.16); papillons(L, T, [FEN.x + 0.5, FEN.y0 + 1.4, 29.0]); }
@@ -150,7 +150,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     sp(L, [PLACE_J[0] + 0.25 + 0.25 * Math.sin(T), w + 0.14, PLACE_J[1] + 0.6], [0.6, 0.6, 0.6], "#F2C21E", "lisse"); return L; // sa bouée jaune, seule
   }
   if (s === "TEM-8") { pl([-24, 7, 14], [30, 15, 20], 460, 0.4); couvercle(L, T, 1); embruns(L, T); const on = lampePetit(d, T), q: V3 = [FEN.x + 0.1, FEN.y0 + 0.9, ZM - 0.4]; halo(L, q, cam.pos, 3.0, 0.9 * on); halo(L, q, cam.pos, 1.1, 0.9 * on); }
-  else pl([FEN.x, 7, 28.1], [12, 7, 2.6], 190, 0.26);
+  else pl([FEN.x, 7, 28.1], [12, 7, 2.6], 160, 0.2);
   if (s === "TEM-7") { couvercle(L, T, 1); embruns(L, T); }
   const on = lampePetit(d, T), n = comptes(d, T, s);
   if (s !== "TEM-7") for (const r of [0, PI]) pq(L, [FEN.x, FEN.y0 + FEN.h / 2, ZV + (r ? -0.055 : 0.055)], [FEN.l - 0.1, FEN.h - 0.12], texBuee(n, !!r), { r: [0, r, 0], alpha: true, rug: 0.5 });

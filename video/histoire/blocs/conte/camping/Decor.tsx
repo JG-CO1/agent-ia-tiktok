@@ -22,6 +22,8 @@ const ENCRE = "#3A1408";
 /** Un canevas de travail partagé (une ombre à la fois). */
 let brouillon: HTMLCanvasElement | null = null;
 function feuille(w: number, h: number): Ctx { brouillon ??= document.createElement("canvas"); if (brouillon.width !== w || brouillon.height !== h) { brouillon.width = w; brouillon.height = h; } const c = brouillon.getContext("2d")!; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.filter = "none"; c.clearRect(0, 0, w, h); return c; }
+let second: HTMLCanvasElement | null = null;
+function feuille2(w: number, h: number): Ctx { second ??= document.createElement("canvas"); second.width = w; second.height = h; const c = second.getContext("2d")!; c.fillStyle = "#000"; return c; }
 const trace = (c: Ctx, P: P2[], v: (x: number, y: number) => [number, number]): void => { c.beginPath(); P.forEach((p, i) => { const q = v(p[0], p[1]); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); };
 /** Le contour en encre, trous percés, bras cerné d'un filet : dessiné net sur le brouillon. `filet` = épaisseur du filet (px). */
 function encre(c: Ctx, C: Contours, v: (x: number, y: number) => [number, number], filet: number, coul = ENCRE): void {
@@ -57,11 +59,17 @@ function dessinePins(c: Ctx, w: number, h: number, o: OmbrePosee, T: number, cam
   encre(b, silhouette(o, T), (x, y) => v(S_PINS.x + x * S_PINS.ech, y * S_PINS.ech), 0.055 * S_PINS.ech * k * 0.55, "#06140F");
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.filter = "none"; c.clearRect(0, 0, w, h);
   c.fillStyle = "#000"; for (const P of m.pins) if (P.length > 2) { trace(c, P, v); c.fill(); } c.globalCompositeOperation = "destination-out"; for (const P of m.tente) { trace(c, P, v); c.fill(); }
-  c.globalCompositeOperation = "source-in"; c.filter = "blur(3px)"; c.drawImage(brouillon!, 0, 0); c.filter = "none"; c.globalCompositeOperation = "source-over";
+  // la lumière de la tente se pose sur les branches (chaude, plus forte près de la toile), et l'ombre s'y découpe
+  const [lx, ly] = v(-3.0, 3.4), g = c.createRadialGradient(lx, ly, 20, lx, ly, w * 1.05); g.addColorStop(0, "rgba(255,176,84,0.66)"); g.addColorStop(0.5, "rgba(255,158,66,0.46)"); g.addColorStop(1, "rgba(255,140,60,0.10)");
+  c.globalCompositeOperation = "source-in"; c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
+  const m2 = feuille2(w, h); for (const P of m.pins) if (P.length > 2) { trace(m2, P, v); m2.fill(); } m2.globalCompositeOperation = "destination-out"; for (const P of m.tente) { trace(m2, P, v); m2.fill(); } m2.globalCompositeOperation = "source-in"; m2.filter = "blur(3px)"; m2.drawImage(brouillon!, 0, 0); c.globalAlpha = 0.9; c.drawImage(m2.canvas, 0, 0); c.globalAlpha = 1;
 }
 function dessineEau(c: Ctx, w: number, h: number, o: OmbrePosee, T: number): void {
   const b = feuille(w, h), v = (x: number, y: number): [number, number] => [((S_EAU.x + x * S_EAU.ech - S_EAU.x0) / (S_EAU.x1 - S_EAU.x0)) * w, (1 - (y * S_EAU.ech * S_EAU.etire) / (S_EAU.z0 - S_EAU.z1)) * h];
   encre(b, silhouette(o, T), v, 5, "#071A33"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.filter = "none"; c.clearRect(0, 0, w, h);
+  // une nappe de lumière chaude, étirée par les vaguelettes
+  { const [cx, cy] = v(0, 1.5); c.save(); c.translate(cx, cy); c.scale(0.44, 1); const q = c.createRadialGradient(0, 0, 20, 0, 0, h * 0.46); q.addColorStop(0, "rgba(255,178,92,0.85)"); q.addColorStop(0.55, "rgba(255,160,74,0.6)"); q.addColorStop(1, "rgba(255,150,70,0)"); c.fillStyle = q; c.fillRect(-w, -h, 2 * w, 2 * h); c.restore();
+    c.globalCompositeOperation = "destination-out"; for (let y = 0; y < h; y += 13) { c.globalAlpha = 0.22 + 0.2 * Math.sin(y * 0.4 + T * 2.2); c.fillRect(((y * 37) % w) - w * 0.3 + 14 * Math.sin(T * 1.6 + y), y, w * 0.55, 5); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
   // l'eau frémit : l'ombre glisse par bandes
   for (let y = 0; y < h; y += 4) { const u = 1 - y / h, d = (5 + 9 * u) * Math.sin(y * 0.055 + T * 2.1) + 4 * Math.sin(y * 0.13 - T * 3.0); c.globalAlpha = 0.9 - 0.12 * (0.5 + 0.5 * Math.sin(y * 0.21 + T * 2.6)); c.drawImage(brouillon!, 0, y, w, 4, d, y, w, 4); }
   c.globalAlpha = 1;
@@ -76,13 +84,13 @@ function surface(w: number, h: number, ordre: number): Surface {
 const jeter = (s: Surface): void => { s.tex.dispose(); s.mat.dispose(); };
 const Toiles: React.FC<{ d: Donnees; T: number; ou: Lieu; cam: Cam }> = ({ d, T, ou, cam }) => {
   const S = useMemo(() => toilesDe(ou).map((t) => { const h = Math.round((t.px * TF) / (2 * TW)), s = surface(t.px, h, 3); s.mesh.matrix.copy(t.M.clone().multiply(tr(null, [0, TF / 2, 0.034], undefined, [2 * TW, TF, 1]) as M4)); s.mat.color.setScalar(0.97); return { t, s }; }), [ou]);
-  const G = useMemo(() => { if (ou !== "camp") return null; const p = surface(900, Math.round((900 * (S_PINS.y1 - S_PINS.y0)) / (S_PINS.x1 - S_PINS.x0)), 4), e = surface(700, 1200, 4); p.mesh.matrix.copy(tr(null, [(S_PINS.x0 + S_PINS.x1) / 2, (S_PINS.y0 + S_PINS.y1) / 2, S_PINS.z], undefined, [S_PINS.x1 - S_PINS.x0, S_PINS.y1 - S_PINS.y0, 1])); e.mesh.matrix.copy(tr(null, [(S_EAU.x0 + S_EAU.x1) / 2, S_EAU.y, (S_EAU.z0 + S_EAU.z1) / 2], [-Math.PI / 2, 0, 0], [S_EAU.x1 - S_EAU.x0, S_EAU.z0 - S_EAU.z1, 1])); return { p, e }; }, [ou]);
+  const G = useMemo(() => { if (ou !== "camp") return null; const p = surface(900, Math.round((900 * (S_PINS.y1 - S_PINS.y0)) / (S_PINS.x1 - S_PINS.x0)), 4), e = surface(900, 1200, 4); p.mesh.matrix.copy(tr(null, [(S_PINS.x0 + S_PINS.x1) / 2, (S_PINS.y0 + S_PINS.y1) / 2, S_PINS.z], undefined, [S_PINS.x1 - S_PINS.x0, S_PINS.y1 - S_PINS.y0, 1])); e.mesh.matrix.copy(tr(null, [(S_EAU.x0 + S_EAU.x1) / 2, S_EAU.y, (S_EAU.z0 + S_EAU.z1) / 2], [-Math.PI / 2, 0, 0], [S_EAU.x1 - S_EAU.x0, S_EAU.z0 - S_EAU.z1, 1])); return { p, e }; }, [ou]);
   useEffect(() => () => { S.forEach((q) => jeter(q.s)); if (G) { jeter(G.p); jeter(G.e); } }, [S, G]);
   const P = cam.pos as V3;
   useMemo(() => {
     const Q = ombresDe(d, T), porte = ou === "camp" || ou === "tente" ? porteDe(d, T) : null;
     for (const { t, s } of S) { dessineToile(s.cv.getContext("2d")!, s.cv.width, s.cv.height, t, Q.filter((o) => o.toile === t.id), T, porte); s.tex.needsUpdate = true; }
-    if (G) { const a = Q.find((o) => o.toile === "pins"), b = Q.find((o) => o.toile === "eau"); G.p.mesh.visible = !!a; G.e.mesh.visible = !!b; if (a) { dessinePins(G.p.cv.getContext("2d")!, G.p.cv.width, G.p.cv.height, a, T, P); G.p.tex.needsUpdate = true; G.p.mat.opacity = 0.86 * a.k; } if (b) { dessineEau(G.e.cv.getContext("2d")!, G.e.cv.width, G.e.cv.height, b, T); G.e.tex.needsUpdate = true; G.e.mat.opacity = 0.84 * b.k; } }
+    if (G) { const a = Q.find((o) => o.toile === "pins"), b = Q.find((o) => o.toile === "eau"); G.p.mesh.visible = !!a; G.e.mesh.visible = !!b; if (a) { dessinePins(G.p.cv.getContext("2d")!, G.p.cv.width, G.p.cv.height, a, T, P); G.p.tex.needsUpdate = true; G.p.mat.opacity = a.k; } if (b) { dessineEau(G.e.cv.getContext("2d")!, G.e.cv.width, G.e.cv.height, b, T); G.e.tex.needsUpdate = true; G.e.mat.opacity = 0.95 * b.k; } }
   }, [S, G, d, T, ou, P]);
   return <>{S.map(({ t, s }) => <primitive key={t.id} object={s.mesh} />)}{G && <><primitive object={G.p.mesh} /><primitive object={G.e.mesh} /></>}</>;
 };

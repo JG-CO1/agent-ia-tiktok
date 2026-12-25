@@ -50,9 +50,10 @@ export type EtatBarque = { M: M4; ph: number; rames: "non" | "nage" | "rentre"; 
 /** Un coup de lampe par mot (« Un coup. Deux coups. Trois coups. ») : la même impulsion que `troisCoups`, posée sur la voix. */
 const PAS = D_COUPS / 3;
 export const coupA = (T: number, t0: number): number => (T >= t0 && T < t0 + PAS ? troisCoups(T, t0) : 0);
-/** Le plan large où les deux lampes se répondent : le petit d'abord, papa une demi-mesure après. */
-export const lampePapa = (d: Donnees, T: number): number => { const k = K(d), s = H.seg(d, T); return s === "SOI-3" ? coupA(T, k.un - 0.02) + coupA(T, k.deux - 0.02) + coupA(T, k.trois - 0.02) : s === "SOI-6" ? troisCoups(T, k.coups + 0.31) + troisCoups(T, k.coups + 0.31 + D_COUPS) : 0; };
-export const lampePetit = (d: Donnees, T: number): number => { const k = K(d), s = H.seg(d, T); return s === "SOI-6" ? troisCoups(T, k.coups) : s === "SOI-5" ? k01(T, k.poche - 0.12, k.poche - 0.02) : s === "TEM-6" ? k01(T, k.lampe - 0.06, k.lampe + 0.04) : s === "TEM-7" ? troisCoups(T, deb(d, "TEM-7") + 0.04) : s === "TEM-8" ? troisCoups(T, deb(d, "TEM-8") + 0.02) : s === "TEM-9" ? fatigue(d, T) * troisCoups((T - deb(d, "TEM-9")) % 2.4, 0.05) : s === "TEM-10" ? fatigue(d, T) : 0; };
+const coupsA = (T: number, t0: number): number => (T >= t0 && T < t0 + D_COUPS ? troisCoups(T, t0) : 0);
+/** Le plan large où les deux lampes se répondent : le petit d'abord, papa une demi-mesure après ; sur « je t'attends », elles restent allumées toutes les deux. */
+export const lampePapa = (d: Donnees, T: number): number => { const k = K(d), s = H.seg(d, T); return s === "SOI-3" ? coupA(T, k.un - 0.02) + coupA(T, k.deux - 0.02) + coupA(T, k.trois - 0.02) : s === "SOI-6" ? Math.max(coupsA(T, k.coups + 0.31), 0.85 * k01(T, k.attends - 0.1, k.attends + 0.2)) : 0; };
+export const lampePetit = (d: Donnees, T: number): number => { const k = K(d), s = H.seg(d, T); return s === "SOI-6" ? Math.max(coupsA(T, k.coups), 0.85 * k01(T, k.attends - 0.1, k.attends + 0.2)) : s === "SOI-5" ? k01(T, k.poche - 0.12, k.poche - 0.02) : s === "TEM-6" ? k01(T, k.lampe - 0.06, k.lampe + 0.04) : s === "TEM-7" ? troisCoups(T, deb(d, "TEM-7") + 0.04) : s === "TEM-8" ? troisCoups(T, deb(d, "TEM-8") + 0.02) : s === "TEM-9" ? fatigue(d, T) * troisCoups((T - deb(d, "TEM-9")) % 2.4, 0.05) : s === "TEM-10" ? fatigue(d, T) : 0; };
 /** La pile s'use : la lumière faiblit, tremble (2 à 3 fois par seconde), et meurt sur « s'éteigne ». */
 export function fatigue(d: Donnees, T: number): number { const k = K(d), a = deb(d, "TEM-10"), f = k.eteigne + 0.34; if (T < a) return 1; const u = borne((T - a) / (f - a)); return (1 - 0.72 * lisse(u)) * (0.86 + 0.14 * Math.sin(T * 14.5)) * (1 - k01(T, f - 0.1, f + 0.16)); }
 export function barqueA(d: Donnees, T: number, s: Seg): EtatBarque | null {
@@ -153,7 +154,7 @@ function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
       const v = dit(d, T, 2, 126, 138), p: V3 = [P_LAMPE[0] - 0.95, Y, P_LAMPE[2] + 0.35], e: V3 = [P_LAMPE[0] + 0.72, Y, P_LAMPE[2] + 0.3], main = k01(T, k.moussaillon - 0.2, k.moussaillon + 0.25), non = s === "LAM-2" ? 0 : 1;
       const E = pers(T, "petit", e, F("grand", "doux", s === "LAM-2" ? "sourire" : "o"), { ry: PI + 0.32, tete: [0.42, -0.24 + (s === "LAM-2" ? 0.12 * Math.max(0, Math.sin((T - a0) * 6)) * (T < a0 + 1.05 ? 1 : 0) : 0), 0], bg: [-0.15, 0.08, -0.3], bd: [-0.15, 0.08, -0.3], touche: ["pere"] });
       const epa = pt(E.sq.torse, [0.32, 0.96, -0.05]), q0 = agenou(T, 1, { tete: [-0.5, 0.2, 0.06 * Math.sin(T * 1.7)], bg: [-0.75, 0.15, -0.8] }), q = saisir(p, PI - 0.25, ep, { ...q0, bd: [-0.7 - 0.08 * non * Math.sin(T * 5), 0.2, -0.6] }, { d: epa }, s === "LAM-2" ? 1 : main);
-      return [perso("pere", p, PI - 0.25, q, v ? F("normal", "doux", "doux", [0.4, 0.1]) : F("joie", "doux", "doux"), { posture: "genoux", ouv: v, etat: { touche: ["petit"] }, plus: cou(0.2) }), E];
+      return [perso("pere", p, PI - 0.25, q, v ? F("normal", "haut", "sourire", [0.4, 0.1]) : F("joie", "doux", "doux"), { posture: "genoux", ouv: v, etat: { touche: ["petit"] }, plus: cou(0.2) }), E];
     }
     case "DIM-1": {
       const t0 = k.montait - 0.02, dur = 0.62, w = borne((T - t0) / dur), de: V3 = [XE - 0.42, Y, PLACE_J[1] - 0.72], a = dans(B.M, [0.02, FOND, 0.72]), pr = k01(T, t0 - 0.24, t0 - 0.06) * (1 - k01(T, t0 - 0.04, t0 + 0.06)), re = fen(T, t0 + dur - 0.02, t0 + dur + 0.1, t0 + dur + 0.16, t0 + dur + 0.5), air = w > 0 && w < 1;

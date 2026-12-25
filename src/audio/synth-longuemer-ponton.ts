@@ -3,7 +3,7 @@
  * 100 % synthétisés, déterministes, AUCUN mot, aucun échantillon externe.
  *   Jour : planche-1/2 (pas sur le ponton), rire-1/2, vol, filet, poisson, clapot, pinceau, hop, rame-1/2, tolet, echarpe, bisou-1/2/3, choc-bateau, faux-1/2/3, mouette-1/2, ailes, aile, tete-1/2, moulinet, bouchon, sourire, chaud.
  *   Soir : loquet, lampe-1/2/3 (LE son du signal, le même que dans « promenade »), reponse-1/2/3 (la fenêtre répond, une quarte plus haut), interrupteur, flamme.
- *   Tempête : rafale-1/2, couvercle, tonnerre-1/2, paquet (vague qui se brise), corde, doigt-1..5 (la buée), vide, gresille, eteint.
+ *   Tempête : rafale-1/2, couvercle, tonnerre-1/2, paquet (vague qui se brise), corde, doigt-1/3/5 (la buée), vide, gresille, eteint.
  *   Boucles (8 s, sans raccord) : amb-quai, amb-large, amb-nuit, amb-chambre, amb-tempete, amb-pluie-vitre.
  * Générés dans video/public/sfx/longuemer-ponton/ (crête ≈ −3 dBFS) par scripts/gen-sfx-longuemer-ponton.ts ; durées dans le dossier du lieu (durees.json).
  */
@@ -104,6 +104,6 @@ export function genererLonguemerPonton(dir: string): void {
   S("faux-1", fauxB(392, 0.7, 0), 0.55); S("faux-2", fauxB(497, 0.6, 2), 0.55); S("faux-3", fauxB(431, 0.9, 4), 0.55); S("mouette-1", mouetteB(411), 0.6); S("mouette-2", mouetteB(413), 0.6); S("ailes", ailesB(), 0.55); S("aile", aileB(), 0.55); S("tete-1", teteB(true), 0.55); S("tete-2", teteB(false), 0.55); S("moulinet", moulinet(), 0.45); S("bouchon", bouchon(), 0.55); S("sourire", sourire(), 0.5); S("chaud", chaud(), 0.5);
   S("loquet", loquet(), 0.55); S("lampe-1", lampe(784)); S("lampe-2", lampe(831)); S("lampe-3", lampe(880)); S("reponse-1", lampe(1047, 0.5), 0.6); S("reponse-2", lampe(1109, 0.5), 0.6); S("reponse-3", lampe(1175, 0.5), 0.6); S("interrupteur", interrupteur(), 0.55); S("flamme", flamme(), 0.5);
   S("rafale-1", rafale(421), 0.6); S("rafale-2", rafale(423), 0.6); S("couvercle", couvercleB()); S("tonnerre-1", tonnerre(431, 1)); S("tonnerre-2", tonnerre(451, 0.8), 0.6); S("paquet", paquet()); S("corde", corde(), 0.5); S("vide", vide(), 0.6); S("gresille", gresille(), 0.45); S("eteint", eteintB(), 0.6);
-  [980, 930, 880, 830, 760].forEach((f, i) => S(`doigt-${i + 1}`, doigtB(f, 461 + i), 0.5));
+  ([[1, 980], [3, 880], [5, 760]] as const).forEach(([n, f]) => S(`doigt-${n}`, doigtB(f, 460 + n), 0.5));
   S("amb-quai", ambQuai(), 0.5); S("amb-large", ambLarge(), 0.5); S("amb-nuit", ambNuit(), 0.5); S("amb-chambre", ambChambre(), 0.5); S("amb-tempete", ambTempete(), 0.55); S("amb-pluie-vitre", ambPluieVitre(), 0.5);
 }
