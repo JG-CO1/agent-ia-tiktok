@@ -51,7 +51,7 @@ export const PLANS_AVIS: PlanGen[] = [
   P("s9p2", "« Ah non. » : mamie ne lève pas les yeux", 8, 6, (c) => sol(m3([0.08, 1.75, 9.5], [0.22, 1.75, 9.1], lisse(c.p)), 0.22, 0.6, { flou: 0.2 })),
   P("s9p3", "« Lui, il a quatre virgule huit. »", 8, 8, (c) => sol(m3([-0.15, 1.8, 7.8], [-0.42, 1.85, 6.9], lisse(c.p)), -0.44, 0.6, { flou: 0.15 })),
   // 10. CINQ ÉTOILES
-  P("s10p1", "la cuisine s'éteint, cinq étoiles s'allument, montent, et la cuisine devient un ciel", 9, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.murs - 0.15, e.murs + 1.35), q = Math.max(0, c.T - e.murs - 1.2); return vue(melCam(viser(m3([0.5, 1.85, 8.3], [0.35, 1.85, 7.8], lisse((c.T - e.noir) / 1.2)), [0.55, 0, 1.0], 52, 0.5, 0.79), viser([0.25 - 0.12 * q, 3.3, 14.6 + 0.25 * q], [0.1, 0, 0.6], 50, 0.5, 0.625), k), m3([0.4, 1.9, 0.6], [0.1, 3.4, 0.2], k), { flou: 0.0, vig: 0.16 }); }),
+  P("s10p1", "la cuisine s'éteint, cinq étoiles s'allument, montent, et la cuisine devient un ciel", 9, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.murs - 0.08, e.murs + 1.35), q = Math.max(0, c.T - e.murs - 1.2); return vue(melCam(viser(m3([0.5, 1.85, 8.3], [0.35, 1.85, 7.8], lisse((c.T - e.noir) / 1.2)), [0.55, 0, 1.0], 52, 0.5, 0.79), viser([0.25 - 0.12 * q, 3.3, 14.6 + 0.25 * q], [0.1, 0, 0.6], 50, 0.5, 0.625), k), m3([0.4, 1.9, 0.6], [0.1, 3.4, 0.2], k), { flou: 0.0, vig: 0.16 }); }),
   P("s10p2", "elle le laisse gagner à la console", 9, 10, (c) => sol(m3([0.0, 1.85, 8.0], [0.2, 1.8, 7.5], lisse(c.p)), 0.24, 1.2, { flou: 0.2, pied: 0.82 })),
   P("s10p3", "« Elle croit que je l'vois pas. »", 9, 14, (c) => sol(m3([0.6, 1.7, 7.5], [0.05, 1.65, 7.1], lisse(c.p)), -0.18, 1.2, { flou: 0.3, pied: 0.82 })),
   // 11. LES TÉLÉPHONES

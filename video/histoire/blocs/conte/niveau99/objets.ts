@@ -76,6 +76,9 @@ export function clignotement(T: number, t0?: number): { lum: number; vu: number 
   const v = (u % 0.5) / 0.5; return { lum: 0.12 + 0.88 * (1 - lisse(v / 0.3) + lisse((v - 0.62) / 0.3)), vu: 1 };
 }
 export type ChiffreVu = { id: string; p: V3; h: number; l: number; valeur: number };
+const REHAUSSE = new WeakMap<object, number>();
+/** Ce personnage porte quelque chose au-dessus de sa tête : son chiffre passe `dy` plus haut. */
+export const rehausse = <A extends object>(a: A, dy: number): A => { if (dy) REHAUSSE.set(a, dy); return a; };
 const RELEVE = new WeakMap<object, ChiffreVu[]>();
 /** Les chiffres dessinés dans une liste : lus par le contrôle `npx tsx scripts/controle-chiffres.ts <id>`. */
 export const chiffresDe = (L: object): ChiffreVu[] => RELEVE.get(L) ?? [];
@@ -87,7 +90,7 @@ export function chiffre(L: ListeO, a: ActeurM | V3, valeur: number, T: number, c
   const A = Array.isArray(a) ? null : a, e = A?.ech ?? 1, b: V3 = A ? pt(A.sq.tete, [0, 0.4, 0]) : (a as V3), x = valeurA(T, valeur, o.roule), c = clignotement(T, o.clignote);
   let t = o.taille ?? 0.4 + 0.3 * e;
   const dist = Math.hypot(cam.pos[0] - b[0], cam.pos[1] - b[1], cam.pos[2] - b[2]); if (!o.fixe) t = borne(0.105 * dist * Math.tan((cam.fov * PI) / 360), t, 1.6 * t);
-  const k = borne(o.k ?? 1) * c.vu, p: V3 = [b[0] + (o.dx ?? 0), b[1] + (A ? 0.9 * e : 0) + 0.56 * t + (o.dy ?? 0) + 0.035 * Math.sin(T * 1.5 + b[0]), b[2]];
+  const k = borne(o.k ?? 1) * c.vu, p: V3 = [b[0] + (o.dx ?? 0), b[1] + (A ? 0.9 * e + (REHAUSSE.get(A) ?? 0) : 0) + 0.56 * t + (o.dy ?? 0) + 0.035 * Math.sin(T * 1.5 + b[0]), b[2]];
   if (k < 0.02) return p;
   const M = tr(null, p, versCam(p, cam.pos), t * (0.6 + 0.4 * k), "YXZ"), larg = nombre(L, M, x, c.lum * k);
   pq(L, [0, 0, -0.34], [larg + 1.7, 2.3], texLueur(BLEU), { M, additif: true, alpha: true, brut: Math.round(20 * (o.halo ?? 0.62) * c.lum * k) / 20 });

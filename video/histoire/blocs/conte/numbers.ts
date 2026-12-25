@@ -20,8 +20,8 @@ export const EPS = 1e-4;
 
 export const NUM = (n: string) => `sfx/numbers/${n}.wav`;
 export const STEM = (n: string) => `sfx/numbers/stem-${n}.wav`;
-/** Consigne permanente (20/12/2026, Shorts et longues) : toute la musique « Numbers » passe par ce gain linéaire de 0,30 (environ 30 %),
- *  jamais plus fort ; les voix restent nettement au-dessus. À appliquer à CHAQUE piste STEM(...) via { niveau: [[0, NIVEAU_MUSIQUE]] }. */
+/** Ancienne musique « Numbers » (vidéos déjà livrées, lots 9 à 30) : gain de l'époque, 0,30. Le réglage EN VIGUEUR est celui de la musique
+ *  de marque : NIVEAU_MUSIQUE = 0,40 dans ./marque (consigne permanente du 26/12/2026). */
 export const NIVEAU_MUSIQUE = 0.3;
 /** Durée (s) d'un fichier généré (manifeste écrit par les scripts gen-sfx-*). */
 export const duree = (src: string) => (DUREES as Record<string, number>)[src] ?? 3;
@@ -92,6 +92,8 @@ export type Chef = {
   piste: (src: string, gain: number, duck: number, c: Courbe, o?: { niveau?: Pt[]; t0?: number; periode?: number; t1?: number }) => void;
   /** son ponctuel ; `duck` > 0 : baisse sous la voix ; `fade` : fondu de sortie (s) ; `env` : enveloppe supplémentaire (secondes depuis le début du son) */
   hit: (src: string, t: number, vol: number, o?: { duree?: number; duck?: number; fade?: number; env?: Pt[] }) => void;
+  /** début de la dernière phrase prononcée (s) : la musique se coupe juste avant, sauf chute choisie (./marque) */
+  derniere: number;
 };
 
 export function chef(m: Minutage, d: DonneesConte): Chef {
@@ -168,7 +170,11 @@ export function chef(m: Minutage, d: DonneesConte): Chef {
     sons.push({ src, t: T0, volume: vol, duree: dMax, enveloppe: enveloppe(T0, 0, nF, fact) });
   };
 
-  return { fin, sons, voix, piste, hit };
+  let k = m.mots.length - 1;
+  while (k > 0 && m.mots[k - 1].scene === m.mots[k].scene && !/[.?!…]\s*»?$/.test(m.mots[k - 1].texte.trim())) k--;
+  const derniere = m.mots[k]?.debut ?? fin;
+
+  return { fin, sons, voix, piste, hit, derniere };
 }
 
 /** Sons valides (début ≥ 0, durée > 0,05 s). */

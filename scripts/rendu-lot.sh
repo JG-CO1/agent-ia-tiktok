@@ -31,9 +31,10 @@ rendre() { # rendre <id> <nombre_d_images>
   done
   # une tranche = « début fin fichier » ; la piste son est une tranche comme une autre (fin = son). Une tranche qui échoue (page fermée, délai) est refaite, trois passes au plus.
   for passe in 1 2 3; do { [ -s "$d/audio.m4a" ] || echo "0 son $d/audio.m4a"
+    [ -s "$d/audio-sans.m4a" ] || echo "0 sans-musique $d/audio-sans.m4a" # seconde version sonore, pour TikTok et Instagram
     for ((a = 0; a < n; a += 300)); do f=$(printf "%s/t-%05d.mp4" "$d" "$a"); [ -s "$f" ] || echo "$a $((a + 300 < n ? a + 299 : n - 1)) $f"; done
   } | xargs -r -P "${RENDER_PARALLELE:-4}" -L 1 sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX)
-    if [ "$4" = son ]; then RENDER_AUDIO_SEUL="$5" npx tsx scripts/histoire.ts rendu "$2"; else RENDER_RANGE="$3,$4" RENDER_SORTIE="$5" npx tsx scripts/histoire.ts rendu "$2"; fi
+    if [ "$4" = son ]; then RENDER_AUDIO_SEUL="$5" npx tsx scripts/histoire.ts rendu "$2"; elif [ "$4" = sans-musique ]; then SANS_MUSIQUE=1 RENDER_AUDIO_SEUL="$5" npx tsx scripts/histoire.ts rendu "$2"; else RENDER_RANGE="$3,$4" RENDER_SORTIE="$5" npx tsx scripts/histoire.ts rendu "$2"; fi
     r=$?; rm -rf "$TMPDIR"; echo "tranche $3 finie (code $r) $(date -u +%H:%M:%S)"; exit $r' _ "$d/code" "$id" && break
     [ $passe -lt 3 ] || { echo "ÉCHEC : des tranches de $id manquent"; exit 1; }
   done
@@ -49,6 +50,7 @@ rendre() { # rendre <id> <nombre_d_images>
   ls "$d"/vseul/t-*.mp4 | sed "s/^/file '/;s/$/'/" > "$d/vseul/liste.txt"
   ffmpeg -v error -y -f concat -safe 0 -i "$d/vseul/liste.txt" -i "$d/audio.m4a" -map 0:v -map 1:a -c copy \
     "histoires/sorties/$id/$id.mp4"
+  cp "$d/audio.m4a" "histoires/sorties/$id/audio-normal.m4a"; cp "$d/audio-sans.m4a" "histoires/sorties/$id/audio-sans-musique.m4a"
   echo "$id : $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 \
     "histoires/sorties/$id/$id.mp4") images (attendu $n)"
   npx tsx scripts/assembler-videos.ts "$id"

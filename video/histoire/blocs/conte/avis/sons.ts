@@ -37,7 +37,7 @@ export function sonsAvis(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   // ---------------------------------------------------------------- Musique : coupée net au noir, reprise avec la console ; en retrait pendant le silence des téléphones
   const retour = e.effetFin - 0.05, base = courbeMarque(fin, [[e.prevenus - 0.1, q("s9p1") - 0.1], [q("s11p1"), q("s12p1") - 0.2], [e.question, fin - 1.2]]);
   const porte = (x: number) => (x > e.noir - 0.03 && x < retour ? 0 : x >= retour ? Math.min(1, 0.35 + (x - retour) / 0.8) : 1);
-  musiqueMarque(c, "rapide", (x) => (x < 1 ? Math.max(0.6, base(x)) : base(x)) * porte(x), { duck: 0.5 });
+  musiqueMarque(c, "rapide", (x) => (x < 1 ? Math.max(0.6, base(x)) : base(x)) * porte(x), { duck: 0.6, chute: e.frites - 0.05 });
 
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => lire(pts, x), { periode: duree(n) - 0.02 });

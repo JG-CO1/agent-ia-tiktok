@@ -11,6 +11,7 @@ La production des lots continue sans changement ; une longue de hit entre chaque
 5. **Ouverture à froid** de 10 à 15 s sur le moment le plus fort, avant le titre ; mouvement dès 0,0 s ; première phrase choc de 12 mots au plus.
 6. Toutes les autres règles restent : personnages entiers, langage familier dosé, enseignes lisibles, ciel et profondeur de champ, physique sans alerte grave, voix ElevenLabs (jamais `--local`), voix féminines pour les personnages féminins, bruitages riches, aucun logo ni élément Roblox, FiveM ou GTA. Ce sont des fictions : rien d'inventé sur de vraies personnes.
 7. **Livrables** dans `videos/<lot>/VIDEO_LONGUE_<NOM>/` : `video_finale.mp4`, `script.txt`, `storyboard.txt`, `miniature.jpg` et `miniature_b.jpg` (1280x720, 2 à 4 mots) et leurs versions verticales 1080x1920, `publication.txt` (titre de 100 caractères au plus, du style « Dans ma ville, il est interdit de… l'histoire complète », description avec chapitres horodatés, 5 hashtags, renvoi vers le Short d'origine, 6 instants de coupe), `controles.md`. Commit et push dès que c'est fini et contrôlé.
+- **Son (consignes du 26 décembre 2026)** : musique de marque à 0,40, posée par `scripts/longue/musique-marque.py <id> --chute …`, baissée sous la voix, coupée 0,8 s juste avant la chute ; aucune crête au-dessus de -3 dBFS.
 
 ## Ordre
 | N° | Short d'origine | Vues annoncées par Gabriel (24 déc.) | Récit d'origine |

@@ -16,3 +16,5 @@ n() { ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_
 [ "$(n "$F")" = "$(n "$T/s.mp4")" ] || { echo "nombre d'images différent : fichier gardé tel quel" >&2; exit 1; }
 SSIM=$(ffmpeg -v info -i "$T/s.mp4" -i "$F" -lavfi "[0:v]select='not(mod(n\,10))'[a];[1:v]select='not(mod(n\,10))'[b];[a][b]ssim" -f null - 2>&1 | grep -o "All:[0-9.]*" | tail -1)
 cp "$T/s.mp4" "$F"; echo "$F : $(($(stat -c %s "$F")/1000000)) Mo (vidéo ${KB} kb/s, fidélité SSIM ${SSIM#All:})"
+B="${F%.mp4}_SANS_MUSIQUE.mp4" # seconde version sonore : même image que la vidéo allégée
+if [ -s "$B" ]; then ffmpeg -y -v error -i "$B" -map 0:a -c copy "$T/b.m4a"; python3 "$(dirname "$0")/version-sans-musique.py" "$F" "$T/b.m4a"; fi

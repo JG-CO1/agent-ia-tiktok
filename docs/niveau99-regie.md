@@ -109,7 +109,7 @@ Panneaux : « UN SOUVENIR = UN NIVEAU », « ÉCOLE », « BOULANGERIE DEPUIS…
 - **pas-pret** : l'aube sur les nuages, Nino tient la bille contre lui, il redevient jaune ; il ne sourit pas.
 
 ## 6. Le son
-Musique originale du studio, « melancolique », volume 0,30, coupée net au premier « Toc », de retour à la Borne ; un seul motif de quatre notes pour le poing (Né prêt), qui manque quand il manque la réponse. Un son par objet : la bille (verre frotté), le rouleau (clic de bois), la Borne (note grave). Silence vrai pendant les silences du texte. Aucun mot dans les bruitages, aucune musique du commerce.
+Musique originale du studio, « melancolique », volume 0,40 (consigne permanente du 26 décembre 2026), coupée net au premier « Toc », de retour à la Borne ; coupée aussi 0,8 s juste avant la chute de chaque Short et de chaque chapitre du film ; un seul motif de quatre notes pour le poing (Né prêt), qui manque quand il manque la réponse. Un son par objet : la bille (verre frotté), le rouleau (clic de bois), la Borne (note grave). Silence vrai pendant les silences du texte. Aucun mot dans les bruitages, aucune musique du commerce.
 
 ## 7. Ouvertures (trois idées écrites avant de rendre)
 Short 1 : (1, gardée) la porte s'ouvre d'un coup, 61 face à 99, bandeau « 61 CONTRE 99 » ; (2) sous la table, quatre jambes, deux chiffres reflétés dans le carrelage ; (3) la sonnette, vue de l'intérieur, qui sonne toute seule.

@@ -40,7 +40,7 @@ export function sonsGant(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   // ---------------------------------------------------------------- Musique : elle se tait avant l'effet, pendant la seconde arrêtée, et tant que sa main reste ouverte
   const trous: Array<[number, number]> = [[noir0 - 0.35, noir1], [sec0, sec1], [main0, main1]], base = courbeMarque(fin, trous);
   const tait = (x: number) => { for (const [a, b] of trous) { if (x >= a && x < b) return 0; if (x >= b && x < b + 0.7) return (x - b) / 0.7; if (x < a && x > a - 0.3) return (a - x) / 0.3; } return 1; };
-  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * tait(x), { duck: 0.5 });
+  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * tait(x), { duck: 0.5, chute: t(d, 11, 11) }); // chute : « Alors, j'ai pris la sienne »
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => lire(pts, x), { periode: duree(n) - 0.02 });
   boucle("parc", 0.5, fenetres([[0.3, q("guide"), 0.4], [q("rouge"), q("poche"), 0.42], [q("ville"), q("cuisine"), 0.44]], fin));

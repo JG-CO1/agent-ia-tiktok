@@ -42,7 +42,7 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 - « Une image en travaux » : si toutes les vignettes sont la même image, c'est l'outil ; relance.
 
 ## Règles de son
-- `musiqueMarque(c, "melancolique"|"rapide", courbeMarque(fin, creux), { duck: 0.5 })` : un seul appel, creux avant la révélation. Voix toujours au-dessus.
+- `musiqueMarque(c, "melancolique"|"rapide", courbeMarque(fin, creux), { duck: 0.5 })` : un seul appel, creux avant la révélation. Voix toujours au-dessus. Volume 0,40 (réglé dans `marque.ts`, n'y touche pas) ; ajoute `chute: <début de la réplique qui frappe>` : la musique se coupe 0,8 s juste avant, puis revient (sans l'option : avant la dernière phrase). La musique ne passe QUE par `musiqueMarque` : une seconde version de chaque Short est livrée sans elle, elle doit tenir debout avec la voix, les bruitages et les ambiances seuls.
 - Au moins 45 bruitages calés sur les gestes visibles (pas réels = `suit` donne les poses des pieds), 2 à 4 ambiances en boucle, une montée + un silence avant l'effet. Aucun mot dans les bruitages.
 
 ## Machine partagée

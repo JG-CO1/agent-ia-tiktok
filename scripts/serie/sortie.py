@@ -44,6 +44,9 @@ bio = "\n".join([" ".join(P["bio"]), P["question"], P["rappel"], " ".join(P["has
 
 OUT.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(SRC, OUT / V["fichier"])
+# deux versions sonores (consigne permanente du 26 décembre 2026) : l'image est copiée, seul le son change
+subprocess.run(["python3", "scripts/lots/version-sans-musique.py", str(OUT / V["fichier"]), str(S / "audio-sans-musique.m4a")], check=True)
+SANS = V["fichier"].replace(".mp4", "_SANS_MUSIQUE.mp4")
 shutil.copyfile(S / "sous-titres.srt", OUT / "sous_titres.srt")
 
 # ---- script.txt : le texte exact, réplique par réplique, au minutage réel
@@ -65,6 +68,8 @@ L += ["", "RETOURNEMENT", "", R.get("twist", ""), "", "TEXTE FINAL À L'ÉCRAN",
 (OUT / "publication.txt").write_text("\n".join([
     "NE PAS PUBLIER : Gabriel regarde d'abord.", "",
     f"TITRE ({len(P['titre'])}/100 caractères) : {P['titre']}", "", "BIO (à placer sous la vidéo) :", bio, "",
+    "FICHIERS :", f"- YouTube : {V['fichier']} (avec notre musique)",
+    f"- TikTok et Instagram : {SANS} (voix, bruitages et ambiances ; la musique s'ajoute depuis la bibliothèque de l'application)", "",
     "MINIATURES : miniature.jpg, miniature_b.jpg", ""]))
 
 # ---- decoupage.md : trois idées d'ouverture, puis scène par scène

@@ -25,7 +25,7 @@ ensureFonts();
 export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string>; /** habillage « ville à règle » (histoires/style-montage-inspiration.md) */ habillage?: HabillageSpec };
 /** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
 export type MiniatureSpec = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
-export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec; /** définition réduite des planches de contrôle */ dpr?: number };
+export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec; /** définition réduite des planches de contrôle */ dpr?: number; /** seconde version sonore des Shorts : voix, bruitages et ambiances, sans musique */ sansMusique?: boolean };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
 
@@ -114,7 +114,7 @@ const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string; 
   );
 };
 
-export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) => {
+export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr, sansMusique }) => {
   const image = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   // miniature : le décor suit `miniature.t`, même hors du film (scènes posées à T ≥ 200, au-delà de la dernière image de la composition)
@@ -126,7 +126,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) 
   const plans = useMemo(() => decouper(spec, minutage, plansDe(spec.mise_en_scene, spec.episode ?? spec.id)), [spec, minutage]);
   const data = useMemo(() => mes.preparer?.(spec, minutage), [spec, minutage, mes]);
   const mots = useMemo(() => motsAffiches(minutage.mots), [minutage]);
-  const sons = useMemo(() => mes.sons(spec, minutage, plans, data), [spec, minutage, plans, data, mes]);
+  const sons = useMemo(() => mes.sons(spec, minutage, plans, data).filter((s) => !sansMusique || !/^musique\/|\/stem-/.test(s.src)), [spec, minutage, plans, data, mes, sansMusique]);
   // habillage « ville à règle » : sous-titres par groupes de 1 à 3 mots et zoom punch sur la chute de chaque phrase
   const hab = spec.habillage;
   const groupes = useMemo(() => (hab?.sous_titres === "groupes" ? groupesSousTitres(minutage.mots) : null), [hab, minutage]);

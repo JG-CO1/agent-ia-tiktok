@@ -316,7 +316,7 @@ async function rendu() {
   const so = sonOriginalPresent();
   if ((spec as { son_original?: unknown }).son_original) console.log(so ? `son original : ${so.src} (${so.duree.toFixed(3)} s), joué à chaque occurrence du mot (voix coupée à ces instants)` : "version voix de synthèse : la voix dit le mot");
   if (so) (minutage as unknown as { sonOriginal?: unknown }).sonOriginal = so;
-  const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage };
+  const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage, /* seconde version sonore */ ...(process.env.SANS_MUSIQUE ? { sansMusique: true } : {}) };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");
   const chromiumOptions = { gl: "swangle" as const };
   // RENDER_PAQUET : dossier du paquet Webpack partagé par toutes les tranches d'un même rendu (fait une seule fois) ; RENDER_PAQUET_SEUL : le préparer et s'arrêter

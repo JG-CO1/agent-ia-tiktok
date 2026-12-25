@@ -60,3 +60,12 @@ Gabriel pensait que le doublement (x2) des limites d'usage se renouvelait chaque
 - Ne rien supprimer : décors, voix, récits et sources déjà faits restent dans le dépôt pour la reprise.
 - Pas de nouvelle fonction ni nouveau contrôle non indispensable. Pas de boucle d'attente qui consomme : écrire dans output/plan-5-jours.md « EN PAUSE à la demande de Gabriel (limites d'usage) », la liste de ce qui reste à faire, puis s'arrêter.
 - Reprise uniquement sur ordre explicite de Gabriel (il dira quoi et à quel rythme).
+
+## Consignes permanentes de Gabriel sur le son (26 décembre 2026, 0 h 16 et 0 h 22)
+Pour toutes les vidéos pas encore livrées, « Niveau 99 » compris. Les vidéos déjà livrées ne sont pas refaites.
+1. **Musique plus présente** : `NIVEAU_MUSIQUE` = 0,40 (0,30 avant), dans `video/histoire/blocs/conte/marque.ts`. Les longues lisent la même valeur (`scripts/longue/musique-marque.py`).
+2. **La voix d'abord** : la musique baisse toujours sous la voix, qui reste bien compréhensible (contrôle : au moins 10 dB d'écart). Aucune crête au-dessus de -3 dBFS.
+3. **Silence avant la chute** : la musique se coupe 0,5 à 1 s juste avant la dernière réplique ou la chute (réglage : 0,8 s), puis revient. Option `chute` de `musiqueMarque`.
+4. **Deux versions sonores de chaque Short** : la normale, avec notre musique, pour YouTube ; la même avec `_SANS_MUSIQUE` avant `.mp4` (voix, bruitages et ambiances seulement), dans le même dossier, pour TikTok et Instagram. L'image est copiée, jamais réencodée (`scripts/lots/version-sans-musique.py`).
+5. **« Numbers » n'est jamais intégrée dans un de nos fichiers** : elle s'ajoute dans l'application, depuis sa bibliothèque.
+6. La musique de marque reste en place tant que Gabriel n'a pas choisi la nouvelle.

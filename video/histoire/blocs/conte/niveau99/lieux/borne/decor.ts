@@ -25,7 +25,7 @@ export const BANC = { p: [3.42, 0, 1.5] as V3, ry: PI + 0.12, l: 2.5 }, TABLEAU:
 const PIERRE = "#D9D7D0", OMBRE = "#B4B3AE", CREUX = "#6C7484";
 /** Colonne et socle (les lumières sont dans `feuBorne`). */
 export function borne(L: ListeO): void {
-  cy(L, [0, 0.07, 0], [2 * MARCHE.r, 0.14, 2 * MARCHE.r], "#C6C4BE", "pierre", undefined, null, undefined, "~marche");
+  cy(L, [0, 0.07, 0], [2 * MARCHE.r, 0.14, 2 * MARCHE.r], "#C6C4BE", "pierre", undefined, null, undefined, false); for (let i = 0; i < 3; i++) bx(L, [0, 0.066, 0], [2.5, 0.13, 2.5], "#C6C4BE", "pierre", [0, (i * PI) / 6, 0], null, undefined, "marche");
   cy(L, [0, 0.24, 0], [1.72, 0.24, 1.72], OMBRE, "beton", undefined, null, undefined, "socle de la Borne");
   bx(L, [0, 1.36, 0], [1.02, 2.1, 0.9], PIERRE, "beton", undefined, null, undefined, "la Borne");
   bx(L, [0, 0.46, 0], [1.2, 0.2, 1.08], nuance(PIERRE, 1.04), "beton", undefined, null, undefined, false);
@@ -80,14 +80,14 @@ const PIERRES: Pierre[] = (() => {
 })();
 /** Pierres du pan qui glisse (en haut, à droite de la fissure). */
 const PAN = (p: Pierre) => p.d && p.j >= 8;
-const PIVOT: V3 = [3.1, 8 * H_COURS, Z_MUR];
+const PIVOT: V3 = [4.9, 8 * H_COURS, Z_MUR];
 /**
  * Le mur. `f` = la fissure monte (0 au sol, 1 au ciel) ; `o` = elle s'ouvre (0..1) ; `g` = le pan du haut glisse (0..1). À 0 partout : un mur intact, d'un seul tenant.
  */
 export function mur(L: ListeO, f = 0, o = 0, g = 0): void {
-  const y1 = f * (H_MUR + 0.4), M = tr(tr(null, [PIVOT[0] + 0.95 * g, PIVOT[1] - 0.12 * g, PIVOT[2] + 0.18 * g], [0.05 * g, 0, -0.085 * g]), [-PIVOT[0], -PIVOT[1], -PIVOT[2]]);
+  const y1 = f * (H_MUR + 0.4), M = tr(tr(null, [PIVOT[0] + 1.15 * g, PIVOT[1] - 0.05 * g, PIVOT[2] + 0.16 * g], [0.04 * g, 0, -0.1 * g]), [-PIVOT[0], -PIVOT[1], -PIVOT[2]]);
   for (const p of PIERRES) {
-    const y = (p.j + 0.5) * H_COURS, ou = o * Math.min(1, Math.max(0, (y1 - y) / 2)) * (0.05 + 0.022 * y), dx = p.d ? ou * 0.6 : -ou * 0.4, bord = Math.abs((p.d ? p.x0 : p.x1) - xFissure(y)) < 0.02;
+    const y = (p.j + 0.5) * H_COURS, ou = o * Math.min(1, Math.max(0, (y1 - y) / 2)) * (0.08 + 0.042 * y), dx = p.d ? ou * 0.6 : -ou * 0.4, bord = Math.abs((p.d ? p.x0 : p.x1) - xFissure(y)) < 0.02;
     const e = 1.5 + 0.16 * (alea(p.j * 3 + p.x0 * 5) - 0.5), r = bord ? ou * 0.12 * (alea(p.j * 9) - 0.5) : 0;
     bx(L, [(p.x0 + p.x1) / 2 + dx, y, Z_MUR], [p.x1 - p.x0 - 0.012, H_COURS - 0.012, e], p.c, "pierre", [0, 0, r], PAN(p) && g > 0 ? M : null, undefined, "vieux mur");
     if (bord && p.d && f > 0 && y1 > y - H_COURS / 2) { // la fissure elle-même : un trait sombre brisé, qui court avant que le mur s'ouvre

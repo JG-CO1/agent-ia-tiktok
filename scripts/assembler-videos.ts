@@ -165,15 +165,16 @@ const dir = path.resolve("videos", `video-${cible.n}-${cible.slug}`);
 fs.rmSync(dir, { recursive: true, force: true });
 for (const d of ["assets", "audio"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
 
-// vidéo : flux vidéo copié, piste audio repassée par un limiteur (crête < 0 dBFS)
+// vidéo : flux vidéo copié, piste audio repassée par un limiteur (consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS ; 0,66 = −3,6 dBFS,
+// la marge couvre le dépassement de l'encodeur AAC et la crête vraie entre deux échantillons)
 // L'encodeur AAC crée parfois un claquement d'une milliseconde qui n'est pas dans la source : on mesure la crête et on réencode si besoin.
 for (const [i, debit] of ["192k", "256k", "320k"].entries()) {
   const sortie = path.join(dir, "final.mp4");
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-c:v", "copy", "-af", "alimiter=limit=0.9:level=disabled", "-c:a", "aac", "-b:a", debit, "-movflags", "+faststart", sortie]);
-  const mesure = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", sortie, "-vn", "-af", "astats=measure_perchannel=none", "-f", "null", "-"], { encoding: "utf8" }).stderr;
-  const crete = Number(/Peak level dB:\s*(-?[\d.]+)/.exec(mesure)?.[1] ?? NaN);
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-c:v", "copy", "-af", "alimiter=limit=0.66:level=disabled", "-c:a", "aac", "-b:a", debit, "-movflags", "+faststart", sortie]);
+  const mesure = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", sortie, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+  const crete = Number(/True peak:\s*Peak:\s*(-?[\d.]+)/.exec(mesure.slice(mesure.lastIndexOf("Summary:")))?.[1] ?? NaN);
   if (Number.isNaN(crete)) throw new Error("Crête sonore non mesurée");
-  if (crete <= -0.4) { if (i) console.log(`Son réencodé en ${debit} (claquement de l'encodeur évité), crête ${crete} dB`); break; }
+  if (crete <= -3) { if (i) console.log(`Son réencodé en ${debit} (claquement de l'encodeur évité), crête ${crete} dB`); break; }
   if (i === 2) throw new Error(`Crête sonore ${crete} dB même en ${debit}`);
 }
 const dureeFinale = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(dir, "final.mp4")]).toString().trim());

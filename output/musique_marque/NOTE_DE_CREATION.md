@@ -140,10 +140,10 @@ accords staccato, cloche, nappe pendant la pause.
 Gabriel a validé les deux versions. Elles sont la musique **par défaut** de tous les Shorts et vidéos longues à partir du lot 31 :
 - version mélancolique : récits émotion (A), règles de la ville (B), vidéos longues ;
 - version rapide : humour (C) ;
-- toujours au gain `NIVEAU_MUSIQUE` = 0,30, avec ducking sous la voix : la voix reste nettement au-dessus.
+- toujours au gain `NIVEAU_MUSIQUE` = 0,40 depuis le 26 décembre 2026 (0,30 avant), avec ducking sous la voix : la voix reste nettement au-dessus ; coupée 0,8 s juste avant la chute.
 
 **Branchement dans le moteur**
-- `video/histoire/blocs/conte/marque.ts` : `musiqueMarque(c, "melancolique" | "rapide", courbe, { duck })` pose UNE piste au gain 0,30 ;
+- `video/histoire/blocs/conte/marque.ts` : `musiqueMarque(c, "melancolique" | "rapide", courbe, { duck })` pose UNE piste au gain 0,40 ;
   la `courbe` (0 à 1) dessine entrées, creux et fondu final, avec un coussin qui ne descend jamais à zéro.
 - Boucles du moteur, sans fondu, en nombre entier d'images à 30 i/s, pour un raccord exact quand la vidéo dépasse la boucle :
   - `video/public/musique/marque-melancolique-boucle.wav` : 3 200 images (106,667 s), 72 BPM ;

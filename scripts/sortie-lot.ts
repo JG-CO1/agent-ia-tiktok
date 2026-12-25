@@ -83,6 +83,10 @@ fs.mkdirSync(out, { recursive: true });
 const mp4 = path.join(out, conf.fichier);
 fs.copyFileSync(path.join(src, "final.mp4"), mp4);
 fs.copyFileSync(path.resolve("histoires/sorties", id, "sous-titres.srt"), path.join(out, "sous_titres.srt"));
+// deux versions sonores (consigne permanente du 26 décembre 2026) : normale pour YouTube, « _SANS_MUSIQUE » pour TikTok et Instagram, image copiée à l'identique
+const deuxSons = LOT.lot >= 50;
+if (deuxSons) execFileSync("python3", ["scripts/lots/version-sans-musique.py", mp4, path.resolve("histoires/sorties", id, "audio-sans-musique.m4a")], { stdio: "inherit" });
+const fichiers = deuxSons ? ["", "FICHIERS :", `- YouTube : ${conf.fichier} (avec notre musique)`, `- TikTok et Instagram : ${conf.fichier.replace(/\.mp4$/, "_SANS_MUSIQUE.mp4")} (voix, bruitages et ambiances ; la musique s'ajoute depuis la bibliothèque de l'application)`] : [];
 const d = duree(mp4);
 if (d < 60 || d > 90) throw new Error(`Durée hors 60–90 s (${d.toFixed(1)})`);
 const taille = sonde(mp4, "-select_streams v:0 -show_entries stream=width,height").replace(/,+$/, "").replace(",", "×");
@@ -117,7 +121,7 @@ fs.writeFileSync(path.join(out, "script.txt"), S.join("\n"));
 
 // ---- publication (titre + BIO), description, hashtags
 const bio = [pub.bio.join(" "), pub.question, ...(pub.rappel ? [pub.rappel] : []), pub.hashtags.join(" ")].join("\n");
-fs.writeFileSync(path.join(out, "publication.txt"), [`TITRE (${[...pub.titre].length}/100 caractères) : ${pub.titre}`, "", "BIO (à placer sous la vidéo) :", bio, ""].join("\n"));
+fs.writeFileSync(path.join(out, "publication.txt"), [`TITRE (${[...pub.titre].length}/100 caractères) : ${pub.titre}`, "", "BIO (à placer sous la vidéo) :", bio, ...fichiers, ""].join("\n"));
 fs.writeFileSync(path.join(out, "description.txt"), [`Titre (${[...pub.titre].length}/100) : ${pub.titre}`, "", "Description TikTok / Shorts :", bio, ""].join("\n"));
 fs.writeFileSync(path.join(out, "hashtags.txt"), pub.hashtags.join(" ") + "\n");
 
@@ -189,7 +193,7 @@ fs.writeFileSync(path.join(COMMUN, "README.md"), [
   "- `video/histoire/blocs/avatar.tsx`, `video/histoire/blocs/geo.ts`, `video/histoire/blocs/textures.ts` : personnages cubiques, géométrie et visages expressifs.",
   "- `video/histoire/blocs/conte/{lib.tsx,cam.ts,poses.ts,sonslib.ts,numbers.ts,marque.ts}` : socle des mondes (caméra, poses, sons, musique de marque).",
   `- Mondes du lot : ${Object.keys(CONF).map((i) => `\`video/histoire/blocs/conte/${lire(i).mise_en_scene}/\``).join(", ")}.`,
-  "- `src/audio/synth-marque.ts` + `scripts/gen-musique-marque.ts` : musique de MARQUE originale (version mélancolique pour A et B, rapide pour C), composée localement, au gain 0,30.",
+  "- `src/audio/synth-marque.ts` + `scripts/gen-musique-marque.ts` : musique de MARQUE originale (version mélancolique pour A et B, rapide pour C), composée localement, au gain 0,40 (0,30 jusqu'au lot 49), coupée 0,8 s juste avant la chute.",
   "- `scripts/histoire.ts` (voix, plans, planches, rendu), `scripts/assembler-videos.ts`, `scripts/sortie-lot.ts`, `scripts/rendu-lot.sh`, `scripts/lots/`, `scripts/miniatures/`.",
   "",
   `Régie (direction artistique, cadrage, scènes) : \`docs/lot${NL}-regie.md\`.`,

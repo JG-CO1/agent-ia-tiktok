@@ -41,7 +41,7 @@ export function sonsFournil(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
 
   // ---------------------------------------------------------------- Musique
   const base = courbeMarque(fin, [[q("pasfete"), q("fenetre")]]), souffle = (x: number) => (x > sil0 - 0.35 && x < sil0 ? (sil0 - x) / 0.35 : x >= sil0 && x < sil1 ? 0 : x >= sil1 && x < sil1 + 0.9 ? (x - sil1) / 0.9 : 1);
-  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * souffle(x), { duck: 0.5 });
+  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * souffle(x), { duck: 0.5, chute: t(d, 12, 0) }); // chute : « T'en as mis, du temps »
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => lire(pts, x), { periode: duree(n) - 0.02 });
   boucle("fournil", 0.5, fenetres([[0.4, q("rue"), 0.34], [q("velo"), q("zero"), 0.44], [q("soirs"), q("cour"), 0.4], [q("moi"), q("demain"), 0.42]], fin));

@@ -266,6 +266,9 @@ import { ONYVA } from "./conte/onyva/Decor";
 import { sonsOnyva } from "./conte/onyva/sons";
 import { WIFI } from "./conte/wifi/Decor";
 import { sonsWifi } from "./conte/wifi/sons";
+import { NIVEAU99 } from "./conte/niveau99/Decor";
+import { preparer as preparerNiveau99 } from "./conte/niveau99/mise";
+import { sonsNiveau99 } from "./conte/niveau99/sons";
 import { AVIS } from "./conte/avis/Decor";
 import { sonsAvis } from "./conte/avis/sons";
 import { ARMOIRE } from "./conte/armoire/Decor";
@@ -452,6 +455,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   veto: { ...VETO, sons: sonsVeto, preparer: preparerAtelier },
   onyva: { ...ONYVA, sons: sonsOnyva, preparer: preparerAtelier },
   wifi: { ...WIFI, sons: sonsWifi, preparer: preparerAtelier },
+  niveau99: { ...NIVEAU99, sons: sonsNiveau99, preparer: preparerNiveau99 },
   avis: { ...AVIS, sons: sonsAvis, preparer: preparerAtelier },
   armoire: { ...ARMOIRE, sons: sonsArmoire, preparer: preparerAtelier },
   cordonnerie: { ...CORDONNERIE, sons: sonsCordonnerie, preparer: preparerAtelier },

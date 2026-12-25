@@ -33,6 +33,31 @@ R["silence"] = re.findall(r"silence_(?:start|end): [\d.]+", e)
 f = e[e.rfind("Summary:"):]
 R["loudness"] = {k: re.search(r, f).group(1) for k, r in {"I": r"I:\s+(-?[\d.]+)", "LRA": r"LRA:\s+(-?[\d.]+)", "crete": r"Peak:\s+(-?[\d.]+)"}.items()}
 
+# Musique (consignes permanentes du 26 décembre 2026) : la différence entre la piste normale et la piste sans musique donne la musique seule.
+def mesurer_musique():
+    N, S = f"histoires/sorties/{id_}/audio-normal.m4a", f"histoires/sorties/{id_}/audio-sans-musique.m4a"
+    if not (os.path.exists(N) and os.path.exists(S)): return None
+    lit = lambda f: np.frombuffer(run_b("ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"), np.float32)
+    x, y = lit(N), lit(S); n = min(len(x), len(y)); m = x[:n] - y[:n]; vx = lit(f"video/public/histoires/{id_}.mp3")[:n]
+    db = lambda z: round(20 * math.log10(float(np.sqrt(np.mean(z ** 2))) + 1e-6), 1)
+    parle = np.zeros(n, bool)
+    for w in min_["mots"]: parle[int(w["debut"] * 16000):int(w["fin"] * 16000)] = True
+    parle[len(vx):] = False; k = 800; e = np.sqrt(np.convolve(m ** 2, np.ones(k) / k, "same"))[::160]  # niveau de la musique, tous les centièmes de seconde
+    bas, creux, d0 = e < 0.0015, [], None
+    for i, b in enumerate(list(bas) + [False]):
+        if b and d0 is None: d0 = i
+        if not b and d0 is not None:
+            if (i - d0) / 100 >= 0.45 and i / 100 < n / 16000 - 1.6: creux.append([round(d0 / 100, 2), round(i / 100, 2)])
+            d0 = None
+    return {"voix_dB": db(vx[parle[:len(vx)]]), "musique_sous_la_voix_dB": db(m[parle]), "ecart_dB": round(db(vx[parle[:len(vx)]]) - db(m[parle]), 1), "coupures": creux}
+run_b = lambda *a: subprocess.run(a, capture_output=True).stdout
+R["musique"] = mesurer_musique()
+SM = F.replace(".mp4", "_SANS_MUSIQUE.mp4")
+if os.path.exists(SM):
+    md5 = lambda f: run("ffmpeg", "-v", "error", "-i", f, "-map", "0:v:0", "-c", "copy", "-f", "md5", "-").stdout.strip()
+    z = run("ffmpeg", "-hide_banner", "-nostats", "-i", SM, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-").stderr; z = z[z.rfind("Summary:"):]
+    R["sans_musique"] = {"fichier": SM, "image_identique": md5(F) == md5(SM) != "", "I": re.search(r"I:\s+(-?[\d.]+)", z).group(1), "crete": re.search(r"Peak:\s+(-?[\d.]+)", z).group(1)}
+
 son = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(float)
 a, b = son(f"video/public/histoires/{id_}.mp3"), son(F)
 R["synchro"] = []
@@ -80,5 +105,11 @@ json.dump(R, open(f"histoires/sorties/{id_}/controles.json", "w"), ensure_ascii=
 num = int(lot) if lot.isdigit() else 999  # une vidéo hors lot (« test ») suit les règles les plus récentes
 refus = (["alerte physique grave"] if num >= 35 and not R["physique_ok"] else []) + (["cadrage : " + str(R["cadrage"]["graves"]) + " alerte(s) grave(s), " + str(R["cadrage"]["entiers"]) + " plans entiers sur " + str(R["cadrage"]["avec_personnage"])] if num >= 37 and not R["cadrage"]["objectif_atteint"] else [])
 refus += [f"{pire} flashs par seconde (3 au plus) à {ou[:6]} s"] if pire > 3 else []
+if num >= 50:  # consignes permanentes du 26 décembre 2026
+    if float(R["loudness"]["crete"]) > -3: refus.append(f"crête {R['loudness']['crete']} dBFS (−3 au plus)")
+    if not R.get("sans_musique"): refus.append("version sans musique absente")
+    elif not R["sans_musique"]["image_identique"] or float(R["sans_musique"]["crete"]) > -3: refus.append("version sans musique : image ou crête")
+    if R["musique"] and R["musique"]["ecart_dB"] < 10: refus.append(f"voix seulement {R['musique']['ecart_dB']} dB au-dessus de la musique (10 au moins)")
+    if R["musique"] and not R["musique"]["coupures"]: refus.append("aucune coupure de musique avant la chute")
 if refus:
     sys.exit("CONTRÔLE REFUSÉ : " + " ; ".join(refus))

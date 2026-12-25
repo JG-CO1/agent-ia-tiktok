@@ -3,7 +3,8 @@ Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique 
   python3 scripts/longue/mixage.py [id]  → histoires/sorties/<id>/mixage.wav (stéréo 44,1 kHz) + mixage.m4a (AAC 192 kb/s)
 - sons.json : liste de {src,t,volume,duree?,boucle?,enveloppe?} en secondes globales (écrite par scripts/longue/sons.ts).
 - la musique est baissée de 2,5 dB quand la voix parle (lissage 0,35 s) ; les bruitages de 3 dB ; la voix n'est jamais touchée.
-- normalisation finale (loudnorm, −16 LUFS, crête −1,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
+- normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
+  Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -89,7 +90,7 @@ brut_wav = D / "mixage-brut.wav"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(brut_wav)], input=pcm.tobytes(), check=True)
 (D / "mixage-brut.npy").unlink()
 # normalisation et sortie stéréo
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(D / "mixage.wav")], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-3.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(D / "mixage.wav")], check=True)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(D / "mixage.wav"), "-c:a", "aac", "-b:a", "192k", str(D / "mixage.m4a")], check=True)
 brut_wav.unlink()
 r = subprocess.run(["ffmpeg", "-i", str(D / "mixage.wav"), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr

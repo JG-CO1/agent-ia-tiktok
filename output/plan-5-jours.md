@@ -39,17 +39,23 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | **rendu** (24 décembre 2026), contrôles réels sans alerte grave | `output/test-reel/` ; à regarder par Gabriel, pas à publier |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
-## Niveau 99 : priorité (demandes de Gabriel, 25 décembre 2026, 23 h 44 et 23 h 49)
+## Niveau 99 : priorité (demandes de Gabriel, 25 décembre 2026, 23 h 44 et 23 h 49 ; 26 décembre, 0 h 24)
+
+**Ordre du 26 décembre, 0 h 24 : le film complet passe EN PREMIER, avant le Short n°1 et les Shorts 2 à 4.** Gabriel le regarde et le valide avant que les Shorts sortent. Seule la boulangerie (lot 50), déjà en rendu, se termine ; tout le reste attend le film. Accord donné pour couper les Shorts 2 à 4 ensuite. Rien n'est publié avant sa validation.
 
 Script : `docs/NIVEAU-99-FILM.md` ; mise en scène : `docs/niveau99-regie.md`. Passe avant les lots pas encore commencés et avant les longues L1 à L6. **Rien n'est publié : Gabriel regarde d'abord.** Dans aucun lot du jour. Avance de Shorts quotidiens déjà livrée : jusqu'au 6 janvier 2027.
 
 | Ordre | Quoi | Dossier | Statut |
 |---|---|---|---|
-| 1 | Short n°1 (épisode 1), 88 s | `output/video_S_niveau99_ep1` | voix faite et transcrite ; décors en construction |
-| 2 | Le film complet, 16:9, 9 min 29, 4 chapitres (et 4 parties coupées) | `output/video_LONGUE_niveau99` | voix faite ; décors en construction |
+| 1 | Le film complet, 16:9, 9 min 29, 4 chapitres (et 4 parties coupées) | `output/video_LONGUE_niveau99` | voix faite et transcrite ; socle prêt, les six décors en construction en même temps depuis le 26 décembre, 0 h 27 ; rendu ensuite, chapitre par chapitre |
+| 2 | Short n°1 (épisode 1), 88 s | `output/video_S_niveau99_ep1` | voix faite et transcrite ; mêmes décors ; après le film |
 | 3 | Shorts n°2, 3 et 4, tirés du film | `output/video_S_niveau99_ep2` à `ep4` | après le film, mêmes décors, mêmes voix |
 
 Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au film et à ses Shorts).
+
+## Son : consignes permanentes de Gabriel (26 décembre 2026, 0 h 16 et 0 h 22)
+
+Pour toutes les vidéos pas encore livrées (à partir du lot 50 et du film) : musique à 0,40 au lieu de 0,30, toujours baissée sous la voix, coupée 0,8 s juste avant la chute, aucune crête au-dessus de -3 dBFS. Chaque Short est livré en **deux versions** : la normale pour YouTube, et `_SANS_MUSIQUE.mp4` (voix, bruitages, ambiances) pour TikTok et Instagram. Détail : fin de `docs/ORDRES-REEL-23-DEC.md`. Les vidéos déjà livrées ne changent pas.
 
 ## Longues de hits (ordre du 24 décembre 2026)
 

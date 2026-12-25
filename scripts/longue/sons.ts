@@ -20,6 +20,7 @@ import { PLANS as PLANS_MOZART, LIEUX_IDS_MOZART } from "../../video/histoire/bl
 import { PLANS as PLANS_BOLT, LIEUX_IDS_BOLT } from "../../video/histoire/blocs/conte/bolt/plans";
 import { PLANS as PLANS_SERENA, LIEUX_IDS_SERENA } from "../../video/histoire/blocs/conte/serena/plans";
 import { PLANS as PLANS_LONGUEMER, LIEUX_IDS_LONGUEMER } from "../../video/histoire/blocs/conte/longuemer/plans";
+import { PLANS_FILM as PLANS_NIVEAU99, LIEUX_IDS_NIVEAU99 } from "../../video/histoire/blocs/conte/niveau99/plans";
 import { preparerAtelier } from "../../video/histoire/blocs/conte/atelier/temps";
 
 const id = process.argv[2] ?? "longue-dimanche";
@@ -29,7 +30,7 @@ const lebron = spec.mise_en_scene === "lebron";
 const messi = spec.mise_en_scene === "messi";
 const ronaldo = spec.mise_en_scene === "ronaldo";
 /** Longues du nouveau moteur (atelier) : une ligne par vidéo. */
-const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN }, leonard: { PLANS: PLANS_LEONARD, LIEUX: LIEUX_IDS_LEONARD }, mozart: { PLANS: PLANS_MOZART, LIEUX: LIEUX_IDS_MOZART }, bolt: { PLANS: PLANS_BOLT, LIEUX: LIEUX_IDS_BOLT }, serena: { PLANS: PLANS_SERENA, LIEUX: LIEUX_IDS_SERENA }, longuemer: { PLANS: PLANS_LONGUEMER, LIEUX: LIEUX_IDS_LONGUEMER } };
+const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN }, leonard: { PLANS: PLANS_LEONARD, LIEUX: LIEUX_IDS_LEONARD }, mozart: { PLANS: PLANS_MOZART, LIEUX: LIEUX_IDS_MOZART }, bolt: { PLANS: PLANS_BOLT, LIEUX: LIEUX_IDS_BOLT }, serena: { PLANS: PLANS_SERENA, LIEUX: LIEUX_IDS_SERENA }, longuemer: { PLANS: PLANS_LONGUEMER, LIEUX: LIEUX_IDS_LONGUEMER }, niveau99: { PLANS: PLANS_NIVEAU99, LIEUX: LIEUX_IDS_NIVEAU99 } };
 const atelier = ATELIER[spec.mise_en_scene];
 const PLANS = atelier ? atelier.PLANS : ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
 const BASE = atelier ? spec.mise_en_scene : ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";

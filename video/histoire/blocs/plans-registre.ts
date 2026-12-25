@@ -139,6 +139,7 @@ import { PLANS as PLANS_BOLT } from "./conte/bolt/plans";
 import { PLANS as PLANS_SERENA } from "./conte/serena/plans";
 import { PLANS as PLANS_ZIDANE } from "./conte/zidane/plans";
 import { PLANS as PLANS_LONGUEMER } from "./conte/longuemer/plans";
+import { PLANS_EP1 as PLANS_NIVEAU99_EP1, PLANS_FILM as PLANS_NIVEAU99_FILM } from "./conte/niveau99/plans";
 import { PLANS_PHRASES } from "./conte/phrases/plans";
 import { PLANS_MUR } from "./conte/mur/plans";
 import { PLANS_BATTERIE } from "./conte/batterie/plans";
@@ -294,6 +295,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "serena") return PLANS_SERENA;
   if (nom === "zidane") return PLANS_ZIDANE;
   if (nom === "longuemer") return PLANS_LONGUEMER;
+  if (nom === "niveau99") return episode === "niveau99-ep1" ? PLANS_NIVEAU99_EP1 : PLANS_NIVEAU99_FILM;
   if (nom === "phrases") return PLANS_PHRASES;
   if (nom === "mur") return PLANS_MUR;
   if (nom === "batterie") return PLANS_BATTERIE;
