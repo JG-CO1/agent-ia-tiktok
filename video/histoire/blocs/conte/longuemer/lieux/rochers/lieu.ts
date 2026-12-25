@@ -3,14 +3,14 @@
  * Table des plans : `coupe.ts` ; décors fixes : `decor.ts` ; qui joue : `jeu.ts` ; objets : `objets.ts` ; textures : `toile.ts` ; caméras : `plans.ts` ; bruitages : `sons.ts`. PUR.
  */
 import { gouttes, neige, poussiere, vapeur } from "../../../atelier/decors";
-import { bx, cy, liste, sp, type ListeO } from "../../../atelier/dessin";
+import { bx, cy, fondre, liste, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { PI, alea, borne, k01, lisse, mel, pt, type V3 } from "../../../fleurs/poses";
 import { CABANE, HEURE, LAMPE, Z_CAB_AV, echarpePliee, eau, halo, lame, mer, ou as corps, passants, paume, suspendues, surface, tasse3, ySable, type Eau, type Grille, type LieuLM, type Mer } from "../../commun";
 import type { Donnees } from "../../temps";
 import { lampions, mouette } from "../promenade/objets";
 import { H, K, deb, nuit, ouDe, type Ou, type Seg } from "./coupe";
-import { PANIER, PLACE_ELLE, PLACE_LUI, Y_AS, Y_PL, fixe } from "./decor";
+import { M_DEBOUT, PANIER, PLACE_ELLE, PLACE_LUI, Y_AS, Y_PL, fixe } from "./decor";
 import { CAISSE_A, CAISSE_P, CASSE, DERRIERE, H_A, H_P, MARQUES, SPECT_LOIN, caillou, chuteTasse, deuxAiguilles, jeu, leThe, nbMarques, qui, reposAiguilles, soir } from "./jeu";
 import { crabe, entreMains, filet, marques, morceaux, osier, rame, theSuspendu, thermos, traces } from "./objets";
 import { tr } from "../../../fleurs/poses";
@@ -122,7 +122,7 @@ function mouettes(L: ListeO, T: number, c: V3, n: number, dec = 0): void { VOLS.
 function feux(L: ListeO, cam: V3, s: Seg, A: ReturnType<typeof jeu>): void {
   const w: V3 = [CABANE[0] - 0.85, CABANE[1] + 1.98, Z_CAB_AV + 0.3]; bx(L, w, [1.35, 1.1, 0.04], "#FFCF70", "lum", undefined, null, 0.95, false);
   const loin = Math.hypot(cam[0] - w[0], cam[2] - w[2]) > 40; halo(L, [w[0], w[1], Z_CAB_AV - 0.3], cam, loin ? 4.4 : 1.7, loin ? 0.75 : 0.3);
-  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const m = pt(paume(p.sq as never, "d"), [0, -0.3, 0.05]); if (loin) { sp(L, m, [0.62, 0.62, 0.62], LAMPE, "lum", undefined, null, 3.2); halo(L, m, cam, 6.2, 1); } else halo(L, m, cam, 0.95, 0.5); }
+  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const m = pt(paume(p.sq as never, "d"), [0, -0.3, 0.05]), la0 = Math.hypot(cam[0] - m[0], cam[2] - m[2]) > 30; if (la0) { sp(L, m, [0.62, 0.62, 0.62], LAMPE, "lum", undefined, null, 3.2); halo(L, m, cam, 6.2, 1); } else halo(L, m, cam, 0.95, 0.5); }
 }
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T) as Seg, k = K(d), a0 = deb(d, s), v = ou as Ou, p = s.slice(0, 3), A = jeu(d, T), C = cam.pos;
@@ -159,7 +159,9 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   feux(L, C, s, A);
   if (v === "rive") { ecume(L, T, niveau(d, T, s), -42, -21, 1); mouettes(L, T, [-31, 2, 14], 2); passants(L, SPECT_LOIN.filter((q) => q.p[0] < -14), T, { visage: false, lampion: 0.9 }); if (s === "BIS-1" || s === "ECH-4") poussiere(L, T, { c: [-31.2, 2.2, 3], s: [6, 3.4, 4] }, 30, LAMPE); return L; }
   if (rocher) {
-    suspendues(L, M, { c: [-50, 4.2, -9.5], s: [17, 6.5, 10] }, { n: 130, e: 0.2, cam: C, sol: 0, g: 11 }); suspendues(L, M, { c: [-39, 3.6, -7.5], s: [9, 5, 8] }, { n: 44, e: 0.15, cam: C, sol: 0, g: 700 });
+    const Q = liste(); suspendues(Q, M, { c: [-50, 4.2, -9.5], s: [17, 6.5, 10] }, { n: 130, e: 0.2, cam: C, sol: 0, g: 11 }); suspendues(Q, M, { c: [-39, 3.6, -7.5], s: [9, 5, 8] }, { n: 44, e: 0.15, cam: C, sol: 0, g: 700 });
+    // aucune goutte entre la caméra et le visage de maman (la caméra tourne autour d'elle à moins de 7 u)
+    Q.b = Q.b.filter((b) => { const e = b.m.elements, r = Math.hypot(e[12] - M_DEBOUT[0], e[14] - M_DEBOUT[2]); return r > 7.4 || (r < 4.2 && Math.abs(e[13] - 4.15) > 0.8); }); fondre(L, Q);
     const casse = T >= k.tombe + 0.06; marques(L, MARQUES, 7); osier(L, PANIER); thermos(L, tr(null, [-45.35, Y_AS + 0.31, -2.35])); tasse3(L, PLACE_LUI, 1, T, C, 0);
     if (casse && s !== "VU") { const m = entreMains(qui(jeu(d, k.tombe + 0.03), "mere").sq as never), q = chuteTasse(d, T, m); if (q.vole) tasse3(L, [0, -0.13, 0], 0, T, C, 0, tr(null, [q.p[0], q.p[1] + 0.13, q.p[2]], q.r)); else { morceaux(L, CASSE, q.u); theSuspendu(L, CASSE, q.u); } if (q.vole) for (let i = 0; i < 5; i++) sp(L, [q.p[0] + 0.06 * Math.sin(i * 2), q.p[1] + 0.34 + 0.13 * i * borne((T - k.tombe) * 1.6), q.p[2] + 0.06 * Math.cos(i * 3)], [0.05, 0.08, 0.05], "#9A5A30", "lisse"); }
     return L;

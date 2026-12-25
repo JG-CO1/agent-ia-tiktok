@@ -65,7 +65,7 @@ export function barqueA(d: Donnees, T: number, s: Seg): EtatBarque | null {
   if (s === "SOI-2") return { M: F0(-49.5 + 1.75 * u, -29.4 + 1.1 * u, 1.01), ph: T * 3.2, rames: "nage", rentre: 0, oeil, lampe: 0 };
   if (s === "SOI-3") return { M: F0(-41.0 + 0.3 * u, -27.0 + 0.62 * u, 0.45), ph: 1.4, rames: "rentre", rentre: 1, oeil, lampe: lampePapa(d, T) };
   if (s === "SOI-4") return { M: F0(-30.6 + 0.24 * u, -36.0 + 2.2 * u, 0.11), ph: T * 4.4, rames: "nage", rentre: 0, oeil, lampe: 0.75 };
-  if (s === "SOI-5" || s === "SOI-6") return { M: F0(-37.5 + 0.35 * u, -21.5 + 0.4 * u, 0.7), ph: 1.4, rames: "rentre", rentre: 1, oeil, lampe: lampePapa(d, T) };
+  if (s === "SOI-5" || s === "SOI-6") return { M: F0(-30.2 + 0.12 * u, -30.4 + 0.5 * u, 0.25), ph: 1.4, rames: "rentre", rentre: 1, oeil, lampe: lampePapa(d, T) };
   if (s === "DIM-2" || s === "DIM-3" || s === "DIM-4") { const v = T - deb(d, "DIM-2"); return { M: F0(-12, -46 - 0.95 * v, PI, 0.7), ph: T * 2.6, rames: "nage", rentre: 0, oeil }; }
   if (s === "FIN-2") return { M: F0(-23.6 + 0.15 * u, -39 - 1.9 * u, PI + 0.05), ph: T * 3.2, rames: "nage", rentre: 0, oeil };
   const saut = s === "DIM-1" ? K(d).montait + 0.5 : 1e9, c = T > saut ? 0.1 * Math.exp(-(T - saut) * 2.6) * Math.sin((T - saut) * 8) : 0, M = F0(PLACE_J[0], PLACE_J[1], PI);
@@ -133,7 +133,7 @@ function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
         perso("pere", pa, rP, qa, fini ? FACE.rit : FACE.sourit, { posture: "genoux", plus: nez, ouv: fini ? 1 : 0 })];
     }
     case "PAP-7": case "FIN-2": { const q = pousse(T, B.M, B.ph, ep); return [perso("pere", q.p, q.ry, q.pose, FACE.calme, { etat: MER })]; }
-    case "PAP-8": { const m = suit(MAMAN_COURT(d), T, ECH.mere, () => Y, { haut: { bd: [-2.5 + 0.2 * Math.sin(T * 6), 0.35, -0.3], tete: [0, -0.1, 0.05 * Math.sin(T * 8)] } }); return [perso("mere", m.p, m.ry, m.pose, FACE.crie, { ouv: 2, plus: (L, sq) => echarpeVole(L, pt(paume(sq, "d"), [0, 0, 0.02]), [0.25, 0.1, 1], T) })]; }
+    case "PAP-8": { const m = suit(MAMAN_COURT(d), T, ECH.mere, () => Y, { haut: { bd: [-2.5 + 0.2 * Math.sin(T * 6), 0.35, -0.3], tete: [0, -0.1, 0.05 * Math.sin(T * 8)] } }); return [perso("mere", m.p, m.ry, m.pose, FACE.crie, { ouv: 2, plus: (L, sq) => echarpeVole(L, pt(paume(sq, "d"), [0, 0, 0.02]), [0.85, 0.16 + 0.12 * Math.sin(T * 7), 0.6], T, 1.7) })]; }
     case "PAP-9": {
       const q = pousse(T, B.M, B.ph, ep, {}), r = B.rentre, faux = fen(T, k.oublie + 0.1, k.oublie + 0.72, a0 + 9, a0 + 10), p = q.p, pose = mixP(q.pose, plante(p, q.ry, ep, { ...debout(T, 1), torse: -0.04, bd: mixM([-0.4, 0.12, -0.6], [-2.35, 0.1, -2.35], faux), bg: [-0.4, 0.12, -0.6], tete: [0.1 * Math.sin(T * 2), 0.02, -0.12 * faux] }), r);
       const mp: V3 = [PX + 0.35, Y, ZB + 0.8], v = dit(d, T, 2, 53, 56);
@@ -176,8 +176,8 @@ function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
       const t = fen(T, k.tourne - 0.12, k.tourne + 0.42, k.existe - 0.1, k.existe + 0.34), h = fen(T, k.tourne + 0.24, k.tourne + 1.1, k.pas + 0.1, k.pas + 0.9), yaw = 1.2 * t;
       return RANG.map((p, i) => {
         const g = i * 1.9, ry = i === 2 ? PI + 0.16 * t : PI, bal = 0.03 * Math.sin(T * 1.2 + g);
-        if (i === 1) { const cible: V3 = [RANG[2][0] - 0.46, p[1] + 2.36, p[2] - 0.05 + 0.25 * t]; return pers(T, "pere", p, F("normal", "plat", "ferme"), { bg: [-0.1, 0.1, -0.2], bd: [-0.1, 0.06, -0.2], d: cible, kd: h, tete: [0.03, 0, 0], roulis: bal, touche: ["marin2", "marin0"], plus: (L, sq) => echarpeCou(L, sq, T, 0.3) }); }
-        const ech = 0.98 + 0.05 * (i % 3), pose = tenue(T, p, ry, ech, g, { bg: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], bd: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], g: i === 3 ? [RANG[2][0] + 0.46, p[1] + 2.36, p[2] - 0.05 - 0.22 * t] : undefined, kg: h, tete: i === 2 ? [yaw, 0, 0.05 * t] : [0.03 * Math.sin(T + g), 0, 0], roulis: bal });
+        if (i === 1) { const cible: V3 = [RANG[2][0] - 0.5, p[1] + 2.52, p[2] - 0.12 + 0.2 * t]; return pers(T, "pere", p, F("normal", "plat", "ferme"), { bg: [-0.1, 0.1, -0.2], bd: [-0.1, 0.06, -0.2], d: cible, kd: h, tete: [0.03, 0, 0], roulis: bal, touche: ["marin2", "marin0"], plus: (L, sq) => echarpeCou(L, sq, T, 0.3) }); }
+        const ech = 0.98 + 0.05 * (i % 3), pose = tenue(T, p, ry, ech, g, { bg: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], bd: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], g: i === 3 ? [RANG[2][0] + 0.5, p[1] + 2.5, p[2] - 0.05 - 0.22 * t] : undefined, kg: h, tete: i === 2 ? [yaw, 0, 0.05 * t] : [0.03 * Math.sin(T + g), 0, 0], roulis: bal });
         return marin(`marin${i}`, i, p, ry, pose, i === 2 ? (t > 0.4 ? F("grand", "haut", "o", [0.6, 0]) : h > 0.4 ? F("grand", "inquiet", "pince") : FACE.calme) : FACE.calme, { ech, figurant: false, etat: { touche: ["pere", "marin2", "marin3", "marin4"].filter((n) => n !== `marin${i}`) } });
       });
     }
@@ -193,7 +193,7 @@ function auBoutDuPonton(d: Donnees, T: number, s: Seg): ActeurM[] {
   let qe = auBout(T, "petit", BOUT_PETIT, 3); const cinq = s === "FIN-1" ? k01(T, a0 + 0.1, a0 + 0.45) : 0, haus = s === "FIN-1" ? fen(T, a0 + 0.9, a0 + 1.15, a0 + 5, a0 + 6) : 0;
   qe = { ...qe, tete: s === "FIN-1" ? [mel(0.45, 0.05, cinq), mel(-0.2, 0, cinq), 0.12 * haus] : [mel(0.1, 0.62, leve) + (s === "DEM-2" ? 0.0 : 0), mel(0, -0.3, leve), 0] };
   qe = saisir(BOUT_PETIT, PI, gE, qe, { d: mE }); qe = { ...qe, bg: mixM(mixM(qe.bg, [-2.7, 0.35, -1.6], pouce), [-2.0, 0.35, -0.9], cinq) };
-  const fp: Face = glisse > 0.5 ? F("normal", "doux", "sourire", [-0.75, 0.25]) : v ? F("normal", "doux", "sourire") : souri > 0.45 ? F("joie", "doux", "sourire") : F("normal", "plat", "doux");
+  const fp: Face = glisse > 0.5 ? F("normal", "haut", "sourire", [-0.6, 0.25]) : v ? F("normal", "haut", "sourire") : souri > 0.45 ? F("joie", "doux", "sourire") : F("normal", "plat", "doux");
   return [perso("pere", BOUT_PAPA, PI, qp, fp, { posture: "assis", ouv: v, etat: { touche: ["petit"] }, plus: (L, sq) => { echarpeCou(L, sq, T, 0.35); const m = pt(paume(sq, "g"), [0, 0, 0.02]); canne(L, m, [m[0] - 1.25, m[1] + 1.25, m[2] - 1.7], [m[0] - 1.5, 0.08, m[2] - 2.3], T); } }),
     perso("petit", BOUT_PETIT, PI, qe, s === "FIN-1" ? F("grand", "haut", haus > 0.4 ? "pince" : "doux") : s === "DEM-1" || s === "DEM-2" ? F("grand", "haut", "o") : F("grand", "doux", "doux", [0.3, -0.2]), { posture: "assis", etat: { touche: ["pere"] }, ouv: s === "DEM-1" ? bavarde(T, a0 + 0.5, a0 + 9, 1) : 0, plus: (L, sq) => { const m = pt(paume(sq, "d"), [0, 0, 0.01]); canne(L, m, [m[0] + 0.95, m[1] + 0.8, m[2] - 1.0], [m[0] + 1.15, 0.08, m[2] - 1.5], T + 2); } })];
 }
@@ -222,7 +222,7 @@ function tempete(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), a0 = deb(d, s), u = T - a0;
   switch (s) {
     case "TEM-1": case "TEM-2": {
-      const v = 0.05 * Math.sin(T * 6), m: V3 = [PX - 0.45, Y, ZB + 1.35], e: V3 = [PX + 0.62, Y, ZB + 1.45], M = pers(T, "mere", m, FACE.inquiet, { torse: 0.03 + v * 0.5, tete: [0.04 * Math.sin(T * 1.3), -0.1, 0.03 * Math.sin(T * 5)], bg: [-1.0, -0.42, -1.75], d: [m[0] + 0.62, Y + 1.12, m[2] - 0.2], touche: ["petit"], plus: (L, sq) => { const h = pt(sq.torse, [0.12, 0.62, 0.42]); echarpeVole(L, h, [0.45, -0.2 + 0.25 * Math.sin(T * 7), 0.95], T, 1.7); echarpeVole(L, [h[0] - 0.08, h[1] - 0.05, h[2] + 0.02], [0.3, -0.9, 0.5], T + 1, 0.8, 6); } });
+      const v = 0.05 * Math.sin(T * 6), m: V3 = [PX - 0.45, Y, ZB + 1.35], e: V3 = [PX + 0.62, Y, ZB + 1.45], M = pers(T, "mere", m, FACE.inquiet, { torse: 0.03 + v * 0.5, tete: [0.04 * Math.sin(T * 1.3), -0.1, 0.03 * Math.sin(T * 5)], bg: [-1.0 + 0.05 * Math.sin(T * 6), 0.3, -1.15], d: [m[0] + 0.62, Y + 1.12, m[2] - 0.2], touche: ["petit"], plus: (L, sq) => { const h = pt(paume(sq, "g"), [0, 0, 0.02]); echarpeVole(L, h, [-0.95, 0.02 + 0.25 * Math.sin(T * 7), 0.35], T, 1.9); echarpeVole(L, [h[0], h[1] - 0.06, h[2]], [-0.25, -0.95, 0.1], T + 1, 0.7, 6); } });
       return [M, pers(T, "petit", e, F("grand", "inquiet", "ferme"), { g: [e[0] - 0.42, Y + 1.08, e[2] - 0.22], bd: [-0.3, 0.15, -0.6], tete: [0.05 * Math.sin(T * 2), -0.24, 0], torse: v, touche: ["mere"] })];
     }
     case "TEM-3": return autresA(d, T, s).map((b, n) => { const e = 1.0, q = (() => { const ry = cap(b.M) + PI, p = dans(b.M, [0, FOND, 0]), g = poignees(b.ph); let a = assisSur(T, (BANC - FOND) * E_GROS, e, n); a = { ...a, torse: TORSE(b.ph) + 0.05 }; return { p, ry, pose: saisir(p, ry, e, a, { g: dans(b.M, g.d), d: dans(b.M, g.g) }) }; })(); return marin(`rentre${b.i}`, b.i, q.p, q.ry, q.pose, F("plisse", "inquiet", "ferme"), { ech: e, posture: "assis", figurant: n > 0 }); });

@@ -39,9 +39,9 @@ export function bisou(T: number, t0: number, o: OBisou): ActeurM[] {
   const maman = perso(nm, pM, rm, plante(pM, rm, eM, m), baise > 0.4 ? F("ferme", "doux", "o") : F("joie", "haut", "sourire"), { ech: eM, etat: { touche: [np] }, plus: (L, sq, t) => { echarpeQuiPasse(L, S as Sq, t, passe); o.plus?.(L, sq, t); } });
   return [maman, papa];
 }
-/** Le cadre du bisou, une fois pour toutes (de trois quarts, côté mer, les deux en entier). */
+/** Le cadre du bisou, une fois pour toutes (côté mer, presque de face : on voit le visage de maman contre la joue de papa, les deux en entier). */
 export function camBisou(p: V3, k: number, ry = FACE_MER): { pos: V3; sujet: V3; fov: number } {
-  const c = place(p, ry, -0.42, 0); return { pos: ((q) => [q[0], p[1] + mel(1.5, 1.55, k), q[2]] as V3)(place(p, ry, mel(-2.35, -2.2, k), mel(6.7, 6.25, k))), sujet: [c[0], p[1] + 1.5, c[2]], fov: 34 };
+  const c = place(p, ry, -0.42, 0); return { pos: ((q) => [q[0], p[1] + mel(1.5, 1.55, k), q[2]] as V3)(place(p, ry, mel(0.15, -0.15, k), mel(7.0, 6.5, k))), sujet: [c[0], p[1] + 1.5, c[2]], fov: 34 };
 }
 /** Papa soulève l'enfant au-dessus de sa tête : l'enfant plane, bras ouverts. Les mains le tiennent sous le ventre. `p` = les pieds de papa. */
 export function porteHaut(T: number, t0: number, o: { p: V3; ry?: number; pere?: Nom; enfant?: Nom; vol?: number }): ActeurM[] {

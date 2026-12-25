@@ -8,7 +8,7 @@ import { E, H, H_TAB, MINI, PI, PORTE, TABLE, T_PRES, TF, alea, fen, hToile, k01
 import { toilesDe, ORANGE } from "./lieux";
 import { bol, lattes, pans, tabouret } from "./objets";
 import { silhouette, type Contours, type P2 } from "./ombres";
-import { bx, liste, sp, tube, type ListeO } from "./outils";
+import { bx, liste, sp, tube, vapeur, type ListeO } from "./outils";
 import { texHalo, texHaloChaud } from "../atelier/toile";
 import { texReflet } from "./toile";
 
@@ -76,8 +76,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "camp") {
     lucioles(L, T, [0, 2.6, -1.5], [15, 4.6, 5], 26); reflets(L, T, 4.4, -9, -1, "#CFE0FF", 26, 3.4, 26, -0.28, 0.75);
     const f = 0.42 + 0.03 * Math.sin(T * 2.3); halo(L, [0, 2.3, -0.4], 11.5, cam, f, true, 9); halo(L, [-2.75, 0.4, 2.5], 1.7, cam, 0.5);
-    if (pl === "dresse" || pl === "ouvre") { const t = T < e.lache ? null : lampeTombee(d, T); if (t) { torche(L, tr(null, t.p, t.r), 1); const M = tr(null, t.p, t.r), a = pt(M, [0, 0.45, 0]), b = pt(M, [0, 3.0, 0]); b[1] = Math.max(0.12, b[1]); halo(L, a, 1.25, cam, 0.6); tube(L, a, b, 0.0001, "#FFF2C0", "lum"); for (let i = 1; i < 6; i++) { const u = i / 6; halo(L, [mel(a[0], b[0], u), Math.max(0.1, mel(a[1], b[1], u)), mel(a[2], b[2], u)], 0.7 + 1.5 * u, cam, 0.34 * (1 - 0.8 * u), true, 0.4 + 0.5 * u); } } else { const a = acteurs(d, T)[0], M = tr(a.sq.coudeD, [0, -0.5, 0.06], [PI / 2, 0, 0]); torche(L, M, 1); halo(L, pt(M, [0, 0.45, 0]), 1.3, cam, 0.6); } }
+    if (pl === "dresse" || pl === "ouvre") { const t = T < e.lache ? null : lampeTombee(d, T); if (t) { torche(L, tr(null, t.p, t.r), 1); const M = tr(null, t.p, t.r), a = pt(M, [0, 0.45, 0]), b = pt(M, [0, 3.0, 0]); b[1] = Math.max(0.12, b[1]); halo(L, a, 1.25, cam, 0.6); for (let i = 1; i < 6; i++) { const u = i / 6; halo(L, [mel(a[0], b[0], u), Math.max(0.1, mel(a[1], b[1], u)), mel(a[2], b[2], u)], 0.7 + 1.5 * u, cam, 0.34 * (1 - 0.8 * u), true, 0.4 + 0.5 * u); } } else { const a = acteurs(d, T)[0], M = tr(a.sq.coudeD, [0, -0.5, 0.06], [PI / 2, 0, 0]); torche(L, M, 1); halo(L, pt(M, [0, 0.45, 0]), 1.3, cam, 0.6); } }
     if (pl === "ouvre") { const k = k01(T, e.ecarte, e.ecarte + 0.4); halo(L, [PORTE.x - 0.1, 1.1, 0.5], 2.6 * k + 0.01, cam, 0.5 * k); }
+    if (["nuit", "ombre", "lui", "bon", "non1", "salut", "non2", "repete", "pere", "cherches", "loin", "avant1", "avant2"].includes(pl)) veille(L, T, cam);
     if (pl === "lue" || pl === "plus" || pl === "enleve" || pl === "dehors") { const M = chute(d, T); if (M) { casserole(L, M); const v = T - e.tombe; if (v > 0 && v < 0.5) for (let i = 0; i < 9; i++) { const a = i * 0.7, r = 0.3 + 0.9 * v; bx(L, [0.68 + Math.cos(a) * r, 0.12 + 1.5 * v - 3.4 * v * v + 0.05 * (i % 3), 4.12 + Math.sin(a) * r * 0.7], [0.05, 0.16, 0.03], "#8ACB5E", "herbe", [a, a, v * 6], null, undefined, false); } } }
     if (pl === "effet") {
       // la lumière sort de la tente : des poussières dorées montent, l'eau s'allume
@@ -88,10 +89,17 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "allee") { lucioles(L, T, [0, 3.0, -8], [12, 5, 24], 40); reflets(L, T, 0.6, -41, -1, "#CFE0FF", 26, 5, 40, -0.28, 0.8); for (const t of toilesDe("allee")) { const c = pt(t.M, [0, 2.2, -0.5]); halo(L, c, 9.5, cam, 0.3, true, 7.5); } }
   if (ou === "tente") { halo(L, [0, 3.4, 3.2], 3.4, cam, 0.42 + 0.03 * Math.sin(T * 2)); for (let i = 0; i < 24; i++) { const u = (alea(i * 3) + T * 0.03) % 1, s = 0.022 + 0.02 * alea(i); bx(L, [(alea(i * 5) - 0.5) * 4.6 + 0.15 * Math.sin(T + i), 0.4 + 3.6 * u, 1.2 + 4.4 * alea(i * 7)], [s, s, s], "#FFE0A0", "lum", [i, i, 0], null, 0.9 * Math.sin(PI * u), false); }
     if (pl === "vide") for (let i = 0; i < 3; i++) { const u = (T * 0.5 + i / 3) % 1; void u; } }
-  if (ou === "rive") { const j = pl === "midi" ? k01(T, e.midi, e.midi + 2.6) : 0; brume(L, T, cam, 5.6, 6, 0.34 * (1 - 0.85 * j), -0.15); brume(L, T + 9, cam, -8.4, 6, 0.4 * (1 - 0.9 * j), 0.7); reflets(L, T, 0.4, 3.6, 1, "#D8F2FF", 26, 3.4, 7, -0.44, 0.62 + 0.2 * j); canards(L, T, e.c("ete1")); for (let i = 0; i < 5; i++) { const u = T * 0.5 + i * 1.3, x = -2.4 + ((u * 1.1) % 6), y = 5.6 + 0.4 * Math.sin(u * 2 + i) + 0.35 * i, b = Math.sin(T * 9 + i); for (const s of [-1, 1]) bx(L, [x + s * 0.13, y + 0.04 * b, -7], [0.28, 0.035, 0.1], "#FFFFFF", "mat", [0, 0, s * 0.5 * b], null, undefined, false); } if (pl === "midi") papillons(L, T); }
+  if (ou === "rive") { const j = pl === "midi" ? k01(T, e.midi, e.midi + 2.6) : 0; brume(L, T, cam, 5.6, 6, 0.34 * (1 - 0.85 * j), -0.15); brume(L, T + 9, cam, -8.4, 6, 0.4 * (1 - 0.9 * j), 0.7); reflets(L, T, 0.4, 3.6, 1, "#D8F2FF", 26, 3.4, 7, -0.44, 0.62 + 0.2 * j); canards(L, T, e.c("ete1")); for (let i = 0; i < 5; i++) { const u = T * 0.5 + i * 1.3, x = -2.4 + ((u * 1.1) % 6), y = 5.6 + 0.4 * Math.sin(u * 2 + i) + 0.35 * i, b = Math.sin(T * 9 + i); for (const s of [-1, 1]) bx(L, [x + s * 0.13, y + 0.04 * b, -7], [0.28, 0.035, 0.1], "#FFFFFF", "mat", [0, 0, s * 0.5 * b], null, undefined, false); } if (pl === "midi") papillons(L, T);
+    const ib = pl === "midi" ? 9 : pl === "matin4" ? T - e.c("matin4") : instantBol(d, T, pl), pb = bolDe(ib).p; vapeur(L, [pb[0], Math.max(TABLE.s[1], pb[1]) + 0.2, pb[2]], T, cam.pos, { n: 3, h: 0.6, r: 0.24, force: 0.2, vite: 0.6 }); }
   if (ou === "quai") { lucioles(L, T, [0, 2.6, -2.4], [11, 4, 5], 26); halo(L, [0, 2.2, -3.9], 11, cam, 0.42, true, 8.6); reflets(L, T, 0, 3.8, 1, "#FFB45A", 40, 4.6, 7.5, -0.44, 0.85); reflets(L, T + 5, 2.6, 4.0, 1, "#CFE0FF", 14, 2.4, 7, -0.438, 0.6); for (const x of [-1.6, 1.62]) halo(L, [x, 0.5, 3.0], 1.5, cam, 0.5);
     const u = T - e.checkQ - 0.76; if (pl === "check" && u > 0 && u < 0.9) for (let i = 0; i < 12; i++) { const a = i * 0.524, r = 0.18 + 0.75 * lisse(Math.min(1, u / 0.6)), s = 0.1 * (1 - u / 0.9); bx(L, [-0.02 + r * Math.cos(a), 2.95 + r * Math.sin(a), -3.28], [s * 1.8, s * 0.6, 0.03], i % 2 ? "#FFF2C0" : "#FFC24A", "lum", [0, 0, a], null, 1.2, false); } }
   return L;
+}
+/** Ce qu'elle a posé près d'elle : sa lampe, allumée dans l'herbe, une gourde, un gobelet qui fume. */
+function veille(L: ListeO, T: number, cam: Cam): void {
+  const M = tr(null, [0.5, 0.13, 5.0], [PI / 2, 0.0, 1.15]); torche(L, M, 1); const a = pt(M, [0, 0.46, 0]), b = pt(M, [0, 2.4, 0]); halo(L, a, 0.8, cam, 0.5); for (let i = 1; i < 5; i++) { const u = i / 5; halo(L, [mel(a[0], b[0], u), 0.13, mel(a[2], b[2], u)], 0.7 + 1.1 * u, cam, 0.3 * (1 - 0.8 * u), true, 0.35 + 0.3 * u); }
+  L.c.push({ m: tr(null, [1.66, 0.27, 4.9], undefined, [0.27, 0.54, 0.27]), c: "#3AA0D8", k: "lisse", nom: false }, { m: tr(null, [1.66, 0.58, 4.9], undefined, [0.18, 0.1, 0.18]), c: "#F6EBD0", k: "lisse", nom: false }, { m: tr(null, [1.24, 0.11, 5.35], undefined, [0.22, 0.22, 0.22]), c: "#E8584A", k: "lisse", nom: false }, { m: tr(null, [1.24, 0.215, 5.35], undefined, [0.18, 0.02, 0.18]), c: "#6A3A22", k: "mat", nom: false });
+  vapeur(L, [1.24, 0.24, 5.35], T, cam.pos, { n: 3, h: 0.7, r: 0.3, force: 0.22, vite: 0.5 });
 }
 /** Une cane et ses trois petits traversent le lac au premier plan (hors des visages, sous la table). */
 function canards(L: ListeO, T: number, t0: number): void {

@@ -68,7 +68,7 @@ export const PLANS: PlanLong[] = [
   pl("DET-3", "Et tout doucement, elle était en train de prendre maman : l'eau monte sans bruit autour du rocher, le garçon est resté sur le sable", (_c, k) => vue(m([-36.6, 4.6, -9.4], [-33.4, 9.2, -11.6], k), m([-42.8, 2.4, 0.4], [-41.8, 1.4, 4.0], k), 42, 0.5, 0.52, NET)),
 
   // ================================================================= Chapitre 6 : retourne-toi
-  pl("BAS-1", "Et en bas, y'avait encore quelqu'un qui savait pas : papa et le garçon de dos, toute la baie arrêtée, et un rocher minuscule", (_c, k) => vue(m([13.6, CABANE[1] + 5.6, 74.6], [12.8, CABANE[1] + 5.0, 73.2], k), [2.1, ph[1] + 2.9, 60.2], 36, 0.5, 0.62, NET)),
+  pl("BAS-1", "Et en bas, y'avait encore quelqu'un qui savait pas : papa et le garçon de dos, toute la baie arrêtée, et un rocher minuscule", (_c, k) => vue(m([5.75, ph[1] + 2.45, 65.0], [5.4, ph[1] + 2.25, 64.2], k), [-44, 3.4, -4.7], 42, 0.46, 0.5, NET)),
   pl("BAS-2", "Maman. Toute seule sur ses rochers, comme sur une île dans un tableau", (_c, k) => vue(m([-34.6, 5.6, -13.8], [-36.4, 4.9, -12.6], k), [MD[0], MD[1] - 0.2, MD[2]], 40, 0.46, 0.5, NET)),
   pl("BAS-3", "Devant une mer arrêtée : derrière elle, les vagues debout, les gouttes en l'air", (_c, k) => vue(m([-41.4, 4.4, 3.6], [-42.0, 4.3, 2.9], k), [MD[0] - 1.6, MD[1] + 0.5, MD[2]], 42, 0.46, 0.52, NET)),
   pl("CRI-1", "J'ai crié de toutes mes forces : le garçon, mains en porte-voix ; papa, la lampe à la main", (_c, k) => vue(m([-1.6, ph[1] - 0.6, 52.2], [-0.7, ph[1] - 0.4, 53.4], k), [2.0, ph[1] + 1.35, 60.2], 38, 0.5, 0.55, MOYEN)),
@@ -84,13 +84,13 @@ export const PLANS: PlanLong[] = [
     return vue(p, [MD[0], MD[1] + 0.32, MD[2]], mel(38, 42, D0), mel(0.5, 0.36, D0), mel(0.5, 0.56, D0), mixCine(D0));
   }),
   pl("VU", "Et elle l'a vu", (c, k) => { const h = tete(c, "mere"), a = 147 * DEG; return vue([h[0] + mel(3.35, 3.0, k) * Math.sin(a - 0.42), h[1] + 0.12, h[2] - mel(3.35, 3.0, k) * Math.cos(a - 0.42)], h, 36, 0.46, 0.43, PRES); }),
-  pl("PAS-1", "Papa a fait un pas vers elle", (_c, k) => vue(m([-1.9, ph[1] + 0.1, 53.6], [-1.4, ph[1] - 0.05, 53.9], k), [2.0, ph[1] + 1.15, 60.1], 38, 0.5, 0.54, MOYEN)),
+  pl("PAS-1", "Papa a fait un pas vers elle", (_c, k) => vue(m([0.9, ph[1] + 0.1, 52.6], [1.5, ph[1] - 0.05, 53.0], k), [2.1, ph[1] + 1.15, 60.0], 38, 0.5, 0.54, MOYEN)),
   pl("PAS-2", "Un seul : le pied dans le sable de la dune", (c, k) => { const q = qui(jeu(D(c), im(c)), "pere7").p; return vue(m([q[0] - 2.5, q[1] + 0.35, q[2] - 2.2], [q[0] - 2.35, q[1] + 0.3, q[2] - 2.35], k), [q[0] + 0.05, q[1] + 0.62, q[2] - 0.1], 36, 0.5, 0.55, PRES); }),
-  pl("PAS-3", "Tout le monde regardait les vagues", (_c, k) => vue(m([-12.4, 4.3, 21.2], [-11.2, 4.1, 21.1], k), [-3.4, Y_PROM + 2.7, 21.9], 46, 0.5, 0.6, NET)),
-  pl("PAS-4", "Deux pas. Trois pas", (c, k) => { const q = qui(jeu(D(c), im(c)), "pere7").p; return vue(m([3.9, ph[1] + 3.6, 65.0], [3.5, ph[1] + 3.2, 64.2], k), [q[0] + 0.4, q[1] + 1.3, q[2]], 40, 0.44, 0.6, NET); }),
-  pl("RET-1", "Et les vagues sont retombées. Toutes douces", (_c, k) => vue(m([-15.6, 5.4, 15.4], [-16.6, 6.4, 13.4], k), m([-3, 6.4, 18.4], [-3, 4.0, 19.2], k), 46, 0.5, 0.5, NET)),
+  pl("PAS-3", "Tout le monde regardait les vagues", (_c, k) => vue(m([-8.75, 4.5, 20.7], [-8.45, 4.2, 20.9], k), [0.4, Y_PROM + 2.6, 21.7], 46, 0.5, 0.6, NET)),
+  pl("PAS-4", "Deux pas. Trois pas", (c, k) => { const q = qui(jeu(D(c), im(c)), "pere7").p; return vue(m([8.4, ph[1] + 3.9, 62.6], [8.0, ph[1] + 3.6, 61.6], k), [mel(q[0], 3.3, 0.4), ph[1] + 1.0, mel(q[2], 59.7, 0.4)], 40, 0.46, 0.6, NET); }),
+  pl("RET-1", "Et les vagues sont retombées. Toutes douces", (_c, k) => vue(m([-32.5, 7.4, 1.5], [-30.5, 5.6, 4.0], k), m([-6, 5.6, 15.5], [-6, 3.9, 17.5], k), 44, 0.5, 0.52, NET)),
   pl("RET-2", "Elles sont venues lui toucher les pieds, et elles sont reparties ; maman arrive par le bord de l'eau", (_c, k) => vue(m([-31.6, 1.35, -5.0], [-30.9, 1.5, -4.4], k), [rv[0] + 0.4, 1.3, rv[2]], 40, 0.5, 0.56, MOYEN)),
-  pl("ECH-3", "Maman a sorti l'écharpe", (_c, k) => vue(m([-33.6, 1.9, -3.3], [-33.1, 1.85, -2.9], k), [rv[0] - 0.4, 1.5, rv[2] + 0.2], 38, 0.5, 0.54, MOYEN)),
+  pl("ECH-3", "Maman a sorti l'écharpe", (_c, k) => vue(m([-30.6, 1.9, -4.0], [-31.0, 1.85, -3.6], k), [rv[0] - 0.45, 1.5, rv[2] + 0.2], 38, 0.5, 0.54, MOYEN)),
   pl("ECH-4", "Elle la lui a mise", (_c, k) => vue([rv[0] + mel(2.6, 2.35, k), rv[1] + 1.5, rv[2] - mel(7.2, 6.7, k)], [rv[0] - 0.1, rv[1] + 1.5, rv[2]], 36, 0.5, 0.53, MOYEN)),
   pl("BIS-1", "Et il a eu son bisou de plus ; le garçon se glisse entre eux", (_c, k) => vue([rv[0] + mel(2.35, 1.4, k), rv[1] + mel(1.5, 1.55, k), rv[2] - mel(6.7, 6.3, k)], [rv[0] + mel(0.42, 0.35, k), rv[1] + 1.5, rv[2]], 34, 0.5, 0.53, MOYEN)),
 ];

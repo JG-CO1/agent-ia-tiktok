@@ -237,7 +237,7 @@ function enBas(d: Donnees, T: number, s: Seg): ActeurM {
     const q = retournement(d, T), vu = s === "VU", ry = vu ? PI - (147 * PI) / 180 : FACE_MER + q.corps, a = q.corps, u = T - deb(d, "TOURNE"), v = T - k.vu;
     let po: Pose = { ...debout(T, 0.7), torse: 0.05 - 0.05 * q.leve, tete: vu ? [0.02, -0.22, 0.02] : [borne(q.tete, -1.0, 0.9), mel(0.3 * (1 - k01(T, k.dos - 0.9, k.dos)), -0.12, q.leve) + 0.02, 0.03], bg: [-0.5 - 0.1 * Math.sin(u * 1.1), 0.12, -1.05], bd: [-0.5, 0.12, -1.05] };
     const main = k01(T, k.et + 0.1, k.et + 0.75); po = respire(po, T, 0.3, 0.32);
-    if (vu) { const C = pt(squelette(p, ry, po, e).tete, [0, 0.1, 0.62]); po = saisir(p, ry, e, po, { g: [C[0] + 0.12, C[1] - 0.34, C[2]], d: [C[0] - 0.14, C[1] - 0.42, C[2]] }, 1); } else if (main > 0) po = mixP(po, { ...po, bg: [-1.05, -0.3, -1.6], bd: [-0.95, -0.3, -1.55] }, main);
+    if (vu) { const C = pt(squelette(p, ry, po, e).tete, [0, 0.1, 0.62]); po = saisir(p, ry, e, po, { g: [C[0] + 0.1, C[1] - 0.86, C[2] - 0.02], d: [C[0] - 0.12, C[1] - 0.94, C[2] - 0.02] }, 1); } else if (main > 0) po = mixP(po, { ...po, bg: [-1.05, -0.3, -1.6], bd: [-0.95, -0.3, -1.55] }, main);
     po = vu ? plante(p, ry, e, po) : pieds(p, FACE_MER, a, (142 * PI) / 180, e, po);
     const f = vu ? (v < 0.42 ? F("grand", "haut", "o", [0, -0.15], undefined, 1) : F("grand", "triste", "sourire", [0, -0.15], undefined, 2)) : q.voit > 0.3 ? F("grand", "haut", "o", [0.3, -0.22], undefined, 1) : T < k.dos - 0.35 ? F("bas", "triste", "ferme", [0, 0.1], undefined, 1) : F("normal", "triste", "ferme", [0.16 * q.leve, -0.05], undefined, 1);
     return perso("mere", p, ry, po, f, { plus: sac, ouv: vu && v < 0.42 ? 1 : 0 });

@@ -1,0 +1,505 @@
+{
+ "titre": "Cette vétérinaire prête une voix à ton chien… UNE minute, pas plus 🐶",
+ "duree_s": 79.7,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 188,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Une minute",
+   "debut_s": 0,
+   "fin_s": 3.97,
+   "texte": "Mon chien m'a parlé. Une minute. Pas une de plus.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Mon chien m'a parlé. Une minute. Pas une de plus.",
+     "debut_s": 0.11,
+     "fin_s": 3.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.5,
+     "image": "le sablier du collier se retourne, s'allume : Biscotte sursaute de sa voix, Nino bondit, les gants volent"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.5,
+     "duree_s": 0.76,
+     "image": "une minute : Nino bouche bée, un gant lui retombe sur la tête"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 2.26,
+     "duree_s": 1.65,
+     "image": "pas une de plus : le sablier coule entre eux"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le sablier",
+   "debut_s": 3.97,
+   "fin_s": 9.6,
+   "texte": "Dans ma ville, une vétérinaire prête une voix aux animaux. Un tour de sablier, et c'est fini.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Dans ma ville, une vétérinaire prête une voix aux animaux. Un tour de sablier, et c'est fini.",
+     "debut_s": 3.97,
+     "fin_s": 9.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.91,
+     "duree_s": 3.39,
+     "image": "la docteure pressée longe ses sabliers, en choisit un, il s'allume"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 7.3,
+     "duree_s": 2.25,
+     "image": "un tour de sablier : la tortue ouvre la bouche… trop tard"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La salle d'attente",
+   "debut_s": 9.6,
+   "fin_s": 17.35,
+   "texte": "Encore du saumon ?! Le poisson rouge, il avait oublié sa question. Et le perroquet a dit : non merci, moi, ça va.",
+   "repliques": [
+    {
+     "qui": "chatte",
+     "texte": "Encore du saumon ?!",
+     "debut_s": 9.6,
+     "fin_s": 11.3
+    },
+    {
+     "qui": "nino",
+     "texte": "Le poisson rouge, il avait oublié sa question. Et le perroquet a dit : non merci, moi, ça va.",
+     "debut_s": 11.31,
+     "fin_s": 17.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 9.54,
+     "duree_s": 1.7,
+     "image": "la chatte tend sa gamelle vide de saumon"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 11.25,
+     "duree_s": 2.74,
+     "image": "le poisson rouge a oublié sa question"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 13.99,
+     "duree_s": 3.3,
+     "image": "le perroquet lève une aile : non merci"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Trois heures",
+   "debut_s": 17.35,
+   "fin_s": 25.24,
+   "texte": "Moi, j'en avais une seule. Pourquoi Biscotte aboie toutes les nuits, à trois heures, devant ma chambre ? Il réveille tout l'immeuble.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Moi, j'en avais une seule. Pourquoi Biscotte aboie toutes les nuits, à trois heures, devant ma chambre ? Il réveille tout l'immeuble.",
+     "debut_s": 17.35,
+     "fin_s": 25.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.29,
+     "duree_s": 1.9,
+     "image": "Nino et Biscotte attendent leur tour"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.19,
+     "duree_s": 2.21,
+     "image": "la nuit, Biscotte aboie devant la chambre"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 21.4,
+     "duree_s": 2.03,
+     "image": "3:00 : le réveil claque, Nino l'oreiller sur les oreilles"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 23.43,
+     "duree_s": 1.75,
+     "image": "tout l'immeuble se réveille, fenêtre après fenêtre"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Ou il part",
+   "debut_s": 25.24,
+   "fin_s": 30.29,
+   "texte": "Les voisins en peuvent plus. On m'a dit : soit il arrête, soit il part.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Les voisins en peuvent plus. On m'a dit : soit il arrête, soit il part.",
+     "debut_s": 25.24,
+     "fin_s": 30.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 25.18,
+     "duree_s": 2.77,
+     "image": "les voisins en bonnet de nuit, bras croisés"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 27.95,
+     "duree_s": 2.28,
+     "image": "soit il part : une toute petite valise"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Choisis bien",
+   "debut_s": 30.29,
+   "fin_s": 32.65,
+   "texte": "Une minute. Choisis bien.",
+   "repliques": [
+    {
+     "qui": "docteure",
+     "texte": "Une minute. Choisis bien.",
+     "debut_s": 30.29,
+     "fin_s": 32.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 30.23,
+     "duree_s": 2.36,
+     "image": "la docteure retourne le sablier entre eux"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Pourquoi",
+   "debut_s": 32.65,
+   "fin_s": 37.53,
+   "texte": "Pourquoi t'aboies, la nuit ? Ben… pour les cauchemars.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Pourquoi t'aboies, la nuit ?",
+     "debut_s": 32.65,
+     "fin_s": 34.65
+    },
+    {
+     "qui": "biscotte",
+     "texte": "Ben… pour les cauchemars.",
+     "debut_s": 34.97,
+     "fin_s": 37.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 32.59,
+     "duree_s": 2.32,
+     "image": "pourquoi t'aboies, la nuit ?"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 34.91,
+     "duree_s": 2.55,
+     "image": "ben… pour les cauchemars"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Quand t'étais petit",
+   "debut_s": 37.53,
+   "fin_s": 45.26,
+   "texte": "Quand t'étais petit, tu criais, la nuit. J'aboyais, et ils partaient. J'avais peur aussi. J'aboyais quand même.",
+   "repliques": [
+    {
+     "qui": "biscotte",
+     "texte": "Quand t'étais petit, tu criais, la nuit. J'aboyais, et ils partaient. J'avais peur aussi. J'aboyais quand même.",
+     "debut_s": 37.53,
+     "fin_s": 45.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 37.47,
+     "duree_s": 1.14,
+     "image": "le cauchemar coule de l'armoire"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 38.61,
+     "duree_s": 1.56,
+     "image": "il se penche sur le lit ; un chiot minuscule se plante devant"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 40.17,
+     "duree_s": 2.13,
+     "image": "il aboie : le cauchemar éclate et s'en va en étoiles"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 42.31,
+     "duree_s": 1.3,
+     "image": "seul au milieu du tapis, il tremble encore"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 43.6,
+     "duree_s": 1.6,
+     "image": "gros plan : les pattes tremblent ; une petite main se pose sur son dos"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "De rien",
+   "debut_s": 45.26,
+   "fin_s": 52.19,
+   "texte": "Mais… j'en fais plus, des cauchemars. Depuis des années ! Je sais. De rien.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Mais… j'en fais plus, des cauchemars. Depuis des années !",
+     "debut_s": 45.26,
+     "fin_s": 49.31
+    },
+    {
+     "qui": "biscotte",
+     "texte": "Je sais. De rien.",
+     "debut_s": 49.76,
+     "fin_s": 51.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 45.2,
+     "duree_s": 2.51,
+     "image": "mais… j'en fais plus, des cauchemars"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 47.71,
+     "duree_s": 1.98,
+     "image": "depuis des années !"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 49.7,
+     "duree_s": 2.44,
+     "image": "je sais. De rien. Nino se met à sa hauteur"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Dix secondes",
+   "debut_s": 52.19,
+   "fin_s": 57.49,
+   "texte": "Il restait dix secondes. J'avais mille questions. Lui, il en avait une.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Il restait dix secondes. J'avais mille questions. Lui, il en avait une.",
+     "debut_s": 52.19,
+     "fin_s": 57.24
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 52.13,
+     "duree_s": 3.09,
+     "image": "les dix derniers grains ; mille questions"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 55.22,
+     "duree_s": 2.21,
+     "image": "lui, il en avait une"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Sa question",
+   "debut_s": 57.49,
+   "fin_s": 62.59,
+   "texte": "Le matin, tu pars. Tu reviens toujours, hein ? Toujours.",
+   "repliques": [
+    {
+     "qui": "biscotte",
+     "texte": "Le matin, tu pars. Tu reviens toujours, hein ?",
+     "debut_s": 57.49,
+     "fin_s": 60.63
+    },
+    {
+     "qui": "nino",
+     "texte": "Toujours.",
+     "debut_s": 60.97,
+     "fin_s": 62.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 57.43,
+     "duree_s": 1.68,
+     "image": "le matin, tu pars : la porte vue à hauteur de chien"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 59.11,
+     "duree_s": 1.81,
+     "image": "le soleil traverse le tapis ; la porte s'ouvre"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 60.91,
+     "duree_s": 1.62,
+     "image": "toujours : front contre front"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Le sablier vide",
+   "debut_s": 62.59,
+   "fin_s": 66.82,
+   "texte": "Le sablier était vide. Il a juste remué la queue.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Le sablier était vide. Il a juste remué la queue.",
+     "debut_s": 62.59,
+     "fin_s": 66.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 62.53,
+     "duree_s": 1.68,
+     "image": "le dernier grain ; le collier s'éteint"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 64.21,
+     "duree_s": 2.55,
+     "image": "un vrai aboiement, et la queue"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Merci",
+   "debut_s": 66.82,
+   "fin_s": 75.68,
+   "texte": "Cette nuit, à trois heures, il a aboyé. Personne a râlé. Papa avait mis un coussin devant ma porte. Et moi, j'ai dit merci.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Cette nuit, à trois heures, il a aboyé. Personne a râlé. Papa avait mis un coussin devant ma porte. Et moi, j'ai dit merci.",
+     "debut_s": 66.82,
+     "fin_s": 75.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 66.76,
+     "duree_s": 1.22,
+     "image": "3:00 : cette fois, Nino sourit"
+    },
+    {
+     "id": "s13p2",
+     "debut_s": 67.98,
+     "duree_s": 1.83,
+     "image": "il aboie, une fois, deux fois"
+    },
+    {
+     "id": "s13p3",
+     "debut_s": 69.81,
+     "duree_s": 1.24,
+     "image": "personne ne râle : une main tire un rideau"
+    },
+    {
+     "id": "s13p4",
+     "debut_s": 71.05,
+     "duree_s": 2.22,
+     "image": "papa pose un coussin devant la porte"
+    },
+    {
+     "id": "s13p5",
+     "debut_s": 73.28,
+     "duree_s": 2.34,
+     "image": "Nino s'assoit à côté de lui ; au fond, un tout petit cauchemar fait demi-tour ; merci"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "La question",
+   "debut_s": 75.68,
+   "fin_s": 78.69,
+   "texte": "Et toi, ton animal, tu lui demanderais quoi ?",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Et toi, ton animal, tu lui demanderais quoi ?",
+     "debut_s": 75.68,
+     "fin_s": 78.44
+    }
+   ],
+   "plans": [
+    {
+     "id": "s14p1",
+     "debut_s": 75.62,
+     "duree_s": 4.07,
+     "image": "et toi, ton animal ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ton animal, tu lui demanderais quoi ?"
+}

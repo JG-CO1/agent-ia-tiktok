@@ -162,9 +162,9 @@ function calcule(d: Donnees, T: number): OmbrePosee[] {
   }
 }
 function miniOmbres(T: number): OmbrePosee[] {
-  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.62, ech: 1.38, ouv: 1.5, base: { ...debout(T), torse: 0.1, tete: [0, -0.08, 0], bg: [-3.95, 0.1, -0.12], bd: [-2.18, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1, allonge: 1.42 }];
+  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.5, ech: 1.36, ouv: 1.5, base: { ...debout(T), torse: 0.1, tete: [0, -0.08, 0], bg: [-3.95, 0.1, -0.12], bd: [-2.18, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1, allonge: 1.42 }];
   const C = [G.tend(0.9, 1)];
-  return ([1, 2, 3] as Ete[]).map((ete) => ombreMarc(T, { id: `ombre${ete}`, x: ({ 1: -1.78, 2: -0.2, 3: 1.36 } as Record<Ete, number>)[ete], ech: ete === 1 ? 1.0 : 1.04, ete, ouv: 1.2 }, C));
+  return ([1, 2, 3] as Ete[]).map((ete) => ombreMarc(T, { id: `ombre${ete}`, x: ({ 1: -1.52, 2: -0.36, 3: 0.8 } as Record<Ete, number>)[ete], y: 1.2, ech: 0.8, ete, ouv: 1.2 }, C)).map((o, i) => (i ? o : { ...o, plus: (L: ListeO) => plat(L, [0, 0.62, 0], [7, 1.24]) }));
 }
 
 // ------------------------------------------------------------------ LES VRAIS
@@ -322,8 +322,8 @@ export function locTente(id: Voisine, q: V3): { p: V3; ry: number } { const v = 
 
 // ------------------------------------------------------------------ Miniatures
 function miniActeurs(T: number): ActeurM[] {
-  if (T < 201.5) { const p: V3 = [1.02, 0, 3.6], ry = 0.0; return [alma(p, ry, { ...debout(T), torse: -0.05, tete: [-0.3, -0.12, 0.05], bg: [-0.95, 0.12, -1.35], bd: [-0.45, 0.75, -1.5] }, fa("grand", "haut", "o", oeil(-0.9, -0.3)), { ouv: 2, plus: (L, sq) => torche(L, tr(sq.coudeG, [0, -0.5, 0.06], [0.5, 0, -0.3]), 1) })]; }
-  const p: V3 = [0.95, 0, 3.7]; return [alma(p, 0.05, { ...debout(T), torse: 0.03, tete: [-0.34, -0.1, 0.1], bg: [-0.72, -0.42, -1.75], bd: [-0.72, -0.42, -1.75] }, fa("grand", "triste", "doux", oeil(-0.8, -0.3), 1), {})];
+  if (T < 201.5) { const p: V3 = [1.02, 0, 3.6], ry = 0.0; return [alma(p, ry, { ...debout(T), torse: -0.05, tete: [-0.3, -0.12, 0.05], bd: [-0.95, 0.42, -1.2], bg: [-0.45, 0.75, -1.5] }, fa("grand", "haut", "o", oeil(-0.9, -0.3)), { ouv: 2, plus: (L, sq) => torche(L, tr(null, pt(sq.coudeD, [0, -0.5, 0.1]), [0.45, 0, 0.75], 1.15), 1) })]; }
+  const p: V3 = [0.12, -0.42, 3.7], b = assisSur(T, 0.03, EA, 0.7); return [alma(p, 0.12, { ...b, torse: 0.02, tete: [-0.3, -0.12, 0.08], bg: [-0.72, -0.42, -1.75], bd: [-0.72, -0.42, -1.75] }, fa("grand", "triste", "o", oeil(-0.7, -0.5), 1), { ouv: 0.6 })];
 }
 /** Tête d'un acteur réel (monde), ou null. */
 export function teteDe(d: Donnees, id: string, T: number): V3 | null { const a = acteurs(d, T).find((q) => q.id === id); return a ? pt(a.sq.tete, [0, 0.4, 0]) : null; }

@@ -1,0 +1,304 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "onyva",
+  "episode": "humour-on-y-va",
+  "id": "humour-on-y-va",
+  "titre": "DANS MA VILLE, QUAND TES PARENTS DISENT « ON Y VA »… ENLÈVE TON MANTEAU 😂",
+  "publication": {
+    "titre": "Dans ma ville, quand tes parents disent « ON Y VA »… enlève ton manteau 😂",
+    "bio": [
+      "Mon père a dit « on y va ». Dans le couloir, on est quarante enfants, tous en manteau.",
+      "Y'en a un, il attend depuis le CE1. Il a une barbe."
+    ],
+    "question": "Et toi, chez toi, un « on y va », ça dure combien de temps ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Parents",
+      "#Drole",
+      "#Sketch",
+      "#Famille"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon père a dit « on y va ». Y'a trois heures.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai mis mon manteau. J'aurais jamais dû."
+    },
+    {
+      "texte": "On est quarante enfants en manteau dans ce couloir."
+    },
+    {
+      "texte": "Il a touché la poignée. Tout le couloir s'est levé."
+    },
+    {
+      "texte": "Il est venu pour un café. Il était en CE1."
+    }
+  ],
+  "twist": "Salomé (11 ans, héroïne) attend en manteau, bonnet et écharpe dans le couloir de chez son oncle : son père a dit « on y va » il y a trois heures. Dans sa ville, un « on y va » a trois étapes : le « bon » sur les genoux, le « bon » debout, et le « bon » devant la porte, le pire. Dans le couloir, ils sont quarante enfants en manteau ; l'ancien, venu pour un café en CE1, a une barbe. Ils ont une école, un marché, une équipe de foot. Elle enlève son manteau deux secondes : « Tu t'habilles pas ? On y va ! » ; elle le remet, il se rassoit. Le père touche la poignée, tout le couloir se lève… « Ah ! Et le jardin, ça pousse ? » Enfin la voiture, le moteur : l'oncle tape à la vitre, et papa la baisse. Salomé craque : « Mais vous vous êtes vus HIER ! » Alors elle part jouer. Dix minutes plus tard : « On y va ! — Encore cinq minutes ! — Ça fait trois heures qu'on t'attend ! » Aucune autorité, aucune moquerie envers un groupe.",
+  "cloture": "Et toi, chez toi, un « on y va », ça dure combien de temps ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "on",
+    "va",
+    "manteau",
+    "bon",
+    "couloir",
+    "poignée",
+    "vitre",
+    "heures"
+  ],
+  "mots_rouges": [
+    "trois",
+    "quarante",
+    "HIER",
+    "JAMAIS",
+    "NON",
+    "cinq"
+  ],
+  "voix_persos": {
+    "salome": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "papa": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "tonton": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.03,
+      "stabilite": 0.36,
+      "style": 0.62
+    },
+    "ancien": {
+      "voice_id": "DbbNuBL7lf62XwY7arQb",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Trois heures",
+      "texte": "Mon père a dit « on y va ». Y'a trois heures.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Mon père a dit « on y va ». Y'a trois heures.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Je cuis",
+      "texte": "J'ai mis mon manteau, mon bonnet, mon écharpe. Je cuis, là. Attends, je t'ai pas raconté !",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "J'ai mis mon manteau, mon bonnet, mon écharpe. Je cuis, là.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "papa",
+          "texte": "Attends, je t'ai pas raconté !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Les trois bon",
+      "texte": "Dans ma ville, « on y va », y'a trois étapes. Le « bon » sur les genoux. Le « bon » debout. Et le « bon » devant la porte. Le pire.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Dans ma ville, « on y va », y'a trois étapes. Le « bon » sur les genoux. Le « bon » debout. Et le « bon » devant la porte. Le pire.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le couloir",
+      "texte": "Dans le couloir, on est quarante. Tous en manteau.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Dans le couloir, on est quarante. Tous en manteau.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "L'ancien",
+      "texte": "Moi, c'était juste pour un café. J'étais en CE1. Il a une barbe, le mec.",
+      "repliques": [
+        {
+          "qui": "ancien",
+          "texte": "Moi, c'était juste pour un café. J'étais en CE1.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "salome",
+          "texte": "Il a une barbe, le mec.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "On s'organise",
+      "texte": "On a une école, un marché, une équipe de foot. On mange les chips de l'apéro.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "On a une école, un marché, une équipe de foot. On mange les chips de l'apéro.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Je l'enlève",
+      "texte": "J'enlève mon manteau. Deux secondes. Tu t'habilles pas ? On y va ! Je le remets. Il se rassoit.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "J'enlève mon manteau. Deux secondes.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "papa",
+          "texte": "Tu t'habilles pas ? On y va !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "salome",
+          "texte": "Je le remets. Il se rassoit.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La poignée",
+      "texte": "Et là… il touche la poignée. Tout le monde se lève. Ah ! Et le jardin, ça pousse ? NON !",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Et là… il touche la poignée. Tout le monde se lève.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "papa",
+          "texte": "Ah ! Et le jardin, ça pousse ?",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "salome",
+          "texte": "NON !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "La vitre",
+      "texte": "Enfin, la voiture. Le moteur. Et tonton tape à la vitre. Au fait ! Papa, baisse pas la vitre. Faut JAMAIS baisser la vitre.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Enfin, la voiture. Le moteur. Et tonton tape à la vitre.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "tonton",
+          "texte": "Au fait !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "salome",
+          "texte": "Papa, baisse pas la vitre. Faut JAMAIS baisser la vitre.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Hier",
+      "texte": "Mais vous vous êtes vus HIER !",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Mais vous vous êtes vus HIER !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Je vais jouer",
+      "texte": "Bon. Puisque c'est comme ça, moi, je vais jouer.",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Bon. Puisque c'est comme ça, moi, je vais jouer.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "On y va",
+      "texte": "Salomé, on y va ! Encore cinq minutes ! Ça fait trois heures qu'on t'attend !",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "Salomé, on y va !",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "salome",
+          "texte": "Encore cinq minutes !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "papa",
+          "texte": "Ça fait trois heures qu'on t'attend !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Pardon",
+      "texte": "Pardon ?!",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Pardon ?!",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, chez toi, un « on y va », ça dure combien de temps ?",
+      "repliques": [
+        {
+          "qui": "salome",
+          "texte": "Et toi, chez toi, un « on y va », ça dure combien de temps ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@ const AVANT: Eclairage = { ...HEURE.bleue, ciel: { ...HEURE.bleue.ciel, zen: "#2
 const ROSE: Eclairage = { ...HEURE.aube, ciel: { ...HEURE.aube.ciel, sol: [0.5, 0.14, -0.85], zen: "#5E80C4", mil: "#F2B4B0", hor: "#FFDCB8" }, soleil: { dir: [0.45, 0.42, -0.6], c: "#FFC0A0", i: 1.9, ombre: 0.55 } };
 const NUIT: Eclairage = { ...HEURE.lampions, ciel: { ...HEURE.lampions.ciel, zen: "#0C1640", mil: "#22366E", hor: "#5A6AA4", solC: "#A8B8F0", nuit: 1, nuages: 0.25, halo: 0.15 }, envI: 0.28, hemi: ["#6E84CC", "#3E4260", 0.62], soleil: { dir: [0.35, 0.75, -0.45], c: "#9CB0F4", i: 0.95, ombre: 0.55 }, appoint: ["#C8D4FF", 0.18] };
 const DIMANCHE: Eclairage = { ...HEURE.or, ciel: { ...HEURE.or.ciel, zen: "#4E96D0", mil: "#A8D0E4", hor: "#FFEFCC", sol: [-0.4, 0.5, -0.76], disque: 0, halo: 0.35, nuages: 0.4 }, envI: 0.46, hemi: ["#E8F2F4", "#D8B890", 0.95], soleil: { dir: [-0.4, 0.68, -0.5], c: "#FFE6B4", i: 2.4, ombre: 0.62 } };
-const LOURD: Eclairage = { ...HEURE.gris, ciel: { ...HEURE.gris.ciel, zen: "#3E4658", mil: "#7A7C78", hor: "#E0D29C", nuages: 1, sol: [-0.2, 0.08, -0.97], solC: "#F4DC90", halo: 0.35 }, envI: 0.36, hemi: ["#A8AEB0", "#6E6A5E", 0.8], soleil: { dir: [-0.25, 0.35, -0.8], c: "#F0D89A", i: 1.3, ombre: 0.45 }, appoint: ["#F0E8D4", 0.2] };
+const LOURD: Eclairage = { ...HEURE.gris, ciel: { ...HEURE.gris.ciel, zen: "#363E50", mil: "#5E625F", hor: "#CDBE86", nuages: 1, sol: [-0.2, 0.08, -0.97], solC: "#F4DC90", halo: 0.35 }, envI: 0.36, hemi: ["#A8AEB0", "#6E6A5E", 0.8], soleil: { dir: [-0.25, 0.35, -0.8], c: "#F0D89A", i: 1.3, ombre: 0.45 }, appoint: ["#F0E8D4", 0.2] };
 const NOIR: Eclairage = { ...HEURE.nuitNoire, ciel: { ...HEURE.nuitNoire.ciel, zen: "#0A1024", mil: "#16223E", hor: "#2A3A58", nuages: 1, nuit: 0 }, envI: 0.26, hemi: ["#5A70A4", "#262A3C", 0.56], soleil: { dir: [0.35, 0.8, -0.4], c: "#8CA4E4", i: 0.8, ombre: 0.5 }, appoint: ["#BCCBF4", 0.17] };
 const CHAMBRE_ETE: Eclairage = { ...NUIT, envI: 0.3, hemi: ["#8A94CC", "#6A5248", 0.66], lampes: [la([FEN.x + 1.6, YC + 2.4, 33.6], "#FFC27A", 7, 9)] };
 /** L'éclair, rare et doux : un grand (« Rien. »), un lointain à la seconde fois, un au large pendant que les bateaux rentrent. Jamais plus de deux pulsations par seconde. */
@@ -53,9 +53,9 @@ function eclairage(d: Donnees, T: number): Eclairage {
   // ---- la tempête
   const e = eclair(d, T), N = (o: Partial<Eclairage> = {}): Eclairage => ({ ...NOIR, ...o, ciel: { ...NOIR.ciel, eclair: 0.62 * e }, hemi: [NOIR.hemi[0], NOIR.hemi[1], NOIR.hemi[2] * (1 + 1.5 * e)], envI: NOIR.envI + 0.16 * e });
   if (s === "TEM-1") { const m = k01(T, a0 + 0.3, a0 + 2.6); return { ...LOURD, hemi: [LOURD.hemi[0], LOURD.hemi[1], mel(0.86, 0.6, m)], soleil: { ...LOURD.soleil, i: mel(1.5, 0.6, m) } }; }
-  if (s === "TEM-2") { const m = k01(T, a0 + 0.1, a0 + 2.2); return { ...LOURD, envI: mel(0.34, 0.2, m), hemi: ["#8E9AA8", "#4A4A4E", mel(0.64, 0.4, m)], soleil: { ...LOURD.soleil, i: mel(0.8, 0.08, m) } }; }
+  if (s === "TEM-2") { const m = k01(T, a0 + 0.1, a0 + 2.2); return { ...LOURD, envI: mel(0.32, 0.12, m), hemi: ["#8E9AA8", "#4A4A4E", mel(0.64, 0.4, m)], soleil: { ...LOURD.soleil, i: mel(0.8, 0.08, m) } }; }
   if (s === "TEM-3") { const L = autresA(d, T, s).slice(0, 3).map((b) => la(dans(b.M, [0, 2.0, 1.6]), "#FFD9A0", 5, 9)); return N({ lampes: L }); }
-  if (s === "TEM-5") return N({ lampes: [la([PLACE_J[0] - 0.6, 3.4, PLACE_J[1] - 1.5], "#A8C0F4", 7, 11), la([XE - 0.7, 3.0, -17.4], "#FFD9A0", 5, 8)] });
+  if (s === "TEM-5") return N({ lampes: [la([PLACE_J[0] + 0.5, 3.6, PLACE_J[1] + 0.2], "#A8C0F4", 9, 11), la([XE + 1.1, 3.0, -18.3], "#FFD9A0", 5, 7), la([PX - 1, 4.2, -14], "#9CB4F0", 7, 12)] });
   if (s === "TEM-8") return N({ lampes: [la([FEN.x + 0.2, FEN.y0 + 1, 28.6], LAMPE, 12 * lampePetit(d, T), 14)] });
   const l = pt(corpsPaume(d, T, "petit"), [0, 0, s === "TEM-10" ? 0.3 : 0.25]), on = lampePetit(d, T);
   const nuit = s === "TEM-9" ? 0.7 + 0.5 * Math.sin((T - a0) * 2.4) : s === "TEM-10" ? 0.7 + 0.7 * k01(T, k.eteigne, k.eteigne + 1.4) : 0.9; void fatigue;
@@ -70,18 +70,18 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (B) { barque(L, B.M, { oeil: B.oeil }); if (B.rames !== "non") rames(L, B.M, B.ph, { rentre: B.rentre }); else if (s !== "PAP-5" && s !== "PAP-6") for (const x of [-0.42, -0.2]) tube(L, dans(B.M, [x, 0.72, -2.3]), dans(B.M, [x - 0.1, 0.74, 1.9]), 0.075, "#C8925A", "bois"); }
   if (s === "PAP-5" || s === "PAP-6") for (const z of [4.4, 7.2]) cy(L, [-20.5, 0.05 * z + 0.12, z], [0.26, 2.7, 0.26], "#8E6A46", "bois", [0, 0, PI / 2], null, undefined, false);
   for (const a of autresA(d, T, s)) { barque(L, a.M, { ...COQUES[a.i], mat: s !== "SOI-6", charge: !a.nage || a.i === 3 }); if (a.nage) rames(L, a.M, a.ph); }
-  if (ou !== "mer") battants(L, s.startsWith("TEM") ? 0 : s === "SOI-1" ? k01(T, deb(d, s) + 0.75, deb(d, s) + 1.35) : 1);
+  if (ou !== "mer") battants(L, s === "TEM-7" ? 1 : s.startsWith("TEM") ? 0 : s === "SOI-1" ? k01(T, deb(d, s) + 0.75, deb(d, s) + 1.35) : 1);
   return L;
 }
 /** Où en sont les mouettes que maman fait fuir : posées sur le plat-bord et l'étrave, elles partent l'une après l'autre ; la dernière met une aile sur sa tête. */
-const PERCHOIRS: Array<[V3, number]> = [[[-0.985, 0.9, 1.0], 0.4], [[-0.955, 0.93, 1.6], -0.2], [[-0.62, 1.02, 2.16], 0.2], [[0, 1.36, 2.82], 0]];
+const PERCHOIRS: Array<[V3, number, V3]> = [[[-0.3, 1.02, -2.72], 0.5, [-0.35, 0.7, -0.9]], [[-0.66, 1.0, 2.1], -0.3, [-0.55, 0.62, 0.95]], [[0.66, 1.0, 2.1], 0.3, [0.7, 0.75, 0.8]], [[0, 1.36, 2.82], 0, [0, 1, 1]]];
 function mouettes(L: ListeO, d: Donnees, T: number, s: Seg): void {
   const B = barqueA(d, T, s)!, k = K(d), D = [k.tellement + 0.05, k.faux - 0.05, k.mouettes - 0.1, 1e9], ry = Math.atan2(B.M.elements[8], B.M.elements[10]);
   if (s === "DIM-4") return;
-  PERCHOIRS.forEach(([q, a], i) => {
+  PERCHOIRS.forEach(([q, a, vers], i) => {
     const p = dans(B.M, q), t = T - D[i];
     if (t < 0) mouettePosee(L, p, ry + a, T, { e: 0.78, g: i * 2, cou: 0.5 + 0.5 * Math.sin(T * 4.6), aile: i === 3 ? k01(T, k.allaient - 0.35, k.allaient + 0.05) : 0 });
-    else { const v = 1.4 * t + 2.2 * t * t, x = (i - 1) * 0.3; mouette(L, [p[0] + (0.35 + x) * v * 0.5, p[1] + 0.3 + 0.62 * v, p[2] - v * 0.95], ry - 0.2 - 0.15 * i, T * 1.6, 0.8, i); }
+    else { const v = 1.4 * t + 2.2 * t * t; mouette(L, [p[0] - vers[0] * v, p[1] + 0.3 * k01(t, 0, 0.2) + vers[1] * v, p[2] - vers[2] * v], ry + Math.atan2(vers[0], vers[2]) * k01(t, 0, 0.25), T * 1.6, 0.8, i); }
   });
 }
 /** Le couvercle : des rouleaux de nuages noirs qui descendent du zénith jusqu'à l'horizon ; il ne reste qu'une fente, puis plus rien. `k` 0..1. */
@@ -122,7 +122,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
       const l = s === "SOI-4" ? dans(B.M, [0, 1.95, 2.72]) : (() => { const q = corps(qui(jeu(d, T), "pere"), "mainD"); return s === "SOI-5" ? dans(B.M, [1.12, 1.95, -0.9]) : [q[0], q[1] - 0.33, q[2]] as V3; })();
       const loin = Math.hypot(cam.pos[0] - l[0], cam.pos[2] - l[2]);
       if (s === "SOI-4") { tube(L, dans(B.M, [0, 1.1, 2.78]), dans(B.M, [0, 2.5, 2.72]), 0.07, "#8A5A36", "bois"); lampeTempete(L, tr(null, dans(B.M, [0, 2.42, 2.95]), [0.1 * Math.sin(T * 2.3), 0, 0.12 * Math.sin(T * 1.9)]), c); halo(L, dans(B.M, [0, 2.1, 2.95]), cam.pos, 1.5, 0.5 * c); }
-      else { halo(L, l, cam.pos, s === "SOI-6" ? 3.4 : loin > 25 ? 1.9 : 1.6, (s === "SOI-6" ? 1.0 : 0.7) * c); if (s === "SOI-6") { sp(L, l, [0.55, 0.55, 0.55], LAMPE, "lum", undefined, null, 0.4 + 2.6 * c); halo(L, l, cam.pos, 1.3, 0.9 * c); } }
+      else { halo(L, l, cam.pos, s === "SOI-6" ? 2.6 : loin > 25 ? 1.9 : 1.6, (s === "SOI-6" ? 1.0 : 0.7) * c); if (s === "SOI-6") { sp(L, l, [0.55, 0.55, 0.55], LAMPE, "lum", undefined, null, 0.4 + 2.6 * c); halo(L, l, cam.pos, 1.3, 0.9 * c); } }
       reflet(L, l, cam.pos, (s === "SOI-6" ? 0.8 : 0.6) * c, Math.min(20, loin * 0.55), s === "SOI-6" ? 3.2 : 2.0);
     }
     if (s === "SOI-1") { halo(L, [FEN.x, FEN.y0 + 1, ZM - 0.5], cam.pos, 2.6, 0.16); papillons(L, T, [FEN.x + 0.5, FEN.y0 + 1.4, 29.0]); }
@@ -146,13 +146,14 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     pl([PX + 2, 4.5, -19], [16, 9, 13], 380, 0.36); impacts(L, T, { c: [PX, YD + 0.02, -18.5], s: [3.2, 0, 11] }, 60); couvercle(L, T, 1);
     // les deux amarres du jaune, détachées : l'une pend dans l'eau, l'autre traîne sur les planches
     const w = hMer(PLACE_J[0], PLACE_J[1], m).h; tube(L, [XE + 0.12, YD + 0.3, -23.8], [XE + 0.42 + 0.1 * Math.sin(T * 2), w - 0.1, -23.4], 0.07, "#D8C49A", "laine"); for (let i = 0; i < 9; i++) { const u = i / 9, q = (v: number): V3 => [XE + 0.1 - 1.3 * v, YD + 0.05 + 0.4 * (1 - v) ** 5, -16 - 1.6 * v + 0.3 * Math.sin(v * 9)]; tube(L, q(u), q(u + 1 / 9), 0.07, "#D8C49A", "laine"); }
-    sp(L, [PLACE_J[0] + 0.3 * Math.sin(T), w + 0.12, PLACE_J[1] - 0.4], [0.46, 0.46, 0.46], "#F2C21E", "lisse"); return L; // sa bouée jaune, seule
+    tube(L, [XE + 0.12, YD + 0.3, -16], [XE + 0.5 + 0.12 * Math.sin(T * 2.2 + 1), w - 0.1, -16.6], 0.07, "#D8C49A", "laine");
+    sp(L, [PLACE_J[0] + 0.25 + 0.25 * Math.sin(T), w + 0.14, PLACE_J[1] + 0.6], [0.6, 0.6, 0.6], "#F2C21E", "lisse"); return L; // sa bouée jaune, seule
   }
   if (s === "TEM-8") { pl([-24, 7, 14], [30, 15, 20], 460, 0.4); couvercle(L, T, 1); embruns(L, T); const on = lampePetit(d, T), q: V3 = [FEN.x + 0.1, FEN.y0 + 0.9, ZM - 0.4]; halo(L, q, cam.pos, 3.0, 0.9 * on); halo(L, q, cam.pos, 1.1, 0.9 * on); }
-  else pl([FEN.x, 7, 26.6], [12, 7, 5.6], 260, 0.3);
+  else pl([FEN.x, 7, 28.1], [12, 7, 2.6], 190, 0.26);
   if (s === "TEM-7") { couvercle(L, T, 1); embruns(L, T); }
   const on = lampePetit(d, T), n = comptes(d, T, s);
-  for (const r of [0, PI]) pq(L, [FEN.x, FEN.y0 + FEN.h / 2, ZV + (r ? -0.055 : 0.055)], [FEN.l - 0.1, FEN.h - 0.12], texBuee(n, !!r), { r: [0, r, 0], alpha: true, rug: 0.5 });
+  if (s !== "TEM-7") for (const r of [0, PI]) pq(L, [FEN.x, FEN.y0 + FEN.h / 2, ZV + (r ? -0.055 : 0.055)], [FEN.l - 0.1, FEN.h - 0.12], texBuee(n, !!r), { r: [0, r, 0], alpha: true, rug: 0.5 });
   if (on > 0.03 && s !== "TEM-8") { const q = pt(corpsPaume(d, T, "petit"), [0, 0, 0.42]); halo(L, q, cam.pos, s === "TEM-10" ? 0.6 : 0.85, 0.6 * on); if (s === "TEM-7") faisceau(L, [q[0], q[1], ZV - 0.1], 11, 0.24 * on, cam.pos); }
   if (s === "TEM-9" || s === "TEM-4") for (let i = 0; i < 22; i++) { const x = FEN.x + (alea(i * 3) - 0.5) * 2.1, u = (T * (0.16 + 0.3 * alea(i)) + alea(i * 7)) % 1; sp(L, [x + 0.02 * Math.sin(u * 20), FEN.y0 + FEN.h * (0.95 - 0.9 * u), ZV - 0.075], [0.035, 0.06, 0.02], "#CFE0F4", "lisse"); } // gouttes sur la vitre
   return L;

@@ -55,7 +55,7 @@ function vie(L: ListeO): void {
   for (const [x, z, c] of [[XO - 0.12, -23.8, COQUES[2].c], [XO - 0.12, -16, COQUES[1].c], [XO - 0.12, -8.2, COQUES[0].c], [XE + 0.12, -8.2, COQUES[3].c], [XE + 0.12, -16, COQUES[4].c]] as Array<[number, number, string]>) cy(L, [x, YD + 0.36, z], [0.4, 0.2, 0.4], c, "lisse", undefined, null, undefined, false); // chaque place a sa couleur
   cy(L, [XE + 0.12, YD + 0.36, -23.8], [0.4, 0.24, 0.4], "#F2C21E", "lisse", undefined, null, undefined, false);
   // la place du jaune : la planche peinte par le petit, clouée au pieu
-  const M = repere([XE - 0.02, YD + 0.98, -19.9], -0.52); cy(L, [XE + 0.12, YD + 0.5, -19.9], [0.3, 1.6, 0.3], "#6E5036", "bois", undefined, null, undefined, "pieu"); bx(L, [0, 0, 0.06], [1.02, 0.66, 0.06], "#8E6A46", "bois", [0, 0, 0.04], M, undefined, false); pq(L, [0, 0, 0.095], [0.98, 0.98 * RATIO_PAPA], texPapa(), { r: [0, 0, 0.04], M, rug: 0.8 });
+  const M = repere([XE + 0.26, YD + 0.98, -19.78], 0.5); cy(L, [XE + 0.12, YD + 0.5, -19.9], [0.3, 1.6, 0.3], "#6E5036", "bois", undefined, null, undefined, "pieu"); bx(L, [0, 0, 0.06], [1.02, 0.66, 0.06], "#8E6A46", "bois", [0, 0, 0.04], M, undefined, false); pq(L, [0, 0, 0.095], [0.98, 0.98 * RATIO_PAPA], texPapa(), { r: [0, 0, 0.04], M, rug: 0.8 });
 }
 /** La grève autour du ponton : barques tirées au sec, algues, galets, filets qui sèchent. */
 function greve(L: ListeO): void {
