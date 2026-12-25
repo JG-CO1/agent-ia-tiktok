@@ -114,6 +114,16 @@
     "À 37,5 s et 43,6 s, le chiot puis le petit Nino sont coupés 0,6 s au bord du cadre.",
     "Plusieurs plans de la clinique et du couloir laissent une large bande de sol sous les personnages."
    ]
+  },
+  "regle-numero": {
+   "corrections": [
+    "Avant le rendu : la main d'Inès passait devant sa bouche (47,9 s) et une ombre barrait la manche de Zoé (51,9 s)."
+   ],
+   "limites": [
+    "Entre 0,7 et 1,1 s, la moitié du bracelet de Zoé tombe devant ses jambes en devenant grise : elle se lit mal.",
+    "Dans la cantine, plusieurs plans laissent une large bande de carrelage sous les personnages.",
+    "À 61,9 s, les souvenirs en transparence passent en partie derrière la lampe."
+   ]
   }
  }
 }
