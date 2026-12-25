@@ -40,7 +40,7 @@ export const EN = 0.8, EP = 0.5, EV = 1.06, EA = 1.0, /** Biscotte aujourd'hui, 
 export const TABLE = { c: [0.85, 0, -0.15] as V3, r: 1.5, h: 0.24 };
 /** Le sablier posé entre eux, sur le bord de la table. */
 export const SAB: V3 = [-0.1, TABLE.h, -0.62], SAB_H = 1.12, SAB_R = 0.33;
-export const NINO_C: V3 = [-0.98, 0, 0.12], RN = PI / 2 - 0.55;
+export const NINO_C: V3 = [-0.98, 0, 0.12], RN = PI / 2 - 0.72;
 export const BIS_C: V3 = [0.84, TABLE.h, -0.02], RB = -PI / 2 + 0.62;
 /** Desserte aux gants, derrière Nino. */
 export const DESSERTE: V3 = [-2.55, 0, -0.62], DESS_H = 1.24;

@@ -42,9 +42,14 @@ export function mainsTom(d: Donnees, T: number): { g: Main; d: Main; auto: V3 | 
   const part = Math.max(e.main2 + 0.3, e.auto - 0.3), re = lisse(borne((T - part) / 0.14)) * (1 - lisse(borne((T - e.auto + 0.08) / 0.18))), av = k01(T, e.auto, e.auto + 0.3); let D: Main = { p: bas(monte(e.main2) * (1 - re), XM - 0.26), tient: null }; const V: V3 = [XM - 0.24, HC, mel(0.36, -0.04, av)];
   let auto: V3 | null = null;
   if (T > part + 0.14) { const q = 1 - re; auto = [V[0], HC + (q < 0.98 ? 0.02 - 0.5 * re : 0), q < 0.98 ? mel(0.86, 0.36, q) : V[2]]; if (T < e.auto + 0.36) D = { p: [V[0], auto[1] + 0.2, auto[2] + 0.1], tient: "voiture" }; }
-  const P: Array<{ p: V3; k: number }> = [], pas = 0.27, t0 = Math.max(e.sous, e.auto + 0.62);
-  for (let i = 0; i < 6; i++) { const a = t0 + i * pas; if (a > e.fin("mains") + 0.2) break; if (T >= a) P.push({ p: caseP(i), k: borne((T - a) / 0.09) }); }
-  if (T > e.auto + 0.36) { const i = Math.floor((T - t0) / pas + 0.62), s = borne(((T - t0) / pas + 0.62 - i) / 0.62), q = i >= 0 && i < 6 ? Math.sin(PI * borne(s * 0.98)) : 0, n = Math.max(0, Math.min(5, i)), k0 = caseP(n), cib: V3 = [k0[0], HC + 0.14, k0[2] + 0.2]; const r = bas(1 - 0.75 * (1 - q) * k01(T, e.auto + 0.36, e.auto + 0.5), XM - 0.26); D = { p: [mel(r[0], cib[0], q), mel(r[1], cib[1], q), mel(r[2], cib[2], q)], tient: q > 0.3 && s < 0.5 ? "piece" : null }; }
+  // la voix est brève : la main ne repart pas entre deux centimes, elle glisse de l'un à l'autre au-dessus du comptoir, puis se repose ; aucun geste ne commence juste avant la coupe
+  const P: Array<{ p: V3; k: number }> = [], pas = 0.27, t0 = Math.max(e.sous, e.auto + 0.62), nb = Math.max(1, Math.min(6, 1 + Math.floor((e.fin("mains") - 0.22 - t0) / pas)));
+  for (let i = 0; i < nb; i++) { const a = t0 + i * pas; if (T >= a) P.push({ p: caseP(i), k: borne((T - a) / 0.08) }); }
+  if (T > e.auto + 0.36) {
+    const but = (i: number): V3 => { const k = caseP(i); return [k[0], HC + 0.14, k[2] + 0.2]; }, i = Math.max(0, Math.min(nb, Math.floor((T - t0 - 0.05) / pas) + 1)); // i : le centime que la main va poser ; nb : tout est posé
+    const de: V3 = i === 0 ? [V[0], HC + 0.2, V[2] + 0.1] : but(i - 1), der = i === nb, a0 = i === 0 ? e.auto + 0.36 : t0 + (i - 1) * pas + 0.05, a1 = der ? a0 + 0.26 : t0 + i * pas - 0.02, s = lisse(borne((T - a0) / Math.max(0.05, a1 - a0)));
+    const vers: V3 = der ? [de[0] - 0.02, HC + 0.085, 0.32] : but(i); D = { p: [mel(de[0], vers[0], s), mel(de[1], vers[1], s) + (der ? 0.03 : 0.09) * Math.sin(PI * s), mel(de[2], vers[2], s)], tient: !der && s > 0.45 ? "piece" : null };
+  }
   return { g, d: D, auto, pieces: P };
 }
 /** Manche rouge, poignet jaune, main d'enfant : l'avant-bras passe par-dessus le bord et descend derrière. */
@@ -110,7 +115,7 @@ export function effets(d: Donnees, T: number, cam: CamE, ou: string): ListeO {
   if (ou === "envers") {
     if (p === "mains" && mini(cam.fov)) { // la miniature : deux petites mains autour de l'heure d'or
       mainEnfant(L, { p: [XM + 0.4, HC + 0.075, 0.26], tient: null }, 1); mainEnfant(L, { p: [XM - 0.4, HC + 0.075, 0.26], tient: null }, -1); bocal(L, tr(null, BM, [0, PI, 0], 1.25), T, { lum: 0, etq: ["DIMANCHE", "15 H"], g: 2 }); montre(L, [BM[0], BM[1] + 0.665, BM[2] - 0.02], PI, T, 0.44);
-    } else if (p === "mains") { const m = mainsTom(d, T); mainEnfant(L, m.g, 1); mainEnfant(L, m.d, -1); if (m.auto) voiture(L, tr(null, m.auto, [0, PI, 0]), undefined, m.auto[2] * 24, 1.15); for (const q of m.pieces) piece(L, [q.p[0], q.p[1] + 0.12 * (1 - q.k), q.p[2]], { r: 0.085, cuivre: true, ry: q.p[0] * 9, pen: 0.9 * (1 - q.k) }); }
+    } else if (p === "mains") { const m = mainsTom(d, T); mainEnfant(L, m.g, 1); mainEnfant(L, m.d, -1); if (m.auto) voiture(L, tr(null, m.auto, [0, PI, 0]), undefined, m.auto[2] * 24, 1.15); for (const q of m.pieces) piece(L, [q.p[0], q.p[1] + 0.065 * (1 - q.k * q.k), q.p[2]], { r: 0.085, cuivre: true, ry: q.p[0] * 9 * q.k, pen: 0.5 * (1 - q.k) }); }
     const bo = (x: number, z: number, c: string, g: number, e_: [string, string?]) => bocal(L, tr(null, [x, HC, z], [0, PI + 0.2 * (g % 2 ? 1 : -1), 0]), T, { c, g, etq: e_ }); if (p === "porte") { bo(0.85, 0.05, OR, 4, ["DIMANCHE", "9 H"]); bo(1.4, 0.0, "#CFE0F0", 5, ["PLUIE"]); }
     poussiere(L, T, { c: [0, 2.4, 3], s: [3, 3.4, 3.4] }, 26, "#CFE0FF", 0.6);
   }

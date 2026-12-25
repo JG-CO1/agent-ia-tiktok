@@ -86,17 +86,22 @@ function descend(p: V3, ry: number, T: number, a: number, base: Pose, bas: Pose)
   if (k < 0.45) { const u = lisse(k / 0.45); return { pose: flechit(p, ry, EN, { ...base, torse: (base.torse ?? 0) + 0.12 * u }, 0.2 * u), genoux: false }; }
   const u = lisse((k - 0.45) / 0.55), mi = flechit(p, ry, EN, { ...base, torse: (base.torse ?? 0) + 0.12 }, 0.2); return { pose: mixP(mi, bas, u), genoux: true };
 }
+/** Un visage de trois quarts : la tête tourne peu, elle baisse peu. */
+const trois = (r: readonly number[]): [number, number, number] => [r[0] * 0.4, Math.min(r[1], 0.2), r[2] ?? 0];
+const FACE_ = F;
 function ninoCabinet(c: C): ActeurM {
   const { d, T, e, p } = c, tc = teteChien(c);
+  // Le corps et le visage restent de trois quarts vers nous ; ce sont les yeux qui vont chercher le chien.
+  const F = (y: Face["yeux"], so: Face["sourcils"], bo: Face["bouche"], re: [number, number] = [0.5, 0], tr?: Face["traits"], la?: 0 | 1 | 2): Face => FACE_(y, so, bo, re, tr, la);
   if (p === "s1p1") { // il caressait son chien ; la voix sort : bond en arrière, le bras part et fauche la boîte
-    const b = bond(T, e.bond, 0.3), u = lisse(borne((T - e.bond) / 0.36)), q: V3 = [mel(NINO_C[0] + 0.16, -1.52, u), b.y, mel(0.12, 0.2, u)], a = lisse(borne((T - 0.02) / 0.2)), ret = k01(T, 0.62, 1.05), r = regarde(q, RN, EN, tc, 0.9);
+    const b = bond(T, e.bond, 0.3), u = lisse(borne((T - e.bond) / 0.36)), q: V3 = [mel(NINO_C[0] + 0.16, -1.52, u), b.y, mel(0.12, 0.2, u)], a = lisse(borne((T - 0.02) / 0.2)), ret = k01(T, 0.62, 1.05), r = trois(regarde(q, RN, EN, tc, 0.9));
     const bras = { bg: mb(mb([-1.35, -0.1, -0.35], [0.95, 0.62, -0.35], a), [-0.5, 0.55, -1.0], ret), bd: mb(mb([-0.5, 0.05, -0.8], [-2.35, 0.75, -0.55], a), [-1.0, 0.45, -1.2], ret) } as { bg: Mb; bd: Mb };
     const pose: Pose = { ...debout(T), y: -0.012 - 0.6 * b.plie, torse: mel(0.16, -0.26, a) + 0.12 * ret, tete: [r[0], r[1] - 0.05 + 0.16 * a, 0.05 * a], ...bras };
     return nino(c, q, RN, b.enLair ? { ...pose, jg: [mel(-0.1, -0.7, a), 0.12, 0.75], jd: [mel(0.1, 0.25, a), 0.16, 0.55] } : b.plie > 0.004 ? flechit(q, RN, EN, { ...pose, y: -0.012 }, b.plie) : plante(q, RN, EN, pose), F("grand", "haut", "o"), { etat: { enLair: b.enLair, glisse: true, saisit: ["desserte"] } });
   }
-  if (p === "s1p2") { const a = e.c("s1p2"), u = k01(T, a, a + 0.45), q: V3 = [-1.52, 0, 0.18], r = regarde(q, RN, EN, tc, 0.75), z = sursaut(T, a + 0.42, 16, 0.12); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(-0.2, -0.05, u) + 0.05 * z, tete: [r[0], r[1] + 0.09 * z, mel(0.12, -0.05, u)], bg: mb([-0.6, 0.6, -0.9], [-0.4, 0.5, -1.35], u), bd: mb([-1.3, 0.5, -1.0], [-0.55, 0.46, -1.3], u) }, 0.4), F("grand", "haut", "o"), { coiffe: Math.max(0, 1.5 * (1 - (T - a) / 0.42)) }); }
-  if (p === "s1p3") { const a = e.c("s1p3"), u = k01(T, a, a + 0.4), q: V3 = [mel(-1.46, -1.16, u), 0, 0.14], r = regarde(q, RN, EN, m3(tc, milieu(c), fen(T, a + 0.15, a + 0.4, a + 0.8, a + 1.1)), 0.9); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(-0.05, 0.12, u), tete: [r[0], r[1], 0.06], bg: [-0.5, 0.2, -0.9], bd: [-0.45, 0.2, -0.95] }, 0.5), F("grand", "inquiet", T > a + 0.7 ? "pince" : "o"), { coiffe: 0, etat: { glisse: true } }); }
-  const q = NINO_C, r = regarde(q, RN, EN, tc, 0.95), rv = regarde(q, RN, EN, milieu(c), 0.95);
+  if (p === "s1p2") { const a = e.c("s1p2"), u = k01(T, a, a + 0.45), q: V3 = [-1.52, 0, 0.18], r = trois(regarde(q, RN, EN, tc, 0.75)), z = sursaut(T, a + 0.42, 16, 0.12); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(-0.2, -0.05, u) + 0.05 * z, tete: [r[0], r[1] + 0.09 * z, mel(0.12, -0.05, u)], bg: mb([-0.6, 0.6, -0.9], [-0.4, 0.5, -1.35], u), bd: mb([-1.3, 0.5, -1.0], [-0.55, 0.46, -1.3], u) }, 0.4), F("grand", "haut", "o"), { coiffe: Math.max(0, 1.5 * (1 - (T - a) / 0.42)) }); }
+  if (p === "s1p3") { const a = e.c("s1p3"), u = k01(T, a, a + 0.4), q: V3 = [mel(-1.46, -1.16, u), 0, 0.14], r = trois(regarde(q, RN, EN, m3(tc, milieu(c), fen(T, a + 0.15, a + 0.4, a + 0.8, a + 1.1)), 0.9)); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(-0.05, 0.12, u), tete: [r[0], r[1], 0.06], bg: [-0.5, 0.2, -0.9], bd: [-0.45, 0.2, -0.95] }, 0.5), F("grand", "inquiet", T > a + 0.7 ? "pince" : "o"), { coiffe: 0, etat: { glisse: true } }); }
+  const q = NINO_C, r = trois(regarde(q, RN, EN, tc, 0.95)), rv = trois(regarde(q, RN, EN, milieu(c), 0.95));
   if (p === "s6p1") { const u = fen(T, e.retourne - 0.05, e.retourne + 0.25, e.pose6, e.pose6 + 0.35); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: 0.05 + 0.05 * u, tete: [mel(r[0], rv[0], u), mel(r[1], rv[1], u), 0.03], bg: [-0.62, -0.12, -1.35], bd: [-0.62, -0.12, -1.3] }, 0.3), F(u > 0.5 ? "bas" : "grand", "inquiet", "pince")); }
   if (p === "s7p1") { const a = e.c("s7p1"), u = k01(T, a + 0.05, a + 0.5), w = S(T, 5) * 0.05; return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: 0.1 + 0.14 * u, tete: [r[0], r[1] - 0.06, 0.1 * u], bg: [mel(-0.4, -0.95, u) + w, 0.18, -0.7], bd: [mel(-0.4, -0.7, u) - w, 0.32, -0.9] }), F("normal", "inquiet", "doux"), { ouv: dit(d, T, 6, 0, 4) }); }
   if (p === "s7p2") { const z = k01(T, t(d, 6, 8), t(d, 6, 8) + 0.35); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(0.2, 0.05, z), tete: [r[0], r[1] - 0.03, mel(0.14, -0.05, z)], bg: mb([-0.8, 0.1, -0.7], [-0.3, 0.2, -0.6], z), bd: mb([-0.65, 0.1, -0.7], [-0.3, 0.2, -0.6], z) }), F(z > 0.5 ? "grand" : "normal", z > 0.5 ? "haut" : "inquiet", z > 0.5 ? "o" : "ferme")); }
@@ -104,15 +109,15 @@ function ninoCabinet(c: C): ActeurM {
   if (p === "s9p2") { const a = t(d, 8, 6), u = k01(T, a - 0.1, a + 0.2), w = fen(T, a - 0.1, a + 0.15, a + 0.9, a + 1.3); return nino(c, q, RN, deb(q, RN, EN, T, 0, { torse: mel(0.1, 0.16, u), tete: [r[0] * 0.9, r[1] - 0.05, -0.08 * w], bg: mb([-0.72, 0.42, -1.05], [-0.95, 0.72, -0.4], w), bd: mb([-0.72, 0.42, -1.05], [-0.95, 0.72, -0.4], w) }, 0.5), F("grand", "triste", "doux"), { ouv: dit(d, T, 8, 6, 9) }); }
   if (p === "s9p3") { // « De rien. » Silence. Il se met à sa hauteur.
     const base = deb(q, RN, EN, T, 0, { torse: 0.1, tete: [r[0], r[1], 0.04], bg: [-0.25, 0.1, -0.4], bd: [-0.25, 0.1, -0.4] }), bas = gen(T, 0, { torse: 0.12, tete: [r[0], r[1] - 0.18, 0.04], bg: [-0.35, 0.1, -0.7], bd: [-0.35, 0.1, -0.7] }), s = descend(q, RN, T, e.genou, base, bas);
-    return nino(c, q, RN, s.pose, F(T > e.genou ? "normal" : "grand", "triste", T > e.genou + 0.5 ? "doux" : "ferme", undefined, undefined, T > e.genou ? 1 : 0), { posture: s.genoux ? "genoux" : undefined, etat: { glisse: true } });
+    return nino(c, q, RN, s.pose, F(T > e.genou ? "normal" : "grand", "triste", T > e.genou + 0.5 ? "doux" : "ferme", [0.5, 0], undefined, T > e.genou ? 1 : 0), { posture: s.genoux ? "genoux" : undefined, etat: { glisse: true } });
   }
   const rk: [number, number, number] = [r[0], -0.02, 0];
   if (p === "s10p1") { const u = k01(T, e.ouvre, e.ouvre + 0.25), v = k01(T, e.c("s10p1") + 0.2, e.c("s10p1") + 0.6) * (1 - k01(T, e.ouvre - 0.35, e.ouvre)); return nino(c, q, RN, gen(T, 0, { torse: mel(0.08, 0.2, u), tete: [mel(rk[0], rv[0], v), mel(rk[1], 0.22, v), 0.05 * S(T, 3)], bg: mb([-0.1, 0.02, -0.55], [-0.2, 0.04, -0.8], u), bd: mb([-0.4, 0.1, -0.8], [-0.95, 0.3, -1.1], u) }), F(v > 0.5 ? "bas" : "grand", "inquiet", u > 0.5 ? "o" : "pince"), { posture: "genoux" }); }
   if (p === "s10p2") { const u = k01(T, e.une - 0.1, e.une + 0.3); return nino(c, q, RN, gen(T, 0, { torse: mel(0.2, 0.12, u), tete: [rk[0], rk[1], mel(0, 0.12, u)], bg: mb([-0.2, 0.04, -0.8], [-0.12, 0.02, -0.6], u), bd: mb([-0.95, 0.3, -1.1], [-0.45, 0.1, -0.8], u) }), F("grand", u > 0.5 ? "triste" : "inquiet", u > 0.5 ? "ferme" : "o"), { posture: "genoux" }); }
   if (p === "s11p3") { // « Toujours. » Front contre front
-    const a = e.c("s11p3"), u = lisse(borne((T - a + 0.25) / 0.5)), qf: V3 = FRONT_N, rf = PI / 2, po = poseFront(T), base = gen(T, 0, { y: -0.275, torse: mel(0.18, 0.36, u), tete: [0, mel(-0.05, 0.16, u), 0] });
+    const a = e.c("s11p3"), u = lisse(borne((T - a + 0.25) / 0.5)), qf: V3 = FRONT_N, rf = PI / 2, po = poseFront(T), base = gen(T, 0, { y: -0.275, torse: mel(0.18, 0.36, u), tete: [-0.3 * u, mel(-0.05, 0.14, u), 0] });
     const m = (x: number): V3 => mondeD(FRONT_B, FRONT_R, EB, [x, po.C[1] + 0.28, po.C[2] + 0.12]);
-    return nino(c, qf, rf, saisir(qf, rf, EN, base, { g: m(-0.4), d: m(0.4) }, 0.9 * u), F(T > e.front + 0.15 ? "ferme" : "normal", "doux", "sourire"), { posture: "genoux", ouv: dit(d, T, 10, 9, 9) });
+    return nino(c, qf, rf, saisir(qf, rf, EN, base, { g: m(-0.4), d: mondeD(FRONT_B, FRONT_R, EB, [0.36, po.C[1] - 0.22, po.C[2] + 0.24]) }, 0.9 * u), F(T > e.front + 0.15 ? "ferme" : "normal", "doux", "sourire"), { posture: "genoux", ouv: dit(d, T, 10, 9, 9) });
   }
   if (p === "s12p1") { const u = k01(T, e.vide, e.vide + 0.4); return nino(c, q, RN, gen(T, 0, { torse: 0.14, tete: [r[0], mel(rk[1], 0.12, u), 0.04], bg: [-0.45, 0.1, -0.8], bd: [-0.45, 0.1, -0.8] }), F(u > 0.5 ? "bas" : "grand", "triste", "doux"), { posture: "genoux" }); }
   { const u = k01(T, e.wouf12 + 0.12, e.wouf12 + 0.4), z = k01(T, e.queue, e.queue + 0.3), ha = 0.03 * S(T, 13) * z; return nino(c, q, RN, gen(T, 0, { torse: mel(0.14, 0.0, u) + ha, tete: [r[0], rk[1] - 0.05 * z + ha, 0.1 * z], bg: mb([-0.45, 0.1, -0.8], [-1.0, 0.45, -1.0], z), bd: mb([-0.45, 0.1, -0.8], [-1.0, 0.45, -1.0], z) }), F(z > 0.4 ? "joie" : "grand", z > 0.4 ? "doux" : "haut", z > 0.4 ? "rire" : "o"), { posture: "genoux" }); }
@@ -122,11 +127,11 @@ export const FRONT_N: V3 = [-0.86, 0, 0.55];
 
 /** La docteure pendant la consultation : elle laisse la minute aux deux autres, au fond, près de ses étagères. */
 function docCabinet(c: C): ActeurM {
-  const { d, T, e, p } = c, au: V3 = [-0.22, 0, -2.18], tc = teteChien(c);
+  const { d, T, e, p } = c, au: V3 = [-0.45, 0, -2.18], tc = teteChien(c);
   if (p === "s1p1" || p === "s1p2" || p === "s1p3") { const a = e.c(p), u = k01(T, 0.15, 0.5), cible: V3 = p === "s1p2" ? [-1.6, 1.8, 0.2] : tc, r = regarde(au, 0, EV, cible, 0.8); void a; return docteure(c, au, 0, deb(au, 0, EV, T, 1, { tete: [r[0], r[1], 0.05], bg: mb([-0.3, 0.1, -0.5], [-1.0, 0.35, -0.9], u), bd: mb([-0.3, 0.1, -0.5], [-1.0, 0.35, -0.9], u) }), F("normal", p === "s1p1" ? "haut" : "doux", "sourire")); }
   if (p === "s6p1") { // elle retourne le sablier entre eux
     const ry = 0.02, sol: V3 = [-0.12, 0, -1.72], k = fen(T, e.retourne - 0.4, e.retourne - 0.02, e.pose6 + 0.12, e.pose6 + 0.5), pr: V3 = levee(d, T), r1 = regarde(sol, ry, EV, pr, 0.9), nn: V3 = [-1.0, 1.9, 0.2], r2 = regarde(sol, ry, EV, nn, 0.8), v = k01(T, e.pose6 + 0.1, e.pose6 + 0.45);
-    const base = deb(sol, ry, EV, T, 1, { torse: 0.06 + 0.2 * k, tete: [mel(r1[0], r2[0], v), mel(r1[1] - 0.2 * k, r2[1], v), 0.04], bg: mb([-0.4, 0.1, -0.7], [-0.95, 0.4, -0.85], v), bd: mb([-0.4, 0.1, -0.7], [-0.6, 0.2, -1.1], v) });
+    const base = deb(sol, ry, EV, T, 1, { torse: 0.06 + 0.2 * k, tete: [mel(r1[0], r2[0], v), mel(Math.min(0.12, r1[1]) - 0.16 * k, r2[1], v), 0.04], bg: mb([-0.4, 0.1, -0.7], [-0.95, 0.4, -0.85], v), bd: mb([-0.4, 0.1, -0.7], [-0.6, 0.2, -1.1], v) });
     const po = k > 0.01 ? saisir(sol, ry, EV, base, { g: [pr[0] + 0.3, pr[1] + 0.02, pr[2] - 0.1], d: [pr[0] - 0.3, pr[1] + 0.02, pr[2] - 0.1] }, k) : base;
     return docteure(c, sol, ry, po, F(v > 0.5 ? "normal" : "bas", "doux", "sourire"), { ouv: dit(d, T, 5, 0, 3), etat: { touche: ["nino"], saisit: ["sablier"] } });
   }
@@ -145,7 +150,7 @@ function docVille(c: C): ActeurM {
     const base: Pose = { ...m.pose, tete: [mel(m.pose.tete?.[0] ?? 0, r[0] * mel(0.8, 0.3, v), Math.max(k, 0.3)), mel(0, r[1] * 0.7, k), 0.05], bg: m.enMarche ? m.pose.bg : mb([-0.3, 0.1, -0.5], [-1.0, 0.3, -1.0], v) }; const pose = k > 0.01 ? saisir(m.p, m.ry, EV, base, { d: cb }, k) : base;
     return docteure(c, m.p, m.ry, pose, F(v > 0.6 ? "normal" : "haut", "doux", v > 0.6 ? "sourire" : "doux"), { etat: { saisit: ["etagere"] }, plus: (L, sq) => { if (T > e.prend + 0.18) { const q = pt(mainDe(sq, "d"), [0, -0.02, 0.04]), g = lisse(borne((T - e.prend - 0.55) / 0.4)); sablier(L, tr(null, [q[0], q[1] - 0.02, q[2] + 0.12]), { h: 0.62, r: 0.2, niv: g > 0 ? 1 - 0.12 * borne((T - e.prend - 0.95) / 2) : 0, ang: PI * g, lueur: g, coule: g >= 1, T, monture: "#F2D070" }); } } }); }
   // s2p2 : la manivelle du grand sablier « TORTUE »
-  const q: V3 = [-1.98, 0, -0.42], ry = PI / 2 - 0.72, k = fen(T, e.tourne - 0.3, e.tourne - 0.02, e.tourne + 0.72, e.tourne + 1.0), an = 2 * PI * lisse(borne((T - e.tourne) / 0.7)), mv = manivelle(an), r = regarde(q, ry, EV, m3(mv, [1.0, 1.1, 0.4], k01(T, e.tourne + 0.75, e.tourne + 1.05)), 0.9), fin = k01(T, e.eteint - 0.05, e.eteint + 0.25);
+  const q: V3 = [-1.98, 0, -0.42], ry = PI / 2 - 0.95, k = fen(T, e.tourne - 0.3, e.tourne - 0.02, e.tourne + 0.72, e.tourne + 1.0), an = 2 * PI * lisse(borne((T - e.tourne) / 0.7)), mv = manivelle(an), r = regarde(q, ry, EV, m3(mv, [1.0, 1.1, 0.4], k01(T, e.tourne + 0.75, e.tourne + 1.05)), 0.9), fin = k01(T, e.eteint - 0.05, e.eteint + 0.25);
   const base = deb(q, ry, EV, T, 1, { torse: 0.08 + 0.1 * k, tete: [r[0], r[1] * 0.8, 0.12 * fin], bg: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin), bd: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin) });
   return docteure(c, q, ry, k > 0.01 ? saisir(q, ry, EV, base, { g: mv }, k) : base, F("normal", fin > 0.5 ? "triste" : "haut", fin > 0.5 ? "pince" : "sourire"), { etat: { saisit: ["grand sablier"] } });
 }
@@ -156,7 +161,7 @@ export const manivelle = (a: number): V3 => [TORTUE_AV[0] - 1.0, 1.5 + 0.3 * Mat
 function attente(c: C): ActeurM[] {
   const { d, T, e, p } = c, q: V3 = [CHAISE_N[0], 0, CHAISE_N[2] + 0.04], A: ActeurM[] = [], b = biscotte(d, T), tc = teteChien(c);
   if (p === "s4p1") { const a = e.c(p), u = k01(T, a + 0.2, a + 0.7), r = regarde(q, 0.1, EN, tc, 0.75), base: Pose = { ...assisSur(T, ASSISE_N, EN, 0), torse: 0.14, tete: [r[0] * 0.8, r[1] + 0.1, 0.1] }, main = b ? mondeD(b.p, b.ry, b.e, [b.pose.tete[0] - 0.1, b.pose.tete[1] + 0.42, b.pose.tete[2] - 0.18 + 0.1 * S(T, 3.2)]) : q; A.push(nino(c, q, 0.1, b ? saisir(q, 0.1, EN, base, { g: main }, u) : base, F("bas", "triste", "doux"), { posture: "assis", etat: { saisit: ["chaise", "dossier", "~coussin"] } })); }
-  else { const vu: V3 = p === "s3p1" ? [-2.3, 1.2, -0.6] : p === "s3p2" ? [-1.3, 1.4, 0.1] : [1.62, 2.3, -0.9], r = regarde(q, 0, EN, vu, 0.8), z = p === "s3p3" ? k01(T, e.aile + 0.1, e.aile + 0.4) : 0; A.push(nino(c, q, 0, { ...assisSur(T, ASSISE_N, EN, 0), torse: 0.08 - 0.05 * z, tete: [r[0], r[1], 0.05] }, F(z > 0.5 ? "grand" : "normal", z > 0.5 ? "haut" : "doux", p === "s3p1" ? "o" : "ferme"), { posture: "assis", etat: { saisit: ["chaise", "dossier", "~coussin"] } })); }
+  else if (p !== "s3p3") { const vu: V3 = p === "s3p1" ? [-2.3, 1.2, -0.6] : p === "s3p2" ? [-1.3, 1.4, 0.1] : [1.62, 2.3, -0.9], r = regarde(q, 0, EN, vu, 0.8), z = p === "s3p3" ? k01(T, e.aile + 0.1, e.aile + 0.4) : 0; A.push(nino(c, q, 0, { ...assisSur(T, ASSISE_N, EN, 0), torse: 0.08 - 0.05 * z, tete: [r[0], r[1], 0.05] }, F(z > 0.5 ? "grand" : "normal", z > 0.5 ? "haut" : "doux", p === "s3p1" ? "o" : "ferme"), { posture: "assis", etat: { saisit: ["chaise", "dossier", "~coussin"] } })); }
   if (p === "s3p3" || p === "s4p1") { const u = p === "s3p3" ? k01(T, e.cava - 0.25, e.cava + 0.15) : 1, v: V3 = [2.72, 0, -2.42], ry = -0.42, r = regarde(v, ry, EV, p === "s3p3" ? [1.62, 2.2, -0.95] : [0, 1.6, -1.5], 0.8), main: V3 = [v[0] - 0.52, mel(1.46, 1.22, u), v[2] + 0.84];
     A.push(docteure(c, v, ry, saisir(v, ry, EV, deb(v, ry, EV, T, 1, { tete: [r[0], r[1], 0.12 * u], bg: mb([-0.4, 0.1, -0.6], [-0.7, 0.5, -1.2], u) }), { d: main }, 1), F("normal", u > 0.5 ? "haut" : "doux", u > 0.5 ? "pince" : "sourire"), { plus: (L, sq) => { const m = pt(mainDe(sq, "d"), [0, 0, 0.06]); sablier(L, tr(null, [m[0], m[1] - 0.02, m[2] + 0.12]), { h: 0.56, r: 0.18, niv: 0, lueur: 0.3, monture: "#F2D070" }); } })); }
   return A;
@@ -202,7 +207,7 @@ function jadis(c: C): ActeurM {
 }
 // ------------------------------------------------------------------ La dernière nuit, devant la porte
 /** Nino sort de sa chambre et va s'asseoir. */
-export const jSeuil = (d: Donnees): Trajet => trajet([[-0.36, -1.95], [-0.24, -1.35], [0.42, -0.6]], E(d).c("s13p5") - 0.12, 2.3, { ryFin: 0.5 });
+export const jSeuil = (d: Donnees): Trajet => trajet([[-0.24, -1.95], [-0.2, -1.2], [0.42, -0.6]], E(d).c("s13p5") - 0.12, 2.3, { ryFin: 0.5 });
 function couloir(c: C): ActeurM[] {
   const { d, T, e, p } = c;
   if (p === "s13p4") { // papa pose un coussin devant la porte, puis invite d'une tape

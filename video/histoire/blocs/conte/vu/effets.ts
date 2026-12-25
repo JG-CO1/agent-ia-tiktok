@@ -48,7 +48,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   for (const v of V) if (Math.hypot(v.p[0] - cam.pos[0], v.p[1] - cam.pos[1], v.p[2] - cam.pos[2]) > 1.15 * v.e) oeil(L, v, cam.pos);
   switch (ou) {
     case "cuisine": {
-      poussiere(L, T, { c: [-0.6, 2.4, 0], s: [4, 3, 3] }, 26);
+      poussiere(L, T, { c: [-0.6, 2.4, -1.0], s: [4, 3, 1.1] }, 26);
       if (pl === "cartable") { cartable(L, tr(null, [CART[0], CART[1], CART[2]], [0, -0.12, 0]), borne((T - e.cart + 0.12) / 0.2)); break; }
       // le lait goutte de la cuillère figée, tout au long de la scène
       const h: V3 = [0.09, 1.3, 0.76]; for (let i = 0; i < 9; i++) { const t0 = 0.0 + i * 0.42, w = T - t0; if (w < 0 || w > 0.3) continue; const y = h[1] - 0.03 - 7 * w * w; if (y > 1.24 - 0.2) S(L, [h[0], Math.max(1.04, y), h[2]], [0.055, 0.08, 0.055], "#FFFFFF", "lisse"); }
@@ -76,7 +76,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "chantier": case "pupille": {
       if (pl === "deux") { pluie(L, T, { c: [0, 3, -1.4], s: [6, 7, 2.6] }, 150, "#D8E8FF"); pluie(L, T, { c: [0, 1.6, 0.72], s: [1.9, 2.6, 0.7] }, 26, "#D8E8FF"); impacts(L, T, { c: [0, 0.03, 0.2], s: [2.2, 1, 1.1] }, 14); for (let i = 0; i < 8; i++) { const w = (T * 2.1 + i * 0.37) % 1; S(L, [-0.5 + 0.14 * i, 2.52 - 0.0 - 0.9 * w * w, 0.62], [0.03, 0.06, 0.03], "#D8E8FF", "lisse"); } }
       if (pl === "quarante") { neige(L, T, { c: [0, 3, -1.4], s: [6, 7, 2.6] }, 120, 1.0); neige(L, T, { c: [0, 1.6, 0.72], s: [1.9, 2.6, 0.7] }, 20, 1.0); for (let i = 0; i < 5; i++) S(L, [-2.4 + i * 1.2, 0.03, -1.0 - 0.3 * (i % 2)], [1.8, 0.24, 1.5], "#F4F8FF", "neige"); }
-      if (pl === "un" || pl === "ilDit") poussiere(L, T, { c: [0, 2, 0.4], s: [4, 3.4, 2] }, 24);
+      if (pl === "un" || pl === "ilDit") poussiere(L, T, { c: [0, 2, -1.3], s: [4, 3.4, 1.4] }, 24);
       if (pl === "ilDit") {
         gamelle(L, tr(null, [-0.72, H_PAPA, 0.12]), true);
         // le brouillon : « JE T'… », effacé lettre à lettre, puis « T'AS MANGÉ ? »

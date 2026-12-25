@@ -15,7 +15,7 @@ const vers = (p: V3, ry: number, e: number, q: PoseD, c: V3, k = 1, roul = 0): P
 export const TETE_N: V3 = [-1.0, 1.9, 0.14], TETE_NG: V3 = [-0.86, 1.62, 0.12];
 /** Front contre front : Biscotte s'avance au bord de la table. */
 export const FRONT_B: V3 = [0.92, TABLE.h, 0.55], FRONT_R = -PI / 2;
-export const poseFront = (T: number): PoseD => { const q = souffleD(ASSIS, T, 0.7); return { ...q, C: [0, 0.92, 0.12], tete: [0, 1.46, 0.5], rt: [0, 0.98, 0.0], q: { ...q.q, A: 0.16 } }; };
+export const poseFront = (T: number): PoseD => { const q = souffleD(ASSIS, T, 0.7); return { ...q, C: [0, 0.92, 0.12], tete: [0, 1.46, 0.5], rt: [0.3, 0.98, 0.0], q: { ...q.q, A: 0.16 } }; };
 
 function consult(d: Donnees, T: number): { q: PoseD; v: VieD } {
   const e = E(d), pl = H.seg(d, T), g = e.genou, k = k01(T, g, g + 0.9), but: V3 = [mel(TETE_N[0], TETE_NG[0], k), mel(TETE_N[1], TETE_NG[1], k), mel(TETE_N[2], TETE_NG[2], k)];
@@ -55,8 +55,8 @@ function chiot(d: Donnees, T: number): Bete {
   else if (pl === "s8p3") { // il ferme les yeux… et il aboie de toutes ses forces
     const w = wouf(T, e.wouf8), f = k01(T, e.wouf8 - 0.2, e.wouf8 - 0.06), ap = k01(T, e.eclate + 0.25, e.eclate + 0.6); q = trembleD(vers(p, ry, EC, base, ap > 0.02 ? [0, mel(3.0, 3.1, ap), mel(-0.8, -3.6, ap)] : haut, 0.9), T, mel(1.1, 0.5, ap)); q = aboieD(q, 1.25 * w); q = { ...q, B: [q.B[0], q.B[1] - 0.05 * w, q.B[2] - 0.05 * w] }; v = { or: mel(-0.7, 0.8, Math.max(w, ap)), sour: mel(0.9, -0.3, ap), paup: Math.max(0, f * (1 - k01(T, e.eclate + 0.15, e.eclate + 0.35))), reg: [0, -0.4], mus: 0.95 * w + 0.15 * ap, bat: w };
   } else if (pl === "s8p4") { // il a gagné ; il regarde ses pattes trembler
-    const a = e.c("s8p4"), u = k01(T, a + 0.35, a + 0.85); ry = 0.42; q = trembleD(mixD(base, { ...base, B: [0, 0.74, -0.5] }, u), T, 1.35); q = bouge(q, [0, -0.12 * u, 0.02], [0.02, mel(-0.3, 0.62, u), 0.08 * u]); v = { or: mel(0.3, -0.5, u), sour: -0.9, paup: paup(0.05, T, 0.1), reg: [0, mel(-0.4, 0.6, u)], mus: 0.12, humide: true, bat: 0.5 * Math.sin(T * 41) };
-  } else { const a = e.c("s8p5"), u = k01(T, a + 0.15, a + 0.55); ry = 0.3; q = trembleD(bouge(base, [0, 0.05 * u, 0.02], [mel(0.0, -0.12, u), mel(0.45, -0.12, u), 0]), T, mel(1.3, 0.75, u)); q = { ...q, q: { ...q.q, a0: mel(-0.75, 0.7, u), A: 0.25 * u } }; v = { or: mel(-0.5, 0.7, u), sour: mel(-0.9, 0.5, u), paup: 0.02, reg: [0, mel(0.6, -0.1, u)], mus: 0.08, humide: true, bat: 0.25 * Math.sin(T * 41), ph: T * 12 }; }
+    const a = e.c("s8p4"), u = k01(T, a + 0.35, a + 0.85); ry = 0.42; q = trembleD(mixD(base, { ...base, B: [0, 0.74, -0.5] }, u), T, 1.35); q = bouge(q, [0, -0.12 * u, 0.02], [0.02, mel(-0.3, 0.62, u), 0.08 * u]); v = { or: mel(0.3, -0.5, u), sour: -0.9, paup: paup(0.05, T, 0.1), reg: [0, mel(-0.4, 0.6, u)], mus: 0, humide: true, bat: 0.5 * Math.sin(T * 41) };
+  } else { const a = e.c("s8p5"), u = k01(T, a + 0.15, a + 0.55); ry = 0.3; q = trembleD(bouge(base, [0, 0.05 * u, 0.02], [mel(0.0, -0.12, u), mel(0.45, -0.12, u), 0]), T, mel(1.3, 0.75, u)); q = { ...q, q: { ...q.q, a0: mel(-0.75, 0.7, u), A: 0.25 * u } }; v = { or: mel(-0.5, 0.7, u), sour: mel(-0.9, 0.5, u), paup: 0.02, reg: [0, mel(0.6, -0.1, u)], mus: 0, humide: true, bat: 0.25 * Math.sin(T * 41), ph: T * 12 }; }
   return { id: "chiot", p, ry, e: EC, pose: q, v: { ...v, sansSablier: true, T }, bebe: true };
 }
 /** Salle d'attente : assis contre la chaise de Nino. */
@@ -81,7 +81,7 @@ export function biscotte(d: Donnees, T: number): Bete | null {
     let q = souffleD(pl === "s1p2" ? bouge(QUATRE, [0, 0, 0], [0.12, mel(0.5, 0.1, u), 0.1]) : ASSIS, T, 1.2); if (pl === "s1p3") q = vers(p, RB, EB, q, [-1.3, 1.9, 0.1], 0.9, 0.24 * k01(T, c + 0.2, c + 0.7)); void q0;
     return B(p, RB, q, { ...L, or: 0.8, sour: -0.4, paup: paup(0.03, T, 0.5), reg: [0, pl === "s1p2" ? 0.5 : 0], mus: 0.08, bal: [0.06 * Math.sin(T * 5), 0.08 * Math.sin(T * 4)], ph: T * 6 });
   }
-  if (H.seg(d, T) === "s3p1" || pl === "s3p2" || pl === "s3p3") { const p: V3 = [0.72, 0, -1.62]; const q = vers(p, 0.12, EB, souffleD(ASSIS, T), pl === "s3p3" ? [1.6, 2.4, -0.9] : [-1.3, 1.4, -0.2], 0.8); return B(p, 0.12, q, { or: 0.4, paup: paup(0.2, T), ph: T * 3 }); }
+  if (H.seg(d, T) === "s3p1" || pl === "s3p2" || pl === "s3p3") { const p: V3 = [pl === "s3p2" ? 1.6 : 0.72, 0, -1.62]; const q = vers(p, 0.12, EB, souffleD(ASSIS, T), pl === "s3p3" ? [1.6, 2.4, -0.9] : [-1.3, 1.4, -0.2], 0.8); return B(p, 0.12, q, { or: 0.4, paup: paup(0.2, T), ph: T * 3 }); }
   if (pl === "s4p1") { // la tête posée sur le genou de Nino, il lève les yeux vers lui
     const p = BIS_CH, a = e.c("s4p1"), u = k01(T, a + 0.25, a + 0.9), q = vers(p, -0.35, EB, souffleD(ASSIS, T, 0.9), [-0.42, 1.55, -1.6], 0.7, -0.2 * u); return B(p, -0.35, bouge(q, [-0.04 * u, -0.05 * u, 0.03 * u]), { or: mel(0.4, -0.1, u), sour: -0.35, paup: paup(mel(0.12, 0.35, u), T), reg: [-0.4, -0.5], joie: 0.3 * u, ph: T * 5 });
   }

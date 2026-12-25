@@ -54,7 +54,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     } else {
       grandSablier(L, TORTUE_MUR, 0, 0, 0.1, T, false);
       const dg = p !== "s1p1" && p !== "s1p2" && p !== "s1p3", an = dg && p === "s6p1" ? PI * lisse(borne((T - e.retourne) / (e.pose6 - e.retourne - 0.1))) : PI, q = p === "s6p1" ? levee(d, T) : [SAB[0], SAB[1] + SAB_H / 2, SAB[2]] as V3;
-      sablier(L, repere([q[0], q[1] - SAB_H / 2, q[2]]), { h: SAB_H, r: SAB_R, niv: niveau(d, T), ang: an, lueur: 0.25 + 0.55 * lueur(d, T), coule: an >= PI && T < e.dix, T, grains: T >= e.dix ? chutes(d, T) : undefined, nom: "sablier" });
+      sablier(L, repere([q[0], q[1] - SAB_H / 2, q[2]]), { h: SAB_H, r: SAB_R, niv: niveau(d, T), ang: an, lueur: (p === "s1p1" ? 0.08 : 0.25) + (p === "s1p1" ? 0.15 : 0.55) * lueur(d, T), coule: an >= PI && T < e.dix, T, grains: T >= e.dix ? chutes(d, T) : undefined, nom: "sablier" });
     }
     const DS: V3 = av ? [-3.75, 0, 0.55] : DESSERTE; // pendant le tour du sablier, la desserte est rangée plus loin
     desserte(L, DS, DESS_H, 0.12);

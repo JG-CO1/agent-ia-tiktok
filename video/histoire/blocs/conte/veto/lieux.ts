@@ -48,7 +48,7 @@ function cabinet(): ListeO {
   mur(L, [-4.4, 4.6], [-4.4, zb], H, { c: nuance(SAPIN, 0.94), soubassement: { h: 1.0, c: "#6E4628", k: "bois" }, corniche: "#C8923A" }); mur(L, [4.4, zb], [4.4, 4.6], H, { c: nuance(SAPIN, 0.94), soubassement: { h: 1.0, c: "#6E4628", k: "bois" }, corniche: "#C8923A" });
   hublot(L, [-2.75, 3.55, zb + 0.2], 0.92);
   rayons(L, -1.45, 4.1, zb + 0.5, [1.5, 2.3, 3.1, 3.85], 3, { "1,1": "POISSON", "0,2": "HAMSTER", "2,3": "LAPIN", "0,7": "CHEVAL", "1,6": "CHAT", "3,2": "ÂNE" });
-  pq(L, [1.15, 4.88, zb + 0.2], [4.5, 0.86], texEnseigne(["ICI, ON PRÊTE UNE VOIX"], 0.191)); bx(L, [1.15, 4.88, zb + 0.17], [4.62, 0.98, 0.06], "#C8923A", "bois", undefined, null, undefined, N);
+  pq(L, [1.15, 4.88, zb + 0.23], [4.5, 0.86], texEnseigne(["ICI, ON PRÊTE UNE VOIX"], 0.191)); bx(L, [1.15, 4.88, zb + 0.17], [4.62, 0.98, 0.06], "#C8923A", "bois", undefined, null, undefined, N);
   cadre(L, [-2.75, 1.95, zb + 0.18], 0, [1.7, 0.82], texEnseigne(["UNE MINUTE", "PAR ANIMAL"], 0.48, false), "#C8923A");
   // table d'examen ronde, basse et moelleuse
   const [tx, , tz] = TABLE.c, d = 2 * TABLE.r; cy(L, [tx, TABLE.h / 2 - 0.02, tz], [d, TABLE.h - 0.04, d], "#7A4A2A", "bois", undefined, null, undefined, "table ronde"); cy(L, [tx, 0.05, tz], [d + 0.1, 0.1, d + 0.1], "#5A3418", "bois", undefined, null, undefined, N); cy(L, [tx, TABLE.h - 0.03, tz], [d - 0.08, 0.06, d - 0.08], "#4E9A80", "tissu", undefined, null, undefined, "table ronde");
