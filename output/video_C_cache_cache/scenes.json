@@ -1,0 +1,536 @@
+{
+ "titre": "Dans ma ville, une partie de CACHE-CACHE dure depuis 12 ans 😂",
+ "duree_s": 80.17,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 196,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le frigo",
+   "debut_s": 0,
+   "fin_s": 5.37,
+   "texte": "Y'a un monsieur dans mon frigo. Il fait « chut ». Chut ! Il compte encore !",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Y'a un monsieur dans mon frigo. Il fait « chut ».",
+     "debut_s": 0.11,
+     "fin_s": 3.4
+    },
+    {
+     "qui": "monsieur",
+     "texte": "Chut ! Il compte encore !",
+     "debut_s": 3.32,
+     "fin_s": 5.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "frigo",
+     "debut_s": 0,
+     "duree_s": 0.73,
+     "image": "la porte part d'un coup, la buée roule : un monsieur assis entre les yaourts, « chut » ; Naya bondit, son carton sous le bras"
+    },
+    {
+     "id": "naya",
+     "debut_s": 0.73,
+     "duree_s": 0.99,
+     "image": "(suite) vue du frigo, entre les yaourts : Naya saute en arrière, entière"
+    },
+    {
+     "id": "geste",
+     "debut_s": 1.72,
+     "duree_s": 1.53,
+     "image": "« Il fait chut » : l'index devant le menton, la laitue bien droite"
+    },
+    {
+     "id": "compte",
+     "debut_s": 3.26,
+     "duree_s": 2.06,
+     "image": "« Il compte encore ! » : il montre la rue, puis la porte du frigo se referme toute seule"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La ville vide",
+   "debut_s": 5.37,
+   "fin_s": 11.5,
+   "texte": "Je viens d'emménager. La ville est vide. Pas un chat. Enfin si. Il est dans la boîte aux lettres.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Je viens d'emménager. La ville est vide. Pas un chat. Enfin si. Il est dans la boîte aux lettres.",
+     "debut_s": 5.37,
+     "fin_s": 11.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "emmenage",
+     "debut_s": 5.31,
+     "duree_s": 1.37,
+     "image": "elle descend la grande rue ; dans son dos, tout le monde est mal caché"
+    },
+    {
+     "id": "vide",
+     "debut_s": 6.69,
+     "duree_s": 2.13,
+     "image": "« La ville est vide » : elle tourne la tête, les couvercles se baissent ; un sac roule"
+    },
+    {
+     "id": "chat",
+     "debut_s": 8.82,
+     "duree_s": 2.62,
+     "image": "« Enfin si » : deux yeux verts dans la boîte aux lettres, le volet se referme"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le placard",
+   "debut_s": 11.5,
+   "fin_s": 18.86,
+   "texte": "J'ouvre le placard. C'est pris ! Je tire le rideau de douche. Y'a toute la chorale. CHUT !",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "J'ouvre le placard.",
+     "debut_s": 11.5,
+     "fin_s": 13.11
+    },
+    {
+     "qui": "boulangere",
+     "texte": "C'est pris !",
+     "debut_s": 13.03,
+     "fin_s": 14.19
+    },
+    {
+     "qui": "naya",
+     "texte": "Je tire le rideau de douche. Y'a toute la chorale.",
+     "debut_s": 14.28,
+     "fin_s": 17.72
+    },
+    {
+     "qui": "choeur",
+     "texte": "CHUT !",
+     "debut_s": 17.69,
+     "fin_s": 18.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "placard",
+     "debut_s": 11.44,
+     "duree_s": 1.53,
+     "image": "la porte du placard : la boulangère, droite comme un balai, pleine de farine"
+    },
+    {
+     "id": "pris",
+     "debut_s": 12.97,
+     "duree_s": 1.25,
+     "image": "« C'est pris ! » : elle claque la porte, les macarons de Naya s'envolent"
+    },
+    {
+     "id": "rideau",
+     "debut_s": 14.22,
+     "duree_s": 1.83,
+     "image": "elle tire le rideau de douche"
+    },
+    {
+     "id": "chorale",
+     "debut_s": 16.05,
+     "duree_s": 1.58,
+     "image": "douze personnes en pyjama carrelage, douze bouches en rond"
+    },
+    {
+     "id": "chut",
+     "debut_s": 17.63,
+     "duree_s": 1.17,
+     "image": "« CHUT ! » : douze index d'un seul coup, le rideau tremble"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Douze ans",
+   "debut_s": 18.86,
+   "fin_s": 23.22,
+   "texte": "Mais vous jouez à QUOI ?! À cache-cache. Depuis douze ans.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Mais vous jouez à QUOI ?!",
+     "debut_s": 18.86,
+     "fin_s": 20.55
+    },
+    {
+     "qui": "monsieur",
+     "texte": "À cache-cache. Depuis douze ans.",
+     "debut_s": 20.61,
+     "fin_s": 23.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "quoi",
+     "debut_s": 18.8,
+     "duree_s": 1.75,
+     "image": "(suite) « Mais vous jouez à QUOI ?! » ; derrière elle, un carton traverse la cuisine"
+    },
+    {
+     "id": "partie",
+     "debut_s": 20.55,
+     "duree_s": 2.61,
+     "image": "« À cache-cache. » Il déguste son yaourt, très digne"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le lampadaire",
+   "debut_s": 23.22,
+   "fin_s": 29.85,
+   "texte": "DOUZE ANS ! Y'a un gars, il fait le lampadaire. Il a passé son bac en lampadaire. Mention bien.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "DOUZE ANS ! Y'a un gars, il fait le lampadaire. Il a passé son bac en lampadaire. Mention bien.",
+     "debut_s": 23.22,
+     "fin_s": 29.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "douze",
+     "debut_s": 23.16,
+     "duree_s": 1.12,
+     "image": "« DOUZE ANS ! »"
+    },
+    {
+     "id": "lampe",
+     "debut_s": 24.28,
+     "duree_s": 2.08,
+     "image": "(suite) elle montre l'homme-lampadaire, raide sur son socle"
+    },
+    {
+     "id": "bac",
+     "debut_s": 26.36,
+     "duree_s": 2.29,
+     "image": "souvenir sous la pluie : on lui passe son diplôme autour du cou"
+    },
+    {
+     "id": "mention",
+     "debut_s": 28.65,
+     "duree_s": 1.14,
+     "image": "« Mention bien » : il s'allume de joie, le buisson applaudit"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le mariage",
+   "debut_s": 29.85,
+   "fin_s": 35.13,
+   "texte": "Y'a une dame, elle s'est mariée derrière un rideau. Le marié ? Il était derrière l'autre.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Y'a une dame, elle s'est mariée derrière un rideau. Le marié ? Il était derrière l'autre.",
+     "debut_s": 29.85,
+     "fin_s": 34.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "mariee",
+     "debut_s": 29.79,
+     "duree_s": 2.67,
+     "image": "deux rideaux, quatre souliers ; celui de gauche s'ouvre sur la mariée"
+    },
+    {
+     "id": "marie",
+     "debut_s": 32.46,
+     "duree_s": 2.61,
+     "image": "celui de droite, sur le marié ; l'alliance passe de main en main"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Celui qui compte",
+   "debut_s": 35.13,
+   "fin_s": 44.42,
+   "texte": "Et au bout de la rue, face au mur, y'a Gégé. C'est lui qui compte. Trois cent soixante-dix-huit millions deux… Trois cent soixante-dix-huit millions trois…",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Et au bout de la rue, face au mur, y'a Gégé. C'est lui qui compte.",
+     "debut_s": 35.13,
+     "fin_s": 39.41
+    },
+    {
+     "qui": "gege",
+     "texte": "Trois cent soixante-dix-huit millions deux… Trois cent soixante-dix-huit millions trois…",
+     "debut_s": 39.47,
+     "fin_s": 44.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "bout",
+     "debut_s": 35.07,
+     "duree_s": 2.02,
+     "image": "la rue s'ouvre jusqu'au mur : Gégé, tout petit, et des bâtons jusqu'au ciel"
+    },
+    {
+     "id": "gege",
+     "debut_s": 37.09,
+     "duree_s": 2.32,
+     "image": "Gégé de dos, le front contre la brique ; la caméra monte le long des bâtons"
+    },
+    {
+     "id": "trait",
+     "debut_s": 39.41,
+     "duree_s": 2.51,
+     "image": "« Trois cent soixante-dix-huit millions deux… » : encore un bâton"
+    },
+    {
+     "id": "trait2",
+     "debut_s": 41.92,
+     "duree_s": 2.44,
+     "image": "vu depuis le mur : dans son dos, toute la rue change de cachette"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Jusqu'à combien",
+   "debut_s": 44.42,
+   "fin_s": 49.68,
+   "texte": "Monsieur ? Vous comptez jusqu'à combien ? Ben… personne m'a dit.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Monsieur ? Vous comptez jusqu'à combien ?",
+     "debut_s": 44.42,
+     "fin_s": 46.95
+    },
+    {
+     "qui": "gege",
+     "texte": "Ben… personne m'a dit.",
+     "debut_s": 47.28,
+     "fin_s": 49.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "combien",
+     "debut_s": 44.36,
+     "duree_s": 2.86,
+     "image": "« Monsieur ? Vous comptez jusqu'à combien ? »"
+    },
+    {
+     "id": "personne",
+     "debut_s": 47.22,
+     "duree_s": 2.4,
+     "image": "il tourne la tête, le front marqué par la brique : « Ben… personne m'a dit. » Un corbeau tombe"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Allez-y",
+   "debut_s": 49.68,
+   "fin_s": 56.42,
+   "texte": "J'ai cru que j'allais tomber. J'ai dit : c'est bon, Gégé. Allez-y. PRÊT OU PAS, J'ARRIVE !",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "J'ai cru que j'allais tomber. J'ai dit : c'est bon, Gégé. Allez-y.",
+     "debut_s": 49.68,
+     "fin_s": 54.04
+    },
+    {
+     "qui": "gege",
+     "texte": "PRÊT OU PAS, J'ARRIVE !",
+     "debut_s": 54.29,
+     "fin_s": 56.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "tomber",
+     "debut_s": 49.62,
+     "duree_s": 1.75,
+     "image": "elle vacille au milieu de la rue"
+    },
+    {
+     "id": "allez",
+     "debut_s": 51.37,
+     "duree_s": 2.86,
+     "image": "« C'est bon, Gégé. Allez-y. » Son sourire revient"
+    },
+    {
+     "id": "pret",
+     "debut_s": 54.23,
+     "duree_s": 1.07,
+     "image": "il se retourne, il prend son souffle"
+    },
+    {
+     "id": "jarrive",
+     "debut_s": 55.3,
+     "duree_s": 1.07,
+     "image": "(suite) « J'ARRIVE ! » : le cri descend la rue, tout tremble"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Toute la ville",
+   "debut_s": 56.42,
+   "fin_s": 65.22,
+   "texte": "Et là, toute la ville a hurlé. De joie ! Y'en avait dans les arbres, dans le piano, sous la statue. Y'en avait un DANS la statue.",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Et là, toute la ville a hurlé. De joie ! Y'en avait dans les arbres, dans le piano, sous la statue. Y'en avait un DANS la statue.",
+     "debut_s": 56.42,
+     "fin_s": 64.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "vague",
+     "debut_s": 56.36,
+     "duree_s": 3.48,
+     "image": "la vague : la ville entière court vers nous, la caméra recule, Naya au milieu"
+    },
+    {
+     "id": "arbres",
+     "debut_s": 59.84,
+     "duree_s": 1.21,
+     "image": "l'arbre ouvre sa porte, son feuillage est plein de monde"
+    },
+    {
+     "id": "piano",
+     "debut_s": 61.05,
+     "duree_s": 0.88,
+     "image": "le piano se déplie"
+    },
+    {
+     "id": "sous",
+     "debut_s": 61.92,
+     "duree_s": 1.1,
+     "image": "(suite) sous la statue : le socle s'ouvre"
+    },
+    {
+     "id": "dedans",
+     "debut_s": 63.03,
+     "duree_s": 2.13,
+     "image": "(suite) DANS la statue : elle s'ouvre comme une armoire"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Trouvée",
+   "debut_s": 65.22,
+   "fin_s": 70.37,
+   "texte": "Sauf que moi, wesh… j'étais la seule pas cachée. TROUVÉE !",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Sauf que moi, wesh… j'étais la seule pas cachée.",
+     "debut_s": 65.22,
+     "fin_s": 69.05
+    },
+    {
+     "qui": "gege",
+     "texte": "TROUVÉE !",
+     "debut_s": 69.11,
+     "fin_s": 70.11
+    }
+   ],
+   "plans": [
+    {
+     "id": "seule",
+     "debut_s": 65.16,
+     "duree_s": 1.98,
+     "image": "la poussière retombe : il n'y a plus qu'elle"
+    },
+    {
+     "id": "cachee",
+     "debut_s": 67.14,
+     "duree_s": 1.9,
+     "image": "« J'étais la seule pas cachée. »"
+    },
+    {
+     "id": "trouvee",
+     "debut_s": 69.05,
+     "duree_s": 1.26,
+     "image": "« TROUVÉE ! » : le bras tendu de Gégé, la main sur son épaule, des étoiles partout"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "À moi",
+   "debut_s": 70.37,
+   "fin_s": 76.06,
+   "texte": "Et le premier trouvé, c'est lui qui compte. Un. Deux. Trois…",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Et le premier trouvé, c'est lui qui compte. Un. Deux. Trois…",
+     "debut_s": 70.37,
+     "fin_s": 75.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "craie",
+     "debut_s": 70.31,
+     "duree_s": 2.67,
+     "image": "il lui tend la craie, ravi"
+    },
+    {
+     "id": "untrois",
+     "debut_s": 72.97,
+     "duree_s": 3.03,
+     "image": "« Un. Deux. Trois… » ; Gégé file se cacher sur la pointe des pieds"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 76.06,
+   "fin_s": 79.15,
+   "texte": "Et toi, tu te cacherais où, pendant douze ans ?",
+   "repliques": [
+    {
+     "qui": "naya",
+     "texte": "Et toi, tu te cacherais où, pendant douze ans ?",
+     "debut_s": 76.06,
+     "fin_s": 78.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 76,
+     "duree_s": 4.15,
+     "image": "Naya au mur, qui nous regarde ; derrière elle, la ville entière recachée très mal ; du mur sort une fausse barbe"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu te cacherais où, pendant douze ans ?"
+}

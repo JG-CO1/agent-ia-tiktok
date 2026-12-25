@@ -1,0 +1,294 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cachette",
+  "episode": "humour-cache-cache",
+  "id": "humour-cache-cache",
+  "titre": "DANS MA VILLE, UNE PARTIE DE CACHE-CACHE DURE DEPUIS 12 ANS 😂",
+  "publication": {
+    "titre": "Dans ma ville, une partie de CACHE-CACHE dure depuis 12 ans 😂",
+    "bio": [
+      "J'emménage dans une ville vide. J'ouvre le frigo : y'a un monsieur. Il me dit « chut ».",
+      "Ils jouent à cache-cache. Depuis douze ans. Et celui qui compte… il compte encore."
+    ],
+    "question": "Et toi, tu te cacherais où, pendant douze ans ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#CacheCache",
+      "#Drole",
+      "#Sketch",
+      "#Famille"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Y'a un monsieur dans mon frigo. Il fait « chut ».",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai tiré le rideau de douche. Y'avait toute la chorale."
+    },
+    {
+      "texte": "Ce lampadaire, il a passé son bac."
+    },
+    {
+      "texte": "La ville est vide. Mais le piano éternue."
+    },
+    {
+      "texte": "Il compte face au mur. Depuis douze ans."
+    }
+  ],
+  "twist": "Naya (14 ans, héroïne) emménage dans une ville vide. Dans son frigo, un monsieur : « Chut ! Il compte encore ! » Dans le placard, la boulangère ; derrière le rideau de douche, toute la chorale en pyjama à carreaux de carrelage. Toute la ville joue à cache-cache depuis douze ans : un homme a passé son bac en lampadaire, une dame s'est mariée derrière un rideau, et le marié était derrière l'autre. Au bout de la rue, Gégé, face au mur, en est à trois cent soixante-dix-huit millions (le nombre de secondes en douze ans) : personne ne lui a dit jusqu'à combien. Elle lui dit d'y aller. Toute la ville hurle de joie. Sauf que la seule pas cachée, c'est elle : « TROUVÉE ! » Et quand on est trouvée en premier, c'est à elle de compter.",
+  "cloture": "Et toi, tu te cacherais où, pendant douze ans ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "cache-cache",
+    "frigo",
+    "lampadaire",
+    "chorale",
+    "rideau",
+    "compte",
+    "TROUVÉE",
+    "J'ARRIVE"
+  ],
+  "mots_rouges": [
+    "Chut",
+    "CHUT",
+    "QUOI",
+    "douze",
+    "DOUZE",
+    "PRÊT"
+  ],
+  "voix_persos": {
+    "naya": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "monsieur": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "boulangere": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.08,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "gege": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "choeur": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.3,
+      "style": 0.66
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Le frigo",
+      "texte": "Y'a un monsieur dans mon frigo. Il fait « chut ». Chut ! Il compte encore !",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Y'a un monsieur dans mon frigo. Il fait « chut ».",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "monsieur",
+          "texte": "Chut ! Il compte encore !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La ville vide",
+      "texte": "Je viens d'emménager. La ville est vide. Pas un chat. Enfin si. Il est dans la boîte aux lettres.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Je viens d'emménager. La ville est vide. Pas un chat. Enfin si. Il est dans la boîte aux lettres.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le placard",
+      "texte": "J'ouvre le placard. C'est pris ! Je tire le rideau de douche. Y'a toute la chorale. CHUT !",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "J'ouvre le placard.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "boulangere",
+          "texte": "C'est pris !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "naya",
+          "texte": "Je tire le rideau de douche. Y'a toute la chorale.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "choeur",
+          "texte": "CHUT !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Douze ans",
+      "texte": "Mais vous jouez à QUOI ?! À cache-cache. Depuis douze ans.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Mais vous jouez à QUOI ?!",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "monsieur",
+          "texte": "À cache-cache. Depuis douze ans.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le lampadaire",
+      "texte": "DOUZE ANS ! Y'a un gars, il fait le lampadaire. Il a passé son bac en lampadaire. Mention bien.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "DOUZE ANS ! Y'a un gars, il fait le lampadaire. Il a passé son bac en lampadaire. Mention bien.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le mariage",
+      "texte": "Y'a une dame, elle s'est mariée derrière un rideau. Le marié ? Il était derrière l'autre.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Y'a une dame, elle s'est mariée derrière un rideau. Le marié ? Il était derrière l'autre.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Celui qui compte",
+      "texte": "Et au bout de la rue, face au mur, y'a Gégé. C'est lui qui compte. Trois cent soixante-dix-huit millions deux… Trois cent soixante-dix-huit millions trois…",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Et au bout de la rue, face au mur, y'a Gégé. C'est lui qui compte.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "gege",
+          "texte": "Trois cent soixante-dix-huit millions deux… Trois cent soixante-dix-huit millions trois…",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Jusqu'à combien",
+      "texte": "Monsieur ? Vous comptez jusqu'à combien ? Ben… personne m'a dit.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Monsieur ? Vous comptez jusqu'à combien ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "gege",
+          "texte": "Ben… personne m'a dit.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Allez-y",
+      "texte": "J'ai cru que j'allais tomber. J'ai dit : c'est bon, Gégé. Allez-y. PRÊT OU PAS, J'ARRIVE !",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "J'ai cru que j'allais tomber. J'ai dit : c'est bon, Gégé. Allez-y.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "gege",
+          "texte": "PRÊT OU PAS, J'ARRIVE !",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "Et là, toute la ville a hurlé. De joie ! Y'en avait dans les arbres, dans le piano, sous la statue. Y'en avait un DANS la statue.",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Et là, toute la ville a hurlé. De joie ! Y'en avait dans les arbres, dans le piano, sous la statue. Y'en avait un DANS la statue.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Trouvée",
+      "texte": "Sauf que moi, wesh… j'étais la seule pas cachée. TROUVÉE !",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Sauf que moi, wesh… j'étais la seule pas cachée.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "gege",
+          "texte": "TROUVÉE !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "À moi",
+      "texte": "Et le premier trouvé, c'est lui qui compte. Un. Deux. Trois…",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Et le premier trouvé, c'est lui qui compte. Un. Deux. Trois…",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, tu te cacherais où, pendant douze ans ?",
+      "repliques": [
+        {
+          "qui": "naya",
+          "texte": "Et toi, tu te cacherais où, pendant douze ans ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

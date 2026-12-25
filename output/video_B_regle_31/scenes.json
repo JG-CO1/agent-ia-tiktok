@@ -1,0 +1,556 @@
+{
+ "titre": "Dans ma ville, il est interdit d'essayer le masque d'un autre… Règle n°31",
+ "duree_s": 86.51,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 225,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Son masque",
+   "debut_s": 0,
+   "fin_s": 3.4,
+   "texte": "J'ai mis son masque. Et j'entends ce qu'elle pense.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "J'ai mis son masque. Et j'entends ce qu'elle pense.",
+     "debut_s": 0.11,
+     "fin_s": 3.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "pose",
+     "debut_s": 0,
+     "duree_s": 1.65,
+     "image": "Le masque arrive"
+    },
+    {
+     "id": "entend",
+     "debut_s": 1.65,
+     "duree_s": 1.7,
+     "image": "J'entends ce qu'elle pense"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°31",
+   "debut_s": 3.4,
+   "fin_s": 9.55,
+   "texte": "C'est la règle n°31, dans ma ville. Chacun son masque. Et celui des autres, tu l'essaies jamais.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "C'est la règle n°31, dans ma ville. Chacun son masque. Et celui des autres, tu l'essaies jamais.",
+     "debut_s": 3.4,
+     "fin_s": 9.44
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 3.34,
+     "duree_s": 2.55,
+     "image": "La règle n°31"
+    },
+    {
+     "id": "chacun",
+     "debut_s": 5.9,
+     "duree_s": 1.22,
+     "image": "Chacun son masque"
+    },
+    {
+     "id": "autres",
+     "debut_s": 7.11,
+     "duree_s": 1.03,
+     "image": "Celui des autres"
+    },
+    {
+     "id": "jamais",
+     "debut_s": 8.14,
+     "duree_s": 1.34,
+     "image": "Jamais"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Jade",
+   "debut_s": 9.55,
+   "fin_s": 21.83,
+   "texte": "Sauf que celui-là, c'est celui de Jade. La reine du collège. Elle se moque de tout le monde. De mon rire. De mon sandwich. De mes chaussures. Oh, elles sont drôles ! Elles existent pour les humains ?",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Sauf que celui-là, c'est celui de Jade. La reine du collège. Elle se moque de tout le monde. De mon rire. De mon sandwich. De mes chaussures.",
+     "debut_s": 9.55,
+     "fin_s": 18.4
+    },
+    {
+     "qui": "jade",
+     "texte": "Oh, elles sont drôles ! Elles existent pour les humains ?",
+     "debut_s": 18.46,
+     "fin_s": 21.68
+    }
+   ],
+   "plans": [
+    {
+     "id": "celuila",
+     "debut_s": 9.49,
+     "duree_s": 2.44,
+     "image": "Celui de Jade"
+    },
+    {
+     "id": "reine",
+     "debut_s": 11.92,
+     "duree_s": 1.45,
+     "image": "La reine du collège"
+    },
+    {
+     "id": "moque",
+     "debut_s": 13.37,
+     "duree_s": 1.56,
+     "image": "De tout le monde"
+    },
+    {
+     "id": "rire",
+     "debut_s": 14.93,
+     "duree_s": 0.95,
+     "image": "De mon rire"
+    },
+    {
+     "id": "sandwich",
+     "debut_s": 15.89,
+     "duree_s": 1.09,
+     "image": "De mon sandwich"
+    },
+    {
+     "id": "chauss",
+     "debut_s": 16.98,
+     "duree_s": 1.42,
+     "image": "De mes chaussures"
+    },
+    {
+     "id": "droles",
+     "debut_s": 18.4,
+     "duree_s": 1.6,
+     "image": "Elles sont drôles"
+    },
+    {
+     "id": "humains",
+     "debut_s": 20,
+     "duree_s": 1.77,
+     "image": "Pour les humains ?"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le casier",
+   "debut_s": 21.83,
+   "fin_s": 28.73,
+   "texte": "Alors au vestiaire, quand j'ai vu son masque qui dépassait du casier… Juste une minute. Juste pour faire la reine.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Alors au vestiaire, quand j'ai vu son masque qui dépassait du casier… Juste une minute. Juste pour faire la reine.",
+     "debut_s": 21.83,
+     "fin_s": 28.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "vestiaire",
+     "debut_s": 21.77,
+     "duree_s": 1.33,
+     "image": "Au vestiaire"
+    },
+    {
+     "id": "depasse",
+     "debut_s": 23.11,
+     "duree_s": 2.78,
+     "image": "Son masque dépasse"
+    },
+    {
+     "id": "minute",
+     "debut_s": 25.89,
+     "duree_s": 1.07,
+     "image": "Juste une minute"
+    },
+    {
+     "id": "lareine",
+     "debut_s": 26.95,
+     "duree_s": 1.71,
+     "image": "Faire la reine"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le ventre",
+   "debut_s": 28.73,
+   "fin_s": 34.54,
+   "texte": "Et d'un coup, j'ai mal au ventre. Comme avant un contrôle. Sauf que là, ça s'arrête pas.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et d'un coup, j'ai mal au ventre. Comme avant un contrôle. Sauf que là, ça s'arrête pas.",
+     "debut_s": 28.73,
+     "fin_s": 34.38
+    }
+   ],
+   "plans": [
+    {
+     "id": "ventre",
+     "debut_s": 28.67,
+     "duree_s": 2.32,
+     "image": "Mal au ventre"
+    },
+    {
+     "id": "controle",
+     "debut_s": 30.99,
+     "duree_s": 1.38,
+     "image": "Comme avant un contrôle"
+    },
+    {
+     "id": "arrete",
+     "debut_s": 32.37,
+     "duree_s": 2.1,
+     "image": "Ça s'arrête pas"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Dans sa tête",
+   "debut_s": 34.54,
+   "fin_s": 42.92,
+   "texte": "Et puis j'ai entendu sa voix. Dedans. Ils vont voir. Ils vont voir que je suis nulle. Fais une blague. Vite.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et puis j'ai entendu sa voix. Dedans.",
+     "debut_s": 34.54,
+     "fin_s": 37.68
+    },
+    {
+     "qui": "jade",
+     "texte": "Ils vont voir. Ils vont voir que je suis nulle. Fais une blague. Vite.",
+     "debut_s": 37.83,
+     "fin_s": 42.57
+    }
+   ],
+   "plans": [
+    {
+     "id": "voix",
+     "debut_s": 34.48,
+     "duree_s": 2.29,
+     "image": "Sa voix"
+    },
+    {
+     "id": "dedans",
+     "debut_s": 36.76,
+     "duree_s": 1.01,
+     "image": "Dedans"
+    },
+    {
+     "id": "ilsvont",
+     "debut_s": 37.77,
+     "duree_s": 1.75,
+     "image": "Ils vont voir"
+    },
+    {
+     "id": "nulle",
+     "debut_s": 39.52,
+     "duree_s": 1.37,
+     "image": "Que je suis nulle"
+    },
+    {
+     "id": "blague",
+     "debut_s": 40.9,
+     "duree_s": 0.8,
+     "image": "Fais une blague"
+    },
+    {
+     "id": "vite",
+     "debut_s": 41.7,
+     "duree_s": 1.16,
+     "image": "Vite"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "C'était de la peur",
+   "debut_s": 42.92,
+   "fin_s": 48.46,
+   "texte": "Toutes ses moqueries… c'était de la peur. Toute la journée. Tous les jours.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Toutes ses moqueries… c'était de la peur. Toute la journée. Tous les jours.",
+     "debut_s": 42.92,
+     "fin_s": 48.11
+    }
+   ],
+   "plans": [
+    {
+     "id": "peur1",
+     "debut_s": 42.86,
+     "duree_s": 1.47,
+     "image": "La même moquerie"
+    },
+    {
+     "id": "peur2",
+     "debut_s": 44.33,
+     "duree_s": 1.35,
+     "image": "C'était de la peur"
+    },
+    {
+     "id": "journee",
+     "debut_s": 45.68,
+     "duree_s": 1.22,
+     "image": "Toute la journée"
+    },
+    {
+     "id": "jours",
+     "debut_s": 46.9,
+     "duree_s": 1.5,
+     "image": "Tous les jours"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le miroir",
+   "debut_s": 48.46,
+   "fin_s": 60.14,
+   "texte": "Et là, je passe devant le miroir. Et avec ses yeux à elle… je me vois. Moi. Elle, elle rit pour de vrai. J'aimerais tellement être sa copine.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Et là, je passe devant le miroir. Et avec ses yeux à elle… je me vois. Moi.",
+     "debut_s": 48.46,
+     "fin_s": 54.5
+    },
+    {
+     "qui": "jade",
+     "texte": "Elle, elle rit pour de vrai. J'aimerais tellement être sa copine.",
+     "debut_s": 55.03,
+     "fin_s": 59.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "passe",
+     "debut_s": 48.4,
+     "duree_s": 2.29,
+     "image": "Devant le miroir"
+    },
+    {
+     "id": "yeux",
+     "debut_s": 50.69,
+     "duree_s": 1.9,
+     "image": "Avec ses yeux à elle"
+    },
+    {
+     "id": "vois",
+     "debut_s": 52.59,
+     "duree_s": 2.38,
+     "image": "Moi"
+    },
+    {
+     "id": "elle",
+     "debut_s": 54.97,
+     "duree_s": 1.98,
+     "image": "Elle rit pour de vrai"
+    },
+    {
+     "id": "aimerais",
+     "debut_s": 56.95,
+     "duree_s": 1.03,
+     "image": "J'aimerais tellement"
+    },
+    {
+     "id": "copine",
+     "debut_s": 57.98,
+     "duree_s": 2.1,
+     "image": "Être sa copine"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Sans masque",
+   "debut_s": 60.14,
+   "fin_s": 64.78,
+   "texte": "J'ai enlevé le masque. Elle était derrière moi. Je l'avais jamais vue sans.",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "J'ai enlevé le masque. Elle était derrière moi. Je l'avais jamais vue sans.",
+     "debut_s": 60.14,
+     "fin_s": 64.34
+    }
+   ],
+   "plans": [
+    {
+     "id": "enleve",
+     "debut_s": 60.08,
+     "duree_s": 1.3,
+     "image": "J'ai enlevé le masque"
+    },
+    {
+     "id": "derriere",
+     "debut_s": 61.37,
+     "duree_s": 1.26,
+     "image": "Derrière moi"
+    },
+    {
+     "id": "sans",
+     "debut_s": 62.63,
+     "duree_s": 2.1,
+     "image": "Jamais vue sans"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "La moitié",
+   "debut_s": 64.78,
+   "fin_s": 70.67,
+   "texte": "J'aurais pu tout répéter. À tout le collège. J'ai juste dit : tu veux la moitié de mon sandwich ?",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "J'aurais pu tout répéter. À tout le collège. J'ai juste dit : tu veux la moitié de mon sandwich ?",
+     "debut_s": 64.78,
+     "fin_s": 70.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "repeter",
+     "debut_s": 64.72,
+     "duree_s": 2.82,
+     "image": "J'aurais pu tout répéter"
+    },
+    {
+     "id": "dit",
+     "debut_s": 67.54,
+     "duree_s": 1.24,
+     "image": "J'ai juste dit"
+    },
+    {
+     "id": "moitie",
+     "debut_s": 68.79,
+     "duree_s": 1.82,
+     "image": "La moitié de mon sandwich"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Thon-banane",
+   "debut_s": 70.67,
+   "fin_s": 78.35,
+   "texte": "Il est à quoi ? Thon-banane. T'es vraiment bizarre. Et elle a ri. Pour de vrai.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Il est à quoi ?",
+     "debut_s": 70.67,
+     "fin_s": 71.98
+    },
+    {
+     "qui": "lina",
+     "texte": "Thon-banane.",
+     "debut_s": 72.12,
+     "fin_s": 73.43
+    },
+    {
+     "qui": "jade",
+     "texte": "T'es vraiment bizarre.",
+     "debut_s": 73.68,
+     "fin_s": 75.45
+    },
+    {
+     "qui": "lina",
+     "texte": "Et elle a ri. Pour de vrai.",
+     "debut_s": 75.6,
+     "fin_s": 77.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "quoi",
+     "debut_s": 70.61,
+     "duree_s": 1.45,
+     "image": "Il est à quoi ?"
+    },
+    {
+     "id": "thon",
+     "debut_s": 72.06,
+     "duree_s": 1.56,
+     "image": "Thon-banane"
+    },
+    {
+     "id": "bizarre",
+     "debut_s": 73.62,
+     "duree_s": 1.92,
+     "image": "T'es vraiment bizarre"
+    },
+    {
+     "id": "ri",
+     "debut_s": 75.54,
+     "duree_s": 2.74,
+     "image": "Elle a ri, pour de vrai"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Et toi",
+   "debut_s": 78.35,
+   "fin_s": 85.47,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°32. Et toi, tu voudrais essayer le masque de qui ?",
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°32. Et toi, tu voudrais essayer le masque de qui ?",
+     "debut_s": 78.35,
+     "fin_s": 85.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 78.29,
+     "duree_s": 1.98,
+     "image": "T'es de la ville"
+    },
+    {
+     "id": "demain",
+     "debut_s": 80.27,
+     "duree_s": 2.36,
+     "image": "Règle n°32"
+    },
+    {
+     "id": "question",
+     "debut_s": 82.63,
+     "duree_s": 3.85,
+     "image": "Le masque de qui ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu voudrais essayer le masque de qui ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°32."
+}

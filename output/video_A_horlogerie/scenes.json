@@ -1,0 +1,494 @@
+{
+ "titre": "Dans cette horlogerie, on n'achète pas l'heure… on VEND la sienne ⏰",
+ "duree_s": 83.84,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 230,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Dix euros",
+   "debut_s": 0,
+   "fin_s": 2.82,
+   "texte": "J'ai vendu mon dimanche. Dix euros.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "J'ai vendu mon dimanche. Dix euros.",
+     "debut_s": 0.11,
+     "fin_s": 2.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "ouvre",
+     "debut_s": 0,
+     "duree_s": 0.81,
+     "image": "l'horloger tire de sa poitrine une montre de lumière ; dix pièces roulent vers lui"
+    },
+    {
+     "id": "claque",
+     "debut_s": 0.81,
+     "duree_s": 1.95,
+     "image": "le bocal claque, l'étiquette : DIMANCHE 15 H"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le bocal",
+   "debut_s": 2.82,
+   "fin_s": 8.28,
+   "texte": "Le monsieur me l'a sorti de la poitrine, comme une montre. Ça brillait. Et il l'a rangé dans un bocal.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Le monsieur me l'a sorti de la poitrine, comme une montre. Ça brillait. Et il l'a rangé dans un bocal.",
+     "debut_s": 2.82,
+     "fin_s": 8.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "sort",
+     "debut_s": 2.76,
+     "duree_s": 2.63,
+     "image": "le geste entier : la montre sort du cœur au bout de sa chaîne"
+    },
+    {
+     "id": "brille",
+     "debut_s": 5.39,
+     "duree_s": 0.99,
+     "image": "ça brillait : l'or sur les deux visages"
+    },
+    {
+     "id": "range",
+     "debut_s": 6.38,
+     "duree_s": 1.84,
+     "image": "elle descend dans le bocal"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "L'horlogerie",
+   "debut_s": 8.28,
+   "fin_s": 17.67,
+   "texte": "Dans ma rue, y'a une horlogerie bizarre. Là-bas, t'achètes pas l'heure. Tu vends la tienne. Une heure d'ennui ? Dix euros. Et tu ne la vivras jamais.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Dans ma rue, y'a une horlogerie bizarre. Là-bas, t'achètes pas l'heure. Tu vends la tienne.",
+     "debut_s": 8.28,
+     "fin_s": 13.55
+    },
+    {
+     "qui": "horloger",
+     "texte": "Une heure d'ennui ? Dix euros. Et tu ne la vivras jamais.",
+     "debut_s": 13.66,
+     "fin_s": 17.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "rue",
+     "debut_s": 8.22,
+     "duree_s": 2.29,
+     "image": "« Dans ma rue » : l'enseigne"
+    },
+    {
+     "id": "mur",
+     "debut_s": 10.51,
+     "duree_s": 3.1,
+     "image": "le mur d'heures ; en bas, le garçon et l'horloger"
+    },
+    {
+     "id": "ennui",
+     "debut_s": 13.6,
+     "duree_s": 2.13,
+     "image": "« Une heure d'ennui ? Dix euros. »"
+    },
+    {
+     "id": "jamais",
+     "debut_s": 15.73,
+     "duree_s": 1.88,
+     "image": "« Et tu ne la vivras jamais. »"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Je vends tout",
+   "debut_s": 17.67,
+   "fin_s": 23.69,
+   "texte": "Alors j'ai tout vendu. La queue à la cantine. Les devoirs. Et surtout, les dimanches.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Alors j'ai tout vendu. La queue à la cantine. Les devoirs. Et surtout, les dimanches.",
+     "debut_s": 17.67,
+     "fin_s": 23.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "alors",
+     "debut_s": 17.61,
+     "duree_s": 1.75,
+     "image": "trois montres d'un coup"
+    },
+    {
+     "id": "cantine",
+     "debut_s": 19.36,
+     "duree_s": 1.3,
+     "image": "il cligne : la queue a disparu"
+    },
+    {
+     "id": "devoirs",
+     "debut_s": 20.66,
+     "duree_s": 1.14,
+     "image": "il cligne : 20/20"
+    },
+    {
+     "id": "dimanches",
+     "debut_s": 21.8,
+     "duree_s": 1.83,
+     "image": "douze dimanches, un par un, sur l'étagère"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Les petites voitures",
+   "debut_s": 23.69,
+   "fin_s": 29.4,
+   "texte": "Parce que le dimanche, je garde mon petit frère. Et lui, il veut jouer aux petites voitures. Pendant DEUX heures.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Parce que le dimanche, je garde mon petit frère. Et lui, il veut jouer aux petites voitures. Pendant DEUX heures.",
+     "debut_s": 23.69,
+     "fin_s": 29.34
+    }
+   ],
+   "plans": [
+    {
+     "id": "garde",
+     "debut_s": 23.63,
+     "duree_s": 2.25,
+     "image": "Tom tourne autour de lui, voiture en l'air"
+    },
+    {
+     "id": "veut",
+     "debut_s": 25.88,
+     "duree_s": 2.07,
+     "image": "la petite voiture monte le long du bras, jusqu'à la joue"
+    },
+    {
+     "id": "deux",
+     "debut_s": 27.95,
+     "duree_s": 1.4,
+     "image": "DEUX heures : elle roule au plafond du lit"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Déjà lundi",
+   "debut_s": 29.4,
+   "fin_s": 35.08,
+   "texte": "Là, je vendais, je clignais des yeux, et c'était lundi. En trois mois, j'avais ma console.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Là, je vendais, je clignais des yeux, et c'était lundi. En trois mois, j'avais ma console.",
+     "debut_s": 29.4,
+     "fin_s": 34.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "cligne",
+     "debut_s": 29.34,
+     "duree_s": 2.4,
+     "image": "il tend le bocal, il ferme les yeux"
+    },
+    {
+     "id": "lundi",
+     "debut_s": 31.74,
+     "duree_s": 1.03,
+     "image": "c'était lundi : même pose, même cadre"
+    },
+    {
+     "id": "console",
+     "debut_s": 32.77,
+     "duree_s": 2.25,
+     "image": "sa console ; Tom, tout seul, le regarde"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "L'étagère",
+   "debut_s": 35.08,
+   "fin_s": 43.57,
+   "texte": "Et puis un jour, je vois l'étagère. Vide. Quelqu'un achète mes heures ? Toutes. Toujours le même client. Il vient le lundi.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Et puis un jour, je vois l'étagère. Vide. Quelqu'un achète mes heures ?",
+     "debut_s": 35.08,
+     "fin_s": 39.67
+    },
+    {
+     "qui": "horloger",
+     "texte": "Toutes. Toujours le même client. Il vient le lundi.",
+     "debut_s": 39.82,
+     "fin_s": 43.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "etagere",
+     "debut_s": 35.02,
+     "duree_s": 2.36,
+     "image": "le même cadre : l'étagère est vide"
+    },
+    {
+     "id": "vide",
+     "debut_s": 37.38,
+     "duree_s": 2.38,
+     "image": "douze ronds dans la poussière"
+    },
+    {
+     "id": "toutes",
+     "debut_s": 39.76,
+     "duree_s": 3.75,
+     "image": "« Toujours le même client. Il vient le lundi. »"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Caché",
+   "debut_s": 43.57,
+   "fin_s": 47.59,
+   "texte": "Qui paierait pour mon ennui ? Le lundi, je me suis caché.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Qui paierait pour mon ennui ? Le lundi, je me suis caché.",
+     "debut_s": 43.57,
+     "fin_s": 47.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "qui",
+     "debut_s": 43.51,
+     "duree_s": 1.68,
+     "image": "qui paierait pour mon ennui ?"
+    },
+    {
+     "id": "cache",
+     "debut_s": 45.19,
+     "duree_s": 2.34,
+     "image": "derrière le balancier : son œil, au rythme"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Deux petites mains",
+   "debut_s": 47.59,
+   "fin_s": 56.64,
+   "texte": "La porte s'ouvre. Personne. Et là, deux petites mains, sur le comptoir. Bonjour. C'est combien, une heure avec mon frère ?",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "La porte s'ouvre. Personne. Et là, deux petites mains, sur le comptoir.",
+     "debut_s": 47.59,
+     "fin_s": 52.64
+    },
+    {
+     "qui": "tom",
+     "texte": "Bonjour. C'est combien, une heure avec mon frère ?",
+     "debut_s": 53.08,
+     "fin_s": 56.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "porte",
+     "debut_s": 47.53,
+     "duree_s": 2.21,
+     "image": "la porte s'ouvre à hauteur d'adulte : personne"
+    },
+    {
+     "id": "mains",
+     "debut_s": 49.74,
+     "duree_s": 3.28,
+     "image": "deux petites mains, une voiture verte, des centimes"
+    },
+    {
+     "id": "bonjour",
+     "debut_s": 53.02,
+     "duree_s": 2.02,
+     "image": "« C'est combien, une heure avec… »"
+    },
+    {
+     "id": "contre",
+     "debut_s": 55.04,
+     "duree_s": 1.54,
+     "image": "« … mon frère ? » : Elias derrière le balancier"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "La tirelire",
+   "debut_s": 56.64,
+   "fin_s": 61.7,
+   "texte": "Il avait cassé sa tirelire. Et sous son lit, y'avait douze bocaux. Vides.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Il avait cassé sa tirelire. Et sous son lit, y'avait douze bocaux. Vides.",
+     "debut_s": 56.64,
+     "fin_s": 61.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "tirelire",
+     "debut_s": 56.58,
+     "duree_s": 1.75,
+     "image": "il a cassé sa tirelire"
+    },
+    {
+     "id": "sousLit",
+     "debut_s": 58.33,
+     "duree_s": 1.26,
+     "image": "sous son lit : douze bocaux vides"
+    },
+    {
+     "id": "effet",
+     "debut_s": 59.59,
+     "duree_s": 3.09,
+     "image": "le frère de lumière : il joue, il rit, il pâlit ; Tom reste seul"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Ça se rend pas",
+   "debut_s": 61.7,
+   "fin_s": 70.94,
+   "texte": "J'ai tout ramené. La console, les billets, tout. Une heure, ça ne se rend pas. Mais il en reste une. Il la gardait pour son anniversaire.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "J'ai tout ramené. La console, les billets, tout.",
+     "debut_s": 61.7,
+     "fin_s": 65
+    },
+    {
+     "qui": "horloger",
+     "texte": "Une heure, ça ne se rend pas. Mais il en reste une. Il la gardait pour son anniversaire.",
+     "debut_s": 65.15,
+     "fin_s": 70.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "ramene",
+     "debut_s": 62.67,
+     "duree_s": 2.42,
+     "image": "la console, les billets, tout"
+    },
+    {
+     "id": "rend",
+     "debut_s": 65.09,
+     "duree_s": 3.31,
+     "image": "« Une heure, ça ne se rend pas. Mais il en reste une. »"
+    },
+    {
+     "id": "anniv",
+     "debut_s": 68.41,
+     "duree_s": 2.48,
+     "image": "« Il la gardait pour son anniversaire. »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Dimanche, quinze heures",
+   "debut_s": 70.94,
+   "fin_s": 79.57,
+   "texte": "On l'a ouverte ensemble. La pluie sur la vitre. Le tapis. Les petites voitures. On a joué deux heures. Et j'ai pas vu le temps passer.",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "On l'a ouverte ensemble. La pluie sur la vitre. Le tapis. Les petites voitures. On a joué deux heures. Et j'ai pas vu le temps passer.",
+     "debut_s": 70.94,
+     "fin_s": 79.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "ouverte",
+     "debut_s": 70.88,
+     "duree_s": 1.37,
+     "image": "on l'a ouverte ensemble : les deux Elias se rejoignent"
+    },
+    {
+     "id": "pluie",
+     "debut_s": 72.25,
+     "duree_s": 3.73,
+     "image": "la pluie sur la vitre, soudain belle ; puis le tapis, les petites voitures"
+    },
+    {
+     "id": "joue",
+     "debut_s": 75.99,
+     "duree_s": 1.33,
+     "image": "on a joué deux heures"
+    },
+    {
+     "id": "temps",
+     "debut_s": 77.32,
+     "duree_s": 2.19,
+     "image": "les aiguilles filent, la nuit tombe, personne ne regarde"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 79.57,
+   "fin_s": 82.81,
+   "texte": "Et toi, ton heure préférée, tu la donnerais à qui ?",
+   "repliques": [
+    {
+     "qui": "elias",
+     "texte": "Et toi, ton heure préférée, tu la donnerais à qui ?",
+     "debut_s": 79.57,
+     "fin_s": 82.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 79.51,
+     "duree_s": 4.3,
+     "image": "les deux frères ; la voiture verte roule jusqu'à nous"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ton heure préférée, tu la donnerais à qui ?"
+}

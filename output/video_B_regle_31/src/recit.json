@@ -1,0 +1,254 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "masque31",
+  "episode": "regle-masque",
+  "id": "regle-masque",
+  "titre": "DANS MA VILLE, IL EST INTERDIT D'ESSAYER LE MASQUE D'UN AUTRE… RÈGLE N°31",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit d'essayer le masque d'un autre… Règle n°31",
+    "bio": [
+      "J'ai mis le masque de la fille qui se moque de moi. Et j'ai entendu ce qu'elle pense.",
+      "Dans sa tête, y'avait un truc sur moi. Je m'y attendais pas."
+    ],
+    "question": "Et toi, tu voudrais essayer le masque de qui ?",
+    "rappel": "Règle n°32 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle31",
+      "#InThisTown",
+      "#Masque",
+      "#College",
+      "#Amitie"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai mis son masque. Et j'entends ce qu'elle pense.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai mis le masque d'une autre. J'ai mal à SON ventre."
+    },
+    {
+      "texte": "La fille la plus méchante du collège a peur. Je le sais. J'y étais."
+    },
+    {
+      "texte": "Je me suis vue avec ses yeux. J'ai arrêté de respirer."
+    },
+    {
+      "texte": "Chacun son masque. J'aurais dû écouter."
+    }
+  ],
+  "twist": "Règle n°31 : chacun son masque, celui des autres on ne l'essaie jamais. Lina (12 ans, narratrice) subit les moqueries de Jade, la reine du collège. Au vestiaire du gymnase, le masque de Jade dépasse du casier : juste pour faire la reine une minute, elle le met. D'abord, un mal de ventre qui ne s'arrête pas. Puis la voix de Jade, dedans : « Ils vont voir que je suis nulle. Fais une blague. Vite. » Tous ces rires méchants, c'était de la peur. Et devant le miroir, avec les yeux de Jade, elle se voit, elle : « Elle, elle rit pour de vrai. J'aimerais tellement être sa copine. » Jade est derrière elle, sans masque, pour la première fois. Lina pourrait tout répéter ; elle propose la moitié de son sandwich. Écho au hit des masques. Pas de punition, pas de violence.",
+  "cloture": "Et toi, tu voudrais essayer le masque de qui ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "masque",
+    "masques",
+    "Jade",
+    "reine",
+    "copine",
+    "sandwich",
+    "miroir",
+    "vrai"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "jamais",
+    "peur",
+    "nulle",
+    "Vite",
+    "ventre"
+  ],
+  "voix_persos": {
+    "lina": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "jade": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°31": "numéro-trente-et-un",
+    "n°32": "numéro-trente-deux"
+  },
+  "scenes": [
+    {
+      "titre": "Son masque",
+      "texte": "J'ai mis son masque. Et j'entends ce qu'elle pense.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "J'ai mis son masque. Et j'entends ce qu'elle pense.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°31",
+      "texte": "C'est la règle n°31, dans ma ville. Chacun son masque. Et celui des autres, tu l'essaies jamais.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "C'est la règle n°31, dans ma ville. Chacun son masque. Et celui des autres, tu l'essaies jamais.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Jade",
+      "texte": "Sauf que celui-là, c'est celui de Jade. La reine du collège. Elle se moque de tout le monde. De mon rire. De mon sandwich. De mes chaussures. Oh, elles sont drôles ! Elles existent pour les humains ?",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Sauf que celui-là, c'est celui de Jade. La reine du collège. Elle se moque de tout le monde. De mon rire. De mon sandwich. De mes chaussures.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "jade",
+          "texte": "Oh, elles sont drôles ! Elles existent pour les humains ?",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le casier",
+      "texte": "Alors au vestiaire, quand j'ai vu son masque qui dépassait du casier… Juste une minute. Juste pour faire la reine.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Alors au vestiaire, quand j'ai vu son masque qui dépassait du casier… Juste une minute. Juste pour faire la reine.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le ventre",
+      "texte": "Et d'un coup, j'ai mal au ventre. Comme avant un contrôle. Sauf que là, ça s'arrête pas.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et d'un coup, j'ai mal au ventre. Comme avant un contrôle. Sauf que là, ça s'arrête pas.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Dans sa tête",
+      "texte": "Et puis j'ai entendu sa voix. Dedans. Ils vont voir. Ils vont voir que je suis nulle. Fais une blague. Vite.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et puis j'ai entendu sa voix. Dedans.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "jade",
+          "texte": "Ils vont voir. Ils vont voir que je suis nulle. Fais une blague. Vite.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "C'était de la peur",
+      "texte": "Toutes ses moqueries… c'était de la peur. Toute la journée. Tous les jours.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Toutes ses moqueries… c'était de la peur. Toute la journée. Tous les jours.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le miroir",
+      "texte": "Et là, je passe devant le miroir. Et avec ses yeux à elle… je me vois. Moi. Elle, elle rit pour de vrai. J'aimerais tellement être sa copine.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et là, je passe devant le miroir. Et avec ses yeux à elle… je me vois. Moi.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "jade",
+          "texte": "Elle, elle rit pour de vrai. J'aimerais tellement être sa copine.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Sans masque",
+      "texte": "J'ai enlevé le masque. Elle était derrière moi. Je l'avais jamais vue sans.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "J'ai enlevé le masque. Elle était derrière moi. Je l'avais jamais vue sans.",
+          "pause_avant": 1.2
+        }
+      ]
+    },
+    {
+      "titre": "La moitié",
+      "texte": "J'aurais pu tout répéter. À tout le collège. J'ai juste dit : tu veux la moitié de mon sandwich ?",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "J'aurais pu tout répéter. À tout le collège. J'ai juste dit : tu veux la moitié de mon sandwich ?",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Thon-banane",
+      "texte": "Il est à quoi ? Thon-banane. T'es vraiment bizarre. Et elle a ri. Pour de vrai.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Il est à quoi ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "lina",
+          "texte": "Thon-banane.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "jade",
+          "texte": "T'es vraiment bizarre.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "lina",
+          "texte": "Et elle a ri. Pour de vrai.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°32. Et toi, tu voudrais essayer le masque de qui ?",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°32. Et toi, tu voudrais essayer le masque de qui ?",
+          "pause_avant": 0.8
+        }
+      ]
+    }
+  ]
+}
