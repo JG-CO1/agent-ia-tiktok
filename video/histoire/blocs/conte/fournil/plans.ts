@@ -69,9 +69,9 @@ export const PLANS_FOURNIL: PlanGen[] = [
   P("deux", "la cour : les deux fenêtres s'allument, face à face", 10, 10, (c) => { const k = pose(c, 1.2); return v(m3([0.2, 2.6, 15.6], [0, 3.0, 17.0], k), [0, 4.3, 0], 54, 0.5, 0.47, { flou: 0.0, bloom: 0.24 }); }),
   // 11. DEUX CROISSANTS
   P("court", "il court dans la rue, un sac de papier dans les bras", 11, 0, (c) => { const h = S(c); return v([h[0] + 1.8, 1.9, 14.8], [h[0] + 0.25, 2.0, 4.6], 45, 0.5, 0.54, { flou: 0.0 }); }),
-  P("sonne", "au pied de l'immeuble : il recule d'un pas, puis il sonne", 11, 5, (c) => { const k = lisse(c.p); return v(m3([1.6, 2.2, 12.0], [1.1, 2.1, 11.2], k), [0.05, 1.85, 0], 44, 0.5, 0.54, { flou: 0.05 }); }),
+  P("sonne", "au pied de l'immeuble : il recule d'un pas, puis il sonne", 11, 5, (c) => { const k = lisse(c.p); return v(m3([1.3, 2.2, 11.2], [0.8, 2.1, 10.4], k), [-0.12, 1.85, 0], 44, 0.5, 0.54, { flou: 0.05 }); }),
   // 12. T'EN AS MIS, DU TEMPS
-  P("dutemps", "la porte s'ouvre d'un coup : Romane avait déjà sa veste sur le dos", 12, 0, (c) => { const k = pose(c, 0.8); return v(m3([-1.0, 2.2, 12.2], [-0.8, 2.1, 11.2], k), [0.15, 1.8, 0], 44, 0.5, 0.54, { flou: 0.05 }); }),
+  P("dutemps", "la porte s'ouvre d'un coup : Romane avait déjà sa veste sur le dos", 12, 0, (c) => { const k = pose(c, 0.8); return v(m3([-0.9, 2.2, 11.6], [-0.7, 2.1, 10.6], k), [0.02, 1.8, 0], 44, 0.5, 0.54, { flou: 0.05 }); }),
   // 13. LES NÔTRES
   P("gout", "sur le banc, deux croissants pâles, sans lumière ; ils grimacent, ils rient", 13, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.1, 12.0], [-0.3, 2.0, 11.0], k), [0, 1.4, 0], 42, 0.5, 0.54, { flou: 0.06 }); }),
   P("remplis", "une petite lueur s'allume dans la mie", 13, 6, (c) => { const k = lisse(c.p); return v(m3([0.7, 2.0, 11.2], [0.2, 1.9, 9.8], k), [0, 1.35, 0.1], 41, 0.5, 0.54, { flou: 0.1, bloom: 0.22 }); }),

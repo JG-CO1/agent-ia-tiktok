@@ -73,7 +73,7 @@ const calcul = (d: Donnees) => {
     c, fc, fin: d.fin,
     /** 0 : la croûte craque à l'image 0, la fête sort */ craque: -0.16, chapeau: c("chapeau") + 0.34, gauche: c("chapeau") + 0.52, droite: c("chapeau") + 0.92,
     tous: c("souffle") + 0.02, souffle: t(d, 0, 8) - 0.28, eteint: t(d, 0, 8) + 0.02,
-    /** 1 */ rallume: c("bougies") + 0.1, cousins: t(d, 1, 3) - 0.14, fraise: t(d, 1, 8) - 0.18, entre: c("personne") - 0.1, serre: t(d, 1, 9) + 0.32, voit: t(d, 1, 10) + 0.42, repart: t(d, 1, 13) - 0.1, replie: fc("personne") - 0.44,
+    /** 1 */ rallume: c("bougies") + 0.1, cousins: t(d, 1, 3) - 0.14, fraise: t(d, 1, 8) - 0.18, entre: c("personne") - 0.1, serre: t(d, 1, 9) + 0.32, voit: t(d, 1, 10) + 0.3, repart: t(d, 1, 13) + 0.12, replie: fc("personne") - 0.44,
     /** 2 */ dame: c("garde") + 0.28, tour: t(d, 2, 14) - 0.1,
     /** 3 */ pose1: t(d, 3, 1) - 0.2, ouvre1: t(d, 3, 2) - 0.1, pose2: t(d, 3, 5) - 0.32, ouvre2: t(d, 3, 6) - 0.06, souffle3: t(d, 3, 9) - 0.12, touche: t(d, 3, 11) - 0.32,
     /** 5 */ prend: t(d, 5, 4) - 0.1, mord5: c("pique") - 0.5, pique: c("pique") - 0.26, neige: c("neige") - 0.26, copains: c("copains") - 0.26, seul5: t(d, 5, 18) - 0.42,
@@ -81,7 +81,7 @@ const calcul = (d: Donnees) => {
     /** 7 */ mord: t(d, 7, 1) - 0.12, attend: c("pasfete") + 0.05, oeil: t(d, 7, 5) - 0.05, vitre: t(d, 7, 8) - 0.16, rond: t(d, 7, 9) + 0.16, rondFin: Math.min(fc("fenetre") - 0.06, t(d, 7, 10) + 0.72),
     /** 9 : il lève la tête ; l'écharpe */ leve: c("garcon") + 0.12, rouge: c("garcon") + 0.3, moi: c("moi"), touche9: c("moi") + 0.3,
     /** 10 */ veste: c("demain") + 0.06, main: t(d, 10, 1) - 0.05, lache: t(d, 10, 4) + 0.1, nuits, finNuits: e1, allume: c("deux") + 0.34,
-    /** 11, 12 */ court: c("court") - 0.4, recule: c("sonne") + 0.02, sonne: t(d, 11, 7) + 0.12, ouvre: t(d, 12, 0) - 0.2,
+    /** 11, 12 */ court: c("court") - 0.4, recule: c("sonne") + 0.02, sonne: t(d, 11, 9) + 0.08, ouvre: t(d, 12, 0) - 0.2,
     /** 13 */ croque: t(d, 13, 2) - 0.35, rient: t(d, 13, 6) - 0.05, lueur: t(d, 13, 10) - 0.3, ecrit: c("ardoise") + 0.12, ecritFin: Math.min(d.fin - 0.35, c("ardoise") + 1.55), toi: t(d, 14, 1), finQ: f(d, 14, 9),
   };
 };
@@ -101,7 +101,7 @@ export function trajets(d: Donnees): Trajets {
   let q = memoT.get(d); if (q) return q as Trajets; const e = E(d);
   memoT.set(d, (q = {
     /** le premier soir, il passe devant */ rue: trajet([[-2.0, 5.9], [0.55, 5.7]], e.c("rue") - 0.25, 1.7, { arrivee: e.fc("rue") - 0.25, ryFin: 2.75 }),
-    /** l'inconnu arrive, serre, repart */ entre: trajet([[-2.6, 5.9], [-0.72, 5.16]], e.entre, 3.4, { arrivee: e.serre - 0.12, ryFin: PI / 2 }), sort: trajet([[-0.72, 5.16], [-1.5, 5.6], [-1.7, 3.2]], e.repart, 2.6, { ry0: PI / 2 }),
+    /** l'inconnu arrive, serre, repart */ entre: trajet([[-2.6, 5.9], [-0.86, 5.2]], e.entre, 3.4, { arrivee: e.serre - 0.12, ryFin: PI / 2 }), sort: trajet([[-0.86, 5.2], [-1.5, 5.6], [-1.7, 3.2]], e.repart, 2.9, { ry0: 0.3 }),
     /** tous les soirs, il court au comptoir */ vient: trajet([[-2.0, 5.2], [CLIENT[0] - 0.06, CLIENT[2] + 0.12]], e.c("soirs") - 0.2, 3.8, { arrivee: e.prend - 0.1, ryFin: 0.95 }),
     /** les deux croissants */ court: trajet([[-6.2, 5.4], [6.4, 5.2]], e.court, 5.0, { arrivee: e.fc("court") + 0.35 }),
   }));

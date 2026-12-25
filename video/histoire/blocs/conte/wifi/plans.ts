@@ -72,6 +72,6 @@ export const PLANS_WIFI: PlanGen[] = [
   P("s13p2", "« Mais il a un code. »", 12, 6, (c) => v(m3([-0.85, 2.15, 8.9], [-0.7, 2.12, 8.3], lisse(c.p)), [0.12, 1.55, 0.6], 55, 0.5, 0.5, { flou: 0.2 })),
   P("s13p3", "il nous regarde… et il s'assoit", 12, 10, (c) => v(m3([0.3, 1.85, 9.0], [0.12, 1.8, 8.4], lisse(c.p)), [0.12, 1.65, 0.7], 55, 0.5, 0.5, { flou: 0.15 })),
   // 14. ET CHEZ TOI ?
-  P("s14p1", "et toi, chez ta mamie, ça capte ? le parchemin remonte tout seul", 13, 0, (c) => { const e = E(N(c)), k = lisse((c.T - e.question) / 4.2); return v(m3([0.35, 2.1, 8.4], [-0.1, 2.15, 7.7], k), m3([0.0, 1.75, 0.2], [0.0, 1.85, 0.0], k), 50, 0.5, 0.5, { flou: 0.05 }); }),
+  P("s14p1", "et toi, chez ta mamie, ça capte ? le parchemin remonte tout seul", 13, 0, (c) => { const e = E(N(c)), k = lisse((c.T - e.question) / 4.2); return v(m3([0.35, 2.1, 8.4], [-0.1, 2.15, 7.7], k), m3([0.0, 1.5, 0.2], [0.0, 1.58, 0.0], k), 50, 0.5, 0.5, { flou: 0.05 }); }),
 ];
 void PRO;

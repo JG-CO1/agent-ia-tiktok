@@ -9,7 +9,7 @@ import { liste, type Bt } from "../atelier/dessin";
 import { personnage } from "../atelier/persos";
 import { creerMonde } from "../atelier/Scene";
 import type { EtatConte } from "../lib";
-import type { ActF } from "./acteurs";
+import { hier, type ActF } from "./acteurs";
 import { DEF } from "./def";
 import type { Donnees } from "./histoire";
 
@@ -62,7 +62,7 @@ const special = (a: ActF): boolean => !!a.or || a.soir !== undefined;
 /** Le monde de l'atelier, sans ces gens-là : ils sont dessinés à part. */
 const M = creerMonde({ ...DEF, acteurs: (d: Donnees, T: number) => (DEF.acteurs(d, T) as ActF[]).filter((a) => !special(a)) });
 const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = (p) => {
-  const d = p.data as Donnees, T = p.frame / 30, l = useMemo(() => (DEF.acteurs(d, T) as ActF[]).filter(special), [d, T]);
+  const d = p.data as Donnees, T = p.frame / 30, l = useMemo(() => [...(DEF.acteurs(d, T) as ActF[]).filter(special), ...hier(d, T)], [d, T]);
   return <><M.Monde {...p} />{l.length > 0 && <Gens l={l} T={T} />}</>;
 };
 export const FOURNIL = { Monde, ciel: M.ciel };

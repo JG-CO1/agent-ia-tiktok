@@ -118,12 +118,17 @@ export function axeDoigt(o: Doigt, u: number): V3 {
   return [mel(x, c[0], lisse(w)) + 0.05 * Math.sin(v * 6 - o.T * 8) * (1 - v), mel(y0, c[1], borne(monte)) + 0.16 * Math.sin(PI * borne(w)) * k, mel(z, c[2], w ** 2.2)];
 }
 export function doigt(o: Doigt): Grille {
-  const N = 100, A = Array.from({ length: N + 1 }, (_, i) => axeDoigt(o, i / N)), r0 = 0.15 * (o.k ?? 1), vec = (i: number): V3 => { const a = A[Math.max(0, i - 1)], b = A[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]; };
+  const N = 150, A = Array.from({ length: N + 1 }, (_, i) => axeDoigt(o, i / N)), r0 = 0.15 * (o.k ?? 1), vec = (i: number): V3 => { const a = A[Math.max(0, i - 1)], b = A[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]; };
   const fin = surSol(o.sol, o.a).d, long = A.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1], p[2] - A[i - 1][2]) : 0), 0), bout = Math.min(0.3, 0.34 / Math.max(0.4, long));
-  return { nu: N, nv: 16, f: (u, v) => {
+  return { nu: N, nv: 28, f: (u, v) => {
     const i = Math.min(N, Math.round(u * N)), p = A[i], t = vec(i), hx = -t[2] - 0.4 * fin[1], hz = t[0] + 0.4 * fin[0], hl = Math.hypot(hx, hz) || 1, n: V3 = [hx / hl, 0, hz / hl], b: V3 = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]];
-    const q = borne((1 - u) / bout), r = r0 * Math.sqrt(1 - (1 - q) ** 2) * (1 + 0.1 * Math.sin(u * 46 - o.T * 13) + 0.28 * Math.exp(-(((1 - u) / bout - 1) ** 2) * 1.4)) * (0.75 + 0.6 * (1 - u) ** 6 * 1.6), an = v * 2 * PI, cs = Math.cos(an) * r * 1.12, sn = Math.sin(an) * r;
-    return { p: [p[0] + n[0] * cs - b[0] * sn, p[1] + n[1] * cs - b[1] * sn, p[2] + n[2] * cs - b[2] * sn], l: [u * long * 1.6, v * 2, 0], s: 0.5 + 0.28 * Math.sin(an) + 0.1 * u, e: borne(0.95 * lisse((u - 0.965) / 0.03) + 0.35 * lisse((Math.sin(u * 30 - o.T * 9) - 0.72) / 0.3) * lisse(Math.sin(an) * 1.4)) };
+    // au sol : une langue de mer, large et plate, bordée d'écume ; dressée : elle s'affine, striée de mousse, sous une crête blanche
+    const plat = o.h <= 0.001 ? 1 : 1 - lisse((u - 0.5) / 0.16), q = borne((1 - u) / bout), an = v * 2 * PI, L0 = u * long;
+    const onde = 0.16 * Math.sin(L0 * 4.6 - o.T * 7) + 0.1 * Math.sin(L0 * 11.3 + o.T * 4 + 2 * Math.cos(an)), bord = Math.abs(Math.cos(an)) ** 3;
+    const r = r0 * Math.sqrt(1 - (1 - q) ** 2) * (1 + onde + 0.34 * Math.exp(-(((1 - u) / bout - 1) ** 2) * 1.4)) * mel(0.72 + 0.5 * (1 - borne((u - 0.6) / 0.4)), 1, plat) * (0.85 + 0.7 * (1 - u) ** 6);
+    const cs = Math.cos(an) * r * mel(1.1, 2.35 + 0.5 * Math.sin(L0 * 3.1 + 1.3 * Math.sign(Math.cos(an)) - o.T * 5), plat), sn = Math.sin(an) * r * mel(1, 0.86, plat);
+    const dentelle = plat * bord * (0.72 + 0.4 * Math.sin(L0 * 15 - o.T * 6 + 3 * Math.cos(an))), stries = (1 - plat) * 0.85 * lisse((Math.sin(an * 4 + 2.2 * Math.sin(L0 * 3.4 - o.T * 6)) - 0.35) / 0.5), rides = plat * 0.5 * lisse((Math.sin(L0 * 7 - o.T * 9 + 2 * Math.cos(an)) - 0.62) / 0.3) * borne(Math.sin(an) * 1.6);
+    return { p: [p[0] + n[0] * cs - b[0] * sn, p[1] + n[1] * cs - b[1] * sn, p[2] + n[2] * cs - b[2] * sn], l: [u * long * 1.6, v * 2, 0], s: borne(mel(0.2 + 0.5 * u, 0.34, plat) + 0.26 * Math.sin(an)), e: borne(Math.max(lisse((u - (1 - 0.55 * bout)) / (0.3 * bout)), dentelle, stries, rides)) };
   } };
 }
 /** Longueur [0..1] déjà mouillée du chemin, en traces sombres sur le sable. */

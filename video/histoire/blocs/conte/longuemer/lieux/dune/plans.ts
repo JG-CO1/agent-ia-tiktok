@@ -64,7 +64,7 @@ export const PLANS: PlanLong[] = [
   pl("PLA-1", "Au-dessus de la porte, une planche jaune", va([3.9, 17.6, 56.6], [2.4, 18.6, 58.0], [cx + 1.05, cy + 1.3, Z_CAB_AV], [cx + 1.0, cy + 2.35, Z_CAB_AV], 38, 34, 0.5, 0.5)),
   pl("PLA-2", "Avec un œil peint dessus : on s'approche de l'œil", va([-0.4, 19.0, 58.7], [0.5, 19.35, 59.6], [cx + 1.1, cy + 2.52, Z_CAB_AV - 0.2], [cx + 1.25, cy + 2.55, Z_CAB_AV - 0.2], 28, 25, 0.5, 0.5)),
   pl("OEI-1", "Un œil plus gros que l'autre : la barque jaune de ses cinq ans, l'avant et ses deux yeux", va([-21.9, 2.35, 15.9], [-21.2, 2.05, 14.6], [-20.5, 1.4, 8.7], [-20.5, 1.42, 8.7], 34, 33, 0.5, 0.52)),
-  pl("FEN-1", "À la fenêtre, une lampe : une main la tient, on ne voit qu'elle", va([3.3, 18.5, 57.0], [2.7, 18.7, 57.6], [cx - 0.7, cy + 1.85, 62.4], [cx - 0.75, cy + 1.9, 62.4], 30, 28, 0.5, 0.52)),
+  pl("FEN-1", "À la fenêtre, une lampe : une main la tient, on ne voit qu'elle", va([1.5, 18.5, 57.0], [1.0, 18.7, 57.7], [cx - 0.7, cy + 1.85, 62.4], [cx - 0.75, cy + 1.9, 62.4], 30, 28, 0.3, 0.52)),
   pl("HOM-1", "Et un homme qui la tient : il est assis derrière sa fenêtre, il regarde en bas", va([-0.9, 18.7, 56.7], [-0.65, 18.85, 57.8], [cx - 0.6, cy + 1.8, 62.6], [cx - 0.72, cy + 1.9, 62.6], 34, 31, 0.5, 0.52)),
   // ================================================================= Trois coups, dans l'autre sens
   pl("LEV-1", "J'ai levé ma lampe de poche : à bout de bras, vers la dune", va([-2.4, 3.1, 29.9], [-1.9, 3.0, 29.4], G(1.5), G(1.55), 42, 41, 0.54, 0.56)),
@@ -72,7 +72,7 @@ export const PLANS: PlanLong[] = [
   pl("LEV-3", "Un coup. Deux coups. Trois coups : de dos, vers la petite lumière tout en haut", va([-1.5, 5.2, 18.3], [-1.15, 5.1, 18.8], G(1.35), G(1.4), 52, 51, 0.6, 0.71, NET)),
   pl("ATT-1", "Je t'attends : son visage dans la lumière de sa lampe", va([-0.95, 4.2, 27.1], [-0.8, 4.2, 26.8], G(1.72), G(1.74), 30, 29, 0.5, 0.5, PRES)),
   pl("HAU-1", "Là-haut, l'homme a plus bougé : par-dessus son épaule, la fenêtre, la mer arrêtée et la petite lampe jaune, en bas", va([cx - 0.2, 19.95, 65.38], [cx - 0.26, 19.9, 65.2], [cx - 0.62, cy + 1.85, 62.4], [cx - 0.6, cy + 1.85, 62.4], 56, 53, 0.5, 0.5, NET)),
-  pl("SOR-1", "Et puis il est sorti : il se baisse sous la porte", va([5.4, 17.6, 57.2], [4.7, 17.4, 57.6], [1.3, cy + 0.95, 61.6], [1.35, cy + 0.6, 61.0], 42, 40, 0.5, 0.52)),
+  pl("SOR-1", "Et puis il est sorti : il se baisse sous la porte", va([5.4, 17.6, 57.2], [4.7, 17.4, 57.6], [1.3, cy + 0.95, 61.6], [1.35, cy + 0.15, 60.9], 43, 43, 0.5, 0.52)),
   pl("SOR-2", "Plus vieux. La barbe toute blanche : on remonte jusqu'à son visage", va([-0.9, 16.9, 54.6], [-0.2, 17.3, 55.9], [P_DEHORS[0], P_DEHORS[1] + 1.5, P_DEHORS[2]], [P_DEHORS[0], P_DEHORS[1] + 1.95, P_DEHORS[2]], 38, 31, 0.5, 0.52)),
   pl("PAP-1", "Papa", va([0.55, 4.0, 27.5], [0.45, 4.0, 27.2], G(1.6), G(1.62), 34, 33, 0.5, 0.5, PRES)),
   // ================================================================= La course, le bond

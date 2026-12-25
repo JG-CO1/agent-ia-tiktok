@@ -26,3 +26,4 @@ Régie contradictoire au chapitre 1 (promenade 140 à 231, place 123 à 195) : r
 - Rochers, à regarder d'abord dans le rendu : 196,6-198,2 s, 209-210,3 s, 215-216,5 s, 433,5 s, 451,4 s (planche à un seul œil et halo de la lanterne, vus au croquis seulement), 455,3-461,2 s (demi-tour de maman), 467,7-468,8 s, 478-480 s.
 - Vus en vraie lumière le 25 décembre au soir, bons : toute la liste du ponton (sauf TEM-4 et TEM-9) et des rochers jusqu'à 228 s, et 451,4 s.
 - Rendu d'avance : chapitres 0 à 3 (0 à 235 s), lieux finis. Le reste (4, 5, 6) après la flaque et la dune, avec un autre dossier `TMP_RENDU`.
+- Flaque (chapitre 4) : relue en vraie lumière le 25 décembre au soir, petite vague refaite en langue de mer (`objets.ts`, `doigt`) ; chapitre 4 prêt à rendre.

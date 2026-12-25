@@ -1,7 +1,7 @@
 /** « Au pain d'hier » (fournil-souvenirs) — les gens : Anis (qui raconte), la boulangère, Romane, et les gens DORÉS des souvenirs. Chaque geste part d'un mot. PUR. */
 import { acteur, F, paume, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { G, debout, mixM, type Pose } from "../fleurs/poses";
-import { assisSur, flechit, mixP, plante, regarde, respire, saisir, suit } from "../physique/mouvement";
+import { assisSur, flechit, jambeVers, mixP, plante, regarde, respire, saisir, squelette, suit } from "../physique/mouvement";
 import { ARDOISE, BANC_BAS, BANC_COUR, BANC_RUE, BAS, CLIENT, COMPTOIR, E, EA, EB, ER, FACADE, H, H_BANC, IMM_R, MINI, P0, PATRONNE, PI, POIGNEE, ROM, alea, borne, deplie, dit, fen, k01, lisse, mel, pt, soirDe, t, tr, trajets, type Donnees, type M4, type V3 } from "./histoire";
 import { CASIER, FEN_R, SONNETTE } from "./lieux";
 import { B, S, Y, ballonFoot, bouillotte, chapeauPointu, doudoune, echarpe, farine, glace, mc, pain, petit, sacPapier, tarte, tresse, velo, veste } from "./objets";
@@ -48,11 +48,16 @@ const saute = (T: number, g: number, f = 5.4, h = 0.16): number => h * Math.abs(
 /** Les deux mains tiennent un pain devant la poitrine (repère du corps, en u) ; renvoie la pose. */
 const tient = (p: V3, ry: number, pose: Pose, y: number, z: number, e = 0.24, k = 1, ech = EA): Pose => saisir(p, ry, ech, pose, { g: W(p, ry, [e, y, z]), d: W(p, ry, [-e, y, z]) }, k);
 const oreille = "joues" as const;
+/** UN pas, de `a` à `b` : le pied gauche part, se pose, puis le droit ; le corps suit entre les deux (rien ne glisse). `u` = 0..1. */
+function enjambe(a: V3, b: V3, ry: number, ech: number, pose: Pose, u: number): { p: V3; pose: Pose } {
+  const p = m3(a, b, lisse(borne((u - 0.1) / 0.8))), pied = (c: 1 | -1, k: number): V3 => { const q = m3(a, b, lisse(k)); return [q[0] + Math.cos(ry) * 0.23 * ech * c, q[1] + 0.13 * Math.sin(PI * k), q[2] - Math.sin(ry) * 0.23 * ech * c]; }, po: Pose = { ...pose, y: (pose.y ?? 0) - 0.05 * Math.sin(PI * u) }, sq = squelette(p, ry, po, ech);
+  return { p, pose: { ...po, jg: jambeVers(sq, "g", pied(1, borne(u / 0.52))), jd: jambeVers(sq, "d", pied(-1, borne((u - 0.48) / 0.52))), pg: 0, pd: 0 } };
+}
 
 // ------------------------------------------------------------------ Places de la fête (P0 = Anis)
 export const COUSINS: Array<{ i: number; p: V3; e: number }> = [{ i: 0, p: [-1.62, 0, 6.05], e: 0.74 }, { i: 1, p: [1.66, 0, 6.1], e: 0.78 }, { i: 3, p: [-1.28, 0, 3.75], e: 0.98 }, { i: 2, p: [1.3, 0, 3.7], e: 1.02 }];
 export const PRES: Array<{ i: number; p: V3; e: number }> = [{ i: 7, p: [-0.88, 0, 4.72], e: 0.8 }, { i: 6, p: [0.9, 0, 4.7], e: 0.84 }];
-const MAMIE: V3 = [1.42, 0, 5.35];
+const MAMIE: V3 = [1.55, 0, 5.38];
 /** Le croissant de la fête : entre ses mains, à hauteur de poitrine ; à l'image 0, il vient de le croquer. */
 export const croissantFete = (d: Donnees, T: number): { y: number; z: number; k: number } => { const u = k01(T, 0.0, 0.34); void d; return { y: mel(1.42, 1.24, u), z: mel(0.56, 0.62, u), k: mel(0.42, 1, k01(T, -0.05, 0.4)) }; };
 
@@ -74,7 +79,7 @@ function fete(d: Donnees, T: number, pl: string): ActF[] {
     pose = deb(p, 0, EA, T, 0, { roulis: -0.1 * k, tete: [mel(0.12, -0.35 * (1 - seul), k01(T, e.voit, e.voit + 0.3)), 0.12 * seul, -0.16 * k], bg: mixM(debout(T).bg, [-0.1, 0.3, -0.3], k), bd: mixM(debout(T).bd, [-0.1, 0.06, -0.3], k) }); const m = k01(T, e.repart, e.repart + 0.35); if (m > 0) { pose = tient(p, 0, pose, 1.0, 0.62, 0.28, m); plus = (L) => { if (m > 0.3) pain(L, tr(null, [0, mel(0.5, 0.8, m), 5.68], [0.12, 0, 0]), "croissant", 0.62 * m, 0.7 * (1 - 0.8 * k01(T, e.replie + 0.3, e.replie + 0.5)), "#FFD36A"); }; }
     face = k > 0.5 ? F("grand", "inquiet", "pince", [-0.6, 0]) : seul > 0.5 ? F("normal", "triste", "triste", [0, 0.3]) : F("grand", "inquiet", "ferme", [-0.4, 0]);
   }
-  R.push(anis(p, ry, pose, face, { chap, plus }, { ouv: ouv as 0 | 1 | 2, etat: { touche: ["oncle", "table", "pres0", "pres1"], saisit: ["~x"] } }));
+  R.push(anis(p, ry, pose, face, { chap, plus }, { ouv: ouv as 0 | 1 | 2, etat: { touche: ["oncle", "mamie", "table", "pres0", "pres1"], saisit: ["~x"] } }));
   // --- la famille dorée
   const tour = pl === "souffle" ? 1 : 0, tete: V3 = [0, 1.9, 5];
   COUSINS.forEach((q, n) => {
@@ -86,11 +91,11 @@ function fete(d: Donnees, T: number, pl: string): ActF[] {
     R.push(...dore(q.i, `cousin${n}`, P, ry, q.e, tour ? plante(P, ry, q.e, po) : po, sou ? F("plisse", "haut", "o") : F("joie", "haut", "rire"), D(n + 1), "#FFC44A", { ouv: sou ? 1 : 1 }));
   });
   if (pl === "bougies") PRES.forEach((q, n) => { const k = deplie(T, e.cousins, 1e9, n * 2), s = n ? -1 : 1, ry = 0.35 * s; let po = deb(q.p, ry, q.e, T, n, { roulis: 0.05 * Math.sin(T * 6), tete: [0.5 * s, 0, 0.1 * s] }); po = saisir(q.p, ry, q.e, po, n ? { d: [0.42, 1.62, 4.86] } : { g: [-0.42, 1.62, 4.86] }, 1); R.push(...dore(q.i, `pres${n}`, q.p, ry, q.e, po, F("joie", "haut", "rire"), k, "#FFC44A", { ouv: 1 })); });
-  if (pl === "tarte") { const ry = vers(MAMIE, P0) + 0.45, po = tient(MAMIE, ry, deb(MAMIE, ry, 0.94, T, 2, { torse: 0.1, tete: [0.3, 0.05, 0] }), 1.22, 0.86, 0.4, 1, 0.94), m = deplie(T, e.c("tarte") - 0.12); R.push(...dore(4, "mamie", MAMIE, ry, 0.94, po, F("joie", "doux", "sourire"), Math.max(0.4, m), "#FFC44A", { plus: (L) => tarte(L, tr(null, W(MAMIE, ry, [0, 1.26, 0.92]), [0.2, ry, 0]), T > e.fraise) })); }
+  if (pl === "tarte") { const ry = vers(MAMIE, P0) + 0.45, po = tient(MAMIE, ry, deb(MAMIE, ry, 0.94, T, 2, { torse: 0.1, tete: [0.3, 0.05, 0] }), 1.22, 0.86, 0.4, 1, 0.94), m = deplie(T, e.c("tarte") - 0.12); R.push(...dore(4, "mamie", MAMIE, ry, 0.94, po, F("joie", "doux", "sourire"), Math.max(0.4, m), "#FFC44A", { etat: { touche: ["anis", "cousin1"] }, plus: (L) => tarte(L, tr(null, W(MAMIE, ry, [0, 1.26, 0.92]), [0.2, ry, 0]), T > e.fraise) })); }
   if (pl === "personne") {
-    const j = trajets(d), en = T < e.repart, m = suit(en ? j.entre : j.sort, T, 1.06), k = fen(T, e.serre - 0.22, e.serre + 0.12, e.voit, e.voit + 0.26), v = k01(T, e.voit + 0.02, e.voit + 0.3) * (1 - k01(T, e.repart - 0.02, e.repart + 0.2)); let po = m.pose;
+    const j = trajets(d), en = T < e.repart, m0 = suit(en ? j.entre : j.sort, T, 1.06), pivot = en ? k01(T, e.repart - 0.36, e.repart) : 0, m = pivot > 0 ? { p: m0.p, ry: mel(PI / 2, 0.3, pivot), pose: plante(m0.p, mel(PI / 2, 0.3, pivot), 1.06, m0.pose) } : m0, k = fen(T, e.serre - 0.22, e.serre + 0.12, e.voit, e.voit + 0.26), v = k01(T, e.voit + 0.02, e.voit + 0.3) * (1 - k01(T, e.repart - 0.36, e.repart - 0.06)); let po = m.pose;
     if (en) { po = saisir(m.p, m.ry, 1.06, { ...po, torse: (po.torse ?? 0) + 0.16 * k, tete: [0, 0.3 * k + 0.24 * v, 0.2 * k + 0.12 * Math.sin((T - e.voit) * 9) * v * 0.5] }, { g: [0.1, 1.5, 4.72], d: [0.12, 1.32, 5.36] }, k); po = saisir(m.p, m.ry, 1.06, po, { g: [-0.44, 1.52, 4.86], d: [-0.42, 1.5, 5.3] }, v); }
-    R.push(...dore(5, "oncle", m.p, m.ry, 1.06, po, v > 0.4 ? F("grand", "haut", "o") : k > 0.4 ? F("joie", "haut", "sourire") : F("joie", "haut", "rire"), D(0), "#FFC44A", { ouv: 1, etat: { touche: ["anis"], fond: true } }));
+    R.push(...dore(5, "oncle", m.p, m.ry, 1.06, po, v > 0.4 ? F("grand", "haut", "o") : k > 0.4 ? F("joie", "haut", "sourire") : F("joie", "haut", "rire"), D(0), "#FFC44A", { ouv: 1, etat: { touche: ["anis", "cousin0", "cousin2"], fond: true } }));
   }
   return R;
 }
@@ -109,8 +114,8 @@ function bandes(d: Donnees, T: number, pl: string): ActF[] {
   if (pl === "copains") {
     const ton = "#FFA05A", D = (i: number) => deplie(T, e.copains, e.seul5, i), k = k01(T, t(d, 5, 16), t(d, 5, 16) + 0.4), s = k01(T, e.seul5 - 0.1, e.seul5 + 0.35), h0: V3 = [-1.28, 0, 5.0]; let a = assisSur(T, 0.5, EA, 0);
     a = { ...a, torse: mel(0.0, 0.14, s), tete: [mel(0.75, 0.1, s), mel(-0.06 + 0.04 * Math.sin(T * 12) * (1 - k), 0.3, s), 0], bg: mixM([-1.45, 0.75, -0.25], [-0.6, 0.1, -0.7], Math.max(k * 0.8, s)), bd: [-0.7, 0.06, -0.7] };
-    R.push(anis(h0, 0.12, a, s > 0.5 ? F("bas", "triste", "triste") : k > 0.5 ? F("normal", "inquiet", "doux", [0.6, 0]) : F("joie", "haut", "rire"), {}, { ouv: k > 0.5 ? 0 : 1, posture: "assis", etat: { touche: ["muret"], saisit: ["muret"] } }));
-    ([[3, 0.1, 0.8], [1, 0.95, 0.82], [0, 1.72, 0.78]] as Array<[number, number, number]>).forEach(([i, x, ec], n) => { const q: V3 = [x, 0, 5.0], b = Math.sin(T * 5.2) * 0.09; let po = assisSur(T, 0.5, ec, n); po = { ...po, roulis: b, tete: [[0.55, 0.45, -0.75][n], -0.06 + 0.05 * Math.sin(T * 11 + n), 0], bg: n < 2 ? [-1.5, 0.95, -0.35] : [-1.5, -0.25, -1.75], bd: n > 0 ? [-1.5, 0.95, -0.35] : [-1.5, -0.25, -1.75] }; R.push(...dore(i, `ami${n}`, q, 0, ec, po, rit, D(n + 1), ton, { ouv: ((Math.floor(T * 7) + n) % 2) + 1, posture: "assis", plus: (L, sq) => { if (n !== 1) glace(L, tr(paume(sq as never, n ? "g" : "d", [0, -0.02, 0.1]), [0, 0, 0], [1.5, 0, 0]), n ? "#FF9AB0" : "#FFF0B0"); } })); });
+    R.push(anis(h0, 0.12, a, s > 0.5 ? F("bas", "triste", "triste") : k > 0.5 ? F("normal", "inquiet", "doux", [0.6, 0]) : F("joie", "haut", "rire"), {}, { ouv: k > 0.5 ? 0 : 1, posture: "assis", etat: { touche: ["muret", "ami0", "ami1"], saisit: ["muret"] } }));
+    ([[3, 0.2, 0.8], [1, 1.06, 0.82], [0, 1.88, 0.78]] as Array<[number, number, number]>).forEach(([i, x, ec], n) => { const q: V3 = [x, 0, 5.0], b = Math.sin(T * 5.2) * 0.09; let po = assisSur(T, 0.5, ec, n); po = { ...po, roulis: b, tete: [[0.55, 0.45, -0.75][n], -0.06 + 0.05 * Math.sin(T * 11 + n), 0], bg: n < 2 ? [-1.5, 0.95, -0.35] : [-1.5, -0.25, -1.75], bd: n > 0 ? [-1.5, 0.95, -0.35] : [-1.5, -0.25, -1.75] }; R.push(...dore(i, `ami${n}`, q, 0, ec, po, rit, D(n + 1), ton, { ouv: ((Math.floor(T * 7) + n) % 2) + 1, posture: "assis", etat: { touche: ["anis", "ami0", "ami1", "ami2", "muret"], saisit: ["muret"] }, plus: (L, sq) => { if (n !== 1) glace(L, tr(paume(sq as never, n ? "g" : "d", [0, -0.02, 0.1]), [0, 0, 0], [1.5, 0, 0]), n ? "#FF9AB0" : "#FFF0B0"); } })); });
   }
   return R;
 }
@@ -137,10 +142,10 @@ function comptoir(d: Donnees, T: number, pl: string): ActF[] {
     po = dit(d, T, 3, 0, 11); const n = pl === "velo" ? 0 : 1, q = painsPoses(d, T)[n], pose1 = fen(T, q.t0 - 0.3, q.t0, q.t0 + 0.4, q.t0 + 0.72);
     pp = { ...pp, torse: 0.1, tete: [mel(0.18, -0.1, pose1), mel(0.02, 0.2, pose1), 0] };
     if (pl !== "chaud") { const m: V3 = [q.p[0] + 0.2, q.p[1] + 0.2, q.p[2] + 0.02]; pp = saisir(Q, RY_P, EB, pp, { d: m }, pose1); pp = saisir(Q, RY_P, EB, pp, { g: [0.78, COMPTOIR.h + 0.08, -0.42] }, 1); if (pl === "finale") { const k = k01(T, e.ouvre2 + 0.1, e.ouvre2 + 0.45); pp = { ...pp, bd: mixM(pp.bd, [-2.5, 0.3, -0.5], k * (1 - pose1)) }; } pf = F("normal", pl === "finale" ? "haut" : "doux", "doux", [-0.3, 0]); if (T < q.t0 + 0.34) pplus = (L) => pain(L, tr(null, q.p, [0, 0.4, 0]), n ? "couronne" : "boule", 0.66); }
-    else { const s = fen(T, e.souffle3 - 0.05, e.souffle3 + 0.2, e.souffle3 + 0.62, e.souffle3 + 0.86), m: V3 = [0.42, 1.92, 0.86]; pp = saisir(Q, RY_P, EB, { ...pp, torse: 0.13, tete: [0.1, 0.16, 0] }, { g: [0.62, 1.86, 1.06], d: [0.3, 1.86, 0.72] }, 1); pf = s > 0.4 ? F("plisse", "haut", "o") : F("normal", "haut", "doux", [-0.4, 0]); if (s > 0.4) po = 1; pplus = (L) => pain(L, tr(null, m, [0, -0.6, 0]), "tresse", 0.86); }
+    else { const s = fen(T, e.souffle3 - 0.05, e.souffle3 + 0.2, e.souffle3 + 0.62, e.souffle3 + 0.86), m: V3 = [0.3, 1.72, 0.86]; pp = saisir(Q, RY_P, EB, { ...pp, torse: 0.13, tete: [0.1, 0.16, 0] }, { g: [0.52, 1.7, 1.06], d: [0.22, 1.7, 0.7] }, 1); pf = s > 0.4 ? F("plisse", "haut", "o") : F("normal", "haut", "doux", [-0.4, 0]); if (s > 0.4) po = 1; pplus = (L) => pain(L, tr(null, m, [0, -0.6, 0]), "tresse", 0.86); }
     // Anis : bouche bée ; il tend la main, trop chaud, il la retire et souffle dessus
-    const v: V3 = pl === "velo" ? [0.15, 1.9, 0.5] : [0.3, 1.9, 0.5]; ap = { ...ap, torse: 0.08, tete: regarde(C, RY_C, EA, v, 0.7) }; ap = saisir(C, RY_C, EA, ap, { g: [-0.56, COMPTOIR.h + 0.07, -0.2] }, 0.9);
-    if (pl === "chaud") { const k = fen(T, e.touche - 0.3, e.touche, e.touche + 0.12, e.touche + 0.4), z = k01(T, e.touche + 0.2, e.touche + 0.46); ap = saisir(C, RY_C, EA, ap, { d: [0.02, 1.86, 0.86] }, k); ap = saisir(C, RY_C, EA, ap, { d: W(C, RY_C, [-0.16, 1.62, 0.62]) }, z); af = z > 0.5 ? F("plisse", "inquiet", "o") : F("grand", "haut", "o"); } else af = F("grand", "haut", "o", [0.2, 0]);
+    const v: V3 = pl === "velo" ? [0.15, 1.9, 0.5] : [0.2, 1.8, 0.6]; ap = { ...ap, torse: 0.08, tete: regarde(C, RY_C, EA, v, 0.7) }; ap = saisir(C, RY_C, EA, ap, { g: [-0.56, COMPTOIR.h + 0.07, -0.2] }, 0.9);
+    if (pl === "chaud") { const k = fen(T, e.touche - 0.3, e.touche, e.touche + 0.12, e.touche + 0.4), z = k01(T, e.touche + 0.2, e.touche + 0.46); ap = saisir(C, RY_C, EA, ap, { d: [-0.36, 1.72, 0.82] }, k); ap = { ...ap, torse: 0.08 + 0.16 * k }; ap = saisir(C, RY_C, EA, ap, { d: W(C, RY_C, [-0.16, 1.62, 0.62]) }, z); af = z > 0.5 ? F("plisse", "inquiet", "o") : F("grand", "haut", "o"); } else af = F("grand", "haut", "o", [0.2, 0]);
   }
   if (pl === "soirs") {
     const m = suit(trajets(d).vient, T, EA), k = k01(T, e.prend - 0.3, e.prend), r = k01(T, e.prend + 0.06, e.prend + 0.4), mo = k01(T, e.mord5 - 0.02, e.mord5 + 0.26); ap0 = m.p; ary = m.ry; ap = m.pose; const donne: V3 = [-0.06, 1.62, 0.66], ch = W(m.p, m.ry, [0, mel(1.2, 1.46, mo), 0.62]), P = T < e.prend ? donne : m3(donne, ch, r);
@@ -149,14 +154,14 @@ function comptoir(d: Donnees, T: number, pl: string): ActF[] {
   }
   if (pl === "tendu" || pl === "moche" || pl === "pourtoi") {
     const b = fen(T, e.baisse, e.baisse + 0.4, e.remonte - 0.05, e.tend), pa = petitPain(d, T); po = dit(d, T, 6, 15, 19); ap = saisir(C, RY_C, EA, { ...ap, torse: 0.07, tete: regarde(C, RY_C, EA, pl === "pourtoi" ? [1.4, 2.5, 0.1] : [0.2, 1.3, 0.5], 0.8) }, { g: [-0.56, COMPTOIR.h + 0.07, -0.2] }, 0.9); af = pl === "tendu" ? F("grand", b > 0.4 ? "haut" : "inquiet", "ferme", [0.3, 0]) : F("grand", "inquiet", "ferme", [0.3, 0.1]);
-    pp = flechit(Q, RY_P, EB, { ...pp, torse: 0.1 + 0.42 * b, tete: [0.12, 0.05 + 0.3 * b, 0] }, 0.34 * b); pp = saisir(Q, RY_P, EB, pp, { g: [0.78, COMPTOIR.h + 0.08, -0.42] }, 1 - b); if (pl === "tendu") { const m = pa.main ? pa.p : [0.62, COMPTOIR.h + 0.5, 0.7] as V3; pp = saisir(Q, RY_P, EB, pp, { d: [m[0] + 0.16, m[1] + 0.2, m[2]] }, T < e.remonte ? 0 : k01(T, e.remonte, e.remonte + 0.2)); if (T > e.remonte - 0.02) pplus = (L) => petit(L, tr(null, pa.p, [0, -0.3, 0]), 0.62); } else { const m = petitPain(d, T).p; pp = saisir(Q, RY_P, EB, pp, { d: [m[0] + 0.62, m[1] + 0.34, m[2] + 0.02] }, pl === "moche" ? 1 : 1 - k01(T, t(d, 6, 17), t(d, 6, 17) + 0.4) * 0.8); if (pl === "moche") pplus = (L, sq) => doigt(L, sq as never, m, 0.62); }
+    pp = flechit(Q, RY_P, EB, { ...pp, torse: 0.1 + 0.42 * b, tete: [0.12, 0.05 + 0.3 * b, 0] }, 0.34 * b); pp = saisir(Q, RY_P, EB, pp, { g: [0.78, COMPTOIR.h + 0.08, -0.42] }, 1 - b); if (pl === "tendu") { const m = pa.main ? pa.p : [0.62, COMPTOIR.h + 0.5, 0.7] as V3; pp = saisir(Q, RY_P, EB, pp, { d: [m[0] + 0.16, m[1] + 0.2, m[2]] }, T < e.remonte ? 0 : k01(T, e.remonte, e.remonte + 0.2)); if (T > e.remonte - 0.02) pplus = (L) => petit(L, tr(null, pa.p, [0, -0.3, 0]), 0.62); } else { const m = petitPain(d, T).p; pp = saisir(Q, RY_P, EB, pp, { d: [m[0] + 0.66, m[1] + 0.34, m[2] + 0.02] }, pl === "moche" ? 1 : 1 - k01(T, t(d, 6, 17), t(d, 6, 17) + 0.4) * 0.8); if (pl === "moche") pplus = (L, sq) => doigt(L, sq as never, m, 0.62); }
     pf = F("normal", "plat", "ferme", [-0.3, pl === "pourtoi" ? 0 : 0.2]);
   }
   void main; void Y;
   R.push(anis(ap0, ary, ap, af, { plus: aplus }, { etat: { touche: ["comptoir", "patronne"], saisit: ["comptoir"] } }), patronne(Q, RY_P, pp, pf, { ouv: po, parle: po > 0, plus: pplus, etat: { touche: ["comptoir", "anis"], saisit: ["comptoir", "etagere"] } })); return R;
 }
 /** Son index tendu, du poing jusqu'au petit pain. */
-function doigt(L: Parameters<NonNullable<ActeurM["plus"]>>[0], sq: { coudeD: M4 }, m: V3, s: number): void { const a = pt(sq.coudeD, [0, -0.5, 0.04]), b: V3 = [m[0] + 0.5 * s, m[1] + 0.2, m[2]], n = 3; for (let i = 0; i < n; i++) { const u = (i + 0.6) / n; S(L, [mel(a[0], b[0], u), mel(a[1], b[1], u), mel(a[2], b[2], u)], [0.17, 0.13, 0.13], PATR.peau, "peau"); } }
+function doigt(L: Parameters<NonNullable<ActeurM["plus"]>>[0], sq: { coudeD: M4 }, m: V3, s: number): void { const a = pt(sq.coudeD, [0, -0.4, 0.03]), b: V3 = [m[0] + 0.47 * s, m[1] + 0.2, m[2]], v: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...v), r: V3 = [0, -Math.atan2(v[2], v[0]), Math.asin(v[1] / l)]; B(L, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], [l, 0.12, 0.12], PATR.peau, "peau", null, r); S(L, b, [0.15, 0.13, 0.13], PATR.peau, "peau"); }
 
 // ------------------------------------------------------------------ Le petit pain, seul
 /** Le petit pain entre ses mains (scène 7) : sa place, son ouverture. */
@@ -192,6 +197,8 @@ function poseSoir(T: number, n: number): { p: V3; ry: number; pose: Pose; face: 
   if (s.m) pose = saisir(p, ry, ER, { ...pose, bg: [-0.5, 0.05, -1.2] }, { d: [POIGNEE[0] + 0.02, POIGNEE[1] - 0.04, POIGNEE[2] + 0.12] }, 1); if (s.b) pose = { ...pose, bg: [-0.72, -0.3, -1.75], bd: [-0.8, -0.35, -1.6] };
   return { p, ry, pose, face: s.f, q: { v: s.v, b: s.b } };
 }
+/** Le soir d'avant, qui s'efface pendant que le suivant arrive (dessiné par Decor.tsx seulement : c'est la même Romane, elle ne compte pas deux fois). */
+export function hier(d: Donnees, T: number): ActF[] { if (T >= MINI || H.seg(d, T) !== "effet") return []; const { n, k } = soirDe(d, T); if (n < 2 || k > 0.999) return []; const Z = poseSoir(Math.floor(T * 30) / 30, n - 1); return [{ ...romane(Z.p, Z.ry, Z.pose, Z.face, Z.q, { figurant: true }), id: "romane-hier", soir: k, envers: true }]; }
 function chambre(d: Donnees, T: number, pl: string): ActF[] {
   const e = E(d), R: ActF[] = [], { n, k } = soirDe(d, T), po = T > e.finNuits ? 0 : dit(d, T, 10, 0, 5), T0 = Math.floor(T * 30) / 30;
   if (pl === "demain") {
@@ -200,7 +207,7 @@ function chambre(d: Donnees, T: number, pl: string): ActF[] {
   } else if (pl === "effet") {
     const A = poseSoir(T0, n), etat = { touche: ["mur", "cadre", "appui", "vitre", "romane"], saisit: ["mur", "cadre"] };
     if (n === 1) { const u = k01(T, e.lache, e.lache + 0.34), z = poseSoir(T0, 0), w = poseSoir(T0, 1); R.push(romane(w.p, mel(z.ry, w.ry, u), mixP(z.pose, w.pose, u), u > 0.5 ? w.face : z.face, { v: true }, { ouv: po, parle: po > 0, etat })); }
-    else { R.push({ ...romane(A.p, A.ry, A.pose, A.face, A.q, { etat, ouv: po, parle: po > 0 }), soir: k }); if (k < 0.999) { const Z = poseSoir(T0, n - 1); R.push({ ...romane(Z.p, Z.ry, Z.pose, Z.face, Z.q, { etat: { ...etat, fond: true }, figurant: true }), id: "romane-hier", soir: k, envers: true }); } }
+    else { R.push({ ...romane(A.p, A.ry, A.pose, A.face, A.q, { etat, ouv: po, parle: po > 0 }), soir: k }); }
   }
   const b = garcon(T, BANC_BAS, 0, pl === "cour" ? 0 : 0.0, { ombre: 0.3, rouge: pl === "cour" ? 0.1 : 1, id: pl === "cour" ? "anis" : "anis", mache: true }); R.push({ ...b, etat: { ...b.etat, fond: true } }); return R;
 }
@@ -228,7 +235,7 @@ export function acteurs(d: Donnees, T: number): ActF[] {
       else if (pl === "vitrine") { const p: V3 = [0.62, 0, 5.2], ry = 2.45; R.push(anis(p, ry, deb(p, ry, EA, T, 0, { tete: [mel(0.5, 0.15, H.k(d, T)), mel(0.0, -0.42, k01(T, e.c("vitrine") + 0.1, e.c("vitrine") + 0.6)), 0] }), F("grand", "haut", "o"), {}, { ouv: 1 })); }
       else { const p: V3 = [1.12, 0, 2.5], ry = -2.3; let po = deb(p, ry, EA, T, 0, { tete: [0.1, 0, 0], torse: 0.08 }); po = saisir(p, ry, EA, po, { d: [0.72, 1.36, 1.92], g: [0.42, 1.36, 2.2] }, 0.5); R.push(anis(p, ry, po, F("grand", "haut", "o"), {}, { figurant: true })); }
       // dedans : la boulangère, et pour « garde » la dame qui mord ; un enfant doré tourne autour d'elle
-      const by = 0.15, b: V3 = [pl === "garde" ? 0.75 : -0.9, by, -2.9]; R.push({ ...patronne(b, pl === "garde" ? -0.5 : 0.1, { ...deb(b, 0, EB, T, 1, { bg: [-0.9 + 0.2 * Math.sin(T * 3), 0.1, -1.1], bd: [-0.9 - 0.2 * Math.sin(T * 3), 0.1, -1.1] }), tete: [0.2 * Math.sin(T * 1.3), 0.12, 0] }, F("normal", "doux", "doux")), figurant: true });
+      const by = 0.15, b: V3 = [pl === "garde" ? 0.95 : -0.9, by, pl === "garde" ? -3.15 : -2.9]; R.push({ ...patronne(b, pl === "garde" ? -0.5 : 0.1, { ...deb(b, 0, EB, T, 1, { bg: [-0.9 + 0.2 * Math.sin(T * 3), 0.1, -1.1], bd: [-0.9 - 0.2 * Math.sin(T * 3), 0.1, -1.1] }), tete: [0.2 * Math.sin(T * 1.3), 0.12, 0] }, F("normal", "doux", "doux")), figurant: true });
       if (pl === "garde") R.push(...dame(d, T)); return R;
     }
     case "zero": {
@@ -239,7 +246,7 @@ export function acteurs(d: Donnees, T: number): ActF[] {
     case "seul": return [garcon(T, BANC_COUR, 0, 0, { ombre: 0.62, rouge: 0, mache: true })];
     case "garcon": { const k = k01(T, e.leve, e.leve + 0.7); return [garcon(T, BANC_COUR, 0, k, { ombre: 0.62 * (1 - k01(T, e.rouge, e.rouge + 0.6)), rouge: k01(T, e.rouge, e.rouge + 0.5) })]; }
     case "cour": case "demain": case "effet": return chambre(d, T, pl);
-    case "deux": { const k = k01(T, e.allume, e.allume + 0.35), M = tr(null, IMM_R.p, [0, IMM_R.ry, 0]), p = pt(M, [FEN_R[0], FEN_R[1] - 1.72, 0.32]), a = garcon(T, BANC_COUR, 0, k, { ombre: 0.25 * (1 - k), rouge: 1 }); R.push(a, { ...romane(p, IMM_R.ry, { ...debout(T, 1), tete: [-0.2, 0.32, 0], bg: [-0.6, 0.05, -1.2], bd: [-2.6 * k, 0.1, -0.4] }, F("grand", "haut", "sourire"), { v: true }), figurant: true }); return R; }
+    case "deux": { const k = k01(T, e.allume, e.allume + 0.35), M = tr(null, IMM_R.p, [0, IMM_R.ry, 0]), p = pt(M, [FEN_R[0], FEN_R[1] - 1.72, 0.32]), a = garcon(T, BANC_COUR, 0, k, { ombre: 0.25 * (1 - k), rouge: 1 }); R.push(a, { ...romane(p, IMM_R.ry, { ...debout(T, 1), tete: [-0.2, 0.32, 0], bg: [-0.6, 0.05, -1.2], bd: [-2.6 * k, 0.1, -0.4] }, F("grand", "haut", "sourire"), { v: true }, { etat: { touche: ["balcon"], saisit: ["balcon"] } }), figurant: true }); return R; }
     case "court": { const j = trajets(d).court, m = suit(j, T, EA, () => 0, { amp: 0.6 }); let po: Pose = { ...m.pose, tete: [-0.42, -0.05, 0] }; const s = W(m.p, m.ry, [0, 1.12, 0.78]); po = saisir(m.p, m.ry, EA, po, { g: [s[0] - 0.05, s[1], s[2] - 0.26], d: [s[0] - 0.12, s[1] - 0.12, s[2] + 0.28] }, 1); return [anis(m.p, m.ry, po, F("grand", "haut", "rire"), { vent: -0.55, plus: (L) => sacPapier(L, tr(null, [s[0], s[1] - 0.34, s[2]], [0, m.ry, 0.1 * Math.sin(T * 12)]), 1.0) }, { ouv: 1 })]; }
     case "sonne": case "dutemps": return palier(d, T, pl);
     case "gout": case "remplis": return aDeux(d, T, BANC_COUR, pl);
@@ -265,13 +272,13 @@ export const veloDame = (L: Parameters<typeof velo>[0], d: Donnees, T: number): 
 // ------------------------------------------------------------------ Le palier : il recule d'un pas, il sonne ; la porte s'ouvre d'un coup
 export const angPorte = (d: Donnees, T: number): number => { const e = E(d), u = T - e.ouvre; return u < 0 ? 0 : 1.62 * (1 - (1 - Math.min(1, u / 0.26)) ** 3) + 0.06 * Math.exp(-u * 6) * Math.sin(u * 22) * k01(u, 0.26, 0.3); };
 function palier(d: Donnees, T: number, pl: string): ActF[] {
-  const e = E(d), M = tr(null, FACADE.p, [0, FACADE.ry, 0]), S0 = pt(M, [SONNETTE[0] + 0.13, SONNETTE[1] + 0.27, SONNETTE[2] + 0.05]), rec = k01(T, e.recule, e.recule + 0.45), av = k01(T, e.sonne - 0.46, e.sonne - 0.08), so = fen(T, e.sonne - 0.3, e.sonne, e.sonne + 0.2, e.sonne + 0.5), R: ActF[] = [];
+  const e = E(d), M = tr(null, FACADE.p, [0, FACADE.ry, 0]), S0 = pt(M, [SONNETTE[0] + 0.13, SONNETTE[1] + 0.27, SONNETTE[2] + 0.05]), rec = k01(T, e.recule, e.recule + 0.45), av = k01(T, e.sonne - 0.56, e.sonne - 0.1), so = fen(T, e.sonne - 0.3, e.sonne, e.sonne + 0.2, e.sonne + 0.5), R: ActF[] = [];
   // il longe la façade (la sonnette est à sa gauche) : on voit son visage de trois quarts
-  const a = pt(M, [-2.12, 0, 0.98]), b = pt(M, [-2.72, 0, 1.12]), c = pt(M, [-2.02, 0, 0.92]), tourne = pl === "dutemps" ? k01(T, e.ouvre + 0.02, e.ouvre + 0.32) : 0, z = pt(M, [-1.9, 0, 1.35]), pos = pl === "sonne" ? m3(m3(a, b, rec), c, av) : m3(c, z, tourne), pas = 0.12 * (Math.sin(PI * rec) + Math.sin(PI * av)) * (pl === "sonne" ? 1 : 0), ry = FACADE.ry + PI / 2 + mel(-0.05, 0.42, tourne), p: V3 = [pos[0], 0, pos[2]], u = T - e.ouvre, sur = pl === "dutemps" && u > 0 ? Math.exp(-u * 5) : 0;
-  let po = deb(p, ry, EA, T, 0, { torse: pl === "sonne" ? 0.03 : -0.16 * sur, tete: pl === "sonne" ? [0.25 * so, -0.24 * rec * (1 - av), 0] : [0.1, -0.05, 0] }); if (pas > 0.004) po = { ...po, y: (po.y ?? 0) - pas * 0.25 };
+  const a = pt(M, [-2.12, 0, 0.98]), b = pt(M, [-2.6, 0, 1.08]), c = pt(M, [-2.02, 0, 0.92]), z = pt(M, [-1.94, 0, 1.18]), tourne = pl === "dutemps" ? k01(T, e.ouvre + 0.02, e.ouvre + 0.4) : 0, lin = (t0: number, t1: number): number => borne((T - t0) / (t1 - t0)), ry = FACADE.ry + PI / 2 + mel(-0.05, 0.42, tourne), u = T - e.ouvre, sur = pl === "dutemps" && u > 0 ? Math.exp(-u * 5) : 0;
+  const base: Pose = respire({ ...debout(T, 0), torse: pl === "sonne" ? 0.03 : -0.16 * sur, tete: pl === "sonne" ? [0.25 * so, -0.24 * rec * (1 - av), 0] : [0.1, -0.05, 0] }, T, 0), pas = pl === "dutemps" ? enjambe(c, z, ry, EA, base, lin(e.ouvre + 0.02, e.ouvre + 0.46)) : T < e.recule + 0.5 ? enjambe(a, b, ry, EA, base, lin(e.recule, e.recule + 0.48)) : enjambe(b, c, ry, EA, base, lin(e.sonne - 0.56, e.sonne - 0.1)), p = pas.p; let po = pas.pose;
   const s = W(p, ry, [-0.3, 1.0, 0.56]); po = saisir(p, ry, EA, po, { d: [s[0], s[1] + 0.12, s[2]] }, 1); if (pl === "sonne") po = saisir(p, ry, EA, po, { g: S0 }, so);
   R.push(anis(p, ry, po, pl === "sonne" ? F("grand", rec > 0.3 && av < 0.5 ? "inquiet" : "haut", rec > 0.3 && av < 0.5 ? "pince" : "ferme", [so * 0.4, 0]) : u > 0.05 ? F("grand", "haut", u > 0.9 ? "sourire" : "o") : F("grand", "inquiet", "ferme"), { plus: (L) => sacPapier(L, tr(null, [s[0], s[1] - 0.24, s[2]], [0, ry, 0]), 0.82) }, { ouv: 1, etat: { touche: ["facade", "cadre"], saisit: ["facade"] } }));
-  if (pl === "dutemps") { const k = k01(u, 0.02, 0.36), q = pt(M, [0.05, 0.12, mel(-1.7, -0.05, k)]), r = FACADE.ry - 0.12, po2 = dit(d, T, 12, 0, 4); let pr = deb(q, r, ER, T, 1, { torse: 0.06, tete: [-0.25, 0.03 + 0.05 * (po2 ? Math.sin(T * 10) : 0), 0.08] }); pr = { ...pr, bg: [-0.75, -0.25, -1.8], bd: mixM([-0.9, 0.3, -0.9], G.hanche(), k01(u, 0.4, 0.75)) }; R.push(romane(q, r, pr, F("normal", "haut", "sourire", [-0.3, 0]), { v: true, b: true }, { ouv: po2, parle: po2 > 0, etat: { touche: ["porte", "cadre", "sol2"], fond: u < 0.3 } })); }
+  if (pl === "dutemps") { const r = FACADE.ry - 0.12, po2 = dit(d, T, 12, 0, 4), w = enjambe(pt(M, [0.05, 0.12, -0.85]), pt(M, [0.05, 0.12, -0.05]), r, ER, respire({ ...debout(T, 1), torse: 0.06 }, T, 1), borne((u - 0.04) / 0.5)), q = w.p; let pr: Pose = { ...w.pose, torse: 0.06, tete: [-0.25, 0.03 + 0.05 * (po2 ? Math.sin(T * 10) : 0), 0.08] }; pr = { ...pr, bg: [-0.75, -0.25, -1.8], bd: mixM([-0.9, 0.3, -0.9], G.hanche(), k01(u, 0.4, 0.75)) }; R.push(romane(q, r, pr, F("normal", "haut", "sourire", [-0.3, 0]), { v: true, b: true }, { ouv: po2, parle: po2 > 0, etat: { touche: ["porte", "cadre", "sol2"], fond: u < 0.3 } })); }
   return R;
 }
 // ------------------------------------------------------------------ Miniatures
