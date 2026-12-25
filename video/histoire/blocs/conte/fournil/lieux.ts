@@ -51,8 +51,8 @@ function boutique(): ListeO {
   tapis(L, [0, 0, 5.4], [5.0, 4.2], "#A82E3A", "#F2C46A");
   // le tapis à losanges, la farine tombée, les traces de pas de la boulangère, des miettes : le sol raconte la nuit de travail
   for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const x = -1.75 + i * 0.7, z = 4.2 + j * 0.8; B(L, [x, 0.052, z], [0.36, 0.012, 0.36], (i + j) % 2 ? "#D8584A" : "#E8A04A", "tissu", null, [0, PI / 4, 0]); B(L, [x, 0.06, z], [0.17, 0.012, 0.17], "#FFE2A8", "tissu", null, [0, PI / 4, 0]); }
-  for (let i = 0; i < 34; i++) { const a = alea(i * 3) * 6.28, r = alea(i * 5); S(L, [0.55 + 1.3 * r * Math.sin(a), 0.014, 9.2 + 1.5 * r * Math.cos(a)], [0.05 + 0.16 * alea(i) * (1 - 0.5 * r), 0.012, 0.05 + 0.12 * alea(i * 7)], "#FFEFD2", "mat"); }
-  for (let i = 0; i < 6; i++) for (const q of [-1, 1]) { const x = -0.55 + 0.1 * i + q * 0.13, z = 11.4 - i * 0.72 - (q > 0 ? 0.34 : 0); S(L, [x, 0.02, z - 0.06], [0.14, 0.012, 0.24], "#F4DDB4", "mat"); S(L, [x + 0.01, 0.02, z + 0.13], [0.11, 0.012, 0.11], "#F4DDB4", "mat"); }
+  for (let i = 0; i < 34; i++) { const a = alea(i * 3) * 6.28, r = alea(i * 5); S(L, [0.55 + 1.3 * r * Math.sin(a), 0.014, 9.2 + 1.5 * r * Math.cos(a)], [0.05 + 0.1 * alea(i) * (1 - 0.5 * r), 0.012, 0.05 + 0.08 * alea(i * 7)], "#EBC890", "mat"); }
+  for (let i = 0; i < 6; i++) for (const q of [-1, 1]) { const x = -0.55 + 0.1 * i + q * 0.13, z = 11.4 - i * 0.72 - (q > 0 ? 0.34 : 0); S(L, [x, 0.02, z - 0.06], [0.12, 0.012, 0.21], "#E2B67A", "mat"); S(L, [x + 0.01, 0.02, z + 0.13], [0.095, 0.012, 0.095], "#E2B67A", "mat"); }
   for (let i = 0; i < 40; i++) B(L, [-2.4 + 4.8 * alea(i * 11), 0.02, 1.4 + 9.6 * alea(i * 13)], [0.07 + 0.07 * alea(i), 0.03, 0.07], ["#D8923E", "#E8B05A", "#B8702E"][i % 3], "mat", null, [0, i, 0]);
   suspension(L, [-3.0, 6.0, 0.4], 12, "#C8281E", 1); suspension(L, [0.1, 5.0, -0.8], 12, "#C8281E", 1); suspension(L, [3.2, 6.0, 0.4], 12, "#C8281E", 1);
   for (let i = 0; i < 5; i++) { const x = -5.6 + i * 0.5; tube(L, [x, 8.2, -4.4], [x, 7.6 - 0.12 * (i % 3), -4.4], 0.04, "#3A2A22"); Y(L, [x, 7.4 - 0.12 * (i % 3), -4.36], [0.42, 0.08, 0.42], "#C87A3A", "metal", null, [PI / 2, 0, 0]); }
@@ -84,7 +84,7 @@ function rue(): ListeO {
   // trottoir : l'ardoise, le banc, une caisse, un vélo rangé
   const A = repere(ARDOISE, -0.28); for (const [r, z] of [[-0.14, 0.12], [0.2, -0.24]] as const) bx(L, [0, 0.92, z], [1.42, 1.84, 0.07], "#8A5A34", "bois", [r, 0, 0], A, N, z > 0 ? "ardoise" : false);
   for (const [x, z, r] of [[-3.3, 1.3, 0.2], [-2.75, 1.05, -0.1]] as const) { bx(L, [x, 0.32, z], [0.62, 0.5, 0.52], "#A8703E", "bois", [0, r, 0], null, N, "caisse"); for (let i = 0; i < 6; i++) { S(L, [x + 0.16 * (i % 3) - 0.16, 0.72 + 0.12 * alea(i), z + 0.14 * (i > 2 ? 1 : -1)], [0.24, 0.24, 0.24], ["#E8546A", "#F2A83A", "#F6EFE0"][(i + (x > -3 ? 1 : 0)) % 3], "laine"); S(L, [x + 0.18 * (i % 3) - 0.18, 0.6, z + 0.2 * (i > 2 ? 1 : -1)], [0.26, 0.2, 0.2], "#4E8E5A", "laine"); } }
-  const PL = lampadaire(L, [-5.2, 0, 3.2], 0.8, 0, 6.4); void PL; for (let i = 0; i < 16; i++) B(L, [-7 + 14 * alea(i * 3), 0.006, 6 + 5.5 * alea(i * 5)], [0.9 + 1.5 * alea(i), 0.012, 0.5 + 0.7 * alea(i * 7)], "#6F82C8", "lisse", null, [0, 0.4 * alea(i), 0]);
+  const PL = lampadaire(L, [-5.2, 0, 3.2], 0.8, 0, 6.4); void PL; for (let i = 0; i < 18; i++) { const x = -6 + 12 * alea(i * 3), z = 5.6 + 7 * alea(i * 5), r = 0.4 + 0.5 * alea(i); for (let j = 0; j < 3; j++) S(L, [x + (j - 1) * r * 0.8, 0.0, z + 0.22 * Math.sin(i + j * 2)], [r * (1.7 - 0.4 * (j % 2)), 0.02, r * (0.75 + 0.2 * (j % 2))], "#566AB4", "lisse"); }
   return L;
 }
 export const poseArdoise = (): M4 => tr(repere(ARDOISE, -0.28), [0, 0.94, 0.17], [-0.14, 0, 0]);
@@ -93,8 +93,11 @@ export const CASIER = { p: [1.12, 0, 2.6] as V3, ry: -0.78 };
 function ecole(): ListeO {
   const L = liste(); sol(L, 0, -2, 34, 34, "#C9A98E", "beton"); mur(L, [-14, -12], [14, -12], 9.5, { c: "#F2C27E", soubassement: { h: 1.6, c: "#B8604A", k: "brique" } });
   for (let e = 0; e < 2; e++) for (let i = 0; i < 9; i++) { const x = -11.2 + i * 2.8, y = 3.6 + e * 3.9; B(L, [x, y, -11.8], [2.0, 2.3, 0.12], "#FFFFFF", "bois"); for (const q of [-0.47, 0.47]) B(L, [x + q, y, -11.72], [0.84, 2.06, 0.06], "#7CB8E4", "lisse"); }
-  B(L, [0, 9.6, -11.8], [28.4, 0.4, 0.9], "#B8604A", "beton"); pq(L, [-1.4, 5.55, -11.6], [4.2, 1.04], texEcole(), { rug: 0.6 }); B(L, [-1.4, 5.55, -11.66], [4.4, 1.2, 0.08], "#2F5E8A", "bois");
+  B(L, [0, 9.6, -11.8], [28.4, 0.4, 0.9], "#B8604A", "beton"); pq(L, [-0.06, 5.55, -11.6], [3.6, 0.89], texEcole(), { rug: 0.6 }); B(L, [-0.06, 5.55, -11.66], [3.78, 1.04, 0.08], "#2F5E8A", "bois");
   arbre(L, [-4.4, 0, -8.6], 7.2, 0, { c: "#E89A3A", g: 1 }); arbre(L, [4.6, 0, -8.8], 7.6, 0, { c: "#D8703A", g: 3 }); for (let i = 0; i < 34; i++) B(L, [-5 + 10 * alea(i * 3), 0.012, -8 + 15 * alea(i * 5)], [0.22, 0.014, 0.15], ["#E89A3A", "#D8632E", "#F2C24A"][i % 3], "mat", null, [0, i, 0]);
+  // au premier plan : les lignes peintes de la cour, son cartable posé tout seul, des feuilles
+  for (let i = 0; i < 26; i++) { const a = PI * (0.04 + 0.035 * i); B(L, [1.6 + 3.1 * Math.cos(a), 0.006, 9.4 - 2.4 * Math.sin(a)], [0.42, 0.012, 0.13], "#F6F0E0", "mat", null, [0, a + PI / 2 - 0.12 * Math.cos(a), 0]); } B(L, [0, 0.006, 9.4], [12, 0.012, 0.13], "#F6F0E0", "mat"); for (let i = 0; i < 30; i++) B(L, [-3.2 + 6.4 * alea(i * 17), 0.014, 5.4 + 5.2 * alea(i * 19)], [0.24, 0.014, 0.16], ["#E89A3A", "#D8632E", "#F2C24A"][i % 3], "mat", null, [0, i, 0]);
+  { const M = repere([1.0, 0, 4.7], -0.35, 0.8); bx(L, [0, 0.36, 0], [0.66, 0.72, 0.36], "#F2B03A", "tissu", N, M, N, "cartable"); B(L, [0, 0.52, 0.17], [0.7, 0.34, 0.1], "#D8902A", "tissu", M); B(L, [0, 0.36, 0.23], [0.12, 0.12, 0.03], "#F6F0E0", "metal", M); B(L, [0, 0.78, 0], [0.26, 0.05, 0.06], "#8A5A34", "cuir", M); }
   // la marelle, puis les casiers sous le préau
   for (let i = 0; i < 7; i++) for (const q of i % 3 === 2 ? [-0.42, 0.42] : [0]) { B(L, [-1.9 + q, 0.005, 7.4 - i * 0.82], [0.78, 0.012, 0.74], "#FFFFFF", "mat"); B(L, [-1.9 + q, 0.009, 7.4 - i * 0.82], [0.68, 0.012, 0.64], ["#F28A6A", "#6AB8E8", "#F2C84A", "#8AD07A"][i % 4], "mat"); }
   const M = repere(CASIER.p, CASIER.ry), C = ["#2F9AA8", "#F2B03A", "#E0604A", "#2F9AA8"];

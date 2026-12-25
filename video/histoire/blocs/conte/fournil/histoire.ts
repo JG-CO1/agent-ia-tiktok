@@ -41,7 +41,7 @@ export const P0: V3 = [0, 0, 5], CLIENT: V3 = [-1.42, 0, 0.3], PATRONNE: V3 = [1
 /** Rue : le banc devant la vitrine, l'ardoise. */
 export const BANC_RUE: V3 = [-0.5, 0, 4.2], ARDOISE: V3 = [2.0, 0, 2.5];
 /** Chambre : la vitre (mur en z = 0) et la cour, plus bas. */
-export const VITRE = { x0: -2.05, x1: 1.15, y0: 0.5, y1: 4.7 } as const, BAS = -3.7, BANC_BAS: V3 = [-1.0, BAS, -10.6], POIGNEE: V3 = [1.0, 1.72, 0.2], ROM: V3 = [1.62, 0, 1.15];
+export const VITRE = { x0: -2.05, x1: 1.15, y0: 0.5, y1: 4.7 } as const, BAS = -3.7, BANC_BAS: V3 = [-1.0, BAS, -10.6], POIGNEE: V3 = [0.98, 1.98, 0.2], ROM: V3 = [1.85, 0, 0.95];
 /** Cour vue d'en bas : le banc, les deux immeubles (lui à gauche au rez-de-chaussée, elle à droite au deuxième). */
 export const BANC_COUR: V3 = [0, 0, 0], IMM_A = { p: [-4.7, 0, -4.2] as V3, ry: 0.62 }, IMM_R = { p: [4.7, 0, -4.2] as V3, ry: -0.62 }, H_BANC = 0.4;
 /** Porte de l'immeuble : façade tournée vers nous et vers la gauche. */
@@ -101,7 +101,7 @@ export function trajets(d: Donnees): Trajets {
   let q = memoT.get(d); if (q) return q as Trajets; const e = E(d);
   memoT.set(d, (q = {
     /** le premier soir, il passe devant */ rue: trajet([[-2.0, 5.9], [0.55, 5.7]], e.c("rue") - 0.25, 1.7, { arrivee: e.fc("rue") - 0.25, ryFin: 2.75 }),
-    /** l'inconnu arrive, serre, repart */ entre: trajet([[-2.6, 5.9], [-0.86, 5.2]], e.entre, 3.4, { arrivee: e.serre - 0.12, ryFin: PI / 2 }), sort: trajet([[-0.86, 5.2], [-1.5, 5.6], [-1.7, 3.2]], e.repart, 2.9, { ry0: 0.3 }),
+    /** l'inconnu arrive, serre, repart */ entre: trajet([[-2.6, 5.9], [-0.92, 5.24]], e.entre, 3.4, { arrivee: e.serre - 0.12, ryFin: PI / 2 }), sort: trajet([[-1.22, 5.36], [-1.75, 5.5], [-3.6, 4.6]], e.repart, 2.9, { ry0: 0.3 }),
     /** tous les soirs, il court au comptoir */ vient: trajet([[-2.0, 5.2], [CLIENT[0] - 0.06, CLIENT[2] + 0.12]], e.c("soirs") - 0.2, 3.8, { arrivee: e.prend - 0.1, ryFin: 0.95 }),
     /** les deux croissants */ court: trajet([[-6.2, 5.4], [6.4, 5.2]], e.court, 5.0, { arrivee: e.fc("court") + 0.35 }),
   }));

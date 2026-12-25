@@ -3,9 +3,9 @@
  *  - les gens DES SOUVENIRS (`or`) : une matière de mie éclairée, qui rayonne un peu et s'efface sur les bords (transparence rasante) ; une passe de profondeur d'abord, on ne voit jamais l'intérieur ;
  *  - Romane d'un soir à l'autre (`soir`) : le fondu se fait grain par grain, l'un prend exactement la place que l'autre laisse (jamais de transparence, jamais de clignotement).
  */
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { liste, type Bt } from "../atelier/dessin";
+import { Dessin, liste, type Bt } from "../atelier/dessin";
 import { personnage } from "../atelier/persos";
 import { creerMonde } from "../atelier/Scene";
 import type { EtatConte } from "../lib";
@@ -21,16 +21,24 @@ function matiereOr(map?: THREE.Texture): THREE.MeshStandardMaterial {
   m.customProgramCacheKey = () => `fournil-or-${map ? 1 : 0}`;
   return m;
 }
-/** Fondu par grains : `k` = part visible ; `envers` = complément exact. */
-function matiereGrain(u: { value: number }, envers: boolean, map?: THREE.Texture): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ map: map ?? null, roughness: 0.8 });
-  m.onBeforeCompile = (s) => {
-    s.uniforms.uK = u;
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n uniform float uK; float grain(vec2 p){ p = floor(p / 2.0); return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }").replace("void main() {", `void main() {\n if (${envers ? "grain(gl_FragCoord.xy) < uK" : "grain(gl_FragCoord.xy) >= uK"}) discard;`);
-  };
-  m.customProgramCacheKey = () => `fournil-grain-${envers ? 1 : 0}-${map ? 1 : 0}`;
-  return m;
+/** Fondu par grains : la matière de l'atelier elle-même (même maille, mêmes bords ronds), trouée grain par grain. `envers` = complément exact de l'autre. */
+const UK = { value: 1 }, GRAINS = new WeakMap<THREE.Material, [THREE.Material?, THREE.Material?]>();
+function enGrains(m: THREE.Material, envers: boolean): THREE.Material {
+  if (m.userData.grain === envers) return m;
+  const deja = GRAINS.get(m) ?? []; GRAINS.set(m, deja as [THREE.Material?, THREE.Material?]); const n = envers ? 1 : 0; if (deja[n]) return deja[n]!;
+  const c = m.clone(), avant = m.onBeforeCompile, cle = m.customProgramCacheKey.bind(m)(); c.userData = { ...m.userData, grain: envers }; if (m.defines) c.defines = { ...m.defines };
+  c.onBeforeCompile = (s, r) => { avant.call(m, s, r); s.uniforms.uK = UK; s.fragmentShader = s.fragmentShader.replace("void main() {", `uniform float uK;\nfloat grain(vec2 p){ p = floor(p / 2.0); return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }\nvoid main() {\n if (${envers ? "grain(gl_FragCoord.xy) < uK" : "grain(gl_FragCoord.xy) >= uK"}) discard;`); };
+  c.customProgramCacheKey = () => `${cle}|grain-${n}`; deja[n] = c; return c;
 }
+/** Une Romane d'un soir : `soir` = part visible. Celle qui domine porte l'ombre, l'autre n'en reçoit pas (elles sont au même endroit). */
+const Soir: React.FC<{ a: ActF; T: number }> = ({ a, T }) => {
+  const g = useRef<THREE.Group>(null), l = useMemo(() => { const L = liste(); personnage(L, a, T); return L; }, [a, T]), k = a.soir ?? 1, forte = a.envers ? k < 0.5 : k >= 0.5;
+  useLayoutEffect(() => {
+    UK.value = k;
+    g.current?.traverse((o) => { const q = o as THREE.Mesh; if (!q.isMesh) return; const m = q.material as THREE.Material; if (m.userData.grain === undefined) q.userData.ombre = q.castShadow; if (m.userData.grain !== !!a.envers) q.material = enGrains(m, !!a.envers); q.castShadow = forte && !!q.userData.ombre; q.receiveShadow = forte; });
+  });
+  return <group ref={g}><Dessin l={l} /></group>;
+};
 const lot = (l: Bt[], g: THREE.BufferGeometry, m: THREE.Material, ordre: number, teinte: boolean, hors: boolean): THREE.InstancedMesh => {
   const q = new THREE.InstancedMesh(g, m, Math.max(1, l.length)), c = new THREE.Color();
   l.forEach((x, i) => { q.setMatrixAt(i, x.m); if (teinte) { c.set(x.c); if (x.k === "lum") c.multiplyScalar(x.lum ?? 1.4); q.setColorAt(i, c); } });
@@ -48,11 +56,6 @@ const Gens: React.FC<{ l: ActF[]; T: number }> = ({ l, T }) => {
       for (const n of ["b", "c", "s"] as const) if (L[n].length) R.push(lot(L[n], GEO[n], prof, 40, false, true), lot(L[n], GEO[n], mat, 41, true, true));
       for (const q of L.p) plan(garde(matiereOr(q.tex)), q.m, 42, true);
     }
-    for (const a of l) if (a.soir !== undefined) {
-      const L = liste(), u = { value: a.soir }, env = !!a.envers; personnage(L, a, T); const mat = garde(matiereGrain(u, env));
-      for (const n of ["b", "c", "s"] as const) if (L[n].length) R.push(lot(L[n], GEO[n], mat, 0, true, false));
-      for (const q of L.p) plan(garde(matiereGrain(u, env, q.tex)), q.m, 1, false);
-    }
     return { R, mats };
   }, [l, T]);
   useEffect(() => () => { for (const o of objets.R) if (o instanceof THREE.InstancedMesh) o.dispose(); for (const m of objets.mats) m.dispose(); }, [objets]);
@@ -63,6 +66,6 @@ const special = (a: ActF): boolean => !!a.or || a.soir !== undefined;
 const M = creerMonde({ ...DEF, acteurs: (d: Donnees, T: number) => (DEF.acteurs(d, T) as ActF[]).filter((a) => !special(a)) });
 const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = (p) => {
   const d = p.data as Donnees, T = p.frame / 30, l = useMemo(() => [...(DEF.acteurs(d, T) as ActF[]).filter(special), ...hier(d, T)], [d, T]);
-  return <><M.Monde {...p} />{l.length > 0 && <Gens l={l} T={T} />}</>;
+  return <><M.Monde {...p} />{l.some((a) => a.or) && <Gens l={l} T={T} />}{l.filter((a) => a.soir !== undefined).map((a) => <Soir key={a.envers ? "hier" : "soir"} a={a} T={T} />)}</>;
 };
 export const FOURNIL = { Monde, ciel: M.ciel };

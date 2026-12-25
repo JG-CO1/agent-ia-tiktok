@@ -44,7 +44,7 @@ const [cx, cy, cz] = CABANE, G = (h: number): V3 => [G0[0], Y + h, G0[2]], S = (
 export function camTour(d: Donnees, T: number): R {
   const q = tour(d, T), a = FACE_MER + q.cam, r = mel(mel(4.15, 3.75, Math.sin(Math.min(1, q.cam / PI) * PI)), 6.2, q.recul), v = k01(T, K(d).mer + 0.4, K(d).gens + 0.6), tr0 = 0.02 * v * Math.sin(T * 31);
   const p: V3 = [G0[0] + r * Math.sin(a) + 0.2 * q.recul, Y + mel(1.42 + 1.25 * (1 - k01(q.cam, 0.0, 1.15)), 1.05, q.recul) + tr0, G0[2] + r * Math.cos(a)];
-  return vue(p, G(mel(1.24, 1.25, q.recul)), mel(45, 52, q.recul), 0.5, mel(0.54, 0.66, q.recul), { ouverture: mel(0.0003, 0.0001, q.recul), flou: 0.004 });
+  return vue(p, G(mel(1.24, 1.25, q.recul)), mel(47, 52, q.recul), 0.5, mel(0.52, 0.66, q.recul), { ouverture: mel(0.0003, 0.0001, q.recul), flou: 0.004 });
 }
 
 export const PLANS: PlanLong[] = [
@@ -57,7 +57,7 @@ export const PLANS: PlanLong[] = [
   pl("ARR-2", "Derrière moi, les vagues s'étaient arrêtées : lui, les yeux qui glissent de côté, la lèvre de la vague au-dessus", va([2.3, 3.0, 29.3], [1.8, 2.9, 28.8], G(1.3), G(1.3), 46, 44, 0.36, 0.6)),
   pl("ARR-3", "Net. Suspendues dans l'air : sous le rouleau, les gouttes et une mouette arrêtées", va([-12.6, 5.3, 18.2], [-10.9, 5.1, 18.6], [0, Y + 1.7, 23.4], [0, Y + 1.6, 23.4], 46, 45, 0.62, 0.66, NET)),
   pl("VIE-1", "Et pour la première fois de ma vie : son visage s'ouvre", va([1.3, 4.3, 29.2], [0.6, 4.2, 27.4], G(1.4), G(1.6), 36, 33, 0.5, 0.55, PRES)),
-  pl("VIE-2", "J'ai vu ce qu'il y avait derrière nous : de dos, la rue, les murs aveugles, la dune et une lumière", va([1.0, 5.2, 18.9], [0.55, 5.4, 18.1], G(1.1), G(1.1), 46, 47, 0.5, 0.66, NET)),
+  pl("VIE-2", "J'ai vu ce qu'il y avait derrière nous : de dos, la rue, les murs aveugles, la dune et une lumière", va([1.0, 5.2, 18.9], [0.55, 5.4, 18.1], G(1.1), G(1.1), 52, 53, 0.5, 0.71, NET)),
   pl("DUN-1", "Une dune : on avance dans la rue, elle monte derrière les toits", va([0.5, 4.2, 27.4], [0.2, 5.6, 33.0], [0, 14.5, 60], [0, 15.2, 60], 42, 40, 0.5, 0.42, NET)),
   pl("DUN-2", "Tout en haut, une vieille cabane : la caméra gravit la dune", va([6.4, 13.4, 46.5], [4.4, 16.6, 51.5], [cx, cy + 0.9, cz - 1.7], [cx, cy + 1.3, cz - 1.7], 38, 36, 0.5, 0.48, NET)),
   // ================================================================= La cabane, morceau par morceau
@@ -78,10 +78,10 @@ export const PLANS: PlanLong[] = [
   // ================================================================= La course, le bond
   pl("COU-1", "J'ai couru : il fonce vers nous dans la rue, la mer arrêtée derrière lui", (c, k) => { const p = pied(c, "garcon"); return vue(m([1.5, 3.2, 37.6], [1.2, 3.6, 38.2], k), [p[0], p[1] + 1.2, p[2]], 40, 0.5, 0.62, NET); }),
   pl("COU-2", "Dans le sable, à fond : le sable gicle, on court à côté de lui", (c, k) => { const p = pied(c, "garcon"); return vue([p[0] + mel(3.0, 2.3, k), p[1] + mel(5.2, 5.4, k), p[2] + mel(5.3, 5.6, k)], [p[0], p[1] + 1.12, p[2] - 0.1], 44, 0.47, 0.67, NET); }),
-  pl("COU-3", "Jusqu'en haut : papa ouvre les bras", (c, k) => { const p = pied(c, "garcon"); return vue(m([7.4, 13.4, 50.2], [6.8, 14.4, 51.2], k), [mel(p[0], P_BOND[0], 0.5), mel(p[1], P_BOND[1], 0.5) + 1.0, mel(p[2], P_BOND[2], 0.5)], 49, 0.5, 0.5, NET); }),
+  pl("COU-3", "Jusqu'en haut : papa ouvre les bras", (c, k) => { const p = pied(c, "garcon"); return vue(m([9.6, 15.0, 49.4], [8.2, 15.2, 50.8], k), [mel(p[0], P_BOND[0], 0.5), mel(p[1], P_BOND[1], 0.5) + 1.1, mel(p[2], P_BOND[2], 0.5)], mel(57, 47, k), 0.5, 0.5, NET); }),
   pl("BON-1", "Et il m'a attrapé : le même geste, le même cadre qu'au ponton", (_c, k) => vue(m([P_BOND[0] + 2.9, P_BOND[1] + 0.8, P_BOND[2] - 8.6], [P_BOND[0] + 2.5, P_BOND[1] + 0.7, P_BOND[2] - 8.4], k), [P_BOND[0], P_BOND[1] + 1.95, P_BOND[2]], 40, 0.5, 0.52, MOYEN)),
   pl("BON-2", "Comme quand j'avais cinq ans : le ponton doré, papa jeune, la mouette", (_c, k) => vue(m([P_LEVE[0] + 2.5, P_LEVE[1] + 0.7, P_LEVE[2] - 8.4], [P_LEVE[0] + 2.1, P_LEVE[1] + 0.6, P_LEVE[2] - 8.2], k), [P_LEVE[0], P_LEVE[1] + 1.95, P_LEVE[2]], 40, 0.5, 0.52, MOYEN)),
-  pl("BON-3", "« T'as vu ma lampe, moussaillon. » : ses mains sur mes épaules", va([4.2, 17.0, 54.0], [3.4, 16.9, 54.7], [1.4, 16.75, 59.9], [1.42, 16.8, 59.9], 38, 36, 0.5, 0.51)),
+  pl("BON-3", "« T'as vu ma lampe, moussaillon. » : ses mains sur mes épaules", va([4.2, 17.0, 54.0], [3.4, 16.9, 54.7], [1.4, 16.75, 59.9], [1.42, 16.75, 59.9], 41, 40, 0.5, 0.5)),
   // ================================================================= Ce que papa raconte
   pl("REC-1", "La nuit de la tempête : dans la cabane, sur un bout de bateau, il raconte", va([1.6, 2.1, -4.7], [1.1, 2.0, -4.2], [0.1, 1.3, 2.2], [0.0, 1.3, 2.2], 36, 34, 0.5, 0.52)),
   pl("REC-2", "Son bateau s'était cassé de l'autre côté de la dune : l'avant ici, l'arrière là", va([-3.6, 3.7, -1.9], [-2.0, 3.2, -1.0], [2.9, 0.95, 5.2], [3.1, 0.95, 5.4], 44, 40, 0.5, 0.54, NET)),
@@ -91,7 +91,7 @@ export const PLANS: PlanLong[] = [
   pl("REC-6", "Il a pas hésité : il monte", (c, k) => { const p = pied(c, "pere"); return vue([p[0] + mel(6.0, 5.6, k), p[1] + mel(1.9, 2.3, k), p[2] + mel(1.0, 2.2, k)], [p[0], p[1] + 1.4, p[2]], 41, 0.52, 0.54, MOYEN); }),
   pl("REC-7", "Y'avait quelque chose de plus important qu'elle. Nous : sa main se pose sur mon épaule", va([-1.9, 1.8, -4.4], [-1.0, 1.75, -3.3], [0.0, 1.3, 2.2], [0.05, 1.35, 2.2], 36, 33, 0.5, 0.52)),
   // ----------------------------------------------------------------- l'eau
-  pl("EAU-1", "Sauf que celui qui lui a tourné le dos : arrivé en haut, la ville à ses pieds", va([6.9, 20.0, 66.6], [6.3, 19.7, 65.9], S(1.5), S(1.5), 44, 43, 0.64, 0.6, NET)),
+  pl("EAU-1", "Sauf que celui qui lui a tourné le dos : arrivé en haut, la ville à ses pieds", va([6.9, 20.0, 66.6], [6.3, 19.7, 65.9], S(1.5), S(1.5), 44, 43, 0.36, 0.58, NET)),
   pl("EAU-2", "Il a plus le droit de redescendre : tout petit, tout en haut", va([-2.8, 9.9, 46.8], [-1.6, 9.5, 46.0], [2.4, 17.2, 60.6], [2.4, 17.3, 60.6], 38, 40, 0.52, 0.44, NET)),
   pl("EAU-3", "Il avait essayé : un pas vers le bas", va([8.9, 16.0, 58.2], [8.3, 15.8, 58.3], [P_SEUL[0], P_SEUL[1] + 1.35, 59.9], [P_SEUL[0], P_SEUL[1] + 1.2, 59.7], 38, 37, 0.52, 0.53)),
   pl("EAU-4", "À chaque pas, l'eau montait : trois pas, trois marches d'eau dans la ville", va([7.2, 25.2, 66.2], [6.6, 24.6, 65.2], [0.6, 6.4, 42], [0.5, 6.0, 41], 50, 48, 0.5, 0.52, NET)),
@@ -101,17 +101,17 @@ export const PLANS: PlanLong[] = [
   pl("HIV-1", "Pendant sept ans. Il voyait maman, tous les soirs : un seul cadre, sept hivers", va([0.75, 2.75, 5.3], [0.35, 2.7, 4.7], [0.05, 1.85, 0.4], [0.0, 1.85, 0.4], 40, 38, 0.5, 0.5, NET)),
   pl("HIV-2", "Avec ses deux tasses : maman, vue de là-haut", va([-3.4, 25.5, 60.4], [-3.6, 25.5, 60.4], [M_ASSISE[0] + 0.3, 3.3, M_ASSISE[2]], [M_ASSISE[0] + 0.45, 3.2, M_ASSISE[2]], 6.4, 4.7, 0.5, 0.52, NET)),
   pl("CRE-1", "Il criait : les mains en porte-voix", va([0.6, 16.6, 53.6], [1.2, 16.6, 54.3], S(1.55), S(1.6), 38, 36, 0.5, 0.53)),
-  pl("CRE-2", "Mais avec le bruit des vagues, personne l'entendait : elle, tout près ; lui, minuscule, là-haut", va([-46.6, 4.5, -10.2], [-46.2, 4.3, -9.7], [M_ASSISE[0], 3.15, M_ASSISE[2]], [M_ASSISE[0], 3.2, M_ASSISE[2]], 45, 43, 0.66, 0.69, { ouverture: 0.00006, flou: 0.001 })),
+  pl("CRE-2", "Mais avec le bruit des vagues, personne l'entendait : elle, tout près ; lui, minuscule, là-haut", va([-46.6, 4.5, -10.2], [-46.2, 4.3, -9.7], [M_ASSISE[0], 3.15, M_ASSISE[2]], [M_ASSISE[0], 3.2, M_ASSISE[2]], 48, 46, 0.66, 0.68, { ouverture: 0.00006, flou: 0.001 })),
   pl("LAM-1", "Alors chaque soir, il allumait sa lampe : un, deux, trois", va([5.0, 17.5, 53.0], [4.5, 17.3, 53.8], S(1.75), S(1.8), 38, 36, 0.46, 0.54)),
   pl("LAM-2", "En attendant que quelqu'un se retourne : aujourd'hui, tous les deux devant la cabane", va([3.6, 17.5, 53.2], [2.9, 17.3, 54.2], [1.95, 17.05, 60.2], [1.95, 17.1, 60.2], 39, 37, 0.5, 0.51)),
   // ================================================================= Le lendemain matin
   pl("AUB-1", "Et le lendemain matin : l'ombre des toits se retire de la plage", va([-27, 12.5, -10], [-23.5, 11.2, -8], [-8, 2.0, 17], [-7, 2.2, 18], 44, 43, 0.5, 0.55, NET)),
   pl("AUB-2", "On a découvert un truc : deux cents visages, éclairés de face", va([-8.6, 9.6, 27.0], [-10.6, 8.6, 25.4], [-12.6, 1.6, 10.4], [-12.6, 1.6, 10.2], 42, 40, 0.5, 0.52, NET)),
-  pl("AUB-3", "Que personne avait jamais vu : le facteur, le glacier, madame Perle, papa, moi, maman, Lou", va([-1.8, 17.5, 62.0], [-0.6, 17.2, 61.4], [-0.15, 13.95, 55.2], [-0.15, 13.95, 55.2], 45, 43, 0.5, 0.53)),
+  pl("AUB-3", "Que personne avait jamais vu : le facteur, le glacier, madame Perle, papa, moi, maman, Lou", va([-1.8, 17.5, 62.0], [-0.6, 17.2, 61.4], [-0.35, 13.9, 55.2], [-0.35, 13.9, 55.2], 48, 47, 0.5, 0.52)),
   pl("AUB-4", "Chez nous, le soleil se lève derrière : la cabane en ombre, le soleil sort de la dune", va([-4.6, 10.6, 43.6], [-3.4, 11.4, 44.8], [0, 13.4, 55], [0, 13.9, 55.5], 46, 44, 0.5, 0.6, NET)),
   // ================================================================= Trois tasses
   pl("TAS-1", "Et le soir, on sort trois tasses : trois, posées sur la pierre", va([-42.4, 4.5, -10.3], [-43.0, 4.25, -9.5], ROC, [ROC[0], 3.15, ROC[2]], 34, 32, 0.5, 0.53)),
-  pl("TAS-2", "Y'en a plus une seule qui refroidit : elles fument, on boit", va([-46.6, 4.3, -8.6], [-46.0, 4.1, -8.2], [ROC[0], 3.1, ROC[2]], [ROC[0], 3.05, ROC[2]], 39, 38, 0.5, 0.52)),
+  pl("TAS-2", "Y'en a plus une seule qui refroidit : elles fument, on boit", va([-46.6, 4.3, -8.6], [-46.0, 4.1, -8.2], [ROC[0], 3.0, ROC[2]], [ROC[0], 2.95, ROC[2]], 42, 41, 0.5, 0.52)),
   pl("MER-1", "La mer nous a jamais oubliés : elle respire, toute douce", va([-38.6, 5.6, 3.6], [-39.6, 4.9, 1.0], [-50, 1.6, -30], [-51, 1.6, -30], 42, 40, 0.5, 0.58, NET)),
   pl("MER-2", "Elle attendait juste qu'on regarde ailleurs : vus de la mer, ils tournent la tête", va([-40.4, 3.0, -17.4], [-41.6, 3.3, -14.6], ROC, ROC, 34, 32, 0.5, 0.55)),
   pl("TOI-1", "Alors peut-être que derrière toi aussi : eux, de dos, on s'approche", va([-40.6, 6.2, 7.4], [-42.2, 5.6, 4.9], [-43.85, 3.7, -2.6], [-43.85, 3.7, -2.6], 38, 37, 0.5, 0.56)),

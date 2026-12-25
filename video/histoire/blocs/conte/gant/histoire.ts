@@ -100,16 +100,16 @@ export const arrache = (T: number, t0: number, v: number, tau = 0.13): number =>
 export const J_TIRE = garde("tire", (d) => passe([[1.2, 1.4], [6.6, 6.0]], 1.0, E(d).c("tire"), 5.4));
 /** Les trois passants tirés par trois gants, dans trois directions. */
 export const J_G1 = garde("g1", (d) => passe([[-7, 1.9], [7.5, 1.7]], 4.9, E(d).c("guide"), 3.5));
-export const J_G2 = garde("g2", (d) => passe([[8.5, -0.5], [-8, -0.9]], 4.2, E(d).c("guide"), 3.1));
+export const J_G2 = garde("g2", (d) => passe([[8.5, -0.5], [-8, -0.9]], 6.0, E(d).c("guide"), 3.1));
 export const J_G3 = garde("g3", (d) => passe([[0.3, -13], [-0.1, 6]], 6.4, E(d).c("guide"), 2.95));
 /** La moufle bleue trotte jusqu'au monsieur ; Inès file derrière. */
 export const J_MOUFLE = garde("moufle", (d) => trajet([[-1.75, 3.1], [-0.6, 2.4], [-0.28, 1.34]], E(d).c("poche") - 0.35, 1.4, { arrivee: E(d).plonge - 0.22 }));
-export const J_FILE = garde("file", (d) => passe([[-9, -2.3], [9, -2.6]], 6.2, E(d).c("poche"), 4.6));
+export const J_FILE = garde("file", (d) => passe([[-9, -1.45], [9, -1.6]], 6.2, E(d).c("poche"), 4.6));
 export const J_TOITS = garde("toits", (d) => passe([[-9, 0.4], [12, 0.2]], 5.2, E(d).c("ville"), 3.4));
-export const J_ECOLE = garde("ecole", (d) => trajet([[-5.4, 3.6], [-2.4, 2.4], [-1.15, 1.35]], E(d).c("ecole") - 1.25, 3.2, { ryFin: 2.35 }));
+export const J_ECOLE = garde("ecole", (d) => trajet([[-5.4, 3.4], [-2.4, 2.0], [-0.85, 1.15]], E(d).c("ecole") - 1.55, 3.2, { ryFin: 1.4 }));
 export const J_PONT = garde("pont", (d) => passe([[-7, 0.9], [6, 0.9]], 4.6, E(d).c("pont"), 3.4));
-export const J_FOIREV = garde("foirev", (d) => trajet([[-5.2, 4.6], [-2.6, 3.0], [-1.35, 1.7]], E(d).c("foire0") - 1.0, 3.0, { ryFin: 2.2 }));
-export const J_REPART = garde("repart", (d) => trajet([[-1.35, 1.7], [0.6, 3.4], [3.2, 8.4]], E(d).repart, 5.2));
+export const J_FOIREV = garde("foirev", (d) => trajet([[-4.8, 3.4], [-2.4, 2.1], [-0.72, 1.2]], E(d).c("foire0") - 1.3, 3.0, { ryFin: 1.35 }));
+export const J_REPART = garde("repart", (d) => trajet([[-0.72, 1.2], [0.9, 3.2], [3.4, 8.4]], E(d).repart, 5.2));
 export const J_PORTAIL = garde("portail", (d) => trajet([[-7.5, 0.7], [-0.85, 0.5]], E(d).c("portail") - 1.05, 4.4, { arrivee: E(d).freine, ryFin: 1.15 }));
 /** Papi et Inès traversent, main dans la main (trajet du milieu de la paire). */
 export const J_SOIR = garde("soir", (d) => passe([[0, -8.5], [0, 7]], 4.4, E(d).c("soir"), 1.65));

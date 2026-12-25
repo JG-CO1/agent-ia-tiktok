@@ -6,7 +6,7 @@ import { FEN_A, FEN_A_LOIN, FEN_R, FOUR, LUEURS, PORTE_L, SONNETTE, fixe, poseAr
 import { B, BALLONS, S, Y, arbrePapier, ballon, ballonFoot, bonhomme, but, coupe, fanions, fraise, gateau, nappe, pain, panier, paquet, petit, tarte, velo } from "./objets";
 import { banc, bx, cy, liste, neige, pluie, porte, poussiere, pq, rai, repere, table, vapeur, type ListeO } from "./outils";
 import { F } from "../atelier/persos";
-import { HALOS, ROND, texArdoise, texBuee, texLueur, texLune, texRayons, texReflet } from "./toile";
+import { BUEE, HALOS, texArdoise, texBuee, texLueur, texLune, texRayons, texReflet } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
 type Teinte = keyof typeof HALOS;
@@ -22,7 +22,7 @@ function miettes(L: ListeO, T: number, t0: number, sens: 1 | -1, c: V3, R: V3, n
 }
 const OR = ["#FFD36A", "#FFB53A", "#FFF0B8", "#E89A3A"];
 /** La lumière qui déborde du pain ouvert. */
-const deborde = (L: ListeO, p: V3, cam: Cam, k: number, T: number, c: Teinte, e = 1): void => { halo(L, p, cam, 2.6 * e * k, c, 0.75 * k, 0.12); rayons(L, [p[0], p[1], p[2] - 0.12], cam, 4.6 * e * k, T * 0.35, 0.6 * k); };
+const deborde = (L: ListeO, p: V3, cam: Cam, k: number, T: number, c: Teinte, e = 1, recul = 0): void => { halo(L, recul ? [p[0], p[1] - 0.12, p[2]] : p, cam, (recul ? 1.5 : 2.6) * e * k, c, 0.75 * k, 0.12); rayons(L, [p[0], p[1], p[2] - 0.12 - recul], cam, (4.6 + 1.6 * recul) * e * k, T * 0.35, (recul ? 0.9 : 0.6) * k); };
 
 // ------------------------------------------------------------------ Objets solides qui bougent
 export const H_TABLE = 0.8, TABLE_F: V3 = [0, 0, 6.95];
@@ -51,14 +51,14 @@ function fete(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
     if (p !== "tarte") gateau(L, M, fl, T, [0.35 * v * Math.sin(T * 14), 0, -1.3 * v]); if (p !== "personne") tarte(L, page([centre ? -1.0 : p === "tarte" ? -0.95 : -0.82, H_TABLE, TABLE_F[2] + 0.02], 0.3, k, centre ? 0.5 : 0.64)); if (centre) paquet(L, page([1.0, H_TABLE, TABLE_F[2]], 0.3, k), [0.5, 0.42, 0.42], "#38B6FF", "#FFF6E0");
     if (p === "souffle") { const c: V3 = [gx, H_TABLE + 0.86, TABLE_F[2]]; if (T > e.eteint + 0.12) for (let i = 0; i < 3; i++) vapeur(L, [c[0] - 0.2 + 0.2 * i, c[1], c[2] - 0.05], T + i, cam.pos, { n: 3, h: 1.1, r: 0.3, force: 0.4, vite: 0.6 });
       // le souffle : de petites bouffées et des filets blancs, des quatre bouches jusqu'à son visage
-      const dep: V3[] = [[-1.2, 1.55, 6.15], [1.22, 1.62, 6.2], [-0.95, 2.1, 4.15], [0.95, 2.2, 4.1]], w = T - e.souffle; if (w > 0 && w < 0.85) dep.forEach((q, n) => { for (let i = 0; i < 7; i++) { const u = (w * 2.1 + i / 7 + n * 0.13) % 1, op = Math.sin(PI * u) * fen(w, 0, 0.1, 0.5, 0.85), z = m3(q, [0.1 * (i % 3) - 0.1, 1.75 + 0.1 * (i % 2), 5.5], u); if (op > 0.1) { halo(L, z, cam, 0.34 + 0.3 * u, "blanc", 0.6 * op); if (i % 2) B(L, z, [0.34, 0.022, 0.022], "#FFFFFF", "lum", null, [0, -Math.atan2(5.5 - q[2], 0.0001 - q[0]), 0.1 * (i - 3)], 1.1 * op); } } }); }
+      const dep: V3[] = [[-1.2, 1.55, 6.15], [1.22, 1.62, 6.2], [-0.95, 2.1, 4.15], [0.95, 2.2, 4.1]], w = T - e.souffle; if (w > 0 && w < 0.85) dep.forEach((q, n) => { for (let i = 0; i < 7; i++) { const u0 = (w * 2.1 + i / 7 + n * 0.13) % 1, u = 0.68 * u0, op = Math.sin(PI * u0) * fen(w, 0, 0.1, 0.5, 0.85), z = m3(q, [0.1 * (i % 3) - 0.1, 1.75 + 0.1 * (i % 2), 5.5], u); if (op > 0.1) { halo(L, z, cam, 0.34 + 0.3 * u, "blanc", 0.6 * op); if (i % 2) B(L, z, [0.34, 0.022, 0.022], "#FFFFFF", "lum", null, [0, -Math.atan2(5.5 - q[2], 0.0001 - q[0]), 0.1 * (i - 3)], 1.1 * op); } } }); }
   }
   for (const [x, z, s, i] of [[-2.05, 7.5, 0.62, 0], [2.1, 7.6, 0.7, 1], [-1.35, 8.6, 0.5, 2], [1.25, 8.9, 0.46, 3], [-0.62, 10.2, 0.4, 4], [0.95, 10.6, 0.34, 5]] as const) { const q = D(6 + i); if (q > 0.05) paquet(L, page([x, 0, z], 0.4 * (i - 1.5), q), [s, s * 0.8, s * 0.9], BALLONS[(i * 2 + 1) % 6], BALLONS[(i * 3 + 4) % 6]); }
   // confettis : ils retombent, il en reste par terre
   for (let i = 0; i < 130; i++) { const s = (T * (0.5 + 0.4 * alea(i * 3)) + 7 * alea(i * 7)) % 7, q = Math.min(1, D(2)); if (q < 0.3) break; const x = (alea(i * 5) - 0.5) * 6.4 * q, z = 3.2 + (i % 3 ? 5.6 : 8.6) * alea(i * 11), au = i % 3 === 0, y = au ? 0.02 : 7 - s; B(L, [x + (au ? 0 : 0.2 * Math.sin(T * 2 + i)), y * (au ? 1 : q), z], [0.11, 0.018, 0.08], BALLONS[i % 6], "lisse", null, au ? [0, i, 0] : [T * 3 + i, i, T * 2]); }
-  if (p === "craque") { const c = croissantFete(d, T), M2 = tr(null, [P0[0], c.y - 0.42, P0[2] + c.z + 0.04], [0, 0.04, 0]); pain(L, M2, "croissant", 1.22, c.k, "#FFD36A"); const q: V3 = [P0[0], c.y + 0.02, P0[2] + c.z + 0.2]; deborde(L, q, cam, c.k * (1 - 0.35 * k01(T, 0.5, 1.1)), T, "or", 1.2); miettes(L, T, -0.12, 1, q, [2.6, 3.4, 2.2], 120, [...OR, "#C97B2E"], 1.3); }
-  if (p === "chapeau") { const M2 = tr(null, [P0[0], 0.74, P0[2] + 0.68], [0.1, 0.04, 0]); pain(L, M2, "croissant", 1.0, 0.85, "#FFD36A"); deborde(L, [P0[0], 1.12, P0[2] + 0.85], cam, 0.5, T, "or", 0.8); }
-  if (p === "tarte" && T > e.fraise) { const u = borne((T - e.fraise) / 0.42), a: V3 = [0.62, 1.52, 5.85], b: V3 = [0.12, 1.66, 5.4], q = m3(a, b, u); if (u < 1) fraise(L, tr(null, [q[0], q[1] + 1.0 * 4 * u * (1 - u) * 0.9, q[2]], [u * 7, 0, u * 5]), 0.24); }
+  if (p === "craque") { const c = croissantFete(d, T), M2 = tr(null, [P0[0], c.y - 0.42, P0[2] + c.z + 0.04], [0, 0.04, 0]); pain(L, M2, "croissant", 1.22, c.k, "#FFD36A"); const q: V3 = [P0[0], c.y + 0.02, P0[2] + c.z + 0.2]; deborde(L, q, cam, c.k * (1 - 0.35 * k01(T, 0.5, 1.1)), T, "or", 1.2, 1.15); miettes(L, T, -0.12, 1, q, [2.6, 3.4, 2.2], 120, [...OR, "#C97B2E"], 1.3); }
+  if (p === "chapeau") { const M2 = tr(null, [P0[0], 0.74, P0[2] + 0.68], [0.1, 0.04, 0]); pain(L, M2, "croissant", 1.0, 0.85, "#FFD36A"); deborde(L, [P0[0], 1.12, P0[2] + 0.85], cam, 0.5, T, "or", 1.0, 1.3); }
+  if (p === "tarte" && T > e.fraise) { const u = borne((T - e.fraise) / 0.42), a: V3 = [0.62, 1.52, 5.85], b: V3 = [0.2, 1.52, 5.42], q = m3(a, b, u); if (u < 1) fraise(L, tr(null, [q[0], q[1] + 1.3 * u * (1 - u), q[2]], [u * 7, 0, u * 5]), 0.24); }
   if (p === "personne") miettes(L, T, e.replie - 0.05, -1, [0, 0.96, 5.72], [2.8, 4.2, 2.0], 170, OR, 0.6);
 }
 // ------------------------------------------------------------------ Au comptoir : le premier vélo, la finale, la fournée
@@ -78,7 +78,7 @@ function soirees(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
   if (p === "pique") {
     const D = (i: number): number => deplie(T, e.pique, 1e9, i), k = D(0); if (k < 0.04) return; const q = Math.min(1, k); cy(L, [0, 0.03, 5.2], [6.6 * q, 0.05, 6.4 * q], "#7CC24E", "herbe", undefined, null, undefined, false); cy(L, [0, 0.06, 5.2], [6.0 * q, 0.05, 5.8 * q], "#9AD85E", "herbe", undefined, null, undefined, false); nappe(L, page([0, 0.09, 6.95], 0, D(1)), [2.5, 1.7]); panier(L, page([0.62, 0.14, 6.9], -0.4, D(2), 1.0)); tarte(L, page([-0.5, 0.14, 7.0], 0, D(3), 0.55)); for (let i = 0; i < 3; i++) Y(L, [-0.05 + 0.24 * i, 0.27, 7.45], [0.15, 0.24, 0.15], ["#FF6A7A", "#FFD24A", "#6AC8F2"][i], "lisse");
     ([[-2.5, 3.0, 3.6, 2], [2.5, 2.9, 3.9, 3], [-0.9, 2.2, 4.6, 4], [1.1, 1.9, 5.0, 5], [-2.6, 1.6, 5.4, 6], [2.9, 1.5, 5.6, 7]] as const).forEach(([x, z, h, i]) => { const w = D(i); if (w > 0.04) arbrePapier(L, page([x, 0, z], -x * 0.1, w), h, i % 2 ? "#4FA84A" : "#6FC25A"); }); const s = D(6); if (s > 0.04) { S(L, [1.5, 6.6 * Math.min(1, s), 1.6], [1.5 * s, 1.5 * s, 0.3], "#FFE05A", "lum", null, undefined, 1.35); halo(L, [1.5, 6.6 * Math.min(1, s), 1.8], cam, 4.2, "or", 0.55); } for (let i = 0; i < 5; i++) { const x = -1.4 + 0.7 * i + 0.4 * Math.sin(T * 1.8 + i * 2), y = 2.7 + 0.45 * Math.sin(T * 2.4 + i), b = 0.7 * Math.sin(T * 16 + i); for (const g of [-1, 1]) B(L, [x + g * 0.08, y, 6.0], [0.16, 0.012, 0.13], ["#FFF0A0", "#FF9AB0", "#8AD0FF"][i % 3], "papier", null, [0, 0, g * (0.3 + b)]); }
-    deborde(L, src, cam, 0.42, T, "vert", 0.9); miettes(L, T, e.pique, 1, src, [2.8, 3.2, 2.2], 80, ["#D8FF8A", ...OR], 1.0);
+    deborde(L, src, cam, 0.42, T, "vert", 1.1, 1.0); miettes(L, T, e.pique, 1, src, [2.8, 3.2, 2.2], 80, ["#D8FF8A", ...OR], 1.0);
   }
   if (p === "neige") {
     const D = (i: number): number => deplie(T, e.neige, 1e9, i), q = Math.min(1, D(0)); if (q < 0.04) return; cy(L, [0, 0.04, 5.2], [6.8 * q, 0.08, 6.6 * q], "#DCEBFF", "neige", undefined, null, undefined, false); for (let i = 0; i < 9; i++) S(L, [-2.6 + 0.65 * i, 0.06, 7.6 + 0.5 * Math.sin(i * 2)], [0.9 * q, 0.34 * q, 0.6], "#F4F9FF", "neige"); bonhomme(L, page([0.35, 0, 3.05], 0.1, D(1), 1.12));
@@ -102,16 +102,16 @@ export function vitre7(L: ListeO, M: M4, T: number, rond: number, leve: number, 
   const e = 0.46, G = tr(M, [0.02, Y7 + 0.05, -0.5]), b: V3 = [0, 0, 0], q = surBanc(T, b, 0, 0.82), z: V3 = [0.02, Y7 + 0.05, -0.5]; for (let i = 0; i < 3; i++) B(L, [0, 0.4 * e * 0.92 - 0.02, (-0.24 + 0.24 * i) * e], [1.5, 0.045, 0.1], "#C88446", "bois", G); for (let i = 0; i < 2; i++) B(L, [0, (0.72 + 0.28 * i) * e, -0.46 * e], [1.5, 0.09, 0.035], "#C88446", "bois", G); for (const x of [-0.6, 0.6]) B(L, [x, 0.09, 0], [0.06, 0.18, 0.34], "#2E3850", "metal", G);
   const petitL = liste(), a = anis([0, 0, 0], 0, { ...q.pose, torse: mel(0.28, 0.02, leve), tete: [0, mel(0.6, -0.12, leve), 0], bg: [-0.75, -0.18, -1.35], bd: [-0.75, -0.18, -1.35] }, leve > 0.5 ? F("grand", "inquiet", "ferme") : F("bas", "triste", "ferme"), { rouge, ombre: 0.12 }, {}, "vu"); personnage(petitL, a, T); const K = tr(M, z, undefined, e);
   for (const n of ["b", "c", "s"] as const) for (const x of petitL[n]) L[n].push({ ...x, m: K.clone().multiply(x.m), nom: false }); for (const x of petitL.p) L.p.push({ ...x, m: K.clone().multiply(x.m) });
-  if (rond >= 0) pq(L, [0, Y7 + H7 / 2, 0.03], [L7, H7], texBuee(rond), { M, alpha: true, brut: 0.95 }); B(L, [0, Y7 + H7 / 2, 0.0], [L7, H7, 0.02], "#BFDCF4", "verre", M);
+  if (rond >= 0) pq(L, [0, Y7 + H7 / 2, 0.03], [L7, H7], texBuee(rond), { M, alpha: true, brut: 0.95 });
 }
 /** Le bout du doigt sur la vitre : il suit le rond. */
-const surRond = (M: M4, k: number, z = 0.1): V3 => { const a = -PI / 2 + 2 * PI * k, r = ROND.r * L7; return pt(M, [(ROND.u - 0.5) * L7 + Math.cos(a) * r, Y7 + H7 * (1 - ROND.v) - Math.sin(a) * r, z]); };
+const surRond = (M: M4, k: number, z = 0.1): V3 => { const a = -PI / 2 + 2 * PI * k, R = BUEE.sept, r = R.r * L7; return pt(M, [(R.u - 0.5) * L7 + Math.cos(a) * r, Y7 + H7 * (1 - R.v) - Math.sin(a) * r, z]); };
 function septieme(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
   const e = E(d), m = painMordu(d, T), c: V3 = [p === "mordu" ? m.p[0] : -0.55, p === "mordu" ? m.p[1] + 0.3 : p === "moi" ? 1.18 : 1.34, 5.72], k = p === "mordu" ? m.k : 1, souffle = 0.9 + 0.1 * Math.sin(T * 2.2); halo(L, c, cam, 2.0 * k, "bleu", 0.7 * k * souffle, 0.2);
   // une brume bleue coule du pain, sans bruit
   const v = p === "mordu" ? T - e.mord - 0.2 : 5; for (let i = 0; i < 9; i++) { const u = (T * 0.32 + i / 9) % 1; if (u * 1.6 > v) continue; halo(L, [c[0] + 0.55 * Math.sin(i * 2.1) * u + 0.1, c[1] - 1.05 * u * u, c[2] + 0.35 * u], cam, 0.4 + 1.1 * u, "bleu", 0.42 * Math.sin(PI * u)); }
   if (p === "pasfete") { const u = T - e.oeil - 0.36, q: V3 = [c[0] + 0.3, Math.max(0.03, c[1] - 0.2 - 6 * Math.max(0, u) ** 2), 5.9]; if (u > 0) S(L, q, [0.08, 0.06, 0.08], "#D79A4C", "mat"); }
-  if (p === "fenetre" || p === "moi") { const o = p === "moi" ? 1 : deplie(T, e.vitre), M = page(FEN7, RY7, o), r = p === "moi" ? 16 : Math.floor(16 * k01(T, e.rond, e.rondFin)); if (o > 0.04) { vitre7(L, M, T, r, p === "moi" ? 1 : 0, p === "moi" ? 1 : 0.15); halo(L, pt(M, [0, Y7 + H7 / 2, 0.1]), cam, 4.4 * o, "bleu", 0.35 * o); }
+  if (p === "fenetre" || p === "moi") { const o = p === "moi" ? 1 : deplie(T, e.vitre), M = page(FEN7, RY7, o), r = p === "moi" ? 16 : Math.floor(16 * k01(T, e.rond, e.rondFin)); if (o > 0.04) { vitre7(L, M, T, r, p === "moi" ? 1 : 0, p === "moi" ? 1 : 0.15); halo(L, pt(M, [0, Y7 + H7 / 2, -1.3]), cam, 6.4 * o, "bleu", 0.6 * o); }
     if (p === "fenetre" && T > e.rond - 0.42) { // une manche verte entre par le bord droit de l'image, l'index suit le rond
       const x = k01(T, e.rond - 0.4, e.rond), b = surRond(M, k01(T, e.rond, e.rondFin)), a: V3 = [4.4, 2.0, 5.5], f = m3([3.4, 1.9, 5.2], b, x), dir = [f[0] - a[0], f[1] - a[1], f[2] - a[2]] as V3, l = Math.hypot(...dir), n = dir.map((q) => q / l) as V3, at = (s: number): V3 => [f[0] - n[0] * s, f[1] - n[1] * s, f[2] - n[2] * s], ry = -Math.atan2(n[2], n[0]), rz = Math.asin(n[1]), G = (s: number): M4 => tr(null, at(s), [0, ry, rz]); B(L, [0, 0, 0], [0.24, 0.085, 0.085], "#F4CEAA", "peau", G(0.12)); B(L, [0, -0.02, 0], [0.26, 0.24, 0.24], "#F4CEAA", "peau", G(0.34)); B(L, [0, 0, 0], [0.1, 0.32, 0.33], "#A8E0B4", "laine", G(0.52)); for (let i = 0; i < 9; i++) B(L, [0, 0, 0], [0.3, 0.33, 0.34], i % 2 ? "#2E9A5A" : "#38AE68", "laine", G(0.7 + 0.29 * i)); } }
 }
@@ -127,7 +127,7 @@ function chambre(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
   // la lampe de la cour, la fenêtre d'Anis (éteinte ; elle s'allume avec la dernière image)
   halo(L, [-3.3, BAS + 4.1, -10.4], cam, 4.6, "or", 0.6, 0.4); halo(L, [-2.0, BAS + 0.5, -10.4], cam, 4.8, "or", 0.25); const fa = 0.18 + 0.82 * fin; B(L, FEN_A_LOIN, [0.98, 1.48, 0.06], "#FFC468", "lum", null, undefined, 1.3 * fa); halo(L, [FEN_A_LOIN[0], FEN_A_LOIN[1], -23.6], cam, 4.4, "or", 0.55 * fin);
   // la vitre, la buée, le compte des soirs du bout du doigt
-  const buee = p === "cour" ? 1 : p === "demain" ? 0.85 : (() => { const q = e.nuits, a = q[n], b = q[n + 1] ?? e.finNuits, u = borne((T - a) / Math.max(0.1, b - a)); return 0.5 + 0.5 * Math.sin(PI * borne(u * 1.05)); })(), op = Math.round(Math.max(0.35, buee) * 20) / 20; pq(L, [xc, yc, 0.04], [LV, HV], texBuee(16, p === "cour" ? 0 : n + 1), { alpha: true, opac: op, brut: 0.92 });
+  const buee = p === "cour" ? 1 : p === "demain" ? 0.85 : (() => { const q = e.nuits, a = q[n], b = q[n + 1] ?? e.finNuits, u = borne((T - a) / Math.max(0.1, b - a)); return 0.5 + 0.5 * Math.sin(PI * borne(u * 1.05)); })(), op = Math.round(Math.max(0.35, buee) * 20) / 20; pq(L, [xc, yc, 0.04], [LV, HV], texBuee(16, p === "cour" ? 0 : n + 1, p === "cour" ? "cour" : "soirs"), { alpha: true, opac: op, brut: 0.92 });
   // la poignée de laiton
   B(L, [POIGNEE[0] + 0.06, POIGNEE[1], 0.12], [0.13, 0.42, 0.06], "#E2B344", "metal"); B(L, [POIGNEE[0], POIGNEE[1] - 0.06, 0.24], [0.42, 0.1, 0.1], "#F6CC5A", "metal"); halo(L, [POIGNEE[0], POIGNEE[1] - 0.05, 0.34], cam, 0.8, "or", 0.4);
   // sa petite lampe, et la veste sur la patère quand elle l'a ôtée

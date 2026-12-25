@@ -84,7 +84,7 @@ function leTour(d: Donnees, T: number): ActeurM {
 export const P_GLACIER: V3 = [KIOSQUE[0] - 2.95, Y, 24.0];
 export const lacheA = (d: Donnees): number => K(d).lache - 0.12;
 /** Où sont ses mains quand il lâche : les cornets partent de là. */
-const mainsG = (T: number): { g: V3; d: V3 } => { const p = P_GLACIER, o = 0.03 * Math.sin(T * 9); return { g: [p[0] - 0.42, p[1] + 1.62 + o, p[2] - 0.62], d: [p[0] + 0.42, p[1] + 1.62 - o, p[2] - 0.62] }; };
+const mainsG = (T: number): { g: V3; d: V3 } => { const p = P_GLACIER, o = 0.03 * Math.sin(T * 9); return { g: [p[0] - 0.42, p[1] + 1.4 + o, p[2] - 0.66], d: [p[0] + 0.42, p[1] + 1.4 - o, p[2] - 0.66] }; };
 export function cornetsA(d: Donnees, T: number): Array<{ p: V3; r: V3 }> {
   const t0 = lacheA(d), m = mainsG(t0), u = Math.max(0, T - t0); if (T < t0) return []; // dans ses mains : dessinés par lui
   return ([[m.g, -0.9, 1], [m.d, 0.8, -1], [[m.g[0] + 0.12, m.g[1], m.g[2]], -0.25, 1], [[m.d[0] - 0.12, m.d[1], m.d[2]], 0.3, -1]] as Array<[V3, number, number]>).map(([q, vx, s], i) => { const y = q[1] + (1.6 + 0.4 * i) * u - 7.5 * u * u, sol = Y + 0.12, tb = (1.6 + 0.4 * i + Math.sqrt((1.6 + 0.4 * i) ** 2 + 30 * (q[1] - sol))) / 15, w = Math.min(u, tb); return { p: [q[0] + vx * w, Math.max(sol, y), q[2] - 0.5 * w] as V3, r: [s * 4.4 * w, i, 2.6 * s * w] as V3 }; });
@@ -113,8 +113,15 @@ function regardeVille(d: Donnees, T: number, s: Seg): ActeurM {
 
 // ------------------------------------------------------------------ L'homme à la lampe
 const SOLC = CABANE[1] + 0.08;
+/** « La barbe toute blanche » : le visage peint n'a qu'une ombre ; la barbe est posée dessus, en laine, la bouche libre. `k` 0..1 : elle pousse. */
+export function barbeBlanche(L: ListeO, tete: M4, k = 1, c = "#F6F3EC"): void {
+  if (k < 0.05) return; const B = (p: V3, s: V3) => bx(L, p, s, c, "laine", undefined, tete, undefined, false), h = mel(0.08, 0.27, k);
+  B([0, 0.075 - h / 2, 0.3], [0.84, h, 0.34]); B([0, 0.06 - h, 0.34], [0.5 * k, 0.12, 0.24]); // le menton, et la pointe
+  for (const s of [-1, 1]) { B([s * 0.355, 0.17, 0.4], [0.13, 0.3 * k + 0.04, 0.09]); B([s * 0.43, 0.2, 0.2], [0.07, 0.42 * k, 0.42]); if (k > 0.6) B([s * 0.115, 0.248, 0.43], [0.2, 0.055, 0.07]); }
+}
+const avecBarbe = (A: ActeurM[]): ActeurM[] => A.map((a) => (a.id === "pere7" ? { ...a, plus: (L, sq, t) => { a.plus?.(L, sq, t); barbeBlanche(L, (sq as Sq).tete); } } : a));
 /** À la fenêtre, la lampe pend devant ses doigts, du côté de celui qui regarde. */
-export const DECALE = (s: Seg): V3 => (s === "HAU-1" ? [0.24, 0.0, 0.02] : s === "FEN-1" || s === "HOM-1" ? [-0.08, 0.02, -0.2] : NUL);
+export const DECALE = (s: Seg): V3 => (s === "HAU-1" ? [0.24, 0.0, 0.02] : s === "FEN-1" || s === "HOM-1" ? [-0.08, 0.02, -0.2] : s === "LAM-1" ? [0.16, 0.06, -0.3] : NUL);
 /** Papa, assis derrière la fenêtre. `x` : le long du mur. */
 function aLaFenetre(d: Donnees, T: number, s: Seg): ActeurM {
   // « une lampe » : lui est caché derrière le mur, entre la fenêtre et la porte ; on ne voit que sa main. Puis il est là, assis derrière la vitre absente.
@@ -130,7 +137,7 @@ export const mainLampe = (s: Seg): "g" | "d" => (s === "FEN-1" || s === "HOM-1" 
 export const PORTE_X = CABANE[0] + 1.26, P_DEHORS: V3 = pDune(1.32, 60.3), MARCHES = [{ x: PORTE_X, y: SOLC - 0.55, z: 61.84, l: 1.5, p: 0.52 }, { x: PORTE_X, y: SOLC - 1.1, z: 61.27, l: 1.7, p: 0.62 }];
 type Pas = [t0: number, t1: number, z: number, y: number];
 /** Un pied, pas après pas : il avance d'abord au-dessus de la marche, il descend ensuite (`yb` : l'appui, qui guide le corps). */
-const piedA = (T: number, z0: number, y0: number, P: Pas[]): { z: number; y: number; yb: number } => { let z = z0, y = y0, yb = y0; for (const [a, b, z1, y1] of P) { const u = borne((T - a) / (b - a)); z = mel(z, z1, lisse(borne(u / 0.7))); y = mel(y, y1, lisse(borne((u - 0.5) / 0.5))) + 0.12 * Math.sin(PI * borne(u / 0.8)); yb = mel(yb, y1, lisse(borne((u - 0.2) / 0.8))); } return { z, y, yb }; };
+const piedA = (T: number, z0: number, y0: number, P: Pas[]): { z: number; y: number; yb: number } => { let z = z0, y = y0, yb = y0; for (const [a, b, z1, y1] of P) { const u = borne((T - a) / (b - a)); z = mel(z, z1, lisse(borne(u / 0.7))); y = mel(y, y1, lisse(borne((u - 0.58) / 0.42))) + 0.2 * Math.sin(PI * borne(u / 0.8)); yb = mel(yb, y1, lisse(borne((u - 0.2) / 0.8))); } return { z, y, yb }; };
 function sort(d: Donnees, T: number, s: Seg): ActeurM {
   const e = ECH.pere7, a = deb(d, "SOR-1"), leve = k01(T, deb(d, "SOR-2") - 0.35, deb(d, "SOR-2") + 0.2), sable = (z: number) => solD(1.3, z), [m1, m2] = MARCHES;
   if (s === "SOR-2") { const v = T - deb(d, s); return pers(T, "pere7", P_DEHORS, F(v > 1.2 ? "plisse" : "normal", "triste", v > 1.3 ? "doux" : "ferme", [0, 0.14], undefined, 1), { bd: [-0.55, 0.3, -1.0], bg: [-0.1, 0.12, -0.25], tete: [0.05 * Math.sin(T * 0.9), mel(0.22, 0.05, leve), 0], torse: 0.05, fort: 0.35, plus: tempete(1) }); }
@@ -220,7 +227,7 @@ function seul(d: Donnees, T: number, s: Seg): ActeurM[] {
     case "CRE-1": { const c = k01(T, deb(d, s) - 0.05, deb(d, s) + 0.28); return [pers(T, "pere", P_SEUL, F("plisse", "inquiet", "o"), { ...porteVoix(P_SEUL, FACE_MER, e, c, T), ouv: T > k.criait - 0.1 ? (Math.sin(T * 9) > -0.6 ? 2 : 1) : 0, fort: 0.7, plie: 0.05 * c })]; }
     case "CRE-2": { const c = 0.5 + 0.5 * Math.sin(T * 2.2); return [pers(T, "pere", P_SEUL, F("plisse", "inquiet", "o"), { ...porteVoix(P_SEUL, FACE_MER, e, 0.7 + 0.3 * c, T), ouv: 2 }), assise(T, "mere", M_ASSISE, F("normal", "triste", "ferme", [0, -0.05], undefined, 1), { giron: true })]; }
     case "HIV-2": return [assise(T, "mere", M_ASSISE, F("normal", "triste", "ferme"), { giron: true })];
-    case "LAM-1": { const a = deb(d, s), u = k01(T, k.allumait - 0.5, k.allumait - 0.08), on = Math.max(coups3(T, k.allumait, k.allumait + 0.62, k.allumait + 1.24), 0); return [pers(T, "pere", P_SEUL, F("normal", "triste", T > k.allumait ? "doux" : "ferme", [0, 0.05], undefined, 1), { regard: M, d: vers([P_SEUL[0] + 0.5, P_SEUL[1] + 1.5, P_SEUL[2] - 0.6], [P_SEUL[0] + 0.98, P_SEUL[1] + 2.95, P_SEUL[2] - 0.4], u), bg: [-0.12, 0.14, -0.3], fort: 0.25, torse: -0.02, plus: tempete(on) })]; void a; }
+    case "LAM-1": { const a = deb(d, s), u = k01(T, k.allumait - 0.5, k.allumait - 0.08), on = Math.max(coups3(T, k.allumait, k.allumait + 0.62, k.allumait + 1.24), 0); return [pers(T, "pere", P_SEUL, F("normal", "triste", T > k.allumait ? "doux" : "ferme", [0, 0.05], undefined, 1), { regard: M, d: vers([P_SEUL[0] + 0.5, P_SEUL[1] + 1.5, P_SEUL[2] - 0.6], [P_SEUL[0] + 0.98, P_SEUL[1] + 2.95, P_SEUL[2] - 0.4], u), bg: [-0.12, 0.14, -0.3], fort: 0.25, torse: -0.02, plus: tempete(on, "d", DECALE(s)) })]; void a; }
   }
   return [];
 }
@@ -244,9 +251,9 @@ export const P_HIVER: V3 = [1.42, 0, 1.5], MINI = { p: [-2.75, -1.95, -11.5] as 
 export function hiver(d: Donnees, T: number): { i: number; k: number; x: number } { const a = deb(d, "HIV-1"), b = fin(d, "HIV-1"), pas = (b - a - 0.1) / 7, u = Math.max(0, (T - a) / pas), i = Math.min(6, Math.floor(u)); return { i, k: k01(u - i, 0, 0.45), x: u }; }
 const mc = (a: string, b: string, k: number): string => { const n = parseInt(a.slice(1), 16), m = parseInt(b.slice(1), 16), f = (s: number) => Math.round(mel((n >> s) & 255, (m >> s) & 255, k)).toString(16).padStart(2, "0"); return `#${f(16)}${f(8)}${f(0)}`; };
 function auCarreau(d: Donnees, T: number): ActeurM[] {
-  const h = hiver(d, T), v = borne((h.i + h.k) / 6.4), ry = PI + 0.92, p = P_HIVER, e = ECH.pere, mel1 = (a: string, b: string) => mc(a, b, v); let q = assisSur(T, 0.6, e, 1, { bg: [-0.8, 0.0, -1.0], bd: [-0.8, 0.0, -1.0] });
-  q = respire({ ...q, torse: 0.1 + 0.04 * v, tete: [0.12, 0.13 + 0.03 * v, 0] }, T, 1, 0.12); const m: V3 = [0.52, 1.2, 0.5]; q = saisir(p, ry, e, q, { g: m });
-  return [perso("pere", p, ry, q, v > 0.5 ? F("normal", "triste", "ferme", [0, 0.08], ["rides", "barbe"]) : F("normal", "triste", "ferme", [0, 0.08], v > 0.25 ? ["barbe"] : []), { posture: "assis", style: { ...STYLES.pere, poil: mel1("#3A2416", "#EEEAE4"), c3: mel1("#C8282E", "#B0645C"), haut: mel1("#F2F0EA", "#E6E2D8"), c2: mel1("#22305C", "#3A4668") }, etat: { saisit: ["tabouret", "appui"] } })];
+  const h = hiver(d, T), v = borne((h.i + h.k) / 6.4), ry = PI + 0.92, p = P_HIVER, e = ECH.pere, mel1 = (a: string, b: string) => mc(a, b, v); let q = assisSur(T, 0.6, e, 1, { bg: [-0.62, 0.02, -0.72], bd: [-0.62, 0.02, -0.72] });
+  q = respire({ ...q, torse: 0.1 + 0.04 * v, tete: [0.12, 0.13 + 0.03 * v, 0] }, T, 1, 0.12); 
+  return [perso("pere", p, ry, q, v > 0.5 ? F("normal", "triste", "ferme", [0, 0.08], ["rides", "barbe"]) : F("normal", "triste", "ferme", [0, 0.08], v > 0.25 ? ["barbe"] : []), { posture: "assis", style: { ...STYLES.pere, poil: mel1("#3A2416", "#EEEAE4"), c3: mel1("#C8282E", "#B0645C"), haut: mel1("#F2F0EA", "#E6E2D8"), c2: mel1("#22305C", "#3A4668") }, plus: (L, sq) => barbeBlanche(L, (sq as Sq).tete, k01(v, 0.12, 0.95), mel1("#8A6A50", "#F6F3EC")), etat: { saisit: ["tabouret", "appui"] } })];
 }
 
 // ------------------------------------------------------------------ Maintenant : papa et lui, en haut, devant la mer arrêtée
@@ -326,5 +333,5 @@ function calcule(d: Donnees, T: number, s: Seg): ActeurM[] {
   }
 }
 let dernier: { d: Donnees; T: number; A: ActeurM[] } | null = null;
-export function jeu(d: Donnees, T: number): ActeurM[] { if (dernier && dernier.d === d && dernier.T === T) return dernier.A; const A = calcule(d, T, H.seg(d, T) as Seg); dernier = { d, T, A }; return A; }
+export function jeu(d: Donnees, T: number): ActeurM[] { if (dernier && dernier.d === d && dernier.T === T) return dernier.A; const A = avecBarbe(calcule(d, T, H.seg(d, T) as Seg)); dernier = { d, T, A }; return A; }
 void suit; void bx; void tube; void cles; void mixP; void corps; void ySable; void HAUTE; void FACE; void regarde; void ((x: ListeO | M4 | Mb) => x);

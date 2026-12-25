@@ -1,2 +1,2 @@
-import type { Son } from "../../../Audio";
+import type { Son } from "../../minuit/sons";
 export const sonsGant = (): Son[] => [];

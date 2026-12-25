@@ -46,12 +46,17 @@ export const texReflet = (): THREE.CanvasTexture => texture("fou|reflet", 512, 7
 /** La lune, du croissant (0) à la pleine lune (10). */
 export const texLune = (n: number): THREE.CanvasTexture => texture(`fou|lune${n}`, 256, 256, (c) => { c.clearRect(0, 0, 256, 256); const k = Math.cos((n / 10) * Math.PI), g = c.createRadialGradient(128, 128, 60, 128, 128, 126); g.addColorStop(0, "rgba(255,244,206,0.42)"); g.addColorStop(1, "rgba(255,244,206,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.fillStyle = "#FFF3CC"; c.beginPath(); c.arc(128, 128, 70, -Math.PI / 2, Math.PI / 2); c.ellipse(128, 128, Math.max(0.5, Math.abs(k) * 70), 70, 0, Math.PI / 2, -Math.PI / 2, k > 0); c.closePath(); c.fill(); });
 // ------------------------------------------------------------------ La buée
+/** Une vitre : où est le rond (fractions de la feuille, depuis le coin haut gauche ; rayon en part de la largeur), densité du voile et sa teinte. */
+export type Buee = { u: number; v: number; r: number; voile: number; bord: number; teinte: string };
+/** `sept` = la fenêtre sortie du petit pain ; `cour` = la vitre de Romane quand on y colle le nez ; `soirs` = la même, vue de la chambre (le voile est fin : on doit voir la lune, la pluie, le banc). Les ronds sont centrés sur le garçon, vu de la caméra de chaque plan. */
+export const BUEE = { sept: { u: 0.525, v: 0.72, r: 0.265, voile: 0.56, bord: 0.46, teinte: "184,210,240" }, cour: { u: 0.475, v: 0.685, r: 0.24, voile: 0.6, bord: 0.4, teinte: "168,198,234" }, soirs: { u: 0.715, v: 0.81, r: 0.25, voile: 0.26, bord: 0.4, teinte: "142,176,226" } } as const satisfies Record<string, Buee>;
 /** Buée sur la vitre. `rond` 0..16 = part du rond déjà dessinée (16 = le rond est essuyé, on voit à travers) ; `traits` = bâtons du compte des soirs, tracés du bout du doigt. */
-export const texBuee = (rond: number, traits = 0, teinte = "206,228,246"): THREE.CanvasTexture => texture(`fou|buee|${rond}|${traits}|${teinte}`, 640, 840, (c) => {
-  c.clearRect(0, 0, 640, 840); c.fillStyle = `rgba(${teinte},0.66)`; c.fillRect(0, 0, 640, 840);
-  const v = c.createRadialGradient(320, 440, 120, 320, 440, 560); v.addColorStop(0, "rgba(255,255,255,0)"); v.addColorStop(1, "rgba(236,246,255,0.5)"); c.fillStyle = v; c.fillRect(0, 0, 640, 840);
+export const texBuee = (rond: number, traits = 0, ou: keyof typeof BUEE = "sept"): THREE.CanvasTexture => texture(`fou|buee|${rond}|${traits}|${ou}`, 640, 840, (c) => {
+  const V: Buee = BUEE[ou];
+  c.clearRect(0, 0, 640, 840); c.fillStyle = `rgba(${V.teinte},${V.voile})`; c.fillRect(0, 0, 640, 840);
+  const v = c.createRadialGradient(320, 440, 120, 320, 440, 560); v.addColorStop(0, "rgba(255,255,255,0)"); v.addColorStop(1, `rgba(222,236,255,${V.bord})`); c.fillStyle = v; c.fillRect(0, 0, 640, 840);
   c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 26; i++) { const x = al(i * 3 + 2) * 640, y = al(i * 5) * 500, l = 60 + 300 * al(i * 7), g = c.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.5)"); c.fillStyle = g; c.fillRect(x, y, 3 + 4 * al(i), l); }
-  const X = 268, Y = 590, R = 142;
+  const X = V.u * 640, Y = V.v * 840, R = V.r * 640;
   if (rond >= 16) { const g = c.createRadialGradient(X, Y, R * 0.86, X, Y, R * 1.06); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.beginPath(); c.arc(X, Y, R * 1.08, 0, P2); c.fill(); }
   else if (rond > 0) { c.strokeStyle = "rgba(0,0,0,1)"; c.lineWidth = 46; c.lineCap = "round"; c.beginPath(); c.arc(X, Y, R, -Math.PI / 2, -Math.PI / 2 + (P2 * rond) / 16); c.stroke(); }
   // le compte des soirs, par paquets de cinq
@@ -59,5 +64,3 @@ export const texBuee = (rond: number, traits = 0, teinte = "206,228,246"): THREE
   for (let i = 0; i < traits; i++) { const g = Math.floor(i / 5), q = i % 5, x = 66 + g * 196, y = 62; c.beginPath(); if (q < 4) { c.moveTo(x + q * 38, y); c.lineTo(x + q * 38 - 4, y + 108); } else { c.moveTo(x - 24, y + 92); c.lineTo(x + 138, y + 18); } c.stroke(); }
   c.globalCompositeOperation = "source-over";
 });
-/** Où est le rond dans la feuille de buée (fractions depuis le coin haut gauche) et son rayon (fraction de la largeur). */
-export const ROND = { u: 268 / 640, v: 590 / 840, r: 142 / 640 } as const;
