@@ -23,7 +23,7 @@ Compteur de règles : 31 → **32** (`histoires/compteur-regles.txt`), par la vi
 | Hashtags | #Shorts #Storytime #GrandeSoeur #Chaussures #Famille #Emotion | #Shorts #Regle32 #InThisTown #Vu #Papa #JeTaime | #Shorts #Humour #Maman #Drole #Sketch #Famille |
 | Miniatures (1080×1920) | `miniature.jpg` et `miniature_b.jpg` | `miniature.jpg` et `miniature_b.jpg` | `miniature.jpg` et `miniature_b.jpg` |
 | Volume | −16,6 LUFS, crête −3,7 dBFS | −17,1 LUFS, crête −3,1 dBFS | −16,6 LUFS, crête −3,8 dBFS |
-| Physique 3D | cordonnerie-soeur (cordonnerie) : 2198 images, 0 grave(s), 0 moyenne(s), 1 légère(s) | regle-vu (vu) : 2180 images, 0 grave(s), 0 moyenne(s), 1 légère(s) | humour-maman-trouve (armoire) : 2202 images, 0 grave(s), 38 moyenne(s), 2 légère(s) |
+| Physique 3D | cordonnerie-soeur (cordonnerie) : 2198 images, 0 grave(s), 1 moyenne(s), 1 légère(s) | regle-vu (vu) : 2180 images, 0 grave(s), 0 moyenne(s), 1 légère(s) | humour-maman-trouve (armoire) : 2202 images, 0 grave(s), 38 moyenne(s), 2 légère(s) |
 
 Détail des mesures dans le `controles.md` de chaque dossier.
 

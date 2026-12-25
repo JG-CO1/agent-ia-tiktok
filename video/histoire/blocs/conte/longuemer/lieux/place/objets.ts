@@ -16,7 +16,7 @@ export function eauPort(T: number, o: { cx?: number; amp?: number } = {}): Grill
     const a = (u - 0.5) * 2, x = cx + Math.sign(a) * (Math.abs(a) * 30 + Math.abs(a) ** 3.4 * 420), z = v < 0.72 ? Z_QUAI + 0.3 - (v / 0.72) ** 1.15 * 52 : -39.7 - ((v - 0.72) / 0.28) ** 2.3 * 440;
     const D = Math.max(0, Z_QUAI - z), loin = LOIN / (LOIN + D); // les rides grandissent avec la distance : rien ne scintille à l'horizon
     const large = lisse((-z - 4) / 26), A = amp * mel(0.07, 0.46, large), h = A * (0.5 * Math.sin(x * 0.55 + z * 0.35 - T * 1.1) + 0.5 * Math.sin(x * 0.23 - z * 0.5 + T * 0.9) + 0.3 * Math.sin(x * 1.3 + z * 1.1 + T * 1.7) + 0.2 * Math.sin(z * 2.3 - x * 0.7 + T * 2.1));
-    return { p: [x, h * (z < -60 ? 0.5 : 1), z], l: [(x - cx) * loin, -19 * (1 - 1 / (1 + D / 38) ** 2) - h * 1.2 * loin, 0], s: borne(mel(0.5, 0.2, large) + 0.5 * h + 0.05 * Math.sin(x * 0.3 + z * 0.5)), e: borne(large * lisse((h - 0.3) / 0.14) * 0.7 + 0.55 * lisse((z - Z_QUAI + 0.5) / 0.6) * (0.5 + 0.5 * Math.sin(x * 2.1 + T * 1.3))) };
+    return { p: [x, h * (z < -60 ? 0.5 : 1), z], l: [(x - cx) * loin, (-D * 25) / (25 + D) - h * 1.2 * loin, 0], s: borne(mel(0.5, 0.2, large) + 0.5 * h + 0.05 * Math.sin(x * 0.3 + z * 0.5)), e: borne(large * lisse((h - 0.3) / 0.14) * 0.7 + 0.55 * lisse((z - Z_QUAI + 0.5) / 0.6) * (0.5 + 0.5 * Math.sin(x * 2.1 + T * 1.3))) };
   } };
 }
 

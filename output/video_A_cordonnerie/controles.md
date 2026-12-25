@@ -13,7 +13,7 @@ Mesures faites sur le MP4 livré (`output/video_A_cordonnerie/VIDEO_A_CORDONNERI
 | Images-flash | aucune |
 | Fluidité | cadence constante de 30 i/s ; plus long passage presque immobile : 0,0 s ; du mouvement autour de toutes les coupes ; aucun saut au milieu d'un plan |
 | Clignotement (personnes photosensibles) | 0,5 flash(s) par seconde au pire, limite 3 |
-| Physique 3D | cordonnerie-soeur (cordonnerie) : 2198 images, 0 grave(s), 0 moyenne(s), 1 légère(s) |
+| Physique 3D | cordonnerie-soeur (cordonnerie) : 2198 images, 0 grave(s), 1 moyenne(s), 1 légère(s) |
 | Personnages entiers dans le cadre | 32 plans sur 32 avec les personnages entiers (100 %, il en faut 67) ; 32 plans larges ou moyens, 0 plans resserrés, 0 gros plans ; 0 alerte grave ; à noter : s6p2 à 27,51 s (amoureux coupé (droite, 0.7 s)), s9p2 à 44,49 s (anais coupé (gauche, 1.5 s)), s10p3 à 50,91 s (anais coupé (droite, 0.6 s) ; fille hors zone sûre (0.7 s)) |
 | Ouverture | entre 0,0 et 0,5 s, 81 % de l'image a changé (hors bandeau et sous-titres) ; coupes avant 4 s : 1,04 s, 2,07 s, 3,78 s ; son à 0,0 s : -21,4 dB ; aucune alerte |
 | Langage | familier : 0 / 1 |
