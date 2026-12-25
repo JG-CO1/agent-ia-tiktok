@@ -60,7 +60,7 @@ export function linge(L: ListeO, P: V3[], T: number, n: number, e: number, g = 0
 export function envol(L: ListeO, A: V3, B: V3, tau: number, n: number, e: number): void {
   for (let i = 0; i < n; i++) {
     const u = mel(0.2, 0.8, i / (n - 1)), v = 1 - Math.exp(-tau / 0.75), a = alea(i * 5 + 1), b = alea(i * 11 + 4), x0 = mel(A[0], B[0], u), xm = (A[0] + B[0]) / 2, y0 = mel(A[1], B[1], u) - 0.3, haut = (1.5 + 1.9 * a) * v - 0.12 * tau * tau, large = lisse(borne((haut - 1.15) / 0.9));
-    image(L, [xm + (x0 - xm) * mel(1, 0.7, Math.min(1, tau * 4)) + large * (u - 0.5) * 3.2 + 0.1 * Math.sin(tau * 5 + i), y0 + haut, A[2] + (0.4 + 1.5 * b) * v], [0.5 * Math.sin(tau * 6 + i * 2) * v, 0.55 * Math.sin(tau * 4.2 + i) * v, (a - 0.5) * 2.4 * v + 0.3 * Math.sin(tau * 5 + i * 3)], e, i, false);
+    image(L, [xm + (x0 - xm) * mel(1, 0.7, Math.min(1, tau * 4)) + large * (u - 0.5) * 3.2 + 0.1 * Math.sin(tau * 5 + i), y0 + haut, A[2] + 0.3 - (0.75 + 1.3 * b) * lisse(borne((tau - 0.12) / 0.7))], [0.5 * Math.sin(tau * 6 + i * 2) * v, 0.55 * Math.sin(tau * 4.2 + i) * v, (a - 0.5) * 2.4 * v + 0.3 * Math.sin(tau * 5 + i * 3)], e, i, false);
   }
 }
 /** Un lien fin entre deux personnes : `n` fils presque collés. */

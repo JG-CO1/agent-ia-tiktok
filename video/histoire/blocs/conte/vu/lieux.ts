@@ -90,15 +90,15 @@ function chambre(): ListeO {
 function bain(): ListeO {
   const L = liste();
   sol(L, 0, 1.6, 7, 7.6, "#F4F6F4", "carrelage"); for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) if ((i + k) % 2) bx(L, [-2 + i, 0.004, -0.4 + k], [0.98, 0.012, 0.98], "#6FC4D0", "carrelage", N, null, N, false);
-  mur(L, [-3.4, -2.3], [3.4, -2.3], 5, { c: "#FFE3D0", soubassement: { h: 3.4, c: "#A8E0E4", k: "carrelage" } }); mur(L, [-3.4, 5], [-3.4, -2.3], 5, { c: "#FFD9C2", soubassement: { h: 2.2, c: "#A8E0E4", k: "carrelage" } }); mur(L, [3.4, -2.3], [3.4, 5], 5, { c: "#FFD9C2", soubassement: { h: 2.2, c: "#A8E0E4", k: "carrelage" } });
+  mur(L, [-3.4, -2.3], [3.4, -2.3], 11, { c: "#FFE3D0", soubassement: { h: 3.4, c: "#A8E0E4", k: "carrelage" } }); mur(L, [-3.4, 5], [-3.4, -2.3], 5, { c: "#FFD9C2", soubassement: { h: 2.2, c: "#A8E0E4", k: "carrelage" } }); mur(L, [3.4, -2.3], [3.4, 5], 5, { c: "#FFD9C2", soubassement: { h: 2.2, c: "#A8E0E4", k: "carrelage" } });
   bx(L, [0, 0.42, -1.55], [3.5, 0.84, 1.4], "#FFFFFF", "lisse", N, null, N, "baignoire"); bx(L, [0, 0.86, -0.86], [3.6, 0.1, 0.14], "#FFFFFF", "lisse", N, null, N, false);
-  tube(L, [-1.9, TRINGLE + 0.02, -0.92], [1.9, TRINGLE + 0.02, -0.92], 0.07, "#C9CFD6", "metal"); for (const x of [-1.86, 1.86]) tube(L, [x, TRINGLE + 0.02, -0.92], [x, 5, -0.92], 0.05, "#C9CFD6", "metal");
+  tube(L, [-1.9, TRINGLE + 0.02, -0.92], [1.9, TRINGLE + 0.02, -0.92], 0.07, "#C9CFD6", "metal"); for (const x of [-1.86, 1.86]) tube(L, [x, TRINGLE + 0.02, -0.92], [x, 11, -0.92], 0.05, "#C9CFD6", "metal");
   for (let i = 0; i < 18; i++) { const x = -1.72 + i * 0.2; bx(L, [x, 1.68, -0.92 + 0.045 * (i % 2 ? 1 : -1)], [0.23, 2.66, 0.07], i % 2 ? "#FFC83E" : "#FFB52A", "tissu", [0, (i % 2 ? 1 : -1) * 0.25, 0], null, N, i % 4 === 1 ? "~rideau" : false); if (i % 2) cy(L, [x, TRINGLE, -0.92], [0.13, 0.03, 0.13], "#C9CFD6", "metal", [0, 0, PI / 2], null, N, false); if (i % 2) for (let k = 0; k < 6; k++) S(L, [x, 0.7 + k * 0.42 + 0.2 * (Math.floor(i / 2) % 2), -0.838], [0.11, 0.11, 0.02], "#FFFFFF", "mat"); }
   bx(L, [2.45, 0.9, -0.3], [1.0, 0.24, 0.8], "#FFFFFF", "lisse", N, null, N, "lavabo"); cy(L, [2.45, 0.4, -0.35], [0.34, 0.8, 0.34], "#FFFFFF", "lisse", N, null, N, "lavabo"); tube(L, [2.45, 1.0, -0.6], [2.45, 1.32, -0.6], 0.06, "#C9CFD6", "metal"); tube(L, [2.45, 1.32, -0.6], [2.45, 1.3, -0.35], 0.06, "#C9CFD6", "metal");
   bx(L, [3.2, 2.2, -0.4], [0.05, 1.2, 1.0], "#DCEFF6", "lisse", N, null, N, false); tasse(L, [2.75, 1.02, -0.15], "#F0506A", "#FFFFFF"); bx(L, [2.8, 1.36, -0.15], [0.03, 0.36, 0.03], "#4F8AD8", "mat", [0, 0, -0.2], null, N, false);
   bx(L, [-2.6, 0.55, -0.4], [0.9, 1.1, 0.7], "#F0E3C8", "bois", N, null, N, "panier"); for (let i = 0; i < 3; i++) bx(L, [-2.6, 1.17 + i * 0.13, -0.4], [0.78 - 0.05 * i, 0.12, 0.56], ["#F0506A", "#FFFFFF", "#4FB8C8"][i], "laine", N, null, N, false); S(L, [-1.35, 1.03, -0.78], [0.24, 0.2, 0.2], "#FFD23A", "lisse"); S(L, [-1.27, 1.17, -0.78], [0.15, 0.15, 0.15], "#FFD23A", "lisse"); bx(L, [-1.18, 1.16, -0.78], [0.08, 0.04, 0.08], "#F0803A", "lisse", N, null, N, false);
   tapis(L, [0, 0, 0.55], [2.3, 1.5], "#F0506A", "#FFFFFF"); cadre(L, [-1.7, 4.25, -2.12], 0, [1.1, 0.5], texAffiche(["2 MINUTES"], "#FFFFFF", "#2F8F8A", 0.45)); plante(L, [2.75, 0, 1.0], 1.2, 0, "#FFFFFF", 5);
-  suspension(L, [0.9, 4.35, 0.8], 5, "#FFFFFF", 0.9);
+  suspension(L, [0.9, 4.35, 0.8], 11, "#FFFFFF", 0.9);
   return L;
 }
 

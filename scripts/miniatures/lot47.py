@@ -33,7 +33,17 @@ def vu(quoi=(1, 2)):
                   coupe=["J'AI PAS", "RÉPONDU"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
 
 
-TOUT = {"cordonnerie": cordonnerie, "vu": vu}
+def armoire(quoi=(1, 2)):
+    i = "humour-maman-trouve"
+    if 1 in quoi:
+        fabriquer(f"{S}/{i}/miniature-brut-1.png", f"{D[i]}/miniature.jpg", "ET LÀ ?", y=440, taille=240, couleur=JAUNE,
+                  coupe=["ET LÀ ?"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
+    if 2 in quoi:
+        fabriquer(f"{S}/{i}/miniature-brut-2.png", f"{D[i]}/miniature_b.jpg", "3 JOURS DEDANS", y=450, taille=190, couleur=BLANC,
+                  coupe=["3 JOURS", "DEDANS"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
+
+
+TOUT = {"cordonnerie": cordonnerie, "vu": vu, "armoire": armoire}
 if __name__ == "__main__":
     noms = [a for a in sys.argv[1:] if a in TOUT] or list(TOUT)
     q = tuple(int(a) for a in sys.argv[1:] if a in ("1", "2")) or (1, 2)

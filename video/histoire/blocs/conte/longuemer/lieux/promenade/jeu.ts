@@ -34,9 +34,9 @@ const hab = (T: number, id: string, i: number, p: V3, face: Face, o: O & { ech?:
 // ------------------------------------------------------------------ La fête : la foule de la promenade, la même pour l'ouverture et pour le chapitre 5
 type Place = { p: V3; i: number; enfant: boolean };
 /** Un couloir s'ouvre devant le garçon (côté ville) : on le voit de partout. */
-const libre = (x: number, z: number): boolean => Math.abs(x) > 1.75 + Math.max(0, z - 24.2) * 0.42 && !(Math.abs(x - ESTRADE[0]) < 5.1 && z > 24.2) && Math.abs(x - KIOSQUE[0]) > 2.7 && !(Math.abs(x) > 8.4 && Math.abs(x) < 9.6 && z > 28) ;
+const libre = (x: number, z: number): boolean => Math.abs(x) > 2.15 + Math.max(0, z - 24.2) * 0.78 && Math.abs(x - ESTRADE[0]) > 5.1 && Math.abs(x - KIOSQUE[0]) > 2.7 && !(Math.abs(x) > 8.4 && Math.abs(x) < 9.6 && z > 28) ;
 const PLACES: Place[] = [], LOIN: Passant[] = [];
-for (const [r, z, pas] of [[0, 23.65, 1.75], [1, 25.7, 1.95], [2, 27.6, 2.0]] as const) for (let k = -26; k <= 26; k++) {
+for (const [r, z, pas] of [[0, 23.65, 1.95], [1, 25.7, 2.05], [2, 27.6, 2.15]] as const) for (let k = -26; k <= 26; k++) {
   const x = (k + (r % 2 ? 0.5 : 0)) * pas, i = r * 60 + k + 30, X = x + 0.3 * (alea(i) - 0.5), Z = z + 0.22 * (alea(i * 3) - 0.5);
   if (!libre(X, Z) || Math.abs(X) > 46) continue;
   if (Math.abs(X) < (r === 0 ? 11 : 9.6)) PLACES.push({ p: [X, Y, Z], i, enfant: alea(i * 7) > 0.8 }); else LOIN.push({ p: [X, Y, Z], ry: FACE_MER, i, ech: 0.88 + 0.16 * alea(i * 2) });
@@ -48,11 +48,11 @@ function foule(T: number, cri: boolean, o: { x0?: number; x1?: number; rangs?: n
   return PLACES.filter((q) => (o.x0 === undefined || q.p[0] > o.x0) && (o.x1 === undefined || q.p[0] < o.x1) && (!o.rangs || o.rangs.includes(q.p[2] < 24.6 ? 0 : q.p[2] < 26.6 ? 1 : 2))).map((q) => {
     const { p, i } = q, g = i * 1.3, ech = q.enfant ? 0.68 : 0.92 + 0.12 * alea(i * 5 + 2), id = `h${i}`;
     if (cri) {
-      const s = 0.09 * Math.sin(T * 9 + g), c = i % 4, ry = FACE_MER + (alea(i * 11) - 0.5) * 0.7;
-      return hab(T, id, i, p, CRIE[i % 3], { ech, ry, bg: c === 3 ? joue(s) : [-2.5 + s, 0.42, -1.75], bd: c === 3 ? joue(-s) : c === 2 ? [-2.9 - s, 0.35, -0.3] : [-2.5 - s, 0.42, -1.75], tete: [0.16 * Math.sin(T * 3.1 + g), -0.22 + 0.05 * Math.sin(T * 7 + g), 0], torse: -0.09 + 0.03 * Math.sin(T * 5 + g), fort: 0.7, ouv: 2 });
+      const s = 0.09 * Math.sin(T * 9 + g), c = i % 4, ry = FACE_MER + (alea(i * 11) - 0.5) * 0.44;
+      return hab(T, id, i, p, CRIE[i % 3], { ech, ry, bg: c === 3 ? joue(s) : [-2.5 + s, 0.3, -1.85], bd: c === 3 ? joue(-s) : c === 2 ? [-2.9 - s, 0.22, -0.3] : [-2.5 - s, 0.3, -1.85], tete: [0.16 * Math.sin(T * 3.1 + g), -0.22 + 0.05 * Math.sin(T * 7 + g), 0], torse: -0.09 + 0.03 * Math.sin(T * 5 + g), fort: 0.7, ouv: 2 });
     }
     const L = i % 3 !== 1;
-    return hab(T, id, i, p, [FACE.sourit, FACE.doux, FACE.rit, FACE.loin][i % 4], { ech, bd: L ? [-1.5 + 0.05 * Math.sin(T * 1.4 + g), 0.02, -0.75] : undefined, tete: [0.12 * Math.sin(T * 0.9 + g), -0.05, 0], plus: L ? (Li, sq) => porteLampion(Li, sq, i, 1, T) : undefined });
+    return hab(T, id, i, p, [FACE.sourit, FACE.doux, FACE.rit, FACE.loin][i % 4], { ech, bd: L ? [-2.35 + 0.06 * Math.sin(T * 1.4 + g), 0.22, -0.35] : undefined, tete: [0.12 * Math.sin(T * 0.9 + g), -0.05, 0], plus: L ? (Li, sq) => porteLampion(Li, sq, i, 1, T) : undefined });
   });
 }
 /** Les plus loin, silhouettes. */
@@ -93,10 +93,10 @@ function garconFete(d: Donnees, T: number, s: Seg): ActeurM {
 
 // ------------------------------------------------------------------ Chapitre 1
 /** Le marchand, dos au client : le cornet passe par-dessus son épaule. */
-export const GLACIER: V3 = [KIOSQUE[0] + 0.1, Y, KIOSQUE[2] - 0.35], CLIENT: V3 = [KIOSQUE[0] + 0.72, Y, KIOSQUE[2] + 1.5];
+export const GLACIER: V3 = [KIOSQUE[0] + 0.1, Y, KIOSQUE[2] - 0.35], CLIENT: V3 = [KIOSQUE[0] + 0.72, Y, KIOSQUE[2] + 1.8];
 export function glace(d: Donnees, T: number): { p: V3; penche: number; tenu: number } {
   const k = K(d), un = deb(d, "GLA-1") + 0.25, monte = k01(T, un, un + 1.3), passe = k01(T, k.dessus - 0.25, k.epaule + 0.1), pr = k01(T, k.epaule + 0.05, k.epaule + 0.4);
-  const a: V3 = [GLACIER[0] + 0.3, Y + 1.55, GLACIER[2] - 0.72], b: V3 = [GLACIER[0] + 0.62, Y + 2.62, GLACIER[2] - 0.1], c: V3 = [GLACIER[0] + 0.68, Y + 2.5, GLACIER[2] + 0.72], e: V3 = [CLIENT[0] - 0.1, Y + 1.95, CLIENT[2] - 0.62];
+  const a: V3 = [GLACIER[0] + 0.3, Y + 1.55, GLACIER[2] - 0.72], b: V3 = [GLACIER[0] + 0.62, Y + 2.62, GLACIER[2] - 0.1], c: V3 = [GLACIER[0] + 0.68, Y + 2.5, GLACIER[2] + 0.8], e: V3 = [CLIENT[0] - 0.1, Y + 1.95, CLIENT[2] - 0.66];
   const m = (u: V3, v: V3, q: number): V3 => [mel(u[0], v[0], q), mel(u[1], v[1], q), mel(u[2], v[2], q)];
   const g1 = deb(d, "GLA-2"), p = T < g1 ? m(a, b, monte) : m(m(b, c, passe), e, pr);
   return { p, penche: 0.62 * fen(T, k.dessus, k.epaule - 0.05, k.epaule + 0.15, k.epaule + 0.45) + 0.05 * Math.sin(T * 6), tenu: pr };
@@ -133,7 +133,7 @@ export function marcheurs(d: Donnees, T: number): Passant[] {
   const T0 = deb(d, "RUE-1"), u = T - T0, G0: Passant[] = [];
   for (let r = 0; r < 25; r++) for (let c = 0; c < 8; c++) {
     const i = r * 8 + c, x = -5.0 + c * 1.43 + 0.4 * (alea(i) - 0.5) + (r % 2 ? 0.25 : -0.25), z = 20 + r * 1.95 + 0.5 * (alea(i * 3) - 0.5) + V_RUE * u;
-    if (z < 23 || (H.seg(d, T) === "RUE-3" && z > ZT - 5 + V_RUE * (T - deb(d, "RUE-3")) && z < ZT + 4 + V_RUE * (T - deb(d, "RUE-3")) && Math.abs(x) < 5.5)) continue;
+    if (z < 23 || (H.seg(d, T) === "RUE-3" && z < ZT + 3.4 + V_RUE * (T - deb(d, "RUE-3")))) continue;
     G0.push({ p: [x, Y, z], ry: FACE_MER, i, ech: alea(i * 7) > 0.84 ? 0.66 : 0.88 + 0.16 * alea(i * 2), phase: -CADENCE * u + (c % 2) * 0.12, amp: 0.95, bras: Math.sin(T * 0.9 + i * 2.4) > 0.55 ? "salut" : "bas", g: i * 1.7 });
   }
   return G0;
@@ -143,11 +143,11 @@ export const ZT = 32;
 const memR = new WeakMap<Donnees, Recul[]>();
 function bonneNuit(d: Donnees, T: number): ActeurM[] {
   const T0 = deb(d, "RUE-3") - 1.2; let R = memR.get(d);
-  if (!R) memR.set(d, (R = [-2.7, -0.95, 0.75, 2.5].map((x, i) => aReculons([[x, ZT - 1.4 + 0.35 * (i % 2)], [x, ZT + 8]], T0 + 0.05 * i, V_RUE))));
+  if (!R) memR.set(d, (R = [-3.15, -1.05, 1.0, 3.1].map((x, i) => aReculons([[x, ZT - 1.4 + 0.35 * (i % 2)], [x, ZT + 8]], T0 + 0.05 * i, V_RUE))));
   const k = K(d), quand = [k.bonne - 0.35, k.bonne, k.bonne + 0.45, k.bonne + 0.2];
   return R.map((r, i) => {
-    const nom = (["mere", "garcon", null, "perle"] as const)[i], ech = nom ? ECH[nom] : 1, sal = fen(T, quand[i] - 0.3, quand[i], quand[i] + 1.1, quand[i] + 1.4), main: Mb = [-2.55, 0.35 + 0.22 * Math.sin(T * 9 + i), -0.35];
-    const m = recule(r, T, ech, () => Y, { g: i }), pose: Pose = { ...m.pose, [i % 2 ? "bg" : "bd"]: mixM(i % 2 ? m.pose.bg : m.pose.bd, main, sal), tete: [0.12 * Math.sin(T * 1.1 + i), 0.05 + 0.1 * Math.max(0, Math.sin((T - quand[i]) * 5)) * sal, (i % 2 ? 1 : -1) * 0.1 * sal] }, ouv = bavarde(T, quand[i], quand[i] + 0.62, i), f = sal > 0.3 ? FACE.sourit : FACE.doux;
+    const nom = (["mere", "garcon", null, "perle"] as const)[i], ech = nom ? ECH[nom] : 1, sal = fen(T, quand[i] - 0.3, quand[i], quand[i] + 1.1, quand[i] + 1.4), main: Mb = [-2.6, 0.2 + 0.16 * Math.sin(T * 9 + i), -0.35];
+    const m = recule(r, T, ech, () => Y, { g: i }), pose: Pose = { ...m.pose, [i < 2 ? "bg" : "bd"]: mixM(i < 2 ? m.pose.bg : m.pose.bd, main, sal), tete: [0.12 * Math.sin(T * 1.1 + i), 0.05 + 0.1 * Math.max(0, Math.sin((T - quand[i]) * 5)) * sal, (i % 2 ? 1 : -1) * 0.1 * sal] }, ouv = bavarde(T, quand[i], quand[i] + 0.62, i), f = sal > 0.3 ? FACE.sourit : FACE.doux;
     return nom ? perso(nom, m.p, m.ry, pose, f, { ouv }) : habitant("voisin", 5, m.p, m.ry, pose, f, { ech, ouv, figurant: false });
   });
 }
@@ -170,32 +170,37 @@ function tropHaut(d: Donnees, T: number): ActeurM[] {
   // la main du petit (gauche, vers la mère : +x local = −x monde)
   const main: V3 = [PE[0] - mel(0.3, 0.42, h), Y + mel(1.12, 1.98, h), PE[2] - mel(0.62, 0.4, h)], doigt = k01(T, k.pas - 0.45, k.pas - 0.05);
   const petit = perso("petit", PE, FACE_MER, saisir(PE, FACE_MER, ECH.petit, tenue(T, PE, FACE_MER, ECH.petit, 2, { tete: [0.2, mel(0.1, -0.24, h), 0] }), { g: main }, 1), h > 0.5 ? F("grand", "haut", "sourire", [0.1, -0.2]) : F("bas", "triste", "pince", [0.1, 0.2]), { ech: 0.64, plus: (L, sq) => { retroviseur(L, sq, "#F2C21E"); } });
-  const touche: V3 = [main[0] - 0.05, main[1] + 0.34, main[2] - 0.06];
-  return [pers(T, "mere", ME, doigt > 0.3 ? F("normal", "haut", "doux", [-0.3, 0.2]) : FACE.calme, { d: doigt > 0.02 ? touche : undefined, kd: doigt * (1 - k01(T, k.haut + 0.35, k.haut + 0.7)), torse: 0.03 + 0.12 * doigt, tete: [-0.5 * doigt, 0.24 * doigt, 0] }), petit];
+  const touche: V3 = [main[0] - 0.05, main[1] + 0.46, main[2] - 0.04];
+  return [pers(T, "mere", ME, doigt > 0.3 ? F("normal", "haut", "doux", [-0.3, 0.2]) : FACE.calme, { touche: ["petit"], d: doigt > 0.02 ? touche : undefined, kd: doigt * (1 - k01(T, k.haut + 0.35, k.haut + 0.7)), torse: 0.03 + 0.12 * doigt, tete: [-0.5 * doigt, 0.24 * doigt, 0] }), petit];
 }
 /** Trois vieux sur leurs bancs, face à la mer. */
 function vieux(T: number): ActeurM[] {
-  return BANCS.flatMap((b, i) => [-0.72, 0.72].map((dx, j) => {
-    const n = i * 2 + j, p: V3 = [b[0] + dx, Y, b[2] - 0.02], e = 0.94 + 0.05 * (n % 3), q = respire(assisSur(T, ASSISE(), e, n), T, n); q.tete = [0.1 * Math.sin(T * 0.8 + n), -0.03, 0];
+  return BANCS.flatMap((b, i) => [-0.82, 0.82].map((dx, j) => {
+    const n = i * 2 + j, p: V3 = [b[0] + dx, Y, b[2] - 0.02], e = 0.94 + 0.05 * (n % 3), q = respire(assisSur(T, ASSISE(), e, n, { bg: [-0.85, -0.14, -0.85], bd: [-0.85, -0.14, -0.85] }), T, n); q.tete = [0.1 * Math.sin(T * 0.8 + n), -0.03, 0];
     return habitant(`v${n}`, [4, 8, 0, 9, 8, 4][n], p, FACE_MER, q, [FACE.sourit, FACE.doux, FACE.loin][n % 3], { ech: e, assise: true, posture: "assis" } as Partial<ActeurM>);
   }));
 }
 /** La table du soir : douze, tous du même côté. */
-export const MONDE_TABLE: Array<Nom | number> = [8, 1, "facteur", 7, "perle", "mere", "garcon", "lou", "glacier", 9, 5, 4];
+export const MONDE_TABLE: Array<Nom | number> = [10, 6, "facteur", 7, "perle", "mere", "garcon", "lou", "glacier", 9, 5, 4];
 /** Où est le plat (monde) : il passe de main en main, une place toutes les 0,62 s. */
 export function platA(d: Donnees, T: number): { p: V3; x: number } {
   const u = (T - deb(d, "TAB-1") + 0.5) / 0.62, i = Math.floor(u), k = lisse(borne((u - i - 0.35) / 0.65)), x = xDineur(0) + borne(i + k, 0, 10.5) * TABLE.pas;
-  return { x, p: [x + 0.0, TABLE.y + TABLE.h + 0.42 + 0.12 * Math.sin(PI * k), TABLE.zd - 0.98] };
+  return { x, p: [x + 0.0, TABLE.y + TABLE.h + 0.16 + 0.12 * Math.sin(PI * k), TABLE.zd - 0.98] };
 }
 function dineurs(d: Donnees, T: number): ActeurM[] {
   const k = K(d), P = platA(d, T);
   return MONDE_TABLE.map((m, i) => {
     const nom = typeof m === "string" ? m : null, ech = nom ? ECH[nom] : 0.95, e = nom === "garcon" || nom === "lou" ? 0.8 : ech, p: V3 = [xDineur(i), TABLE.y, TABLE.zd], n = i * 1.9, dx = P.x - p[0];
-    let q = assisSur(T, 0.5, e, n, { bg: [-1.0 + 0.1 * Math.max(0, Math.sin(T * 2.3 + n)), -0.1, -1.05], bd: [-1.0 - 0.25 * Math.max(0, Math.sin(T * 2.9 + n)), -0.12, -1.05 - 0.3 * Math.max(0, Math.sin(T * 2.9 + n))] });
+    let q = assisSur(T, 0.5, e, n, { bg: [-1.0 + 0.1 * Math.max(0, Math.sin(T * 2.3 + n)), -0.24, -1.15], bd: [-1.0 - 0.25 * Math.max(0, Math.sin(T * 2.9 + n)), -0.24, -1.15 - 0.3 * Math.max(0, Math.sin(T * 2.9 + n))] });
     q.tete = [0.1 * Math.sin(T * 0.8 + n), 0.05, 0]; q = respire(q, T, n);
-    // le plat : la main droite (monde +x… du dîneur : −x local) le reçoit, la gauche le donne
-    const prend = lisse(borne(1.25 - Math.abs(dx) / (0.85 * TABLE.pas)));
-    if (prend > 0.02) { q = saisir(p, FACE_MER, e, q, { d: [P.p[0] + 0.3, P.p[1] + 0.2, P.p[2]], g: [P.p[0] - 0.3, P.p[1] + 0.2, P.p[2]] }, prend * (Math.abs(dx) < 1.35 ? 1 : 0)); q.tete = [borne(-dx, -1, 1) * 0.4, 0.14, 0]; }
+    // le plat : celui qui donne le tient par le bord proche (main d = +x du monde), celui qui reçoit par l'autre bord (main g) ; au milieu, à deux mains
+    const a = Math.abs(dx), pres = 1 - lisse(borne((a - 0.95) / 0.3)), loin = 1 - lisse(borne((a - 0.1) / 0.4)), bord = lisse(borne(a / 0.8)), hy = P.p[1] + 0.2;
+    if (pres > 0.02) {
+      const kd = dx >= 0 ? pres : loin, kg = dx >= 0 ? loin : pres;
+      if (kd > 0.02) q = saisir(p, FACE_MER, e, q, { d: [P.p[0] + (dx > 0 ? mel(0.3, -0.3, bord) : 0.3), hy, P.p[2] + 0.06] }, kd);
+      if (kg > 0.02) q = saisir(p, FACE_MER, e, q, { g: [P.p[0] - (dx < 0 ? mel(0.3, -0.3, bord) : 0.3), hy, P.p[2] + 0.06] }, kg);
+      q.tete = [borne(-dx, -1, 1) * 0.4 * pres, 0.05 + 0.09 * pres, 0];
+    }
     let f: Face = [FACE.sourit, FACE.doux, FACE.rit, FACE.calme][i % 4], ouv: 0 | 1 | 2 = 0;
     const demande = T > deb(d, "TAB-3") - 0.05, moi = nom === "garcon", maman = nom === "mere";
     if (demande) { if (moi) { ouv = dit(d, T, 1, 218, 222); f = F("grand", "haut", "ferme", [0, 0.05]); q.tete = [0.12, -0.06, 0.06]; } else { f = T > k.quoi ? F("normal", "inquiet", "ferme", [0, 0.1]) : FACE.calme; q.tete = [q.tete![0] * 0.4, 0.16 * k01(T, k.quoi - 0.2, k.quoi + 0.2), 0]; } if (maman && T >= k.personne - 0.05) { ouv = dit(d, T, 1, 224, 226); f = F("bas", "inquiet", "ferme"); } }
@@ -208,7 +213,7 @@ function dineurs(d: Donnees, T: number): ActeurM[] {
 export function jeu(d: Donnees, T: number): ActeurM[] {
   const s = H.seg(d, T);
   switch (s) {
-    case "OUV-3": return [...foule(T, true, { x1: 2 }), garcon0(d, T, s)];
+    case "OUV-3": return [...foule(T, true, { x0: -4 }), garcon0(d, T, s)];
     case "OUV-1": case "OUV-2": case "OUV-4": case "OUV-5": case "OUV-6": case "OUV-7": case "OUV-8": case "OUV-9": case "OUV-10": case "OUV-11": return [garcon0(d, T, s), ...foule(T, true)];
     case "VIL-1": return [];
     case "VIL-2": return vieux(T);
@@ -237,7 +242,7 @@ export const qui = (A: ActeurM[], id: string): ActeurM => A.find((a) => a.id ===
 /** Devant les cabanes : on lit, on se sèche, face aux vagues. */
 function baigneurs(T: number): ActeurM[] {
   const y = (z: number) => 0.05 * z;
-  return [[4.3, 12.4, 3], [8.0, 12.0, 9], [11.4, 12.5, 11]].map(([x, z, i], n) => hab(T, `b${n}`, i, [x, y(z), z], [FACE.sourit, FACE.loin, FACE.rit][n], { ech: n === 2 ? 0.68 : 0.96, bg: n === 1 ? G.hanche() : undefined, bd: n === 0 ? [-2.2, -0.25, -2.0] : n === 2 ? [-2.7, 0.3 + 0.2 * Math.sin(T * 8), -0.3] : undefined }));
+  return [[4.3, 12.4, 3], [8.0, 12.0, 9], [11.4, 12.5, 11]].map(([x, z, i], n) => hab(T, `b${n}`, i, [x, y(z), z], [FACE.sourit, FACE.loin, FACE.rit][n], { ech: n === 2 ? 0.68 : 0.96, bg: n === 1 ? G.hanche() : undefined, bd: n === 0 ? [-2.2, -0.25, -2.0] : n === 2 ? [-2.6, 0.75 + 0.2 * Math.sin(T * 8), -0.3] : undefined }));
 }
 /** Une voisine arrose ses fleurs, devant sa façade. */
 export const VOISINE: V3 = [-2.55, Y, 38.55];
@@ -245,7 +250,7 @@ const arrose = (T: number): ActeurM => hab(T, "voisine", 9, VOISINE, FACE.doux, 
 /** La main levée de RET-2 : on est derrière l'épaule du garçon ; dans le miroir, ses pieds. */
 function miroirProche(d: Donnees, T: number): ActeurM[] {
   const a = deb(d, "RET-2"), p: V3 = [RETRO[0], Y, RETRO[2]];
-  return [pers(T, "garcon", p, F("bas", "haut", "doux", [0.15, 0.1]), { bg: [retro()[0] + 0.02 * Math.sin(T * 3), -0.12, -1.5], tete: [0.22, 0.14, 0], plus: (L, sq) => { const M = retroviseur(L, sq, "#F2C21E"); pq(L, [0, 0.03, 0.183], [0.37, 0.235], texReflet((T - a) * 9), { M, rug: 0.3 }); } })];
+  return [pers(T, "garcon", p, F("bas", "haut", "doux", [0.15, 0.1]), { bg: [-1.5 + 0.02 * Math.sin(T * 3), 0.2, -0.9], tete: [0.22, 0.14, 0], plus: (L, sq) => { const M = retroviseur(L, sq, "#F2C21E"); pq(L, [0, 0.03, 0.183], [0.37, 0.235], texReflet((T - a) * 9), { M, r: [0, 0, PI], rug: 0.3 }); } })];
 }
 /** Deux lecteurs devant le panneau de la règle, de dos. */
 function devantPanneau(T: number): ActeurM[] {
@@ -258,7 +263,7 @@ function bancVide(T: number): ActeurM[] {
 }
 /** Maman, minuscule, assise sur ses rochers, face au large. */
 function maman(T: number): ActeurM {
-  const p: V3 = [ROCHER_MERE[0], ROCHER_MERE[1], ROCHER_MERE[2]], q = respire(assisSur(T, 0.55, ECH.mere, 0, { bg: [-0.8, -0.16, -0.9], bd: [-0.8, -0.16, -0.9] }), T, 0); q.tete = [0.05 * Math.sin(T * 0.5), 0.0, 0]; q.torse = 0.08;
+  const p: V3 = [ROCHER_MERE[0], ROCHER_MERE[1], ROCHER_MERE[2] - 0.2], q = respire(assisSur(T, 0.55, ECH.mere, 0, { bg: [-0.8, -0.16, -0.9], bd: [-0.8, -0.16, -0.9] }), T, 0); q.tete = [0.05 * Math.sin(T * 0.5), 0.0, 0]; q.torse = 0.08;
   return perso("mere", p, FACE_MER, q, F("normal", "triste", "ferme", [0, -0.1]), { assise: true, posture: "assis" } as Partial<ActeurM>);
 }
 void epaule; void mixP; void t;

@@ -55,36 +55,45 @@ function rue(): ListeO {
   for (let i = 0; i < 7; i++) { const c = COUL[(i * 3 + 2) % 8]; maison(L, repere([-13.2 + i * 4.45, 0, -3.1], 0), { l: 4.4, h: 6.2 + 1.4 * alea(i * 3), p: 5, c: c[0], toit: c[1], volets: c[2], porte: ["#2F6F8A", "#B0402E", "#3E7A4A"][i % 3], etages: 2 }); }
   arbre(L, [-4.6, 0, -1.9], 4.6, 0, { g: 3 }); arbre(L, [5.4, 0, -1.9], 4.9, 0, { g: 8, c: "#6AB04E" }); lampadaire(L, [3.1, 0, -2.2], 0, 0); lampadaire(L, [-7.6, 0, -2.2], 0, 0);
   for (const [x, c] of [[-2.7, "#F0506A"], [2.35, "#F7C531"], [-6.1, "#C86AE0"]] as Array<[number, string]>) { cy(L, [x, 0.22, -2.3], [0.56, 0.44, 0.56], "#C86A3E", "beton", N, null, N, "pot"); for (let i = 0; i < 11; i++) S(L, [x + 0.24 * Math.sin(i * 2.4), 0.56 + 0.12 * alea(i), -2.3 + 0.24 * Math.cos(i * 2.4)], [0.2, 0.18, 0.2], i % 3 ? c : "#4E9A46", "mat"); }
-  pancarte(L, [-3.55, 0, -1.7], 0.12, [1.15, 0.62], texAffiche(["FILS", "FRAGILES"], "#CFE8FF", "#22305F", 0.54), 2.4);
+  pancarte(L, [-3.7, 0, -2.4], 0.12, [1.15, 0.62], texAffiche(["FILS", "FRAGILES"], "#CFE8FF", "#22305F", 0.54), 2.4);
   return L;
 }
 
 // ------------------------------------------------------------------ La ville vue du ciel : une place, des toits, des gens minuscules
-export const GENS: Array<{ p: V3; c: string; g: number }> = Array.from({ length: 44 }, (_, i) => { const a = i * 2.399, r = 4.4 + 21 * Math.sqrt((i + 0.5) / 44), x = Math.cos(a) * r, z = Math.sin(a) * r - 3; return { p: [Math.round(x / 7.6) * 7.6 + 3.8 * (i % 2 ? 1 : 0) + (alea(i) - 0.5) * 1.2, 0, z] as V3, c: ["#F0506A", "#F7C531", "#4F8AD8", "#54B8A4", "#A84A8A", "#FF9A4A"][i % 6], g: i }; }).filter((q) => !(Math.abs(q.p[0]) < 7 && q.p[2] > -7 && q.p[2] < 10));
-export const MAISONS: Array<{ p: V3; l: number; h: number; c: number; ry: number }> = (() => { const R: Array<{ p: V3; l: number; h: number; c: number; ry: number }> = []; let k = 0; for (let j = -6; j <= 2; j++) for (let i = -4; i <= 4; i++) { const x = i * 7.6, z = j * 6.4 + 1; if (Math.abs(x) < 7.7 && z > -9 && z < 15) continue; k++; R.push({ p: [x + (alea(k) - 0.5) * 0.8, 0, z + (alea(k + 60) - 0.5) * 0.6], l: 4.6 + 0.7 * alea(k + 9), h: 3.0 + 2.0 * alea(k + 31), c: k * 3, ry: 0 }); } return R; })();
+export const GENS: Array<{ p: V3; c: string; g: number }> = Array.from({ length: 70 }, (_, i) => { const a = i * 2.399, r = 4.4 + 25 * Math.sqrt((i + 0.5) / 70), x = Math.cos(a) * r, z = Math.sin(a) * r - 3; return { p: [Math.round(x / 7.6) * 7.6 + 3.8 * (i % 2 ? 1 : 0) + (alea(i) - 0.5) * 1.2, 0, z] as V3, c: ["#F0506A", "#F7C531", "#4F8AD8", "#54B8A4", "#A84A8A", "#FF9A4A"][i % 6], g: i }; }).filter((q) => !(Math.abs(q.p[0]) < 7 && q.p[2] > -7 && q.p[2] < 10)).concat(([[-4.6, 2.2], [-3.4, 3.4], [3.8, 2.6], [4.9, 1.2], [-4.9, -1.6], [4.6, -1.9], [-1.0, 5.2], [1.4, 5.6], [2.6, -5.6], [-5.6, 5.6], [5.8, 5.0], [0.4, 9.0], [-2.6, 8.4], [3.4, 8.2]] as Array<[number, number]>).map(([x, z], i) => ({ p: [x, 0, z] as V3, c: ["#4F8AD8", "#F7C531", "#54B8A4", "#F0506A"][i % 4], g: 100 + i })));
+export const MAISONS: Array<{ p: V3; l: number; h: number; c: number; ry: number }> = (() => { const R: Array<{ p: V3; l: number; h: number; c: number; ry: number }> = []; let k = 0; for (let j = -6; j <= 3; j++) for (let i = -4; i <= 4; i++) { const x = i * 7.6, z = j * 6.4 + 1; if (Math.abs(x) < 7.7 && z > -9 && z < 15) continue; k++; R.push({ p: [x + (alea(k) - 0.5) * 0.8, 0, z + (alea(k + 60) - 0.5) * 0.6], l: 4.6 + 0.7 * alea(k + 9), h: 3.0 + 2.0 * alea(k + 31), c: k * 3, ry: 0 }); } return R; })();
 function toits(): ListeO {
   const L = liste();
-  for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) sol(L, -30 + i * 7.5, -36 + j * 8.4, 7.5, 8.4, (i + j) % 2 ? "#D6C6A8" : "#DACBAF", "pave");
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) sol(L, -30 + i * 7.5, -36 + j * 8.4, 7.5, 8.4, (i + j) % 2 ? "#D6C6A8" : "#DACBAF", "pave");
   for (const m of MAISONS) { const c = COUL[m.c % 8], M = repere(m.p, m.ry), p = 4.4; bx(L, [0, m.h / 2, 0], [m.l, m.h, p], c[0], "platre", N, M, N, "maison"); for (const s of [-1, 1]) bx(L, [0, m.h + 0.72, s * 1.2], [m.l + 0.5, 0.18, 2.85], s > 0 ? c[1] : nuance(c[1], 0.86), "brique", [s * 0.62, 0, 0], M, N, false); for (const s of [-1, 1]) bx(L, [s * (m.l / 2 - 0.05), m.h + 0.6, 0], [0.1, 1.2, 2.2], c[0], "platre", N, M, N, false); bx(L, [m.l * 0.28, m.h + 1.55, -0.7], [0.5, 1.1, 0.5], "#C8694A", "brique", N, M, N, false); bx(L, [0.3, 0.95, p / 2 + 0.03], [0.95, 1.9, 0.08], c[2], "bois", N, M, N, false); for (const x of [-1.45, 1.6]) { bx(L, [x, 1.75, p / 2 + 0.03], [0.95, 1.05, 0.06], "#FFF6D8", "lisse", N, M, N, false); bx(L, [x, 1.75, p / 2 + 0.07], [0.07, 1.05, 0.04], "#FFFFFF", "bois", N, M, N, false); for (const s of [-1, 1]) bx(L, [x + s * 0.68, 1.75, p / 2 + 0.05], [0.36, 1.1, 0.06], c[2], "bois", N, M, N, false); } if (m.h > 4) for (const x of [-1.1, 1.1]) bx(L, [x, 3.35, p / 2 + 0.03], [0.85, 0.8, 0.06], "#FFF6D8", "lisse", N, M, N, false); }
   for (let i = 0; i < 9; i++) arbre(L, [[-6.4, 0, -6.6], [6.3, 0, -6.8], [-11.4, 0, -14], [11.6, 0, -9.4], [-11.8, 0, 3], [12, 0, 5], [3.9, 0, -21], [-4, 0, -27], [19, 0, -20]][i] as V3, 3.6 + 0.8 * alea(i), 0, { g: i + 2, c: i % 2 ? "#6AB04E" : "#5EA64A" });
   // la place : fontaine ronde, bancs, dalles en étoile
   cy(L, [0, 0.012, -0.6], [11.6, 0.02, 11.6], "#EADBBE", "pave", N, null, N, false); cy(L, [0, 0.02, -0.6], [9.6, 0.02, 9.6], "#D8B98C", "pave", N, null, N, false); cy(L, [0, 0.028, -0.6], [8.8, 0.02, 8.8], "#EADBBE", "pave", N, null, N, false);
-  cy(L, [0, 0.35, -4.4], [3.0, 0.7, 3.0], "#C9BFA8", "pierre", N, null, N, "fontaine"); cy(L, [0, 0.705, -4.4], [2.6, 0.03, 2.6], "#6FC4E0", "lisse", N, null, N, false); cy(L, [0, 1.0, -4.4], [0.4, 1.3, 0.4], "#C9BFA8", "pierre", N, null, N, false); cy(L, [0, 1.65, -4.4], [1.1, 0.16, 1.1], "#C9BFA8", "pierre", N, null, N, false);
-  banc(L, repere([-3.9, 0, -3.6], 0.5), 2.0); banc(L, repere([3.9, 0, -3.6], -0.5), 2.0);
+  cy(L, [-2.3, 0.35, -5.2], [3.0, 0.7, 3.0], "#C9BFA8", "pierre", N, null, N, "fontaine"); cy(L, [-2.3, 0.705, -5.2], [2.6, 0.03, 2.6], "#6FC4E0", "lisse", N, null, N, false); cy(L, [-2.3, 1.0, -5.2], [0.4, 1.3, 0.4], "#C9BFA8", "pierre", N, null, N, false); cy(L, [-2.3, 1.65, -5.2], [1.1, 0.16, 1.1], "#C9BFA8", "pierre", N, null, N, false);
+  banc(L, repere([-5.3, 0, -3.0], 0.7), 2.0); banc(L, repere([3.9, 0, -3.6], -0.5), 2.0);
   return L;
 }
 
 // ------------------------------------------------------------------ La cantine
 export const DAME: V3 = [-5.05, 0, -6.35];
 export function pieds(L: ListeO, q: Table4, coul: string): void { const M = repere(q.p, q.ry); table(L, M, [1.3, HT, 1.9], "#F4E2BE", "bois", "table des élèves"); for (const s of [-1, 1]) for (const r of [-1, 1]) chaise(L, tr(M, [s * 1.12, 0, r * 0.42], [0, -s * (PI / 2), 0], [0.86, 1, 0.92]), H_TAB, coul); }
+/** Hauteur des murs d'intérieur : jamais de ciel au-dessus d'un mur, jamais un fil de lampe dans le vide. */
+const HS = 11.6;
+/** Le deuxième étage de panneaux de la cantine : frise de bois, pilastres, grands ronds de couleur. */
+function etageHaut(L: ListeO): void {
+  for (const y of [5.45, 8.6]) bx(L, [0, y, -7.4], [14, 0.24, 0.14], "#F0A860", "bois", N, null, N, false);
+  for (let i = 0; i < 6; i++) bx(L, [-6.6 + 2.64 * i, 8.45, -7.41], [0.2, 5.8, 0.1], "#F0A860", "bois", N, null, N, false);
+  for (let i = 0; i < 5; i++) for (const y of [7.02, 10.1]) { const c = ["#58B7A8", "#F0705A", "#F7C531", "#4F8AD8"][(i + (y > 9 ? 2 : 0)) % 4]; bx(L, [-5.28 + 2.64 * i, y, -7.42], [1.9, 2.2, 0.06], "#FFF3D2", "platre", N, null, N, false); cy(L, [-5.28 + 2.64 * i, y, -7.37], [1.15, 0.05, 1.15], c, "platre", [PI / 2, 0, 0], null, N, false); cy(L, [-5.28 + 2.64 * i, y, -7.34], [0.6, 0.05, 0.6], "#FFF3D2", "platre", [PI / 2, 0, 0], null, N, false); }
+}
 function cantine(): ListeO {
   const L = liste();
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) sol(L, -5.4 + i * 3.6, -5.8 + j * 4.2, 3.6, 4.2, "#F6EBD2", "carrelage");
-  for (let i = -7; i < 7; i++) for (let j = -8; j < 8; j++) if ((i + j) % 2 === 0) bx(L, [i + 0.5, 0.005, j + 0.5], [0.985, 0.012, 0.985], "#E8956A", "carrelage", N, null, N, false);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) sol(L, -5.4 + i * 3.6, -5.8 + j * 4.2, 3.6, 4.2, "#F6EBD2", "carrelage");
+  for (let i = -7; i < 7; i++) for (let j = -8; j < 13; j++) if ((i + j) % 2 === 0) bx(L, [i + 0.5, 0.005, j + 0.5], [0.985, 0.012, 0.985], "#E8956A", "carrelage", N, null, N, false);
   // mur du fond : trois grandes baies ; soubassement de carreaux
-  mur(L, [-7, -7.6], [7, -7.6], 5.4, { c: "#FFE6AE", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" }, ouv: [{ d: 4.1, l: 2.9, h: 2.7, y: 1.35 }, { d: 7.5, l: 2.9, h: 2.7, y: 1.35 }, { d: 10.9, l: 2.6, h: 2.7, y: 1.35 }], cadre: "#FFFFFF" });
+  mur(L, [-7, -7.6], [7, -7.6], HS, { c: "#FFE6AE", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" }, ouv: [{ d: 4.1, l: 2.9, h: 2.7, y: 1.35 }, { d: 7.5, l: 2.9, h: 2.7, y: 1.35 }, { d: 10.9, l: 2.6, h: 2.7, y: 1.35 }], cadre: "#FFFFFF" });
   for (const x of [-1.45, 1.95, 5.2]) { for (const w of [-0.7, 0, 0.7]) bx(L, [x + w, 2.7, -7.58], [0.07, 2.7, 0.07], "#FFFFFF", "bois", N, null, N, false); bx(L, [x, 3.3, -7.58], [2.8, 0.07, 0.07], "#FFFFFF", "bois", N, null, N, false); }
-  mur(L, [-7, 8], [-7, -7.6], 5.4, { c: "#FFDF9C", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" } }); mur(L, [7, -7.6], [7, 8], 5.4, { c: "#FFDF9C", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" } });
+  mur(L, [-7, 17], [-7, -7.6], HS, { c: "#FFDF9C", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" } }); mur(L, [7, -7.6], [7, 17], HS, { c: "#FFDF9C", soubassement: { h: 1.15, c: "#58B7A8", k: "carrelage" } });
+  etageHaut(L);
   sol(L, 0, -13, 26, 10.4, "#9CC27A", "herbe", -0.1); arbre(L, [-2.6, 0, -11.4], 5.0, 0, { g: 5 }); arbre(L, [3.4, 0, -12], 5.6, 0, { g: 2, c: "#6AB04E" }); arbre(L, [7.6, 0, -11], 4.6, 0, { g: 8 });
   // la file : comptoir, vitre, bacs, menu à la craie
   bx(L, [-5.35, 0.62, -5.35], [2.9, 1.24, 0.75], "#4FA898", "tole", N, null, N, "comptoir"); bx(L, [-5.35, 1.27, -5.32], [3.0, 0.08, 0.95], "#E4E8EC", "metal", N, null, N, "comptoir"); for (let i = 0; i < 3; i++) { bx(L, [-6.3 + i * 0.95, 1.33, -5.4], [0.8, 0.06, 0.5], "#C9CFD6", "metal", N, null, N, false); S(L, [-6.3 + i * 0.95, 1.37, -5.4], [0.66, 0.2, 0.42], ["#FFE08A", "#5EB04E", "#F0803A"][i], "mat"); } for (let i = 0; i < 6; i++) bx(L, [-3.55, 0.96 + 0.05 * i, -5.35], [0.6, 0.035, 0.7], "#FF8A1E", "lisse", N, null, N, i ? false : "pile de plateaux"); bx(L, [-3.55, 0.46, -5.35], [0.7, 0.92, 0.75], "#C9CFD6", "tole", N, null, N, "pile de plateaux");
@@ -95,20 +104,21 @@ function cantine(): ListeO {
   table(L, tr(null, [0, 0, (TB.z0 + TB.z1) / 2]), [TB.hx * 2, TB.h, TB.z1 - TB.z0], "#F0C27A"); bx(L, [0, TB.h + 0.002, (TB.z0 + TB.z1) / 2], [0.05, 0.004, TB.z1 - TB.z0 - 0.02], "#D8A45A", "bois", N, null, N, false);
   for (const q of TABLES) pieds(L, q, "#4F8AD8");
   TABLES.forEach((q, k) => { const M = repere(q.p, q.ry); for (const s of [-1, 1]) for (const r of [-1, 1]) { const o = tr(M, [s * 0.32, HT, r * 0.44]); const e = o.elements; assiette(L, [e[12], e[13], e[14]], (k + r) % 2); if ((k + s) % 2) verre(L, [e[12] + 0.05, e[13], e[14] + 0.32], ["#7CC4FF", "#FF9A9A", "#B4E08A"][(k + r + 3) % 3]); } });
-  for (const [x, z] of [[-3.3, -4.6], [0.4, -4.8], [4.0, -4.4], [0, -1.6], [-4.2, 0.6], [4.2, 0.4]]) suspension(L, [x, 4.1, z], 5.6, "#F0705A", 0.55);
-  plante(L, [6.2, 0, -6.6], 1.7, 0, "#C86A3E", 3); plante(L, [-6.3, 0, 3.6], 1.5, 0, "#C86A3E", 6); bx(L, [0, 5.5, 0], [14.2, 0.16, 15.6], "#FFF6E2", "platre", N, null, N, false);
+  for (const [x, z] of [[-3.3, -4.6], [0.4, -4.8], [4.0, -4.4], [0, -1.6], [-4.2, 0.6], [4.2, 0.4]]) suspension(L, [x, 4.1, z], HS + 0.1, "#F0705A", 0.55);
+  plante(L, [6.2, 0, -6.6], 1.7, 0, "#C86A3E", 3); plante(L, [-6.3, 0, 3.6], 1.5, 0, "#C86A3E", 6); for (let i = 0; i < 4; i++) bx(L, [0, HS + 0.1, -4.6 + 6.2 * i], [14.2, 0.16, 6.2], "#FFF6E2", "platre", N, null, N, false);
   return L;
 }
 /** Les deux chaises de LA table, à la hauteur de l'âge : deux gros livres à six ans, un coussin à neuf ans. */
-export function chaises(L: ListeO, age: 6 | 9 | 13): void {
-  for (const s of [-1, 1] as const) { const q = place(s, 13), M: M4 = repere([q.p[0], 0, q.p[2]], q.ry), h = AGES[13].h; chaise(L, tr(M, [0, 0, 0.02], N, [0.92, 1, 0.92]), h, "#FF9A4A"); if (age !== 13) { const o = place(s, age), K = repere(o.p, o.ry), dh = AGES[age].h - h; for (let i = 0; i < (age === 6 ? 2 : 1); i++) { const e = dh / (age === 6 ? 2 : 1); bx(L, [0.02 * i, h + e * (i + 0.5), -0.02], [0.58 - 0.05 * i, e - 0.008, 0.46], age === 6 ? ["#4F8AD8", "#F0506A"][i] : "#8EE06A", age === 6 ? "papier" : "tissu", [0, 0.1 * i, 0], K, N, false); } } }
+/** `tire` : la chaise de Zoé est tirée, le temps de poser le plateau. */
+export function chaises(L: ListeO, age: 6 | 9 | 13, tire = false): void {
+  for (const s of [-1, 1] as const) { const q = s > 0 && tire ? { p: [1.95, 0, -1.75] as V3, ry: -0.9 } : place(s, 13), M: M4 = repere([q.p[0], 0, q.p[2]], q.ry), h = AGES[13].h; chaise(L, tr(M, [0, 0, 0.02], N, [0.92, 1, 0.92]), h, "#FF9A4A"); if (age !== 13) { const o = place(s, age), K = repere(o.p, o.ry), dh = AGES[age].h - h; for (let i = 0; i < (age === 6 ? 2 : 1); i++) { const e = dh / (age === 6 ? 2 : 1); bx(L, [0.02 * i, h + e * (i + 0.5), -0.02], [0.58 - 0.05 * i, e - 0.008, 0.46], age === 6 ? ["#4F8AD8", "#F0506A"][i] : "#8EE06A", age === 6 ? "papier" : "tissu", [0, 0.1 * i, 0], K, N, false); } } }
 }
 
 // ------------------------------------------------------------------ La chambre, la nuit
 export const LIT = { p: [0, 0, -0.9] as V3, h: 0.5 };
 function chambre(): ListeO {
   const L = liste();
-  sol(L, 0, 0, 9, 9, "#A8764A", "parquet"); mur(L, [-4, -3.1], [4, -3.1], 4.4, { c: "#6A84C8", ouv: [{ d: 4.75, l: 1.7, h: 2.0, y: 1.5 }], cadre: "#F4F0E6" }); mur(L, [-4, 4.5], [-4, -3.1], 4.4, { c: "#5F78BC" }); mur(L, [4, -3.1], [4, 4.5], 4.4, { c: "#5F78BC" }); bx(L, [1.6, 2.5, -3.08], [0.07, 2.0, 0.07], "#F4F0E6", "bois", N, null, N, false); bx(L, [1.6, 2.6, -3.08], [1.7, 0.07, 0.07], "#F4F0E6", "bois", N, null, N, false);
+  sol(L, 0, 0, 9, 9, "#A8764A", "parquet"); mur(L, [-4, -3.1], [4, -3.1], HS, { c: "#6A84C8", ouv: [{ d: 4.75, l: 1.7, h: 2.0, y: 1.5 }], cadre: "#F4F0E6" }); mur(L, [-4, 4.5], [-4, -3.1], HS, { c: "#5F78BC" }); mur(L, [4, -3.1], [4, 4.5], HS, { c: "#5F78BC" }); bx(L, [1.6, 2.5, -3.08], [0.07, 2.0, 0.07], "#F4F0E6", "bois", N, null, N, false); bx(L, [1.6, 2.6, -3.08], [1.7, 0.07, 0.07], "#F4F0E6", "bois", N, null, N, false);
   // le lit, en travers (elle est assise au bord, face à nous)
   bx(L, [0, 0.2, -1.55], [3.7, 0.4, 1.7], "#8A5A34", "bois", N, null, N, "lit"); bx(L, [0, 0.42, -1.55], [3.6, 0.16, 1.62], "#F2ECE0", "tissu", N, null, N, "matelas"); bx(L, [0.35, 0.47, -1.55], [2.7, 0.07, 1.7], "#F0803A", "laine", N, null, N, "~couette"); for (let i = 0; i < 6; i++) bx(L, [-0.75 + 0.44 * i, 0.507, -1.55], [0.2, 0.012, 1.68], "#FFC46A", "laine", N, null, N, false); bx(L, [-1.4, 0.62, -1.6], [0.66, 0.24, 1.05], "#FFFDF6", "tissu", [0, 0, 0.16], null, N, false); bx(L, [-1.92, 0.75, -1.55], [0.12, 1.5, 1.8], "#7A4C2A", "bois", N, null, N, "tete de lit"); bx(L, [1.92, 0.5, -1.55], [0.12, 1.0, 1.8], "#7A4C2A", "bois", N, null, N, "pied de lit");
   { const M = tr(null, [-1.32, 0.86, -1.9], [0, 0.5, 0.1]); S(L, [0, 0, 0], [0.4, 0.44, 0.34], "#C98A4C", "laine", M); S(L, [0, 0.32, 0.02], [0.34, 0.32, 0.3], "#C98A4C", "laine", M); for (const s of [-1, 1]) S(L, [s * 0.14, 0.46, 0], [0.13, 0.13, 0.08], "#A86A34", "laine", M); }

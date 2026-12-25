@@ -66,6 +66,6 @@ export function chariot(L: ListeO, M: M4, T: number): void {
 }
 export function louche(L: ListeO, M: M4): void { Y(L, [0, 0.26, 0], [0.04, 0.6, 0.04], "#C9CFD6", "metal", M); S(L, [0, -0.06, 0.04], [0.24, 0.16, 0.24], "#C9CFD6", "metal", M); }
 /** La photo trouée (1,3 × 0,95) : face vers +z local. */
-export function photo(L: ListeO, M: M4): void { pq(L, [0, 0, 0], [1.3, 0.953], texPhotoTrou(), { M, alpha: true, rug: 0.6 }); pq(L, [0, 0, -0.012], [1.3, 0.953], texPhotoTrou(), { M, alpha: true, rug: 0.6, r: [0, PI, 0] }); }
+export function photo(L: ListeO, M: M4): void { pq(L, [0, 0, 0], [1.3, 0.953], texPhotoTrou(), { M, alpha: true, rug: 0.6 }); for (const s of [-1, 1]) { B(L, [s * 0.65, 0, -0.006], [0.05, 1.0, 0.03], "#FFFDF6", "papier", M); B(L, [0, s * 0.477, -0.006], [1.35, 0.05, 0.03], "#FFFDF6", "papier", M); } pq(L, [0, 0, -0.012], [1.3, 0.953], texPhotoTrou(), { M, alpha: true, rug: 0.6, r: [0, PI, 0] }); }
 /** Le sac qui garde la place. */
 export function sac(L: ListeO, M: M4): void { bx(L, [0, 0.36, 0], [0.62, 0.72, 0.36], "#2FA866", "tissu", undefined, M, undefined, "sac"); B(L, [0, 0.27, 0.2], [0.46, 0.34, 0.08], "#FFFFFF", "tissu", M); B(L, [0, 0.4, 0.246], [0.42, 0.03, 0.02], "#1F7A48", "metal", M); B(L, [0, 0.76, 0], [0.2, 0.09, 0.05], "#1F7A48", "tissu", M); S(L, [0.22, 0.52, 0.22], [0.13, 0.13, 0.09], "#FFD25E", "laine", M); }

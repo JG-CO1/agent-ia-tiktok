@@ -17,9 +17,11 @@ const garder = (cle: string, f: (L: ListeO) => void): ListeO => { let L = memo.g
 
 // ------------------------------------------------------------------ La ville, avec ou sans ses façades
 const surPanneau = (p: V3): boolean => Math.abs(p[0] - PANNEAU[0]) < 0.9 && Math.abs(p[2] - PANNEAU[2]) < 0.12 && p[1] > Y + 1.4;
+/** Le soir de la fête, le panneau de la règle est démonté : la foule prend toute la place. */
+const pancarte = (p: V3): boolean => Math.abs(p[0] - PANNEAU[0]) < 0.95 && Math.abs(p[2] - PANNEAU[2]) < 0.2 && p[1] > Y;
 /** Sans façades (la caméra est à leur place), regard vers la mer. */
-const versMer = (L: ListeO): void => { plage(L); fondre(L, ville("mer", (p) => p[2] < 29.3 && !surPanneau(p))); bx(L, [0, Y - 0.05, 37], [160, 0.1, 15.2], "#CDBFA6", "pave", undefined, null, undefined, "sol"); regle(L); };
-const versVille = (L: ListeO): void => { plage(L); fondre(L, ville("sauf-panneau", (p) => !surPanneau(p))); regle(L); arriere(L); };
+const versMer = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("mer-fete", (p) => p[2] < 29.3 && !pancarte(p)) : ville("mer", (p) => p[2] < 29.3 && !surPanneau(p) && !(Math.abs(p[0] - 23.6) < 0.05 && Math.abs(p[2] - 26.7) < 0.05) && !(Math.abs(p[0] + 6) < 0.12 && Math.abs(p[2] - 21.9) < 0.6 && p[1] > Y + 0.1 && Math.abs(p[1] - Y - 1.12) > 0.02 && Math.abs(p[1] - Y - 0.6) > 0.02))); bx(L, [0, Y - 0.05, 37], [160, 0.1, 15.2], "#CDBFA6", "pave", undefined, null, undefined, "sol"); if (!sansPanneau) regle(L); };
+const versVille = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("fete", (p) => !pancarte(p)) : ville("sauf-panneau", (p) => !surPanneau(p) && !(Math.abs(p[0] + 42) < 0.4 && Math.abs(p[2] - 21.9) < 0.6))); if (!sansPanneau) regle(L); arriere(L); };
 /** Le panneau de la règle, lisible côté ville (on le lit en regardant la mer). */
 function regle(L: ListeO): void {
   const [x, y, z] = PANNEAU;
@@ -58,7 +60,7 @@ const surFil = (f: Fil, u: number): V3 => [mel(f.a[0], f.b[0], u), mel(f.a[1], f
 /** Points d'accroche des lampions. */
 export const LAMPIONS: V3[] = FILS.flatMap((f) => Array.from({ length: f.n }, (_, i) => surFil(f, (i + 0.5) / f.n)));
 export const ESTRADE: V3 = [14, Y + 0.34, 26.6];
-const BANDE: V3 = [15, Y + 5.05, ZA - 0.02];
+const BANDE: V3 = [15, Y + 5.2, ZB - 0.02];
 function fete(L: ListeO): void {
   for (const x of XM) for (const z of [ZA, ZB]) { const h = HM + (z === ZB ? 0.4 : 0) + 0.12; cy(L, [x, Y + h / 2, z], [0.17, h, 0.17], "#F4F2EC", "bois", undefined, null, undefined, "mat"); sp(L, [x, Y + h + 0.1, z], [0.32, 0.32, 0.32], "#E0506A", "lisse"); cy(L, [x, Y + 0.12, z], [0.5, 0.24, 0.5], "#2E3A44", "metal", undefined, null, undefined, false); }
   for (const f of FILS) cable(L, f.a, f.b, f.creux, 0.035, "#3A3230", 10);
@@ -74,13 +76,13 @@ function fete(L: ListeO): void {
   for (let i = 0; i < 40; i++) { const f = FILS[6 + (i % 5)], q = surFil(f, ((i * 7) % 40) / 40 + 0.012); bx(L, [q[0], q[1] - 0.16, q[2] + 0.03], [0.26, 0.26, 0.02], ["#E0506A", "#F2C21E", "#4AB8C8", "#F4F2EC"][i % 4], "papier", [0, 0, 0.785], null, undefined, false); }
 }
 /** Promenade de la fête : `mer` = on regarde la mer (sans façades), `ville` = on regarde la ville. */
-export const decorFete = (vers: "mer" | "ville"): ListeO => garder(`fete-${vers}`, (L) => { if (vers === "mer") versMer(L); else { versVille(L); fondre(L, villeSoir()); } fete(L); });
+export const decorFete = (vers: "mer" | "ville"): ListeO => garder(`fete-${vers}`, (L) => { if (vers === "mer") versMer(L, true); else { versVille(L, true); fondre(L, villeSoir()); } fete(L); });
 
 // ------------------------------------------------------------------ Chapitre 1
 /** Bancs des vieux (assise à 0,46), tous tournés vers la mer : x = −38 à −47. */
 export const BANCS: V3[] = [0, 1, 2].map((i) => [-39.5 - i * 3.6, Y, 24.6]);
 /** Banc du soir (une place vide). */
-export const BANC_SOIR: V3 = [-29.6, Y, 24.4];
+export const BANC_SOIR: V3 = [-27.2, Y, 24.4];
 function bancs(L: ListeO, P: V3[]): void {
   for (const p of P) {
     const M = repere(p, FACE_MER);
@@ -155,7 +157,7 @@ const decorRue = (): ListeO => garder("rue", (L) => {
 });
 
 /** La salle à manger : sol à y = 4, fenêtre à z = 10, la table à z = 13,2, les douze à z = 14,9 ; derrière eux, un mur nu. */
-export const TABLE = { y: 4, z: 13.35, zd: 14.95, pas: 1.62, n: 12, l: 20.4, mur: 19.4, h: 1.18 };
+export const TABLE = { y: 4, z: 13.35, zd: 14.95, pas: 1.72, n: 12, l: 20.6, mur: 19.4, h: 1.18 };
 export const xDineur = (i: number): number => -((TABLE.n - 1) * TABLE.pas) / 2 + i * TABLE.pas;
 const decorTable = (): ListeO => garder("table", (L) => {
   const y = TABLE.y, X = 11.2, c = "#C88A6A";
@@ -178,7 +180,8 @@ const decorTable = (): ListeO => garder("table", (L) => {
   for (const x of BOUGIES) { cy(L, [x, y + TABLE.h + 0.08, TABLE.z - 0.35], [0.24, 0.1, 0.24], "#B8863A", "metal", undefined, null, undefined, false); cy(L, [x, y + TABLE.h + 0.3, TABLE.z - 0.35], [0.1, 0.36, 0.1], "#F8F0DC", "mat", undefined, null, undefined, false); }
   for (const x of [-5.6, 0.9, 6.4]) { for (let i = 0; i < 6; i++) sp(L, [x + 0.16 * Math.sin(i * 1.1), y + TABLE.h + 0.12 + 0.1 * Math.floor(i / 4), TABLE.z - 0.3 + 0.14 * Math.cos(i * 1.1)], [0.22, 0.17, 0.2], ["#C8904A", "#D8A45A"][i % 2], "mat"); }
 });
-export const BOUGIES = [-8.1, -4.05, -0.4, 3.24, 7.3];
+/** Entre deux dîneurs : jamais devant un visage. */
+export const BOUGIES = [-5, -3, 0, 3, 5].map((k) => k * TABLE.pas);
 
 export function fixe(ou: string): ListeO {
   switch (ou as Ou) {

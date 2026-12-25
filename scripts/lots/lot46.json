@@ -112,6 +112,13 @@
    "limites": [
     "Quatre plans où le bras ou la jambe du garçon touche le bord du cadre, moins d'une seconde chacun."
    ]
+  },
+  "regle-masque": {
+   "corrections": [],
+   "limites": [
+    "Durée 86,5 s, au-dessus de la cible de 1 min 15 à 1 min 20 (dans la limite de 90 s).",
+    "Dans quelques plans de groupe, une personne au bord du cadre est un peu coupée, 1,6 s au plus ; tous les personnages qui parlent restent entiers."
+   ]
   }
  }
 }

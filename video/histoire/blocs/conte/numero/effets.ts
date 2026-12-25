@@ -1,12 +1,13 @@
 /** « Règle n°33 » (regle-numero) — ce qui bouge : LA tresse (tendue, qui claque, qui pend, qui se refait), le linge de souvenirs, les desserts, le feutre, le panneau, le chariot. PUR. */
 import * as THREE from "three";
 import type { ListeO } from "../atelier/Scene";
-import { alea, tr, type M4 } from "../fleurs/poses";
+import { alea, pt, tr, type M4 } from "../fleurs/poses";
 import { bx, cy, liste, nuance, poussiere, pq, tube } from "./outils";
 import { poitrine, teteDe, unDe, ELEVES, PAIRES } from "./acteurs";
+import type { ActeurM } from "../atelier/persos";
 import { AGES, D0, D1, E, H, PI, TB, XC, ageDe, borne, clarte, fen, k01, lisse, mel, place, pousse, refait, t, type Donnees, type V3 } from "./histoire";
 import { arc, bout, brins, corde, envol, lien, linge, lueur } from "./fils";
-import { GENS, H_MUR, MURET, PAN, chaises } from "./lieux";
+import { GENS, MAISONS, H_MUR, MURET, PAN, chaises } from "./lieux";
 import { B, S, Y, assiette, chariot, creme, ecran, feutre, plateau, sac, verre } from "./objets";
 import { texBouton, texCorbeille, texNote, texRegle, texRegle34 } from "./toile";
 
@@ -25,14 +26,15 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     pq(L, [0, 2.35, 0.077], [1.62, 2.1], texRegle(), { M, rug: 0.5 }); pq(L, [0, 2.35, -0.077], [1.62, 2.1], texRegle34(), { M, r: [0, PI, 0], rug: 0.5 });
   }
   if (ou === "cantine") {
-    const age = ageDe(pl); chaises(L, age);
+    const age = ageDe(pl); chaises(L, age, pl === "plateau");
     if (pl === "place") { const q = place(-1, 13); sac(L, tr(null, [q.p[0], AGES[13].h, q.p[2]], [0, q.ry, 0.04])); }
-    if (pl === "midi" || pl === "fond") { const a = unDe(d, "dame", T); if (a) chariot(L, tr(null, [a.p[0] + 1.42, 0, a.p[2]]), T); }
+    if (pl === "midi" || pl === "fond") { const a = unDe(d, "dame", T); if (a) chariot(L, tr(null, [a.p[0] - 1.42, 0, a.p[2]]), -T); }
   }
   return L;
 }
 
 // ------------------------------------------------------------------ Aides
+const dosDe = (a: ActeurM): V3 => pt(a.sq.torse, [0, 0.56, -0.31]);
 const mix = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 const Z1 = new THREE.Vector3(0, 0, 1);
 /** Repère dont l'axe z pointe vers `dir`. */
@@ -55,12 +57,15 @@ const FEU: V3 = [-0.4, TB.h + 0.04, 0.02], FEU_M: V3 = [0, TB.h + 0.04, 0.3];
 const notes = (L: ListeO, T: number, t0: number, c: V3, cam: V3, n = 6): void => { for (let i = 0; i < n; i++) { const w = ((T - t0) * 0.75 + i / n) % 1; if (T < t0 + i * 0.09) continue; const s = 0.42 * Math.sin(PI * Math.min(1, w * 1.05)), p: V3 = [c[0] + (i / (n - 1) - 0.5) * 2.3 + 0.12 * Math.sin(T * 4 + i), c[1] + 1.15 * w, c[2]]; if (s > 0.04) L.p.push({ m: tr(null, p, [0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), 0.25 * Math.sin(T * 5 + i)], [s, s, 1]), tex: texNote(i), alpha: true, brut: 0.95 }); } };
 
 // ------------------------------------------------------------------ La ville vue du ciel
-const RESEAU: Array<[V3, V3, number]> = (() => { const R: Array<[V3, V3, number]> = []; GENS.forEach((a, i) => { const v = GENS.map((b, j) => ({ j, d: Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) })).filter((q) => q.j !== i).sort((x, y) => x.d - y.d).slice(0, 4); for (const q of v) if (q.j > i || q.d > 7) R.push([a.p, GENS[q.j].p, i + q.j]); }); return R; })();
+const RESEAU: Array<[V3, V3, number]> = (() => { const R: Array<[V3, V3, number]> = []; GENS.forEach((a, i) => { const v = GENS.map((b, j) => ({ j, d: Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) })).filter((q) => q.j !== i).sort((x, y) => x.d - y.d).slice(0, 3); for (const q of v) if (q.j > i || q.d > 7) R.push([a.p, GENS[q.j].p, i + q.j]); }); return R; })();
+/** Au-delà : de maison en maison, à perte de vue. */
+const LOINTAINS: Array<[V3, V3, number]> = MAISONS.flatMap((m, i) => [1].map((k): [V3, V3, number] => { const q = MAISONS[(i + (i % 3 ? 1 : 7)) % MAISONS.length]; return [[m.p[0] + 0.8 * (k - 2), m.h + 1.4, m.p[2]], [q.p[0], q.h + 1.4, q.p[2]], i * 3 + k]; }));
 function ciel(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), pres = H.seg(d, T) === "eteint";
-  for (const q of GENS) { const y = 0.06 * Math.abs(Math.sin(T * 5 + q.g)), M = tr(null, [q.p[0], y, q.p[2]], [0, q.g * 1.3, 0.06 * Math.sin(T * 4 + q.g)]); B(L, [0, 0.42, 0], [0.42, 0.84, 0.3], "#3A4A6A", "tissu", M); B(L, [0, 1.25, 0], [0.86, 0.9, 0.5], q.c, "tissu", M); B(L, [0, 2.05, 0], [0.72, 0.72, 0.72], ["#F0C8A4", "#C98F63", "#8A5A3C"][q.g % 3], "peau", M); B(L, [0, 2.36, -0.04], [0.8, 0.24, 0.8], ["#17151C", "#8A4A2E", "#E8B84A", "#6A4A30"][q.g % 4], "mat", M); }
+  for (const q of GENS) { if (pres && q.g >= 100) continue; const y = 0.06 * Math.abs(Math.sin(T * 5 + q.g)), M = tr(null, [q.p[0], y, q.p[2]], [0, q.g * 1.3, 0.06 * Math.sin(T * 4 + q.g)]); B(L, [0, 0.42, 0], [0.42, 0.84, 0.3], "#3A4A6A", "tissu", M); B(L, [0, 1.25, 0], [0.86, 0.9, 0.5], q.c, "tissu", M); B(L, [0, 2.05, 0], [0.72, 0.72, 0.72], ["#F0C8A4", "#C98F63", "#8A5A3C"][q.g % 3], "peau", M); B(L, [0, 2.36, -0.04], [0.8, 0.24, 0.8], ["#17151C", "#8A4A2E", "#E8B84A", "#6A4A30"][q.g % 4], "mat", M); }
   // un fil par lien : au-dessus des toits, d'une personne à l'autre
-  for (const [a, b, g] of RESEAU) { const l = Math.hypot(a[0] - b[0], a[2] - b[2]), haut = l > 5 ? -(1.7 + 0.5 * l * 0.35 + 1.6 * alea(g)) : -0.2; lien(L, [a[0], 1.45, a[2]], [b[0], 1.45, b[2]], haut, T, g, { n: pres ? 2 : 3, ep: pres ? 0.05 : 0.085, seg: 9, base: 1.08 }); }
+  for (const [a, b, g] of RESEAU) { if (pres && g >= 100) continue; const l = Math.hypot(a[0] - b[0], a[2] - b[2]), haut = l > 5 ? -(1.7 + 0.5 * l * 0.35 + 1.6 * alea(g)) : -0.2; lien(L, [a[0], 1.45, a[2]], [b[0], 1.45, b[2]], haut, T, g, { n: pres ? 2 : 3, ep: pres ? 0.05 : 0.11, seg: 9, base: 1.08 }); }
+  if (!pres) for (const [a, b, g] of LOINTAINS) lien(L, a, b, -(1.2 + 1.5 * alea(g)), T, g, { n: 2, ep: 0.11, seg: 9, base: 1.05 });
   // celui-là : il s'éteint, tout seul
   const A = poitrine(d, "femme", T), Q = poitrine(d, "homme", T), k = 1 - k01(T, e.eteint, e.eteint + 0.32);
   if (A && Q && k > 0.02) { const P = arc(A, Q, 0.12 + 0.2 * (1 - k), 14, 0.004, T, 1); brins(L, P, { n: 4, r: 0.07, ep: pres ? 0.045 : 0.09, tours: 1.8, lum: () => k }); }
@@ -85,20 +90,20 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       case "chanson": if (A && Q) { tresse(L, A, Q, T, cam.pos, { creux: 0.26 + 0.03 * Math.sin(T * 7.4), imgs: 3, e: 0.56 }); notes(L, T, e.c(pl) - 0.7, [0, 2.45, 0.2], cam.pos); } break;
       case "secrete": if (A && Q) { tresse(L, A, Q, T, cam.pos, { creux: 0.34, imgs: 0, g: 2 }); } break;
       case "duel": case "feutre": if (A && Q) {
-        const a = unDe(d, "ines", T)!, b = unDe(d, "zoe", T)!, k = k01(T, e.tombe - 0.35, e.tombe), P1 = mix(A, [a.p[0] + 0.5, 1.3, a.p[2] + 0.42], k), P2 = mix(Q, [b.p[0] - 0.5, 1.3, b.p[2] + 0.42], k), l = P2[0] - P1[0];
-        tresse(L, P1, P2, T, cam.pos, { creux: 0.0, vib: 0.018, imgs: 4, e: 0.5, r: 0.11 * mel(1, 0.45, borne((l - 1.9) / 4)), ep: 0.045 * mel(1, 0.75, borne((l - 1.9) / 4)), d0: 0.08 });
+        const a = unDe(d, "ines", T)!, b = unDe(d, "zoe", T)!, k = k01(T, e.tombe - 0.35, e.tombe), P1 = mix(A, dosDe(a), k), P2 = mix(Q, dosDe(b), k), l = P2[0] - P1[0];
+        tresse(L, P1, P2, T, cam.pos, { creux: -0.05, vib: 0.018, imgs: 2, e: 0.5, r: 0.11 * mel(1, 0.45, borne((l - 1.9) / 4)), ep: 0.045 * mel(1, 0.75, borne((l - 1.9) / 4)), d0: 0.08 });
         // un feutre violet, minuscule, entre elles deux… il roule, il tombe, personne ne le ramasse
         const w = T - e.tombe, r = lisse(borne((w + 0.28) / 0.3)), ch = Math.max(0, w), y = H_MUR + 0.04 - 5.6 * ch * ch, sol = 0.045, t1 = Math.sqrt((H_MUR + 0.04 - sol) / 5.6), reb = ch > t1 ? Math.max(0, 0.22 * Math.sin((PI * (ch - t1)) / 0.26)) * (ch - t1 < 0.26 ? 1 : 0) : 0, z = MURET[2] + mel(0, 0.36, r) + 0.42 * Math.min(ch, t1 + 0.5);
-        feutre(L, tr(tr(null, [0, ch > t1 ? sol + reb : y, z], [0, 0.18 + 0.6 * ch, 0]), [0, 0, 0], [6 * r + 5 * ch, 0, 0]), 1.25);
+        feutre(L, tr(tr(null, [0, ch > t1 ? sol + reb : y, z], [0, 0.18 + 0.6 * ch, 0]), [0, 0, 0], [6 * r + 5 * ch, 0, 0]), 1.5);
       } break;
       case "lendemain": case "nouvelle": case "expres": case "main": case "photos": case "chante": if (A) {
         const a = unDe(d, "ines", T)!; if (pl !== "photos") bout(L, A, T, 0.62, 0.6, a.p[0], [Math.sin(a.ry + 0.5), 0, Math.cos(a.ry + 0.5)]);
         if (pl === "chante" && T < t(d, 6, 20)) notes(L, T, e.c(pl) - 0.6, [XC - 0.9, 2.5, 0.4], cam.pos, 5);
       } break;
       case "remis": case "sens": if (A) {
-        const but: V3 = Q && hz ? [Q[0] - 0.3, Q[1] + 0.1, Q[2] + 0.12] : [0.8, 1.4, 1.5], k = lisse(borne((T - e.jaillit) / (e.arrive - e.jaillit))), g = T - e.arrive, tom = lisse(borne((T - e.retombe - 0.12) / 0.55)); if (k <= 0) break;
+        const but: V3 = Q && hz ? [Q[0] - 0.82, Q[1] + 0.12, Q[2] + 0.3] : [0.8, 1.4, 1.5], k = lisse(borne((T - e.jaillit) / (e.arrive - e.jaillit))), g = T - e.arrive, tom = lisse(borne((T - e.retombe - 0.12) / 0.55)); if (k <= 0) break;
         const cherche: V3 = [but[0] + 0.24 * Math.sin(Math.max(0, g) * 13), but[1] + 0.13 * Math.sin(Math.max(0, g) * 19), but[2] + 0.06], fin = mix(cherche, [but[0] - 0.2, 0.06, but[2] + 0.25], tom), PL = arc(A, fin, mel(-0.55, 0.5, tom), 26, 0.02 * (1 - tom), T, 3).map((p): V3 => [p[0], Math.max(0.05, p[1]), p[2]]), m = Math.max(2, Math.round(k * 26));
-        brins(L, PL.slice(0, m + 1), { n: 3, r: 0.05, ep: 0.05, tours: 3, lum: () => mel(1, 0.45, tom), base: 1.2 }); const p = PL[m]; if (tom < 0.5) { S(L, p, [0.17, 0.17, 0.17], "#FFE9A8", "lum", null, 1.3); lueur(L, [p, p], cam.pos, 0.3, 0.8, 1); } else for (let i = 0; i < 3; i++) tube(L, p, [p[0] + 0.12 * Math.cos(i), p[1], p[2] + 0.12 * Math.sin(i * 2)], 0.03, "#C8B27A", "lum", 0.8);
+        brins(L, PL.slice(0, m + 1), { n: 3, r: 0.07, ep: 0.062, tours: 3, lum: () => mel(1, 0.45, tom), base: 1.2 }); const p = PL[m]; if (tom < 0.5) { S(L, p, [0.17, 0.17, 0.17], "#FFE9A8", "lum", null, 1.3); lueur(L, [p, p], cam.pos, 0.3, 0.8, 1); } else for (let i = 0; i < 3; i++) tube(L, p, [p[0] + 0.12 * Math.cos(i), p[1], p[2] + 0.12 * Math.sin(i * 2)], 0.03, "#C8B27A", "lum", 0.8);
         if (pl === "sens") { const z1 = poitrine(d, "fc22", T), z2 = poitrine(d, "fc23", T); if (Q && z1) lien(L, Q, z1, 0.1, T, 5, { n: 2 }); if (z1 && z2) lien(L, z2, z1, 0.12, T, 2, { n: 2, seg: 7 }); }
       } break;
     }
@@ -109,7 +114,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (pl === "abonne") { // le bouton, pendu au bout d'un fil ; chacune tient un petit brin
       const k = 1 - (1 - borne((u + 0.05) / 0.5)) ** 3, x = 0.02 + 0.05 * Math.sin(T * 2.4), y = mel(4.6, 2.78, k) + 0.04 * Math.exp(-u * 3) * Math.sin(u * 20), z = 0.62, M = tr(null, [x, y, z], [0, 0, 0.035 * Math.sin(T * 2.4 + 0.6)]), ap = fen(T, e.bouton + 0.35, e.bouton + 0.62, e.bouton + 0.66, e.bouton + 0.95);
       brins(L, arc([x, 7.2, z - 0.1], [x, y + 0.24, z], 0, 14), { n: 6, r: 0.07, ep: 0.036, tours: 4 }); bx(L, [0, 0, -0.03 - 0.03 * ap], [1.42, 0.44, 0.1], "#A8241C", "lisse", N, M, N, false); pq(L, [0, 0, 0.055 - 0.03 * ap], [1.52, 0.445], texBouton(), { M, alpha: true, brut: 0.95 });
-      for (const s of [-1, 1]) tube(L, [x + s * 0.55, y - 0.2, z], [s < 0 ? -0.5 : 0.54, 2.2, 0.64], 0.035, s < 0 ? "#FFC33E" : "#54D6C4", "lum", 1.0); if (A && Q) tresse(L, A, Q, T, cam.pos, { creux: 0.28, imgs: 3, e: 0.5, g: 3 });
+      for (const s of [-1, 1]) tube(L, [x + s * 0.55, y - 0.2, z], [s < 0 ? -0.5 : 0.54, 1.8, 0.72], 0.035, s < 0 ? "#FFC33E" : "#54D6C4", "lum", 1.0); if (A && Q) tresse(L, A, Q, T, cam.pos, { creux: 0.28, imgs: 3, e: 0.5, g: 3 });
     }
     return L;
   }
@@ -130,7 +135,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const c = clarte(d, T); poussiere(L, T, { c: [0.6, 2.7, -4.0], s: [6, 2.4, 3] }, Math.round(18 + 20 * c)); liens(L, d, T, TABLEES, mel(0.75, 1, c));
   if (REC.has(pl)) {
     const age = ageDe(pl), k = age === 6 ? 0.7 : age === 9 ? 0.85 : 1, w = T - (pl === "six" ? e.p6 : pl === "neuf" ? e.p9 : e.p13), G = pousse(pl === "place" ? -9 : w); couvert(L, T, { d0: G.d, tremble: 1.3 * Math.sin(w * 24) * fen(w, 0.3, 0.45, 1.2, 1.6), ines: pl !== "place" });
-    if (A && Q && pl !== "place") tresse(L, A, Q, T, cam.pos, { creux: -0.36 * k, n: age === 6 ? 3 : age === 9 ? 5 : 8, r: 0.1 * k, ep: 0.042 });
+    if (A && Q && pl !== "place") tresse(L, A, Q, T, cam.pos, { creux: -0.5 * k, n: age === 6 ? 3 : age === 9 ? 5 : 8, r: 0.1 * k, ep: 0.042 });
     return L;
   }
   if (pl === "midi" || pl === "fond") {
@@ -148,7 +153,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   { const s1: V3 = [G.d[0] + 0.04, G.d[1] + 0.24, G.d[2] + 0.05], s2: V3 = [D1[0], D1[1] + 0.26, D1[2]], k = k01(T, e.fil1, e.fil1 + 0.3), P = arc(s2, s1, -0.16, 14, 0.008, T, 2).slice(0, Math.max(2, Math.round(14 * k) + 1)); if (pl === "effet" || pl === "zoe") { brins(L, P, { n: 2, r: 0.025, ep: 0.036, tours: 2, base: 1.35 }); lueur(L, P, cam.pos, 0.26 * k, 0.7, 2); } }
   if (A && Q) {
     const nb = 10, kk = (i: number): number => (i < 3 ? k01(T, e.dix + 0.07 * i, e.dix + 0.42 + 0.07 * i) : k01(T, e.cent + 0.05 * i, e.cent + 0.6 + 0.05 * i)), debout = pl === "recommence" || pl === "debut", im = k01(T, e.cent + 0.3, e.plein + 0.3);
-    if (R > 0.1) { const P = arc(A, Q, debout ? 0.34 : -0.4, 22, 0.006, T, 1); brins(L, P, { n: nb, r: 0.13, ep: 0.046, tours: 2.6, pousse: kk, base: 1.18 }); lueur(L, P, cam.pos, 0.18 * R, 1.0, 5); if (!debout && im > 0.02) { /* les images reviennent se pendre, au-dessus, comme du linge */ const F = arc([-2.6, 3.35, -1.2], [2.6, 3.35, -1.2], 0.55, 20, 0.004, T, 1); brins(L, F, { n: 5, r: 0.06, ep: 0.036, tours: 4, pousse: () => im }); linge(L, F, T, 7, 0.78, 0, 0.06, im); } else if (debout) { const F = arc([-2.9, 3.5, 0.4], [2.9, 3.5, 0.4], 0.5, 20, 0.004, T, 1); brins(L, F, { n: 5, r: 0.06, ep: 0.036, tours: 4 }); linge(L, F, T, 7, 0.78, 0, 0.06); } }
+    if (R > 0.1) { const P = arc(A, Q, debout ? 0.34 : -0.5, 22, 0.006, T, 1); brins(L, P, { n: nb, r: 0.13, ep: 0.046, tours: 2.6, pousse: kk, base: 1.18 }); lueur(L, P, cam.pos, 0.18 * R, 1.0, 5); if (!debout && im > 0.02) { /* les images reviennent se pendre, au-dessus, comme du linge */ const F = arc([-2.6, 3.35, -1.2], [2.6, 3.35, -1.2], 0.55, 20, 0.004, T, 1); brins(L, F, { n: 5, r: 0.06, ep: 0.036, tours: 4, pousse: () => im }); linge(L, F, T, 7, 0.78, 0, 0.06, im); } else if (debout) { const F = arc([-2.9, 3.5, 0.4], [2.9, 3.5, 0.4], 0.5, 20, 0.004, T, 1); brins(L, F, { n: 5, r: 0.06, ep: 0.036, tours: 4 }); linge(L, F, T, 7, 0.78, 0, 0.06); } }
   }
   // cent : la salle entière se relie
   const ce = k01(T, e.cent, e.plein); if (ce > 0.01) for (let i = 0; i < 22; i++) { const a: V3 = [-6.4 + 12.8 * ((i * 0.381) % 1), 3.2 + 1.3 * alea(i), -7.0 + 4.6 * alea(i + 40)], b: V3 = [-6.4 + 12.8 * ((i * 0.381 + 0.45) % 1), 3.2 + 1.3 * alea(i + 9), -7.0 + 4.6 * alea(i + 70)], P = arc(a, b, 0.7 + 0.5 * alea(i + 5), 12), m = Math.round(12 * lisse(borne(ce * 1.8 - 0.8 * alea(i + 3)))); for (let j = 0; j < m; j++) tube(L, P[j], P[j + 1], 0.045, ["#FFC33E", "#FF7F9C", "#54D6C4", "#FFE9A8", "#A98BFF"][i % 5], "lum", 1.1); }

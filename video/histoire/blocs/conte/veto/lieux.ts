@@ -9,7 +9,8 @@ import { PERCHOIR, PERCH_H } from "./histoire";
 import { texDessin, texEnseigne, texLune, texPanneau } from "./toile";
 
 const N = false as const, SAPIN = "#2C7058", BOIS = "#8A5630", CREME = "#F2E6CC";
-const plafond = (L: ListeO, x: number, z: number, l: number, p: number, y: number, c: string): void => bx(L, [x, y + 0.1, z], [l, 0.2, p], c, "sans", undefined, null, undefined, N);
+/** Plafond (sans ombre portée) : il part du mur du fond et passe AU-DESSUS de la caméra, jamais de ciel visible en haut du cadre. */
+const plafond = (L: ListeO, x: number, z: number, l: number, p: number, y: number, c: string): void => { const a = z - p / 2, b = 9.5; bx(L, [x, y + 0.1, (a + b) / 2], [l + 4, 0.2, b - a], c, "sans", undefined, null, undefined, N); };
 /** Lune et étoiles derrière une fenêtre. */
 export function nuit(L: ListeO, x: number, y: number, z: number, r = 1.5, n = 26, g = 0): void {
   pq(L, [x, y, z], [r, r], texLune(), { alpha: true, brut: 1.0 });

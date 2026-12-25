@@ -31,14 +31,14 @@ function caisseFrigo(L: ListeO, dos = true): void {
 function cuisine(): ListeO {
   const L = liste(), z = -2.35;
   sol(L, 0, 2, 16, 12, "#F2D2A6", "carrelage"); for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) motif(L, -4.8 + i * 1.2, -1.2 + j * 1.2, 1.18, 1.18, "#E89A6A", 0, null, 0.002);
-  bx(L, [0, 3.4, z - 0.15], [16, 6.8, 0.3], "#8AD0C0", "platre", undefined, null, undefined, "mur"); B(L, [0, 0.95, z + 0.03], [16, 1.9, 0.08], "#FFF4E0", "carrelage"); B(L, [0, 1.94, z + 0.07], [16, 0.1, 0.14], "#F0A04A", "bois");
+  bx(L, [0, 6, z - 0.15], [16, 12, 0.3], "#8AD0C0", "platre", undefined, null, undefined, "mur"); B(L, [0, 0.95, z + 0.03], [16, 1.9, 0.08], "#FFF4E0", "carrelage"); B(L, [0, 1.94, z + 0.07], [16, 0.1, 0.14], "#F0A04A", "bois");
   caisseFrigo(L);
   // à droite : le plan de travail, l'évier, la machine à laver, des cartons partout
   bx(L, [3.35, 0.72, z + 0.62], [4.2, 1.44, 1.1], "#FFF0D8", "bois", undefined, null, undefined, "meuble"); bx(L, [3.35, 1.5, z + 0.64], [4.3, 0.12, 1.24], "#B06A3E", "bois", undefined, null, undefined, "plan"); for (let i = 0; i < 2; i++) { B(L, [1.85 + i * 2.6, 0.74, z + 1.19], [0.95, 1.12, 0.05], "#F6C878", "bois"); S(L, [1.55 + i * 2.6, 0.86, z + 1.24], [0.1, 0.1, 0.1], "#8A5A2E", "metal"); }
   bx(L, [3.15, 0.72, z + 1.18], [1.2, 1.24, 0.08], "#F4F8FA", "lisse", undefined, null, undefined, false); C(L, [3.15, 0.68, z + 1.23], [0.92, 0.08, 0.92], "#A8B4C0", "metal", null, [PI / 2, 0, 0]); C(L, [3.15, 0.68, z + 1.255], [0.74, 0.08, 0.74], "#1E2A3A", "lisse", null, [PI / 2, 0, 0]);
   carton(L, [1.62, 1.57, z + 0.62], [0.95, 0.72, 0.8], 0.15, true); pq(L, [0, 1.93, 0.42], [0.8, 0.32], texFeutre("CUISINE"), { M: repere([1.62, 0, z + 0.62], 0.15), alpha: true }); cartons(L, 3.0, z + 0.62, -0.1, []);
   for (const y of [3.6]) { bx(L, [2.9, y, z + 0.3], [2.9, 0.12, 0.6], "#B06A3E", "bois", undefined, null, undefined, "étagère"); [0, 1, 2, 3].forEach((i) => { C(L, [1.8 + i * 0.62, y + 0.32, z + 0.32], [0.4, 0.52, 0.4], ["#E8486A", "#FFC23A", "#4A9ED8", "#7ABE62"][i], "lisse"); C(L, [1.8 + i * 0.62, y + 0.6, z + 0.32], [0.44, 0.08, 0.44], "#FFF6E4", "bois"); }); }
-  cartons(L, -3.3, -0.6, 0.2, [[1.5, 1.1, 1.2, "LIVRES"], [1.3, 0.9, 1.1, "FRAGILE"], [1.0, 0.7, 0.9]]); suspension(L, [1.7, 4.9, 0.0], 6.8, "#F2B93A", 1);
+  cartons(L, -3.3, -0.6, 0.2, [[1.5, 1.1, 1.2, "LIVRES"], [1.3, 0.9, 1.1, "FRAGILE"], [1.0, 0.7, 0.9]]); suspension(L, [1.7, 4.9, 0.0], 12, "#F2B93A", 1);
   tapis(L, [0.6, 0.012, 2.4], [3.6, 1.9], "#4A9ED8", "#FFF0D0", 0.05); for (let i = 0; i < 3; i++) C(L, [-1.7 + i * 0.12, 0.02 + i * 0.03, 3.6], [0.34 - i * 0.1, 0.05, 0.34 - i * 0.1], "#F0D060", "mat");
   return L;
 }
@@ -46,13 +46,13 @@ function cuisine(): ListeO {
 function cuisine2(): ListeO {
   const L = liste(), z = 8.2;
   sol(L, 0, 3, 16, 14, "#F2D2A6", "carrelage"); for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) motif(L, -4.8 + i * 1.2, 0.2 + j * 1.2, 1.18, 1.18, "#E89A6A", 0, null, 0.002);
-  bx(L, [0, 3.6, z + 0.15], [18, 7.2, 0.3], "#FFD08A", "platre", undefined, null, undefined, "mur"); B(L, [0, 0.95, z - 0.03], [18, 1.9, 0.08], "#FFF4E0", "carrelage"); B(L, [0, 1.94, z - 0.07], [18, 0.1, 0.14], "#4AA898", "bois"); for (const s of [-1, 1]) bx(L, [s * 5.4, 3.6, 3.6], [0.3, 7.2, 10], "#F6C070", "platre", undefined, null, undefined, "mur");
+  bx(L, [0, 6, z + 0.15], [18, 12, 0.3], "#FFD08A", "platre", undefined, null, undefined, "mur"); B(L, [0, 0.95, z - 0.03], [18, 1.9, 0.08], "#FFF4E0", "carrelage"); B(L, [0, 1.94, z - 0.07], [18, 0.1, 0.14], "#4AA898", "bois"); for (const s of [-1, 1]) bx(L, [s * 5.4, 3.6, 3.6], [0.3, 7.2, 10], "#F6C070", "platre", undefined, null, undefined, "mur");
   // la fenêtre : grand ciel ; dehors, deux yeux sur le toit d'en face (voir effets)
   pq(L, [1.5, 4.0, z - 0.05], [2.5, 2.3], texNuages(), { r: [0, PI, 0], brut: 0.9 }); fenetre(L, [1.5, 4.0, z - 0.1], PI, 2.6, 2.4, { rideau: "#F2607A" });
   // la porte d'entrée, restée entrouverte ; le porte-manteau
   bx(L, [-2.3, 1.9, z - 0.06], [1.9, 3.8, 0.12], "#3E8A8E", "bois", undefined, null, undefined, "porte"); B(L, [-2.3, 1.9, z - 0.14], [1.5, 3.3, 0.06], "#4FA2A4", "bois"); S(L, [-3.0, 1.8, z - 0.24], [0.16, 0.16, 0.16], "#FFD060", "metal"); pq(L, [-2.3, 2.9, z - 0.18], [1.2, 0.46], texFeutre("CHEZ NAYA", "#FFF4DC"), { r: [0, PI, 0], alpha: true });
   cartons(L, 3.3, 5.9, PI + 0.15, [[1.7, 1.3, 1.4, "FRAGILE"], [1.5, 1.0, 1.2, "HABITS"], [1.1, 0.8, 1.0, "DIVERS"]]); cartons(L, -3.5, 5.4, PI - 0.25, [[1.6, 1.2, 1.3, "LIVRES"], [1.3, 0.9, 1.1, "JEUX"]]); cartons(L, -0.6, 7.2, PI + 0.05, [[1.5, 1.0, 1.1, "BAZAR"]]);
-  tapis(L, [0.1, 0.012, 3.1], [3.4, 2.0], "#4A9ED8", "#FFF0D0", 0.05); suspension(L, [0.2, 5.6, 4.6], 7.2, "#F2B93A", 1);
+  tapis(L, [0.1, 0.012, 3.1], [3.4, 2.0], "#4A9ED8", "#FFF0D0", 0.05); suspension(L, [0.2, 5.6, 4.6], 12, "#F2B93A", 1);
   caisseFrigo(L, false); const M = tr(null, FR); [-1.05, -0.7, 0.72, 1.06].forEach((x, i) => yaourt(L, M, [x, 0.17, -0.5], COUL[i % 5], 1.25)); bx(L, [0, 3.92, -0.5], [L_FR - 0.46, 0.05, 0.8], "#CFEFFA", "lisse", undefined, M, undefined, false);
   return L;
 }
@@ -76,7 +76,7 @@ function couloir(): ListeO {
 function bain(): ListeO {
   const L = liste();
   sol(L, 0, 2, 18, 14, "#F6F0E4", "carrelage"); for (let i = 0; i < 10; i++) for (let j = 0; j < 7; j++) if ((i + j) % 2) motif(L, -5.4 + i * 1.2, -0.6 + j * 1.2, 1.18, 1.18, "#6ABCC0", 0, null, 0.002);
-  bx(L, [0, 4, -3.2], [18, 8, 0.3], CARRO, "carrelage", undefined, null, undefined, "mur"); B(L, [0, 5.9, -3.02], [18, 0.3, 0.08], "#FF8A6A", "carrelage"); for (const s of [-1, 1]) bx(L, [s * 3.35, 4, -1.7], [0.3, 8, 2.7], CARRO2, "carrelage", undefined, null, undefined, "mur"); for (const s of [-1, 1]) bx(L, [s * 6.4, 4, -0.5], [5.8, 8, 0.3], CARRO, "carrelage", undefined, null, undefined, "mur");
+  bx(L, [0, 6, -3.2], [18, 12, 0.3], CARRO, "carrelage", undefined, null, undefined, "mur"); B(L, [0, 5.9, -3.02], [18, 0.3, 0.08], "#FF8A6A", "carrelage"); for (const s of [-1, 1]) bx(L, [s * 3.35, 6, -1.7], [0.3, 12, 2.7], CARRO2, "carrelage", undefined, null, undefined, "mur"); for (const s of [-1, 1]) bx(L, [s * 6.4, 4, -0.5], [5.8, 8, 0.3], CARRO, "carrelage", undefined, null, undefined, "mur");
   // la baignoire, longue ; les gradins cachés derrière son bord
   bx(L, [0, 0.42, -0.42], [6.1, 0.84, 0.26], "#FFFDF8", "lisse", undefined, null, undefined, "baignoire"); B(L, [0, 0.86, -0.42], [6.3, 0.12, 0.42], "#FFFFFF", "lisse"); for (const x of [-2.5, 2.5]) S(L, [x, 0.1, -0.24], [0.4, 0.3, 0.4], "#F2C24A", "metal");
   for (let r = 0; r < 3; r++) { const [, y, z] = RANG(r); bx(L, [0, y / 2, z], [6.2, y, 0.52], CARRO2, "carrelage", undefined, null, undefined, "gradin"); }
@@ -137,7 +137,7 @@ export const SOCLE = (L: ListeO): void => { cy(L, [LAMPE[0], 0.12, LAMPE[2]], [1
 // ------------------------------------------------------------------ La salle des mariés
 function salle(): ListeO {
   const L = liste();
-  sol(L, 0, 2, 16, 14, "#E0A062", "parquet"); bx(L, [0, 4, -3.0], [16, 8, 0.3], "#FFE2C0", "platre", undefined, null, undefined, "mur"); for (let i = 0; i < 9; i++) B(L, [-6.4 + i * 1.6, 2.2, -2.8], [1.3, 3.6, 0.06], "#FFF2DE", "bois"); B(L, [0, 4.3, -2.78], [16, 0.16, 0.16], "#F2B07A", "bois");
+  sol(L, 0, 2, 16, 14, "#E0A062", "parquet"); bx(L, [0, 6, -3.0], [16, 12, 0.3], "#FFE2C0", "platre", undefined, null, undefined, "mur"); for (let i = 0; i < 9; i++) B(L, [-6.4 + i * 1.6, 2.2, -2.8], [1.3, 3.6, 0.06], "#FFF2DE", "bois"); B(L, [0, 4.3, -2.78], [16, 0.16, 0.16], "#F2B07A", "bois");
   // la tringle et son arche de fleurs
   tube(L, [-3.0, 4.7, Z0], [3.0, 4.7, Z0], 0.12, "#F2C24A", "metal"); for (const x of [-3, 3]) { bx(L, [x, 2.35, Z0], [0.2, 4.7, 0.2], "#FFF8EC", "bois", undefined, null, undefined, "montant"); S(L, [x, 4.8, Z0], [0.3, 0.3, 0.3], "#F2C24A", "metal"); }
   for (let i = 0; i < 34; i++) { const u = i / 33, x = -3.1 + 6.2 * u; S(L, [x, 4.86 + 0.34 * Math.sin(u * PI) + 0.14 * (i % 2), Z0 + 0.08 * (i % 3)], [0.44, 0.4, 0.42], ["#FFFFFF", "#FF8AA4", "#6ABE5A", "#FFD23A"][i % 4], "laine"); }

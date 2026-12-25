@@ -4,7 +4,7 @@
  */
 import { dit, f, horloge, t, type Donnees } from "../atelier/temps";
 import { PI, alea, borne, fen, k01, lisse, mel, type V3 } from "../fleurs/poses";
-import { trajet, type P2, type Trajet } from "../physique/mouvement";
+import { parcouru, trajet, type P2, type Trajet } from "../physique/mouvement";
 export { PI, alea, borne, dit, f, fen, k01, lisse, mel, t };
 export { N, type Donnees } from "../atelier/temps";
 export type { V3 };
@@ -43,7 +43,7 @@ export type Age = 6 | 9 | 13;
 /** échelles d'Inès et de Zoé, écart de leur chaise au milieu de la table, hauteur d'assise (deux gros livres à six ans, un coussin à neuf). */
 export const AGES: Record<Age, { ei: number; ez: number; x: number; h: number }> = { 6: { ei: 0.6, ez: 0.61, x: 0.93, h: 0.62 }, 9: { ei: 0.74, ez: 0.75, x: 1.05, h: 0.54 }, 13: { ei: 0.86, ez: 0.88, x: 1.17, h: 0.42 } };
 export const EI = AGES[13].ei, EZ = AGES[13].ez;
-export const TB = { hx: 0.6, z0: -1.0, z1: 0.52, h: 0.96 } as const, Z_CH = -0.35, RY = 0.95;
+export const TB = { hx: 0.6, z0: -1.0, z1: 0.52, h: 0.96 } as const, Z_CH = -0.35, RY = 0.74;
 /** Place assise : côté −1 = Inès (à gauche), +1 = Zoé (à droite). */
 export const place = (cote: 1 | -1, age: Age): { p: V3; ry: number } => ({ p: [cote * AGES[age].x, 0, Z_CH], ry: -cote * RY });
 export const ageDe = (pl: Plan): Age => (pl === "six" ? 6 : pl === "neuf" ? 9 : 13);
@@ -75,7 +75,7 @@ export function poignee(u: number, s: 1 | -1): { a: V3; b: V3 } {
 /** Zones de la cour : A = l'ouverture et la dispute ; B = la grille (le lendemain) ; C = le préau (tout essayé). */
 export const XB = 9, XC = -9;
 /** Le banc d'où part le fil neuf, et l'endroit où Zoé rit avec d'autres. */
-export const BANC: V3 = [-1.7, 0, -3.3], ZSENS: V3 = [1.05, 0, 1.2];
+export const BANC: V3 = [-1.7, 0, -3.3], ZSENS: V3 = [1.45, 0, -0.7];
 const calcul = (d: Donnees) => {
   const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1];
   return {
@@ -111,19 +111,19 @@ const mt = new WeakMap<Donnees, Record<string, Trajet>>();
 const garde = (nom: string, fait: (d: Donnees) => Trajet) => (d: Donnees): Trajet => { let m = mt.get(d); if (!m) mt.set(d, (m = {})); return (m[nom] ??= fait(d)); };
 const passe = (pts: P2[], s: number, T1: number, v: number, o: Parameters<typeof trajet>[3] = {}): Trajet => trajet(pts, T1 - s / v - 0.16, v, o);
 /** L'homme de la place : il s'en va, il ne la connaît plus. */
-export const J_OUBLI = garde("oubli", (d) => trajet([[1.15, 0.1], [2.6, -1.4], [5.2, -3.4]], E(d).tourneDos, 2.0, { ry0: -0.75 }));
+export const J_OUBLI = garde("oubli", (d) => trajet([[1.15, 0.1], [1.4, -1.6], [1.1, -9]], E(d).tourneDos, 1.15, { ry0: -0.75 }));
 /** Zoé, le lendemain : elle traverse la cour vers Inès. */
-export const J_VIENT = garde("vient", (d) => trajet([[XB + 4.4, -2.6], [XB + 1.12, 0.2]], E(d).vient - 0.9, 2.3, { ryFin: -0.8, arrivee: E(d).coucou - 0.12 }));
+export const J_VIENT = garde("vient", (d) => trajet([[XB + 4.4, -2.6], [XB + 1.12, 0.2]], E(d).vient - 0.9, 2.3, { ryFin: -0.55, arrivee: E(d).coucou - 0.12 }));
 /** Après la dispute : chacune de son côté. */
-export const J_PART_I = garde("partI", (d) => trajet([[-1.3, 0.1], [-2.4, -0.6], [-6.5, -2.0]], E(d).tombe - 0.35, 2.3, { ry0: 0.7 }));
-export const J_PART_Z = garde("partZ", (d) => trajet([[1.3, 0.1], [2.4, -0.6], [6.5, -2.0]], E(d).tombe - 0.25, 2.3, { ry0: -0.7 }));
+export const J_PART_I = garde("partI", (d) => trajet([[-1.2, 0.1], [-1.7, -1.1], [-3.4, -3.8]], E(d).tombe - 0.35, 1.9, { ry0: 0.7 }));
+export const J_PART_Z = garde("partZ", (d) => trajet([[1.2, 0.1], [1.5, -1.4], [1.25, -6]], E(d).tombe - 0.25, 1.9, { ry0: -0.7 }));
 /** À six, neuf et treize ans : quelqu'un voudrait la place, elle est gardée. */
-export const J_GARCON = garde("garcon", (d) => trajet([[-1.7, -1.75], [-3.3, -1.85], [-6, -1.6]], E(d).non + 0.55, 2.1, { ry0: 0.55 }));
+export const J_GARCON = garde("garcon", (d) => trajet([[-1.5, -1.6], [-3.1, -1.95], [-6, -1.8]], E(d).non + 0.55, 1.45, { ry0: 0.45 }));
 /** Les passants de la rue des règles. */
-export const J_RUE = garde("rue", (d) => passe([[-9, -1.2], [9, -1.2]], 7.2, E(d).c("panneau"), 1.5));
-export const J_RUE2 = garde("rue2", (d) => passe([[9, -1.2], [-9, -1.2]], 8.6, E(d).c("abonne"), 1.3));
+export const J_RUE = garde("rue", (d) => passe([[-9, -1.5], [9, -1.5]], 7.2, E(d).c("panneau"), 1.5));
+export const J_RUE2 = garde("rue2", (d) => passe([[9, -1.5], [-9, -1.5]], 8.6, E(d).c("abonne"), 1.3));
 /** Le chariot des desserts traverse le fond, pendant qu'elle est seule. */
-export const J_DAME = garde("dame", (d) => passe([[-6.4, -2.35], [-3.4, -2.35], [3.6, -2.35]], 0.6, E(d).c("midi"), 0.85));
+export const J_DAME = garde("dame", (d) => passe([[6.2, -2.8], [2.6, -2.8], [-4, -2.8]], 0.5, E(d).c("midi"), 0.95));
 
 /** Bouche de celle qui parle à l'image : Inès nous raconte (panneau, bouton, question), Zoé quand elle lui parle. */
 export function parle(d: Donnees, T: number, qui: "ines" | "zoe"): 0 | 1 | 2 {
@@ -132,3 +132,6 @@ export function parle(d: Donnees, T: number, qui: "ines" | "zoe"): 0 | 1 | 2 {
   if (pl === "panneau" || pl === "abonne" || pl === "demain" || pl === "question") return D(1, 0, 6) || D(13, 0, 15);
   return pl === "expres" ? D(5, 11, 15) : 0;
 }
+
+/** Pas réels d'un trajet humain (un son par appui). */
+export function pas(j: Trajet, ech = 1): number[] { const n = 0.62 * ech * borne(0.72 + 0.13 * j.v, 0.7, 1.55), r: number[] = []; let s = n * 0.7; for (let T = j.t0; T <= j.t1; T += 1 / 60) if (parcouru(j, T) >= s) { r.push(T); s += n; } return r; }

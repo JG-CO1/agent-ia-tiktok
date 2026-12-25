@@ -105,7 +105,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "cabinet") {
     poussiere(L, T, { c: [0, 2.6, 0.2], s: [6, 4, 4] }, 36);
     if (b) { // la voix du chien : le sablier du collier s'allume à chaque mot, une petite onde en sort
-      const k = lueur(d, T), q = collierD(b.p, b.ry, b.e, b.pose), v: V3 = [cam.pos[0] - q[0], cam.pos[1] - q[1], cam.pos[2] - q[2]], l = Math.hypot(...v), o: V3 = [q[0] + (v[0] / l) * 0.2, q[1] + (v[1] / l) * 0.2, q[2] + (v[2] / l) * 0.2]; halo(L, o, cam.pos, 1.05 + 0.25 * k, 0.55 * k);
+      const mini = Math.abs((cam.fov % 1) - 0.07) < 1e-6, k = mini ? 1 : lueur(d, T), q = collierD(b.p, b.ry, b.e, b.pose), v: V3 = [cam.pos[0] - q[0], cam.pos[1] - q[1], cam.pos[2] - q[2]], l = Math.hypot(...v), o: V3 = [q[0] + (v[0] / l) * 0.2, q[1] + (v[1] / l) * 0.2, q[2] + (v[2] / l) * 0.2]; halo(L, o, cam.pos, 1.05 + 0.25 * k, (mini ? 0.95 : 0.55) * k); if (mini) for (const u of [0.3, 0.62]) anneau(L, o, cam.pos, u, 1.7, 0.85); // miniature : la voix du collier se voit
       for (const [a] of e.parle) { const u = (T - a) / 0.62; if (u > 0 && u < 1) anneau(L, o, cam.pos, u, p === "s1p1" ? 2.4 : 1.35, p === "s1p1" ? 0.95 : 0.7); }
     }
     if (p === "s1p1" || p === "s1p2" || p === "s1p3") { const o = volBoite(borne(T - e.gants, 0, 0.28)).p; for (let i = 0; i < 16; i++) { const t0 = e.gants + 0.012 * i; if (T < t0) continue; const g = volGant(i, (T - t0) * 0.92, [o[0] + 0.1, DESS_H + 0.3, DESSERTE[2] + 0.2]); gant(L, tr(null, g.p, g.r, 1.05), 0.5 + 0.3 * S(i, 3)); } }

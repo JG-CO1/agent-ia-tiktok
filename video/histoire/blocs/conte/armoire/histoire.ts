@@ -67,7 +67,7 @@ const calcul = (d: Donnees) => {
     /** « FAITES » ; les épaules, TOUTES ENSEMBLE */ faites: t(d, 8, 3), hausse: t(d, 8, 5) - 0.04,
     /** elle cherche ; il s'arrête de manger ; il voit */ souleve: t(d, 9, 5), fige: t(d, 9, 7), ouvreT: t(d, 9, 9), saTete: t(d, 9, 14) - 0.05,
     /** L'EFFET : il se lève, la cape prend le vent ; les fenêtres s'ouvrent ; le doigt */ leve: c("s11p1"), cape: t(d, 10, 1), volets: c("s11p2"),
-    /** elle baisse ses lunettes ; lui tapote la joue ; le projecteur s'éteint ; elle rend la chaussette */ baisse: t(d, 11, 2) - 0.1, tapote: t(d, 11, 4) - 0.05, eteint: f(d, 11, 5) + 0.28, rend: t(d, 11, 8) - 0.05,
+    /** elle baisse ses lunettes ; lui tapote la joue ; le projecteur s'éteint ; elle rend la chaussette */ baisse: t(d, 11, 2) - 0.1, tapote: t(d, 11, 4) - 0.05, eteint: t(d, 11, 5) + 0.6 * (f(d, 11, 5) - t(d, 11, 5)), rend: t(d, 11, 8) - 0.05,
     /** le monsieur voit sa chaussette sur l'oreille du chat */ trouveCh: t(d, 12, 5), prend: t(d, 12, 8),
     G1: moment(d, 4, 4, "s5p3"), G2: moment(d, 6, 21, "s7p4"), G3: moment(d, 7, 16, "s8p4"), G4: moment(d, 10, 7, "s11p3"),
   };
