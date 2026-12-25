@@ -5,6 +5,7 @@
 //  3. Coller ce fichier avec javascript_tool, puis lancer, sans attendre la fin :
 //     __run([["video_B_regle_27","VIDEO_B_REGLE_27.mp4","Titre exact","Bio avec \n","29 DÉC","12:00"]]); 'ok'
 //  4. Relire window.__log toutes les 60 s jusqu'à « FIN » (environ 1 à 2 min par vidéo). « FAIT <date> <heure> » = programmé.
+//  La miniature est posée automatiquement. Pour une vidéo déjà en ligne : page studio.youtube.com/video/<id>/edit, même champ #file-loader, puis « Enregistrer ».
 //  Mois : DÉC, JANV, FÉVR, MARS, AVR, MAI, JUIN, JUIL, AOÛT, SEPT, OCT, NOV. Après une erreur, relire la liste : un brouillon a pu rester.
 window.__log = "";
 window.__W = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,6 +29,15 @@ window.__one = async (d, f, t, ds, j, h) => {
   const s = (e, val) => { e.focus(); document.execCommand("selectAll"); document.execCommand("insertText", false, val); };
   s(x[0], t); await W(500); s(x[1], ds); await W(1000);
   if (x[0].innerText.trim() !== t) throw "STOP titre";
+  // Miniature verticale OBLIGATOIRE (demande de Gabriel du 25/12/2026) : output/<dossier>/miniature.jpg
+  const mr = await fetch("https://raw.githubusercontent.com/JG-CO1/agent-ia-tiktok/claude/gifted-mendel-tvisys/output/" + d + "/miniature.jpg");
+  const mb = await mr.arrayBuffer();
+  if (mr.status !== 200 || mb.byteLength < 5e4) throw "STOP miniature " + mr.status;
+  const mi = Q("ytcp-uploads-dialog ytcp-thumbnail-uploader #file-loader") || Q("ytcp-thumbnail-uploader #file-loader");
+  if (!mi) throw "STOP miniature : champ introuvable";
+  const md = new DataTransfer(); md.items.add(new File([mb], "miniature.jpg", { type: "image/jpeg" }));
+  mi.files = md.files; mi.dispatchEvent(new Event("change", { bubbles: true })); await W(6000);
+  __log += "miniature ok ; ";
   Q('tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').click(); await W(1500);
   for (let k = 0; k < 3; k++) { Q("#next-button").click(); await W(1800); }
   (Q("#second-container-expand-button") || Q("#schedule-radio-button")).click(); await W(1500);
