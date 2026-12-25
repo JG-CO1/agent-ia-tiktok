@@ -137,7 +137,8 @@ function flaque(L: ListeO, T: number, cam: V3, on: number): void {
 function eclaboussures(L: ListeO, d: Donnees, T: number, M: Mer, cam: V3, large: boolean): void {
   const Q = liste(), Z: Array<[V3, V3, number, number]> = large ? [[[0, 8, 21], [50, 10, 8], 190, 0.3]] : [[[0, 6.4, 28], [15, 6.6, 9], 78, 0.16], [[0, 9, 21.5], [40, 8, 5], 120, 0.28]], reste = fige(d, gel(d) + 3, 1).tm - M.tm;
   Z.forEach(([c, t, n, e], i) => suspendues(Q, M, { c, s: t }, { n, e, g: i * 500 + 7, cam, sol: Y }));
-  for (const x of Q.s) { const m = x.m.clone(), e = m.elements, g = alea(e[12] * 13.1 + e[14] * 7.7); e[13] -= reste * (2.4 + 3.2 * g); e[14] -= reste * (1.4 * g); if (e[13] > Y + 0.1) L.s.push({ ...x, m }); }
+  const h: V3 = [G0[0], G0[1] + 1.9, G0[2]], v: V3 = [h[0] - cam[0], h[1] - cam[1], h[2] - cam[2]], l = Math.hypot(...v); // aucune goutte devant son visage
+  for (const x of Q.s) { const m = x.m.clone(), e = m.elements, g = alea(e[12] * 13.1 + e[14] * 7.7); e[13] -= reste * (2.4 + 3.2 * g); e[14] -= reste * (1.4 * g); const w: V3 = [e[12] - cam[0], e[13] - cam[1], e[14] - cam[2]], q = (w[0] * v[0] + w[1] * v[1] + w[2] * v[2]) / l; if (q > 0 && q < l + 0.4 && Math.sqrt(Math.max(0, w[0] ** 2 + w[1] ** 2 + w[2] ** 2 - q * q)) < 0.16 * q + 0.12) continue; if (e[13] > Y + 0.1) L.s.push({ ...x, m }); }
 }
 /** Sable soulevé par chaque foulée. */
 function giclee(L: ListeO, d: Donnees, T: number, s: Seg): void { const j = J_COURT(d, s), pas = 0.17; for (let i = 0; i < 40; i++) { const t0 = j.t0 + i * pas; if (t0 > T || t0 < T - 0.7) continue; const q = suit(j, t0, ECH.garcon, (x, z) => yDune(x, z) - 0.05).p; gouttes(L, T, t0, [q[0] + (i % 2 ? 0.16 : -0.16), q[1] + 0.06, q[2] - 0.1], { n: 10, v: 2.6, dir: [0, 1, -0.7], c: "#E8D2A2", e: 0.075, sol: q[1] - 0.6, g: i * 11 }); } }

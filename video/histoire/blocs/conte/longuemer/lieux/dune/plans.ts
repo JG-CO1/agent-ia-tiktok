@@ -49,15 +49,15 @@ export function camTour(d: Donnees, T: number): R {
 
 export const PLANS: PlanLong[] = [
   // ================================================================= Il se retourne
-  pl("FLA-1", "Dans la flaque : trois coups. Une flaque sur la promenade, trois lumières jaunes à ses pieds", va([2.3, 4.5, 18.3], [1.5, 4.2, 18.9], [0.15, Y + 1.0, 23.7], [0.15, Y + 0.95, 23.6], 36, 34, 0.5, 0.52)),
-  pl("LOU-1", "Lou m'a pris la main. « Vas-y. » : côte à côte, face à la mer", va([-1.9, 3.7, 17.6], [-0.7, 3.6, 18.4], [0.5, Y + 1.14, 24.2], [0.52, Y + 1.16, 24.2], 34, 32, 0.5, 0.53)),
+  pl("FLA-1", "Dans la flaque : trois coups. Une flaque sur la promenade, trois lumières jaunes à ses pieds", va([2.0, 6.1, 18.9], [1.3, 5.9, 19.5], [0.25, Y + 0.95, 23.7], [0.25, Y + 0.9, 23.5], 40, 37, 0.5, 0.5)),
+  pl("LOU-1", "Lou m'a pris la main. « Vas-y. » : côte à côte, face à la mer", va([-1.5, 5.0, 18.0], [-0.5, 4.9, 18.7], [0.5, Y + 1.14, 24.2], [0.52, Y + 1.16, 24.2], 34, 32, 0.5, 0.53)),
   pl("TOUR", "Et je me suis retourné. Dos à la mer : le tour complet, la caméra avec lui, la vague qui se lève derrière", (c) => camTour(D(c), c.T)),
-  pl("GLA-1", "Le marchand de glaces a tout lâché : quatre cornets en l'air", va([P_GLACIER[0] + 1.7, 3.5, 17.0], [P_GLACIER[0] + 1.1, 3.5, 17.7], [P_GLACIER[0], Y + 1.75, 24], [P_GLACIER[0], Y + 1.75, 24], 42, 40, 0.5, 0.52)),
+  pl("GLA-1", "Le marchand de glaces a tout lâché : quatre cornets en l'air", va([P_GLACIER[0] + 1.5, 5.1, 17.4], [P_GLACIER[0] + 0.9, 5.0, 17.9], [P_GLACIER[0], Y + 1.7, 24], [P_GLACIER[0], Y + 1.75, 24], 42, 40, 0.5, 0.52)),
   pl("ARR-1", "Et puis d'un coup, plus un bruit : le cadre de la toute première image, la vague s'arrête", (_c, k) => vue(m([0.2, 3.45, 30.4], [0.1, 3.55, 31.5], k), G(1.25), 52, 0.5, 0.66, NET)),
   pl("ARR-2", "Derrière moi, les vagues s'étaient arrêtées : lui, les yeux qui glissent de côté, la lèvre de la vague au-dessus", va([2.3, 3.0, 29.3], [1.8, 2.9, 28.8], G(1.3), G(1.3), 46, 44, 0.36, 0.6)),
   pl("ARR-3", "Net. Suspendues dans l'air : sous le rouleau, les gouttes et une mouette arrêtées", va([-12.6, 5.3, 18.2], [-10.9, 5.1, 18.6], [0, Y + 1.7, 23.4], [0, Y + 1.6, 23.4], 46, 45, 0.62, 0.66, NET)),
   pl("VIE-1", "Et pour la première fois de ma vie : son visage s'ouvre", va([0.95, 4.35, 27.8], [0.55, 4.25, 27.1], G(1.62), G(1.68), 33, 31, 0.5, 0.52, PRES)),
-  pl("VIE-2", "J'ai vu ce qu'il y avait derrière nous : de dos, la rue, les murs aveugles, la dune et une lumière", va([1.0, 4.3, 18.5], [0.55, 4.5, 17.7], G(1.1), G(1.1), 45, 46, 0.5, 0.7, NET)),
+  pl("VIE-2", "J'ai vu ce qu'il y avait derrière nous : de dos, la rue, les murs aveugles, la dune et une lumière", va([1.0, 5.2, 18.9], [0.55, 5.4, 18.1], G(1.1), G(1.1), 45, 46, 0.5, 0.7, NET)),
   pl("DUN-1", "Une dune : on avance dans la rue, elle monte derrière les toits", va([0.5, 4.2, 27.4], [0.2, 5.6, 33.0], [0, 14.5, 60], [0, 15.2, 60], 42, 40, 0.5, 0.42, NET)),
   pl("DUN-2", "Tout en haut, une vieille cabane : la caméra gravit la dune", va([6.4, 13.4, 46.5], [4.4, 16.6, 51.5], [cx, cy + 0.9, cz - 1.7], [cx, cy + 1.3, cz - 1.7], 38, 36, 0.5, 0.48, NET)),
   // ================================================================= La cabane, morceau par morceau

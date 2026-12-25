@@ -8,7 +8,7 @@ import { B, S, Y, ballonFoot, bouillotte, chapeauPointu, doudoune, echarpe, fari
 
 /** Acteur de ce monde. `or` = personne d'un souvenir, dessinée en lumière dorée ; `soir` = un des onze soirs, fondu 0..1 (`envers` = celui qui s'efface). */
 export type ActF = ActeurM & { or?: boolean; soir?: number; envers?: boolean };
-type O = Partial<ActF> & { rx?: number };
+type O = Partial<ActF> & { rx?: number; parle?: boolean };
 // ------------------------------------------------------------------ Styles
 export const ROUGE = "#E8182C";
 const ANIS: Style = { peau: "#D79C69", poil: "#1D1613", coupe: "boucles", iris: "#5A3218", tenue: "tshirt", haut: "#2E6BD6", bas: "#3E4866", pied: "#F2EEE4", c2: "#2E6BD6", semelle: "#E8182C", mhaut: "tissu", bras: false };
@@ -239,7 +239,7 @@ export function acteurs(d: Donnees, T: number): ActF[] {
     case "garcon": { const k = k01(T, e.leve, e.leve + 0.7); return [garcon(T, BANC_COUR, 0, k, { ombre: 0.62 * (1 - k01(T, e.rouge, e.rouge + 0.6)), rouge: k01(T, e.rouge, e.rouge + 0.5) })]; }
     case "cour": case "demain": case "effet": return chambre(d, T, pl);
     case "deux": { const k = k01(T, e.allume, e.allume + 0.35), M = tr(null, IMM_R.p, [0, IMM_R.ry, 0]), p = pt(M, [FEN_R[0], FEN_R[1] - 1.72, 0.32]), a = garcon(T, BANC_COUR, 0, k, { ombre: 0.25 * (1 - k), rouge: 1 }); R.push(a, { ...romane(p, IMM_R.ry, { ...debout(T, 1), tete: [-0.2, 0.32, 0], bg: [-0.6, 0.05, -1.2], bd: [-2.6 * k, 0.1, -0.4] }, F("grand", "haut", "sourire"), { v: true }), figurant: true }); return R; }
-    case "court": { const j = trajets(d).court, m = suit(j, T, EA, () => 0, { amp: 0.6 }); let po = { ...m.pose, tete: [-0.42, -0.05, 0] as [number, number, number] }; const s = W(m.p, m.ry, [0, 1.16, 0.66]); po = saisir(m.p, m.ry, EA, po, { g: [s[0] - 0.05, s[1], s[2] - 0.22], d: [s[0] + 0.05, s[1] + 0.02, s[2] + 0.24] }, 1); return [anis(m.p, m.ry, po, F("grand", "haut", "rire"), { vent: -0.55, plus: (L) => sacPapier(L, tr(null, [s[0], s[1] - 0.3, s[2]], [0, m.ry, 0.1 * Math.sin(T * 12)]), 0.74) }, { ouv: 1 })]; }
+    case "court": { const j = trajets(d).court, m = suit(j, T, EA, () => 0, { amp: 0.6 }); let po: Pose = { ...m.pose, tete: [-0.42, -0.05, 0] }; const s = W(m.p, m.ry, [0, 1.16, 0.66]); po = saisir(m.p, m.ry, EA, po, { g: [s[0] - 0.05, s[1], s[2] - 0.22], d: [s[0] + 0.05, s[1] + 0.02, s[2] + 0.24] }, 1); return [anis(m.p, m.ry, po, F("grand", "haut", "rire"), { vent: -0.55, plus: (L) => sacPapier(L, tr(null, [s[0], s[1] - 0.3, s[2]], [0, m.ry, 0.1 * Math.sin(T * 12)]), 0.74) }, { ouv: 1 })]; }
     case "sonne": case "dutemps": return palier(d, T, pl);
     case "gout": case "remplis": return aDeux(d, T, BANC_COUR, pl);
     default: {
