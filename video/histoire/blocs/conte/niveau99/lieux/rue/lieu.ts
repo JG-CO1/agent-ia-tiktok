@@ -8,10 +8,10 @@ import { K_JOUR } from "./couleur";
 import { FACADES, REVERBERES, H_REV, cour, facadesFixes, lessive, maFacade, rue, voiture } from "./decor";
 import { TOUR } from "./geo";
 import { DY, FOULE_V, boulanger, videShort } from "./jeu";
-import { NIV_DUO, NIV_ENFANT, NIV_FOULE, T_TEND, depuis, echanges, essai, lendemain, matin, matins, partCour, partDepuis, posBallon, repVoiture, reponds, retour, sauvegarde, vague, videFilm, ville, voisine, zero } from "./jeu-film";
+import { NIV_DUO, NIV_ENFANT, NIV_FOULE, T_RETOUR, T_TEND, coupe, depuis, echanges, essai, lendemain, matin, matins, partCour, partDepuis, posBallon, repVoiture, reponds, retour, sauvegarde, vague, videFilm, ville, voisine, zero } from "./jeu-film";
 import { ballon } from "./objets";
 
-const auMatin = (d: Donnees, T: number): boolean => T >= r(d, "matins") - 0.06;
+const auMatin = (d: Donnees, T: number): boolean => T >= coupe(d, "matins");
 export function jeu(d: Donnees, T: number): ActeurM[] {
   switch (passage(d, T)) {
     case "ville": return ville(d, T);
@@ -77,7 +77,8 @@ function chiffres(L: ListeO, d: Donnees, T: number, A: ActeurM[], cam: Cam3): vo
   for (const a of A) {
     const n = niveauDe(d, T, a); if (n === null) continue; const i = Number(a.id.slice(1)), h = a.id[0] === "h" && !Number.isNaN(i);
     if (h && i === 6) { chiffre(L, pt(a.sq.tete, [0, 1.2, 0.95]), n, T, cam, { taille: 0.72, id: a.id }); continue; } // sur le piano qu'il porte
-    chiffre(L, a, n, T, cam, { taille: s === "vide" && a.id === "nino" ? (short ? 1.0 : 0.85) : s === "lendemain" && a.id !== "nino" ? 0.86 : undefined, dy: h ? (DY[i] ?? 0) + (short && s === "vide" ? FOULE_V.find((q) => q.i === i)?.dy ?? 0 : 0) : 0 });
+    const cote = s === "zero" && !short && partCour(d, T) === 2 ? (a.id === "elio" ? 0.3 : a.id === "nino" ? -0.2 : 0) * k01(T, r(d, "minus") - 0.6, r(d, "minus") - 0.1) : 0;
+    chiffre(L, a, n, T, cam, { taille: s === "vide" && a.id === "nino" ? (short ? 1.0 : 0.85) : s === "lendemain" && a.id !== "nino" ? 0.8 : undefined, dx: cote, dy: h ? (DY[i] ?? 0) + (short && s === "vide" ? FOULE_V.find((q) => q.i === i)?.dy ?? 0 : 0) : 0 });
   }
 }
 function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
@@ -94,6 +95,7 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
     billes(L, P, T, cam); const N = A.find((x) => x.id === "nino")!, q = sauvegarde(d, T, N); if (q.k > 0.02) bille(L, q.p, { T, cam, k: q.k, taille: 0.4 * q.k + 0.001, etiquette: q.k > 0.5 ? "SAUVEGARDE" : undefined });
   }
   if (s === "zero" && partCour(d, T) === 0) { const h = essai(d, T), N = A[0], m = ou(N, "mainD"); if (h > 0.03) bille(L, [m[0], m[1] + 0.06 + 0.4 * borne(h), m[2] + 0.02], { T, cam, k: 0.4 + 0.6 * borne(h), taille: 0.3 * k01(h, 0, 0.5), dedans: "poing" }); }
+  if (s === "depuis" && partDepuis(d, T) === 2) { const V = A[0], t0 = T_RETOUR(d), c = ou(V, "torse"), k = 1 - k01(T, t0 - 0.72, t0), p: V3 = [c[0] - 0.35, c[1] + 0.25 + 4.4 * k, c[2] + 0.5 * k]; if (T < t0) bille(L, p, { T, cam, taille: 0.32, dedans: "ami" }); else eclat(L, p, T, t0, { cam, n: 18, force: 0.9 }); }
   if (s === "depuis" && partDepuis(d, T) < 2) for (const [i, e] of echanges(d, T, A).entries()) { if (e.k < 1) { const p: V3 = [mel(e.a[0], e.b[0], e.k), mel(e.a[1], e.b[1], e.k) + 0.25 + 0.5 * Math.sin(Math.PI * e.k), mel(e.a[2], e.b[2], e.k)]; bille(L, p, { T, cam, taille: 0.3, dedans: (["cuisine", "ami", "mer", "velo", "chien"] as const)[i] }); } else eclat(L, [e.b[0], e.b[1] + 0.25, e.b[2]], T, bornes(d, "depuis")[0] + 1.0 + 0.22 * i, { cam, n: 12, force: 0.7 }); }
   return L;
 }

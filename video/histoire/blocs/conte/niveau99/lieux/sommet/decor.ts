@@ -4,7 +4,7 @@
  * dessins ; éventré à droite, x 7 à 12 : le ciel et la mer de nuages) ; mur de gauche x = −14 ; mur de droite x = 14 avec la porte (z −2,4 à 1,4) et, derrière, le palier ; rien devant (z > 9).
  * « soir » : la petite chambre du soir, dans la bille dorée. Le berceau est à l'origine, Elio à z > 0.
  */
-import { affiche, carton, commode, etagere, lit, mur, nuance, tapis } from "../../../atelier/decors";
+import { affiche, commode, etagere, lit, mur, nuance, tapis } from "../../../atelier/decors";
 import { bx, cable, cy, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, tr, type V3 } from "../../../fleurs/poses";
 import { gris } from "../../persos";
@@ -53,19 +53,21 @@ function chambre(q: number): ListeO {
   // les jouets, qui attendent : un train, des cubes (L, O, U sont là, chacun de son côté), un cheval à bascule, un cerf-volant
   jouets(L, g);
   // une étagère presque vide, une chaise d'enfant couchée, des cartons
-  etagere(L, tr(null, [-12.95, 0, -4.4], [0, PI / 2, 0]), [2.4, 3.2, 0.6], 4, g("#B79A7A"), 4, 0.2); carton(L, [11.9, 0, -7.4], [1.1, 0.9, 0.9], 0.3); carton(L, [12.3, 0, -5.9], [0.8, 0.7, 0.8], -0.2, true);
+  etagere(L, tr(null, [-12.95, 0, -4.4], [0, PI / 2, 0]), [2.4, 3.2, 0.6], 4, g("#B79A7A"), 4, 0);
+  for (const [z, y, n] of [[-3.75, 0.095, 5], [-5.1, 0.87, 4], [-3.9, 1.645, 3], [-4.9, 2.42, 4]] as const) for (let i = 0; i < n; i++) B([-12.9, y + 0.05 + 0.26 - 0.03 * (i % 3), z - 0.13 * i], [0.4, 0.52 - 0.06 * (i % 3), 0.1], g(["#5E93C4", "#9CCDB4", "#C9BBE8", "#F2EDE2"][(i * 3 + n) % 4]), "papier", undefined, false);
+  for (const [x, z, a, w] of [[-12.6, 5.6, 0.3, 1.1], [-12.5, 7.0, -0.2, 0.85]] as const) { B([x, 0.4 * w, z], [w, 0.8 * w, 0.85 * w], g("#C2B49E"), "papier", [0, a, 0], "carton"); B([x, 0.4 * w, z], [0.14, 0.8 * w + 0.012, 0.85 * w + 0.012], g("#DCD2C2"), "papier", [0, a, 0], false); }
   palier(L); dehors(L); return L;
 }
 function jouets(L: ListeO, g: (c: string) => string): void {
   const cube = (p: V3, ry: number, c: string, l?: string, s = 0.62) => { bx(L, [p[0], p[1] + s / 2, p[2]], [s, s, s], g(c), "bois", [0, ry, 0], null, undefined, "cube"); if (l) lettre(L, tr(null, [p[0] + (s / 2 + 0.012) * Math.sin(ry), p[1] + s / 2, p[2] + (s / 2 + 0.012) * Math.cos(ry)], [0, ry, 0], s), l); };
-  cube([-4.4, 0, 1.2], 0.35, "#8FB6E2", "L"); cube([3.9, 0, -3.2], -0.3, "#9CCDB4", "O"); cube([-9.6, 0, 0.9], 0.2, "#C9BBE8", "U"); cube([-9.0, 0, 1.75], -0.5, "#F2EDE2"); cube([-9.3, 0.62, 1.25], 0.7, "#8FB6E2", undefined, 0.5); cube([4.55, 0, -4.0], 0.6, "#F2EDE2");
+  cube([-4.4, 0, 1.2], 0.35, "#8FB6E2", "L"); cube([2.7, 0, -2.3], -0.3, "#9CCDB4", "O"); cube([-9.6, 0, 0.9], 0.2, "#C9BBE8", "U"); cube([-9.0, 0, 1.75], -0.5, "#F2EDE2"); cube([-9.3, 0.62, 1.25], 0.7, "#8FB6E2", undefined, 0.5); cube([3.5, 0, -1.9], 0.6, "#F2EDE2");
   // le train de bois
-  for (let i = 0; i < 4; i++) { const M = tr(null, [2.6 + i * 1.02, 0, -6.6 - 0.12 * i], [0, 0.12, 0]); bx(L, [0, 0.34, 0], [0.86, 0.3, 0.5], g(["#5E93C4", "#9CCDB4", "#C9BBE8", "#8FB6E2"][i]), "bois", undefined, M, undefined, "train"); if (!i) { bx(L, [0.2, 0.66, 0], [0.4, 0.4, 0.46], g("#5E93C4"), "bois", undefined, M, undefined, "train"); cy(L, [-0.22, 0.62, 0], [0.18, 0.34, 0.18], g("#3E587E"), "bois", undefined, M, undefined, false); } for (const x of [-0.26, 0.26]) for (const z of [-0.27, 0.27]) cy(L, [x, 0.15, z], [0.3, 0.08, 0.3], g("#6E5A48"), "bois", [PI / 2, 0, 0], M, undefined, false); }
+  for (let i = 0; i < 4; i++) { const M = tr(null, [2.6 + i * 1.02, 0, -8.2], [0, 0, 0]); bx(L, [0, 0.34, 0], [0.86, 0.3, 0.5], g(["#5E93C4", "#9CCDB4", "#C9BBE8", "#8FB6E2"][i]), "bois", undefined, M, undefined, "train"); if (!i) { bx(L, [0.2, 0.66, 0], [0.4, 0.4, 0.46], g("#5E93C4"), "bois", undefined, M, undefined, "train"); cy(L, [-0.22, 0.62, 0], [0.18, 0.34, 0.18], g("#3E587E"), "bois", undefined, M, undefined, false); } for (const x of [-0.26, 0.26]) for (const z of [-0.27, 0.27]) cy(L, [x, 0.15, z], [0.3, 0.08, 0.3], g("#6E5A48"), "bois", [PI / 2, 0, 0], M, undefined, false); }
   // le cheval à bascule
   const H = tr(null, [-11.0, 0, 2.6], [0, 0.9, 0]); for (const z of [-0.3, 0.3]) for (let i = 0; i < 7; i++) { const a = -0.55 + i * 0.183; bx(L, [2.2 * Math.sin(a), 0.07 + 2.2 * (1 - Math.cos(a)), z], [0.42, 0.1, 0.12], g("#B79A7A"), "bois", [0, 0, a], H, undefined, false); }
   bx(L, [0, 1.15, 0], [1.3, 0.5, 0.5], g("#D9C7AE"), "bois", undefined, H, undefined, "cheval"); for (const x of [-0.5, 0.5]) for (const z of [-0.2, 0.2]) bx(L, [x, 0.6, z], [0.16, 0.9, 0.14], g("#D9C7AE"), "bois", [0, 0, -x * 0.2], H, undefined, "cheval"); bx(L, [0.72, 1.62, 0], [0.34, 0.8, 0.32], g("#D9C7AE"), "bois", [0, 0, -0.35], H, undefined, false); bx(L, [1.02, 1.92, 0], [0.62, 0.32, 0.3], g("#D9C7AE"), "bois", undefined, H, undefined, false); for (let i = 0; i < 5; i++) bx(L, [0.52 + 0.06 * i, 1.35 + 0.18 * i, 0], [0.18, 0.2, 0.12], g("#7A9AC4"), "laine", undefined, H, undefined, false);
   // un ballon, un cerf-volant accroché au mur
-  sp(L, [6.1, 0.42, -1.9], [0.84, 0.84, 0.84], g("#8FB6E2"), "lisse"); bx(L, [6.1, 0.42, -1.9], [0.845, 0.2, 0.3], g("#F2EDE2"), "lisse", [0, 0.4, 0.5], null, undefined, false);
+  sp(L, [4.9, 0.42, -2.4], [0.84, 0.84, 0.84], g("#8FB6E2"), "lisse"); bx(L, [4.9, 0.42, -2.4], [0.845, 0.2, 0.3], g("#F2EDE2"), "lisse", [0, 0.4, 0.5], null, undefined, false);
 }
 /** Lettres des cubes, en volume. */
 function lettre(L: ListeO, M: ReturnType<typeof tr>, l: string): void {
@@ -90,7 +92,7 @@ function dehors(L: ListeO): void {
 
 // ------------------------------------------------------------------ Dans la bille : la petite chambre du soir
 /** Le berceau : matelas, bord ; le petit tabouret d'Elio. */
-export const BERCEAU = { l: 1.75, p: 0.98, matelas: 0.74, bord: 0.98 } as const;
+export const BERCEAU = { l: 1.75, p: 0.98, matelas: 0.66, bord: 0.9 } as const;
 function soir(): ListeO {
   const L = liste(), B = (p: V3, s: V3, c: string, k: Parameters<typeof bx>[4] = "mat", nom?: string | false, lum?: number, r?: V3) => bx(L, p, s, c, k, r, null, lum, nom), q = BERCEAU, P = "#AFC8E6", PL = "#F6F2E8";
   B([0.6, -0.15, 0.4], [11.4, 0.3, 9.6], "#C49E78", "parquet", "sol"); mur(L, [-4.4, -4], [6, -4], 5.2, { c: P, corniche: PL, plinthe: PL }); mur(L, [-4.4, 5], [-4.4, -4], 5.2, { c: P, corniche: PL, plinthe: PL }); mur(L, [6, 4.9], [-4.4, 4.9], 5.2, { c: P, corniche: PL, plinthe: PL });
@@ -108,9 +110,9 @@ function soir(): ListeO {
   B([1.9, 1.75, 4.74], [0.62, 3.4, 0.06], "#FFEAD2", "lum", false, 1.0); B([1.5, 1.8, 4.72], [0.14, 3.6, 0.16], PL, "bois", false); B([3.1, 1.8, 4.72], [0.14, 3.6, 0.16], PL, "bois", false); B([2.3, 3.62, 4.72], [1.74, 0.14, 0.16], PL, "bois", false); B([2.62, 1.75, 4.7], [0.84, 3.4, 0.09], "#EDF1F6", "bois", "porte");
   for (const [i, xx, y] of [[4, -1.5, 3.3], [2, -0.05, 3.7], [1, -2.8, 3.8]] as const) affiche(L, [xx, y, 4.73], PI, [1.15, 0.9], texDessin(i, 4), 0.04 * (i - 2));
   // le berceau : bois clair, barreaux, matelas, couverture d'étoiles
-  const W = "#E6D6BE"; for (const z of [-1, 1]) { B([0, q.bord, (z * q.p) / 2], [q.l, 0.09, 0.07], W, "bois", "berceau"); B([0, 0.52, (z * q.p) / 2], [q.l, 0.09, 0.07], W, "bois", "berceau"); for (let i = 0; i < 8; i++) B([-q.l / 2 + 0.14 + i * 0.21, 0.75, (z * q.p) / 2], [0.05, 0.42, 0.05], W, "bois", false); }
+  const W = "#E6D6BE"; for (const z of [-1, 1]) { B([0, q.bord, (z * q.p) / 2], [q.l, 0.09, 0.07], W, "bois", "berceau"); B([0, 0.46, (z * q.p) / 2], [q.l, 0.09, 0.07], W, "bois", "berceau"); for (let i = 0; i < 8; i++) B([-q.l / 2 + 0.14 + i * 0.21, 0.68, (z * q.p) / 2], [0.05, 0.4, 0.05], W, "bois", false); }
   for (const s of [-1, 1]) { B([(s * q.l) / 2, 0.86, 0], [0.09, 0.8, q.p + 0.06], W, "bois", "berceau"); B([(s * q.l) / 2, 1.3, 0], [0.09, 0.12, q.p * 0.62], W, "bois", "berceau"); for (const z of [-1, 1]) B([(s * q.l) / 2, 0.28, z * 0.36], [0.09, 0.5, 0.12], W, "bois", "berceau", undefined, [z * 0.24, 0, 0]); for (let i = 0; i < 5; i++) { const a = -0.5 + i * 0.25; B([(s * q.l) / 2, 0.05 + 1.1 * (1 - Math.cos(a)), 1.1 * Math.sin(a)], [0.1, 0.09, 0.3], W, "bois", false, undefined, [-a, 0, 0]); } }
-  B([0, q.matelas - 0.1, 0], [q.l - 0.1, 0.2, q.p - 0.1], "#FFFFFF", "tissu", "~matelas"); B([-0.58, q.matelas + 0.04, 0], [0.4, 0.09, 0.62], "#EAF2FC", "tissu", "~oreiller"); B([0.5, q.matelas + 0.09, 0], [0.62, 0.2, q.p - 0.16], "#A9C8EC", "laine", "~couverture"); B([0.2, q.matelas + 0.1, 0], [0.09, 0.22, q.p - 0.14], "#F4F8FF", "laine", "~couverture");
+  B([0, q.matelas - 0.1, 0], [q.l - 0.1, 0.2, q.p - 0.1], "#FFFFFF", "tissu", "~matelas"); B([-0.58, q.matelas + 0.04, 0], [0.4, 0.09, 0.62], "#EAF2FC", "tissu", "~oreiller"); B([0.3, q.matelas + 0.09, 0], [0.76, 0.2, q.p - 0.16], "#A9C8EC", "laine", "~couverture"); B([-0.04, q.matelas + 0.1, 0], [0.09, 0.22, q.p - 0.14], "#F4F8FF", "laine", "~couverture");
   return L;
 }
 const MEMO = new Map<string, ListeO>();

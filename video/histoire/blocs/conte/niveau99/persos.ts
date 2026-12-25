@@ -110,7 +110,7 @@ const PIECES: Partial<Record<Nom, Piece>> = {
   mere: (L, sq, _T, g) => { for (const [x, y, z, a] of [[-0.42, 0.42, 0.36, 0.14], [0.43, 0.5, 0.3, -0.1], [0.3, 1.02, -0.4, 0.8]]) bx(L, [x, y, z], [0.045, 0.42, 0.045], g("#5A3622", 1), "mat", [0.1, 0, a], sq.tete, undefined, false); for (const y of [0.3, 0.5, 0.7]) for (const s of [-1, 0, 1]) bx(L, [s * 0.24, y, 0.262], [0.07, 0.15, 0.03], g("#B9E8DC", 0.6), "laine", [0, 0, 0.3], sq.torse, undefined, false); }, // chignon défait, grosses mailles
 };
 
-export type OptPerso = Partial<ActeurM> & { rx?: number; ech?: number; style?: Partial<Style>; /** niveau 0..99 */ n?: number; /** 0..1 : la couleur quitte le corps, de haut en bas */ eteint?: number; /** écharpe du 99 : 1 = l'étiquette montre « LOU » */ etiquette?: number; /** false = le 99 sans son écharpe */ echarpe?: boolean };
+export type OptPerso = Omit<Partial<ActeurM>, "style"> & { rx?: number; ech?: number; style?: Partial<Style>; /** niveau 0..99 */ n?: number; /** 0..1 : la couleur quitte le corps, de haut en bas */ eteint?: number; /** écharpe du 99 : 1 = l'étiquette montre « LOU » */ etiquette?: number; /** false = le 99 sans son écharpe */ echarpe?: boolean };
 /** Un personnage du film. Ses traits (moustache, taches…) et ses pièces (four, téléphone, manteau, écharpe…) sont ajoutés tout seuls. */
 export function perso(nom: Nom, p: V3, ry: number, pose: Pose, face: Face, o: OptPerso = {}): ActeurM {
   const { plus, ech, style, id, n = NIVEAU[nom], eteint = 0, etiquette = 0, echarpe: avecEcharpe = true, ...reste } = o, B: Style = { ...STYLES[nom], ...style } as Style, g: Teinte = (c, h) => gris(c, videA(h, n, eteint)), gp = (c: string) => gris(c, Math.max(0.72 * vide(n), 0.85 * videA(0.9, 0, eteint)));

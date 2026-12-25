@@ -24,7 +24,7 @@ export const FILM: PlanLong[] = [
   pl("TOU-4", "« 9 ? Ils m'envoient un 9 ? »", ({ q }) => vue(vise(m3([-6.4, 0.8, 6.0], [-5.9, 0.85, 5.6], q), [-1.4, 2.75, 0], 50, 0.5, 0.5), [-0.4, 3, -0.3], { flou: 0.2 })),
   // ---------------------------------------------------------------- Les coups
   pl("COU-1", "Il tape dans l'air : le vent emporte Nino jusqu'au mur", ({ T, k }) => { const u = de(T, k.coup1 + 0.2, k.mur - 0.1); return vue(vise(v2(m3([-2.0, 1.7, 9.6], [-4.7, 1.7, 11.4], u), coup(T, k.coup1, 0.08)), m3([-1.7, 2.6, 0], [-4.6, 2.75, 0], u), mel(46, 43, u), 0.5, 0.5), [-3, 1.5, 0], { flou: 0.1 }); }),
-  pl("COU-2", "Il se relève ; Bako recommence", ({ T, k, q }) => vue(vise(v2(m3([-9.6, 1.5, 4.0], [-9.4, 1.6, 4.3], q), coup(T, k.coup2, 0.08)), [-5.6, 2.1, -0.4], 60, 0.5, 0.5), [-7, 1.5, 1], { flou: 0.05 })),
+  pl("COU-2", "Il se relève ; Bako recommence", ({ T, k, q }) => vue(vise(v2(m3([-9.7, 1.6, 4.6], [-9.5, 1.65, 4.8], q), coup(T, k.coup2, 0.08)), [-5.9, 1.75, -0.7], 60, 0.5, 0.5), [-7, 1.5, 1], { flou: 0.05 })),
   pl("COU-3", "Tout ralentit : son frère, en bleu", ({ q }) => vue(vise(m3([-7.6, 1.6, 6.9], [-7.2, 1.75, 6.2], q), [-7.3, 1.75, -0.8], 40, 0.5, 0.5), [-7.6, 1.6, -1], { flou: 0.4 })),
   pl("COU-4", "« Regarde ce qu'il a perdu » : les bosses de Bako", ({ T, k, d }) => { const u = de(T, k.regarde + 0.25, k.finVoix + 0.3), h = tete(d, T, "bako"); return vue(vise(m3([-6.8, 1.3, 3.5], [-5.2, 3.2, 2.9], u), m3([0.2, 3.3, -0.4], v2(h, [0, 0.55, 0]), u), mel(53, 47, u), 0.5, 0.5), h, { flou: 0.3 }); }),
   // ---------------------------------------------------------------- Il a compris
@@ -38,18 +38,18 @@ export const FILM: PlanLong[] = [
   // ---------------------------------------------------------------- La chute
   pl("CHU-1", "Il tape : Nino a glissé sur le côté", ({ T, k, q }) => vue(vise(v2(m3([-1.2, 3.7, 8.4], [-1.7, 3.6, 7.6], q), coup(T, k.tape, 0.16)), [1.9, mel(2.55, 1.75, de(T, k.tape - 0.2, k.tape + 0.2)), 0.2], 54, 0.5, 0.5), [2.5, 1.5, 0.5], { flou: 0 })),
   pl("CHU-2", "Le sol s'ouvre en étoile", ({ q, T, k }) => vue(vise(v2(m3([5.6, 13.5, 6.4], [4.8, 15.0, 4.8], q), coup(T, k.ouvre, 0.12)), [2.7, 0.6, 0], 40, 0.5, 0.5), [3, 2, 0], { flou: 0 })),
-  pl("CHU-3", "Ses yeux s'arrondissent : il ne comprend pas", ({ T, k, d }) => { const u = de(T, k.yeux + 0.3, k.yeux + 1.1), h = tete(d, Math.min(T, k.comprenait + 0.6), "bako"); return vue(vise(m3([-2.8, 3.7, -5.0], [-1.1, 2.6, -2.9], u), m3([2.7, 3.0, -0.6], v2(h, [0, 0.45, -0.1]), u), mel(57, 48, u), 0.5, 0.5), h, { flou: 0.25 * u }); }),
-  pl("CHU-4", "« J'aurais pu le laisser »", ({ q }) => vue(vise(m3([-2.4, 2.5, 6.6], [-2.0, 2.4, 6.0], q), [0.9, 0.95, -0.4], 42, 0.5, 0.5), [0.8, 1, -0.4], { flou: 0.1 })),
+  pl("CHU-3", "Ses yeux s'arrondissent : il ne comprend pas", ({ T, k, d }) => { const u = de(T, k.yeux + 0.55, k.yeux + 1.35), h = tete(d, Math.min(T, k.comprenait + 0.6), "bako"); return vue(vise(m3([-3.7, 3.8, -5.6], [-1.1, 2.6, -2.9], u), m3([2.4, 2.75, -0.5], v2(h, [0, 0.45, -0.1]), u), mel(55, 48, u), 0.5, 0.5), h, { flou: 0.25 * u }); }),
+  pl("CHU-4", "« J'aurais pu le laisser »", ({ q }) => vue(vise(m3([-2.6, 2.7, 7.4], [-2.2, 2.6, 6.8], q), [0.95, 0.75, -0.3], 43, 0.5, 0.5), [0.8, 1, -0.4], { flou: 0.1 })),
   pl("CHU-5", "« J'lui ai attrapé la main »", ({ T, k }) => { const u = de(T, k.attrape + 0.2, k.attrape + 1.4); return vue(vise(v2(m3([1.4, 0.6, 12.2], [1.4, 1.5, 6.6], u), coup(T, k.attrape, 0.1)), m3([1.7, -1.0, 0], [1.05, 1.3, -0.4], u), 44, 0.5, 0.5), [1.2, 0.6, -0.5], { flou: 0.05 }); }),
   pl("CHU-6", "« Pourquoi tu fais ça ? »", ({ q }) => vue(vise(m3([-3.4, 3.2, 2.6], [-3.1, 3.1, 2.4], q), [1.5, 0.95, -0.1], 47, 0.5, 0.5), [2.4, 0, 0], { flou: 0.15 })),
-  pl("CHU-7", "« J'crois que quelqu'un m'a appris »", ({ q }) => vue(vise(m3([4.1, 2.0, 5.8], [3.8, 1.8, 5.4], q), [1.0, 1.55, -0.6], 46, 0.5, 0.5), [0.5, 1.2, -0.5], { flou: 0.2 })),
+  pl("CHU-7", "« J'crois que quelqu'un m'a appris »", ({ q }) => vue(vise(m3([3.1, 2.9, 5.7], [2.8, 2.75, 5.4], q), [0.95, 1.35, -0.5], 48, 0.5, 0.5), [0.7, 1.4, -0.5], { flou: 0.2 })),
   // ---------------------------------------------------------------- La peur
   pl("PEU-1", "Il s'assied au bord, il regarde ses mains", ({ q, T, k }) => vue(vise(v2(m3([12.4, 1.3, 2.8], [11.6, 1.4, 2.4], q), coup(T, k.assis, 0.06)), [1.2, 2.0, -0.35], 41, 0.5, 0.5), [1.6, 1.8, -0.8], { flou: 0.1 })),
-  pl("PEU-2", "Elles tremblaient", ({ q }) => vue(vise(m3([6.3, 2.5, -1.4], [5.9, 2.45, -1.45], q), [1.9, 1.95, -2.05], 41, 0.5, 0.5), [2.5, 2.2, -1.4], { flou: 0.3 })),
-  pl("PEU-3", "Il a peur, et ça le fait sourire", ({ q }) => vue(vise(m3([10.4, 2.2, -3.4], [9.2, 2.4, -3.2], q), [1.3, 2.6, -0.5], 44, 0.5, 0.5), [1.4, 2.6, -1.0], { flou: 0.25 })),
+  pl("PEU-2", "Elles tremblaient", ({ q }) => vue(vise(m3([6.3, 2.5, -2.0], [5.9, 2.45, -2.05], q), [1.9, 1.95, -2.15], 38, 0.5, 0.5), [2.5, 2.2, -1.4], { flou: 0.3 })),
+  pl("PEU-3", "Il a peur, et ça le fait sourire", ({ q }) => vue(vise(m3([10.9, 2.2, -3.6], [10.2, 2.4, -3.4], q), [1.3, 2.2, -0.5], 46, 0.5, 0.5), [1.4, 2.6, -1.0], { flou: 0.25 })),
   pl("PEU-4", "« Le 99, il est arrivé ici comme toi »", ({ q }) => vue(vise(m3([8.0, 0.4, 6.6], [7.2, 0.6, 6.8], q), [1.2, 1.9, -0.6], 40, 0.5, 0.5), [1.4, 2, -0.5], { flou: 0.2 })),
-  pl("PEU-5", "« Tout petit »", ({ q }) => vue(vise(m3([9.1, 3.6, 2.2], [8.5, 3.4, 1.7], q), [1.3, 2.6, -0.35], 47, 0.5, 0.5), [1.4, 2, -0.3], { flou: 0.25 })),
+  pl("PEU-5", "« Tout petit »", ({ q }) => vue(vise(m3([10.2, 3.9, 2.4], [9.6, 3.7, 1.9], q), [1.3, 2.35, -0.35], 47, 0.5, 0.5), [1.4, 2, -0.3], { flou: 0.25 })),
   pl("PEU-6", "« Qui ? »", ({ q }) => vue(vise(m3([5.0, 1.3, 6.5], [4.7, 1.3, 6.2], q), [1.2, 2.15, -0.5], 48, 0.5, 0.5), [1.5, 1.2, 1.2], { flou: 0.3 })),
-  pl("PEU-7", "« Son petit frère » : deux silhouettes, la tour au-dessus", ({ p }) => { const u = 1 - (1 - p) ** 1.7; return vue(vise(m3([10, 1.2, 4], [45, 1, 20], u), m3([1.0, 2.4, -0.2], [-5, 17.5, -3], u), mel(42, 63, u), 0.5, 0.5), [1.4, 1.5, 0], { flou: 0 }); }),
+  pl("PEU-7", "« Son petit frère » : deux silhouettes, la tour au-dessus", ({ p }) => { const u = 1 - (1 - p) ** 1.7; return vue(vise(m3([10, 1.2, 4], [45, 1, 20], u), m3([1.0, 2.1, -0.2], [-5, 17.5, -3], u ** 1.3), mel(42, 63, u), 0.5, 0.5), [1.4, 1.5, 0], { flou: 0 }); }),
 ];
 export const EP1: PlanLong[] = [];

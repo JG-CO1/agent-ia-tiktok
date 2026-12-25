@@ -20,9 +20,9 @@ const F = (id: string, cote: -1 | 1, z: number, l: number, h: number, c: string,
 /** De bas en haut de la rue. Couleurs ENTIÈRES (k = 1) : celles que la rue avait avant, et qu'elle retrouve à la fin. */
 export const FACADES: Fac[] = [
   { id: "nino", cote: 0, z: Z_MAISON, l: 9.4, h: 7.0, p: 7.4, c: "#F3E2C2", toit: "#5F7FA6", v: "#3F8FA8", porte: "#2F6F9A", et: 2, genre: "nino", g: 1 },
-  F("g1", -1, 5.2, 8.6, 7.6, "#A9CDE8", "#7A6A62", "#3E78B4", "#E9B96A", 2, 2), F("g2", -1, -3.1, 7.8, 9.4, "#C6DDA8", "#56728E", "#4E9A62", "#3E7A4E", 3, 3, "horloger"),
+  F("g1", -1, 5.2, 8.6, 7.6, "#A9CDE8", "#7A6A62", "#3E78B4", "#3F8F86", 2, 2), F("g2", -1, -3.1, 7.8, 9.4, "#C6DDA8", "#56728E", "#4E9A62", "#3E7A4E", 3, 3, "horloger"),
   F("boul", -1, Z_BOUL, 8.6, 7.8, "#EDC58A", "#7C6450", "#B0763E", "#9A6636", 2, 4, "boulangerie"), F("g4", -1, -20.0, 8.4, 9.8, "#B9B2E4", "#5A6E88", "#6E62BE", "#5A4E9E", 3, 5),
-  F("g5", -1, -28.6, 8.6, 7.4, "#BFE4DC", "#7A6A5C", "#2E9A8C", "#227A70", 2, 6), F("g6", -1, -37.0, 8.0, 9.0, "#F1D2A6", "#5C7690", "#C98A3A", "#3E7AA8", 3, 7), F("g7", -1, -45.4, 8.6, 7.8, "#B4D4F0", "#7C6A5A", "#4A86C8", "#E0A860", 2, 8), F("g8", -1, -53.0, 6.4, 8.8, "#D4E6B4", "#5E7488", "#62A25A", "#4E7E46", 3, 9),
+  F("g5", -1, -28.6, 8.6, 7.4, "#BFE4DC", "#7A6A5C", "#2E9A8C", "#227A70", 2, 6), F("g6", -1, -37.0, 8.0, 9.0, "#F1D2A6", "#5C7690", "#C98A3A", "#3E7AA8", 3, 7), F("g7", -1, -45.4, 8.6, 7.8, "#B4D4F0", "#7C6A5A", "#4A86C8", "#3E7E6C", 2, 8), F("g8", -1, -53.0, 6.4, 8.8, "#D4E6B4", "#5E7488", "#62A25A", "#4E7E46", 3, 9),
   F("d1", 1, 5.6, 7.6, 8.8, "#D9CBEA", "#5C7088", "#8068BE", "#5E4E96", 3, 11), F("vois", 1, Z_VOISINE, 10.2, 7.4, "#CFE6EE", "#7E6C5E", "#8C7CC8", "#9A84CE", 2, 12, "voisine"),
   F("objets", 1, -13.0, 8.8, 9.2, "#F0D9B0", "#587090", "#4A8C92", "#3A7278", 3, 13, "objets"), F("d4", 1, -21.6, 8.2, 7.4, "#B8DCC0", "#7A6856", "#4A9668", "#E2AE62", 2, 14), F("d5", 1, -30.0, 8.4, 9.6, "#B2CCEC", "#66707E", "#3E70B0", "#305A94", 3, 15, "laverie"),
   F("d6", 1, -38.4, 8.2, 7.8, "#F2DDB8", "#5A7490", "#B8843E", "#8E6430", 2, 16), F("d7", 1, -46.6, 8.0, 9.2, "#C2BCE8", "#7A6A5E", "#7468C0", "#574C9C", 3, 17), F("d8", 1, -53.4, 5.6, 7.4, "#BEE2E0", "#5C7086", "#349896", "#2A7C7A", 2, 18),
@@ -47,7 +47,7 @@ function porteRue(L: ListeO, M: M4, x: number, c: string, o: { ouverte?: boolean
   const h = o.h ?? 3.3, B = (p: V3, s: V3, col: string, k: Fam = "bois", r?: V3, m: M4 = M) => bx(L, p, s, col, k, r, m, undefined, false);
   for (const s of [-1, 1]) B([x + s * 0.98, h / 2 + 0.2, 0.07], [0.3, h + 0.5, 0.22], PIERRE, "pierre"); B([x, h + 0.56, 0.08], [2.4, 0.28, 0.3], PIERRE, "pierre");
   if (o.ouverte) {
-    bx(L, [x, h / 2 + 0.06, 0.035], [1.66, h, 0.05], "#C99A68", "lum", undefined, M, 0.62, false); bx(L, [x, 0.28, 0.066], [1.66, 0.44, 0.02], "#8E6A48", "lum", undefined, M, 0.5, false); // l'entrée éclairée, son parquet
+    bx(L, [x, h / 2 + 0.06, 0.035], [1.66, h, 0.05], "#D8CEBE", "lum", undefined, M, 0.62, false); bx(L, [x, 0.28, 0.066], [1.66, 0.44, 0.02], "#A8947C", "lum", undefined, M, 0.5, false); // l'entrée éclairée, son parquet
     B([x + 0.28, h * 0.62, 0.07], [0.6, 0.9, 0.02], "#E8D4AE", "mat"); B([x + 0.28, h * 0.62, 0.075], [0.46, 0.74, 0.02], "#8FB0C4", "mat"); for (let i = 0; i < 2; i++) B([x - 0.42 + i * 0.26, h * 0.5, 0.08], [0.2, 0.86, 0.04], i ? "#7A90A8" : "#B8A888", "tissu");
     const P = tr(M, [x - 0.83, 0.06, 0.1], [0, -1.98, 0]); B([0.76, h / 2, 0], [1.5, h, 0.1], c, "bois", undefined, P); for (const [y, q] of [[h * 0.27, h * 0.36], [h * 0.72, h * 0.38]]) B([0.76, y, 0.06], [1.0, q, 0.04], nuance(c, 1.14), "bois", undefined, P); sp(L, [1.36, h * 0.46, 0.12], [0.15, 0.15, 0.15], "#C8CCD4", "metal", undefined, P);
   } else {

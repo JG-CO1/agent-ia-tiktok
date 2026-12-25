@@ -68,7 +68,7 @@ export const banc = (d: Donnees, T: number): number => k01(T, K(d).regle.plus + 
 const E_N = 0.72;
 /** Nino à la Borne (premier souvenir), puis le saut. */
 function ninoPremier(d: Donnees, T: number): ActeurM {
-  const q = K(d).premier, n = K(d).non, j = trajet([[3.1, 4.8], [1.9, 2.7], [P_NINO[0], P_NINO[2]]], q.pose - 2.1, 2.3, { ryFin: RY, arrivee: q.pose - 0.24 });
+  const q = K(d).premier, n = K(d).non, j = trajet([[3.1, 4.8], [1.9, 2.7], [P_NINO[0], P_NINO[2]]], q.pose - 2.1, 2.3, { ryFin: RY, arrivee: q.pose - 0.3 });
   const m = suit(j, T, E_N, sol), b = trajetBille(T, { s: q.sortie, h: H_NINO, e: Infinity, dedans: "ecole" });
   if (T < q.pose - 0.02) return perso("nino", m.p, m.ry, { ...m.pose, tete: regarde(m.p, m.ry, E_N, CADRAN, 0.8) }, FACE.decide, { n: 0 });
   const rep = plante(P_NINO, RY, E_N, { ...debout(T, 2), y: -0.02 }), p1 = saisir(P_NINO, RY, E_N, rep, { d: PAUME_BORNE }, k01(T, q.pose - 0.02, q.contact)), lache = k01(T, q.sortie + 0.06, q.sortie + 0.42), pen = k01(T, q.penche, q.penche + 0.5);
@@ -149,7 +149,7 @@ const autour = (T: number, sauf: number[] = []): ActeurM[] => AUTOUR.filter(([i]
 // ------------------------------------------------------------------ Les cent souvenirs, et ce qu'on ne fait jamais : donner
 export const P_MOI: V3 = [-2.7, 0, 3.7], P_DONNE: V3 = [-1.25, 0, 7.0], P_RECOIT: V3 = [1.15, 0, 7.0];
 /** Le cercle : [habitant, place, il regarde le milieu]. */
-const CERCLE: Array<[number, V3]> = [[0, [-3.3, 0, 5.7]], [6, [-0.35, 0, 4.7]], [8, [3.1, 0, 5.7]], [1, [-4.3, 0, 7.6]], [9, [4.3, 0, 7.7]]];
+const CERCLE: Array<[number, V3]> = [[0, [-2.5, 0, 5.1]], [8, [2.5, 0, 5.0]], [1, [-3.5, 0, 7.1]], [9, [3.6, 0, 7.2]]];
 const MILIEU: V3 = [0, 0, 7.0];
 /** Un pas en arrière, d'un bond, à `t0` : décalage (0..1), hauteur, flexion. */
 function recule(T: number, t0: number): { k: number; b: ReturnType<typeof bond> } { const b = bond(T, t0, 0.14); return { k: lisse(borne((T - t0) / (b.t1 - t0))), b }; }
@@ -210,7 +210,7 @@ function ninoTour(d: Donnees, T: number): ActeurM {
   const kb = b ? k01(T, T - b.age, T - b.age + 0.25) * (1 - k01(b.part, 0.7, 1.1)) : 0, kn = enc ? 0 : k01(T, n.chaque + 0.1, n.chaque + 0.45);
   const tete = enc ? vide : ([0, 1, 2].map((i) => mel(mel(pierre[i], nous[i], kn), vb[i], kb * (1 - 0.7 * hausse))) as [number, number, number]);
   const f: Face = enc ? (T < q.encore.pose ? FACE.loin : FACE.vide) : T < n.jours - 0.4 ? (b ? FACE.inquiet : FACE.decide) : T < n.velo ? FACE.force : T < n.chaque ? FACE.doux : hausse > 0.5 ? FACE.sourit : FACE.calme;
-  void g; return perso("nino", P_NINO, RY, respire({ ...pose, tete }, T), f, { n: niv });
+  void g; return perso("nino", P_NINO, RY, respire({ ...pose, tete }, T), f, { n: enc ? niv + 10 : niv }); // la couleur le quitte un peu plus vite que le chiffre ne monte
 }
 
 export function jeu(d: Donnees, T: number): ActeurM[] {

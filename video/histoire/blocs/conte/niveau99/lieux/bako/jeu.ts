@@ -5,6 +5,7 @@
 import type { ActeurM } from "../../../atelier/persos";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixP, pt, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { flechit, mainDe, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
+import { corpsDe, semelle } from "../../../physique/corps";
 import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
 import { H, K, deb, fin, parle, type Seg } from "./coupe";
 import { ARCHE, BORD, MARCHES, PILIER, R_PIL, X_MUR, Z_MUR, yMarche } from "./decor";
@@ -20,6 +21,8 @@ export function lent(d: Donnees, T: number): number {
   const k = K(d), a = k.frere - 0.05, b = k.regarde - 0.12, v = 0.07;
   return T < a ? T : T < b ? a + 0.35 * (1 - Math.exp(-(T - a) / 0.2)) + v * (T - a) : T - (b - a) + 0.35 + v * (b - a);
 }
+/** Aucune semelle sous le sol : on remonte le bassin de ce qu'il faut (mélanges de poses, glissades). */
+function auSol(p: V3, ry: number, ech: number, pose: Pose, sol = p[1], w = 1): Pose { if (w < 0.01) return pose; const c = corpsDe(squelette(p, ry, pose, ech)), b = Math.min(semelle(c.piedG)[1], semelle(c.piedD)[1]) - sol; return b < 0 ? { ...pose, y: (pose.y ?? 0) - (w * b) / ech } : pose; }
 const L0 = (d: Donnees, x: number) => lent(d, x);
 
 // ------------------------------------------------------------------ Bako
@@ -28,7 +31,7 @@ export const LANTERNE: V3 = [2.2, 4.5, -2.4];
 export const TABOURET: V3 = [-4.7, 0, -3.5];
 const PB = [[ARCHE.x, -10.4], [ARCHE.x, -4.4], [0.3, -0.4]] as P2[];
 /** Ses traversées : entrée ; les trois bosses ; vers le bord ; la charge. */
-const jEntree = (d: Donnees) => { const k = K(d); return trajet(PB, k.linteau - 3.2 / 2.6 - 0.22, 2.6, { ry0: 0, ryFin: -1.35 }); };
+const jEntree = (d: Donnees) => { const k = K(d); return trajet(PB, k.linteau - 2.35 / 3 - 0.16, 3, { ry0: 0, ryFin: -1.35 }); };
 const jLanterne = (d: Donnees) => trajet([[5.0, -3.9], [2.2, -2.3], [0.7, 0.4]], K(d).bosses - 1.36, 2.4, { ryFin: -0.3 });
 const CHARGE0: P2 = [-2.8, -0.6];
 const jCharge = (d: Donnees) => trajet([CHARGE0, [0.2, -0.1], [RADEAU[0], RADEAU[2]]], K(d).charge - 0.1, 3, { arrivee: K(d).tape - 0.16, ry0: EST, ryFin: EST });
@@ -51,7 +54,8 @@ function pend(cible: V3, ry: number, pose: Pose, cote: "g" | "d"): V3 { const h 
 export function prise(d: Donnees, T: number): V3 {
   const k = K(d), t0 = k.attrape - 0.34, x0 = 1.16 + 0.12 * k01(T, k.laisser - 0.2, k.laisser + 0.3) + 0.1 * k01(T, k.laisser + 0.5, t0); if (T < t0) return [x0, 0.14, -0.72];
   const g = Math.min(1, (T - t0) / 0.34), apres0 = T - k.attrape, rebond = apres0 > 0 ? 0.1 * Math.exp(-apres0 / 0.35) * Math.sin(apres0 * 14) + 0.02 * Math.sin(T * 9) : 0, tenu0 = k01(T, k.attrape + 0.3, k.attrape + 1.1), monte = k01(T, k.appris - 0.2, k.finAppris + 0.8);
-  return [1.38 + 0.12 * g - 0.06 * tenu0 - 0.42 * monte, 0.14 + 0.16 * Math.sin(PI * g * 0.5) - 0.02 * g + 0.6 * rebond + 0.08 * tenu0 + 0.12 * monte, -0.72 + 0.14 * g];
+  const entraine = apres0 > 0 ? 0.24 * (1 - Math.exp(-apres0 / 0.5)) : 0; // son poids entraîne Nino : ses pieds glissent
+  return [1.38 + 0.06 * g + entraine - 0.5 * monte, 0.14 + 0.16 * Math.sin(PI * g * 0.5) + 0.6 * rebond + 0.44 * tenu0 + 0.08 * monte, -0.72 + 0.14 * g];
 }
 function corpsBako(d: Donnees, T: number, s: Seg): Corps | null {
   const k = K(d), b0 = respire(P0({ bg: [0.04, 0.2, -0.25], bd: [0.04, 0.2, -0.25] }), T, 1), nez = (p: V3, ry: number, c: V3, f = 1) => regarde(p, ry, EB, c, f);
@@ -102,8 +106,9 @@ function corpsBako(d: Donnees, T: number, s: Seg): Corps | null {
       const v = k01(T, k.ouvre - 0.1, k.ouvre + 0.5), w = T * 5.2, ch = k01(T, l, l + 0.18), at = k01(T, l - 0.55, l + 0.1);
       const eq = plante(p, ry, EB, { ...P0({}), y: -0.06 * v, torse: 0.1 * Math.sin(w * 0.7) * v * (1 - at), roulis: 0.07 * Math.sin(w) * v * (1 - at), tete: [0, mel(0.45 * fen(T, k.ouvre, k.ouvre + 0.3, k.yeux - 0.1, k.yeux + 0.25), -0.05, k01(T, k.yeux, k.yeux + 0.4)) + 0.3 * fen(T, k.lachait, k.lachait + 0.25, k.comprenait - 0.45, k.comprenait - 0.15), 0], bg: [-0.25 + 0.2 * Math.sin(w), mel(0.2, 1.25, v) + 0.2 * Math.sin(w * 0.9), -0.3], bd: [-0.25 - 0.2 * Math.sin(w), mel(0.2, 1.25, v) - 0.2 * Math.sin(w * 0.9), -0.3] }, 0.34);
       pose = T < k.ouvre + 0.35 && bas > 0 ? mixP(eq, pose, bas) : eq;
-      pose = { ...pose, bg: mb(pose.bg, [-2.1, 0.12, -0.12], at), bd: mb(pose.bd, [-2.1, 0.12, -0.12], at) }; if (ch > 0) pose = { ...pose, jg: mb(pose.jg, [-0.5, 0.2, 0.7], ch), jd: mb(pose.jd, [0.1, 0.2, 0.5], ch), pg: 0.4 * ch, pd: 0.4 * ch, bg: mb(pose.bg, [-2.8, 0.1, -0.1], ch), bd: mb(pose.bd, [-2.8, 0.1, -0.1], ch) };
+      pose = { ...pose, bg: mb(pose.bg, [-2.2, 0.6, -0.12], at), bd: mb(pose.bd, [-2.2, 0.6, -0.12], at) }; if (ch > 0) pose = { ...pose, jg: mb(pose.jg, [-0.5, 0.2, 0.7], ch), jd: mb(pose.jd, [0.1, 0.2, 0.5], ch), pg: 0.4 * ch, pd: 0.4 * ch, bg: mb(pose.bg, [-2.8, 0.35, -0.1], ch), bd: mb(pose.bd, [-2.8, 0.35, -0.1], ch) };
     }
+    if (T > k.tape - 0.15 && T < l) pose = auSol(p, ry, EB, pose);
     const face = T < k.tape + 0.5 ? (T > k.tape - 0.5 ? F("plisse", "haut", "sourire") : RIRE) : T < k.ouvre + 0.1 ? SOURIRE : T < k.yeux - 0.1 ? F("normal", "haut", "ferme") : F("grand", "inquiet", T > k.comprenait - 0.2 ? "o" : "ferme");
     return { p, ry, pose, face, ouv: T < k.charge + 0.9 && s === "COM-7" ? 1 : 0, etat: T > l - 0.05 ? { enLair: true } : { glisse: T > k.tape, saisit: ["sol"] } };
   }
@@ -125,7 +130,7 @@ function corpsBako(d: Donnees, T: number, s: Seg): Corps | null {
   // « comme toi. Tout petit. » : la main ouverte à la hauteur du petit
   const mo = fen(T, k.toi - 0.15, k.toi + 0.45, k.finPetit + 0.1, k.finPetit + 0.7); if (mo > 0) pose = saisir(p, ry0, EB, pose, { g: [n[0] + 0.5, n[1] - 0.2 - 0.22 * k01(T, k.petit - 0.05, k.petit + 0.35), n[2] - 1.12] }, mo);
   const peur = T > k.mains - 0.3 && T < k.peur - 0.25, face = tombe > 0.2 ? F("ferme", "inquiet", "ferme") : peur ? F("grand", "inquiet", T > k.tremblent ? "o" : "ferme", [0, 0.6]) : T < k.tusais - 0.2 ? F("normal", "inquiet", T > k.peur - 0.1 ? "sourire" : "ferme", [0, 0.4]) : T > k.venger - 0.3 ? F("normal", "triste", "doux") : F("normal", "doux", "doux");
-  return { p, ry: ry0, pose, face, ouv: parle(d, T, "btusais", "bfinvenger") || parle(d, T, "bsonpetit", "bfrere"), posture: "assis", etat: { saisit: ["sol"] } };
+  return { p, ry: ry0, pose, face, ouv: parle(d, T, "btusais", "bfinvenger") || parle(d, T, "bsonpetit", "bfrere"), posture: "assis", etat: { saisit: ["sol"], enLair: tombe > 0.02 } };
 }
 const mb = (a: Mb, b: Mb, k: number): Mb => [mel(a[0], b[0], borne(k)), mel(a[1] ?? 0, b[1] ?? 0, borne(k)), mel(a[2] ?? 0, b[2] ?? 0, borne(k))];
 const jBosses = (d: Donnees) => { const k = K(d); return trajet([[-3.0, -5.0], [-4.1, -3.4], [-5.55, -1.2], [-4.6, 2.2]], k.cogne - 0.9, 2.1, { ryFin: 0.35 }); };
@@ -159,7 +164,7 @@ function drapeau(u: number, leve: number): { p: V3; pose: Pose; rx: number } {
 }
 function corpsNino(d: Donnees, T: number, s: Seg): Corps {
   const k = K(d), b0 = respire(P0({}), T, 0), nez = (p: V3, ry: number, c: V3, f = 1) => regarde(p, ry, EN, c, f);
-  if (s === "TOU-1") { const j = trajet([[-0.7, 6.9], [-0.7, 1.2]], deb(d, s) - 1.4, 1.9), q = suit(j, T, EN, (_x, z) => yMarche(z), { amp: 0.9 }); return { p: q.p, ry: q.ry, pose: { ...q.pose, tete: [0, -0.55, 0] }, face: FACE.etonne }; }
+  if (s === "TOU-1") { const j = trajet([[-0.7, 6.9], [-0.7, 1.2]], deb(d, s) - 1.4, 1.9), q = suit(j, T, EN, (_x, z) => yMarche(z), { amp: 0.9 }); return { p: q.p, ry: q.ry, pose: auSol(q.p, q.ry, EN, { ...q.pose, tete: [0, -0.55, 0] }, yMarche(q.p[2] - 0.12)), face: FACE.etonne }; }
   if (s === "TOU-2" || s === "TOU-3" || s === "TOU-4") {
     const j = trajet([[-6.6, 2.6], [NINO0[0], NINO0[2]]], deb(d, "TOU-2") - 1.1, 2.0, { ryFin: PI - 0.5 }), q = suit(j, T, EN), bb: V3 = corpsBako(d, T, s)?.p ?? [ARCHE.x, 0, -8], tourne = k01(T, k.vingt - 0.1, k.rit + 0.5), ry = melAngle(q.ry, vers(NINO0, [0.3, 0, -0.4]), tourne);
     const vu = k01(T, k.bako - 0.2, k.bako + 0.15), l = nez(q.p, ry, [mel(-7.3, bb[0], vu), mel(3.7, 4.2, vu), mel(Z_MUR, bb[2], vu)]), peur = k01(T, k.linteau + 0.05, k.linteau + 0.3), rec = 0.34 * k01(T, k.rit, k.neuf);
@@ -169,36 +174,36 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
   if (s === "COU-1") { // le vent : il résiste, il glisse, il décolle, il se pose assis au pied du mur
     const q0: V3 = [NINO0[0] - 0.34, 0, NINO0[2]], a = k.coup1 + 0.07, dec = k.vole - 0.12, mu = k.mur + 0.04, gl = lisse((T - a) / (dec - a)) * 0.95, v = borne((T - dec) / (mu - dec)), x = T < dec ? q0[0] - gl : mel(q0[0] - 0.95, PIED_MUR[0], 1 - (1 - v) ** 1.35), y = T < dec ? 0 : 1.35 * Math.sin(PI * v ** 0.85) * (1 - 0.1 * v), z = mel(q0[2], PIED_MUR[2], v), p: V3 = [x, y, z];
     const res = k01(T, a - 0.1, a + 0.15), pose0 = plante([x, 0, z], EST, EN, { ...b0, y: -0.16 * res, torse: 0.42 * res, tete: [0, 0.1 * res, 0], bg: [-1.7 * res, -0.35, -1.5 * res], bd: [-1.7 * res, -0.35, -1.5 * res] }, 0.3), tour: Pose = { ...VOL, bg: [-1.75 + 0.35 * Math.sin(T * 17), 0.35, -0.12], bd: [-1.6 + 0.35 * Math.sin(T * 19 + 1), 0.25, -0.2], jg: [-1.25 + 0.2 * Math.sin(T * 15), 0.12, 0.35], jd: [-1.05 + 0.2 * Math.sin(T * 16 + 2), 0.2, 0.2] };
-    const po = k01(T, mu - 0.14, mu + 0.12); let pose = mixP(pose0, tour, k01(T, dec - 0.06, dec + 0.14)); pose = mixP(pose, PAR_TERRE, po);
+    const po = k01(T, mu - 0.14, mu + 0.12); let pose = mixP(pose0, tour, k01(T, dec - 0.06, dec + 0.14)); if (T < dec + 0.1) pose = auSol(p, EST, EN, pose, y); pose = mixP(pose, PAR_TERRE, po);
     return { p, ry: EST, pose, face: T < a ? FACE.inquiet : T < mu ? F("ferme", "inquiet", "o") : F("plisse", "inquiet", "pince"), posture: po > 0.5 ? "assis" : "debout", etat: T < dec ? { glisse: true, recule: true } : { enLair: T < mu + 0.15, glisse: true, saisit: ["sol", "mur"] } };
   }
   if (s === "COU-2" || s === "COU-3") { // il se relève, court au pilier ; le second souffle : un drapeau
     const lv = k01(T, k.releve + 0.02, k.releve + 0.62), j = trajet([[PIED_MUR[0] + 0.25, PIED_MUR[2]], [AU_PILIER[0], AU_PILIER[2]]], k.releve + 0.55, 2.6, { ry0: EST, ryFin: vers(AU_PILIER, PILIER) }), q = suit(j, T, EN), u = L0(d, T), t2 = L0(d, k.bouffee) + 0.06, leve = k01(u, t2, t2 + 0.26);
-    if (T < k.bouffee + 0.03) { const p: V3 = lv < 1 ? [PIED_MUR[0] + 0.25 * lv, 0, PIED_MUR[2]] : q.p, deb0 = plante(p, EST, EN, { ...b0, torse: 0.5 * Math.sin(PI * lv), y: -0.55 * (1 - lv) }, 0.24); let pose = lv < 1 ? mixP(PAR_TERRE, deb0, lv) : q.pose; if (T > q.s && lv >= 1) pose = { ...pose, bg: mb(pose.bg, [-1.45, -0.15, -0.35], k01(T, k.coup2 - 0.35, k.coup2)), bd: mb(pose.bd, [-1.45, -0.15, -0.35], k01(T, k.coup2 - 0.35, k.coup2)) }; return { p, ry: lv < 1 ? EST : q.ry, pose, face: FACE.decide, posture: lv < 0.5 ? "assis" : "debout", etat: { saisit: ["pilier", "sol", "mur"], glisse: lv < 1 } }; }
+    if (T < k.bouffee + 0.03) { const p: V3 = lv < 1 ? [PIED_MUR[0] + 0.25 * lv, 0, PIED_MUR[2]] : q.p, deb0 = plante(p, EST, EN, { ...b0, torse: 0.5 * Math.sin(PI * lv), y: -0.55 * (1 - lv) }, 0.24); let pose = lv < 1 ? mixP(PAR_TERRE, deb0, lv) : q.pose; if (T > q.s && lv >= 1) pose = { ...pose, bg: mb(pose.bg, [-1.45, -0.15, -0.35], k01(T, k.coup2 - 0.35, k.coup2)), bd: mb(pose.bd, [-1.45, -0.15, -0.35], k01(T, k.coup2 - 0.35, k.coup2)) }; const ry = melAngle(lv < 1 ? EST : melAngle(EST, q.ry, k01(T, k.releve + 0.6, k.releve + 0.85)), EST, k01(T, k.bouffee - 0.3, k.bouffee)); if (lv < 1) pose = auSol(p, ry, EN, pose, 0, k01(lv, 0.32, 0.55)); return { p, ry, pose, face: FACE.decide, posture: lv < 0.5 ? "assis" : "debout", etat: { saisit: ["pilier", "sol", "mur"], glisse: T < k.releve + 0.95 } }; }
     const f = drapeau(u, leve), ent = k01(T, k.entendu - 0.5, k.entendu + 0.2); return { p: m3(AU_PILIER, f.p, leve), ry: EST, rx: f.rx * (leve > 0 ? 1 : 0), pose: { ...f.pose, tete: [0.75 * ent, f.pose.tete![1] * (1 - 0.3 * ent), 0] }, face: ent > 0.3 ? FACE.etonne : F("ferme", "inquiet", "force"), etat: { enLair: true, saisit: ["pilier"] } };
   }
   if (s === "COU-4") { const p: V3 = [...AU_PILIER], a = deb(d, s), ry = melAngle(EST, vers(AU_PILIER, [0.3, 0, -0.4]), k01(T, a, a + 0.3)), m = k01(T, a + 0.05, k.perdu); return { p, ry, pose: plante(p, ry, EN, { ...b0, y: -0.42 * (1 - m), torse: 0.35 * (1 - m), tete: nez(p, ry, [0.3, 4.2, -0.4], k01(T, a, a + 0.6)), bg: [-0.5 * (1 - m), 0.2, -0.7], bd: [-0.4 * (1 - m), 0.15, -0.6] }, 0.3), face: T > k.perdu - 0.1 ? FACE.etonne : FACE.cherche }; }
   if (s === "COM-1" || s === "COM-2") { const p: V3 = s === "COM-1" ? [-2.9, 0, 0.4] : [-0.8, 0, 0.3], b = corpsBako(d, T, s)!.p, ry = vers(p, b), saute = fen(T, (s === "COM-1" ? k.bosses : k.cogne) + 0.03, (s === "COM-1" ? k.bosses : k.cogne) + 0.13, (s === "COM-1" ? k.bosses : k.cogne) + 0.2, (s === "COM-1" ? k.bosses : k.cogne) + 0.55); return { p, ry, pose: plante(p, ry, EN, { ...b0, y: -0.12 * saute, tete: nez(p, ry, [b[0], 4.3, b[2]]), bg: [-0.9 * saute, 0.25, -1.3 * saute], bd: [-0.9 * saute, 0.25, -1.3 * saute] }, 0.26), face: saute > 0.3 ? FACE.peur : F("normal", "haut", "ferme"), etat: { glisse: true } }; }
   if (s === "COM-3") { const p: V3 = [-3.9, 0, 1.9], a = deb(d, s), ry = melAngle(1.9, 0.75, k01(T, a + 0.05, a + 0.6)), co = k01(T, k.compris - 0.05, k.compris + 0.2); return { p, ry, pose: plante(p, ry, EN, { ...b0, y: 0, torse: -0.04 * co, tete: nez(p, ry, [0.6, 3.6 + 1.0 * k01(T, k.donne, k.chuteMot), -2.2], 0.9), bg: [-0.3 * co, 0.3, -1.2 * co], bd: [-0.3 * co, 0.3, -1.2 * co] }, 0.24), face: co > 0.4 ? (T > k.chuteMot ? FACE.triste : F("grand", "haut", "ferme")) : FACE.cherche, etat: { glisse: true } }; }
-  if (s === "COM-4") { const p: V3 = [-6.4, 0, 0.6], ry = vers(p, [-3.1, 0, 4.7]), a = deb(d, s), v = k01(T, a + 0.7, a + 1.1); return { p, ry, pose: plante(p, ry, EN, { ...b0, torse: 0.1 * v, tete: nez(p, ry, [-3.1, 3.2, 4.7]), bg: [-1.2 * v, 0.1, -0.4], bd: [-0.3, 0.2, -0.9 * v] }, 0.28), face: FACE.peur }; }
+  if (s === "COM-4") { const p: V3 = [-0.9, 0, 1.4], ry = vers(p, [-3.1, 0, 4.7]), a = deb(d, s), v = k01(T, a + 0.7, a + 1.1); return { p, ry, pose: plante(p, ry, EN, { ...b0, torse: 0.1 * v, tete: nez(p, ry, [-3.1, 4.0, 4.7]), bg: [-1.2 * v, 0.1, -0.4], bd: [-0.3, 0.2, -0.9 * v] }, 0.28), face: FACE.peur }; }
   if (s === "COM-5" || s === "COM-6" || s === "COM-7") {
     const j = jCourse(d), q = suit(j, T, EN, undefined, { amp: 1.2 }); if (T < j.t1) return { p: q.p, ry: q.ry, pose: { ...q.pose, torse: (q.pose.torse ?? 0) + 0.12, tete: [0, -0.05, 0] }, face: FACE.decide };
     const ba = fen(T, k.bord + 0.45, k.bord + 0.8, k.fissure + 0.35, k.vasy - 0.05), cri = k01(T, k.vasy - 0.12, k.vasy + 0.12), fort = k01(T, k.charge, k.charge + 0.3), so = Math.abs(Math.sin((T - k.charge) * 7.5)) * fort, p = q.p, ry = OUEST - 0.1;
     const pose = plante(p, ry, EN, { ...b0, y: -0.1 * ba - 0.06 * so, torse: 0.28 * ba + 0.12 * cri, tete: [0.25 * Math.sin((T - k.bord) * 2.4) * ba, 0.5 * ba - 0.22 * cri, 0], bg: mb([0.1, 0.35, -0.3], [-0.95, 0.5, -1.3 + 0.7 * so], cri), bd: mb([0.1, 0.35, -0.3], fort > 0.5 ? [-0.95, 0.5, -1.3 + 0.7 * so] : [-0.4, 0.6, -0.9], cri) }, 0.3);
-    return { p, ry: T < j.t1 + 0.01 ? q.ry : ry, pose, face: cri > 0.3 ? F("normal", "colere", "ferme") : ba > 0.4 ? FACE.etonne : FACE.decide, ouv: parle(d, T, "bvasy", "bfort") };
+    return { p, ry: melAngle(q.ry, ry, k01(T, j.t1 - 0.02, j.t1 + 0.3)), pose, face: cri > 0.3 ? F("normal", "colere", "ferme") : ba > 0.4 ? FACE.etonne : FACE.decide, ouv: parle(d, T, "bvasy", "bfort") };
   }
   if (s === "CHU-1" || s === "CHU-2" || s === "CHU-3") { // la glissade, à genoux, sur le côté de Bako
-    const a = k.tape - 0.3, b = k.tape + 0.5, u = borne((T - a) / (b - a)), g = 1 - (1 - u) ** 1.35, p = glissade(g), av = glissade(Math.min(1, g + 0.04)), dir = u < 0.96 ? vers(p, av) : -1.1, gl = fen(T, a - 0.02, a + 0.12, b + 0.05, b + 0.4), leve = k01(T, b + 0.1, b + 0.5), vise0 = vers([REFUGE[0], 0, REFUGE[2]], RADEAU), ry = melAngle(melAngle(OUEST - 0.1, dir, k01(T, a, a + 0.12)), vise0, leve);
-    const gliss: Pose = { y: 0.3 - 0.95, torse: -0.42, tete: [0, 0.3, 0], bg: [0.5, 0.75, -0.2], bd: [-0.7, 0.6, -0.3], jg: [-1.5, 0.12, 0.12], jd: [-1.0, 0.1, 1.7], pg: -0.2, pd: 0.1 }, st = plante(p, ry, EN, { ...b0, y: -0.12 * leve + 0.06 * k01(T, k.yeux, k.yeux + 0.5), torse: 0.16, tete: nez(p, ry, [RADEAU[0], 4 + haut(RADEAU[0], 0, d, Math.min(T, lache(d))), 0], 0.9), bg: [-0.4, 0.4, -0.8], bd: [-0.4, 0.4, -0.8] }, 0.3);
-    const p2: V3 = s === "CHU-3" ? [...REFUGE] : p; return { p: p2, ry, pose: s === "CHU-3" ? st : mixP(st, gliss, gl), face: gl > 0.5 ? F("plisse", "inquiet", "force") : T > k.ouvre ? FACE.peur : FACE.inquiet, posture: gl > 0.5 ? "assis" : "debout", etat: { glisse: true, saisit: ["sol"], recule: true } };
+    const a = k.tape - 0.3, b = k.tape + 0.5, u = borne((T - a) / (b - a)), g = 1 - (1 - u) ** 1.35, p = glissade(g), av = glissade(Math.min(1, Math.min(g, 0.86) + 0.14)), dir = vers(glissade(Math.min(g, 0.86)), av), gl = fen(T, a - 0.02, a + 0.12, b + 0.05, b + 0.4), leve = k01(T, b + 0.1, b + 0.5), vise0 = vers([REFUGE[0], 0, REFUGE[2]], RADEAU), ry = melAngle(melAngle(OUEST - 0.1, dir, k01(T, a, a + 0.12)), vise0, leve);
+    const gliss: Pose = { y: 0.3 - 0.95, torse: -0.42, tete: [0, 0.3, 0], bg: [0.5, 0.75, -0.2], bd: [-0.7, 0.6, -0.3], jg: [-1.5, 0.12, 0.12], jd: [-1.82, 0.1, 0.78], pg: -0.3, pd: 0 }, st = plante(p, ry, EN, { ...b0, y: -0.12 * leve + 0.06 * k01(T, k.yeux, k.yeux + 0.5), torse: 0.16, tete: nez(p, ry, [RADEAU[0], 4 + haut(RADEAU[0], 0, d, Math.min(T, lache(d))), 0], 0.9), bg: [-0.4, 0.4, -0.8], bd: [-0.4, 0.4, -0.8] }, 0.3);
+    const p2: V3 = s === "CHU-3" ? [...REFUGE] : p; return { p: p2, ry, pose: s === "CHU-3" ? st : auSol(p2, ry, EN, mixP(st, gliss, gl), 0, 1 - k01(gl, 0.45, 0.7)), face: gl > 0.5 ? F("plisse", "inquiet", "force") : T > k.ouvre ? FACE.peur : FACE.inquiet, posture: gl > 0.5 ? "assis" : "debout", etat: { glisse: true, saisit: ["sol"], recule: true } };
   }
   if (s === "CHU-4" || s === "CHU-5" || s === "CHU-6" || s === "CHU-7") {
-    const m = prise(d, T), plonge = k01(T, k.attrape - 0.3, k.attrape - 0.02), pas = k01(T, k.laisser - 0.35, k.laisser + 0.15), tire = T > k.attrape ? 1 - Math.exp(-(T - k.attrape) / 0.35) : 0, up = k01(T, k.appris - 0.2, k.finAppris + 0.8);
-    const x0 = mel(-1.3, -0.75, pas), z0 = mel(0.55, -0.35, pas), rip = T > k.attrape ? 0.42 * (1 - Math.exp(-(T - k.attrape) / 0.55)) + 0.03 * Math.sin(T * 8) * Math.exp(-(T - k.attrape) / 1.2) : 0, p: V3 = [mel(x0, 0.08, plonge) + rip - 0.5 * up, 0, mel(z0, -0.6, plonge)], ry = melAngle(vers([x0, 0, z0], [2.4, 0, 0.3]), EST, plonge);
+    const m = prise(d, T), plonge = k01(T, k.attrape - 0.3, k.attrape - 0.02), pas = k01(T, k.laisser - 0.35, k.laisser + 0.15), tire = T > k.attrape ? 1 - Math.exp(-(T - k.attrape) / 0.3) : 0, up = k01(T, k.appris - 0.2, k.finAppris + 0.8);
+    const x0 = mel(-1.3, -0.75, pas), z0 = mel(0.55, -0.35, pas), p: V3 = [mel(x0, m[0] - mel(0.8, 0.66, tire) + 0.03 * Math.sin(T * 8) * tire * (1 - up), plonge), 0, mel(z0, -0.6, plonge)], ry = melAngle(vers([x0, 0, z0], [2.4, 0, 0.3]), EST, plonge);
     const doute = fen(T, deb(d, "CHU-4") + 0.1, deb(d, "CHU-4") + 0.5, k.laisser + 0.2, k.laisser + 0.5);
-    let pose: Pose = { ...b0, y: mel(-0.04, mel(-0.36, -0.3, tire), plonge) + 0.1 * up, torse: mel(0.16, mel(0.95, 0.22 - 0.2 * up, tire), plonge), tete: [0, mel(0.34, mel(0.1, 0.3, tire), plonge), 0], bg: [-0.3 * doute - 0.1, 0.3, -1.0 * doute - 0.1], bd: [-0.1, 0.25, -0.4] };
+    let pose: Pose = { ...b0, y: mel(-0.04, mel(-0.36, -0.3, tire), plonge) + 0.1 * up, torse: mel(0.16, mel(0.95, 0.02 - 0.06 * up, tire), plonge), tete: [0, mel(0.34, mel(0.1, 0.3, tire), plonge), 0], bg: [-0.3 * doute - 0.1, 0.3, -1.0 * doute - 0.1], bd: [-0.1, 0.25, -0.4] };
     pose = plante(p, ry, EN, pose, 0.32); // les talons calés, qui glissent quand même
-    if (plonge > 0) pose = saisir(p, ry, EN, pose, { g: [m[0] - 0.1, m[1] + 0.05, m[2] + 0.17], d: [m[0] - 0.13, m[1] + 0.02, m[2] - 0.15] }, plonge);
+    if (plonge > 0) pose = saisir(p, ry, EN, pose, { g: [m[0] - 0.12, m[1] + 0.05, m[2] - 0.16], d: [m[0] - 0.14, m[1] + 0.03, m[2] + 0.15] }, plonge);
     const f = s === "CHU-4" ? (T > k.laisser - 0.1 ? F("bas", "inquiet", "pince") : F("bas", "triste", "ferme")) : s === "CHU-5" ? (T < k.attrape ? FACE.etonne : FACE.force) : s === "CHU-7" ? (T > k.quelquun - 0.1 ? F("normal", "doux", "doux") : F("normal", "inquiet", "ferme")) : FACE.force;
     return { p, ry, pose, face: f, ouv: parle(d, T, "bjsaispas", "bappris"), etat: { glisse: true, touche: ["bako"], saisit: ["sol"], recule: true } };
   }

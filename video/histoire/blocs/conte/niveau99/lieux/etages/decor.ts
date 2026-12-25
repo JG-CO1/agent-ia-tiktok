@@ -23,7 +23,7 @@ export const ESC = { x0: 2.7, p: 0.56, h: 0.29, n: 14, z: -4.45, l: 1.8 } as con
 export const yEsc = (x: number, z: number): number => { if (z > ESC.z + ESC.l / 2 + 0.05) return 0; const i = Math.floor((x - ESC.x0) / ESC.p); return i < 0 ? 0 : ESC.h * Math.min(ESC.n, i + 1); };
 /** La vis : rayon de marche, angle et hauteur d'une marche. Angle 0 = au fond ; il monte vers la droite. */
 export const VIS = { r: 4.1, r0: 3.2, r1: 5.0, rm: 5.35, da: 0.13, h: 0.27, a0: -2.34, n: 37 } as const;
-export const surVis = (a: number, rayon = VIS.r): [number, number] => [rayon * Math.sin(a), -rayon * Math.cos(a)];
+export const surVis = (a: number, rayon: number = VIS.r): [number, number] => [rayon * Math.sin(a), -rayon * Math.cos(a)];
 export const yVis = (x: number, z: number): number => VIS.h * Math.max(0, Math.min(VIS.n, Math.floor((Math.atan2(x, -z) - VIS.a0) / VIS.da) + 1));
 
 type B = Parameters<typeof bx>[4];
@@ -111,7 +111,7 @@ function palier(): ListeO {
 
 function escalier(): ListeO {
   const L = liste(), b = boite(L);
-  for (let i = 0; i < VIS.n; i++) { const a = VIS.a0 + VIS.da * (i + 0.5), [x, z] = surVis(a), y = VIS.h * (i + 1); b([x, y - 0.2, z], [0.62, 0.4, VIS.r1 - VIS.r0], i % 2 ? DALLE : nuance(DALLE, 0.94), "pierre", "marche", [0, -a, 0]); b([x, y - 0.55, z], [0.5, 0.36, (VIS.r1 - VIS.r0) * 0.94], SOMBRE, "pierre", false, [0, -a, 0]); }
+  for (let i = 0; i < VIS.n; i++) { const a = VIS.a0 + VIS.da * (i + 0.5), [x, z] = surVis(a), y = VIS.h * (i + 1); b([x, y - 0.2, z], [0.545, 0.4, VIS.r1 - VIS.r0], i % 2 ? DALLE : nuance(DALLE, 0.94), "pierre", "marche", [0, -a, 0]); b([x, y - 0.55, z], [0.66, 0.36, (VIS.r1 - VIS.r0) * 0.98], SOMBRE, "pierre", false, [0, -a, 0]); }
   // le mur rond, par hauts panneaux ; une fenêtre étroite sur trois
   for (let i = -9; i <= 9; i++) {
     const a = i * 0.265, x = VIS.rm * Math.sin(a) * 1.04, z = -VIS.rm * Math.cos(a) * 1.04, R: V3 = [0, -a, 0], fen = (i + 30) % 3 === 0;

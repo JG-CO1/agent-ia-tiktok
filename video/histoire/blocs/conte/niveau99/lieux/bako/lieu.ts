@@ -2,7 +2,7 @@
  * Lieu « bako » : le premier étage de la tour (chapitre 2 du film, Short n°2). PUR.
  * Table des plans : `coupe.ts` ; décor : `decor.ts` ; sol qui s'ouvre : `sol.ts` ; qui joue : `jeu.ts` ; ce qui bouge : `objets.ts` ; textures : `toile.ts` ; caméras : `plans.ts` ; bruitages : `sons.ts`.
  */
-import { liste, sp, type ListeO } from "../../../atelier/dessin";
+import { bx, liste, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage } from "../../../atelier/Scene";
 import { alea, borne, k01, type V3 } from "../../../fleurs/poses";
 import { HEURE, chiffre, lueur, nuagesBas, type Donnees, type LieuAtelier } from "../../commun";
@@ -34,10 +34,12 @@ export const LIEU: LieuAtelier = {
     const L = liste(), j = jeu(d, T), k = K(d);
     if (ou === "pied") { anneau(L, T); chiffre(L, j.nino, 9, T, cam); lueur(L, [PIED[0], PIED[1] + 109, PIED[2] + 6], cam.pos, 11, 0.7, "#FFF3E4"); return L; }
     nuagesBas(L, T, { y: -11, trou: 11, rayon: 150, n: 120, centre: [4, 0, 1], c: (H.seg(d, T) as string).startsWith("PEU") ? "#F6E6E8" : "#F2F7FF" });
+    bx(L, [0, -70, 0], [1400, 1, 1400], (H.seg(d, T) as string).startsWith("PEU") ? "#D9C4DE" : "#A9CBF0", "lum", undefined, null, 0.95, false); // très loin dessous, le bleu entre les nuages
     vie(L, d, T, cam, null);
-    chiffre(L, j.nino, 9, T, cam);
-    if (j.bako) { const s = H.seg(d, T) as Seg, a = s === "TOU-2" ? k01(T, k.vingt - 0.12, k.vingt + 0.12) : 1; const c = T - k.bosses, valse = s !== "COM-1" ? 0 : c <= 0 ? -0.85 * k01(c, -0.6, -0.3) : (2.0 * (1 - Math.exp(-c / 0.07)) - 0.85) * (1 - 0.85 * k01(c, 0.55, 1.0)); // la lanterne bouscule aussi le chiffre
-      chiffre(L, j.bako, 20, T, cam, { k: borne(a), dy: 0.16, dx: pend(s) ? 0.75 : -valse, taille: s === "CHU-7" ? 0.72 : undefined }); }
+    const loin = H.seg(d, T) === "PEU-7" ? 1 + 0.75 * k01(T, k.frere2 + 0.2, k.fin + 0.6) : 1; // la caméra s'éloigne : les deux chiffres restent lisibles
+    chiffre(L, j.nino, 9, T, cam, { taille: loin > 1 ? 0.616 * loin : undefined });
+    if (j.bako) { const s = H.seg(d, T) as Seg, a = s === "TOU-2" ? k01(T, k.vingt - 0.12, k.vingt + 0.12) : 1; const c = T - k.bosses + 0.07, valse = s !== "COM-1" ? 0 : c <= 0 ? -0.85 * k01(c, -0.6, -0.3) : (2.0 * (1 - Math.exp(-c / 0.07)) - 0.85) * (1 - 0.85 * k01(c, 0.55, 1.0)); // la lanterne bouscule aussi le chiffre
+      chiffre(L, j.bako, 20, T, cam, { k: borne(a), dy: 0.16, dx: pend(s) ? 0.75 : -valse, taille: s === "CHU-7" ? 0.72 : loin > 1 ? 0.916 * loin : undefined }); }
     return L;
   },
   lumiere: (d, T) => lumiere(d, T),

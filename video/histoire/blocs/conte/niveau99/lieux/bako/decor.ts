@@ -76,7 +76,7 @@ function halle(): ListeO {
   // plafond crevé : des poutres qui dépassent, une chaîne et la lanterne sont dans ce qui bouge
   bx(L, [-8.2, H_SALLE + 0.45, -0.6], [6.6, 0.9, 13], SOMBRE, "pierre", undefined, null, undefined, "plafond"); for (const [z, l] of [[-5.2, 6.2], [-2.4, 11.2], [0.9, 5.4], [3.4, 4.6]]) bx(L, [-11 + l / 2 + 1.4, H_SALLE - 0.28, z], [l + 2.6, 0.5, 0.46], "#7E6A5A", "bois", undefined, null, undefined, "poutre");
   // les deux panneaux d'histoire
-  affiche(L, [-7.45, 4.55, Z_MUR + 0.09], 0, [4.7, 4.7 * RATIO_ETAGE], texEtage(), 0.025); bx(L, [-7.45, 4.55, Z_MUR + 0.04], [4.9, 4.9 * RATIO_ETAGE, 0.07], "#8A6A4C", "bois", [0, 0, 0.025], null, undefined, false);
+  affiche(L, [-7.85, 4.6, Z_MUR + 0.09], 0, [4.2, 4.2 * RATIO_ETAGE], texEtage(), 0.025); bx(L, [-7.85, 4.6, Z_MUR + 0.04], [4.4, 4.4 * RATIO_ETAGE, 0.07], "#8A6A4C", "bois", [0, 0, 0.025], null, undefined, false);
   affiche(L, [1.42, 2.95, Z_MUR + 0.09], 0, [2.1, 2.1 * RATIO_ARDOISE], texArdoise(), -0.05);
   pq(L, [X_MUR + 0.03, 3.1, -1.6], [4.6, 2.3], texBatons(), { r: [0, PI / 2, 0], alpha: true, rug: 0.95 });
   // la vie du gardien : une corde à linge et ses maillots, un tabouret trop petit et son bol, la boîte de pansements, un nid, des herbes

@@ -57,7 +57,7 @@ REP = [
  ("geants", (1, "au-dessus de"), None), ("tonniveau", (1, "C'est ton niveau."), None), ("saitplus", (1, "Mais il sait"), (2, "mais il sait")), ("aimait", (1, "aimait le pain."), (2, "aimait le pain.")), ("matins", (1, "Tous les matins,"), None), ("nom", (1, "s'appelle."), None),
  ("retiens", (1, "Alors retiens bien"), None), ("parceque", (1, "Parce qu'à la"), None), ("rien0", (1, "jamais rien donné."), None), ("arrivepas", (1, "J'y arrive pas."), (3, "J'arrive pas à")), ("frere", (1, "Mon frère, lui,"), None), ("paspareil", (1, "Mais c'était pas"), None),
  ("demande", (1, "J'ai demandé"), None), ("gardiens", (1, "Y'a trois gardiens."), None), ("oubliepetit", (1, "Oublie, petit."), None), ("marrant", (1, "C'est marrant,"), None), ("ici", (1, "Ici, c'est"), None),
- ("unparun", (4, "Un par un."), None), ("voisinefin", (4, "Ma voisine, ce"), None), ("appelle4", (4, "appelé son fils"), None), ("prenom4", (4, "prénom."), None), ("tends4", (4, "j'tends mon poing"), None), ("ettoi", (4, "Et toi, tu"), None), ("repondre", (4, "répondre."), None),
+ ("unparun", (4, "Un par un."), None), ("voisinefin", (4, "Ma voisine, ce"), None), ("appelle4", (4, "appelé son fils"), None), ("prenom4", (4, "prénom.", 3), None), ("tends4", (4, "j'tends mon poing"), None), ("ettoi", (4, "Et toi, tu"), None), ("repondre", (4, "répondre."), None),
  # bako :
  ("btouche", (2, "touche"), None), ("bpanneau", (2, "Premier"), None), ("bbako", (2, "Bako,"), None), ("bvingt", (2, "20."), None), ("bjamais", (2, "Il"), None), ("bneuf", (2, "9"), None),
  ("benvoient", (2, "Ils"), None), ("bfinenvoient", (2, "? Il"), None), ("bcoup1", (2, "tapé."), None), ("bvole", (2, "volé"), None), ("bmur", (2, "mur."), None), ("breleve", (2, "J'me"), None),

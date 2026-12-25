@@ -62,7 +62,7 @@ export function texVerre(fond: [string, string, string]): CanvasTexture {
 }
 /** Anneau doux (onde dans l'air ou dans la poussière), fond transparent. */
 export function texAnneau(): CanvasTexture {
-  return texture("n99-anneau", 512, 512, (c) => { const g = c.createRadialGradient(256, 256, 130, 256, 256, 254); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.62, "rgba(255,250,244,0.18)"); g.addColorStop(0.84, "rgba(255,246,236,0.9)"); g.addColorStop(1, "rgba(255,240,226,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 512); });
+  return texture("n99-borne-anneau", 512, 512, (c) => { const g = c.createRadialGradient(256, 256, 130, 256, 256, 254); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.62, "rgba(206,228,255,0.18)"); g.addColorStop(0.84, "rgba(214,234,255,0.9)"); g.addColorStop(1, "rgba(190,220,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 512); });
 }
 /** Lame de lumière (contre-jour à travers la fissure) : pleine au milieu, fondue aux bords et en bas. */
 export function texLame(): CanvasTexture {

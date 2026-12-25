@@ -7,7 +7,7 @@ import { dit, f, horloge, ici, r, video, type Donnees, type Repere } from "../..
 /** [morceau, repère ou passage] : un morceau = un état du jeu (jeu.ts), et un plan du film. */
 export const COUPE = [
   ["QUA-1", "quarante"], ["QUA-2", "efrappe"], ["QUA-3", "elui"], ["QUA-4", "ealors"], ["QUA-5", "earrete"], ["QUA-6", "etesqui"], ["QUA-7", "eattend"],
-  ["SOI-1", "soixante"], ["SOI-2", "epar"], ["SOI-3", "etrois"], ["SOI-4", "eautour"], ["SOI-5", "esonne"], ["SOI-6", "esonne2"], ["SOI-7", "ejamais0"], ["SOI-8", "equelquun"], ["SOI-9", "ealors2"], ["SOI-10", "emaman"], ["SOI-11", "eelle"], ["SOI-12", "etete"],
+  ["SOI-1", "soixante"], ["SOI-2", "epar"], ["SOI-3", "etrois"], ["SOI-4", "eautour"], ["SOI-5", "esonne"], ["SOI-7", "ejamais0"], ["SOI-8", "equelquun"], ["SOI-9", "ealors2"], ["SOI-10", "emaman"], ["SOI-11", "eelle"], ["SOI-12", "etete"],
   ["QUI-1", "qui"], ["QUI-2", "eettoi"], ["QUI-3", "esilence"],
   ["GRA-1", "grand"], ["GRA-2", "ymoi"], ["GRA-3", "egrand"],
   ["fin", "porte"],

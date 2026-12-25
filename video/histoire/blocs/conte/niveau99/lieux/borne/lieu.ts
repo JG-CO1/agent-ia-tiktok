@@ -3,13 +3,14 @@
  * Instants : `coupe.ts` ; décor : `decor.ts` ; qui joue : `jeu.ts` ; objets et effets : `objets.ts` ; textures : `toile.ts` ; caméras : `plans.ts` ; bruitages : `sons.ts`.
  */
 import { feuilles, impacts, pluie, poussiere } from "../../../atelier/decors";
-import { liste, sp, type ListeO } from "../../../atelier/dessin";
+import { liste, pq, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
-import { PI, alea, borne, k01, mel, tr, type V3 } from "../../../fleurs/poses";
-import { HEURE, bille, billes, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
+import { PI, alea, borne, k01, lisse, mel, tr, type V3 } from "../../../fleurs/poses";
+import { HEURE, bille, billes, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type ActeurM, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
 import { K, ouDe, pas, type Ou } from "./coupe";
-import { CADRAN, EMPREINTE, FEUX, Z_FAC, feuBorne, mur, place, sousLaPluie } from "./decor";
+import { CADRAN, EMPREINTE, FEUX, TABLEAU, Z_FAC, feuBorne, mur, place, sousLaPluie } from "./decor";
 import { H_DAME, P_MUR, banc, billeDonnee, billeNino, billesTour, dons, jeu, niveaux, placeChien, qui, trajetBille, type Souvenir } from "./jeu";
+import { texAnneau } from "./toile";
 import { centBilles, vision, visionCuisine, visionMaman, visionVelo } from "./visions";
 import { bancBorne, cadran, chien, cire, collier, echardes, laisse, lumiereFissure, morceaux, ondePaves, poussieres, verre } from "./objets";
 
@@ -75,14 +76,15 @@ function dessineBille(L: ListeO, b: Souvenir | null, T: number, cam: Cam3, s: nu
   eclat(L, [EMPREINTE[0], EMPREINTE[1], EMPREINTE[2] + 0.2], T, s, { cam, force: 0.7, n: 14 });
 }
 /** La Borne vit : main creusée, rainure, cadran. `c` = main posée, `s` = sortie, `p` = « Plus un ». */
-function vieBorne(L: ListeO, T: number, cam: Cam3, c: number, s: number, p: number, repos = "+1"): void {
+function vieBorne(L: ListeO, T: number, cam: Cam3, c: number, s: number, p: number, nets: ActeurM[] = []): void {
+  const lit = libre(cam, nets);
   const m = Math.max(0.12 + 0.05 * Math.sin(T * 1.6), k01(T, c - 0.02, c + 0.25) * (1 - 0.8 * k01(T, s + 0.4, s + 1.2))), v = k01(T, c + 0.1, c + 0.45) * (1 - k01(T, p + 0.9, p + 1.6)), q = k01(T, p - 0.06, p + 0.08) * (1 - 0.75 * k01(T, p + 0.8, p + 1.8));
-  feuBorne(L, { main: m, monte: v, cadran: Math.max(0.12, 0.3 * v, q) }); cadran(L, repos, Math.max(0.16, q)); if (q > 0.1) lueur(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], cam.pos, 1.5, 0.75 * q); eclat(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.12], T, p, { cam, force: 0.9, n: 18 });
+  feuBorne(L, { main: m, monte: v, cadran: Math.max(0.12, 0.3 * v, q) }); cadran(L, "+1", Math.max(0.16, q) * lit); if (q > 0.1) lueur(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], cam.pos, 1.5, 0.75 * q); eclat(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.12], T, p, { cam, force: 0.9, n: 18 });
 }
 export const FOND_VERRE: [string, string, string] = ["#8FA4DC", "#C9B4D8", "#8E93B4"];
 /** Le rond clair de la bille : [diamètre, x, y] à l'écran. Il s'ouvre quand on entre, puis la bille s'éloigne avec tout ce qu'elle contient. */
 export function rond(d: Donnees, T: number): [number, number, number] {
-  const q = K(d).pluie, F = film(d), g = F ? 2.35 : 1.62, ent = k01(T, q.a - 0.1, q.a + 0.45), part = borne((T - q.loin) / (q.fin - q.loin + (F ? 0.35 : 0.5))), w = part * part;
+  const q = K(d).pluie, F = film(d), g = F ? 2.95 : 1.62, ent = k01(T, q.a - 0.1, q.a + 0.45), part = borne((T - q.loin) / (q.fin - q.loin + (F ? 0.35 : 0.5))), w = part * part;
   return [mel(0.5, g, ent) * mel(1, 0.3, w), 0.5 + (F ? 0.0 : -0.12) * w, 0.47 - 0.14 * w];
 }
 function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
@@ -94,35 +96,35 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
     const e = qui(A, "elio"); if (e) cire(L, e.sq as Parameters<typeof cire>[1], T, k01(T, q.pluie.eff0, q.pluie.eff1), 1 - k01(T, q.pluie.arrive - 0.15, q.pluie.arrive + 0.2));
     if (e) for (let i = 0; i < 10; i++) { const u = (T * 1.8 + alea(i)) % 1, h = corps(e, "tete"); sp(L, [h[0] + (alea(i * 3) - 0.5) * 0.9, h[1] - 0.2 - 1.6 * u * u, h[2] + 0.42 * (alea(i * 5) - 0.2)], [0.035, 0.07, 0.035], "#D6E8FA", "lisse"); }
     if (T > q.pluie.poing - 0.02) { eclat(L, [0.06, 1.16, -0.86], T, q.pluie.poing, { cam, force: 0.45, n: 10 }); onde(L, [0.06, 1.16, -0.8], 0, T, q.pluie.poing, { r: 0.8, duree: 0.4, n: 1 }); }
-    for (const n of niveaux(d, T, A)) chiffre(L, n.a, n.v, T, cam, { id: n.id });
+    for (const n of niveaux(d, T, A)) chiffre(L, n.a, n.v, T, cam, { id: n.id, k: net(n.id, n.a, cam, film(d), A) });
     const [dm, x, y] = rond(d, T); verre(L, cam, dm, x, y, FOND_VERRE);
     return L;
   }
   if (o === "nuit") { fin(L, d, T, cam); return L; }
   monde(L, d, T, cam, o !== "jour");
-  for (const n of niveaux(d, T, A)) chiffre(L, n.a, n.v, T, cam, { id: n.id, roule: n.roule, k: n.k });
+  for (const n of niveaux(d, T, A)) chiffre(L, n.a, n.v, T, cam, { id: n.id, roule: n.roule, k: (n.k ?? 1) * (p === "neuf" && n.id[0] === "h" ? 1 - k01(T, q.neuf.velo - 0.1, q.neuf.velo + 0.1) * (1 - k01(T, q.neuf.chaque, q.neuf.chaque + 0.2)) : 1) * net(n.id, n.a, cam, film(d), A) });
   if (p === "regle") {
     const g = q.regle, b = trajetBille(T, { s: g.sortie, h: H_DAME, e: g.plus - 0.42, dedans: "chien" }), ch = placeChien(d, T), M = tr(null, ch.p, [0, ch.ry, 0]), D = qui(A, "dame")!;
     const tete: [number, number] = T > g.plus + 0.6 ? [-1.0, -0.5] : T > g.sortie ? [-0.95, -0.6] : [-0.6 + 0.3 * Math.sin(T * 1.2), -0.2];
     chien(L, M, T, tete, T > g.plus ? 1 : 0.4, ch.assis, ch.ph); laisse(L, corps(D, "mainG"), collier(M));
-    vieBorne(L, T, cam, g.contact, g.sortie, g.plus); dessineBille(L, b, T, cam, g.sortie); echardes(L, T, g.plus + 0.58);
-  } else if (p === "premier" || p === "non") { vieBorne(L, T, cam, q.premier.contact, q.premier.sortie, q.non.plus); dessineBille(L, billeNino(d, T), T, cam, q.premier.sortie); if (p === "non") eclat(L, corps(A[0], "tete"), T, q.non.un, { cam, force: 1.0, n: 14 }); }
+    vieBorne(L, T, cam, g.contact, g.sortie, g.plus, A); dessineBille(L, b, T, cam, g.sortie); echardes(L, T, g.plus + 0.58);
+  } else if (p === "premier" || p === "non") { vieBorne(L, T, cam, q.premier.contact, q.premier.sortie, q.non.plus, A); dessineBille(L, billeNino(d, T), T, cam, q.premier.sortie); if (p === "non") eclat(L, corps(A[0], "tete"), T, q.non.un, { cam, force: 1.0, n: 14 }); }
   else if (p === "mur") {
-    const g = q.mur, [f, ov] = etatMur(d, T); vieBorne(L, T, cam, Infinity, Infinity, Infinity); ondePaves(L, P_MUR, T, g.onde, 0.42); onde(L, P_MUR, 0, T, g.onde, { r: 7, sol: true, duree: 0.7 });
+    const g = q.mur, [f, ov] = etatMur(d, T); vieBorne(L, T, cam, Infinity, Infinity, Infinity, A); ondePaves(L, P_MUR, T, g.onde, 0.42); onde(L, P_MUR, 0, T, g.onde, { r: 7, sol: true, duree: 0.7 });
     lumiereFissure(L, T, f, ov, cam.pos); morceaux(L, T, g.craque); poussieres(L, P_MUR, T, g, cam.pos);
     if (T > g.serre && T < g.craque) { const m = corps(A[0], "mainD"); lueur(L, m, cam.pos, 0.55, 0.5 * k01(T, g.serre + 0.2, g.onde)); }
   }
   if (p === "cent") {
-    const g = q.cent, moi = qui(A, "moi"); vieBorne(L, T, cam, Infinity, Infinity, Infinity);
+    const g = q.cent, moi = qui(A, "moi"); vieBorne(L, T, cam, Infinity, Infinity, Infinity, A);
     if (moi) centBilles(L, moi.sq as Parameters<typeof centBilles>[1], T, cam, { k: k01(T, g.a + 0.25, g.a + 0.6) * (1 - k01(T, g.si - 0.45, g.si - 0.15)), r: 9 * borne((T - g.a - 0.45) / (g.cent + 0.25 - g.a - 0.45)), or: k01(T, g.dore - 0.75, g.dore + 0.05), tient: borne((T - g.lui) / 1.3) });
     const b = billeDonnee(d, T, A); if (b) { bille(L, b, { T, cam, dedans: "chien", taille: 0.4 * k01(T, g.si, g.si + 0.3) }); lueur(L, b, cam.pos, 0.8, 0.35); }
     const R = qui(A, "receveur"); if (R) eclat(L, corps(R, "torse"), T, g.descend - 0.02, { cam, force: 0.8, n: 14 });
   } else if (p === "neuf" || p === "encore") {
-    const D = dons(d)[p], n = q.neuf; let c = Infinity; for (const x of D) if (x.plus !== undefined && T > x.plus - 0.3) c = x.plus; vieBorne(L, T, cam, c - 0.4, c - 0.3, c);
+    const D = dons(d)[p], n = q.neuf; let c = Infinity; for (const x of D) if (x.plus !== undefined && T > x.plus - 0.3) c = x.plus; vieBorne(L, T, cam, c - 0.4, c - 0.3, c, A);
     for (const b of billesTour(d, T)) dessineBille(L, b, T, cam, T - b.age);
     if (p === "neuf") {
       const V = VISIONS(d), i = V.findIndex(([a, b]) => T > a - 0.12 && T < b + 0.12);
-      if (i >= 0) { const [a, b, th, f] = V[i], k = k01(T, a - 0.1, a + 0.3) * (1 - k01(T, b - 0.3, b + 0.02)), P: V3 = [C_TOUR[0] + 4.3 * Math.sin(th - 0.4), 0, C_TOUR[2] + 4.3 * Math.cos(th - 0.4)]; vision(L, P, th - 0.12, k, T, cam, f(T, cam.pos)); }
+      if (i >= 0) { const [a, b, th, f] = V[i], k = k01(T, a - 0.1, a + 0.3) * (1 - k01(T, b - 0.3, b + 0.02)), P: V3 = [C_TOUR[0] + 4.3 * Math.sin(th - (i === 2 ? 0.56 : 0.4)), 0, C_TOUR[2] + 4.3 * Math.cos(th - (i === 2 ? 0.56 : 0.4))]; vision(L, P, th - 0.12, k, T, cam, f(T, cam.pos)); }
       // ce qu'il a déjà donné flotte au-dessus de la place, puis monte rejoindre le ciel
       const m = k01(T, n.commence - 0.3, n.fin + 0.3), G: Array<{ p: V3; t: number; k: number }> = []; for (let k = 0; k < 9; k++) { const t0 = n.jours + 0.15 * k; if (T < t0) continue; const a = k * 0.7 + T * 0.35, ap = k01(T, t0, t0 + 0.5); G.push({ p: [C_TOUR[0] + (2.4 + 0.5 * Math.sin(k * 2)) * Math.sin(a), 4.9 + 0.35 * Math.sin(T * 1.1 + k) + 0.16 * k + (4 + k) * m, C_TOUR[2] - 1.2 + 2.4 * Math.cos(a)], t: 0.3 * ap, k: 0.9 * ap }); } billes(L, G, T, cam);
     }
@@ -141,14 +143,38 @@ const VISIONS = (d: Donnees): Array<[number, number, number, (T: number, c: V3) 
 // ------------------------------------------------------------------ La fin : la place vide, la Borne s'allume toute seule
 /** Ce que le cadran cherche, puis ce qu'il trouve. */
 export function cherche(d: Donnees, T: number): string { const n = K(d).nuit, t1 = n.pas + 1.05; if (T < n.affiche - 0.1) return "+1"; if (T >= t1) return "100"; const S = ["12", "41", "61", "7", "85", "98", "99", "97", "99", "98", "99"], u = borne((T - n.affiche + 0.1) / (t1 - n.affiche + 0.1)); return S[Math.min(S.length - 1, Math.floor((1 - (1 - u) ** 1.5) * S.length))]; }
+/** Trois cercles de lumière bleue qui partent du pied de la Borne, sur les pavés. */
+function anneaux(L: ListeO, T: number, t0: number, r: number, D: number): void { for (let i = 0; i < 3; i++) { const u = (T - t0 - 0.09 * i) / D; if (!(u > 0) || u >= 1) continue; const e = 2 * r * (0.14 + 0.86 * (1 - (1 - u) ** 2.4)) * (1 - 0.16 * i); pq(L, [0, 0.05 + 0.02 * i, 0], [e, e], texAnneau(), { r: [-PI / 2, 0, 0], alpha: true, additif: true, brut: 0.9, opac: Math.round(8 * (1 - u) * (1 - 0.25 * i)) / 10 }); } }
 function fin(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
   const n = K(d).nuit, on = k01(T, n.allume - 0.05, n.allume + 0.35), t1 = n.pas + 1.05, trouve = k01(T, t1 - 0.02, t1 + 0.12), P = k01(T, n.allume + 0.5, t1 + 0.2);
   tourLoin(L, TOUR, { a20: 0, a40: 0, a60: 0, haut: 0, ech: 0.62, ry: -0.18, cam: cam.pos, T });
   cielOublies(L, T, { centre: [0, 4, -22], rayon: 78, k: 1, n: 300, penche: 1.6 * P > 1 ? 1 : 1.6 * P, vers: [0, 4, 0], t: 1.25 });
-  feuBorne(L, { main: Math.max(0.1, on), monte: on * k01(T, n.allume + 0.1, n.allume + 0.5), cadran: Math.max(0.05, 0.55 * on, trouve) }); cadran(L, T < n.allume ? "" : cherche(d, T), Math.max(0.12, on)); lueur(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], cam.pos, 1.7, Math.max(0.55 * on, 0.8 * trouve)); eclat(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], T, t1, { cam, force: 1.4, n: 26, duree: 1.4 }); onde(L, [0, 0.16, 0], 0, T, n.allume, { r: 7, sol: true, duree: 1.1 }); onde(L, [0, 0.16, 0], 0, T, t1, { r: 11, sol: true, duree: 1.4 });
+  feuBorne(L, { main: Math.max(0.1, on), monte: on * k01(T, n.allume + 0.1, n.allume + 0.5), cadran: Math.max(0.05, 0.55 * on, trouve) }); cadran(L, T < n.allume ? "" : cherche(d, T), Math.max(0.12, on)); lueur(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], cam.pos, 1.7, Math.max(0.55 * on, 0.8 * trouve)); eclat(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], T, t1, { cam, force: 1.4, n: 26, duree: 1.4 }); anneaux(L, T, n.allume, 7, 1.1); anneaux(L, T, t1, 11, 1.4);
   // les lumières du ciel descendent vers elle, une par une, comme une neige qui se trompe de sens
   const G: Array<{ p: V3; t: number; k: number }> = []; for (let i = 0; i < 46; i++) { const u = borne((T - n.allume - 0.5 - 0.09 * i) / 3.2); if (u <= 0 || u >= 1) continue; const a = i * 2.4 + 1.6 * u, r = (9 + 7 * alea(i)) * (1 - u) ** 1.3 + 0.5; G.push({ p: [r * Math.sin(a), mel(15 + 7 * alea(i * 3), 3.0, u ** 1.4), r * Math.cos(a) * 0.8 + 0.3], t: 0.17 * (1 - 0.5 * u), k: 0.9 }); } billes(L, G, T, cam);
   poussiere(L, T, { c: [0, 2.5, 3], s: [12, 5, 9] }, 50, "#CFE2FF", 0.8 + 0.4 * on); feuilles(L, T, { c: [0, 1.4, 3], s: [14, 2.6, 7] }, 9, ["#9FB2D4", "#B7C6E2", "#8A9CC0"], 0.35);
+}
+
+/** Où un point tombe à l'écran : [x, y, distance], demi-hauteur = 1. */
+const ecran = (cam: Cam3) => {
+  const f = Math.tan((cam.fov * PI) / 360), w: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], n = Math.hypot(...w), z: V3 = [w[0] / n, w[1] / n, w[2] / n], q = Math.hypot(z[0], z[2]), x: V3 = [-z[2] / q, 0, z[0] / q], y: V3 = [x[1] * z[2] - x[2] * z[1], x[2] * z[0] - x[0] * z[2], x[0] * z[1] - x[1] * z[0]];
+  return (p: V3): V3 => { const e: V3 = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]], s = (o: V3) => e[0] * o[0] + e[1] * o[1] + e[2] * o[2], D = s(z); return [s(x) / (D * f), s(y) / (D * f), D]; };
+};
+/** Le « +1 » du cadran s'éteint quand un niveau passe tout près de lui à l'écran : côte à côte, on lirait « +10 » ou « +19 ». 1 = il se lit seul. */
+function libre(cam: Cam3, A: ActeurM[]): number {
+  const P = ecran(cam), C = P([CADRAN[0], CADRAN[1], CADRAN[2]]), f = Math.tan((cam.fov * PI) / 360); let k = 1; if (C[2] < 0.5) return 1;
+  for (const a of A) { if (a.id[0] === "h" || a.id[0] === "c") continue; const t = corps(a, "tete"), Q = P([t[0], t[1] + 0.75 * a.ech + 0.35, t[2]]); if (Q[2] < 0.5 || Math.abs(Q[1] - C[1]) > 0.5 / (C[2] * f) + 0.5 / (Q[2] * f)) continue; k = Math.min(k, borne((Math.abs(Q[0] - C[0]) - 0.42 / (C[2] * f) - 0.62 / (Q[2] * f)) / 0.08)); }
+  return lisse(k);
+}
+/** Un passant du fond ne montre son chiffre que s'il se lit EN ENTIER : il s'éteint en approchant du bord du cadre, et derrière la tête de la Borne ou un panneau. */
+const CACHES: Array<[V3, number, number]> = [[[0, 2.8, 0], 1.0, 1.0], [[5.9, 2.4, -3.1], 1.5, 1.0], [[TABLEAU[0], 1.6, TABLEAU[2]], 1.9, 1.1]];
+function net(id: string, a: ActeurM, cam: Cam3, large: boolean, A: ActeurM[]): number {
+  if (id[0] !== "h" && id[0] !== "c") return 1;
+  const proj = ecran(cam), f = Math.tan((cam.fov * PI) / 360);
+  const t = corps(a, "tete"), h = 0.75 * a.ech, P = proj([t[0], t[1] + h + 0.35, t[2]]); if (P[2] < 0.5) return 0; const demi = 0.62 / (P[2] * f), W = large ? 16 / 9 : 9 / 16;
+  let k = Math.min(borne((W - Math.abs(P[0]) - demi - 0.06) / 0.1), borne(((large ? 0.94 : 0.8) - P[1] - demi) / 0.08));
+  for (const [c, lx, ly] of [...CACHES, ...A.filter((b) => b.id[0] !== "h" && b.id[0] !== "c").map((b): [V3, number, number] => [[b.p[0], b.p[1] + 2.0 * b.ech, b.p[2]], 0.85 * b.ech, 2.3 * b.ech])]) { const C = proj(c); if (C[2] > 0.5 && C[2] < P[2]) k = Math.min(k, borne(Math.max((Math.abs(P[0] - C[0]) - lx / (C[2] * f) - demi) / 0.08, (Math.abs(P[1] - C[1]) - ly / (C[2] * f) - demi) / 0.08))); }
+  return lisse(k);
 }
 
 const memo = new Map<string, ListeO>();
