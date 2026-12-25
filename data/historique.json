@@ -2842,6 +2842,28 @@
         "permalien": "https://www.instagram.com/reel/DhXN8gHv9-3/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-25-2-small-business-factures-service",
+      "date": "2026-12-25T13:00:00+01:00",
+      "titre": "Qui te doit de l'argent ? Claude prépare les relances",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Plugin small-business d'Anthropic : relances de factures en retard, idée de service à tester",
+      "sources": [
+        "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/README.md",
+        "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/skills/invoice-chase/SKILL.md"
+      ],
+      "youtube": {
+        "id": "3d6s79vCTUM",
+        "url": "https://youtube.com/shorts/3d6s79vCTUM",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18126593066601717",
+        "permalien": "https://www.instagram.com/reel/DhX3KDxzZ6n/",
+        "statut": "publie"
+      }
     }
   ]
 }

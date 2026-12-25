@@ -13,3 +13,7 @@
 {"date":"2026-12-25T12:36:27.503Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/bilan-ville-a.md"}
 {"date":"2026-12-25T12:36:28.009Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/mot-allergie-a.md"}
 {"date":"2026-12-25T12:36:28.503Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/temps-pause-a.md"}
+{"date":"2026-12-25T13:15:00.816Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-25T13:15:54.116Z","niveau":"warn","etape":"publication","message":"2026-12-25-2-small-business-factures-service : YouTube : encore private (programmée 2026-12-25T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhX3KDxzZ6n/"}
+{"date":"2026-12-25T13:15:54.130Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-25T13:15:54.780Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
