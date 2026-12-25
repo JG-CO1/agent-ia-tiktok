@@ -2821,6 +2821,27 @@
         "permalien": "https://www.instagram.com/reel/DhVtyuts_7P/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-25-1-cinetic-film-de-lancement",
+      "date": "2026-12-25T09:00:00+01:00",
+      "titre": "Ton agent peut monter la vidéo de démo de ton projet",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Cinetic : un skill de motion design pour que ton agent de code monte la vidéo de démo d'un projet",
+      "sources": [
+        "https://github.com/Leonxlnx/cinetic"
+      ],
+      "youtube": {
+        "id": "4friUeIawUg",
+        "url": "https://youtube.com/shorts/4friUeIawUg",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18181378075455173",
+        "permalien": "https://www.instagram.com/reel/DhXN8gHv9-3/",
+        "statut": "publie"
+      }
     }
   ]
 }

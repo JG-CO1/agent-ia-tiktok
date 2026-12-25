@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-23-1-stickman-video-director",
-      "titre": "Une vidéo stickman finie à partir d'un seul message",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-23T07:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Un message à ton agent, et il prépare une vidéo stickman avec voix, sous-titres et sons. Tu l'essaierais sur quel sujet ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #stickman #apprendresurtiktok",
-      "commentaire_epingle": "Quel sujet tu mettrais en vidéo stickman en premier ?"
-    },
-    {
       "id": "2026-12-23-2-seo-skills-search-console-service",
       "titre": "Un audit Search Console avec Claude : idée à tester",
       "format": "business",
