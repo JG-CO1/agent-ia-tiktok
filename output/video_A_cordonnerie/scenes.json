@@ -1,0 +1,440 @@
+{
+ "titre": "Ce cordonnier répare tes chaussures… et après, c'est ELLES qui t'emmènent 👟",
+ "duree_s": 73.28,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 189,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Toutes seules",
+   "debut_s": 0,
+   "fin_s": 3.84,
+   "texte": "Mes chaussures marchent toutes seules. Et moi, je suis dedans.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Mes chaussures marchent toutes seules. Et moi, je suis dedans.",
+     "debut_s": 0.11,
+     "fin_s": 3.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.04,
+     "image": "ses chaussures la tirent dans la pente, talons en avant ; une dame et son chien s'écartent"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.04,
+     "duree_s": 1.03,
+     "image": "au ras du sol : les baskets trottent, Manon suit derrière"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 2.07,
+     "duree_s": 1.71,
+     "image": "« et moi, je suis dedans » : bras croisés, elle dévale quand même"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "À gauche",
+   "debut_s": 3.84,
+   "fin_s": 7.39,
+   "texte": "Elles tournent à gauche ? Je tourne à gauche. J'ai pas le choix.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Elles tournent à gauche ? Je tourne à gauche. J'ai pas le choix.",
+     "debut_s": 3.84,
+     "fin_s": 7.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.78,
+     "duree_s": 2.29,
+     "image": "les baskets prennent à gauche, le haut du corps part tout droit"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 6.07,
+     "duree_s": 1.27,
+     "image": "« j'ai pas l'choix » : elle hausse les épaules, les pieds trottent"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Les baskets de ma sœur",
+   "debut_s": 7.39,
+   "fin_s": 14.3,
+   "texte": "C'était celles de ma grande sœur. Elle est partie loin, pour ses études. Elle m'a laissé son vélo, et ses vieilles baskets trouées.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "C'était celles de ma grande sœur. Elle est partie loin, pour ses études. Elle m'a laissé son vélo, et ses vieilles baskets trouées.",
+     "debut_s": 7.39,
+     "fin_s": 14.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 7.33,
+     "duree_s": 1.68,
+     "image": "les vieilles baskets serrées contre elle ; elle renifle… oh là là"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 9.01,
+     "duree_s": 2.13,
+     "image": "la valise, une main dans les cheveux, un signe à la porte"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 11.14,
+     "duree_s": 1.3,
+     "image": "le vélo beaucoup trop grand : dring !"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 12.44,
+     "duree_s": 1.8,
+     "image": "les baskets trouées : un orteil fait coucou"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le cordonnier",
+   "debut_s": 14.3,
+   "fin_s": 20.37,
+   "texte": "Je répare le trou. Mais attention. Des chaussures, ça se souvient. Elles vont là où elles sont allées le plus.",
+   "repliques": [
+    {
+     "qui": "cordonnier",
+     "texte": "Je répare le trou. Mais attention. Des chaussures, ça se souvient. Elles vont là où elles sont allées le plus.",
+     "debut_s": 14.3,
+     "fin_s": 20.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 14.24,
+     "duree_s": 1.22,
+     "image": "un seul coup de marteau ; toute la boutique sursaute"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 15.46,
+     "duree_s": 2.48,
+     "image": "« Des chaussures, ça se souvient » : il renifle la semelle, ferme les yeux, sourit"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 17.93,
+     "duree_s": 2.37,
+     "image": "des pas de lumière montent de la semelle"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Ses secrets",
+   "debut_s": 20.37,
+   "fin_s": 25.37,
+   "texte": "J'allais enfin connaître tous ses secrets ! Les fêtes. L'amoureux.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "J'allais enfin connaître tous ses secrets ! Les fêtes. L'amoureux.",
+     "debut_s": 20.37,
+     "fin_s": 25.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 20.31,
+     "duree_s": 2.74,
+     "image": "carnet et crayon : elle saute de joie"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 23.05,
+     "duree_s": 2.26,
+     "image": "les baskets démarrent sans elle"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Sans s'arrêter",
+   "debut_s": 25.37,
+   "fin_s": 30.05,
+   "texte": "Le cinéma ? Elles s'arrêtent pas. L'amoureux ? Elles accélèrent.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Le cinéma ? Elles s'arrêtent pas. L'amoureux ? Elles accélèrent.",
+     "debut_s": 25.37,
+     "fin_s": 29.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 25.31,
+     "duree_s": 2.21,
+     "image": "le cinéma ? elles s'arrêtent pas"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 27.51,
+     "duree_s": 2.48,
+     "image": "l'amoureux tend une fleur… elles accélèrent"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "L'arbre",
+   "debut_s": 30.05,
+   "fin_s": 36.32,
+   "texte": "Et puis, elles ralentissent. Derrière un arbre. En face de… MON école.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Et puis, elles ralentissent. Derrière un arbre. En face de… MON école.",
+     "debut_s": 30.05,
+     "fin_s": 35.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 29.99,
+     "duree_s": 3.28,
+     "image": "elles ralentissent, sur la pointe… arrêt sec derrière l'arbre"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 33.27,
+     "duree_s": 2.99,
+     "image": "contrechamp : en face, SON école ; un bonnet jaune, seul sur le banc"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Deux pieds",
+   "debut_s": 36.32,
+   "fin_s": 41.65,
+   "texte": "Et par terre, y'avait plus d'herbe. Juste la place de deux pieds. Creusés.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Et par terre, y'avait plus d'herbe. Juste la place de deux pieds. Creusés.",
+     "debut_s": 36.32,
+     "fin_s": 41.21
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 36.26,
+     "duree_s": 2.21,
+     "image": "elle baisse les yeux"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 38.47,
+     "duree_s": 3.12,
+     "image": "deux empreintes dans l'herbe ; les baskets s'y posent, clic, clac"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le CP",
+   "debut_s": 41.65,
+   "fin_s": 48.83,
+   "texte": "Au CP, à la récré, j'étais toute seule. Ma sœur me disait : ça va aller. Et elle partait au collège.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Au CP, à la récré, j'étais toute seule. Ma sœur me disait : ça va aller. Et elle partait au collège.",
+     "debut_s": 41.65,
+     "fin_s": 48.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 41.59,
+     "duree_s": 2.9,
+     "image": "la récré, couleurs passées : toute seule sur le banc rouge"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 44.49,
+     "duree_s": 4.29,
+     "image": "« ça va aller » : elle sourit, elle s'en va ; la caméra reste"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Elle partait pas",
+   "debut_s": 48.83,
+   "fin_s": 54.72,
+   "texte": "Elle partait pas. Elle restait là. Tous les matins. Jusqu'à ce que quelqu'un joue avec moi.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Elle partait pas. Elle restait là. Tous les matins. Jusqu'à ce que quelqu'un joue avec moi.",
+     "debut_s": 48.83,
+     "fin_s": 54.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 48.77,
+     "duree_s": 1.1,
+     "image": "elle partait pas : elle revient sur la pointe, derrière l'arbre"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 49.88,
+     "duree_s": 1.03,
+     "image": "elle restait là"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 50.91,
+     "duree_s": 3.75,
+     "image": "L'EFFET : les saisons tournent, elle est là ; les empreintes d'or ; puis quelqu'un joue avec sa sœur"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Au téléphone",
+   "debut_s": 54.72,
+   "fin_s": 61.92,
+   "texte": "Je l'ai appelée. Pourquoi tu me l'as jamais dit ? T'aurais regardé l'arbre. Fallait que tu regardes les autres.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Je l'ai appelée. Pourquoi tu me l'as jamais dit ?",
+     "debut_s": 54.72,
+     "fin_s": 57.48
+    },
+    {
+     "qui": "soeur",
+     "texte": "T'aurais regardé l'arbre. Fallait que tu regardes les autres.",
+     "debut_s": 57.82,
+     "fin_s": 61.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 54.66,
+     "duree_s": 1.07,
+     "image": "« Je l'ai appelée » : l'écran, dans sa main"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 55.72,
+     "duree_s": 2.04,
+     "image": "adossée à l'arbre : « Pourquoi tu m'l'as jamais dit ? »"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 57.76,
+     "duree_s": 1.52,
+     "image": "l'arbre partage l'image : « T'aurais regardé l'arbre »"
+    },
+    {
+     "id": "s11p4",
+     "debut_s": 59.29,
+     "duree_s": 2.57,
+     "image": "« Fallait que tu regardes les autres »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Le petit du CP",
+   "debut_s": 61.92,
+   "fin_s": 69.1,
+   "texte": "Ce matin, y'a un petit, tout seul, dans la cour. Et mes chaussures ont tourné. Je les ai laissées faire.",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Ce matin, y'a un petit, tout seul, dans la cour. Et mes chaussures ont tourné. Je les ai laissées faire.",
+     "debut_s": 61.92,
+     "fin_s": 68.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 61.86,
+     "duree_s": 3.73,
+     "image": "ce matin : un petit, tout seul sur le banc ; derrière l'arbre, Manon"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 65.59,
+     "duree_s": 1.52,
+     "image": "les baskets se tournent ; elle regarde ses pieds, puis le petit"
+    },
+    {
+     "id": "s12p3",
+     "debut_s": 67.11,
+     "duree_s": 1.92,
+     "image": "« je les ai laissées faire » : elle passe la grille"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 69.1,
+   "fin_s": 72.27,
+   "texte": "Et toi, tes chaussures, elles te ramèneraient où ?",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "Et toi, tes chaussures, elles te ramèneraient où ?",
+     "debut_s": 69.1,
+     "fin_s": 72.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 69.04,
+     "duree_s": 4.23,
+     "image": "sur le banc rouge, les baskets battent la mesure ; derrière l'arbre, les empreintes d'or"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tes chaussures, elles te ramèneraient où ?"
+}

@@ -81,6 +81,7 @@ export function cuisson(d: Donnees, T: number): number {
   if (T >= e.enleve + 0.5) return 0.12; if (p === "s7p1") return mel(0.62, 0.2, k01(T, e.tombe, e.tombe + 0.7)); if (p === "s7p2") return 0.2;
   return borne(0.3 + 0.7 * (T / e.hier));
 }
+export { lent as RAL };
 /** Le temps du chœur : la poignée est au ralenti (tout ce qui vibre va deux fois moins vite). */
 export function lent(d: Donnees, T: number): number { const e = E(d), a = e.c("s8p2"), b = e.eteint; return T <= a || T >= 200 ? T : T < b ? a + (T - a) * 0.45 : a + (b - a) * 0.45 + (T - b); }
 

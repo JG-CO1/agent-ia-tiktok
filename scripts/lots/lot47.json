@@ -103,5 +103,32 @@
     "pourquoi": "l'expédition de montagne dans une armoire se comprend sans le son, et tout le monde a vécu la chute."
    }
   }
+ },
+ "remarques": {
+  "cordonnerie-soeur": {
+   "corrections": [],
+   "limites": [
+    "Dans la course, le garçon au tuyau d'arrosage est coupé à droite 0,7 s ; Anaïs est coupée 1,5 s quand elle quitte la cour.",
+    "Le panneau « ATTENTION ÇA DESCEND » est en partie caché pendant la première seconde, et « ÉCOLE DES TILLEULS » est coupé au bord dans quelques plans ; il se lit en entier ailleurs."
+   ]
+  },
+  "regle-vu": {
+   "corrections": [
+    "Mur de la salle de bains rehaussé avant le rendu : on aurait vu le ciel au-dessus du carrelage."
+   ],
+   "limites": [
+    "L'affiche « RÈGLE N°32 » de l'abribus est en partie cachée ; elle se lit en entier au début.",
+    "Pendant une seconde, le bouton « S'ABONNER » passe devant la hanche de Samir."
+   ]
+  },
+  "humour-maman-trouve": {
+   "corrections": [
+    "Murs de la chambre, de la cuisine et du salon rehaussés avant le rendu : on aurait vu le ciel au-dessus."
+   ],
+   "limites": [
+    "Les pieds de la maman glissent un peu à 23,8 s.",
+    "« PAS ICI » est à moitié caché vers 36 et 40 s."
+   ]
+  }
  }
 }

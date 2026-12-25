@@ -204,7 +204,7 @@ function attend(c: Ctx): ActeurM[] {
   return [salome(c, SAL8, PI, sp0, F(re > 0.4 ? "plisse" : "grand", re > 0.4 ? "triste" : "haut", re > 0.4 ? "triste" : "sourire", [0, 0])), ancien(c, ANC8, PI, k < 0.999 ? mixP({ ...respire(q, T) }, st, k) : st, F(re > 0.4 ? "ferme" : "normal", "triste", re > 0.4 ? "triste" : "sourire", undefined, undefined, 2), { tasse: true, posture: k < 0.4 ? "assis" : undefined })];
 }
 /** Le tabouret de l'ancien, dans le couloir (mobile). */
-export const H_ASS = 0.42;
+export const H_ASS = 0.42, etapes3 = 3;
 /** Papa et LA poignée ; puis « Ah ! Et le jardin… ». */
 function poigneeP(c: Ctx): ActeurM[] {
   const { T, e, p } = c, C = COULOIRS.seuil, q = placePapa(C), V: V3 = [-1.45, 0, -6.35], lache = p === "s8p4" ? k01(T, e.eteint - 0.02, e.eteint + 0.3) : 0, k = p === "s8p2" ? mel(PRESQUE * 0.7, 1, k01(T, e.c("s8p2") - 0.2, e.touche)) : mel(1, 0.62, lache), i = p === "s8p4" ? fen(T, e.eteint + 0.1, e.eteint + 0.45, e.eteint + 1.4, e.eteint + 1.8) : 0, ry = mel(0.62, -0.3, k01(T, e.eteint + 0.02, e.eteint + 0.42) * (p === "s8p4" ? 1 : 0));
