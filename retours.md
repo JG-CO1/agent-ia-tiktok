@@ -20,3 +20,8 @@
 « fais des videos longues aussi dans ce style, on doit gratter des vues sur videos longues » ; « je veux 2 shorts par jours et des videos longues a la demande » ; longue = « entre 5 a 10 mins ».
 - Longue 1 livrée le 24 décembre : « L'ascenseur aux 5 duels », 7 min 13, avec les 5 premiers épisodes. Pas encore commentée par lui.
 - Crédits ElevenLabs : 1 638 restants le 24 décembre, remise à zéro le 14 janvier.
+
+## 26 déc. 2026
+« il faut que tu fasses de nouvelles vidéos que du format longue et après tu découpes shorts »
+- Fini les shorts fabriqués seuls : longue neuve d'abord, shorts découpés ensuite (voir « Rythme voulu » dans CLAUDE.md). Remplace « 2 shorts par jour et longues à la demande » du 23 décembre, et lève le « pas de longue sans son accord ».
+- À DÉCIDER par Gabriel : la voix. Une longue neuve = 8 000 à 9 000 crédits ElevenLabs, son compte n'en a plus assez avant la remise à zéro du 14 janvier. Ne pas demander de voix avant sa réponse.
