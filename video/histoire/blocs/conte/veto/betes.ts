@@ -1,7 +1,7 @@
 /** « Veto » — où est Biscotte (et le chiot qu'il a été), dans quelle pose, à chaque instant. PUR : lu par le dessin, les mains de Nino, la caméra et les contrôles. */
 import { PI, borne, fen, k01, lisse, mel, sursaut, type V3 } from "../fleurs/poses";
 import { ASSIS, COUCHE, DORT, QUATRE, aboieD, avec, bouge, boitesD, collierD, marcheChien, mixD, mondeD, souffleD, trembleD, versD, type PoseD, type VieD } from "./chien";
-import { trajet } from "../physique/mouvement";
+import { trajet, type Trajet } from "../physique/mouvement";
 import { BIS_C, CHIOT, COUSSIN, E, EB, EC, H, IMM, RB, RC, SAB, SAB_H, TABLE, VALISE_P, ZC, gueule, lueur, niveau, pieceDe, wouf, woufs } from "./histoire";
 import type { Donnees } from "../atelier/temps";
 import { t } from "../atelier/temps";
@@ -50,7 +50,8 @@ function chiot(d: Donnees, T: number): Bete {
     const a = e.c("s8p1"), z = e.z("s8p1"), j = trajet([[-2.0, 1.55], [-1.3, 1.25], [CHIOT[0], CHIOT[2]]], a + 0.25 * (z - a), 2.6, { ryFin: RC }), m = marcheChien(j, T, EC); p = m.p; ry = m.ry; q = { ...m.pose, q: base.q }; v = { ...v, or: 0.3 * Math.sin(T * 14), sour: -0.4 };
     if (T < j.t0 + 0.05) q = { ...q, tete: base.tete };
     q = vers(p, ry, EC, q, haut, 0.6 * k01(T, j.t0 + 0.3, j.t1));
-  } else if (pl === "s8p2") { const a = e.c("s8p2"), u = k01(T, a + 0.1, a + 0.5); q = trembleD(vers(p, ry, EC, { ...base, B: [0, 0.76, -0.54], C: [0, 0.78, 0.32] }, haut, 0.95), T, mel(0.6, 1.25, u)); v = { ...v, paup: mel(0.02, 0.0, u), bat: 0.4 * Math.sin(T * 43) }; }
+  } else if (pl === "s8p2") { const a = e.c("s8p2"), u = k01(T, a + 0.1, a + 0.5), g = k01(T, a + 0.38, a + 0.68), b0 = { ...base, B: [0, 0.76, -0.54] as V3, C: [0, 0.78, 0.32] as V3 }; q = trembleD(mixD(vers(p, ry, EC, b0, [0.5, 0.75, 4.6], 0.95, 0.14), vers(p, ry, EC, b0, haut, 0.95), g), T, mel(0.6, 1.25, u)); v = { ...v, reg: [0, mel(0.1, -0.3, g)], paup: mel(0.02, 0.0, u), // un coup d'œil vers nous, puis il lève la tête
+      bat: 0.4 * Math.sin(T * 43) }; }
   else if (pl === "s8p3") { // il ferme les yeux… et il aboie de toutes ses forces
     const w = wouf(T, e.wouf8), f = k01(T, e.wouf8 - 0.2, e.wouf8 - 0.06), ap = k01(T, e.eclate + 0.25, e.eclate + 0.6); q = trembleD(vers(p, ry, EC, base, ap > 0.02 ? [0, mel(3.0, 3.1, ap), mel(-0.8, -3.6, ap)] : haut, 0.9), T, mel(1.1, 0.5, ap)); q = aboieD(q, 1.25 * w); q = { ...q, B: [q.B[0], q.B[1] - 0.05 * w, q.B[2] - 0.05 * w] }; v = { or: mel(-0.7, 0.8, Math.max(w, ap)), sour: mel(0.9, -0.3, ap), paup: Math.max(0, f * (1 - k01(T, e.eclate + 0.15, e.eclate + 0.35))), reg: [0, -0.4], mus: 0.95 * w + 0.15 * ap, bat: w };
   } else if (pl === "s8p4") { // il a gagné ; il regarde ses pattes trembler
@@ -62,6 +63,8 @@ function chiot(d: Donnees, T: number): Bete {
 export const BIS_CH: V3 = [0.7, 0, -1.82];
 /** Coussin devant la porte : place de Biscotte. */
 export const SUR_COUSSIN: V3 = [-0.6, 0.2, -0.52];
+/** Il monte sur le coussin (le son lit le même trajet). */
+export const jCoussin = (d: Donnees): Trajet => trajet([[-1.68, -0.3], [SUR_COUSSIN[0], -0.52]], E(d).monte, 1.9, { ry0: PI / 2, ryFin: 0.1 });
 export function biscotte(d: Donnees, T: number): Bete | null {
   const e = E(d), pl = H.seg(d, T), B = (p: V3, ry: number, pose: PoseD, v: VieD, o: Partial<Bete> = {}): Bete => ({ id: "biscotte", p, ry, e: EB, pose, v: { T, sansSablier: true, ...v }, ...o });
   if (pl.startsWith("s8")) return chiot(d, T);
@@ -95,7 +98,7 @@ export function biscotte(d: Donnees, T: number): Bete | null {
   }
   if (pl === "s13p2") { const p: V3 = [0.5, 0, -0.38], ry = -PI / 2 + 0.55, w = woufs(T, e.wouf13); let q = vers(p, ry, EB, souffleD(QUATRE, T, 1.2), [-8, 1.0, 0], 0.4); q = aboieD(q, w); return B(p, ry, { ...q, q: { ...q.q, a0: 1.05, A: 0.3 } }, { or: 0.75 + 0.25 * w, sour: 0.45, joie: 0.3, paup: 0.06 + 0.2 * w, mus: 0.9 * w, bat: 0.7 * w, ph: T * 13 }); }
   if (pl === "s13p4") { // il regarde papa poser le coussin… puis il monte dessus
-    const j = trajet([[-1.68, -0.3], [SUR_COUSSIN[0], -0.52]], e.monte, 1.9, { ry0: PI / 2, ryFin: 0.1 }), m = marcheChien(j, T, EB), av = k01(T, j.t0 - 0.35, j.t0), y = SUR_COUSSIN[1] * k01(m.p[0], -1.35, -0.95), as = k01(T, j.t1 - 0.1, j.t1 + 0.4), as0 = souffleD(ASSIS, T);
+    const j = jCoussin(d), m = marcheChien(j, T, EB), av = k01(T, j.t0 - 0.35, j.t0), y = SUR_COUSSIN[1] * k01(m.p[0], -1.35, -0.95), as = k01(T, j.t1 - 0.1, j.t1 + 0.4), as0 = souffleD(ASSIS, T);
     const attend = vers([-1.68, 0, -0.3], 0.75, EB, as0, [0.3, 0.9, -0.2], 0.95, -0.18), p: V3 = [m.p[0], y, m.p[2]]; const ry = T < j.t0 ? mel(0.75, PI / 2, av) : m.ry; const q = T < j.t0 ? mixD(attend, QUATRE, av) : mixD(m.pose, vers(p, ry, EB, as0, [1.2, 1.5, 0.6], 0.6), as);
     return B(p, ry, { ...q, q: { ...q.q, A: 0.35 } }, { or: 0.5, sour: -0.2, joie: 0.5 * as, paup: paup(0.12, T, 0.2), ph: T * 11 });
   }

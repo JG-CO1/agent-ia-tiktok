@@ -1,7 +1,7 @@
 # « Dos à la mer », l'histoire complète (longue de hit L1) : régie
 
 Version longue du Short le plus vu de la chaîne (`plage-dos-mer`, monde `conte/plage/`). Récit `histoires/recits/longue-mer.json` : **ne le modifie jamais**. Environ 9 min, 1920×1080, 30 i/s, rendu cinéma, sous-titres mot par mot en bas.
-**La voix n'est pas encore enregistrée** : `histoires/sorties/longue-mer/minutage.json` est ESTIMÉ (`"estime": true`). Les secondes changeront, les indices des mots non. Donc : **aucune seconde écrite en dur, jamais** ; tout se cale sur `t(d, scène, mot)`, et un geste s'étire ou se resserre avec la phrase.
+**La voix est enregistrée** (25 décembre 2026, 528 s) : `histoires/sorties/longue-mer/minutage.json` est le vrai. **Aucune seconde écrite en dur quand même** ; tout se cale sur `t(d, scène, mot)`.
 
 Un seul monde `video/histoire/blocs/conte/longuemer/`, coupé en 6 lieux. `histoire.ts` (table `TEMPS`) dit quel passage et quel lieu sont à l'image, mot par mot.
 Un agent écrit d'abord le socle (`commun.ts`, `temps.ts`, `histoire.ts`, `def.ts`, `Decor.tsx`, `plans.ts`, `mise.ts`, `physique.ts`, `toile.ts`) et le lieu `promenade`. Les autres écrivent chacun UN lieu : `lieux/<lieu>/{lieu.ts, plans.ts, sons.ts}` (+ `toile.ts`, `decor*.ts`, `jeu.ts`), sans toucher au socle ni aux autres lieux (besoin d'un changement : dis-le dans ton rapport).

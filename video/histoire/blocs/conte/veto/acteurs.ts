@@ -1,6 +1,6 @@
 /** « Une vétérinaire prête une voix aux animaux » (veto-une-minute) — les gens, plan par plan : Nino (12 ans, puis 4), la docteure, papa, les voisins en bonnet de nuit. PUR. */
 import { G, PI, borne, debout, fen, k01, lisse, mel, pt, sursaut, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
-import { assisSur, bond, flechit, mainDe, mixP, plante, regarde, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
+import { assisSur, bond, flechit, mainDe, mixP, plante, regarde, respire, saisir, squelette, suit, trajet, type Trajet } from "../physique/mouvement";
 import { F, acteur, paume, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { bx, cy, sp, type ListeO } from "../atelier/dessin";
 import { dit, f, t, type Donnees } from "../atelier/temps";
@@ -137,9 +137,11 @@ function docCabinet(c: C): ActeurM {
 export const levee = (d: Donnees, T: number): V3 => { const e = E(d), h = fen(T, e.retourne - 0.04, e.retourne + 0.16, e.pose6 - 0.2, e.pose6); return [SAB[0], SAB[1] + SAB_H / 2 + 0.42 * h, SAB[2]]; };
 
 // ------------------------------------------------------------------ Le tour du sablier : la docteure pressée
+/** Son trajet devant les étagères (le son lit le même). */
+export const jDoc = (d: Donnees): Trajet => trajet([[2.9, -2.14], [0.86, -2.12]], E(d).c("s2p1") - 0.45, 2.1, { ry0: -PI / 2, ryFin: -0.06 });
 function docVille(c: C): ActeurM {
   const { d, T, e, p } = c;
-  if (p === "s2p1") { const a = e.c(p), j = trajet([[2.9, -2.14], [0.86, -2.12]], a - 0.45, 2.1, { ry0: -PI / 2, ryFin: -0.06 }), m = suit(j, T, EV, () => 0, { amp: 1 }), k = k01(T, e.prend - 0.1, e.prend + 0.2), v = k01(T, e.prend + 0.25, e.prend + 0.65), sh: V3 = [m.p[0] - 0.92, 2.62, m.p[2] - 0.36], po: V3 = [m.p[0] - 0.5, 1.28, m.p[2] + 0.8], cb = m3(sh, po, v), r = regarde(m.p, m.ry, EV, cb, 0.8);
+  if (p === "s2p1") { const j = jDoc(d), m = suit(j, T, EV, () => 0, { amp: 1 }), k = k01(T, e.prend - 0.1, e.prend + 0.2), v = k01(T, e.prend + 0.25, e.prend + 0.65), sh: V3 = [m.p[0] - 0.92, 2.62, m.p[2] - 0.36], po: V3 = [m.p[0] - 0.5, 1.28, m.p[2] + 0.8], cb = m3(sh, po, v), r = regarde(m.p, m.ry, EV, cb, 0.8);
     const base: Pose = { ...m.pose, tete: [mel(m.pose.tete?.[0] ?? 0, r[0] * mel(0.8, 0.3, v), Math.max(k, 0.3)), mel(0, r[1] * 0.7, k), 0.05], bg: m.enMarche ? m.pose.bg : mb([-0.3, 0.1, -0.5], [-1.0, 0.3, -1.0], v) }; const pose = k > 0.01 ? saisir(m.p, m.ry, EV, base, { d: cb }, k) : base;
     return docteure(c, m.p, m.ry, pose, F(v > 0.6 ? "normal" : "haut", "doux", v > 0.6 ? "sourire" : "doux"), { etat: { saisit: ["etagere"] }, plus: (L, sq) => { if (T > e.prend + 0.18) { const q = pt(mainDe(sq, "d"), [0, -0.02, 0.04]), g = lisse(borne((T - e.prend - 0.55) / 0.4)); sablier(L, tr(null, [q[0], q[1] - 0.02, q[2] + 0.12]), { h: 0.62, r: 0.2, niv: g > 0 ? 1 - 0.12 * borne((T - e.prend - 0.95) / 2) : 0, ang: PI * g, lueur: g, coule: g >= 1, T, monture: "#F2D070" }); } } }); }
   // s2p2 : la manivelle du grand sablier « TORTUE »
@@ -199,6 +201,8 @@ function jadis(c: C): ActeurM {
   return petit(c, q, ry, saisir(q, ry, EP, base, { g: m3([dos[0], dos[1] + 0.35, dos[2]], dos, k) }, 1), F(k > 0.6 ? "joie" : "normal", "doux", "sourire"), { posture: "genoux" }); void EC;
 }
 // ------------------------------------------------------------------ La dernière nuit, devant la porte
+/** Nino sort de sa chambre et va s'asseoir. */
+export const jSeuil = (d: Donnees): Trajet => trajet([[-0.36, -1.95], [-0.24, -1.35], [0.42, -0.6]], E(d).c("s13p5") - 0.12, 2.3, { ryFin: 0.5 });
 function couloir(c: C): ActeurM[] {
   const { d, T, e, p } = c;
   if (p === "s13p4") { // papa pose un coussin devant la porte, puis invite d'une tape
@@ -209,9 +213,9 @@ function couloir(c: C): ActeurM[] {
   }
   // Nino ouvre sa porte et s'assoit à côté de lui
   const s5 = p === "s13p5", siege: V3 = s5 ? [0.42, 0, -0.6] : [COUSSIN[0] + 0.52, 0, COUSSIN[2] - 0.08], rs = s5 ? 0.5 : 0.04, hs = 0.22, pa = (o: Partial<Pose>): Pose => ({ ...assisSur(T, hs, EN, 0), jg: [-1.35, 0.1, 0.63], jd: [-1.3, 0.12, 0.56], pg: 0.1, pd: 0.1, ...o });
-  if (p === "s13p5") { const a = e.c(p), j = trajet([[-0.3, -1.9], [siege[0], siege[2]]], a - 0.12, 2.3, { ryFin: rs }), m = suit(j, T, EN), k = lisse(borne((T - j.t1 + 0.08) / 0.4)), ch = k01(T, e.merci - 0.1, e.merci + 0.2);
-    const haut = 0.2 * k01(m.p[2], -1.12, -0.86); // il marche SUR le coussin avant de s'y asseoir
-    if (k < 0.001) return [nino(c, [m.p[0], haut, m.p[2]], m.ry, m.pose, F("normal", "doux", "sourire"), { habit: "nuit", etat: { saisit: ["porte", "~coussin"] } })];
+  if (p === "s13p5") { const j = jSeuil(d), m = suit(j, T, EN), k = lisse(borne((T - j.t1 + 0.08) / 0.4)), ch = k01(T, e.merci - 0.1, e.merci + 0.2);
+    const haut = 0.2 * k01(m.p[2], -1.62, -1.24); // il marche SUR le coussin avant de s'y asseoir
+    if (k < 0.001) return [nino(c, [m.p[0], haut, m.p[2]], m.ry, m.pose, F("normal", "doux", "sourire"), { habit: "nuit", etat: { saisit: ["porte", "~coussin"], enLair: haut > 0.004 && haut < 0.196 } })];
     const as = pa({ torse: 0.04, tete: [0.12 - 0.3 * ch, 0.05, 0.2 * ch], bg: [-0.6, 0.16, -0.7], bd: [-0.7, 0.24, -0.5] }), dos: V3 = [-0.42, 1.1, -0.42], k2 = Math.min(1, k * 1.7), jb = mixP(m.pose, as, k2), pose: Pose = { ...mixP(m.pose, as, k), jg: jb.jg, jd: jb.jd, pg: jb.pg, pd: jb.pd }; // les jambes se plient avant que le corps descende
     return [nino(c, [siege[0], haut * (1 - k), siege[2]], mel(m.ry, rs, k), ch > 0.01 ? saisir(siege, rs, EN, pose, { d: dos }, ch) : pose, F(ch > 0.5 ? "joie" : "grand", "doux", "sourire"), { habit: "nuit", posture: "assis", ouv: dit(d, T, 12, 23, 23), etat: { saisit: ["~coussin"], enLair: k < 1, glisse: true } })]; }
   { const k = k01(T, t(d, 13, 2), t(d, 13, 4)), bz = 0.02 * S(T, 2.0); return [nino(c, siege, 0.04, saisir(siege, 0.04, EN, pa({ torse: 0.03 + bz, tete: [-0.04, 0.0, mel(-0.02, 0.12, k)], bg: mb([-0.6, 0.16, -0.7], [-0.95, 0.42, -0.95], k) }), { d: [-0.32, 1.12, -0.62] }, 1), F("normal", "doux", "sourire"), { habit: "nuit", posture: "assis", ouv: dit(d, T, 13, 0, 7), etat: { saisit: ["~coussin"] } })]; }

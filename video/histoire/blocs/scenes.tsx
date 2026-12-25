@@ -260,6 +260,8 @@ import { OBJETS } from "./conte/objets/Decor";
 import { sonsObjets } from "./conte/objets/sons";
 import { COIFFEUR } from "./conte/coiffeur/Decor";
 import { sonsCoiffeur } from "./conte/coiffeur/sons";
+import { VETO } from "./conte/veto/Decor";
+import { sonsVeto } from "./conte/veto/sons";
 import { ARMOIRE } from "./conte/armoire/Decor";
 import { sonsArmoire } from "./conte/armoire/sons";
 import { CORDONNERIE } from "./conte/cordonnerie/Decor";
@@ -431,6 +433,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
   objets: { ...OBJETS, sons: sonsObjets, preparer: preparerAtelier },
   coiffeur: { ...COIFFEUR, sons: sonsCoiffeur, preparer: preparerAtelier },
+  veto: { ...VETO, sons: sonsVeto, preparer: preparerAtelier },
   armoire: { ...ARMOIRE, sons: sonsArmoire, preparer: preparerAtelier },
   cordonnerie: { ...CORDONNERIE, sons: sonsCordonnerie, preparer: preparerAtelier },
   vu: { ...VU, sons: sonsVu, preparer: preparerAtelier },
