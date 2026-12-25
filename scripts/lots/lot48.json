@@ -8,7 +8,7 @@
    "dossier": "video_A_veto",
    "fichier": "VIDEO_A_VETO_UNE_MINUTE.mp4",
    "lettre": "A",
-   "debutTitre": "Ce vétérinaire prête",
+   "debutTitre": "Cette vétérinaire prête",
    "rappel": "Règle n°34 de la ville demain sur la chaîne.",
    "motsMin": 170,
    "ouvertures": {
@@ -102,6 +102,18 @@
     ],
     "pourquoi": "tout le monde a déjà cuit dans son manteau ; la fonte rend la scène folle sans qu'on ait besoin du son."
    }
+  }
+ },
+ "remarques": {
+  "veto-une-minute": {
+   "corrections": [
+    "Contrôlée du premier coup : aucun passage à refaire."
+   ],
+   "limites": [
+    "À 52,1 s, Nino et Biscotte sont coupés au bord pendant 1,2 s : gros plan voulu sur le sablier qui se vide.",
+    "À 37,5 s et 43,6 s, le chiot puis le petit Nino sont coupés 0,6 s au bord du cadre.",
+    "Plusieurs plans de la clinique et du couloir laissent une large bande de sol sous les personnages."
+   ]
   }
  }
 }
