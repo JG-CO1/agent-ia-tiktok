@@ -104,7 +104,7 @@ export const CUIS: Piece = { x0: -4.9, x1: 4.9, zf: -4.1, z1: 13 }, CHAMB: Piece
 export const H_PLAN = 1.34, Z_PLAN = -3.05;
 /** Le podium du grille-pain, plan par plan, et la table du soir. */
 export const H_POD = 1.5;
-export const podium = (p: Plan): V3 => (p === "s13p1" ? [0.02, 0, -1.75] : p === "m2" ? [-0.62, 0, 0.2] : p === "s9p1" ? [2.2, 0, -1.9] : p === "s9p2" || p === "s9p3" ? [0.28, 0, -0.35] : p === "s6p2" ? [-3.4, 0, -1.6] : p.startsWith("s11") || p.startsWith("s12") ? [2.55, 0, -2.2] : [1.95, 0, -2.2]);
+export const podium = (p: Plan): V3 => (p === "s13p1" ? [0.02, 0, -1.75] : p === "m2" ? [-0.8, 0, 0.2] : p === "s9p1" ? [2.2, 0, -1.9] : p === "s9p2" || p === "s9p3" ? [0.28, 0, -0.35] : p === "s6p2" ? [-3.4, 0, -1.6] : p.startsWith("s11") || p.startsWith("s12") ? [2.55, 0, -2.2] : [1.95, 0, -2.2]);
 /** L'ouverture de la porte de l'immeuble. */
 export const PO = { x0: -0.15, x1: 1.95, h: 3.7, z: -1.9 };
 export const TABS: V3 = [1.7, 0.94, 1.3];

@@ -97,8 +97,8 @@ type Fn = (c: Ctx) => ActeurM[];
 const rueT = (c: Ctx): ActeurM[] => {
   const { T, e } = c, a = e.c("s3p1"), v = (pts: P2[], w: number, ry?: number) => trajet(pts, a - 0.6, w, { ryFin: ry }), R: ActeurM[] = [];
   const jm = suit(v([[-1.5, -2.5], [-1.38, -1.1], [-0.3, 1.3]], 1.2, 0.05), T, EY, undefined, { haut: { torse: 0.1, tete: [0.55 * h(T, 1.6), -0.04, 0.05] } }); R.push(maya(c, jm.p, jm.ry, jm.pose, F("grand", "inquiet", "pince", [0.4 * h(T, 1.6), 0])));
-  const j0 = suit(v([[3.3, 1.0], [1.55, 0.85]], 0.85, -0.7), T, 0.86, undefined, { g: 1, haut: { tete: [-0.35, -0.1, 0] } }); R.push(gens(c, 0, j0.p, j0.ry, j0.pose, F("joie", "haut", "sourire")));
-  const j2 = suit(v([[3.7, -0.5], [-3.6, -0.75]], 1.0), T, 0.88, undefined, { g: 2, haut: { tete: [0.3, 0.0, 0] } }); R.push(gens(c, 2, j2.p, j2.ry, j2.pose, F("normal", "plat", "pince")));
+  const j0 = suit(v([[3.4, 1.2], [1.7, 1.12]], 0.85, -0.7), T, 0.86, undefined, { g: 1, haut: { tete: [-0.35, -0.1, 0] } }); R.push(gens(c, 0, j0.p, j0.ry, j0.pose, F("joie", "haut", "sourire")));
+  const j2 = suit(v([[4.7, -0.2], [-3.6, -0.3]], 1.05), T, 0.88, undefined, { g: 2, haut: { tete: [0.3, 0.0, 0] } }); R.push(gens(c, 2, j2.p, j2.ry, j2.pose, F("normal", "plat", "pince")));
   const p3: V3 = [-2.22, 0, 0.25]; R.push(gens(c, 3, p3, 0.45, tient(T, p3, 0.45, 0.8, { tete: [0.35 + 0.1 * h(T, 2), 0.05, 0], ...tape(T, 2) }, 0, 3), F("normal", "haut", "sourire", [0.4, 0]), { plus: (L, sq) => telDeux(L, sq, "#3EB86A") })); return R;
 };
 const gourmand = (c: Ctx, ry: number, haut: Partial<Pose>, face: Face): ActeurM => acteur("gourmand", PG, ry, 0.92, tient(c.T, PG, ry, 0.92, haut, 0, 2), GOURMAND, { ...face, yeux: cligne(face.yeux, c.T, 1.2), traits: ["moustache", ...(face.traits ?? [])] }, { figurant: true, plus: (L, sq) => { doigts(L, sq.coudeG, GOURMAND.peau); doigts(L, sq.coudeD, GOURMAND.peau); } });
@@ -202,8 +202,8 @@ const PLANS: Partial<Record<Plan, Fn>> = {
   // 12–13. LES FRITES
   s12p1: (c) => frites(c, 0), s12p2: (c) => frites(c, 1), s12p3: (c) => frites(c, 2), s12p4: (c) => frites(c, 3), s13p1: (c) => frites(c, 4),
   // miniatures
-  m1: (c) => { const p: V3 = [0, 0, 1.0], q: V3 = [1.75, 0, -1.7]; return [maya(c, p, 0.0, tient(0.4, p, 0, EY, { torse: 0, tete: [0.0, -0.05, 0.08], bg: [-0.75, 0.62, -1.35], bd: [-0.75, 0.62, -1.35] }), F("grand", "haut", "o", [0, -0.7]), { ouv: 1 }), mere(c, q, -0.45, tient(0.4, q, -0.45, EM, { tete: [-0.05, 0.28, 0], ...tape(0.4, 1) }), F("bas", "plat", "pince", [0, 0.7]), { tel: true, ouv: 0 })]; },
-  m2: (c) => { const p: V3 = [0.62, 0, 0.75]; return [maya(c, p, -0.12, tient(0.4, p, -0.12, EY, { torse: 0.03, tete: [-0.22, 0.0, 0.1], bg: [-0.3, 0.55, -1.6], bd: [-0.85, 0.3, -1.3] }), F("grand", "colere", "pince", [-0.8, 0]), { ouv: 0 })]; },
+  m1: (c) => { const p: V3 = [0, 0, 1.0], q: V3 = [1.3, 0, -1.5]; return [maya(c, p, 0.0, tient(0.4, p, 0, EY, { torse: 0, tete: [0.0, -0.05, 0.08], bg: [-0.75, 0.62, -1.35], bd: [-0.75, 0.62, -1.35] }), F("grand", "haut", "o", [0, -0.7]), { ouv: 1 }), mere(c, q, -0.45, tient(0.4, q, -0.45, EM, { tete: [-0.05, 0.28, 0], ...tape(0.4, 1) }), F("bas", "plat", "pince", [0, 0.7]), { tel: true, ouv: 0 })]; },
+  m2: (c) => { const p: V3 = [0.72, 0, 0.75]; return [maya(c, p, -0.12, tient(0.4, p, -0.12, EY, { torse: 0.03, tete: [-0.22, 0.0, 0.1], bg: [-0.3, 0.55, -1.6], bd: [-0.85, 0.3, -1.3] }), F("grand", "colere", "pince", [-0.8, 0]), { ouv: 0 })]; },
 };
 const t0 = (c: Ctx): number => c.e.accroche + 0.2;
 

@@ -32,7 +32,7 @@ export const PLANS_AVIS: PlanGen[] = [
   // 5. LE CHIEN
   P("s5p1", "même le chien l'a notée : une étoile", 4, 0, (c) => { const e = E(N(c)); return sol(plus(m3([-0.6, 1.9, 7.9], [-0.2, 1.8, 7.2], lisse(c.p)), coup(c.T, e.coupe, 0.03)), -0.17, 0.0, { flou: 0.15 }); }),
   P("s5p2", "« Croquettes : trois minutes de retard »", 4, 7, (c) => sol(m3([0.7, 1.6, 8.7], [0.4, 1.55, 8.1], lisse(c.p)), 0.4, 1.0, { flou: 0.2, pied: 0.81 })),
-  P("s5p3", "« Il sait même pas écrire ! »", 4, 13, (c) => sol(m3([-0.4, 1.75, 8.8], [-0.1, 1.7, 8.3], lisse(c.p)), -0.06, 0.85, { flou: 0.2 })),
+  P("s5p3", "« Il sait même pas écrire ! »", 4, 13, (c) => sol(m3([-0.5, 1.75, 9.0], [-0.2, 1.7, 8.6], lisse(c.p)), -0.14, 0.85, { flou: 0.2 })),
   P("s5p4", "« Il a fait une vidéo. »", 4, 19, (c) => sol(m3([1.7, 1.75, 7.8], [2.05, 1.75, 7.4], lisse(c.p)), 2.3, -0.75, { flou: 0.05 })),
   // 6. J'AI TOUT DONNÉ
   P("s6p1", "« Alors j'ai tout donné. »", 5, 0, (c) => sol(m3([0.45, 1.45, 7.7], [0.28, 1.5, 7.9], lisse(c.p)), 0.24, mel(-1.2, 1.05, lisse(c.p)), { fov: 50, flou: 0.2 })),
