@@ -1,0 +1,727 @@
+{
+  "mise_en_scene": "niveau99",
+  "rendu": "cinema",
+  "sous_titres": "mots",
+  "episode": "longue-niveau99",
+  "id": "longue-niveau99",
+  "format": "longue",
+  "titre": "Il a tué mon frère en 4 secondes… il est NIVEAU 99 (le film complet)",
+  "carton_titre": [
+    "NIVEAU 99"
+  ],
+  "cloture": "",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 480,
+  "queue": 6.0,
+  "decalage_mots": -0.13,
+  "acceleration": 1.0,
+  "voix_multi": true,
+  "serie": {
+    "nom": "Niveau 99",
+    "publication": "NE PAS PUBLIER : Gabriel regarde le film d'abord"
+  },
+  "bio": [
+    "Dans ma ville, pour devenir fort, tu donnes tes souvenirs. Mon frère était niveau 61. Celui qui a sonné chez nous était niveau 99. Moi, j'suis niveau 0, et j'vais monter jusqu'à lui. Le problème, c'est qu'à chaque niveau, j'oublie un bout de mon frère."
+  ],
+  "question": "Et toi, tu donnerais quel souvenir pour gagner un niveau ?",
+  "rappel": "Abonne-toi, t'es ma sauvegarde.",
+  "hashtags": [
+    "#Roblox",
+    "#Niveau99",
+    "#InThisTown",
+    "#FilmComplet",
+    "#Histoire"
+  ],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "mots_jaunes": [
+    "99",
+    "98",
+    "97",
+    "61",
+    "souvenir",
+    "souvenirs",
+    "Borne",
+    "doré",
+    "dorée",
+    "sauvegarde",
+    "Minus",
+    "poing",
+    "perdu",
+    "Lou"
+  ],
+  "mots_rouges": [],
+  "scenes": [
+    {
+      "titre": "Niveau 0",
+      "texte": "Mon frère, il était niveau 61. Le plus fort du quartier. Hier soir, un mec a sonné chez nous. Au-dessus de sa tête, y'avait écrit : 99. Ça a duré quatre secondes. Et moi, j'suis niveau zéro.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mon frère, il était niveau 61. Le plus fort du quartier. Hier soir, un mec a sonné chez nous. Au-dessus de sa tête, y'avait écrit : 99.",
+          "dit": "Mon frère, il était niveau soixante-et-un. Le plus fort du quartier. Hier soir, un mec a sonné chez nous. Au-dessus de sa tête, y'avait écrit : quatre-vingt-dix-neuf.",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Ça a duré quatre secondes.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Et moi, j'suis niveau zéro.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La ville où on donne ses souvenirs",
+      "texte": "Dans ma ville, tout le monde a un chiffre au-dessus de la tête. C'est ton niveau. Pour monter, tu vas à la Borne, sur la place. Tu poses ta main, et tu donnes un souvenir. Un vrai. Il sort de ta main, comme une bille de lumière. Plus un. Des vrais souvenirs, t'en as 100. Et le dernier, il est doré. C'est lui qui te tient debout. On y touche pas. Et si quelqu'un te donne un des siens, tu descends. Alors ici, personne donne rien à personne. Le boulanger, il est niveau 30. Il porte son four sur le dos. Mais il sait plus pourquoi il aimait le pain. Ma voisine, niveau 44. Elle soulève une voiture d'une main. Tous les matins, son fils lui dit bonjour. Et tous les matins, elle lui demande comment il s'appelle. Plus t'es fort, plus t'es vide. Alors retiens bien tout ce que j'vais te raconter. Abonne-toi, t'es ma sauvegarde. Parce qu'à la fin, moi, j'vais oublier. J'ai onze ans, et j'ai jamais rien donné. J'y arrive pas. À l'école, ils m'appellent Zéro. Mon frère, lui, il m'appelait Minus. Mais c'était pas pareil. Tous les soirs, il me tendait son poing. T'es prêt, Minus ? Né prêt. Un soir, il m'a montré sa bille dorée. J'lui ai demandé c'qu'y avait dedans. Il a dit : Ce qui me rend fort. Et quand tu te bats, regarde pas ce que le mec a gagné. Regarde ce qu'il a perdu. Hier soir. On mangeait des pâtes. Toc. Toc. Toc. Toutes les lumières de la rue se sont éteintes. Et pour la première fois de ma vie, j'ai vu mon frère avoir peur. Minus. Sous la table. Et tu sors pas. Un long manteau gris. Et autour du cou, une écharpe rouge. Une écharpe d'enfant. Trop petite pour lui. La tienne, elle brille plus que les autres. Tu l'auras pas. Une seconde. Mon frère frappe. Deux. Le mec a pas bougé. Trois. La bille dorée sort d'Elio, toute seule. Quatre. Il referme sa main dessus. Mon frère est pas tombé. Il a pas crié. Son chiffre a clignoté. Et il s'est éteint. Debout. En regardant sous la table. Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi. J'ai fermé les yeux. Rien. J'ai rouvert. Sa main tremblait. Et il pleurait. C'est quoi, ça ? Il a touché sa joue. Il savait pas ce que c'était. Et il est parti. Il a tué mon frère en quatre secondes. Et moi, il a pas pu me toucher. Le lendemain, toute la rue était là. Que des gens forts. J'ai demandé : qui vient avec moi ? Ils ont regardé leurs pieds. Il vit dans la tour. Y'a trois gardiens. 20. 40. 60. Oublie, petit. Oublier. C'est marrant, comme conseil. Ici, c'est comme ça qu'on devient fort. Alors j'suis allé à la Borne. J'ai posé ma main. Une bille est sortie. Et juste avant qu'elle parte, j'ai vu ce qu'y avait dedans. Un jour de pluie. J'attends devant l'école. Quelqu'un arrive en courant, trempé. Il me tend son poing. Et il m'appelle comme ça pour la toute première fois. Non ! Pas celui-là ! Plus un. J'ai serré le poing, et le mur a craqué. C'était trop bien. Et c'est ça qui m'a fait peur. J'suis rentré, j'ai pris sa photo, et j'ai voulu redire notre phrase. T'es prêt… T'es prêt… Il m'appelait comment ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Dans ma ville, tout le monde a un chiffre au-dessus de la tête. C'est ton niveau. Pour monter, tu vas à la Borne, sur la place. Tu poses ta main, et tu donnes un souvenir. Un vrai. Il sort de ta main, comme une bille de lumière.",
+          "pause_avant": 3.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Plus un.",
+          "dit": "Plusse un.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Des vrais souvenirs, t'en as 100. Et le dernier, il est doré. C'est lui qui te tient debout. On y touche pas. Et si quelqu'un te donne un des siens, tu descends. Alors ici, personne donne rien à personne.",
+          "dit": "Des vrais souvenirs, t'en as cent. Et le dernier, il est doré. C'est lui qui te tient debout. On y touche pas. Et si quelqu'un te donne un des siens, tu descends. Alors ici, personne donne rien à personne.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Le boulanger, il est niveau 30. Il porte son four sur le dos. Mais il sait plus pourquoi il aimait le pain.",
+          "dit": "Le boulanger, il est niveau trente. Il porte son four sur le dos. Mais il sait plus pourquoi il aimait le pain.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Ma voisine, niveau 44. Elle soulève une voiture d'une main. Tous les matins, son fils lui dit bonjour. Et tous les matins, elle lui demande comment il s'appelle.",
+          "dit": "Ma voisine, niveau quarante-quatre. Elle soulève une voiture d'une main. Tous les matins, son fils lui dit bonjour. Et tous les matins, elle lui demande comment il s'appelle.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Plus t'es fort, plus t'es vide.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors retiens bien tout ce que j'vais te raconter. Abonne-toi, t'es ma sauvegarde. Parce qu'à la fin, moi, j'vais oublier.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai onze ans, et j'ai jamais rien donné. J'y arrive pas. À l'école, ils m'appellent Zéro. Mon frère, lui, il m'appelait Minus. Mais c'était pas pareil. Tous les soirs, il me tendait son poing.",
+          "dit": "J'ai onze ans, et j'ai jamais rien donné. J'y arrive pas. À l'école, ils m'appellent Zéro. Mon frère, lui, il m'appelait Minusse. Mais c'était pas pareil. Tous les soirs, il me tendait son poing.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "elio",
+          "texte": "T'es prêt, Minus ?",
+          "dit": "T'es prêt, Minusse ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "ninod",
+          "texte": "Né prêt.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "nino",
+          "texte": "Un soir, il m'a montré sa bille dorée. J'lui ai demandé c'qu'y avait dedans. Il a dit :",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "elio",
+          "texte": "Ce qui me rend fort. Et quand tu te bats, regarde pas ce que le mec a gagné. Regarde ce qu'il a perdu.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Hier soir. On mangeait des pâtes.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Toc. Toc. Toc.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Toutes les lumières de la rue se sont éteintes. Et pour la première fois de ma vie, j'ai vu mon frère avoir peur.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "elio",
+          "texte": "Minus. Sous la table. Et tu sors pas.",
+          "dit": "Minusse. Sous la table. Et tu sors pas.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Un long manteau gris. Et autour du cou, une écharpe rouge. Une écharpe d'enfant. Trop petite pour lui.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "n99",
+          "texte": "La tienne, elle brille plus que les autres.",
+          "dit": "La tienne, elle brille plusse que les autres.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "elio",
+          "texte": "Tu l'auras pas.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Une seconde. Mon frère frappe.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Deux. Le mec a pas bougé.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Trois. La bille dorée sort d'Elio, toute seule.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Quatre. Il referme sa main dessus.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Mon frère est pas tombé. Il a pas crié. Son chiffre a clignoté. Et il s'est éteint. Debout. En regardant sous la table.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi. J'ai fermé les yeux.",
+          "pause_avant": 2.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Rien.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai rouvert. Sa main tremblait. Et il pleurait.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "n99",
+          "texte": "C'est quoi, ça ?",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a touché sa joue. Il savait pas ce que c'était. Et il est parti.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tué mon frère en quatre secondes. Et moi, il a pas pu me toucher.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Le lendemain, toute la rue était là. Que des gens forts. J'ai demandé : qui vient avec moi ?",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Ils ont regardé leurs pieds.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "voisine",
+          "texte": "Il vit dans la tour. Y'a trois gardiens. 20. 40. 60. Oublie, petit.",
+          "dit": "Il vit dans la tour. Y'a trois gardiens. vingt. quarante. soixante. Oublie, petit.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Oublier. C'est marrant, comme conseil. Ici, c'est comme ça qu'on devient fort.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'suis allé à la Borne. J'ai posé ma main. Une bille est sortie. Et juste avant qu'elle parte, j'ai vu ce qu'y avait dedans.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Un jour de pluie. J'attends devant l'école. Quelqu'un arrive en courant, trempé. Il me tend son poing. Et il m'appelle comme ça pour la toute première fois.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "ninod",
+          "texte": "Non ! Pas celui-là !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Plus un.",
+          "dit": "Plusse un.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai serré le poing, et le mur a craqué. C'était trop bien. Et c'est ça qui m'a fait peur.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "J'suis rentré, j'ai pris sa photo, et j'ai voulu redire notre phrase.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "T'es prêt…",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "T'es prêt…",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Il m'appelait comment ?",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Le gardien qui n'avait plus peur",
+      "texte": "Pour battre un niveau 20, j'ai donné la voix de ma mère. En trois jours, j'suis monté à 9. J'ai donné mon premier vélo. L'odeur de chez ma grand-mère. La voix de maman, quand elle m'endort. À chaque fois, j'me disais : celui-là, j'en ai pas besoin. C'est comme ça que ça commence. La tour, elle touche les nuages. Premier étage. Bako, niveau 20. Il a jamais perdu. 9 ? Ils m'envoient un 9 ? Il a tapé. J'ai volé contre le mur. J'me suis relevé. Il a retapé. Et là, dans ma tête, j'ai entendu mon frère. Regarde ce qu'il a perdu. Il avait des bosses partout. Il se cognait dans tout, et il s'en fichait. Et j'ai compris. Il avait donné sa première chute. Le mec, il savait plus qu'on pouvait tomber. Alors j'ai couru jusqu'au bord. Là où le sol est fissuré. Vas-y ! Tape plus fort ! Il a tapé. Le sol s'est ouvert sous lui. Et dans ses yeux, j'ai vu qu'il comprenait pas. J'aurais pu le laisser. J'lui ai attrapé la main. Pourquoi tu fais ça ? J'sais pas. J'crois que quelqu'un m'a appris. Il s'est assis. Il a regardé ses mains. Elles tremblaient. Pour la première fois depuis des années, il avait eu peur. Tu sais, le 99, il est arrivé ici comme toi. Tout petit. Il voulait venger quelqu'un. Qui ? Son petit frère.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Pour battre un niveau 20, j'ai donné la voix de ma mère.",
+          "dit": "Pour battre un niveau vingt, j'ai donné la voix de ma mère.",
+          "pause_avant": 1.6
+        },
+        {
+          "qui": "nino",
+          "texte": "En trois jours, j'suis monté à 9. J'ai donné mon premier vélo. L'odeur de chez ma grand-mère. La voix de maman, quand elle m'endort. À chaque fois, j'me disais : celui-là, j'en ai pas besoin.",
+          "dit": "En trois jours, j'suis monté à neuf. J'ai donné mon premier vélo. L'odeur de chez ma grand-mère. La voix de maman, quand elle m'endort. À chaque fois, j'me disais : celui-là, j'en ai pas besoin.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "C'est comme ça que ça commence.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "La tour, elle touche les nuages. Premier étage. Bako, niveau 20. Il a jamais perdu.",
+          "dit": "La tour, elle touche les nuages. Premier étage. Bako, niveau vingt. Il a jamais perdu.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "bako",
+          "texte": "9 ? Ils m'envoient un 9 ?",
+          "dit": "Neuf ? Ils m'envoient un neuf ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tapé. J'ai volé contre le mur. J'me suis relevé. Il a retapé. Et là, dans ma tête, j'ai entendu mon frère.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "elio",
+          "texte": "Regarde ce qu'il a perdu.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Il avait des bosses partout. Il se cognait dans tout, et il s'en fichait. Et j'ai compris. Il avait donné sa première chute. Le mec, il savait plus qu'on pouvait tomber. Alors j'ai couru jusqu'au bord. Là où le sol est fissuré.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "ninod",
+          "texte": "Vas-y ! Tape plus fort !",
+          "dit": "Vas-y ! Tape plusse fort !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tapé. Le sol s'est ouvert sous lui. Et dans ses yeux, j'ai vu qu'il comprenait pas.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "J'aurais pu le laisser.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "J'lui ai attrapé la main.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "bako",
+          "texte": "Pourquoi tu fais ça ?",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "ninod",
+          "texte": "J'sais pas. J'crois que quelqu'un m'a appris.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Il s'est assis. Il a regardé ses mains. Elles tremblaient. Pour la première fois depuis des années, il avait eu peur.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "bako",
+          "texte": "Tu sais, le 99, il est arrivé ici comme toi. Tout petit. Il voulait venger quelqu'un.",
+          "dit": "Tu sais, le quatre-vingt-dix-neuf, il est arrivé ici comme toi. Tout petit. Il voulait venger quelqu'un.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "ninod",
+          "texte": "Qui ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "bako",
+          "texte": "Son petit frère.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Niveau 97",
+      "texte": "Ce matin, une femme a pleuré en me voyant. Il paraît que c'est ma mère. J'suis niveau 41. J'compte plus ce que j'donne. J'pose la main, et ça sort. Plus un. Plus un. Plus un. Deuxième étage. Niveau 40. Il frappe tout ce qui bouge. Lui, il a donné les visages. Tous. Alors j'ai décroché un miroir, et j'l'ai mis devant lui. Il s'est arrêté. Il a demandé au mec dans le miroir : T'es qui, toi ? Il attend encore la réponse. Troisième étage. Niveau 60. Elle m'a mis par terre trois fois. Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais. C'est qui ? Quelqu'un qui se trompe de numéro. Alors j'ai décroché. Maman ? Tu rentres quand ? Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste. J'avais gagné. J'allais monter. Et elle m'a demandé : Et toi, petit ? Il s'appelle comment, celui que tu venges ? Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand. Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte. Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien. T'es prêt, Minus ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Ce matin, une femme a pleuré en me voyant.",
+          "pause_avant": 1.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Il paraît que c'est ma mère.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "J'suis niveau 41. J'compte plus ce que j'donne. J'pose la main, et ça sort. Plus un. Plus un. Plus un.",
+          "dit": "J'suis niveau quarante-et-un. J'compte plus ce que j'donne. J'pose la main, et ça sort. Plusse un. Plusse un. Plusse un.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Deuxième étage. Niveau 40. Il frappe tout ce qui bouge. Lui, il a donné les visages. Tous. Alors j'ai décroché un miroir, et j'l'ai mis devant lui. Il s'est arrêté. Il a demandé au mec dans le miroir :",
+          "dit": "Deuxième étage. Niveau quarante. Il frappe tout ce qui bouge. Lui, il a donné les visages. Tous. Alors j'ai décroché un miroir, et j'l'ai mis devant lui. Il s'est arrêté. Il a demandé au mec dans le miroir :",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "g40",
+          "texte": "T'es qui, toi ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Il attend encore la réponse.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Troisième étage. Niveau 60. Elle m'a mis par terre trois fois. Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais.",
+          "dit": "Troisième étage. Niveau soixante. Elle m'a mis par terre trois fois. Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "ninod",
+          "texte": "C'est qui ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "g60",
+          "texte": "Quelqu'un qui se trompe de numéro.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'ai décroché.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "enfant",
+          "texte": "Maman ? Tu rentres quand ?",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "J'avais gagné. J'allais monter. Et elle m'a demandé :",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "g60",
+          "texte": "Et toi, petit ? Il s'appelle comment, celui que tu venges ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand.",
+          "pause_avant": 3.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte.",
+          "dit": "Niveau quatre-vingt-dix-sept. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "n99",
+          "texte": "T'es prêt, Minus ?",
+          "dit": "T'es prêt, Minusse ?",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "La bille dorée",
+      "texte": "Et ma bouche, elle a répondu toute seule. Né prêt. Il a ouvert sa main. Dedans, y'avait une bille dorée. Elle brillait comme si elle respirait. Depuis que j'l'ai prise, j'entends cette phrase. Tous les soirs. Et j'vois un petit, en jaune. J'sais pas qui c'est. Mais j'ai peur qu'il lui arrive un truc. C'était moi. Le dernier souvenir de mon frère, celui qui le tenait debout… c'était moi. C'est pour ça que l'autre avait pas pu me toucher. J'avais 97 niveaux dans les bras. Un seul coup, et c'était fini. Mais si je frappe, la bille casse. Et mon frère, y'en a plus nulle part. Alors j'ai regardé ce qu'il avait perdu. L'écharpe. Elle est à qui ? J'sais plus. Il avait fait tout ça pour son petit frère. Et il savait même plus son prénom. C'était pas un monstre. C'était moi, dans dix ans. Alors j'ai ouvert ma main. Et j'lui ai donné une de mes billes. Moi, j'suis monté à 98. Et lui, il est descendu à 98. Pour la première fois, on était pareils. Derrière moi, la porte s'est ouverte. Bako. Le 40. La 60, avec son téléphone. Le boulanger. Ma voisine. Toute la rue. Et chacun a donné une bille. 90. 60. 30. 10. Et à chaque bille, il devenait plus petit. À zéro, y'avait plus qu'un mec fatigué, avec une écharpe d'enfant. Il l'a serrée contre lui. Et il a dit un prénom. Lou. Et il a pleuré. Mais cette fois, il savait pourquoi. Il m'a rendu la bille dorée. J'ai regardé dedans. J'ai une heure, peut-être deux. J'suis dans un petit lit. Et y'a un enfant qui me regarde, avec des yeux énormes. Il tend son poing, tout doucement, contre ma main. T'es prêt, Minus ? Mon frère, il était pas fort parce qu'il avait tout donné. Il était fort parce qu'il avait gardé ça. Il reviendra pas. J'ai beau être né prêt… ça, j'étais pas prêt. Depuis, dans ma rue, on se rend nos souvenirs. Un par un. Ma voisine, ce matin, elle a appelé son fils par son prénom. Et moi, tous les soirs, j'tends mon poing dans le vide. Et toi, tu sais ce qu'il faut répondre. Sauf que cette nuit, la Borne s'est allumée toute seule. Y'avait personne devant. Et elle a affiché un chiffre qui existe pas.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et ma bouche, elle a répondu toute seule.",
+          "pause_avant": 1.3
+        },
+        {
+          "qui": "ninod",
+          "texte": "Né prêt.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a ouvert sa main. Dedans, y'avait une bille dorée. Elle brillait comme si elle respirait.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "n99",
+          "texte": "Depuis que j'l'ai prise, j'entends cette phrase. Tous les soirs. Et j'vois un petit, en jaune. J'sais pas qui c'est. Mais j'ai peur qu'il lui arrive un truc.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "C'était moi.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Le dernier souvenir de mon frère, celui qui le tenait debout… c'était moi. C'est pour ça que l'autre avait pas pu me toucher.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "J'avais 97 niveaux dans les bras. Un seul coup, et c'était fini. Mais si je frappe, la bille casse. Et mon frère, y'en a plus nulle part.",
+          "dit": "J'avais quatre-vingt-dix-sept niveaux dans les bras. Un seul coup, et c'était fini. Mais si je frappe, la bille casse. Et mon frère, y'en a plus nulle part.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'ai regardé ce qu'il avait perdu.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "ninod",
+          "texte": "L'écharpe. Elle est à qui ?",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "n99",
+          "texte": "J'sais plus.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Il avait fait tout ça pour son petit frère. Et il savait même plus son prénom.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "C'était pas un monstre. C'était moi, dans dix ans.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'ai ouvert ma main. Et j'lui ai donné une de mes billes. Moi, j'suis monté à 98. Et lui, il est descendu à 98. Pour la première fois, on était pareils.",
+          "dit": "Alors j'ai ouvert ma main. Et j'lui ai donné une de mes billes. Moi, j'suis monté à quatre-vingt-dix-huit. Et lui, il est descendu à quatre-vingt-dix-huit. Pour la première fois, on était pareils.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Derrière moi, la porte s'est ouverte. Bako. Le 40. La 60, avec son téléphone. Le boulanger. Ma voisine. Toute la rue. Et chacun a donné une bille.",
+          "dit": "Derrière moi, la porte s'est ouverte. Bako. Le quarante. La soixante, avec son téléphone. Le boulanger. Ma voisine. Toute la rue. Et chacun a donné une bille.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "nino",
+          "texte": "90. 60. 30. 10. Et à chaque bille, il devenait plus petit.",
+          "dit": "Quatre-vingt-dix. soixante. trente. dix. Et à chaque bille, il devenait plus petit.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "À zéro, y'avait plus qu'un mec fatigué, avec une écharpe d'enfant. Il l'a serrée contre lui. Et il a dit un prénom.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "n99z",
+          "texte": "Lou.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Et il a pleuré. Mais cette fois, il savait pourquoi.",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "nino",
+          "texte": "Il m'a rendu la bille dorée. J'ai regardé dedans.",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai une heure, peut-être deux. J'suis dans un petit lit. Et y'a un enfant qui me regarde, avec des yeux énormes. Il tend son poing, tout doucement, contre ma main.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "elioe",
+          "texte": "T'es prêt, Minus ?",
+          "dit": "T'es prêt, Minusse ?",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "nino",
+          "texte": "Mon frère, il était pas fort parce qu'il avait tout donné. Il était fort parce qu'il avait gardé ça.",
+          "pause_avant": 1.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Il reviendra pas. J'ai beau être né prêt… ça, j'étais pas prêt.",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "nino",
+          "texte": "Depuis, dans ma rue, on se rend nos souvenirs. Un par un. Ma voisine, ce matin, elle a appelé son fils par son prénom.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "nino",
+          "texte": "Et moi, tous les soirs, j'tends mon poing dans le vide. Et toi, tu sais ce qu'il faut répondre.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Sauf que cette nuit, la Borne s'est allumée toute seule. Y'avait personne devant. Et elle a affiché un chiffre qui existe pas.",
+          "pause_avant": 4.4
+        }
+      ]
+    }
+  ]
+}

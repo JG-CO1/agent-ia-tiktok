@@ -32,12 +32,24 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | **livré** le 25 décembre 2026, pour le 4 janvier 2027 (compteur à 32) | **voix faites et transcrites le 25 décembre 2026** |
 | 22 | Lot 48 (règle n°33 « le numéro effacé », la vétérinaire qui prête une voix, « on y va ») | **livré** le 25 décembre 2026, pour le 5 janvier 2027 (compteur à 33) | **voix faites et transcrites le 25 décembre 2026** |
 | 23 | Lot 49 (règle n°34 « attendre tout seul » et retour des statues, le camping qui rejoue les ombres, le code wifi de mamie) | **LIVRÉ le 25 décembre 2026** (camping, règle n°34, code wifi ; compteur 34) | **voix faites et transcrites le 25 décembre 2026** |
-| 24 | Lot 50 (règle n°35 « un gant tout seul », la boulangerie des souvenirs, la famille qui met des notes) | textes, accroches et régie faits, boulangerie, gant et avis : décors en cours (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
+| 24 | Lot 50 (règle n°35 « un gant tout seul », la boulangerie des souvenirs, la famille qui met des notes) | textes, accroches et régie faits, boulangerie : décor fini ; gant et avis : décors en cours ; rendu après « Niveau 99 » (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | 25 | Lot 51 (règle n°36 « Laisse, je vais le faire », le marché où l'on vend ses défauts, grondé par le moi de demain) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | 26 | Lot 52 (règle n°37 « marcher dans les pas d'un autre » et retour de la mer, la salle d'arcade qui se paie en souvenirs, le pouce qui démissionne) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | 27 | Lot 53 (règle n°38 « jeter une vieille clé », le parking où les voitures vendues refont leur dernier voyage, les expressions qui arrivent en vrai) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | **rendu** (24 décembre 2026), contrôles réels sans alerte grave | `output/test-reel/` ; à regarder par Gabriel, pas à publier |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
+
+## Niveau 99 : priorité (demandes de Gabriel, 25 décembre 2026, 23 h 44 et 23 h 49)
+
+Script : `docs/NIVEAU-99-FILM.md` ; mise en scène : `docs/niveau99-regie.md`. Passe avant les lots pas encore commencés et avant les longues L1 à L6. **Rien n'est publié : Gabriel regarde d'abord.** Dans aucun lot du jour. Avance de Shorts quotidiens déjà livrée : jusqu'au 6 janvier 2027.
+
+| Ordre | Quoi | Dossier | Statut |
+|---|---|---|---|
+| 1 | Short n°1 (épisode 1), 88 s | `output/video_S_niveau99_ep1` | voix faite et transcrite ; décors en construction |
+| 2 | Le film complet, 16:9, 9 min 29, 4 chapitres (et 4 parties coupées) | `output/video_LONGUE_niveau99` | voix faite ; décors en construction |
+| 3 | Shorts n°2, 3 et 4, tirés du film | `output/video_S_niveau99_ep2` à `ep4` | après le film, mêmes décors, mêmes voix |
+
+Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au film et à ses Shorts).
 
 ## Longues de hits (ordre du 24 décembre 2026)
 
