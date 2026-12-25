@@ -7,7 +7,7 @@
  *  4. La mer : `mer(T, { gels: [[t0, t1]] })`, `surface(M)`, `lame({...})`, `suspendues(...)` : tout est dans `mer.ts` ; un lieu l'affiche par `eaux(d, T, ou)`.
  *  5. La lampe : `troisCoups(T, t0)` = 0..1 (LE rythme du film, durée `D_COUPS`) ; `lampePoche(L, M, on)` (le garçon), `lampeTempete(L, M, on)` (papa), couleur `LAMPE`, `halo(L, p, cam, r, k)`.
  *  6. Objets : `echarpeCou(L, sq, T)`, `echarpeTenue(L, a, b, T)`, `echarpePliee(L, p, ry)` · `tasse3(L, p, i, T, cam, fume)` · `oeil(L, p, taille, r, M)` · `retroviseur(L, sq)`.
- *  7. Décor : `ville({ sans })` (la ville du Short, sans la dune), `villeSoir()`, `plage(L)` (sable solide), `maisonDos(L, p, spec)` (façade vers la mer, dos AVEUGLE), `dune()` (chap. 5 et 6 seulement).
+ *  7. Décor : `ville(cle, (p) => garder?)` (la ville du Short, sans la dune, sans les façades que `garde` refuse), `villeSoir()`, `plage(L)` (sable solide), `maisonDos(L, p, spec)` (façade vers la mer, dos AVEUGLE), `dune()` (chap. 5 et 6 seulement).
  *  8. Lumières de base : `HEURE.laiteux | or | gris | nuitNoire | bleue | lampions | aube` (type Eclairage), à étaler avec `{ ...HEURE.or, … }` ; un chapitre = une couleur (régie).
  *  9. Chapitres 1 à 4 : jamais la dune ni la cabane à l'image. Personne ne regarde la ville : on parle côte à côte, on tend par-dessus l'épaule, on rentre à reculons.
  */

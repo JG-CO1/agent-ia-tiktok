@@ -1,7 +1,7 @@
 # « Ne lui parle jamais », l'histoire complète (longue de hit L6) : régie
 
 Version longue du Short `regle-statue` (règle n°3, monde `conte/statue/`, deuxième vidéo la plus vue de la chaîne). Récit `histoires/recits/longue-statue.json` : **ne le modifie jamais**. Environ 9 min 30, 1920×1080, 30 i/s, rendu cinéma, sous-titres mot par mot en bas.
-**La voix n'est pas encore enregistrée** : minutage ESTIMÉ. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)` (indices ci-dessous à vérifier avec `npx tsx scripts/mots.ts longue-statue`).
+**La voix est enregistrée** (25 décembre 2026, 549 s) : `minutage.json` est le vrai. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)` (indices ci-dessous à vérifier avec `npx tsx scripts/mots.ts longue-statue`).
 Un seul monde `video/histoire/blocs/conte/longuestatue/`, coupé en 5 lieux, même organisation et mêmes contrats que `docs/longue-mer-regie.md` (remplace `longuemer` par `longuestatue`, `longue-mer` par `longue-statue`). Univers du hit à relire : `conte/statue/{monde,histoire,objets,statue,rig,Decor}`. Le Short date du lot 12 : on garde ses lieux, ses couleurs et ses personnages, refaits au niveau actuel (rendu cinéma, matières, trois profondeurs, vie de fond). Bruitages `longuestatue-<lieu>`.
 
 ## Ce que le spectateur du hit doit reconnaître

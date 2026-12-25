@@ -11,7 +11,7 @@ export const texEnseigne = (lignes: string[], ratio: number, patte = true): THRE
     c.fillStyle = "#1E5A48"; c.fillRect(0, 0, w, h);
     c.strokeStyle = "#F3D08A"; c.lineWidth = 14; rr(c, 20, 20, w - 40, h - 40, 40); c.stroke(); c.lineWidth = 4; rr(c, 40, 40, w - 80, h - 80, 28); c.stroke();
     const n = lignes.length, dy = (h - 90) / n;
-    lignes.forEach((l, i) => ecrire(c, l, w / 2, 45 + dy * (i + 0.5) + 4, w * 0.83, dy * 0.82, i === n - 1 ? "#FFD978" : "#FFF3DC"));
+    lignes.forEach((l, i) => ecrire(c, l, w / 2, 45 + dy * (i + 0.5) + 4, w * (patte && n === 1 ? 0.7 : 0.83), dy * 0.82, i === n - 1 ? "#FFD978" : "#FFF3DC"));
     if (patte) for (const x of [86, w - 86]) { c.fillStyle = "#F3D08A"; ell(c, x, h - 74, 17, 14); for (const [a, b] of [[-20, -20], [-7, -29], [8, -29], [21, -20]]) ell(c, x + a, h - 74 + b, 6.5, 9); }
   });
 /** Étiquette de laiton d'un sablier. */

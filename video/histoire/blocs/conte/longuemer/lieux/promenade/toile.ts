@@ -7,7 +7,7 @@ const craie = (c: Ctx, larg: number): void => { c.strokeStyle = "#FFFFFF"; c.lin
 const TRAITS: Array<Array<[number, number]>> = [
   [[0, 4], [52, 4], [22, 100]], [[12, 52], [44, 52]], // 7
   [[92, 36], [126, 74]], [[126, 36], [92, 74]], // ×
-  Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * 2 * Math.PI; return i <= 40 ? [196 + 27 * Math.sin(2 * a) * 0.5 * 2 * (Math.cos(a) > 0 ? 0.86 : 1), 50 - 48 * Math.cos(a)] as [number, number] : [0, 0]; }), // 8
+  Array.from({ length: 41 }, (_, i): [number, number] => { const a = (i / 40) * 2 * Math.PI; return [196 + 27 * Math.sin(2 * a) * (Math.cos(a) > 0 ? 0.86 : 1), 50 - 48 * Math.cos(a)]; }), // 8
   [[252, 44], [296, 44]], [[252, 66], [296, 66]], // =
   [[372, 4], [334, 4], [330, 46], [350, 40], [370, 48], [378, 68], [368, 90], [348, 99], [326, 90]], // 5
   [[446, 6], [418, 30], [406, 62], [412, 88], [430, 99], [450, 92], [456, 72], [446, 56], [428, 54], [410, 68]], // 6

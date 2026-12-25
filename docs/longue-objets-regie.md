@@ -1,7 +1,7 @@
 # « Trouvé, c'est gagné », l'histoire complète (longue de hit L5) : régie
 
 Version longue du Short `objets-trouves` (monde `conte/objetstrouves/`). Récit `histoires/recits/longue-objets.json` : **ne le modifie jamais**. Environ 8 min 25, 1920×1080, 30 i/s, rendu cinéma, sous-titres mot par mot en bas.
-**La voix n'est pas encore enregistrée** : minutage ESTIMÉ. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)`.
+**La voix est enregistrée** (25 décembre 2026, 494 s) : `minutage.json` est le vrai. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)`.
 Un seul monde `video/histoire/blocs/conte/longueobjets/`, coupé en 5 lieux, même organisation et mêmes contrats que `docs/longue-mer-regie.md` (remplace `longuemer` par `longueobjets`, `longue-mer` par `longue-objets`). Univers du hit à relire : `conte/objetstrouves/{monde,histoire,objets,Decor}`. Le Short date du lot 5 : on garde ses lieux, ses couleurs et ses personnages, refaits au niveau actuel (rendu cinéma, matières, trois profondeurs, vie de fond). Bruitages `longueobjets-<lieu>`.
 
 ## Ce que le spectateur du hit doit reconnaître

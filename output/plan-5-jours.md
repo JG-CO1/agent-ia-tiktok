@@ -46,9 +46,9 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | L1 | Interdit de tourner le dos à la mer | texte complet (8 433 signes, 6 chapitres) ; décors en construction depuis le 25 décembre 2026 (premier lieu : la promenade) | **voix faite et transcrite le 25 décembre 2026** (8 min 48, 3 782 crédits) |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 05) |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (9 min 25) |
-| L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | voix en cours le 25 décembre 2026 |
-| L5 | Tout ce qu'on trouve devient à soi | texte complet écrit (environ 7 550 signes, environ 8 min 25, 6 chapitres) et mise en scène écrits ; décor à suivre | voix en cours le 25 décembre 2026 |
-| L6 | On ne parle jamais à la statue (règle n°3, 59 431 vues) | texte complet (8 390 signes, environ 9 min 30, 6 chapitres, 3 voix féminines) et mise en scène écrits ; décor à suivre | voix en cours le 25 décembre 2026 |
+| L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 08) |
+| L5 | Tout ce qu'on trouve devient à soi | texte complet écrit (environ 7 550 signes, environ 8 min 25, 6 chapitres) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 14) |
+| L6 | On ne parle jamais à la statue (règle n°3, 59 431 vues) | texte complet (8 390 signes, environ 9 min 30, 6 chapitres, 3 voix féminines) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (9 min 09) |
 | suite | le mur qui cachait maman, les règles les plus vues, puis les hits récents | à écrire | voix : quota ElevenLabs |
 
 ## Crédits ElevenLabs et ordre de reprise des voix (24 décembre 2026)
@@ -58,7 +58,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 - **Avant la recharge** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
 - D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
 - **Voix déjà faites** : tous les lots jusqu'au 45, et les longues Muhammad Ali, Zidane et Marie Curie.
-- **Voix faites le 25 décembre 2026, un seul passage chacune** : les lots 46, 47, 48, 49, 50, 51, 52 et 53 (Shorts du 3 au 10 janvier), pour environ 11 300 crédits, transcriptions de contrôle comprises. Suivent les longues de hits L1 à L6.
+- **Voix faites le 25 décembre 2026, un seul passage chacune** : les lots 46, 47, 48, 49, 50, 51, 52 et 53 (Shorts du 3 au 10 janvier), pour environ 11 300 crédits, transcriptions de contrôle comprises. Puis les six longues de hits L1 à L6, elles aussi en un seul passage, pour environ 21 600 crédits. **Solde lu le 25 décembre à 17 h 10 (UTC) : 22 108 crédits**, de quoi faire les voix d'une quinzaine de lots de plus. Plus aucune voix n'attend : le reste est du décor, du rendu et des contrôles.
 - **À savoir** : les Shorts sont prêts en voix jusqu'au 10 janvier (lot 53).
 - **Ordre de reprise** quand Gabriel annonce la recharge : 1) les Shorts les plus proches de leur date, un lot complet à la fois, A puis B puis C ; 2) les longues de hits, dans l'ordre L1 à L6.
 - Un seul passage par voix, pas d'essai, et jamais de voix locale pour une vidéo publiable.
