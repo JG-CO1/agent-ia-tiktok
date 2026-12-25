@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-23-3-unslop-godot-bugs-jeu",
-      "titre": "Trouver les bugs de ton jeu Godot avec un agent",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-23T17:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Un outil cherche les liens cassés de ton jeu Godot et teste les corrections sur une copie. Tu l'essaierais sur quel jeu ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #godot #apprendresurtiktok",
-      "commentaire_epingle": "Quel bug de jeu t'a le plus fait perdre de temps ?"
-    },
-    {
       "id": "2026-12-24-1-gamedev-craft-audit-jeu",
       "titre": "Faire auditer ton jeu par un agent : 20 skills",
       "format": "decouverte",

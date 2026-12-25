@@ -156,3 +156,7 @@
 {"date":"2026-12-25T14:01:25.285Z","niveau":"ok","etape":"publication","message":"2026-12-25-2-small-business-factures-service : "}
 {"date":"2026-12-25T14:01:25.292Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-25T14:01:25.751Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-25T17:14:43.228Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-25T17:15:32.780Z","niveau":"warn","etape":"publication","message":"2026-12-25-3-claude-3d-builds-impression : YouTube : encore private (programmée 2026-12-25T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhYSlcnpSdC/"}
+{"date":"2026-12-25T17:15:32.787Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-25T17:15:33.199Z","niveau":"ok","etape":"legendes","message":"103 légende(s) TikTok, dont 12 brouillon(s) à publier"}

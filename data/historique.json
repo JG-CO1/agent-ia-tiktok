@@ -2864,6 +2864,27 @@
         "permalien": "https://www.instagram.com/reel/DhX3KDxzZ6n/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-25-3-claude-3d-builds-impression",
+      "date": "2026-12-25T19:00:00+01:00",
+      "titre": "Décris un objet, Claude le modélise pour ton imprimante 3D",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude 3D Builds (bêta, annoncé le 21 décembre 2026) : décrire un objet, obtenir un modèle 3D à imprimer",
+      "sources": [
+        "https://claude.com/resources/articles/claude-3d-builds"
+      ],
+      "youtube": {
+        "id": "sJhePfakmKo",
+        "url": "https://youtube.com/shorts/sJhePfakmKo",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18099803123675273",
+        "permalien": "https://www.instagram.com/reel/DhYSlcnpSdC/",
+        "statut": "publie"
+      }
     }
   ]
 }
