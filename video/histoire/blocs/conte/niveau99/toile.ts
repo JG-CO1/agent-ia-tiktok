@@ -83,3 +83,19 @@ export function texBandeau(): CanvasTexture {
     for (const [m, q] of M) { c.strokeStyle = "#0B0B10"; c.lineWidth = 32; c.strokeText(m, x, 108); c.fillStyle = q; c.fillText(m, x, 108); x += c.measureText(m).width + e * t; }
   });
 }
+/** Halo rond teinté (additif) : bleu clair des chiffres et des billes, doré de LA bille, ambre des lampes. */
+export function texLueur(c0 = "#9CCBFF"): CanvasTexture {
+  return texture(`n99-lueur|${c0}`, 128, 128, (c) => {
+    c.fillStyle = "#000000"; c.fillRect(0, 0, 128, 128);
+    const G = c.createRadialGradient(64, 64, 2, 64, 64, 63), p = (i: number) => parseInt(c0.slice(i, i + 2), 16);
+    for (const [k, a] of [[0, 0.85], [0.18, 0.5], [0.42, 0.2], [0.7, 0.06], [1, 0]]) G.addColorStop(k, `rgba(${p(1)},${p(3)},${p(5)},${a})`);
+    c.fillStyle = G; c.fillRect(0, 0, 128, 128);
+  });
+}
+/** Anneau d'air (onde de choc) : blanc bleuté, fond transparent. */
+export function texAnneau(): CanvasTexture {
+  return texture("n99-anneau", 256, 256, (c) => {
+    c.clearRect(0, 0, 256, 256);
+    for (let i = 0; i < 16; i++) { c.strokeStyle = `rgba(226,240,255,${0.07 + 0.6 * Math.exp(-(((i - 11) / 2.6) ** 2))})`; c.lineWidth = 6; c.beginPath(); c.arc(128, 128, 62 + i * 4, 0, 7); c.stroke(); }
+  });
+}

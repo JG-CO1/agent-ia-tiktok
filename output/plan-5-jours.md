@@ -55,7 +55,7 @@ Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au fil
 
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
-| L1 | Interdit de tourner le dos à la mer | texte complet (8 433 signes, 6 chapitres) ; décors en construction depuis le 25 décembre 2026 (premier lieu : la promenade) | **voix faite et transcrite le 25 décembre 2026** (8 min 48, 3 782 crédits) |
+| L1 | Interdit de tourner le dos à la mer | texte complet (8 433 signes, 6 chapitres) ; décors des 6 chapitres finis ; ouverture et chapitres 1 à 4 rendus ; chapitres 5 et 6 après le film « Niveau 99 » | **voix faite et transcrite le 25 décembre 2026** (8 min 48, 3 782 crédits) |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 05) |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (9 min 25) |
 | L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 08) |

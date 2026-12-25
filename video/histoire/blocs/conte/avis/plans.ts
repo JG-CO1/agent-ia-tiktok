@@ -57,12 +57,12 @@ export const PLANS_AVIS: PlanGen[] = [
   // 11. LES TÉLÉPHONES
   P("s11p1", "plus personne a parlé", 10, 0, (c) => v(m3([-1.9, 6.4, 7.6], [-1.2, 6.1, 7.2], lisse(c.p)), [0.0, 1.15, 0.2], 50, 0.5, 0.56, { flou: 0.0 })),
   P("s11p2", "sa mère a changé son avis", 10, 4, (c) => v(m3([1.7, 4.1, 8.7], [1.2, 3.9, 8.2], lisse(c.p)), [0.0, 1.3, 0.3], 52, 0.5, 0.58, { flou: 0.05 })),
-  P("s11p3", "son père aussi ; et le chien : une étoile et demie", 10, 10, (c) => sol(m3([1.5, 2.0, 7.9], [1.2, 1.95, 7.4], lisse(c.p)), 0.92, 2.4, { flou: 0.15 })),
+  P("s11p3", "son père aussi ; et le chien : une étoile et demie", 10, 10, (c) => sol(m3([1.6, 2.0, 8.2], [1.35, 1.95, 7.7], lisse(c.p)), 0.8, 2.4, { flou: 0.15 })),
   // 12. SPONSORISÉ
   P("s12p1", "« C'est trop mignon. Merci, frérot. »", 11, 0, (c) => sol(m3([0.4, 1.85, 8.9], [0.1, 1.8, 8.5], lisse(c.p)), -0.03, 0.9, { flou: 0.25 })),
   P("s12p2", "« De rien. C'est sponsorisé. »", 11, 5, (c) => sol(m3([-2.6, 1.6, 8.6], [-2.2, 1.65, 8.2], lisse(c.p)), -0.22, 0.9, { flou: 0.2 })),
   P("s12p3", "« Par qui ?! »", 11, 9, (c) => sol(m3([2.4, 1.75, 8.0], [2.1, 1.75, 7.7], lisse(c.p)), -0.03, 0.9, { flou: 0.2 })),
-  P("s12p4", "« Par tes frites. »", 11, 12, (c) => v(m3([0.5, 4.5, 8.0], [0.15, 4.2, 7.6], lisse(c.p)), [-0.06, 1.35, 0.35], 50, 0.5, 0.53, { flou: 0.05 })),
+  P("s12p4", "« Par tes frites. »", 11, 12, (c) => v(m3([0.4, 4.4, 8.2], [0.05, 4.1, 7.8], lisse(c.p)), [-0.14, 1.35, 0.35], 50, 0.5, 0.53, { flou: 0.05 })),
   // 13. ET TOI ?
   P("s13p1", "et toi, ta famille, elle te mettrait combien d'étoiles ? le grille-pain se vexe", 12, 0, (c) => sol(m3([0.35, 1.85, 9.1], [0.02, 1.85, 8.4], lisse(c.p)), -0.02, 0.9, { flou: 0.1 })),
 ];
