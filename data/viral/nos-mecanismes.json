@@ -288,6 +288,16 @@
   "Ze3vbxHQnOQ": { "format": "histoire_A", "mecanismes": ["interdit_lieu_familier"] },
   "VE9WUklKzVc": { "format": "histoire_A", "mecanismes": ["lieu_mystere"] },
   "cijLHomyZas": { "format": "histoire_A", "mecanismes": ["regle_collective"] },
+  "Eii9nTusz8A": { "format": "histoire_A", "mecanismes": ["lieu_mystere", "interdit_lieu_familier"] },
+  "zbhiTZGTPuY": { "format": "regle_B", "mecanismes": ["regle_collective", "interdit_lieu_familier"] },
+  "Ec6yGGGRMwk": { "format": "regle_B", "mecanismes": ["regle_collective"] },
+  "6Wl1aJE9cRA": { "format": "histoire_A", "mecanismes": ["humour_absurde"] },
+  "FayawcMIN3g": { "format": "longue", "mecanismes": ["live_ia"] },
+  "49k7NtFGF54": { "format": "longue", "mecanismes": ["live_ia"] },
+  "h2E8dpHGvOo": { "format": "longue", "mecanismes": ["live_ia"] },
+  "ZusJkaY6pzo": { "format": "longue", "mecanismes": ["live_ia"] },
+  "XIGoFEqC8lw": { "format": "longue", "mecanismes": ["live_ia"] },
+  "NGSEMELPseA": { "format": "longue", "mecanismes": ["live_ia"] },
   "gD7hQCrlouQ": {
     "format": "longue",
     "mecanismes": [

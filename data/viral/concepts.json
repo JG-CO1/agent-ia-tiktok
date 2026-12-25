@@ -866,5 +866,440 @@
     ],
     "cree_le": "2026-12-23",
     "statut": "propose"
+  },
+  "bilan-ville-a": {
+    "id": "bilan-ville-a",
+    "source_cle": "nom:virlo-roblox-replay-2026",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, la mairie affiche le bilan de ton année… le mien compte un habitant de trop",
+    "accroche": "Dans ma ville, le 31, la mairie affiche le bilan de ton année, et le mien compte une personne de trop à table.",
+    "deroulement": [
+      "Les bilans sortent sur les portes : repas, rires, nuits sans dormir.",
+      "Le mien indique « repas à deux : 365 », alors que je mange seul depuis le départ de ma mère.",
+      "Je laisse une assiette ce soir-là et je fais semblant de dormir."
+    ],
+    "chute": "C'est ma mère : elle vient chaque nuit, et le bilan le savait avant moi.",
+    "question_finale": "Quel chiffre tu aurais peur de lire sur ton bilan ?",
+    "mecanisme_viral": "Bilan personnel de fin d'année, parent disparu et retournement, notre mécanisme le mieux classé.",
+    "sons_suggeres": [
+      {
+        "description": "Un coup de tampon par ligne de bilan, puis silence, composition originale"
+      }
+    ],
+    "montage": [
+      "Une ligne du bilan par coup sonore",
+      "Silence avant l'ombre à table"
+    ],
+    "ne_pas_reprendre": [
+      "l'interface, les statistiques et la marque du bilan Roblox",
+      "l'audio de la tendance",
+      "les vidéos et pseudos sources"
+    ],
+    "mecanismes": [
+      "bilan_annuel",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/bilan-ville-a.md"
+  },
+  "bilan-ville-b": {
+    "id": "bilan-ville-b",
+    "source_cle": "nom:virlo-roblox-replay-2026",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : à minuit, ton bilan efface la personne que tu as le moins appelée",
+    "accroche": "Règle de la ville : à minuit, la personne que tu as le moins appelée cette année disparaît de tes photos.",
+    "deroulement": [
+      "Toute la ville téléphone en panique le 31 au soir.",
+      "Je compte mes appels : il reste un numéro que je n'ose pas faire.",
+      "La silhouette de mon père pâlit sur la photo."
+    ],
+    "chute": "J'appelle : c'est lui qui décroche en disant qu'il essayait de m'effacer de la sienne pour ne plus souffrir.",
+    "question_finale": "Tu appellerais qui avant minuit ?",
+    "mecanisme_viral": "Compte à rebours, voix retrouvée et envoi à un proche.",
+    "sons_suggeres": [
+      {
+        "description": "Tonalité de téléphone sur compte à rebours, originale"
+      }
+    ],
+    "montage": [
+      "Compteur d'appels à l'écran",
+      "Photo qui pâlit à chaque seconde"
+    ],
+    "ne_pas_reprendre": [
+      "l'interface du bilan Roblox",
+      "son audio"
+    ],
+    "mecanismes": [
+      "bilan_annuel",
+      "voix_retrouvee",
+      "objet_souvenir"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "bilan-ville-c": {
+    "id": "bilan-ville-c",
+    "source_cle": "nom:virlo-roblox-replay-2026",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, ton bilan de l'année est lu au mégaphone… devant tout le monde",
+    "accroche": "Dans cette ville, le maire lit ton bilan de l'année au mégaphone.",
+    "deroulement": [
+      "La boulangère : « douze mille croissants, zéro partagé ».",
+      "Le facteur : « quatre cents lettres lues avant de les livrer ».",
+      "Mon tour arrive, je tente de couper le micro avec une baguette."
+    ],
+    "chute": "Mon bilan : « a saboté le mégaphone », lu par le mégaphone de secours.",
+    "question_finale": "C'est quoi la ligne la plus gênante de ton année ?",
+    "mecanisme_viral": "Honte publique absurde en escalade avec chute en boucle.",
+    "sons_suggeres": [
+      {
+        "description": "Larsen comique et fanfare coupée net, originaux"
+      }
+    ],
+    "montage": [
+      "Zoom sur chaque accusé",
+      "Coupe sèche sur le second mégaphone"
+    ],
+    "ne_pas_reprendre": [
+      "interface et marque du bilan Roblox",
+      "audio de la tendance"
+    ],
+    "mecanismes": [
+      "bilan_annuel",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "temps-pause-a": {
+    "id": "temps-pause-a",
+    "source_cle": "yt:QTzspguvkoY",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, on peut mettre l'année en pause pour quelqu'un… ma mère l'a fait pour moi",
+    "accroche": "Dans ma ville, tant qu'un sablier reste couché, l'année ne finit pas, et le nôtre est couché depuis trois ans.",
+    "deroulement": [
+      "Chez nous, c'est toujours le 31 décembre ; le sapin n'a jamais été rangé.",
+      "Ma mère refuse que je touche au sablier.",
+      "Je trouve un carnet avec la date du jour où j'aurais dû ne pas me réveiller."
+    ],
+    "chute": "Elle a arrêté l'année pour moi ; si je redresse le sablier, elle m'oublie et je continue.",
+    "question_finale": "Tu redresserais le sablier ?",
+    "mecanisme_viral": "Temps suspendu par amour, secret du parent et choix final.",
+    "sons_suggeres": [
+      {
+        "description": "Tic-tac qui s'arrête net, composition originale"
+      }
+    ],
+    "montage": [
+      "Sablier couché dès la première image",
+      "Image figée avant la révélation"
+    ],
+    "ne_pas_reprendre": [
+      "le grand-père et la mort suspendue de la source",
+      "titre, personnages et dialogues de Gorgon Roblox"
+    ],
+    "mecanismes": [
+      "temps_suspendu",
+      "parent_present",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/temps-pause-a.md"
+  },
+  "temps-pause-b": {
+    "id": "temps-pause-b",
+    "source_cle": "yt:QTzspguvkoY",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : une heure offerte à quelqu'un, c'est une heure de ta voix en moins",
+    "accroche": "Règle de la ville : tu peux offrir du temps à quelqu'un, mais tu le paies avec ta voix.",
+    "deroulement": [
+      "Les vieux parlent beaucoup : ils n'ont rien offert.",
+      "Ma grande sœur ne dit plus un mot depuis l'hiver où j'ai été malade.",
+      "Je trouve ses heures comptées à la craie sous mon lit."
+    ],
+    "chute": "Je lui rends une heure : ses premiers mots sont de me demander de la reprendre.",
+    "question_finale": "À qui tu offrirais une heure ?",
+    "mecanisme_viral": "Sacrifice caché et voix retrouvée.",
+    "sons_suggeres": [
+      {
+        "description": "Craie sur bois puis voix lointaine, originales"
+      }
+    ],
+    "montage": [
+      "Traits de craie comptés à l'écran",
+      "Silence avant la première phrase"
+    ],
+    "ne_pas_reprendre": [
+      "le grand-père de la source",
+      "son titre et sa chute"
+    ],
+    "mecanismes": [
+      "temps_suspendu",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "temps-pause-c": {
+    "id": "temps-pause-c",
+    "source_cle": "yt:QTzspguvkoY",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, mon papi a mis le lundi en pause… on est dimanche depuis 8 mois",
+    "accroche": "Dans cette ville, mon papi a mis le lundi en pause, et on est dimanche depuis huit mois.",
+    "deroulement": [
+      "Au début tout le monde fait la sieste.",
+      "Le poulet rôti du dimanche revient chaque jour, les habitants craquent.",
+      "La ville assiège la maison de papi avec des réveils."
+    ],
+    "chute": "Il relance le temps, on est lundi : toute la ville lui redemande la pause.",
+    "question_finale": "Tu mettrais quel jour en pause ?",
+    "mecanisme_viral": "Souhait universel, escalade et retournement comique.",
+    "sons_suggeres": [
+      {
+        "description": "Concert de réveils en bruitage original"
+      }
+    ],
+    "montage": [
+      "Calendrier qui ne tourne pas",
+      "Accélération des réveils"
+    ],
+    "ne_pas_reprendre": [
+      "la mort suspendue et le ton dramatique de la source",
+      "titre de Gorgon Roblox"
+    ],
+    "mecanismes": [
+      "temps_suspendu",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "mot-allergie-a": {
+    "id": "mot-allergie-a",
+    "source_cle": "yt:lWyuack82l0",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, chacun est allergique à un mot… le mien, c'est « maman »",
+    "accroche": "Dans ma ville, chacun est allergique à un mot, et le mien, c'est « maman ».",
+    "deroulement": [
+      "À l'école, chacun porte une carte avec son mot à éviter.",
+      "On m'a toujours dit que ma mère était partie pour ça.",
+      "Je trouve sa carte : son mot à elle, c'est mon prénom."
+    ],
+    "chute": "Elle n'est jamais partie : elle vit dans la maison d'en face pour ne plus avoir à m'appeler.",
+    "question_finale": "Tu dirais le mot, même si ça te fait mal ?",
+    "mecanisme_viral": "Règle personnelle, amour empêché et parent disparu.",
+    "sons_suggeres": [
+      {
+        "description": "Note aiguë à chaque mot retenu, originale"
+      }
+    ],
+    "montage": [
+      "Mot masqué à l'écran",
+      "Zoom sur la carte, silence"
+    ],
+    "ne_pas_reprendre": [
+      "les personnages et le déroulement de Hey Darma",
+      "son titre traduit tel quel"
+    ],
+    "mecanismes": [
+      "interdit_mot",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/mot-allergie-a.md"
+  },
+  "mot-allergie-b": {
+    "id": "mot-allergie-b",
+    "source_cle": "yt:lWyuack82l0",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : si tu dis « adieu », la personne reste coincée devant ta porte",
+    "accroche": "Règle de la ville : si tu dis « adieu » à quelqu'un, il ne peut plus jamais quitter ton perron.",
+    "deroulement": [
+      "Certains perrons sont pleins, on enjambe les gens.",
+      "Un homme attend sur le mien depuis que je suis bébé.",
+      "Ma mère m'interdit de lui parler."
+    ],
+    "chute": "C'est mon père, et c'est moi qui lui ai dit mon premier mot : « adieu », répété d'après elle.",
+    "question_finale": "Qui tu garderais sur ton perron ?",
+    "mecanisme_viral": "Mot interdit aux conséquences visibles et retournement familial.",
+    "sons_suggeres": [
+      {
+        "description": "Porte qui grince et berceuse originale"
+      }
+    ],
+    "montage": [
+      "Perrons encombrés en plan large",
+      "Retour en arrière sur le premier mot"
+    ],
+    "ne_pas_reprendre": [
+      "l'allergie de la source",
+      "personnages de Hey Darma"
+    ],
+    "mecanismes": [
+      "interdit_mot",
+      "parent_disparu",
+      "interdit_lieu_familier"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "mot-allergie-c": {
+    "id": "mot-allergie-c",
+    "source_cle": "yt:lWyuack82l0",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, le maire est allergique au mot « impôts »… alors on le répète",
+    "accroche": "Dans cette ville, le maire éternue si fort au mot « impôts » que les toits s'envolent.",
+    "deroulement": [
+      "Le premier éternuement emporte un chapeau.",
+      "Un enfant répète le mot, la boulangerie décolle.",
+      "Toute la ville hésite entre se taire et s'en servir pour déménager."
+    ],
+    "chute": "Je chuchote le mot sous ma maison : elle atterrit au bord de la mer, à côté de celle du maire.",
+    "question_finale": "C'est quoi le mot qui te fait éternuer ?",
+    "mecanisme_viral": "Cause minuscule, effet énorme, escalade visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Éternuements de plus en plus forts, bruitage original"
+      }
+    ],
+    "montage": [
+      "Un toit qui s'envole par éternuement",
+      "Calme plat avant le dernier"
+    ],
+    "ne_pas_reprendre": [
+      "le titre et les personnages de la source"
+    ],
+    "mecanismes": [
+      "interdit_mot",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "geant-habite-a": {
+    "id": "geant-habite-a",
+    "source_cle": "yt:0sgnSPzBg_0",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, on vit dans la main d'une statue… et elle se referme quand je mens",
+    "accroche": "Dans ma ville, on vit dans la main d'une statue géante, et elle se referme d'un cran quand quelqu'un ment.",
+    "deroulement": [
+      "Les doigts cachent déjà la moitié du ciel ; chacun accuse son voisin de table.",
+      "Je ne mens jamais, pourtant elle bouge quand je parle.",
+      "Je répète ce qu'on m'a appris : « mon père est mort en mer »."
+    ],
+    "chute": "C'est le mensonge : mon père est la statue, et il referme la main pour me garder.",
+    "question_finale": "Quel mensonge ferait bouger ta ville ?",
+    "mecanisme_viral": "Lieu vivant, menace qui progresse et parent retrouvé.",
+    "sons_suggeres": [
+      {
+        "description": "Craquement de pierre grave, original"
+      }
+    ],
+    "montage": [
+      "Les doigts avancent à chaque phrase",
+      "Contre-plongée sur le visage à la chute"
+    ],
+    "ne_pas_reprendre": [
+      "le faux géant habité de l'intérieur d'Axomo",
+      "titre et déroulement de la source"
+    ],
+    "mecanismes": [
+      "lieu_vivant",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "geant-habite-b": {
+    "id": "geant-habite-b",
+    "source_cle": "yt:0sgnSPzBg_0",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : ne réveille jamais la colline… elle a la voix de ma sœur",
+    "accroche": "Règle de la ville : on marche pieds nus, car la colline sur laquelle on vit est quelqu'un qui dort.",
+    "deroulement": [
+      "La ville chuchote et interdit les chaussures.",
+      "La nuit, la colline murmure une comptine que je connais.",
+      "Je découvre que ma sœur n'a jamais été « en pension »."
+    ],
+    "chute": "La colline, c'est elle, et elle ne dort que si je ne l'appelle pas.",
+    "question_finale": "Tu la réveillerais ?",
+    "mecanisme_viral": "Règle sensorielle, voix familière et choix douloureux.",
+    "sons_suggeres": [
+      {
+        "description": "Respiration lente du sol et comptine originale"
+      }
+    ],
+    "montage": [
+      "Le décor se soulève au rythme du souffle",
+      "Silence avant l'appel"
+    ],
+    "ne_pas_reprendre": [
+      "le géant factice de la source",
+      "titre d'Axomo"
+    ],
+    "mecanismes": [
+      "lieu_vivant",
+      "voix_retrouvee",
+      "interdit_lieu_familier"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
+  },
+  "geant-habite-c": {
+    "id": "geant-habite-c",
+    "source_cle": "yt:0sgnSPzBg_0",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, on habite la barbe d'un géant… et il vient d'acheter un rasoir",
+    "accroche": "Dans cette ville, on habite dans la barbe d'un géant, et il vient d'acheter un rasoir.",
+    "deroulement": [
+      "Le maire lance l'alerte « mousse à raser ».",
+      "Les habitants tentent de le convaincre que la barbe lui va bien.",
+      "Il a un rendez-vous : on organise sa soirée pour qu'il la garde."
+    ],
+    "chute": "Son rencard adore la barbe : elle emménage sa propre ville dans ses cheveux.",
+    "question_finale": "Tu habiterais où sur un géant ?",
+    "mecanisme_viral": "Menace absurde, escalade et chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Bourdonnement de rasoir coupé net, original"
+      }
+    ],
+    "montage": [
+      "Mousse qui avance comme une avalanche",
+      "Plan large des deux villes à la fin"
+    ],
+    "ne_pas_reprendre": [
+      "le titre et le décor d'Axomo",
+      "les cheveux vendus d'Et Si Dans Ma Ville"
+    ],
+    "mecanismes": [
+      "lieu_vivant",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-25",
+    "statut": "propose"
   }
 }

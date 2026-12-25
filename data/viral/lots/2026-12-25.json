@@ -1,0 +1,511 @@
+{
+  "elements": [
+    {
+      "cle": "nom:virlo-roblox-replay-2026",
+      "type": "tendance",
+      "univers": "roblox",
+      "titre": "Roblox Replay 2026 : le bilan annuel filmé (Virlo)",
+      "url": "https://virlo.ai/trends/roblox-replay-2026",
+      "plateforme": "web",
+      "langue": "en",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/roblox-replay-2026", "vues": 77800000, "createurs_7j": 460 }],
+      "analyse": {
+        "sujet": "Les joueurs filment leur bilan de l'année sur Roblox : date d'arrivée, jeux les plus joués, type de joueur.",
+        "accroche": "mécanisme : « voici ce que mon année dit de moi », chiffres personnels révélés un à un.",
+        "deroulement": "Selon Virlo : capture d'écran ou screenshots du bilan, calés sur un audio rythmé ; seules les statistiques et l'avatar changent.",
+        "moment_fort": "Non observé (vidéos non visionnées).",
+        "chute": "Non décrite par la source.",
+        "mecanisme_psychologique": "Curiosité sur soi et comparaison : chacun veut voir son propre bilan et le mettre face à celui des autres.",
+        "raisons_succes": ["Hypothèse : le bilan est déjà prêt, participer ne coûte presque rien.", "Hypothèse : la fin d'année rend les bilans naturels."],
+        "potentiel_roblox": "Très bon détourné en règle de ville : la mairie affiche le bilan de l'année de chacun, avec une ligne impossible.",
+        "faits": ["Page Virlo lue le 2026-12-25 : 460 créateurs sur 7 jours (aucun la semaine précédente), 549 vidéos analysées, environ 77,8 M de vues, statut « fresh ».", "Exemple le plus vu affiché : @polka.art3, 8,6 M de vues.", "Roblox a publié son Replay 2026 à la mi-décembre (résultats de recherche, page officielle non ouverte)."],
+        "indisponible": ["Vidéos TikTok non ouvertes.", "Chiffres Virlo non vérifiables indépendamment."],
+        "mecanismes": ["bilan_annuel", "comparaison_personnelle"]
+      },
+      "notes": {
+        "dynamique": { "note": 9, "pourquoi": "460 créateurs sur 7 jours contre aucun avant (Virlo, un seul relevé)." },
+        "retention": { "note": 7, "pourquoi": "Des lignes de bilan révélées une à une retiennent jusqu'à la dernière (hypothèse)." },
+        "partage": { "note": 7, "pourquoi": "On compare son bilan avec celui de ses amis (hypothèse)." },
+        "compatibilite": { "note": 8, "pourquoi": "Un tableau municipal de bilan entre dans notre grammaire de règle de ville." },
+        "production": { "note": 9, "pourquoi": "Des panneaux de chiffres et nos personnages suffisent." },
+        "originalite": { "note": 8, "pourquoi": "Nous gardons le principe du bilan, sans interface ni marque." },
+        "timing": { "note": 10, "pourquoi": "Entre Noël et le Nouvel An : fenêtre d'environ une semaine." }
+      },
+      "etiquettes": ["fin_annee", "tiktok"]
+    },
+    {
+      "cle": "nom:virlo-wish-2027",
+      "type": "tendance",
+      "univers": "meme",
+      "titre": "What's your wish for 2027? (Virlo)",
+      "url": "https://virlo.ai/trends/whats-your-wish-for-2027",
+      "plateforme": "web",
+      "langue": "en",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/whats-your-wish-for-2027", "vues": 11500000, "createurs_7j": 195 }],
+      "analyse": {
+        "sujet": "Question « quel est ton vœu pour 2027 ? » à l'écran, puis coupe sur le temps vers la réponse.",
+        "accroche": "mécanisme : question directe au spectateur affichée en texte dès la première image.",
+        "deroulement": "Selon Virlo : le créateur avec la question à l'écran, puis transition sur le temps vers une image d'argent ou de luxe.",
+        "moment_fort": "La transition sur le temps.",
+        "chute": "L'image du vœu.",
+        "mecanisme_psychologique": "Projection dans l'année qui vient : le spectateur répond dans sa tête avant la révélation.",
+        "raisons_succes": ["Hypothèse : montage en deux plans, facile à reproduire."],
+        "potentiel_roblox": "Utile comme question finale et comme règle de Nouvel An (un vœu qui se paie), sans promesse d'argent.",
+        "faits": ["Page Virlo lue le 2026-12-25 : 195 créateurs sur 7 jours (0 la semaine précédente), 230 vidéos, 11,5 M de vues, statut « fresh »."],
+        "indisponible": ["Vidéos non visionnées.", "Audio non identifié."],
+        "mecanismes": ["voeu_nouvel_an"]
+      },
+      "etiquettes": ["fin_annee", "tiktok"]
+    },
+    {
+      "cle": "yt:0sgnSPzBg_0",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "In This Town, We Live Inside a Fake Giant",
+      "url": "https://www.youtube.com/shorts/0sgnSPzBg_0",
+      "plateforme": "youtube",
+      "createur": "Axomo",
+      "date_publication": "2026-12-21",
+      "langue": "en",
+      "releves": [{ "date": "2026-12-25T12:33:43.624Z", "source": "https://www.youtube.com/shorts/0sgnSPzBg_0", "vues": 3609867, "likes": 56549, "commentaires": 191 }],
+      "analyse": {
+        "sujet": "Une ville installée à l'intérieur d'un faux géant (d'après le titre).",
+        "accroche": "mécanisme : le lieu de vie lui-même est impossible, dit dès le titre.",
+        "deroulement": "Contenu non lu : seuls le titre, la durée et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée ; « fake » laisse attendre une vérité cachée (hypothèse).",
+        "mecanisme_psychologique": "Curiosité d'échelle et soupçon : si le géant est faux, qui l'a fabriqué et pourquoi ?",
+        "raisons_succes": ["Hypothèse : l'image mentale est immédiate.", "Hypothèse : la famille « vivre sur ou dans un géant » circule aussi en français."],
+        "potentiel_roblox": "Bon : un décor-personnage qui respire donne un enjeu à chaque habitant.",
+        "faits": ["3 609 867 vues et 56 549 j'aime le 2026-12-25 (API YouTube), durée 84 s.", "Titres voisins dans la bibliothèque : géant (Eric Woods, 1 188 383 vues le 2026-12-21), chat géant (DansCetteVille, FR), cheveux du géant (Et Si Dans Ma Ville, FR, 621 036 vues le 2026-12-25)."],
+        "indisponible": ["Déroulement, chute et montage non lus.", "Un seul relevé : vitesse non mesurée."],
+        "mecanismes": ["lieu_vivant", "lieu_mystere"]
+      },
+      "notes": {
+        "dynamique": { "note": 7, "pourquoi": "3,6 M de vues en environ 4 jours, plus des titres voisins (un relevé)." },
+        "retention": { "note": 7, "pourquoi": "Le secret du lieu donne une raison de rester ; contenu non lu." },
+        "partage": { "note": 5, "pourquoi": "Image frappante mais peu liée à un ami précis (hypothèse)." },
+        "compatibilite": { "note": 8, "pourquoi": "Ville en blocs, règle et retournement personnel s'y prêtent." },
+        "production": { "note": 6, "pourquoi": "Un décor géant demande plus de travail qu'une scène de rue." },
+        "originalite": { "note": 7, "pourquoi": "Nos vidéos sur les géants n'en font pas un lieu habité." },
+        "timing": { "note": 7, "pourquoi": "Publiée il y a 4 jours, sans lien avec une date précise." }
+      }
+    },
+    {
+      "cle": "yt:QTzspguvkoY",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "My Grandfather Put Death On Hold",
+      "url": "https://www.youtube.com/shorts/QTzspguvkoY",
+      "plateforme": "youtube",
+      "createur": "Gorgon Roblox",
+      "date_publication": "2026-12-22",
+      "langue": "en",
+      "releves": [{ "date": "2026-12-25T12:33:43.624Z", "source": "https://www.youtube.com/shorts/QTzspguvkoY", "vues": 5875810, "likes": 179293, "commentaires": 303 }],
+      "analyse": {
+        "sujet": "Un grand-père suspend la mort (d'après le titre).",
+        "accroche": "mécanisme : un proche fait une chose impossible contre la mort.",
+        "deroulement": "Contenu non lu : seuls le titre, la durée et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Peur de perdre un proche et désir de retenir le temps, avec un prix qu'on attend de découvrir.",
+        "raisons_succes": ["Hypothèse : enjeu familial lisible dès le titre.", "Hypothèse : le public attend le moment où la suspension prend fin."],
+        "potentiel_roblox": "Fort : proche menacé et sacrifice, voisins de nos mécanismes les mieux classés.",
+        "faits": ["5 875 810 vues et 179 293 j'aime le 2026-12-25 (API YouTube), publiée le 2026-12-22, durée 180 s."],
+        "indisponible": ["La page YouTube ne livre ni description ni transcription.", "Un seul relevé : vitesse non mesurée."],
+        "mecanismes": ["temps_suspendu", "parent_disparu"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "5,9 M de vues en environ 3 jours (un seul relevé API)." },
+        "retention": { "note": 8, "pourquoi": "Une suspension promet une fin : attente forte (hypothèse, contenu non lu)." },
+        "partage": { "note": 6, "pourquoi": "Émotion familiale que l'on transmet à un proche (hypothèse)." },
+        "compatibilite": { "note": 9, "pourquoi": "Proche, perte et retournement : nos meilleurs mécanismes." },
+        "production": { "note": 8, "pourquoi": "Deux personnages, une horloge et un décor de maison." },
+        "originalite": { "note": 7, "pourquoi": "À distinguer de notre histoire du cimetière déjà publiée." },
+        "timing": { "note": 7, "pourquoi": "Très récente ; la période des fêtes favorise les récits de famille." }
+      }
+    },
+    {
+      "cle": "yt:lWyuack82l0",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "Di kota ini, semua orang alergi 1 kata😱",
+      "url": "https://www.youtube.com/shorts/lWyuack82l0",
+      "plateforme": "youtube",
+      "createur": "Hey Darma",
+      "date_publication": "2026-12-23",
+      "langue": "id",
+      "releves": [{ "date": "2026-12-25T12:33:43.624Z", "source": "https://www.youtube.com/shorts/lWyuack82l0", "vues": 4688448, "likes": 67433, "commentaires": 156 }],
+      "analyse": {
+        "sujet": "Ville où chacun est allergique à un mot (traduction du titre indonésien).",
+        "accroche": "mécanisme : un mot précis provoque une réaction physique.",
+        "deroulement": "Contenu non lu : seuls le titre, la durée et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Chacun se demande quel serait son mot, et attend qu'un personnage le prononce.",
+        "raisons_succes": ["Hypothèse : réaction physique visible, comprise sans la langue.", "Hypothèse : la règle personnelle appelle un commentaire."],
+        "potentiel_roblox": "Bon : réaction comique ou drame selon le mot, proche de notre « interdit_mot » (3 vidéos, médiane 3 132).",
+        "faits": ["4 688 448 vues et 67 433 j'aime le 2026-12-25 (API YouTube), publiée le 2026-12-23, durée 173 s."],
+        "indisponible": ["Déroulement, chute et montage non lus.", "Un seul relevé : vitesse non mesurée."],
+        "mecanismes": ["interdit_mot", "regle_bizarre"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "4,7 M de vues en environ 2 jours (un seul relevé API)." },
+        "retention": { "note": 7, "pourquoi": "On attend que le mot soit prononcé ; contenu non lu." },
+        "partage": { "note": 7, "pourquoi": "« Toi ton mot ce serait… » s'envoie à un ami (hypothèse)." },
+        "compatibilite": { "note": 9, "pourquoi": "Règle de ville sur un mot, format déjà pratiqué chez nous." },
+        "production": { "note": 9, "pourquoi": "Personnages existants et effets simples." },
+        "originalite": { "note": 6, "pourquoi": "Nous avons déjà des interdits de mot : il faut un enjeu neuf." },
+        "timing": { "note": 7, "pourquoi": "Très récente, sans dépendance à une date." }
+      }
+    },
+    {
+      "cle": "nom:virlo-in-this-town-except-me",
+      "type": "tendance",
+      "univers": "humour",
+      "titre": "In this town… everybody… except me and my bros (audio TikTok, Virlo)",
+      "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and", "vues": 9500000, "createurs_7j": 157 }]
+    },
+    {
+      "cle": "nom:virlo-in-this-town-roblox-story",
+      "type": "tendance",
+      "univers": "roblox",
+      "titre": "In This Town Roblox Story (Virlo)",
+      "url": "https://virlo.ai/trends/in-this-town-roblox-story",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/in-this-town-roblox-story", "vues": 1100000, "createurs_7j": 45 }]
+    },
+    {
+      "cle": "nom:meme-doomsday-interview",
+      "type": "meme",
+      "univers": "meme",
+      "titre": "Doomsday movie interview meme (Virlo)",
+      "url": "https://virlo.ai/trends/doomsday-movie-interview-meme",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends", "createurs_7j": 218 }],
+      "statut": "sature"
+    },
+    {
+      "cle": "nom:son-one-more-time-in-this-town",
+      "type": "son",
+      "univers": "son",
+      "titre": "« One More Time » (audio des récits Roblox « In this town », selon Virlo)",
+      "url": "https://virlo.ai/trends/in-this-town-roblox-story",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/in-this-town-roblox-story", "createurs_7j": 45 }],
+      "categorie_son": "musique_tendance",
+      "contexte_usage": "Fond rythmé des récits « In this town » ; version exacte non écoutée et non confirmée ailleurs.",
+      "usage_autorise": "Seulement via la bibliothèque TikTok au moment de poster, après écoute ; jamais dans le fichier rendu ni sur YouTube."
+    },
+    {
+      "cle": "nom:son-iconic-fr",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — ICONIC (TikTok FR)",
+      "url": "https://tokchart.com/trending/FR",
+      "plateforme": "web",
+      "pays": "FR",
+      "releves": [{ "date": "2026-12-25", "source": "https://tokchart.com/trending/FR", "utilisations": 109000, "utilisations_jour": 24700 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Premier du top FR et plus forte hausse quotidienne de ce top ; contenu non écouté.",
+      "usage_autorise": "Écouter dans l'appli TikTok avant de le choisir ; ne pas télécharger."
+    },
+    {
+      "cle": "nom:son-german-flow-us",
+      "type": "son",
+      "univers": "son",
+      "titre": "German Flow — bizbtw (TikTok US)",
+      "url": "https://tokchart.com/trending/US",
+      "plateforme": "web",
+      "pays": "US",
+      "releves": [{ "date": "2026-12-25", "source": "https://tokchart.com/trending/US", "utilisations": 277000, "utilisations_jour": 61600 }],
+      "categorie_son": "musique_tendance",
+      "contexte_usage": "Forte hausse hors musiques de Noël dans le top US ; contenu non écouté.",
+      "usage_autorise": "Seulement via la bibliothèque TikTok au moment de poster, après écoute ; ne pas télécharger."
+    },
+    {
+      "cle": "nom:son-mularula67-us",
+      "type": "son",
+      "univers": "son",
+      "titre": "Original audio — .mularula67 (TikTok US)",
+      "url": "https://tokchart.com/trending/US",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://tokchart.com/trending/US", "utilisations": 514000, "utilisations_jour": 11400 }]
+    },
+    {
+      "cle": "nom:son-alpha-fr",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — Alpha🦊🇫🇷 (TikTok FR)",
+      "url": "https://tokchart.com/trending/FR",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://tokchart.com/trending/FR", "utilisations": 468000, "utilisations_jour": 11100 }]
+    },
+    {
+      "cle": "nom:son-lalala-pipipi",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original « Lalala Pipipi » — kphk1005 (TikTok)",
+      "url": "https://virlo.ai/trends/lalala-pipipi-animation",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-25", "source": "https://virlo.ai/trends/lalala-pipipi-animation", "vues": 52500000, "createurs_7j": 86 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Une seule image animée par poses exagérées (description Virlo) : gag visuel.",
+      "usage_autorise": "Bibliothèque TikTok au moment de poster, après écoute ; sur YouTube, rythme original avec src/audio."
+    },
+    {
+      "cle": "nom:montage-question-puis-coupe-sur-le-temps",
+      "type": "montage",
+      "univers": "montage",
+      "titre": "Question à l'écran, puis réponse révélée par une coupe sur le temps",
+      "url": "https://virlo.ai/trends/whats-your-wish-for-2027",
+      "plateforme": "web",
+      "resume": "D'après la description Virlo (vidéos non visionnées) : texte-question sur le premier plan, coupe calée sur le temps vers la réponse. Chez nous : ouvrir sur la règle en texte, révéler sur un coup sonore."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "bilan-ville-a",
+      "source_cle": "nom:virlo-roblox-replay-2026",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, la mairie affiche le bilan de ton année… le mien compte un habitant de trop",
+      "accroche": "Dans ma ville, le 31, la mairie affiche le bilan de ton année, et le mien compte une personne de trop à table.",
+      "deroulement": [
+        "Les bilans sortent sur les portes : repas, rires, nuits sans dormir.",
+        "Le mien indique « repas à deux : 365 », alors que je mange seul depuis le départ de ma mère.",
+        "Je laisse une assiette ce soir-là et je fais semblant de dormir."
+      ],
+      "chute": "C'est ma mère : elle vient chaque nuit, et le bilan le savait avant moi.",
+      "question_finale": "Quel chiffre tu aurais peur de lire sur ton bilan ?",
+      "mecanisme_viral": "Bilan personnel de fin d'année, parent disparu et retournement, notre mécanisme le mieux classé.",
+      "sons_suggeres": [{ "description": "Un coup de tampon par ligne de bilan, puis silence, composition originale" }],
+      "montage": ["Une ligne du bilan par coup sonore", "Silence avant l'ombre à table"],
+      "ne_pas_reprendre": ["l'interface, les statistiques et la marque du bilan Roblox", "l'audio de la tendance", "les vidéos et pseudos sources"],
+      "mecanismes": ["bilan_annuel", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "bilan-ville-b",
+      "source_cle": "nom:virlo-roblox-replay-2026",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : à minuit, ton bilan efface la personne que tu as le moins appelée",
+      "accroche": "Règle de la ville : à minuit, la personne que tu as le moins appelée cette année disparaît de tes photos.",
+      "deroulement": [
+        "Toute la ville téléphone en panique le 31 au soir.",
+        "Je compte mes appels : il reste un numéro que je n'ose pas faire.",
+        "La silhouette de mon père pâlit sur la photo."
+      ],
+      "chute": "J'appelle : c'est lui qui décroche en disant qu'il essayait de m'effacer de la sienne pour ne plus souffrir.",
+      "question_finale": "Tu appellerais qui avant minuit ?",
+      "mecanisme_viral": "Compte à rebours, voix retrouvée et envoi à un proche.",
+      "sons_suggeres": [{ "description": "Tonalité de téléphone sur compte à rebours, originale" }],
+      "montage": ["Compteur d'appels à l'écran", "Photo qui pâlit à chaque seconde"],
+      "ne_pas_reprendre": ["l'interface du bilan Roblox", "son audio"],
+      "mecanismes": ["bilan_annuel", "voix_retrouvee", "objet_souvenir"]
+    },
+    {
+      "id": "bilan-ville-c",
+      "source_cle": "nom:virlo-roblox-replay-2026",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, ton bilan de l'année est lu au mégaphone… devant tout le monde",
+      "accroche": "Dans cette ville, le maire lit ton bilan de l'année au mégaphone.",
+      "deroulement": [
+        "La boulangère : « douze mille croissants, zéro partagé ».",
+        "Le facteur : « quatre cents lettres lues avant de les livrer ».",
+        "Mon tour arrive, je tente de couper le micro avec une baguette."
+      ],
+      "chute": "Mon bilan : « a saboté le mégaphone », lu par le mégaphone de secours.",
+      "question_finale": "C'est quoi la ligne la plus gênante de ton année ?",
+      "mecanisme_viral": "Honte publique absurde en escalade avec chute en boucle.",
+      "sons_suggeres": [{ "description": "Larsen comique et fanfare coupée net, originaux" }],
+      "montage": ["Zoom sur chaque accusé", "Coupe sèche sur le second mégaphone"],
+      "ne_pas_reprendre": ["interface et marque du bilan Roblox", "audio de la tendance"],
+      "mecanismes": ["bilan_annuel", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "temps-pause-a",
+      "source_cle": "yt:QTzspguvkoY",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, on peut mettre l'année en pause pour quelqu'un… ma mère l'a fait pour moi",
+      "accroche": "Dans ma ville, tant qu'un sablier reste couché, l'année ne finit pas, et le nôtre est couché depuis trois ans.",
+      "deroulement": [
+        "Chez nous, c'est toujours le 31 décembre ; le sapin n'a jamais été rangé.",
+        "Ma mère refuse que je touche au sablier.",
+        "Je trouve un carnet avec la date du jour où j'aurais dû ne pas me réveiller."
+      ],
+      "chute": "Elle a arrêté l'année pour moi ; si je redresse le sablier, elle m'oublie et je continue.",
+      "question_finale": "Tu redresserais le sablier ?",
+      "mecanisme_viral": "Temps suspendu par amour, secret du parent et choix final.",
+      "sons_suggeres": [{ "description": "Tic-tac qui s'arrête net, composition originale" }],
+      "montage": ["Sablier couché dès la première image", "Image figée avant la révélation"],
+      "ne_pas_reprendre": ["le grand-père et la mort suspendue de la source", "titre, personnages et dialogues de Gorgon Roblox"],
+      "mecanismes": ["temps_suspendu", "parent_present", "retournement_personnel"]
+    },
+    {
+      "id": "temps-pause-b",
+      "source_cle": "yt:QTzspguvkoY",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : une heure offerte à quelqu'un, c'est une heure de ta voix en moins",
+      "accroche": "Règle de la ville : tu peux offrir du temps à quelqu'un, mais tu le paies avec ta voix.",
+      "deroulement": [
+        "Les vieux parlent beaucoup : ils n'ont rien offert.",
+        "Ma grande sœur ne dit plus un mot depuis l'hiver où j'ai été malade.",
+        "Je trouve ses heures comptées à la craie sous mon lit."
+      ],
+      "chute": "Je lui rends une heure : ses premiers mots sont de me demander de la reprendre.",
+      "question_finale": "À qui tu offrirais une heure ?",
+      "mecanisme_viral": "Sacrifice caché et voix retrouvée.",
+      "sons_suggeres": [{ "description": "Craie sur bois puis voix lointaine, originales" }],
+      "montage": ["Traits de craie comptés à l'écran", "Silence avant la première phrase"],
+      "ne_pas_reprendre": ["le grand-père de la source", "son titre et sa chute"],
+      "mecanismes": ["temps_suspendu", "voix_retrouvee", "retournement_personnel"]
+    },
+    {
+      "id": "temps-pause-c",
+      "source_cle": "yt:QTzspguvkoY",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, mon papi a mis le lundi en pause… on est dimanche depuis 8 mois",
+      "accroche": "Dans cette ville, mon papi a mis le lundi en pause, et on est dimanche depuis huit mois.",
+      "deroulement": [
+        "Au début tout le monde fait la sieste.",
+        "Le poulet rôti du dimanche revient chaque jour, les habitants craquent.",
+        "La ville assiège la maison de papi avec des réveils."
+      ],
+      "chute": "Il relance le temps, on est lundi : toute la ville lui redemande la pause.",
+      "question_finale": "Tu mettrais quel jour en pause ?",
+      "mecanisme_viral": "Souhait universel, escalade et retournement comique.",
+      "sons_suggeres": [{ "description": "Concert de réveils en bruitage original" }],
+      "montage": ["Calendrier qui ne tourne pas", "Accélération des réveils"],
+      "ne_pas_reprendre": ["la mort suspendue et le ton dramatique de la source", "titre de Gorgon Roblox"],
+      "mecanismes": ["temps_suspendu", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "mot-allergie-a",
+      "source_cle": "yt:lWyuack82l0",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, chacun est allergique à un mot… le mien, c'est « maman »",
+      "accroche": "Dans ma ville, chacun est allergique à un mot, et le mien, c'est « maman ».",
+      "deroulement": [
+        "À l'école, chacun porte une carte avec son mot à éviter.",
+        "On m'a toujours dit que ma mère était partie pour ça.",
+        "Je trouve sa carte : son mot à elle, c'est mon prénom."
+      ],
+      "chute": "Elle n'est jamais partie : elle vit dans la maison d'en face pour ne plus avoir à m'appeler.",
+      "question_finale": "Tu dirais le mot, même si ça te fait mal ?",
+      "mecanisme_viral": "Règle personnelle, amour empêché et parent disparu.",
+      "sons_suggeres": [{ "description": "Note aiguë à chaque mot retenu, originale" }],
+      "montage": ["Mot masqué à l'écran", "Zoom sur la carte, silence"],
+      "ne_pas_reprendre": ["les personnages et le déroulement de Hey Darma", "son titre traduit tel quel"],
+      "mecanismes": ["interdit_mot", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "mot-allergie-b",
+      "source_cle": "yt:lWyuack82l0",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : si tu dis « adieu », la personne reste coincée devant ta porte",
+      "accroche": "Règle de la ville : si tu dis « adieu » à quelqu'un, il ne peut plus jamais quitter ton perron.",
+      "deroulement": [
+        "Certains perrons sont pleins, on enjambe les gens.",
+        "Un homme attend sur le mien depuis que je suis bébé.",
+        "Ma mère m'interdit de lui parler."
+      ],
+      "chute": "C'est mon père, et c'est moi qui lui ai dit mon premier mot : « adieu », répété d'après elle.",
+      "question_finale": "Qui tu garderais sur ton perron ?",
+      "mecanisme_viral": "Mot interdit aux conséquences visibles et retournement familial.",
+      "sons_suggeres": [{ "description": "Porte qui grince et berceuse originale" }],
+      "montage": ["Perrons encombrés en plan large", "Retour en arrière sur le premier mot"],
+      "ne_pas_reprendre": ["l'allergie de la source", "personnages de Hey Darma"],
+      "mecanismes": ["interdit_mot", "parent_disparu", "interdit_lieu_familier"]
+    },
+    {
+      "id": "mot-allergie-c",
+      "source_cle": "yt:lWyuack82l0",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, le maire est allergique au mot « impôts »… alors on le répète",
+      "accroche": "Dans cette ville, le maire éternue si fort au mot « impôts » que les toits s'envolent.",
+      "deroulement": [
+        "Le premier éternuement emporte un chapeau.",
+        "Un enfant répète le mot, la boulangerie décolle.",
+        "Toute la ville hésite entre se taire et s'en servir pour déménager."
+      ],
+      "chute": "Je chuchote le mot sous ma maison : elle atterrit au bord de la mer, à côté de celle du maire.",
+      "question_finale": "C'est quoi le mot qui te fait éternuer ?",
+      "mecanisme_viral": "Cause minuscule, effet énorme, escalade visuelle.",
+      "sons_suggeres": [{ "description": "Éternuements de plus en plus forts, bruitage original" }],
+      "montage": ["Un toit qui s'envole par éternuement", "Calme plat avant le dernier"],
+      "ne_pas_reprendre": ["le titre et les personnages de la source"],
+      "mecanismes": ["interdit_mot", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "geant-habite-a",
+      "source_cle": "yt:0sgnSPzBg_0",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, on vit dans la main d'une statue… et elle se referme quand je mens",
+      "accroche": "Dans ma ville, on vit dans la main d'une statue géante, et elle se referme d'un cran quand quelqu'un ment.",
+      "deroulement": [
+        "Les doigts cachent déjà la moitié du ciel ; chacun accuse son voisin de table.",
+        "Je ne mens jamais, pourtant elle bouge quand je parle.",
+        "Je répète ce qu'on m'a appris : « mon père est mort en mer »."
+      ],
+      "chute": "C'est le mensonge : mon père est la statue, et il referme la main pour me garder.",
+      "question_finale": "Quel mensonge ferait bouger ta ville ?",
+      "mecanisme_viral": "Lieu vivant, menace qui progresse et parent retrouvé.",
+      "sons_suggeres": [{ "description": "Craquement de pierre grave, original" }],
+      "montage": ["Les doigts avancent à chaque phrase", "Contre-plongée sur le visage à la chute"],
+      "ne_pas_reprendre": ["le faux géant habité de l'intérieur d'Axomo", "titre et déroulement de la source"],
+      "mecanismes": ["lieu_vivant", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "geant-habite-b",
+      "source_cle": "yt:0sgnSPzBg_0",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : ne réveille jamais la colline… elle a la voix de ma sœur",
+      "accroche": "Règle de la ville : on marche pieds nus, car la colline sur laquelle on vit est quelqu'un qui dort.",
+      "deroulement": [
+        "La ville chuchote et interdit les chaussures.",
+        "La nuit, la colline murmure une comptine que je connais.",
+        "Je découvre que ma sœur n'a jamais été « en pension »."
+      ],
+      "chute": "La colline, c'est elle, et elle ne dort que si je ne l'appelle pas.",
+      "question_finale": "Tu la réveillerais ?",
+      "mecanisme_viral": "Règle sensorielle, voix familière et choix douloureux.",
+      "sons_suggeres": [{ "description": "Respiration lente du sol et comptine originale" }],
+      "montage": ["Le décor se soulève au rythme du souffle", "Silence avant l'appel"],
+      "ne_pas_reprendre": ["le géant factice de la source", "titre d'Axomo"],
+      "mecanismes": ["lieu_vivant", "voix_retrouvee", "interdit_lieu_familier"]
+    },
+    {
+      "id": "geant-habite-c",
+      "source_cle": "yt:0sgnSPzBg_0",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, on habite la barbe d'un géant… et il vient d'acheter un rasoir",
+      "accroche": "Dans cette ville, on habite dans la barbe d'un géant, et il vient d'acheter un rasoir.",
+      "deroulement": [
+        "Le maire lance l'alerte « mousse à raser ».",
+        "Les habitants tentent de le convaincre que la barbe lui va bien.",
+        "Il a un rendez-vous : on organise sa soirée pour qu'il la garde."
+      ],
+      "chute": "Son rencard adore la barbe : elle emménage sa propre ville dans ses cheveux.",
+      "question_finale": "Tu habiterais où sur un géant ?",
+      "mecanisme_viral": "Menace absurde, escalade et chute visuelle.",
+      "sons_suggeres": [{ "description": "Bourdonnement de rasoir coupé net, original" }],
+      "montage": ["Mousse qui avance comme une avalanche", "Plan large des deux villes à la fin"],
+      "ne_pas_reprendre": ["le titre et le décor d'Axomo", "les cheveux vendus d'Et Si Dans Ma Ville"],
+      "mecanismes": ["lieu_vivant", "gag_escalade", "humour_absurde"]
+    }
+  ],
+  "performances": []
+}
