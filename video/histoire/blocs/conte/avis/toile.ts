@@ -18,11 +18,11 @@ export const texEtoile = (q: number): Tx => texture(`av-et|${q}`, 192, 192, (c) 
 /** L'étoile du ciel : grande, dorée, bord clair. `bord` : la tranche, plus sombre. */
 export const texGrande = (bord = false): Tx => texture(`av-gr|${bord}`, 384, 384, (c) => { c.clearRect(0, 0, 384, 384); c.lineJoin = "round"; etoile(c, 192, 204, 160, 0.52); if (bord) { c.fillStyle = "#E88A10"; c.fill(); c.strokeStyle = "#E88A10"; c.lineWidth = 30; c.stroke(); return; } const g = c.createRadialGradient(180, 160, 10, 192, 204, 190); g.addColorStop(0, "#FFFFF0"); g.addColorStop(0.45, "#FFE560"); g.addColorStop(1, "#FFB81E"); c.strokeStyle = "#FFF6C0"; c.lineWidth = 30; c.stroke(); c.fillStyle = g; c.fill(); });
 /** Le compteur à rouleaux : `v` = la note × 10, au huitième près. */
-export const texNote = (v: number, encre = "#2A1238"): Tx => { const q = Math.round(v * 8) / 8; return texture(`av-n|${q}|${encre}`, 320, 208, (c) => {
-  const g = c.createLinearGradient(0, 0, 0, 208); g.addColorStop(0, "#D9CBA8"); g.addColorStop(0.22, "#FFFBEA"); g.addColorStop(0.78, "#FFFBEA"); g.addColorStop(1, "#D9CBA8"); c.fillStyle = g; c.fillRect(0, 0, 320, 208);
-  const d = ((q % 10) + 10) % 10, k = d - Math.floor(d), u = Math.floor(q / 10 + 1e-6), ku = d > 9 ? d - 9 : 0, h = 190;
-  const roue = (x: number, a: number, b: number, f: number) => { for (const [n, y] of [[a, 108 - f * h], [b, 108 + (1 - f) * h]] as const) if (y > -90 && y < 300) ecrire(c, String(n), x, y, 150, 205, encre); };
-  roue(88, u, u + 1, ku); roue(236, Math.floor(d), (Math.floor(d) + 1) % 10, k); ecrire(c, ",", 163, 150, 60, 190, encre);
+export const texNote = (v: number, encre = "#2A1238"): Tx => { const q = Math.round(v * 8) / 8; return texture(`av-n|${q}|${encre}`, 480, 256, (c) => {
+  const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#D9CBA8"); g.addColorStop(0.2, "#FFFBEA"); g.addColorStop(0.8, "#FFFBEA"); g.addColorStop(1, "#D9CBA8"); c.fillStyle = g; c.fillRect(0, 0, 480, 256);
+  const d = ((q % 10) + 10) % 10, k = d - Math.floor(d), u = Math.floor(q / 10 + 1e-6), ku = d > 9 ? d - 9 : 0, h = 236;
+  const roue = (x: number, a: number, b: number, f: number) => { for (const [n, y] of [[a, 134 - f * h], [b, 134 + (1 - f) * h]] as const) if (y > -110 && y < 370) ecrire(c, String(n), x, y, 190, 226, encre); };
+  roue(116, u, u + 1, ku); roue(364, Math.floor(d), (Math.floor(d) + 1) % 10, k); rond(c, 240, 194, 25, encre); c.fillStyle = encre; c.beginPath(); c.moveTo(263, 186); c.quadraticCurveTo(268, 226, 226, 246); c.lineTo(218, 232); c.quadraticCurveTo(238, 220, 236, 200); c.closePath(); c.fill();
 }); };
 /** Le bandeau d'avis, une ou deux lignes. */
 export const texBandeau = (l: string[], c1 = "#FFF6DC", c2 = "#C8242E"): Tx => texture(`av-ban|${l.join("/")}|${c1}`, 768, l.length > 1 ? 300 : 176, (c) => { const h = l.length > 1 ? 300 : 176; c.fillStyle = c1; c.fillRect(0, 0, 768, h); c.strokeStyle = c2; c.lineWidth = 12; c.strokeRect(12, 12, 744, h - 24); l.forEach((x, i) => ecrire(c, x, 384, (h * (i + 0.5)) / l.length + 6 + (l.length > 1 ? (i ? -8 : 8) : 0), 690, l.length > 1 ? 138 : 128, c2)); });

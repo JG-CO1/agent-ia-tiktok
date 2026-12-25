@@ -1,0 +1,40 @@
+{
+ "lot": "S99",
+ "regle": 34,
+ "transcrit": true,
+ "videos": {
+  "niveau99-ep1": {
+   "n": "136",
+   "dossier": "video_S_niveau99_ep1",
+   "fichier": "NIVEAU_99_EP1.mp4",
+   "lettre": "S",
+   "debutTitre": "Mon frère",
+   "rappel": "Écris-le. Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la porte s'ouvre d'un coup, vue de sous la table : le 99 immense dans l'encadrement, Elio (61) déjà en garde",
+      "mouvement": "le battant frappe le mur, la lumière traverse le salon, les deux chiffres se font face",
+      "son": "porte qui claque à 0,0 s, souffle, vibration des chiffres",
+      "bandeau": "61 CONTRE 99"
+     },
+     {
+      "image": "le poing d'Elio qui part vers nous, et s'arrête net à un cheveu du manteau gris",
+      "mouvement": "le souffle du coup vide la table ; le 99 n'a pas bougé",
+      "son": "coup de vent, assiettes, silence",
+      "bandeau": "IL A PAS BOUGÉ"
+     },
+     {
+      "image": "une bille dorée qui sort de la poitrine d'Elio et vole vers une main géante",
+      "mouvement": "la main se referme, le chiffre 61 clignote",
+      "son": "tintement, puis plus rien",
+      "bandeau": "QUATRE SECONDES"
+     }
+    ],
+    "pourquoi": "on comprend sans le son : un petit nombre, un grand nombre, une porte, et un enfant caché qui regarde"
+   }
+  }
+ }
+}

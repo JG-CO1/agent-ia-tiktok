@@ -27,7 +27,7 @@ export function panneau(L: ListeO, tete: V3, cam: Cam, n: number, T: number, g =
     pq(L, [x, 0.67, 0.075], [0.275, 0.275], texEtoile(q), { M, alpha: true, brut: q ? 0.98 * lu : undefined, rug: 0.4 }); if (q >= 5) { sp(L, [x, 0.665, 0.082], [0.085, 0.085, 0.05], "#FFFBE0", "lum", undefined, M, 1.5 * lu); pq(L, [x, 0.67, 0.068], [0.5, 0.5], texHalo(), { M, alpha: true, additif: true, opac: 0.3, brut: 0.7 }); }
   }
   // le compteur à rouleaux
-  B([-0.14, 0.27, 0.045], [0.68, 0.44, 0.07], "#1E0E2C", "mat"); pq(L, [-0.14, 0.27, 0.0835], [0.6, 0.37], texNote(n * 10), { M, brut: 0.94 }); pq(L, [0.44, 0.25, 0.062], [0.32, 0.22], texBarre(), { M, alpha: true, brut: 0.95 });
+  B([-0.13, 0.275, 0.045], [0.88, 0.48, 0.07], "#1E0E2C", "mat"); pq(L, [-0.13, 0.275, 0.0835], [0.8, 0.427], texNote(n * 10), { M, brut: 0.94 }); pq(L, [0.5, 0.21, 0.062], [0.3, 0.206], texBarre(), { M, alpha: true, brut: 0.95 });
   // le bandeau d'avis, en enseigne au-dessus
   const av = o.avis, ou = o.ouv ?? 1; if (av && ou > 0.03) { const ha = av.length > 1 ? 0.56 : 0.34, l = 1.44 * mel(0.1, 1, ou), y = 0.97 + ha / 2 + 0.05; for (const s of [-1, 1]) tube(L, pt(M, [s * 0.5 * ou, 0.94, 0]), pt(M, [s * 0.5 * ou, 1.04, 0]), 0.045 * k, OR, "metal"); B([0, y, 0], [l + 0.06, ha + 0.05, 0.07], o.ca?.[1] ?? "#C8242E", "papier"); pq(L, [0, y, 0.041], [l, ha], texBandeau(av, o.ca?.[0], o.ca?.[1]), { M, brut: 0.9 }); }
   if ((o.halo ?? 0) > 0.02) pq(L, [0, 0.5, -0.16], [3.0, 2.2], texHalo(), { M, alpha: true, additif: true, opac: Math.round(10 * (o.halo ?? 0)) / 10, brut: 0.8 });
