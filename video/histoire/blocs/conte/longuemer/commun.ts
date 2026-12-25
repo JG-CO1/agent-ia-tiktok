@@ -73,9 +73,9 @@ const PIECES: Partial<Record<Nom, Plus>> = {
   pere7: (L, sq) => rayures(L, sq, 1.06, "#3A4668", "#E6E2D8"),
   glacier: (L, sq) => { bx(L, [0, 0.93, 0], [0.86, 0.17, 0.74], "#FFFFFF", "tissu", undefined, sq.tete, undefined, false); bx(L, [0, 0.86, 0], [0.9, 0.06, 0.78], "#F2A0B8", "tissu", undefined, sq.tete, undefined, false); },
   perle: (L, sq) => { // châle croisé, frange
-    const c = "#D8C8A8";
+    const c = "#C98A3A";
     bx(L, [0, 0.8, -0.03], [1.14, 0.42, 0.66], c, "laine", undefined, sq.torse, undefined, false);
-    for (const s of [-1, 1]) { bx(L, [s * 0.17, 0.52, 0.3], [0.34, 0.5, 0.08], c, "laine", [0, 0, s * 0.42], sq.torse, undefined, false); for (let i = 0; i < 4; i++) bx(L, [s * 0.56, 0.54 - 0.02 * i, -0.24 + i * 0.14], [0.05, 0.16, 0.05], nuance(c, 0.86), "laine", undefined, sq.torse, undefined, false); }
+    for (const s of [-1, 1]) { bx(L, [s * 0.2, 0.5, 0.29], [0.3, 0.56, 0.07], c, "laine", [0, 0, s * 0.5], sq.torse, undefined, false); for (let i = 0; i < 4; i++) bx(L, [s * 0.56, 0.54 - 0.02 * i, -0.24 + i * 0.14], [0.05, 0.16, 0.05], nuance(c, 0.86), "laine", undefined, sq.torse, undefined, false); }
     bx(L, [0, 0.34, -0.33], [0.7, 0.44, 0.06], c, "laine", [0, 0, 0.785], sq.torse, undefined, false);
   },
   lou: (L, sq) => { for (const g of [sq.genouG, sq.genouD]) { bx(L, [0, -0.2, 0], [0.45, 0.3, 0.46], "#F2C21E", "lisse", undefined, g, undefined, false); bx(L, [0, -0.06, 0], [0.48, 0.06, 0.49], "#D8A812", "lisse", undefined, g, undefined, false); } },
@@ -232,11 +232,11 @@ export function retroviseur(L: ListeO, sq: Sq, coque = "#C2452F"): M4 {
 // ------------------------------------------------------------------ Décor commun
 const FAMILLE: Record<string, Fam> = { "#8A5A36": "bois", "#8A6A4A": "bois", "#5A3A2A": "bois", "#CDBFA6": "pave", "#B8AC96": "pierre", "#D8CCB4": "pierre", "#C8BBA2": "pierre", "#BEB098": "pierre", "#9A9084": "pave", "#5A6270": "tole", "#B4583A": "brique", "#6A5A52": "tole", "#4E5A6A": "tole", "#A8644A": "brique", "#B86A4A": "brique" };
 const MURS = new Set(["#F4EEE2", "#F2DDA4", "#BFD8E8", "#F2C6BA", "#E6E2D2", "#CFE3D0", "#F0D2A0", "#D8CCE6", "#FAF6EC", "#E8B8A0", "#F6F4EE"]);
-/** Listes du Short (matières simples) → listes de l'atelier (vraies matières). `garde` : filtre sur le centre de chaque pièce. */
+/** Listes du Short (matières simples) → listes de l'atelier (vraies matières ; les joints dessinés un à un sont ôtés, la matière « pave » les a déjà). `garde` : filtre sur le centre de chaque pièce. */
 function convertir(S: Liste, garde?: (p: V3) => boolean): ListeO {
   const L = liste(), ok = (m: M4) => !garde || garde([m.elements[12], m.elements[13], m.elements[14]]);
   const k = (x: { c: string; k?: string }): Fam => (x.k && x.k !== "mat" ? (x.k as Fam) : FAMILLE[x.c] ?? (MURS.has(x.c) ? "platre" : "mat"));
-  for (const x of S.b) if (ok(x.m)) L.b.push({ ...x, k: k(x), nom: undefined });
+  for (const x of S.b) if (x.c !== "#AFA28A" && ok(x.m)) L.b.push({ ...x, k: k(x), nom: undefined });
   for (const x of S.c) if (ok(x.m)) L.c.push({ ...x, k: k(x), nom: undefined });
   for (const x of S.p) if (ok(x.m)) L.p.push(x);
   return L;

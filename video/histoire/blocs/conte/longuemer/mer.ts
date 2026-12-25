@@ -72,12 +72,12 @@ export const levre = (o: Lame, x: number): V3 => pointLame(o, x, S_LEVRE);
 
 // ------------------------------------------------------------------ Les gouttes arrêtées
 /** Gouttes suspendues dans une zone (centre, taille). `chute` = secondes depuis que la mer repart (0 = toujours suspendues). Sphères instanciées, traversables. */
-export function suspendues(L: ListeO, m: { tm: number; fige: number }, z: { c: V3; s: V3 }, o: { n?: number; e?: number; chute?: number; g?: number; c?: string[]; sol?: number } = {}): void {
+export function suspendues(L: ListeO, m: { tm: number; fige: number }, z: { c: V3; s: V3 }, o: { n?: number; e?: number; chute?: number; g?: number; c?: string[]; sol?: number; /** caméra : aucune goutte à moins de 0,8 u de l'objectif */ cam?: V3 } = {}): void {
   const n = o.n ?? 90, C = o.c ?? ["#BFEDEA", "#E8FAF8", "#7FD8D2"], ch = Math.max(0, o.chute ?? 0), g = o.g ?? 0;
   for (let i = 0; i < n; i++) {
     const q = g + i * 3, e = (o.e ?? 0.16) * (0.35 + 0.95 * alea(q + 1) ** 2), x = z.c[0] + (alea(q * 1.7) - 0.5) * z.s[0], y = z.c[1] + (alea(q * 2.3 + 5) - 0.5) * z.s[1], Z = z.c[2] + (alea(q * 3.1 + 9) - 0.5) * z.s[2];
     const d = Math.max(0, ch - 0.5 * alea(q + 7)), yy = y - 6.5 * d * d + 0.03 * Math.sin(m.tm * 1.3 + i) * (1 - m.fige); // figées : vraiment immobiles
-    if (yy < (o.sol ?? -1)) continue;
+    if (yy < (o.sol ?? -1) || (o.cam && Math.hypot(x - o.cam[0], yy - o.cam[1], Z - o.cam[2]) < 0.8)) continue;
     const et = 1 + Math.min(1.6, d * 2);
     sp(L, [x, yy, Z], [e / Math.sqrt(et), e * et * (1 + 0.35 * alea(q + 3)), e / Math.sqrt(et)], C[i % C.length], "lisse");
   }

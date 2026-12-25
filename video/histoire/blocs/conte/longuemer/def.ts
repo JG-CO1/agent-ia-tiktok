@@ -17,10 +17,13 @@ import { LIEU as PROMENADE } from "./lieux/promenade/lieu";
 import { LIEU as ROCHERS } from "./lieux/rochers/lieu";
 
 const LIEUX: LieuLM[] = [PROMENADE, PLACE, PONTON, ROCHERS, FLAQUE, DUNE];
-export const { DEF: VIF } = assembler(LIEUX, TEMPS);
+const { DEF: BRUT } = assembler(LIEUX, TEMPS);
+/** Tout est calculé à l'image entière : le rendu, les croquis et les contrôles voient exactement la même chose. */
+const im = (T: number): number => Math.round(T * 30) / 30;
+export const VIF: DefMonde<Donnees> = { ...BRUT, lieu: (d, T) => BRUT.lieu(d, im(T)), acteurs: (d, T) => BRUT.acteurs(d, im(T)), mobile: (d, T, ou) => BRUT.mobile!(d, im(T), ou), effets: (d, T, cam, ou) => BRUT.effets!(d, im(T), cam, ou), lumiere: (d, T, ou) => BRUT.lumiere(d, im(T), ou) };
 const lieuA = (ou: string): [LieuLM, string] => { const i = ou.indexOf("/"); return [LIEUX.find((l) => l.id === ou.slice(0, i))!, ou.slice(i + 1)]; };
 /** Eaux à l'image à l'instant T (`ou` = « lieu/variante », rendu par `VIF.lieu`). */
-export const eauxA = (d: Donnees, T: number, ou: string): Eau[] => { const [l, v] = lieuA(ou); return l.eaux?.(d, T, v) ?? []; };
+export const eauxA = (d: Donnees, T: number, ou: string): Eau[] => { const [l, v] = lieuA(ou); return l.eaux?.(d, im(T), v) ?? []; };
 export const champsA = (ou: string): { sable?: boolean; dune?: boolean } => { const [l, v] = lieuA(ou); return l.champs?.(v) ?? {}; };
 
 /** Une grille d'eau en plaques orientées (croquis). */

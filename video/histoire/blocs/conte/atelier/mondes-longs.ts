@@ -18,6 +18,8 @@ import { PLANS as PLANS_MOZART } from "../mozart/plans";
 import { Monde as MondeMozart, ciel as cielMozart } from "../mozart/Decor";
 import { PLANS as PLANS_BOLT } from "../bolt/plans";
 import { Monde as MondeBolt, ciel as cielBolt } from "../bolt/Decor";
+import { PLANS as PLANS_LONGUEMER } from "../longuemer/plans";
+import { Monde as MondeLonguemer, ciel as cielLonguemer } from "../longuemer/Decor";
 
 type MondeLong = { PLANS: PlanLong[]; lieuDe: (id: string) => Pick<Lieu, "Monde" | "ciel">; preparer: (r: RecitBlocs, m: Minutage) => Donnees };
 const monde = (PLANS: PlanLong[], Monde: unknown, ciel: unknown): MondeLong => ({ PLANS, lieuDe: () => ({ Monde, ciel }) as Pick<Lieu, "Monde" | "ciel">, preparer: preparerAtelier });
@@ -29,4 +31,5 @@ export const MONDES_LONGS: Record<string, MondeLong> = {
   leonard: monde(PLANS_LEONARD, MondeLeonard, cielLeonard),
   mozart: monde(PLANS_MOZART, MondeMozart, cielMozart),
   bolt: monde(PLANS_BOLT, MondeBolt, cielBolt),
+  longuemer: monde(PLANS_LONGUEMER, MondeLonguemer, cielLonguemer),
 };

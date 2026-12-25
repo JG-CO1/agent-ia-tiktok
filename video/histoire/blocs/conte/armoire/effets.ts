@@ -4,8 +4,8 @@ import { CHAT_P, PULL_V, Tg, VELO_RY, cabasP, cabre, lunettesP, mainY, petitP, v
 import { ALIEN, COFFRE, E, EC, EM, EMP, EY, FEU, H, H_COFFRE, TENTE_P, descente, type Donnees, type Moment } from "./histoire";
 import { BARQUE, FEN, FONT, PERCH, fenetreP } from "./lieux";
 import { ROUGE, TISSUS, barque, cabas, ceinture, chat, chaussette, feuCintres, filALinge, perroquet, pigeon, pull, tee, velo } from "./objets";
-import { bx, cy, liste, nuance, poussiere, rai, repere, sp, tube, vapeur, type ListeO } from "./outils";
-import { texCone, texDisque, texEclat, texHalo, texHaloChaud } from "./toile";
+import { bx, cy, liste, nuance, poussiere, pq, rai, repere, sp, tube, vapeur, type ListeO } from "./outils";
+import { texCone, texDisque, texEclat, texHalo, texHaloChaud, texPanneau } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
 const N = false as const;
@@ -31,9 +31,9 @@ function canyon(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = H.seg(d, T), y = descente(d, T);
   // le pull géant : il plonge sur lui, puis repart dans le vide
   if (p === "s1p1") { const u = borne(T / Math.max(0.3, e.c("s1p2"))), s = y + 3.15 + 3.6 * (1 - u) ** 1.25; pull(L, tr(null, [-0.52 + 0.12 * h(T, 6), s, 0.1], [0.16 * h(T, 7), 0.25 * (1 - u), 0.16 * h(T, 8)], [1.9, 1.5, 2.2]), "#8A4AB0", "#F2C84A", { bras: 0.95 + 0.12 * h(T, 14), vol: 0.5 * h(T, 11) }); }
-  if (p === "s1p3") { const u = T - e.c("s1p3") + 0.05, q: V3 = [1.15 + 0.7 * u, y + 1.0 - 2.2 * u - 3.4 * u * u, 0.6 + 0.5 * u]; pull(L, tr(null, q, [0.9 * u, 0.6 * u, -0.5 - 1.6 * u], [1.72, 1.36, 2.1]), "#8A4AB0", "#F2C84A", { bras: 0.8 + 0.2 * h(T, 12), vol: 0.4 * h(T, 10) }); }
+  if (p === "s1p3") { const u = T - e.c("s1p3") + 0.05, q: V3 = [2.25 + 0.9 * u, y + 0.1 - 2.6 * u - 3.4 * u * u, 0.6 + 0.5 * u]; pull(L, tr(null, q, [0.9 * u, 0.6 * u, -0.5 - 1.6 * u], [1.72, 1.36, 2.1]), "#8A4AB0", "#F2C84A", { bras: 0.8 + 0.2 * h(T, 12), vol: 0.4 * h(T, 10) }); }
   for (const [x, z, l, g, yb] of [[2.35, -0.6, 9, 1, 26], [3.15, 0.5, 11, 2.4, 22], [-3.0, 0.4, 10, 4.1, 24], [1.7, -1.1, 8, 5.2, 14], [-3.3, 0.9, 9, 0.6, 13], [3.3, 1.0, 7, 3.3, 11]]) ceinture(L, [x, yb, z], l, T, g, ["#8A4A22", "#3A2E3E", "#C8843E", "#A8283C"][Math.floor(g) % 4], 1.05);
-  pluieChaussettes(L, T, [0.8, y + 1, -0.4], [7, 15, 3.4], 15, 5.5, 0.95); filALinge(L, [1.0, 13.6, -1.2], [4.0, 13.9, -0.4], T, 4, 3, 0.5); filALinge(L, [-3.6, 19.2, 0.2], [1.0, 19.5, -1.3], T, 5, 8, 0.4);
+  pluieChaussettes(L, T, [0.8, y + 1, -0.95], [7, 15, 1.0], 15, 5.5, 0.95); filALinge(L, [1.0, 13.6, -1.2], [4.0, 13.9, -0.4], T, 4, 3, 0.5); filALinge(L, [-3.6, 19.2, 0.2], [1.0, 19.5, -1.3], T, 5, 8, 0.4);
   // brume au fond du canyon, et lumière qui tombe d'en haut
   for (let i = 0; i < 5; i++) brume(L, [-6 + i * 3.2 + 0.8 * h(T, 0.3, i), y - 9 + 1.2 * h(T, 0.4, i * 2), -4.5 - 2.2 * (i % 3)], cam, 13, 7, 0.5); for (let i = 0; i < 4; i++) brume(L, [-5 + i * 3.4, y - 13, 1 - i], cam, 12, 7, 0.55);
   rai(L, [6.5, y + 14, -8], [-1.5, y - 5, -3], 1.5, cam.pos, 0.4); rai(L, [3.5, y + 15, -10], [2.2, y - 6, -6], 1.2, cam.pos, 0.35); poussiere(L, T, { c: [0.6, y + 1, 1.2], s: [6, 9, 3] }, 46, "#FFE6B8", 1.5);
@@ -64,7 +64,7 @@ function rue(L: ListeO, d: Donnees, T0: number, cam: Cam): void {
   const G = pigeons(d, T0), fig = k01(T0, e.gel - 0.04, e.gel + 0.06), k = T0 * 9; G.forEach((g, i) => pigeon(L, tr(null, g.p, [0, g.ry, 0], 0.98), { aile: i ? -1 : 1, cou: mel(i ? -0.5 : 0.5, i ? -0.28 : 0.1, fig), pas: T0 < e.gel ? k + i * 1.3 : 0.5, lever: 0.55 * fig, noeud: i ? "#F27FA0" : "#D8232F" }));
   // la crêpe, un ballon, des lettres, une plume : tout tient en l'air
   const cr = k01(T, e.gel - 0.42, e.gel), C: V3 = [2.02, 2.1 + 1.75 * cr, -0.42]; cy(L, C, [0.6, 0.05, 0.6], "#F2C46A", "mat", [0.5 * cr + 0.3, 0, 0.4 * cr], null, undefined, N); for (let i = 0; i < 6; i++) sp(L, [C[0] + 0.2 * Math.cos(i * 1.1), C[1] + 0.03, C[2] + 0.2 * Math.sin(i * 1.1)], [0.11, 0.06, 0.11], "#C8843A", "mat");
-  const b: V3 = [-0.95 + 0.25 * (T - e.gel), 4.55 + 0.6 * (T - e.gel), -3.4]; sp(L, b, [0.78, 0.92, 0.78], "#E8283C", "lisse"); let q: V3 = [b[0], b[1] - 0.46, b[2]]; for (let i = 0; i < 6; i++) { const r: V3 = [b[0] + 0.08 * h(i, 1.4, T), b[1] - 0.46 - 0.24 * (i + 1), b[2]]; tube(L, q, r, 0.025, "#FFFFFF"); q = r; }
+  const b: V3 = [-0.5 + 0.25 * (T - e.gel), 4.55 + 0.6 * (T - e.gel), -3.4]; sp(L, b, [0.78, 0.92, 0.78], "#E8283C", "lisse"); let q: V3 = [b[0], b[1] - 0.46, b[2]]; for (let i = 0; i < 6; i++) { const r: V3 = [b[0] + 0.08 * h(i, 1.4, T), b[1] - 0.46 - 0.24 * (i + 1), b[2]]; tube(L, q, r, 0.025, "#FFFFFF"); q = r; }
   for (let i = 0; i < 7; i++) { const u = borne((T - e.gel + 0.7) / 0.7); bx(L, [1.6 + (alea(i * 3) - 0.5) * 2.4 * u, 2.2 + (0.9 + 1.5 * alea(i * 5)) * u, -5.0 + (alea(i * 7) - 0.5) * u], [0.5, 0.34, 0.04], "#FFFDF4", "papier", [i + 2 * u, i * 2, i * 3 + u], null, undefined, N); }
   bx(L, [-0.28, 2.55 + 0.4 * (e.gel - T), FONT[2] + 1.9], [0.09, 0.34, 0.03], "#A8B0C8", "mat", [0.4, 0, 0.7], null, undefined, N); for (let i = 0; i < 4; i++) { const x = -3.4 + i * 1.9 + 0.8 * (T - e.gel), y = 9 + 0.8 * alea(i * 3), f = 0.5 * h(T, 11, i); for (const s of [-1, 1]) bx(L, [x + s * 0.28, y + 0.1 * f * s * s, -8], [0.6, 0.07, 0.24], "#5A6278", "mat", [0, 0, s * (0.35 + f)], null, undefined, N); }
   filALinge(L, [-4.4, 6.2, -5.6], [4.4, 6.5, -5.8], T, 7, 5, 0.7); poussiere(L, T0, { c: [0, 2.6, 0.6], s: [6, 5, 3] }, 26, "#FFF0D0", 1.2);
@@ -83,6 +83,8 @@ function vie(L: ListeO, d: Donnees, T: number, cam: Cam, ou: string): void {
     const V: V3 = [COFFRE[0], COFFRE[1] + H_COFFRE * 0.72, COFFRE[2] + 0.1], k = p === "s7p4" ? projo(T, e.G2) : p === "s7p5" ? 1 - 0.5 * k01(T, e.dessus + 0.6, e.dessus + 1.2) : 0; projecteur(L, T, V, 0.1, EMP, k, e.G2.quoi, cam); for (let i = 0; i < 6; i++) { const u = T * 0.9 + alea(i * 3), f = u - Math.floor(u), g = i + 7 * Math.floor(u); eclat(L, [COFFRE[0] - 0.8 + 1.6 * alea(g), COFFRE[1] + 0.1 + 0.55 * alea(g * 3), COFFRE[2] + 0.65], cam, 0.34 * Math.sin(PI * f), f, 0.8 * Math.sin(PI * f)); }
     if (p === "s7p5") for (let i = 0; i < 9; i++) { const u = T - e.c("s7p5") - 0.1 - i * 0.07; if (u > 0 && u < 0.9) cy(L, [COFFRE[0] + 0.55 + 0.35 * u + 0.1 * alea(i), Math.max(COFFRE[1] - 0.1, COFFRE[1] + H_COFFRE + 0.7 * u - 5 * u * u), COFFRE[2] + 0.35 + 0.3 * alea(i * 3)], [0.2, 0.04, 0.2], "#FFD25A", "metal", [u * 9 + i, 0, u * 7], null, undefined, N); }
   } else if (ou === "dome") {
+    // l’écran des savants n’affiche ses mots que dans le plan où ils tiennent ENTIERS dans l’image
+    if (p === "s8p2") pq(L, [0, 2.35, -0.02], [1.62, 1.06], texPanneau({ lignes: ["TOUJOURS", "RIEN"], fond: "#0E2A3A", encre: "#7AF0C0", bord: "#2EA88A", ratio: 0.65, neuf: true }), { M: tr(null, [2.95, 0, -3.3], [0, -0.55, 0]), brut: 1.1 });
     if (p === "s8p3" || p === "s8p4") { const c = cabasP(d, T); cabas(L, tr(null, c.p, [c.pen, c.ry, 0], 0.86, "YXZ")); } if (p === "s8p5") cabas(L, tr(null, [-3.2 - (T - e.c("s8p5")) * 1.4, 0, 0.2], [-0.42, -PI / 2, 0], 0.86, "YXZ"));
     const V: V3 = [ALIEN[0], 1.86, ALIEN[2] + 0.1]; projecteur(L, T, V, 0, EC, p === "s8p4" ? projo(T, e.G3) : p === "s8p5" ? 1 : 0, e.G3.quoi, cam, 0.7); poussiere(L, T, { c: [0, 3, -0.6], s: [6, 5, 3] }, 30, "#C8DCFF", 1.2); const u = (T * 0.55) % 1; if (p !== "s8p4") for (let i = 0; i < 8; i++) sp(L, [-1.2 - 4.2 * u + i * 0.22, 11.5 - 2.4 * u + i * 0.13, -22], [0.2 - 0.02 * i, 0.12, 0.12], "#FFFFFF", "lum", undefined, null, 2 * Math.sin(PI * u) * (1 - i / 8)); for (let i = 0; i < 3; i++) eclat(L, [-2.5 + i * 2.1, 7.6 + 0.6 * i, -12], cam, 0.5 + 0.25 * h(T, 4, i * 2), 0, 0.8);
   } else if (ou === "place") {

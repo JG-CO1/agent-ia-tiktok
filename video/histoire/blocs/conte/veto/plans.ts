@@ -22,12 +22,12 @@ const main = (T: number, a = 0.02): V3 => [a * Math.sin(T * 1.1), a * Math.sin(T
 
 export const PLANS_VETO: PlanGen[] = [
   // 1. IL A DIT QUOI ?!
-  P("s1p1", "le sablier du collier se retourne, s'allume : Biscotte sursaute de sa voix, Nino bondit, les gants volent", 0, 0, (c) => { const k = pose(c, 0.75); return v(plusV(m3([1.15, 1.95, 4.6], [0.3, 1.7, 7.1], k), secousse(c.T, 0.05 * fen(c.T, 0.05, 0.1, 0.3, 0.6))), m3([-0.02, 1.35, 0], [-0.3, 1.2, 0], k), mel(54, 60, k), 0.5, mel(0.5, 0.51, k), { flou: 0.08, texte: 1 - k01(c.T, 1.1, 1.28) }); }),
+  P("s1p1", "le sablier du collier se retourne, s'allume : Biscotte sursaute de sa voix, Nino bondit, les gants volent", 0, 0, (c) => { const k = pose(c, 0.55); return v(plusV(m3([1.15, 1.95, 4.6], [0.3, 1.7, 7.1], k), secousse(c.T, 0.05 * fen(c.T, 0.05, 0.1, 0.3, 0.6))), m3([-0.02, 1.35, 0], [-0.3, 1.2, 0], k), mel(54, 60, k), 0.5, mel(0.5, 0.51, k), { flou: 0.08, texte: 1 - k01(c.T, 1.1, 1.28) }); }),
   P("s1p2", "une minute : Nino bouche bée, un gant lui retombe sur la tête", 0, 4, (c) => { const k = pose(c, 0.6); return v(m3([1.7, 1.7, 5.0], [1.55, 1.75, 4.6], k), [-1.46, 1.15, 0.1], 46, 0.5, 0.5, { flou: 0.25 }); }),
   P("s1p3", "pas une de plus : le sablier coule entre eux", 0, 6, (c) => { const k = lisse(c.p); return v(m3([1.5, 1.6, 7.2], [0.8, 1.4, 6.7], k), [-0.12, 1.15, 0], 53, 0.5, 0.53, { flou: 0.2 }); }),
   // 2. ICI, ON PRÊTE UNE VOIX
   P("s2p1", "la docteure pressée longe ses sabliers, en choisit un, il s'allume", 1, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 1.9, 3.7], [0.1, 1.8, 3.3], k), m3([1.9, 1.9, -2.1], [0.7, 1.85, -2.0], pose(c, 1.5)), 54, 0.5, 0.45, { flou: 0.2 }); }),
-  P("s2p2", "un tour de sablier : la tortue ouvre la bouche… trop tard", 1, 10, (c) => { const k = lisse(c.p); return v(m3([0.6, 1.7, 7.9], [0.3, 1.6, 7.4], k), [TORTUE_AV[0] - 0.02, 1.25, 0], 55, 0.5, 0.52, { flou: 0.2 }); }),
+  P("s2p2", "un tour de sablier : la tortue ouvre la bouche… trop tard", 1, 10, (c) => { const k = lisse(c.p); return v(m3([0.6, 1.7, 7.9], [0.3, 1.6, 7.4], k), [TORTUE_AV[0] - 0.12, 1.25, 0], 57, 0.5, 0.52, { flou: 0.2 }); }),
   // 3. LA SALLE D'ATTENTE
   P("s3p1", "la chatte tend sa gamelle vide de saumon", 2, 0, (c) => { const k = pose(c, 1.0); return v(m3([-0.9, 1.75, 4.9], [-1.35, 1.65, 4.2], k), [-2.5, 1.2, 0.7], 46, 0.5, 0.45, { flou: 0.4 }); }),
   P("s3p2", "le poisson rouge a oublié sa question", 2, 4, (c) => { const k = lisse(c.p); return v(m3([-0.9, 1.75, 4.2], [-1.15, 1.65, 3.7], k), [-0.98, 1.2, -0.4], 52, 0.5, 0.47, { flou: 0.5 }); }),
@@ -55,7 +55,7 @@ export const PLANS_VETO: PlanGen[] = [
   P("s9p2", "depuis des années !", 8, 6, (c) => { const k = lisse(c.p); return v(m3([1.5, 3.1, 6.9], [1.1, 2.8, 6.4], k), [-0.12, 1.15, 0], 52, 0.5, 0.52, { flou: 0.18 }); }),
   P("s9p3", "je sais. De rien. Nino se met à sa hauteur", 8, 10, (c) => { const e = E(N(c)), k = k01(c.T, e.genou - 0.2, e.genou + 0.9); return v(plusV(m3([-1.0, 1.0, 6.7], [-0.2, 0.8, 6.3], k), main(c.T)), m3([-0.05, 1.1, 0], [-0.1, 0.95, 0], k), mel(52, 51, k), 0.5, 0.52, { flou: 0.28 }); }),
   // 9. DIX SECONDES
-  P("s10p1", "les dix derniers grains ; mille questions", 9, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.ouvre - 0.55, e.ouvre + 0.1), z = lisse(c.p); return v(m3([mel(0.5, 0.7, z), 1.25, mel(3.3, 3.0, z)], [mel(1.6, 1.1, z), 1.2, mel(6.6, 6.0, z)], k), m3([SAB[0] + 0.05, 1.15, SAB[2] + 0.4], [SAB[0], 0.95, 0], k), mel(46, 55, k), 0.5, mel(0.47, 0.52, k), { flou: 0.25 }); }),
+  P("s10p1", "les dix derniers grains ; mille questions", 9, 0, (c) => { const k = k01(c.t, 0.8, 1.45), z = lisse(c.p); return v(m3([mel(0.5, 0.7, z), 1.25, mel(3.3, 3.0, z)], [mel(1.6, 1.1, z), 1.2, mel(6.6, 6.0, z)], k), m3([SAB[0] + 0.05, 1.15, SAB[2] + 0.4], [SAB[0], 0.95, 0], k), mel(46, 55, k), 0.5, mel(0.47, 0.52, k), { flou: 0.25 }); }),
   P("s10p2", "lui, il en avait une", 9, 7, (c) => { const k = lisse(c.p); return v(m3([-0.9, 1.15, 6.4], [-0.45, 1.05, 5.9], k), [-0.1, 0.95, 0], 55, 0.5, 0.52, { flou: 0.28 }); }),
   P("s11p1", "le matin, tu pars : la porte vue à hauteur de chien", 10, 0, (c) => { const k = lisse(c.p); return v(m3([0.6, 1.0, 5.9], [0.45, 0.9, 5.5], k), [0.62, 1.1, -1.0], 52, 0.5, 0.5, { flou: 0.22 }); }),
   P("s11p2", "le soleil traverse le tapis ; la porte s'ouvre", 10, 4, (c) => { const k = lisse(c.p); return v(m3([-0.1, 1.05, 5.8], [0.2, 1.0, 6.1], k), [0.82, 1.05, -1.0], 52, 0.5, 0.5, { flou: 0.2 }); }),
