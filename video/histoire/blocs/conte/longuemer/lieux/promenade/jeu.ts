@@ -44,7 +44,7 @@ for (const [r, z, pas] of [[0, 23.65, 1.95], [1, 25.7, 2.05], [2, 27.6, 2.15]] a
 export const NB_FOULE = PLACES.length + LOIN.length;
 const CRIE = [F("grand", "inquiet", "o", [0, -0.15]), F("grand", "haut", "o", [0, -0.2]), F("grand", "inquiet", "rire", [0, -0.1])];
 /** La foule. `cri` : ils hurlent, mains sur la tête ; sinon ils admirent, un lampion à la main. */
-function foule(T: number, cri: boolean, o: { x0?: number; x1?: number; rangs?: number[] } = {}): ActeurM[] {
+export function foule(T: number, cri: boolean, o: { x0?: number; x1?: number; rangs?: number[] } = {}): ActeurM[] {
   return PLACES.filter((q) => (o.x0 === undefined || q.p[0] > o.x0) && (o.x1 === undefined || q.p[0] < o.x1) && (!o.rangs || o.rangs.includes(q.p[2] < 24.6 ? 0 : q.p[2] < 26.6 ? 1 : 2))).map((q) => {
     const { p, i } = q, g = i * 1.3, ech = q.enfant ? 0.68 : 0.92 + 0.12 * alea(i * 5 + 2), id = `h${i}`;
     if (cri) {

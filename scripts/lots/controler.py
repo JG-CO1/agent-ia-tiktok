@@ -12,8 +12,9 @@ from clignote import mesure as mesurer_clignote
 
 lot, id_ = sys.argv[1], sys.argv[2]
 # Le code figé qui a servi au rendu, s'il est encore là : mêmes plans que le MP4, et un autre monde en travaux ne peut pas fausser les mesures.
-FIGE = f"/tmp/lot{lot}-tranches/{id_}/code"
-if os.path.isfile(f"{FIGE}/.fige"): os.chdir(FIGE)
+# Après une retouche (retouche-plans.sh), c'est le code de la retouche qui fait foi : le plus récent des deux.
+FIGES = [f for f in (f"/tmp/lot{lot}-tranches/{id_}/code", f"/tmp/retouche-plans/{id_}/code") if os.path.isfile(f"{f}/.fige")]
+if FIGES: os.chdir(max(FIGES, key=lambda f: os.path.getmtime(f"{f}/.fige")))
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
 v = json.load(open(f"scripts/lots/lot{lot}.json"))["videos"][id_]
 F = f"output/{v['dossier']}/{v['fichier']}"

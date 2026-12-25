@@ -52,7 +52,7 @@ export const PLANS: PlanLong[] = [
   pl("FAC-1", "Forcément, y'a des accidents : printemps, le facteur recule vers la fontaine, plouf", (_c, k) => plongeonCam(-0.36, -0.28, k)),
   pl("FAC-2", "Le facteur est tombé onze fois : automne, autre angle, plouf ; il se relève en saluant", (_c, k) => plongeonCam(0.42, 0.34, k, 10.2, 1.9)),
   pl("FAC-3", "Dans la fontaine : hiver, plouf ; la voisine avait ouvert son parapluie", (_c, k) => plongeonCam(-0.1, -0.02, k, 10.6, 1.6)),
-  pl("FAC-4", "Toujours la même fontaine : il se relève, le canard sur la casquette, il salue ; le compteur dit 11", (_c, k) => vue(m([X0 + 1.5, Y + 1.7, 11.5], [X0 + 0.9, Y + 1.75, 12.1], k), [X0 - 0.35, Y + 1.2, 18.4], 40, 0.5, 0.52, MOYEN)),
+  pl("FAC-4", "Toujours la même fontaine : il se relève, le canard sur la casquette, il salue ; le compteur dit 11", (_c, k) => vue(m([X0 + 1.5, Y + 1.7, 11.5], [X0 + 0.9, Y + 1.75, 12.1], k), [X0 - 0.65, Y + 1.2, 18.4], 40, 0.5, 0.52, MOYEN)),
   // ================================================================= Madame Perle
   pl("PER-1", "Et quand le petit demande « pourquoi ? » : il tire la main de maman, on part le long du quai", (c) => { const k = k01(c.T, K(D(c)).emmene - 0.25, K(D(c)).emmene + 1.2), q = lisse(c.p); return vue([mel(X0 - 3.0, X0 - 1.6, q) + 1.2 * k, Y + mel(1.9, 1.7, q), mel(8.2, 8.8, q)], [mel(X0 - 1.95, X0 - 1.7, q) + 1.3 * k, Y + 1.25, 15.2], 38, 0.5, 0.52, MOYEN); }),
   pl("PER-2", "Madame Perle, la plus vieille de la ville : sur son banc, face à la mer, elle tricote", (_c, k) => vue(m([X_PERLE + 1.8, Y + 2.0, 7.6], [X_PERLE - 0.2, Y + 1.75, 8.4], k), [X_PERLE - 1.3, Y + 1.2, 15.2], 40, 0.5, 0.52, MOYEN)),

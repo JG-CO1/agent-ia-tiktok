@@ -22,7 +22,7 @@ const bon = (n: number) => (c: { T: number; p: number; data: unknown }): EtatA =
 
 export const PLANS_ONYVA: PlanGen[] = [
   // 1. Y'A TROIS HEURES
-  P("s1p1", "elle coule le long du mur, le thermomètre éclate, papa rit au fond", 0, 0, (c) => { const k = lisse(c.T / 1.0); return v(plus(m3(CADRE0[0], [0.2, 1.7, 8.2], k), coup(c.T + 0.02, 0, 0.05)), CADRE0[1], 50, 0.5, 0.52, { flou: 0.15, texte: 1 }); }),
+  P("s1p1", "elle coule le long du mur, le thermomètre éclate, papa rit au fond", 0, 0, (c) => { const k = 1 - (1 - Math.min(1, c.T / 0.72)) ** 1.8, z = lisse(c.T / 1.1); return v(plus(m3(CADRE0[0], [-0.55 - 0.12 * z, 1.75, 6.1 - 0.35 * z], k), coup(c.T + 0.02, 0, 0.05)), m3(CADRE0[1], [-0.62, 1.95, 0.4], k), 50, 0.5, 0.52, { flou: 0.15, texte: 1 }); }),
   P("s1p2", "papa, la main presque sur la porte", 0, 4, (c) => v(m3([1.0, 1.85, 4.2], [1.2, 1.85, 3.5], lisse(c.p)), [1.9, 1.8, -4.1], 50, 0.5, 0.5, { flou: 0.2, texte: 1 - k01(c.T, 1.6, 1.8) })),
   P("s1p3", "trois tours d'horloge ; elle fume, par terre", 0, 9, (c) => v(m3([-1.2, 1.9, 7.4], [-1.35, 1.75, 6.7], lisse(c.p)), m3([-1.2, 2.25, 0.3], [-1.22, 1.95, 0.4], lisse(c.p)), 50, 0.5, 0.48, { flou: 0.25 })),
   // 2. JE CUIS, LÀ

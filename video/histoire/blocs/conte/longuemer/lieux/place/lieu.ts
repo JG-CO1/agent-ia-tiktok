@@ -93,7 +93,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     const { t0, t1 } = chuteBoules(d), g = Y + 0.02; if (T >= t0) for (let i = 0; i < 3; i++) { const a = t0 + 0.05 * i, b = t1 + 0.03 * i, u = borne((T - a) / (b - a)), y0 = CORNET[1] + 0.5 + i * 0.27, z = CORNET[2] - 0.1 - 0.16 * i * u, x = CORNET[0] + 0.12 + (0.34 + 0.3 * i) * u, pl = k01(T, b - 0.02, b + 0.12); boule(L, [x, Math.max(g + 0.14 * (1 - 0.6 * pl) + 0.02, mel(y0, g + 0.16, u * u)), z], i, pl); if (T > b) gouttes(L, T, b, [x, g + 0.1, z], { n: 16, v: 2.9, dir: [0, 0.9, 0], c: ["#F29AB4", "#F6E8C0", "#8A5A3A"][i], e: 0.13, sol: g, g: i * 60, duree: 0.05 }); }
   }
   if (s === "DEU-5" || s === "DEU-6") { // le reflet jaune, dans ses lunettes : trois coups
-    const c = 0.16 + 0.84 * troisCoups(T, k.attendent + 0.16), sq = qui(jeu(d, T), "perle").sq; for (const x of [-0.18, 0.18]) { pq(L, [x + 0.03, 0.47, 0.425], [0.24, 0.24], texReflet(), { M: sq.tete, alpha: true, additif: true, brut: Math.round(20 * c) / 20 }); if (s === "DEU-5") halo(L, pt(sq.tete, [x, 0.46, 0.46]), cam.pos, 0.3, 0.42 * c); }
+    const c = 0.16 + 0.84 * troisCoups(T, k.attendent + 0.16), sq = qui(jeu(d, T), "perle").sq; for (const x of [-0.18, 0.18]) { pq(L, [x + 0.03, 0.47, 0.425], [0.24, 0.24], texReflet(), { M: sq.tete, alpha: true, additif: true, brut: Math.round(20 * c * (s === "DEU-5" ? 0.7 : 1)) / 20 }); if (s === "DEU-5") halo(L, pt(sq.tete, [x, 0.46, 0.46]), cam.pos, 0.34, 0.12 * c); }
   }
   if (p === "VIL") {
     passants(L, foule(d, T, s === "VIL-4" ? undefined : s === "VIL-3" ? [X0 - 1.7, 17, 6.4] : s === "VIL-2" ? [X_PERLE + 2, 16, 9.4] : [X_PERLE, 15, 7.6]), T, { visage: true, lampion: 0.9 });
@@ -110,6 +110,6 @@ export const LIEU: LieuLM = {
   mobile: (_d, T, ou) => { const L = liste(); if (ou !== "dos") BATEAUX.forEach((b) => bateau(L, b, T, ou === "bleu" || ou === "nuit" ? 1 : 0)); return L; },
   effets,
   lumiere: (d, T) => eclairage(d, T),
-  eaux: (_d, T, ou) => (ou === "dos" ? [] : [eau("port", eauPort(T))]),
+  eaux: (_d, T, ou) => (ou === "dos" ? [] : [eau("port", eauPort(T), ou === "nuit" ? { ech: 0.38 } : {})]),
   champs: () => ({}),
 };
