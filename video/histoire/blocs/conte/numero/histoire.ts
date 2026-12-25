@@ -36,7 +36,9 @@ const LIEU: Record<Plan, Lieu> = {
   remis: "cour", sens: "cour", midi: "cantine", fond: "cantine", plateau: "cantine", enface: "cantine", saispas: "cantine", deuxd: "cantine", pourquoi: "cantine",
   tete: "cantine", effet: "cantine", zoe: "cantine", recommence: "cantine", debut: "cantine", abonne: "rue", demain: "rue", question: "cantine",
 };
-export const lieuDe = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)];
+/** Miniatures : deux scènes posées hors du film (T ≥ 200) ; 201 = la tresse claque, 202 = le plateau. */
+export const MINI = 200;
+export const lieuDe = (d: Donnees, T: number): Lieu => (T >= MINI ? (T < 201.5 ? "cour" : "cantine") : LIEU[H.seg(d, T)]);
 
 // ------------------------------------------------------------------ Les trois âges, LA table (la même pour toute la vidéo)
 export type Age = 6 | 9 | 13;
@@ -115,8 +117,8 @@ export const J_OUBLI = garde("oubli", (d) => trajet([[1.15, 0.1], [1.4, -1.6], [
 /** Zoé, le lendemain : elle traverse la cour vers Inès. */
 export const J_VIENT = garde("vient", (d) => trajet([[XB + 4.4, -2.6], [XB + 1.12, 0.2]], E(d).vient - 0.9, 2.3, { ryFin: -0.55, arrivee: E(d).coucou - 0.12 }));
 /** Après la dispute : chacune de son côté. */
-export const J_PART_I = garde("partI", (d) => trajet([[-1.2, 0.1], [-1.7, -1.1], [-3.4, -3.8]], E(d).tombe - 0.35, 1.9, { ry0: 0.7 }));
-export const J_PART_Z = garde("partZ", (d) => trajet([[1.2, 0.1], [1.5, -1.4], [1.25, -6]], E(d).tombe - 0.25, 1.9, { ry0: -0.7 }));
+export const J_PART_I = garde("partI", (d) => trajet([[-1.12, 0.1], [-1.7, -1.1], [-3.4, -3.8]], E(d).tombe - 0.35, 1.9, { ry0: 0.7 }));
+export const J_PART_Z = garde("partZ", (d) => trajet([[1.12, 0.1], [1.5, -1.4], [1.25, -6]], E(d).tombe - 0.25, 1.9, { ry0: -0.7 }));
 /** À six, neuf et treize ans : quelqu'un voudrait la place, elle est gardée. */
 export const J_GARCON = garde("garcon", (d) => trajet([[-1.5, -1.6], [-3.1, -1.95], [-6, -1.8]], E(d).non + 0.55, 1.45, { ry0: 0.45 }));
 /** Les passants de la rue des règles. */

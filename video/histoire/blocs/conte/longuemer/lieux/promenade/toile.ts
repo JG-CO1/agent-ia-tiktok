@@ -24,10 +24,10 @@ export function texMaths(k: number): CanvasTexture {
     let reste = q * TOTAL;
     TRAITS.forEach((tr, n) => {
       if (reste <= 0) return;
-      craie(c, 25); c.beginPath(); c.moveTo(...place(tr[0]));
+      craie(c, 34); c.shadowColor = "rgba(20,60,100,0.55)"; c.shadowBlur = 16; c.beginPath(); c.moveTo(...place(tr[0]));
       let l = 0;
       for (let i = 1; i < tr.length && l < reste; i++) { const a = tr[i - 1], b = tr[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-3, u = Math.min(1, (reste - l) / d); c.lineTo(...place([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u])); l += d; }
-      c.stroke(); reste -= LONG[n];
+      c.stroke(); c.shadowBlur = 0; reste -= LONG[n];
     });
     c.globalCompositeOperation = "destination-out"; // grain de la craie
     for (let i = 0; i < 1500; i++) { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.123; c.fillStyle = "rgba(0,0,0,0.5)"; c.fillRect((a - Math.floor(a)) * 1500, (b - Math.floor(b)) * 640, 4, 3); }
@@ -100,3 +100,5 @@ export function texOmbres(n: number): CanvasTexture {
     c.filter = "none";
   });
 }
+/** Lueur jaune de la cabane, posée sur la joue. */
+export const texLueur = (): CanvasTexture => texture("lm-lueur", 256, 256, (c) => { const g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, "rgba(255,196,60,0.95)"); g.addColorStop(0.45, "rgba(255,176,40,0.5)"); g.addColorStop(1, "rgba(255,170,30,0)"); c.clearRect(0, 0, 256, 256); c.fillStyle = g; c.fillRect(0, 0, 256, 256); });

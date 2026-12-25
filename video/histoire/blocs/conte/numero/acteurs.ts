@@ -2,7 +2,7 @@
 import { acteur, F, paume, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { debout, mixM, pt, tr, type Mb, type Pose } from "../fleurs/poses";
 import { assisSur, mixP, plante, regarde, respire, saisir, squelette, suit } from "../physique/mouvement";
-import { AGES, BANC, E, EI, EZ, H, J_DAME, J_GARCON, J_OUBLI, J_PART_I, J_PART_Z, J_RUE, J_RUE2, J_VIENT, PI, TB, TEMPS_MAIN, XB, XC, ZSENS, ageDe, alea, borne, fen, k01, lisse, mel, parle, place, poignee, pousse, t, type Age, type Donnees, type V3 } from "./histoire";
+import { AGES, BANC, E, MINI, EI, EZ, H, J_DAME, J_GARCON, J_OUBLI, J_PART_I, J_PART_Z, J_RUE, J_RUE2, J_VIENT, PI, TB, TEMPS_MAIN, XB, XC, ZSENS, ageDe, alea, borne, fen, k01, lisse, mel, parle, place, poignee, pousse, t, type Age, type Donnees, type V3 } from "./histoire";
 import { DAME, H_TAB, PAN, siege } from "./lieux";
 import { louche, photo, signesInes, signesZoe, telephone } from "./objets";
 
@@ -71,7 +71,7 @@ function dame(d: Donnees, T: number): ActeurM {
   return acteur("dame", DAME, 0.35, 0.98, pose, CUISTOT, T > E(d).c("question") ? F("joie", "doux", "rire") : F("normal", "doux", "sourire"), { ...FIG, etat: { fond: true }, plus: (L, sq) => louche(L, tr(paume(sq, "d", [0, -0.02, 0.08]), [0, 0, 0], [0.2, 0, 0])) });
 }
 /** Les élèves dans la cour, au fond, deux par deux. */
-const COUR: Array<{ p: V3; ry: number }> = [{ p: [-4.0, 0, -2.4], ry: 1.1 }, { p: [-2.9, 0, -2.6], ry: -1.0 }, { p: [3.3, 0, -2.9], ry: 1.0 }, { p: [4.4, 0, -2.7], ry: -1.1 }, { p: [6.6, 0, -1.6], ry: 1.0 }, { p: [7.6, 0, -1.8], ry: -1.0 }, { p: [XC - 2.8, 0, -2.7], ry: 1.1 }, { p: [XC - 1.4, 0, -2.9], ry: -1.0 }, { p: [XC + 1.3, 0, -3.1], ry: 0.9 }, { p: [10.1, 0, -4.0], ry: 0.9 }, { p: [11.6, 0, -4.1], ry: -0.9 }, { p: [-0.4, 0, -4.75], ry: 0.9 }, { p: [1.05, 0, -4.85], ry: -0.9 }];
+const COUR: Array<{ p: V3; ry: number }> = [{ p: [-4.2, 0, -2.4], ry: 1.1 }, { p: [-2.8, 0, -2.6], ry: -1.0 }, { p: [3.3, 0, -2.9], ry: 1.0 }, { p: [4.4, 0, -2.7], ry: -1.1 }, { p: [6.6, 0, -1.6], ry: 1.0 }, { p: [7.6, 0, -1.8], ry: -1.0 }, { p: [XC - 2.8, 0, -2.7], ry: 1.1 }, { p: [XC - 1.4, 0, -2.9], ry: -1.0 }, { p: [XC + 1.3, 0, -3.1], ry: 0.9 }, { p: [10.1, 0, -4.0], ry: 0.9 }, { p: [11.6, 0, -4.1], ry: -0.9 }, { p: [-0.4, 0, -4.75], ry: 0.9 }, { p: [1.05, 0, -4.85], ry: -0.9 }];
 export const PAIRES: Array<[string, string]> = [["fc0", "fc1"], ["fc2", "fc3"], ["fc4", "fc5"], ["fc6", "fc7"], ["fc9", "fc10"], ["fc11", "fc12"]];
 const foule = (T: number, ids: number[], vu = 0): ActeurM[] => ids.map((i) => { const q = COUR[i], e = 0.8 + 0.06 * alea(i), rit = Math.sin(T * 1.6 + i * 2); return acteur(`fc${i}`, q.p, q.ry, e, deb(q.p, q.ry, e, T, i, { tete: [mel(-0.15 * Math.sign(q.ry), -0.85 * q.ry, vu), 0.05 * rit * (1 - vu), 0.08 * rit * (1 - vu)], bd: [-0.5 - 0.3 * rit, 0.15, -0.9] }), HAB[(i * 5 + 1) % 6], vu > 0.4 ? F("grand", "haut", "o") : F(i % 2 ? "joie" : "normal", "haut", i % 2 ? "rire" : "sourire"), { ...FIG, etat: { fond: true } }); });
 const passants = (d: Donnees, T: number, j: "a" | "b"): ActeurM[] => [0, 1].map((k) => { const J = (j === "a" ? J_RUE : J_RUE2)(d), m = suit(J, T, 1, undefined, { amp: 0.8 }), dz = k ? -0.12 : 0.1, dx = k ? -1.35 : 0; return acteur(`pa${k}`, [m.p[0] + dx * (j === "a" ? 1 : -1), 0, m.p[2] + dz], m.ry, 0.96, m.pose, k ? FEMME : HOMME, F("normal", "doux", "sourire"), { ...FIG, etat: { fond: true, glisse: true } }); });
@@ -89,7 +89,17 @@ function duo(T: number, u: number, c: V3, ens: boolean, ri: number): ActeurM[] {
   return [fait(-1), fait(1)];
 }
 
+/** Les deux miniatures, posées hors du film : visages larges, tout le reste au second plan. */
+function pose200(d: Donnees, T: number): ActeurM[] {
+  if (T < 201.5) {
+    const pi: V3 = [-0.58, 0, 0.95], pz: V3 = [0.72, 0, 0.1], bi = deb(pi, 0.42, EI, 0, 0, { torse: -0.08, tete: [-0.05, -0.06, -0.08] }), bz = deb(pz, -0.35, EZ, 0, 1, { torse: -0.02, tete: [0.12, -0.03, 0.2] });
+    return [ines(pi, 0.42, { ...bi, bg: [0.1, 0.12, -0.2], bd: [-0.1, 0.3, -0.4] }, F("grand", "haut", "o")), zoe(pz, -0.35, bz, F("normal", "haut", "doux")), ...foule(0.3, [0, 3], 0)];
+  }
+  const p: V3 = [-0.3, 0, -1.42], base = assisSur(0, AGES[13].h, EI, 0);
+  return [ines(p, 0.12, saisir(p, 0.12, EI, { ...base, torse: 0.02, tete: [0.12, 0.05, -0.05] }, { g: [p[0] + 0.42, TB.h + 0.1, -0.78], d: [p[0] - 0.3, TB.h + 0.1, -0.78] }), F("grand", "triste", "o", [0, 0], [], 1), { posture: "assis" }), ...eleves(0.4, 0, 0.84, [2, 3, 4, 5]), dame(d, 1)];
+}
 function calcul(d: Donnees, T: number): ActeurM[] {
+  if (T >= MINI) return pose200(d, T);
   const pl = H.seg(d, T), e = E(d), u = T - e.c(pl);
   switch (pl) {
     // ---- 0. T'ES QUI ?
@@ -105,7 +115,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     // ---- 1. LA RÈGLE
     case "panneau": {
       const p: V3 = [PAN[0] - 1.75, 0, 0.2], mo = k01(T, t(d, 1, 1), t(d, 1, 2)), base = deb(p, 0.1, EI, T, 0, { tete: [0.42 * mo * (1 - k01(T, t(d, 1, 4), t(d, 1, 4) + 0.3)), -0.02, 0.03 * Math.sin(T * 1.6)], bd: [0.02, 0.12, -0.35] });
-      return [ines(p, 0.1, saisir(p, 0.1, EI, base, { g: [PAN[0] - 1.06, 1.72, 0.32] }, mo), F("normal", "haut", "doux"), { ...LV(d, T, "ines"), etat: { saisit: ["panneau"] } }), ...passants(d, T, "a")];
+      return [ines(p, 0.1, saisir(p, 0.1, EI, base, { g: [PAN[0] - 0.98, 1.42, 0.42] }, mo), F("normal", "haut", "doux"), { ...LV(d, T, "ines"), etat: { saisit: ["panneau"] } }), ...passants(d, T, "a")];
     }
     case "ciel": case "eteint": {
       const pf: V3 = [-1.15, 0, 0.1], m = suit(J_OUBLI(d), T, 1.02, undefined, { amp: 0.9 }), on = T < e.eteint, av = k01(T, e.eteint + 0.05, e.eteint + 0.3), va = T > e.tourneDos - 0.13, rf = regarde(pf, 0.75, 0.98, [m.p[0], 2.3, m.p[2]], 0.75), w = k01(T, e.tourneDos + 0.25, e.tourneDos + 0.6);
@@ -124,14 +134,14 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       return [zoeTable(T, 13, -9, F("normal", "colere", "sourire"), { reg: [-1.6, 1.95, 0.3 + 3.2 * no], kr: 0.75, torse: 0.12, d: [0.1, 1.32 + 0.05 * Math.sin(T * 9), -0.5] }), g, ...eleves(T, 0, 0.84, [1, 2, 3, 4, 5, 8, 9]), dame(d, T)];
     }
     case "chanson": {
-      const b = Math.sin(T * 7.4), pi: V3 = [-0.78, 0, 0.1], pz: V3 = [0.78, 0, 0.1], f = (s: 1 | -1): Pose => deb(s < 0 ? pi : pz, -s * 0.2, s < 0 ? EI : EZ, T, 0, { roulis: 0.09 * b, tete: [-s * 0.2, -0.1, 0.12 * b], bg: s > 0 ? [-0.5 - 0.3 * b, 1.5, -0.7] : [-0.15, 0.1, -0.5], bd: s < 0 ? [-0.5 + 0.3 * b, 1.5, -0.7] : [-0.15, 0.1, -0.5] });
+      const b = Math.sin(T * 7.4), pi: V3 = [-0.78, 0, 0.1], pz: V3 = [0.78, 0, 0.1], f = (s: 1 | -1): Pose => deb(s < 0 ? pi : pz, -s * 0.2, s < 0 ? EI : EZ, T, 0, { roulis: 0.09 * b, tete: [-s * 0.2, -0.1, 0.12 * b], bg: s > 0 ? [-0.5 - 0.3 * b, 1.1, -1.1] : [-0.15, 0.1, -0.5], bd: s < 0 ? [-0.5 + 0.3 * b, 1.1, -1.1] : [-0.15, 0.1, -0.5] });
       return [ines(pi, 0.2, f(-1), F("joie", "haut", "rire"), { ouv: Math.sin(T * 13) > 0 ? 2 : 1, etat: { touche: ["zoe"] } }), zoe(pz, -0.2, f(1), F("joie", "haut", "rire"), { ouv: Math.sin(T * 13 + 0.6) > 0 ? 2 : 1, etat: { touche: ["ines"] } }), ...foule(T, [11, 12])];
     }
     case "secrete": return [...duo(T, T - e.main0, [0, 0, 0.1], true, k01(T, e.main0 + 5 * TEMPS_MAIN + 0.02, e.fc(pl))), ...foule(T, [11, 12])];
     // ---- 3. POUR UN FEUTRE
     case "duel": case "feutre": {
-      const pi: V3 = [-1.2, 0, 0.1], pz: V3 = [1.2, 0, 0.1], mi = suit(J_PART_I(d), T, EI, undefined, { amp: 1.15 }), mz = suit(J_PART_Z(d), T, EZ, undefined, { amp: 1.15 }), vi = T > e.tombe - 0.48, vz = T > e.tombe - 0.38, ki = k01(T, e.tombe - 0.48, e.tombe - 0.18), kz = k01(T, e.tombe - 0.38, e.tombe - 0.08), tr1 = 0.012 * Math.sin(T * 31), av = k01(T, e.c("duel") + 0.1, e.c("duel") + 0.6);
-      const f = (s: 1 | -1, p: V3): Pose => { const ec = s < 0 ? EI : EZ, b = deb(p, -s * 0.7, ec, T, s, { torse: 0.12 + 0.16 * av + tr1, tete: [-s * 0.45, -0.04 - 0.1 * av, 0] }); return { ...b, bg: [0.25, 0.75, -1.5], bd: [0.25, 0.75, -1.5] }; };
+      const pi: V3 = [-1.12, 0, 0.1], pz: V3 = [1.12, 0, 0.1], mi = suit(J_PART_I(d), T, EI, undefined, { amp: 1.15 }), mz = suit(J_PART_Z(d), T, EZ, undefined, { amp: 1.15 }), vi = T > e.tombe - 0.48, vz = T > e.tombe - 0.38, ki = k01(T, e.tombe - 0.48, e.tombe - 0.18), kz = k01(T, e.tombe - 0.38, e.tombe - 0.08), tr1 = 0.012 * Math.sin(T * 31), av = k01(T, e.c("duel") + 0.1, e.c("duel") + 0.6);
+      const f = (s: 1 | -1, p: V3): Pose => { const ec = s < 0 ? EI : EZ, b = deb(p, -s * 0.7, ec, T, s, { torse: 0.12 + 0.16 * av + tr1, tete: [-s * 0.45, -0.04 - 0.1 * av, 0] }); return { ...b, bg: [0.25, 0.55, -1.5], bd: [0.25, 0.55, -1.5] }; };
       return [ines(vi ? mi.p : pi, vi ? mi.ry : 0.7, vi ? mixP(f(-1, pi), { ...mi.pose, tete: [0, 0.06, 0] }, ki) : f(-1, pi), F("normal", "colere", "force"), {}), zoe(vz ? mz.p : pz, vz ? mz.ry : -0.7, vz ? mixP(f(1, pz), { ...mz.pose, tete: [0, 0.06, 0] }, kz) : f(1, pz), F("normal", "colere", "force"), {}), ...foule(T, [11, 12], 1)];
     }
     // ---- 4. LA NUIT
@@ -168,8 +178,8 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     case "remis": case "sens": {
       const p: V3 = [BANC[0], 0, BANC[2] + 0.02], tp = tape(T, e.tape, -1) * (1 - k01(T, e.jaillit - 0.3, e.jaillit)), lev = k01(T, e.jaillit, e.jaillit + 0.25), base = assisSur(T, 0.46, EI), r = regarde(p, 0.2, EI, [ZSENS[0], 1.9, ZSENS[2]], 0.75), tri = k01(T, e.retombe, e.retombe + 0.4);
       const pose = saisir(p, 0.2, EI, { ...base, torse: mel(0.14, -0.02, lev) + 0.1 * tri, tete: [mel(0.05, r[0], lev), mel(0.26, -0.04, lev) + 0.12 * tri, 0] }, { g: [p[0] + 0.32, 1.0, p[2] + 0.74], d: [p[0] + mel(-0.14, 0.12, tp), mel(1.12, 1.05, tp), p[2] + mel(0.76, 0.86, tp)] });
-      const pz = ZSENS, rit = Math.sin(T * 9), zz = zoe(pz, 0.4, deb(pz, 0.4, EZ, T, 1, { torse: -0.05 + 0.02 * rit, tete: [0.15, -0.08 + 0.03 * rit, 0.1], bd: [-0.6, 0.2, -1.1] }), F("joie", "haut", "rire")), a1: V3 = [2.6, 0, -1.2], a2: V3 = [1.8, 0, -2.5];
-      return [ines(p, 0.2, pose, tri > 0.5 ? F("normal", "triste", "triste") : lev > 0.4 ? F("grand", "haut", "sourire") : F("bas", "haut", "doux"), { posture: "assis", etat: { touche: ["banc", "dossier"] }, plus: tel([-0.1, 0.02, 0.12], [-0.7, 0.1, 0]) }), ...(pl === "sens" ? [zz, acteur("fc22", a1, -0.75, 0.86, deb(a1, -0.75, 0.86, T, 2, { tete: [0, 0.03 * rit, 0.06], bd: [-0.9, 0.2, -1.2] }), HAB[0], F("joie", "haut", "rire"), { ...FIG }), acteur("fc23", a2, 0.35, 0.84, deb(a2, 0.35, 0.84, T, 3, { tete: [0.1, -0.03 * rit, 0] }), HAB[4], F("joie", "haut", "rire"), { ...FIG })] : foule(T, [11, 12]))];
+      const pz = ZSENS, rit = Math.sin(T * 9), zz = zoe(pz, 0.4, deb(pz, 0.4, EZ, T, 1, { torse: -0.05 + 0.02 * rit, tete: [0.15, -0.08 + 0.03 * rit, 0.1], bd: [-0.6, 0.2, -1.1] }), F("joie", "haut", "rire")), a1: V3 = [2.72, 0, -1.25], a2: V3 = [1.8, 0, -2.5];
+      return [ines(p, 0.2, pose, tri > 0.5 ? F("normal", "triste", "triste") : lev > 0.4 ? F("grand", "haut", "sourire") : F("bas", "haut", "doux"), { posture: "assis", etat: { touche: ["banc", "dossier"] }, plus: tel([-0.1, 0.02, 0.12], [-0.7, 0.1, 0]) }), ...(pl === "sens" ? [zz, acteur("fc22", a1, -0.75, 0.86, deb(a1, -0.75, 0.86, T, 2, { tete: [0, 0.03 * rit, 0.06], bd: [-0.15, 0.12, -0.5] }), HAB[0], F("joie", "haut", "rire"), { ...FIG }), acteur("fc23", a2, 0.35, 0.84, deb(a2, 0.35, 0.84, T, 3, { tete: [0.1, -0.03 * rit, 0] }), HAB[4], F("joie", "haut", "rire"), { ...FIG })] : foule(T, [11, 12]))];
     }
     // ---- 8. TOUTE SEULE, AU FOND
     case "midi": case "fond": {

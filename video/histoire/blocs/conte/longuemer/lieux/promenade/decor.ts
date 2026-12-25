@@ -21,7 +21,7 @@ const surPanneau = (p: V3): boolean => Math.abs(p[0] - PANNEAU[0]) < 0.9 && Math
 const pancarte = (p: V3): boolean => Math.abs(p[0] - PANNEAU[0]) < 0.95 && Math.abs(p[2] - PANNEAU[2]) < 0.2 && p[1] > Y;
 /** Sans façades (la caméra est à leur place), regard vers la mer. */
 const versMer = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("mer-fete", (p) => p[2] < 29.3 && !pancarte(p)) : ville("mer", (p) => p[2] < 29.3 && !surPanneau(p) && !(Math.abs(p[0] - 23.6) < 0.05 && Math.abs(p[2] - 26.7) < 0.05) && !(Math.abs(p[0] + 6) < 0.12 && Math.abs(p[2] - 21.9) < 0.6 && p[1] > Y + 0.1 && Math.abs(p[1] - Y - 1.12) > 0.02 && Math.abs(p[1] - Y - 0.6) > 0.02))); bx(L, [0, Y - 0.05, 37], [160, 0.1, 15.2], "#CDBFA6", "pave", undefined, null, undefined, "sol"); if (!sansPanneau) regle(L); };
-const versVille = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("fete", (p) => !pancarte(p)) : ville("sauf-panneau", (p) => !surPanneau(p) && !(Math.abs(p[0] + 42) < 0.4 && Math.abs(p[2] - 21.9) < 0.6))); if (!sansPanneau) regle(L); arriere(L); };
+const versVille = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("fete", (p) => !pancarte(p)) : ville("sauf-panneau", (p) => !surPanneau(p) && !(Math.abs(p[0] - 23.6) < 0.05 && Math.abs(p[2] - 26.7) < 0.05) && !(Math.abs(p[0] + 42) < 0.4 && Math.abs(p[2] - 21.9) < 0.6))); if (!sansPanneau) regle(L); arriere(L); };
 /** Le panneau de la règle, lisible côté ville (on le lit en regardant la mer). */
 function regle(L: ListeO): void {
   const [x, y, z] = PANNEAU;
@@ -153,7 +153,7 @@ const decorRue = (): ListeO => garder("rue", (L) => {
   }
   for (let x = -100; x < 101; x += 1.8) if (Math.abs(x) > 6) cy(L, [x, Y + 0.55, 21.6], [0.08, 1.1, 0.08], "#F4F2EC", "lisse", undefined, null, undefined, false);
   for (const s of [-1, 1]) bx(L, [s * 53, Y + 1.12, 21.6], [94, 0.1, 0.12], "#F4F2EC", "lisse", undefined, null, undefined, false);
-  for (let k = 0; k < 6; k++) { const z = 33 + k * 10.4, P = cable(L, [-RUE_L / 2, Y + 6.4, z], [RUE_L / 2, Y + 6.6, z + 1.5], 0.7, 0.03, "#3A3230", 8); P.slice(1, -1).forEach((p, i) => bx(L, [p[0], p[1] - 0.42, p[2]], [0.62, 0.72, 0.03], ["#F4F2EC", "#8EC3E6", "#F2C6BA", "#F2DDA4"][(i + k) % 4], "tissu", [0.12, 0, 0.05 * (i % 3)], null, undefined, false)); } // linge
+  for (let k = 0; k < 6; k++) { const z = 33 + k * 10.4, P = cable(L, [-RUE_L / 2, Y + 6.4, z], [RUE_L / 2, Y + 6.6, z + 1.5], 0.7, 0.03, "#3A3230", 8); P.slice(1, -1).forEach((p, i) => bx(L, [p[0], p[1] - 0.42, p[2]], [0.62, 0.72, 0.03], ["#B8B0A4", "#7AA2BC", "#C09A90", "#BCA878"][(i + k) % 4], "tissu", [0.12, 0, 0.05 * (i % 3)], null, undefined, false)); } // linge
 });
 
 /** La salle à manger : sol à y = 4, fenêtre à z = 10, la table à z = 13,2, les douze à z = 14,9 ; derrière eux, un mur nu. */

@@ -34,7 +34,8 @@ export const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = (
       <BASE.Monde {...x} />
       {ch.sable && <Champ key="sable" xs={XS} zs={ZS} fn={fnSable} cle="lm-sable" rug={0.94} />}
       {ch.dune && <Champ key="dune" xs={XD} zs={ZD} fn={fnDune} cle="lm-dune" rug={0.95} />}
-      {E.map((q) => <Flot key={`${ou}|${q.id}`} G={q.G} T={T} lu={lu} ordre={q.ordre} ech={q.ech} opac={q.opac} />)}
+      {/* l'eau se dessine AVANT les plaques transparentes (ordre 10 : vapeur, craie sur la vitre, reflets), sinon elle les efface quand elle est derrière */}
+      {E.map((q) => <Flot key={`${ou}|${q.id}`} G={q.G} T={T} lu={lu} ordre={q.ordre - 8} ech={q.ech} opac={q.opac} />)}
     </>
   );
 };

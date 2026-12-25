@@ -61,7 +61,7 @@ export function pointLame(o: Lame, x: number, s: number): V3 {
   return [x + 0.25 * Math.sin(s * 9 + x * 0.5) * H * 0.02, (o.y0 ?? 0) - 0.15 + H * (y - 0.75 * doigt * b + vit), o.z + H * (z + 0.5 * doigt * b) + 0.5 * Math.sin(x * 0.17 + (o.g ?? 0))];
 }
 export function lame(o: Lame): Grille {
-  return { nu: 150, nv: 64, f: (u, v) => {
+  return { nu: 340, nv: 64, f: (u, v) => {
     const x = o.x + (u - 0.5) * o.l, p = pointLame(o, x, v), H = Math.max(0.01, hLame(o, x)), hh = borne((p[1] - (o.y0 ?? 0)) / H), pres = Math.max(0, 1 - Math.abs(v - S_LEVRE) / 0.075);
     const face = v > S_LEVRE ? 1 : 0, fil = 0.5 + 0.5 * Math.sin(x * 1.7 + 1.6 * Math.sin(x * 0.6) + v * 3), traine = face * lisse((fil - 0.62) / 0.3) * lisse((hh - 0.2) / 0.5) * 0.62;
     return { p, l: [x * 0.8, v * 17, 0], s: borne(0.1 + 0.8 * hh + 0.1 * face), e: Math.max(0.98 * lisse(pres * 1.5), traine, 0.85 * lisse((v - 0.93) / 0.05), 0.5 * (1 - face) * lisse((hh - 0.86) / 0.12)) };

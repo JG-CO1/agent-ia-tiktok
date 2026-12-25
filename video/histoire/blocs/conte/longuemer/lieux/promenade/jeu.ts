@@ -37,7 +37,7 @@ type Place = { p: V3; i: number; enfant: boolean };
 const libre = (x: number, z: number): boolean => Math.abs(x) > 2.15 + Math.max(0, z - 24.2) * 0.78 && Math.abs(x - ESTRADE[0]) > 5.1 && Math.abs(x - KIOSQUE[0]) > 2.7 && !(Math.abs(x) > 8.4 && Math.abs(x) < 9.6 && z > 28) ;
 const PLACES: Place[] = [], LOIN: Passant[] = [];
 for (const [r, z, pas] of [[0, 23.65, 1.95], [1, 25.7, 2.05], [2, 27.6, 2.15]] as const) for (let k = -26; k <= 26; k++) {
-  const x = (k + (r % 2 ? 0.5 : 0)) * pas, i = r * 60 + k + 30, X = x + 0.3 * (alea(i) - 0.5), Z = z + 0.22 * (alea(i * 3) - 0.5);
+  const x = (k + (r % 2 ? 0.5 : 0)) * pas, i = r * 60 + k + 30, X = x + 0.14 * (alea(i) - 0.5), Z = z + 0.22 * (alea(i * 3) - 0.5);
   if (!libre(X, Z) || Math.abs(X) > 46) continue;
   if (Math.abs(X) < (r === 0 ? 11 : 9.6)) PLACES.push({ p: [X, Y, Z], i, enfant: alea(i * 7) > 0.8 }); else LOIN.push({ p: [X, Y, Z], ry: FACE_MER, i, ech: 0.88 + 0.16 * alea(i * 2) });
 }
@@ -175,7 +175,7 @@ function tropHaut(d: Donnees, T: number): ActeurM[] {
 }
 /** Trois vieux sur leurs bancs, face à la mer. */
 function vieux(T: number): ActeurM[] {
-  return BANCS.flatMap((b, i) => [-0.82, 0.82].map((dx, j) => {
+  return BANCS.flatMap((b, i) => [-0.86, 0.86].map((dx, j) => {
     const n = i * 2 + j, p: V3 = [b[0] + dx, Y, b[2] - 0.02], e = 0.94 + 0.05 * (n % 3), q = respire(assisSur(T, ASSISE(), e, n, { bg: [-0.85, -0.14, -0.85], bd: [-0.85, -0.14, -0.85] }), T, n); q.tete = [0.1 * Math.sin(T * 0.8 + n), -0.03, 0];
     return habitant(`v${n}`, [4, 8, 0, 9, 8, 4][n], p, FACE_MER, q, [FACE.sourit, FACE.doux, FACE.loin][n % 3], { ech: e, assise: true, posture: "assis" } as Partial<ActeurM>);
   }));

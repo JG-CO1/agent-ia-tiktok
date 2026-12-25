@@ -80,3 +80,10 @@ export function texLettre(i: number): CanvasTexture {
     c.fillStyle = "#C2452F"; c.fillRect(158, 84, 30, 36); c.fillStyle = "#5A6A8A"; for (const y of [92, 106]) c.fillRect(20, y, 90, 5);
   });
 }
+/** La mer vue à travers la maison, par la fenêtre neuve. */
+export function texHorizon(): CanvasTexture {
+  return texture("lm-horizon", 256, 290, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 290); g.addColorStop(0, "#8CCBF0"); g.addColorStop(0.5, "#E6F6FA"); g.addColorStop(0.52, "#2E9CC4"); g.addColorStop(1, "#6AD0D8"); c.fillStyle = g; c.fillRect(0, 0, 256, 290);
+    c.fillStyle = "rgba(255,255,255,0.85)"; for (let i = 0; i < 14; i++) c.fillRect((i * 83) % 236, 162 + ((i * 47) % 118), 16 + (i % 4) * 9, 4); c.beginPath(); c.moveTo(150, 146); c.lineTo(150, 96); c.lineTo(186, 146); c.fill(); c.fillStyle = "#FFFFFF"; for (const [x, y, r] of [[50, 56, 20], [76, 48, 26], [104, 58, 18]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+  });
+}

@@ -2,11 +2,11 @@
 import * as THREE from "three";
 import type { ListeO } from "../atelier/Scene";
 import { alea, pt, tr, type M4 } from "../fleurs/poses";
-import { bx, cy, liste, nuance, poussiere, pq, tube } from "./outils";
+import { bx, chaise, cy, liste, nuance, poussiere, pq, tube } from "./outils";
 import { poitrine, teteDe, unDe, ELEVES, PAIRES } from "./acteurs";
 import type { ActeurM } from "../atelier/persos";
-import { AGES, D0, D1, E, H, PI, TB, XC, ageDe, borne, clarte, fen, k01, lisse, mel, place, pousse, refait, t, type Donnees, type V3 } from "./histoire";
-import { arc, bout, brins, corde, envol, lien, linge, lueur } from "./fils";
+import { MINI, AGES, D0, D1, E, H, PI, TB, XC, ageDe, borne, clarte, fen, k01, lisse, mel, place, pousse, refait, t, type Donnees, type V3 } from "./histoire";
+import { arc, bout, brins, corde, envol, image, lien, linge, lueur } from "./fils";
 import { GENS, MAISONS, H_MUR, MURET, PAN, chaises } from "./lieux";
 import { B, S, Y, assiette, chariot, creme, ecran, feutre, plateau, sac, verre } from "./objets";
 import { texBouton, texCorbeille, texNote, texRegle, texRegle34 } from "./toile";
@@ -19,8 +19,9 @@ const N = undefined, REC = new Set(["six", "neuf", "place", "desserts"]);
 // ------------------------------------------------------------------ Solides mobiles
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d);
+  if (T >= MINI) return L;
   if (ou === "cour" && (pl === "duel" || pl === "feutre")) { bx(L, [MURET[0], (H_MUR - 0.08) / 2, MURET[2]], [0.96, H_MUR - 0.08, 0.5], "#C8694A", "brique", N, null, N, "muret"); bx(L, [MURET[0], H_MUR - 0.04, MURET[2]], [1.1, 0.08, 0.62], "#F2E6CE", "pierre", N, null, N, "muret"); }
-  if (ou === "rue") {
+  if (ou === "rue" && pl !== "abonne") {
     const w = T - e.tournePan, a = pl === "demain" ? PI * lisse(borne(w / 0.55)) + (w > 0.55 ? 0.13 * Math.exp(-(w - 0.55) / 0.22) * Math.sin((w - 0.55) * 14) : 0) : 0, M = tr(null, PAN, [0, -0.06 + a, 0]);
     cy(L, [PAN[0], 1.95, PAN[2]], [0.13, 3.9, 0.13], "#6A6E76", "metal", N, null, N, "poteau"); bx(L, [0, 2.35, 0], [1.72, 2.2, 0.14], "#E8E4DA", "tole", N, M, N, "panneau");
     pq(L, [0, 2.35, 0.077], [1.62, 2.1], texRegle(), { M, rug: 0.5 }); pq(L, [0, 2.35, -0.077], [1.62, 2.1], texRegle34(), { M, r: [0, PI, 0], rug: 0.5 });
@@ -72,7 +73,23 @@ function ciel(L: ListeO, d: Donnees, T: number): void {
   else if (A) { const w = T - e.eteint - 0.32; brins(L, corde(A, [0.8, 0, 0.6], 0.8, w + 0.25, T, 9), { n: 4, r: 0.06, ep: 0.034, eff: true, lum: () => 0.12, tours: 1.2, base: 0.8 }); if (w < 0.9) for (let i = 0; i < 9; i++) { const u = 0.35 + 0.075 * i, y = 1.4 - 0.25 * w - 1.1 * w * w - 0.2 * alea(i); if (y > 0.05) S(L, [mel(A[0], 1.0, u), y, 0.45 + 0.05 * Math.sin(i)], [0.06, 0.06, 0.06], "#8A8698", "mat"); } }
 }
 
+/** Miniature 1 : la tresse claque entre les deux visages. Miniature 2 : le plateau orange, deux crèmes caramel, la main de Zoé. */
+function mini(d: Donnees, T: number, cam: Cam): ListeO {
+  const L = liste(), A = poitrine(d, "ines", T), Q = poitrine(d, "zoe", T); if (!A) return L;
+  if (T < 201.5 && Q) {
+    const m = mix(A, Q, 0.52), av = 0.42, P1 = arc([A[0] - 0.08, A[1] - 0.1, A[2] + 0.06], [m[0] - 0.08, m[1] + 0.1, m[2] + av], 0.12, 12), P2 = arc([Q[0] + 0.1, Q[1] - 0.12, Q[2] + 0.06], [m[0] + 0.2, m[1] + 0.12, m[2] + av], 0.14, 12);
+    for (const P of [P1, P2]) { brins(L, P, { n: 8, r: 0.1, ep: 0.05, eff: true, tours: 0.9, base: 1.2 }); lueur(L, P, cam.pos, 0.16, 0.9, 3); }
+    const c: V3 = [m[0] + 0.05, m[1] + 0.06, m[2] + av]; for (let i = 0; i < 14; i++) { const a = i * 0.449 + 0.15, r0 = 0.17, r1 = 0.27 + 0.08 * (i % 2); tube(L, [c[0] + Math.cos(a) * r0, c[1] + Math.sin(a) * r0, c[2]], [c[0] + Math.cos(a) * r1, c[1] + Math.sin(a) * r1, c[2]], 0.035, i % 2 ? "#FFE9A8" : "#FFC33E", "lum", 1.25); }
+    ([[0.48, -0.5, 0.75, 0, 0.16], [-0.5, -0.62, 0.95, 1, -0.2], [0.06, -0.72, 0.95, 4, 0.1]] as Array<[number, number, number, number, number]>).forEach(([x, y, z, k, r]) => image(L, [m[0] + x, m[1] + y, m[2] + z], [0.1, 0.1 * r, r], 0.82, k, false));
+    return L;
+  }
+  const h = TB.h; chaise(L, tr(null, [-0.3, 0, -1.44], [0, 0.12, 0], [0.92, 1, 0.92]), AGES[13].h, "#FF9A4A"); plateau(L, tr(null, [-0.1, h, 0.05], [0, PI / 2, 0]), 0.52, 0.94); creme(L, tr(null, [-0.32, h + 0.035, 0.06], [0, 0.4, 0], 0.92), 0, false); creme(L, tr(null, [0.1, h + 0.035, 0.05], [0, 2.4, 0], 0.92), 0, false);
+  // la main de Zoé entre par le bord droit : poing, poignet blanc, manche rayée
+  { const F = vise([0.385, h + 0.17, 0.1], [-1, -0.2, -0.05]); B(L, [0, 0, 0], [0.2, 0.17, 0.22], "#F6CDA8", "peau", F); for (let i = 0; i < 4; i++) B(L, [0.07 - 0.047 * i, -0.02, 0.12], [0.042, 0.13, 0.09], "#FAD6B4", "peau", F); B(L, [0, 0.075, 0.1], [0.07, 0.06, 0.13], "#FAD6B4", "peau", F); for (let i = 0; i < 9; i++) B(L, [0, 0, -0.17 - 0.1 * i], [0.27 - 0.004 * (i % 2), 0.25 - 0.004 * (i % 2), 0.1], i % 2 ? "#FFFFFF" : "#2FA866", "laine", F); }
+  bout(L, A, T, 0.4, 0.8, 1, [0.5, 0, 0.7]); return L;
+}
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
+  if (T >= MINI) return mini(d, T, cam);
   const L = liste(), e = E(d), pl = H.seg(d, T), u = T - e.c(pl), A = poitrine(d, "ines", T), Q = poitrine(d, "zoe", T), hz = teteDe(d, "zoe", T);
   if (ou === "cour") {
     if (pl !== "sens") liens(L, d, T, PAIRES);

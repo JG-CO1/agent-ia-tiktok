@@ -11,8 +11,8 @@ import { HEURE, KIOSQUE, LAMPE, PROM, ROCHER_MERE, TETES_REVERBERES, Y_PROM, eau
 import { H, K, deb, ouDe, type Ou, type Seg } from "./coupe";
 import { BANC_SOIR, BOUGIES, CLASSE, ESTRADE, LAMPIONS, MAISON, TABLE, fixe } from "./decor";
 import { VOISINE, fouleLoin, glace, jeu, kCraie, marcheurs, platA, qui } from "./jeu";
-import { casquette, chat, chien, lampions, mouette, plat } from "./objets";
-import { CENTRE_8, texMaths, texOmbreChat, texOmbres } from "./toile";
+import { ballon, casquette, chat, chien, lampions, mouette, plat, voilier } from "./objets";
+import { CENTRE_8, texLueur, texMaths, texOmbreChat, texOmbres } from "./toile";
 
 const Y = Y_PROM;
 /** La grande vague de l'ouverture (et de la suite de la fête) : pied à z = 11,5, lèvre au-dessus de la promenade. */
@@ -26,7 +26,7 @@ const FETE: Eclairage = { ...HEURE.lampions, envI: 0.32, hemi: ["#8A92D8", "#8A5
 const FANFARE: Eclairage = { ...FETE, lampes: [la([10, Y + 4.4, 22.0], "#FFC46A", 11, 15), la([18, Y + 4.4, 22.0], "#FFB45A", 11, 15), la([14, Y + 5, 24], "#FFD8A0", 7, 12), la([4, Y + 4.6, 23], "#FF9A6A", 8, 14)] };
 const LAIT: Eclairage = { ...HEURE.laiteux };
 const COUCHANT: Eclairage = { ...HEURE.or, ciel: { ...HEURE.or.ciel, sol: [0, 0.13, -0.99], disque: 2.4, zen: "#7A92CC", mil: "#F4C4A0" }, soleil: { ...HEURE.or.soleil, dir: [-0.12, 0.36, -0.9], i: 2.4 } };
-const CLAIR: Eclairage = { ...HEURE.laiteux, envI: 0.5, hemi: ["#E8F0F4", "#D8BC94", 1.05], soleil: { ...HEURE.laiteux.soleil, dir: [-0.3, 0.62, -0.72], i: 2.0 }, lampes: [la([0, CLASSE.y + 4.6, 15], "#FFF0D8", 7, 14)] };
+const CLAIR: Eclairage = { ...HEURE.laiteux, ciel: { ...HEURE.laiteux.ciel, zen: "#5E9AD0", mil: "#86B8DC", hor: "#A8CCE2", nuages: 0.35 }, envI: 0.5, hemi: ["#E8F0F4", "#D8BC94", 1.05], soleil: { ...HEURE.laiteux.soleil, dir: [-0.3, 0.62, -0.72], i: 2.0 } };
 const DINER: Eclairage = { ...HEURE.or, ciel: { ...HEURE.or.ciel, sol: [-0.2, 0.09, -0.97], zen: "#5A70B0", mil: "#E8A890", hor: "#FFD09A" }, envI: 0.26, hemi: ["#E8B8A8", "#7A4E3A", 0.62], soleil: { dir: [-0.3, 0.4, -0.86], c: "#FFA868", i: 1.3, ombre: 0.55 }, appoint: ["#FFD8B0", 0.16], lampes: [-8.1, -3.2, 1.6, 7].map((x) => la([x, TABLE.y + 2.7, TABLE.z - 1.0], "#FFC070", 5.4, 9)) };
 function eclairage(d: Donnees, T: number): Eclairage {
   const s = H.seg(d, T), k = K(d), p = s.slice(0, 3);
@@ -63,7 +63,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     // les gouttes arrêtées en l'air : une couronne autour du garçon, que la caméra traverse
     const Z: Array<[V3, V3, number, number]> = s === "OUV-3" ? [[[-8, 5.6, 20.4], [22, 6, 3.4], 70, 0.13]] : s === "OUV-10" || s === "OUV-8" ? [[[0, 8, 21], [50, 10, 8], 190, 0.3]] : [[[0, 6.4, 28], [15, 6.6, 9], 78, 0.16], [[0, 9, 21.5], [40, 8, 5], 120, 0.28]];
     Z.forEach(([c, t, n, e], i) => suspendues(L, M, { c, s: t }, { n, e, g: i * 500 + 7, cam: cam.pos, sol: Y }));
-    if (s === "OUV-6" || s === "OUV-7") { const a = qui(jeu(d, T), "garcon"), c = troisCoups(T, k.derriere - 0.02), j = corps(a, "joueG"); halo(L, [j[0] + 0.02, j[1], j[2] + 0.03], cam.pos, 0.34, 0.5 * c); }
+    if (s === "OUV-6" || s === "OUV-7") { const a = qui(jeu(d, T), "garcon"), c = troisCoups(T, k.derriere - 0.02), j = corps(a, "joueG"); if (c > 0.03) { const q: V3 = [cam.pos[0] - j[0], cam.pos[1] - j[1], cam.pos[2] - j[2]]; pq(L, [j[0] + 0.02, j[1], j[2] + 0.03], [0.62, 0.62], texLueur(), { r: [-Math.atan2(q[1], Math.hypot(q[0], q[2])), Math.atan2(q[0], q[2]), 0], alpha: true, brut: 1, opac: Math.round(16 * c) / 20 }); } }
     return L;
   }
   if (p === "FET") {
@@ -76,6 +76,8 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "VIL-4" || s === "VIL-5") betes(L, d, T);
     if (s === "VIL-1") passants(L, PROMENEURS, T); else mouettes(L, T, 3);
     if (s === "VIL-1") mouettes(L, T, 5, 4);
+    if (s !== "VIL-1") { voilier(L, [-23.5 + 0.12 * T % 3, 0.1, -34], T); voilier(L, [-6, 0.1, -58], T, "#C2452F"); }
+    if (s === "VIL-4" || s === "VIL-5") ballon(L, [-10.2, 0.05 * 14.2, 14.2]);
     return L;
   }
   if (s === "MAI-1") {

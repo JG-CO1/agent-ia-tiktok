@@ -151,11 +151,11 @@ function docVille(c: C): ActeurM {
     return docteure(c, m.p, m.ry, pose, F(v > 0.6 ? "normal" : "haut", "doux", v > 0.6 ? "sourire" : "doux"), { etat: { saisit: ["etagere"] }, plus: (L, sq) => { if (T > e.prend + 0.18) { const q = pt(mainDe(sq, "d"), [0, -0.02, 0.04]), g = lisse(borne((T - e.prend - 0.55) / 0.4)); sablier(L, tr(null, [q[0], q[1] - 0.02, q[2] + 0.12]), { h: 0.62, r: 0.2, niv: g > 0 ? 1 - 0.12 * borne((T - e.prend - 0.95) / 2) : 0, ang: PI * g, lueur: g, coule: g >= 1, T, monture: "#F2D070" }); } } }); }
   // s2p2 : la manivelle du grand sablier « TORTUE »
   const q: V3 = [-1.98, 0, -0.42], ry = PI / 2 - 0.95, k = fen(T, e.tourne - 0.3, e.tourne - 0.02, e.tourne + 0.72, e.tourne + 1.0), an = 2 * PI * lisse(borne((T - e.tourne) / 0.7)), mv = manivelle(an), r = regarde(q, ry, EV, m3(mv, [1.0, 1.1, 0.4], k01(T, e.tourne + 0.75, e.tourne + 1.05)), 0.9), fin = k01(T, e.eteint - 0.05, e.eteint + 0.25);
-  const base = deb(q, ry, EV, T, 1, { torse: 0.08 + 0.1 * k, tete: [r[0], r[1] * 0.8, 0.12 * fin], bg: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin), bd: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin) });
+  const base = deb(q, ry, EV, T, 1, { torse: 0.08 + 0.04 * k, tete: [r[0] * 0.7, Math.min(0.1, r[1] * 0.8), 0.12 * fin], bg: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin), bd: mb([-0.4, 0.1, -0.6], [-1.0, 0.5, -0.9], fin) });
   return docteure(c, q, ry, k > 0.01 ? saisir(q, ry, EV, base, { g: mv }, k) : base, F("normal", fin > 0.5 ? "triste" : "haut", fin > 0.5 ? "pince" : "sourire"), { etat: { saisit: ["grand sablier"] } });
 }
-/** Poignée de la manivelle (tour `a`), à gauche du grand sablier. */
-export const manivelle = (a: number): V3 => [TORTUE_AV[0] - 1.0, 1.5 + 0.3 * Math.cos(a), TORTUE_AV[2] + 0.12 + 0.3 * Math.sin(a)];
+/** Poignée de la manivelle (tour `a`), à gauche du grand sablier ; au repos elle pend, jamais devant le visage. */
+export const manivelle = (a: number): V3 => [TORTUE_AV[0] - 1.0, 1.48 - 0.26 * Math.cos(a), TORTUE_AV[2] + 0.12 - 0.26 * Math.sin(a)];
 
 // ------------------------------------------------------------------ La salle d'attente
 function attente(c: C): ActeurM[] {

@@ -64,7 +64,7 @@ export function sonsNumero(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   // ---------------------------------------------------------------- 6 Tout essayé
   for (let k = 0; k < 5; k++) J("vide", e.seuleMain + (k + 1) * TEMPS_MAIN - 0.1, 0.34 - 0.03 * k); J("clap-1", e.rien + 0.24, 0.22);
   J("papier", q("photos") + 0.02, 0.4); J("tissu", e.montre, 0.24); J("papier", q("photos") + 0.9, 0.16);
-  for (let k = 0; k < 3; k++) J(`note-${1 + ((k * 2) % 3)}`, q("chante") + 0.03 + 0.3 * k, 0.3); for (let k = 0; k * 0.5 < e.fc("chante") - e.applaudit - 0.35; k++) { J("clap-1", e.applaudit + 0.25 + 0.5 * k, 0.32); J("clap-2", e.applaudit + 0.33 + 0.56 * k, 0.18); J("clap-3", e.applaudit + 0.41 + 0.62 * k, 0.16); }
+  for (let k = 0; k < 3; k++) J(`note-${1 + ((k * 2) % 3)}`, q("chante") + 0.03 + 0.3 * k, 0.3); for (let k = 0; e.applaudit + 0.45 + 0.62 * k < e.fc("chante") - 0.1; k++) { J("clap-1", e.applaudit + 0.25 + 0.5 * k, 0.32); J("clap-2", e.applaudit + 0.33 + 0.56 * k, 0.18); J("clap-3", e.applaudit + 0.41 + 0.62 * k, 0.16); }
   // ---------------------------------------------------------------- 7 Dans l'autre sens
   J("clic", e.tape + 0.2, 0.26); J("jaillit", e.jaillit, 0.42, { duck: 0.4 }); J("file", mel(e.jaillit, e.arrive, 0.4), 0.3); J("cherche", e.arrive, 0.34); J("retombe", e.retombe + 0.12, 0.4, { duck: 0.45 });
   // ---------------------------------------------------------------- 8 Toute seule ; un plateau (le bruit d'abord)
@@ -72,7 +72,7 @@ export function sonsNumero(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   J("plateau", e.bruit, 0.46, { duck: 0.3 }); J("pose", e.pose, 0.46, { duck: 0.35 }); J("tremble", e.pose + 0.1, 0.24); J("chaise", e.assied, 0.36);
   J("cuillere", e.regardeD + 0.1, 0.16); J("tissu", e.hausse, 0.24); J("larme", t(d, 11, 3), 0.28);
   // ---------------------------------------------------------------- 9 L'effet : silence, LE geste, un fil, dix, cent
-  J("montee", q("effet") - 0.92, 0.18); J("glisse", e.p + 0.28, 0.42, { duck: 0.25 }); J("fil-1", e.fil1, 0.44, { duck: 0.35 });
+  J("montee", q("effet") - 0.92, 0.18); J("glisse", e.p + 0.28, 0.32, { duck: 0.25 }); J("fil-1", e.fil1, 0.44, { duck: 0.35 });
   for (let k = 0; k < 9; k++) J(`fil-${2 + k}`, e.dix + 0.075 * k, 0.2 + 0.01 * k); J("cent", e.cent, 0.42, { duck: 0.4 }); J("plein", e.cent + 0.35, 0.34); J("chaise", e.cent + 0.3, 0.2); J("chaise", e.cent + 0.62, 0.16);
   // ---------------------------------------------------------------- 10 On a tout recommencé
   J("tissu", e.tendZ, 0.24); for (let k = 0; k < 3; k++) J(`tape-${1 + k}`, e.main1 + (k + 1) * TEMPS_MAIN - 0.03, 0.4, { duck: 0.45 }); J("fil-8", e.rire, 0.26); J("fil-10", e.rire + 0.14, 0.24); J("cent", q("debut") + 0.05, 0.24); J("cuillere", q("debut") + 0.7, 0.14);

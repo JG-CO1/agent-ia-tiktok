@@ -80,3 +80,11 @@ export function porteLampion(L: ListeO, sq: Sq, i: number, k: number, T: number,
 }
 /** Ombre plate (plaque transparente) sur un mur vertical tourné vers `r`. */
 export const ombre = (L: ListeO, p: V3, s: [number, number], tex: Parameters<typeof pq>[3], ry: number, opac: number): void => pq(L, p, s, tex, { r: [0, ry, 0], alpha: true, opac });
+/** Petit voilier, au loin. */
+export function voilier(L: ListeO, p: V3, T: number, c = "#2E6AA8"): void {
+  const M = tr(null, [p[0], p[1] + 0.12 * Math.sin(T * 0.9 + p[0]), p[2]], [0.03 * Math.sin(T * 0.8), 0.5, 0.05 * Math.sin(T * 0.7 + 1)]);
+  bx(L, [0, 0.3, 0], [3.6, 0.7, 1.2], "#F4F2EC", "lisse", undefined, M, undefined, false); bx(L, [0, 0.55, 0], [3.7, 0.18, 1.26], c, "lisse", undefined, M, undefined, false); cy(L, [0.2, 2.9, 0], [0.12, 5, 0.12], "#8A5A36", "bois", undefined, M, undefined, false);
+  for (let i = 0; i < 6; i++) { const h = 0.7, l = 2.3 * (1 - i / 6.6); bx(L, [0.1 - l / 2, 1.3 + i * h, 0], [l, h - 0.03, 0.05], i % 2 ? c : "#F8F4EA", "tissu", undefined, M, undefined, false); }
+}
+/** Ballon oublié sur le sable. */
+export function ballon(L: ListeO, p: V3): void { sp(L, [p[0], p[1] + 0.3, p[2]], [0.62, 0.62, 0.62], "#F4F2EC", "lisse"); for (let i = 0; i < 3; i++) sp(L, [p[0], p[1] + 0.3, p[2]], [0.63, 0.63, 0.16], ["#C2452F", "#2E6AA8", "#F2C21E"][i], "lisse", [0.3, (i * PI) / 3, 0]); }

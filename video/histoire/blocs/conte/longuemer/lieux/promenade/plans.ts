@@ -1,4 +1,4 @@
-/** Lieu « promenade » : 36 plans (ouverture 11, chapitre 1 : 20, fête 6). Personnages entiers par défaut, caméra toujours en mouvement. */
+/** Lieu « promenade » : 37 plans (ouverture 11, chapitre 1 : 20, fête 6). Personnages entiers par défaut, caméra toujours en mouvement. */
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
 import type { CtxGen } from "../../../../types";
@@ -46,7 +46,7 @@ export const PLANS: PlanLong[] = [
   pl("OUV-6", "J'ai juste regardé : on avance vers lui", (_c, k) => vue(m([0.9, 3.95, 29.2], [0.55, 3.98, 28.2], k), [G0[0], Y + 1.35, G0[2]], 42, 0.5, 0.52, MOYEN)),
   pl("OUV-7", "Gros plan : derrière moi. Sur sa joue, trois éclats jaunes", (c, k) => { const s = tete(c, "garcon"); return vue(m([0.95, 4.42, 26.5], [0.78, 4.44, 26.3], k), [s[0], s[1] - 0.04, s[2]], 38, 0.48, 0.44, PRES); }),
   pl("OUV-8", "Dans ma ville : par-dessus la crête, toutes les maisons, tout le monde face à la mer", (_c, k) => vue(m([-7.5, 5.6, 12.6], [-4.0, 6.4, 13.4], k), [1.5, 5.2, 28], 58, 0.5, 0.56, NET)),
-  pl("OUV-9", "Tourner le dos à la mer : des rangées de dos, et lui seul de face", (_c, k) => vue(m([-1.4, 4.0, 41.5], [0.9, 3.8, 38.5], k), G0, 26, 0.5, 0.56, { ouverture: 0.00025, flou: 0.004 })),
+  pl("OUV-9", "Tourner le dos à la mer : des rangées de dos, et lui seul de face", (_c, k) => vue(m([-8.6, 7.4, 34.6], [-6.4, 6.9, 34.2], k), G0, 30, 0.5, 0.56, MOYEN)),
   pl("OUV-10", "Jamais : minuscule, sous la lèvre de la vague", (_c, k) => vue(m([-9.5, 9.6, 36.5], [-7.0, 8.4, 34.2], k), [PROM[0], Y + 1.3, PROM[2]], 58, 0.56, 0.74, NET)),
   pl("OUV-11", "Même pas une seconde : on monte le long de la vague figée (carton-titre)", (c) => { const k = lisse(Math.min(1, c.t / Math.max(1, c.d))); return vue(m([4.6, 4.2, 33.5], [-1.2, 8.4, 32.6], k), m(G0, [-0.6, 7.6, 22], k), mel(48, 52, k), 0.5, mel(0.64, 0.6, k), NET); }),
 
@@ -61,7 +61,7 @@ export const PLANS: PlanLong[] = [
     const a = mel(-0.42, PI + 0.26, u) - 0.2 * fin, rx = mel(mel(12.2, 13.4, Math.sin(u * PI)), 10.4, fin), C: V3 = [MAISON.x, Y + 2.9, MAISON.z0 + MAISON.p / 2];
     return vue([C[0] + rx * Math.sin(a), Y + mel(mel(2.6, 5.2, Math.sin(u * PI)), 2.9, fin), C[2] - (rx + 1.6) * Math.cos(a)], [C[0], C[1] + 0.1, mel(C[2] - 2.6, C[2] + 2.8, u)], 48, 0.5, 0.5, NET);
   }),
-  pl("GLA-1", "Le marchand, de profil : il sert dans son dos", (_c, k) => vue(m([KIOSQUE[0] + 3.6, 5.2, 34.4], [KIOSQUE[0] + 7.6, 4.3, 28.2], k), [KIOSQUE[0] + 0.2, Y + 1.95, 26.3], 44, 0.5, 0.52, NET)),
+  pl("GLA-1", "Le marchand, de profil : il sert dans son dos", (_c, k) => vue(m([KIOSQUE[0] + 5.2, 5.0, 28.8], [KIOSQUE[0] + 7.9, 4.3, 27.9], k), [KIOSQUE[0] + 0.2, Y + 1.95, 26.3], mel(52, 42, k), 0.5, 0.52, NET)),
   pl("GLA-2", "La boule penche, passe l'épaule, et la main l'attrape", (c, k) => { const q = glace(D(c), Math.round(c.T * 30) / 30).p; return vue(m([KIOSQUE[0] + 6.4, 4.8, 28.4], [KIOSQUE[0] + 5.6, 4.6, 28.7], k), m([(GLACIER[0] + CLIENT[0]) / 2, Y + 1.5, (GLACIER[2] + CLIENT[2]) / 2], q, 0.12), 44, 0.5, 0.5, MOYEN, q); }),
   pl("ECO-1", "L'école : toute la classe devant une immense vitre ; la maîtresse finit le calcul à la craie", (_c, k) => vue(m([-4.6, CLASSE.y + 4.1, 22.0], [-3.0, CLASSE.y + 3.8, 20.9], k), [0.3, CLASSE.y + 2.35, 12.0], 50, 0.5, 0.5, NET)),
   pl("ECO-2", "Vus de la vitre : ils font semblant de compter", (_c, k) => vue(m([-3.0, CLASSE.y + 2.9, 10.8], [-1.6, CLASSE.y + 2.8, 10.8], k), [-0.7, CLASSE.y + 1.15, 15.6], 50, 0.5, 0.56, MOYEN)),

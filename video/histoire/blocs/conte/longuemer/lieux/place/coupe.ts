@@ -36,7 +36,7 @@ const calcul = (d: Donnees) => ({
   tricote: t(d, 1, 162), echarpe: t(d, 1, 170), tour: t(d, 1, 174), port: t(d, 1, 176), repond: t(d, 1, 183), chose: t(d, 1, 186), oublie: t(d, 1, 189), dos: t(d, 1, 195),
   derriere: t(d, 4, 60), personne: t(d, 4, 61), parle: t(d, 4, 63), demande1: t(d, 4, 65), glaces: t(d, 4, 69), tomber: t(d, 4, 73), trois: t(d, 4, 74), boules: t(d, 4, 75), coup: t(d, 4, 77), demande2: t(d, 4, 79), facteur: t(d, 4, 81), retombe: t(d, 4, 84),
   deuxieme: t(d, 4, 170), perle2: t(d, 4, 174), repondu: t(d, 4, 178), mains: t(d, 4, 184), tremblaient: t(d, 4, 185), choses: t(d, 4, 190), nous: t(d, 4, 192), attendent: t(d, 4, 194), longtemps: t(d, 4, 197),
-  alors: t(d, 6, 137), levee: t(d, 6, 141), retournee: t(d, 6, 145), facteur6: t(d, 6, 148), toute: t(d, 6, 150), un1: t(d, 6, 153), un2: t(d, 6, 155),
+  alors: t(d, 6, 137), madame: t(d, 6, 138), levee: t(d, 6, 141), retournee: t(d, 6, 145), facteur6: t(d, 6, 148), toute: t(d, 6, 150), un1: t(d, 6, 153), un2: t(d, 6, 155),
   aujourdhui: t(d, 6, 178), maisons: t(d, 6, 180), fenetres: t(d, 6, 183), deux: t(d, 6, 185), marchand: t(d, 6, 188), regarde: t(d, 6, 192), yeux: t(d, 6, 195), tombe6: t(d, 6, 198), fontaine6: t(d, 6, 202), ca: t(d, 6, 204), lui: t(d, 6, 207),
 });
 const memo = new WeakMap<Donnees, Instants>();
@@ -44,19 +44,16 @@ export const K = (d: Donnees): Instants => { let k = memo.get(d); if (!k) memo.s
 
 /** Du contact des talons avec la margelle au « plouf » (s). */
 export const D_PLOUF = 0.47;
-/** Les cinq plongeons : instant du « plouf » de chaque plan (contact = plouf − D_PLOUF), et ce que dit la margelle AVANT. */
+/** Les cinq plongeons : instant du « plouf » vu dans chaque plan (contact = plouf − D_PLOUF) ; `n` = ce que dit la margelle APRÈS (avant : n − 1). */
 export type Plongeon = { s: Seg; plouf: number; n: number; avant?: boolean };
 export function plongeon(d: Donnees, s: Seg): Plongeon | null {
   const k = K(d);
   switch (s) {
     case "FAC-1": return { s, plouf: k.accident, n: 9 };
     case "FAC-2": return { s, plouf: k.tombe + 0.02, n: 10 };
-    case "FAC-3": return { s, plouf: k.fontaine - 0.02, n: 10 };
-    case "FAC-4": return { s, plouf: k.fontaine - 0.02, n: 11 };
-    case "QUE-4": return { s, plouf: k.retombe, n: 11 };
-    case "QUE-5": return { s, plouf: k.retombe, n: 12 };
-    case "FEN-4": return { s, plouf: k.fontaine6 - 0.05, n: 12, avant: true };
-    case "FEN-5": return { s, plouf: k.fontaine6 - 0.05, n: 13, avant: true };
+    case "FAC-3": case "FAC-4": return { s, plouf: k.fontaine - 0.02, n: 11 };
+    case "QUE-4": case "QUE-5": return { s, plouf: k.retombe, n: 12 };
+    case "FEN-4": case "FEN-5": return { s, plouf: k.fontaine6 - 0.05, n: 13, avant: true };
     default: return null;
   }
 }

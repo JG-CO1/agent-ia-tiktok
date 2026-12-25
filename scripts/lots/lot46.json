@@ -119,6 +119,14 @@
     "Durée 86,5 s, au-dessus de la cible de 1 min 15 à 1 min 20 (dans la limite de 90 s).",
     "Dans quelques plans de groupe, une personne au bord du cadre est un peu coupée, 1,6 s au plus ; tous les personnages qui parlent restent entiers."
    ]
+  },
+  "humour-cache-cache": {
+   "corrections": [
+    "Dans la cuisine, la salle de bains et la salle de mariage, on voyait le ciel au-dessus des murs et un fil de lampe s'arrêtait dans le vide : murs et lampes montent maintenant au-delà du cadre. Quatre passages (21 secondes d'image) ont été refaits."
+   ],
+   "limites": [
+    "Au tout début, Naya touche le bord droit du cadre pendant moins d'une seconde, le temps de bondir en arrière."
+   ]
   }
  }
 }

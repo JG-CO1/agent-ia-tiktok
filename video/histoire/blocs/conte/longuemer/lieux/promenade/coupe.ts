@@ -18,7 +18,7 @@ export const deb = (d: Donnees, s: Seg): number => H.bornes(d, s)[0];
 
 /** Variantes du décor : « …V » = on regarde vers la ville (façades présentes) ; sinon vers la mer (façades ôtées derrière la caméra). */
 export type Ou = "fige" | "figeV" | "figeH" | "ville" | "villeM" | "maison" | "ecole" | "rue" | "soir" | "table" | "fete" | "feteV" | "roches";
-const OU: Partial<Record<Seg, Ou>> = { "OUV-3": "figeV", "OUV-8": "figeH", "MAI-1": "maison", "GLA-1": "villeM", "RET-4": "villeM", "OUB-1": "soir", "FET-3": "fete", "FET-4": "roches" };
+const OU: Partial<Record<Seg, Ou>> = { "OUV-3": "figeV", "OUV-8": "figeH", "MAI-1": "maison", "RET-4": "villeM", "OUB-1": "soir", "FET-3": "fete", "FET-4": "roches" };
 export function ouDe(s: Seg): Ou {
   if (OU[s]) return OU[s]!;
   const p = s.slice(0, 3);
