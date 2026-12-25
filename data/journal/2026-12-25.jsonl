@@ -160,3 +160,7 @@
 {"date":"2026-12-25T17:15:32.780Z","niveau":"warn","etape":"publication","message":"2026-12-25-3-claude-3d-builds-impression : YouTube : encore private (programmée 2026-12-25T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhYSlcnpSdC/"}
 {"date":"2026-12-25T17:15:32.787Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-25T17:15:33.199Z","niveau":"ok","etape":"legendes","message":"103 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-25T18:00:51.465Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-25T18:00:55.251Z","niveau":"ok","etape":"publication","message":"2026-12-25-3-claude-3d-builds-impression : "}
+{"date":"2026-12-25T18:00:55.261Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-25T18:00:55.947Z","niveau":"ok","etape":"legendes","message":"103 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
