@@ -219,7 +219,7 @@
     ],
     "commentaire_epingle": "Quel projet tu voudrais voir en vidéo de démo ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 133,
@@ -229,9 +229,9 @@
     "youtube": {
       "id": "4friUeIawUg",
       "url": "https://youtube.com/shorts/4friUeIawUg",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-25T07:15:00Z",
-      "verifie_le": "2026-12-22T13:51:30.669Z"
+      "verifie_le": "2026-12-25T08:00:50.279Z"
     },
     "instagram": {
       "conteneur": "18184049362415126",
@@ -326,6 +326,11 @@
       "date": "2026-12-25T07:15:42.271Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-25T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhXN8gHv9-3/"
+    },
+    {
+      "date": "2026-12-25T08:00:50.279Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

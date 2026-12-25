@@ -2,3 +2,7 @@
 {"date":"2026-12-25T07:15:43.098Z","niveau":"warn","etape":"publication","message":"2026-12-25-1-cinetic-film-de-lancement : YouTube : encore private (programmée 2026-12-25T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhXN8gHv9-3/"}
 {"date":"2026-12-25T07:15:43.109Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-25T07:15:43.622Z","niveau":"ok","etape":"legendes","message":"105 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-25T08:00:49.450Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-25T08:00:52.551Z","niveau":"ok","etape":"publication","message":"2026-12-25-1-cinetic-film-de-lancement : "}
+{"date":"2026-12-25T08:00:52.559Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-25T08:00:53.073Z","niveau":"ok","etape":"legendes","message":"105 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
