@@ -13,9 +13,11 @@ function boule(R: V3, n: number, e: number, m: number, g: number, garde: (p: V3)
   for (let i = 0; i < n; i++) { const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996, q = 0.93 + 0.1 * alea(g + i * 3), p: V3 = [Math.cos(a) * r * R[0] * q, y * R[1] * q, Math.sin(a) * r * R[2] * q]; if (garde(p)) S.push({ p, e: e * (0.8 + 0.5 * alea(g + i * 7)), c: TEINTES[Math.floor(alea(g + i * 11) * TEINTES.length)], m }); }
   return S;
 }
+/** Pas de cube devant le visage : la bouille est une vraie boule, lisse. */
+const FACE = (p: V3): boolean => p[2] < 0.5 || Math.hypot(p[0] / 0.98, (p[1] + 0.02) / 0.9) > 0.92;
 /** Tête de rayon 1 (repère du milieu de la tête), corps en goutte dessous, deux bras potelés. */
-const GRAND: Bloc[] = [...boule([1.12, 1.04, 1.04], 330, 0.3, 1, 5), ...boule([1.3, 1.5, 1.05], 330, 0.34, 0, 900), ...boule([0.34, 0.62, 0.34], 60, 0.25, 2, 1700), ...boule([0.34, 0.62, 0.34], 60, 0.25, 3, 1900)];
-const PETIT: Bloc[] = [...boule([1.12, 1.04, 1.04], 90, 0.55, 1, 5), ...boule([1.0, 0.9, 0.9], 60, 0.56, 0, 900), ...boule([0.3, 0.5, 0.3], 9, 0.42, 2, 1700), ...boule([0.3, 0.5, 0.3], 9, 0.42, 3, 1900)];
+const GRAND: Bloc[] = [...boule([1.12, 1.04, 1.04], 330, 0.3, 1, 5, FACE), ...boule([1.3, 1.5, 1.05], 330, 0.34, 0, 900), ...boule([0.34, 0.62, 0.34], 60, 0.25, 2, 1700), ...boule([0.34, 0.62, 0.34], 60, 0.25, 3, 1900)];
+const PETIT: Bloc[] = [...boule([1.12, 1.04, 1.04], 90, 0.55, 1, 5, FACE), ...boule([1.0, 0.9, 0.9], 60, 0.56, 0, 900), ...boule([0.3, 0.5, 0.3], 9, 0.42, 2, 1700), ...boule([0.3, 0.5, 0.3], 9, 0.42, 3, 1900)];
 export type Monstre = { /** pieds */ p: V3; ry: number; /** taille : 1 = tête de 1,1 u de rayon */ e: number; /** il se penche vers l'avant 0..1 */ pen: number; T: number; /** 0 tapi dans l'armoire → 1 dehors */ sort?: number; regard?: [number, number]; surpris?: number; petit?: boolean; bras?: number; saut?: number };
 /** Repères : corps et tête. */
 export function reperes(m: Monstre): { corps: M4; tete: M4; brasG: M4; brasD: M4 } {
@@ -27,13 +29,14 @@ export function reperes(m: Monstre): { corps: M4; tete: M4; brasG: M4; brasD: M4
 export const teteMonstre = (m: Monstre): V3 => pt(reperes(m).tete, [0, 0, 0]);
 /** Le visage : tout rond, plus étonné que méchant. */
 function visage(L: ListeO, H: M4, m: Monstre): void {
+  sp(L, [0, 0, 0.1], [2.16, 2.02, 2.1], "#8458E6", "tissu", undefined, H);
   const [rx, ry] = m.regard ?? [0, 0], su = m.surpris ?? 0, k = 1 + 0.16 * su;
   for (const s of [-1, 1]) {
-    sp(L, [s * 0.42, 0.16, 0.98], [0.62 * k, 0.7 * k, 0.26], "#FFF6D8", "lum", undefined, H, 1.02); sp(L, [s * 0.42 + 0.11 * rx, 0.16 - 0.12 * ry, 1.08], [0.3, 0.36, 0.14], "#2A1450", "lisse", undefined, H); sp(L, [s * 0.42 + 0.11 * rx + 0.06, 0.25 - 0.12 * ry, 1.145], [0.1, 0.11, 0.04], "#FFFFFF", "lum", undefined, H, 1.2);
-    sp(L, [s * 0.74, -0.22, 0.86], [0.34, 0.22, 0.2], "#F08ACB", "tissu", [0, s * 0.6, 0], H); // joues
-    bx(L, [s * 0.44, 0.66 + 0.08 * su, 0.9], [0.4, 0.09, 0.12], "#4A2894", "mat", [-0.2, 0, s * (-0.2 - 0.25 * su)], H, undefined, false);
+    sp(L, [s * 0.42, 0.16, 1.0], [0.66 * k, 0.76 * k, 0.34], "#FFF6D8", "lum", undefined, H, 1.02); sp(L, [s * 0.42 + 0.11 * rx, 0.16 - 0.12 * ry, 1.12], [0.34, 0.42, 0.18], "#2A1450", "lisse", undefined, H); sp(L, [s * 0.42 + 0.11 * rx + 0.06, 0.25 - 0.12 * ry, 1.2], [0.12, 0.13, 0.05], "#FFFFFF", "lum", undefined, H, 1.2);
+    sp(L, [s * 0.74, -0.22, 0.92], [0.36, 0.24, 0.22], "#F08ACB", "tissu", [0, s * 0.6, 0], H); // joues
+    bx(L, [s * 0.44, 0.66 + 0.08 * su, 0.98], [0.42, 0.1, 0.14], "#4A2894", "mat", [-0.2, 0, s * (-0.2 - 0.25 * su)], H, undefined, false);
   }
-  sp(L, [0, -0.36, 1.03], [mel(0.42, 0.34, su), mel(0.2, 0.44, su), 0.18], "#2A1450", "mat", undefined, H); sp(L, [0, -0.36 - mel(0.03, 0.1, su), 1.1], [0.22, 0.09, 0.06], "#F08ACB", "mat", undefined, H);
+  sp(L, [0, -0.38, 1.1], [mel(0.42, 0.34, su), mel(0.2, 0.44, su), 0.18], "#2A1450", "mat", undefined, H); sp(L, [0, -0.36 - mel(0.03, 0.1, su), 1.18], [0.22, 0.09, 0.06], "#F08ACB", "mat", undefined, H);
 }
 /** Entier : `sort` fait couler les cubes hors de l'armoire (source) jusqu'à leur place. */
 export function monstre(L: ListeO, m: Monstre, source?: V3): void {

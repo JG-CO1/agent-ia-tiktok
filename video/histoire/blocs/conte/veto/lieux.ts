@@ -1,5 +1,5 @@
 /** « Veto » — les huit décors fixes : le cabinet aux sabliers, la salle d'attente, le couloir, la chambre (aujourd'hui, jadis), l'immeuble (en coupe, puis fermé), l'entrée. PUR. */
-import { PI, alea, tr, type V3 } from "../fleurs/poses";
+import { PI, alea, pt, tr, type V3 } from "../fleurs/poses";
 import { bx, cy, liste, pq, sp, tube, type Fam, type ListeO } from "../atelier/dessin";
 import { ASSISE, affiche, cadre, chaise, commode, etagere, fenetre, lit, memoLieu, mur, nuance, pileLivres, plante, radiateur, repere, sol, suspension, table, tapis, tasse } from "./kit";
 import { ARMOIRE, BASSE, BASSE_H, CHAISE_N, CHATTE_P, FEN_C, FEN_J, FOND, IMM, LIT_H, LIT_J, LIT_N, PORTE_A, PORTE_E, PORTE_N, REVEIL, TABLE, ZC, ZE, ZJ, pieceDe, type Lieu } from "./histoire";
@@ -17,6 +17,12 @@ export function nuit(L: ListeO, x: number, y: number, z: number, r = 1.5, n = 26
 }
 /** Étagères de sabliers : toutes les tailles, du sable de toutes les couleurs, une étiquette de temps en temps. */
 const SABLES = ["#FFC24E", "#FF9A6A", "#8AE0C8", "#FFD98A", "#F28AB0", "#9AC8FF", "#FFE9A8"];
+/** Au sol, tout devant : la balle, l'os de corde, la laisse (vie de chien ; jamais un sol vide en bas d'image). */
+function jeux(L: ListeO, x: number, z: number, o: { balle?: string; os?: boolean; mules?: string } = {}): void {
+  if (o.balle) { sp(L, [x, 0.24, z], [0.44, 0.44, 0.44], o.balle, "laine"); cy(L, [x, 0.24, z], [0.45, 0.06, 0.45], "#FFF3DC", "laine", [0.5, 0, 0.35], null, undefined, N); }
+  if (o.os) { const M = repere([x + 0.95, 0.03, z + 0.4], 0.5); bx(L, [0, 0.08, 0], [0.42, 0.13, 0.13], "#F2E2C0", "laine", undefined, M, undefined, N); for (const a of [-1, 1]) for (const b of [-1, 1]) sp(L, [a * 0.24, 0.08, b * 0.08], [0.18, 0.16, 0.18], a > 0 ? "#E8604A" : "#4E9A80", "laine", undefined, M); }
+  if (o.mules) for (const i of [0, 1]) { const M = repere([x - 1.15 + i * 0.36, 0.02, z + 0.25 + i * 0.12], 0.35 - i * 0.55); bx(L, [0, 0.03, 0], [0.24, 0.05, 0.5], "#FFF3DC", "mat", undefined, M, undefined, N); bx(L, [0, 0.13, 0.1], [0.26, 0.16, 0.28], o.mules, "laine", undefined, M, undefined, N); }
+}
 function rayons(L: ListeO, x0: number, x1: number, z: number, ys: number[], g = 0, noms: Record<string, string> = {}): void {
   ys.forEach((y, k) => {
     bx(L, [(x0 + x1) / 2, y - 0.05, z], [x1 - x0 + 0.1, 0.1, 0.56], BOIS, "bois", undefined, null, undefined, "etagere"); for (const x of [x0 + 0.2, x1 - 0.2]) bx(L, [x, y - 0.2, z - 0.1], [0.08, 0.22, 0.3], nuance(BOIS, 0.8), "bois", undefined, null, undefined, N);
@@ -47,7 +53,8 @@ function cabinet(): ListeO {
   // table d'examen ronde, basse et moelleuse
   const [tx, , tz] = TABLE.c, d = 2 * TABLE.r; cy(L, [tx, TABLE.h / 2 - 0.02, tz], [d, TABLE.h - 0.04, d], "#7A4A2A", "bois", undefined, null, undefined, "table ronde"); cy(L, [tx, 0.05, tz], [d + 0.1, 0.1, d + 0.1], "#5A3418", "bois", undefined, null, undefined, N); cy(L, [tx, TABLE.h - 0.03, tz], [d - 0.08, 0.06, d - 0.08], "#4E9A80", "tissu", undefined, null, undefined, "table ronde");
   for (let i = 0; i < 26; i++) { const a = (i / 26) * 2 * PI; sp(L, [tx + Math.cos(a) * (TABLE.r + 0.01), TABLE.h - 0.09, tz + Math.sin(a) * (TABLE.r + 0.01)], [0.07, 0.07, 0.07], "#E8BE58", "metal"); }
-  tapis(L, [-0.4, 0, 1.5], [5.6, 3.2], "#7A2E34", "#C88A4A");
+  tapis(L, [-0.4, 0, 1.5], [5.6, 3.2], "#7A2E34", "#C88A4A"); jeux(L, 0.95, 2.35, { balle: "#4EB0C8", os: true });
+  { const M = repere([2.3, 0.02, 1.4], -0.5); bx(L, [0, 0.34, 0], [0.74, 0.66, 0.36], "#3E7CB8", "laine", [-0.12, 0, 0], M, undefined, N); bx(L, [0, 0.24, 0.24], [0.5, 0.36, 0.14], "#F0B43C", "laine", [-0.12, 0, 0], M, undefined, N); tube(L, pt(M, [-0.16, 0.66, -0.05]), pt(M, [0.16, 0.66, -0.05]), 0.06, "#2A5A8A", "laine"); } // le cartable de Nino
   // vie : comptoir, bocaux de friandises, lampe, plante, manteau, affiches
   commode(L, repere([3.55, 0, -1.3], -PI / 2), [1.9, 1.15, 0.8], "#7A4A2A", 3); for (const [z, c] of [[-1.9, "#E8A868"], [-1.45, "#C86A4A"]] as const) { cy(L, [3.55, 1.38, z], [0.36, 0.44, 0.36], "#CFEAF0", "verre", undefined, null, undefined, N); cy(L, [3.55, 1.31, z], [0.3, 0.28, 0.3], c, "mat", undefined, null, undefined, N); cy(L, [3.55, 1.64, z], [0.38, 0.08, 0.38], "#C8923A", "metal", undefined, null, undefined, N); }
   pileLivres(L, [3.55, 1.2, -0.85], 4, 2); tasse(L, [3.35, 1.61, -0.85], "#E8604A");
@@ -67,7 +74,7 @@ function attente(): ListeO {
   // derrière la porte : le cabinet et ses sabliers
   sol(L, 2.75, -4.6, 3.4, 3.2, "#9A6A44"); mur(L, [1.0, -5.9], [4.4, -5.9], H, { c: SAPIN, plinthe: null, corniche: null }); rayons(L, 1.3, 4.2, -5.5, [1.2, 2.0, 2.8, 3.6], 60);
   const CH = ["#E8604A", "#3A8AA8", "#F0B43C", "#4E9A80"]; [[CHAISE_N[0] - 1.15, 0], [CHAISE_N[0], 1], [CHAISE_N[0] + 1.15 + 0.35, 2]].forEach(([x, k]) => { if (k < 2) chaise(L, repere([x, 0, CHAISE_N[2]], 0), ASSISE(0.8) + 0.12, "#9A6236", "bois", CH[k]); });
-  chaise(L, repere(CHATTE_P, PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[0]); chaise(L, repere([CHATTE_P[0], 0, 0.55], PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[1]); chaise(L, repere([3.2, 0, -0.4], -PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[2]); chaise(L, repere([3.2, 0, 0.9], -PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[3]);
+  chaise(L, repere(CHATTE_P, PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[0]); chaise(L, repere([CHATTE_P[0], 0, -0.75], PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[1]); chaise(L, repere([3.2, 0, -0.4], -PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[2]); chaise(L, repere([3.2, 0, 0.9], -PI / 2), ASSISE() + 0.12, "#9A6236", "bois", CH[3]);
   // table basse : magazines, bocal
   table(L, repere(BASSE), [1.5, BASSE_H, 1.0], "#A8743E"); magazines(L, [BASSE[0] + 0.42, BASSE_H, BASSE[2] + 0.12], 0.3);
   perchoir(L, PERCHOIR, PERCH_H);
@@ -75,13 +82,12 @@ function attente(): ListeO {
   cadre(L, [-2.75, 3.3, zb + 0.18], 0, [1.15, 1.15], texLune(true), "#4E9A80", 0.04); affiche(L, [-3.83, 2.9, -0.9], PI / 2, [1.2, 1.5], texPanneau({ titre: "SILENCE", lignes: ["ILS", "RÉPÈTENT"], bord: "#C8604A", ratio: 1.25 }));
   affiche(L, [3.83, 2.9, 0.2], -PI / 2, [1.2, 1.5], texPanneau({ titre: "OS & VOUS", lignes: ["LISEZ,", "RONGEZ"], bord: "#1E5A48", ratio: 1.25 }));
   suspension(L, [-0.5, 3.95, -0.3], H, "#4E9A80", 1); plante(L, [-3.5, 0, -2.4], 2.3, 0, "#C86A3E", 3); plante(L, [1.3, 0, -2.55], 1.9, 0, "#3A6A8A", 8); tapis(L, [0.2, 0, 0.4], [4.4, 3.0], "#4E9A80", "#F0D9A8");
-  cy(L, [1.62, 0.18, -1.0], [0.01, 0.01, 0.01], "#FFFFFF", "mat", undefined, null, undefined, N);
-  return L;
+    return L;
 }
 
 // ------------------------------------------------------------------ 3. Le couloir, la porte de Nino, la fenêtre
 function couloir(): ListeO {
-  const L = liste(), H = 4.7, C = "#7E8FBE", xd = 3.5; const p0 = PORTE_N.x0 - FOND, f0 = FEN_C.x - FEN_C.l / 2 - FOND;
+  const L = liste(), H = 4.7, C = "#7E8FBE", xd = 5.6; const p0 = PORTE_N.x0 - FOND, f0 = FEN_C.x - FEN_C.l / 2 - FOND;
   sol(L, (FOND + xd) / 2, 2.4, xd - FOND, 8.2, "#A8744A"); plafond(L, (FOND + xd) / 2, -0.1, xd - FOND, 3.2, H, "#5A6694");
   mur(L, [FOND, ZC], [xd, ZC], H, { c: C, soubassement: { h: 1.0, c: "#F0E6D4", k: "bois" }, cadre: "#F0E6D4", ouv: [{ d: p0, l: PORTE_N.l, h: PORTE_N.h }, { d: f0, l: FEN_C.l, h: FEN_C.h, y: FEN_C.y - FEN_C.h / 2 }] });
   mur(L, [FOND, 1.5], [-3.3, 1.5], H, { c: nuance(C, 0.94), soubassement: { h: 1.0, c: "#F0E6D4", k: "bois" } }); mur(L, [FOND, 1.5], [FOND, ZC], H, { c: nuance(C, 0.9), soubassement: { h: 1.0, c: "#F0E6D4", k: "bois" } }); mur(L, [xd, ZC], [xd, 2.4], H, { c: nuance(C, 0.96), soubassement: { h: 1.0, c: "#F0E6D4", k: "bois" } });
@@ -96,6 +102,7 @@ function couloir(): ListeO {
   for (const x of [-4.4, -7.2]) { bx(L, [x, 1.65, ZC + 0.17], [1.5, 3.3, 0.08], "#F0E6D4", "bois", undefined, null, undefined, N); bx(L, [x, 1.65, ZC + 0.2], [1.26, 3.06, 0.08], "#D8B48A", "bois", undefined, null, undefined, N); sp(L, [x + 0.5, 1.5, ZC + 0.3], [0.13, 0.13, 0.13], "#D8B44A", "metal"); }
   cadre(L, [-2.9, 2.5, ZC + 0.18], 0, [0.8, 1.0], texLune(true), "#8A5A34"); commode(L, repere([-5.8, 0, ZC + 0.55]), [1.1, 1.0, 0.5], "#8A5A34", 2); plante(L, [-5.8, 1.0, ZC + 0.55], 0.9, 0, "#C86A3E", 4); cy(L, [FOND + 0.25, 2.6, 0], [1.1, 0.08, 1.1], "#8AA0E8", "lum", [0, 0, PI / 2], null, 0.7, N);
   for (const [x, c] of [[2.95, "#E8483A"], [3.22, "#E8483A"]] as const) { bx(L, [x, 0.1, ZC + 0.45], [0.2, 0.18, 0.5], c, "cuir", undefined, null, undefined, N); bx(L, [x, 0.34, ZC + 0.3], [0.2, 0.36, 0.22], c, "cuir", undefined, null, undefined, N); }
+  jeux(L, 0.95, 2.3, { balle: "#E8604A", mules: "#4E9A80" });
   sp(L, [0.98, 0.45, ZC + 0.24], [0.26, 0.26, 0.12], "#FFE2A0", "lum", undefined, null, 1.2); bx(L, [0.98, 0.45, ZC + 0.18], [0.2, 0.3, 0.05], "#F6F2EA", "mat", undefined, null, undefined, N);
   return L;
 }
@@ -105,8 +112,9 @@ function chambre(): ListeO {
   const L = liste(), zb = -2.9, H = 4.6, C = "#4E7AB8";
   sol(L, 0, 2.4, 7.4, 11, "#B8824E"); plafond(L, 0, -0.9, 7.4, 4.4, H, "#38588A"); mur(L, [-3.6, zb], [3.6, zb], H, { c: C, plinthe: "#F0E6D4", cadre: "#F0E6D4", ouv: [{ d: 1.05 + 3.6, l: 1.6, h: 3.4 }, { d: 0.5, l: 1.5, h: 1.6, y: 1.9 }] }); mur(L, [-3.6, 4.0], [-3.6, zb], H, { c: nuance(C, 0.93), plinthe: "#F0E6D4" }); mur(L, [3.6, zb], [3.6, 4.0], H, { c: nuance(C, 0.93), plinthe: "#F0E6D4" });
   fenetre(L, [-2.35, 2.7, zb], 0, 1.5, 1.6, { rideau: "#F0B43C" }); nuit(L, -3.4, 4.6, -9, 1.5, 26, 5); bx(L, [1.85, 1.68, zb + 0.02], [1.56, 3.36, 0.12], "#F0E6D4", "bois", undefined, null, undefined, "porte"); for (const y of [0.9, 2.45]) bx(L, [1.85, y, zb + 0.1], [1.1, 1.2, 0.05], "#E0D2B8", "bois", undefined, null, undefined, N); sp(L, [1.25, 1.55, zb + 0.2], [0.15, 0.15, 0.15], "#D8B44A", "metal"); bx(L, [1.85, 0.03, zb + 0.14], [1.5, 0.05, 0.05], "#FFD890", "lum", undefined, null, 1.1, N);
-  lit(L, repere([LIT_N[0], 0, LIT_N[2]], PI / 2), [1.75, 3.4], "#7A4A2A", "#F2ECE0", "#D8583E", LIT_H); table(L, repere([REVEIL[0], 0, REVEIL[2]]), [1.7, REVEIL[1], 0.72], "#A8743E", "bois", "chevet"); tasse(L, [REVEIL[0] + 0.66, REVEIL[1], REVEIL[2] + 0.05], "#4E9A80");
+  lit(L, repere([LIT_N[0], 0, LIT_N[2]], PI / 2), [1.75, 3.4], "#7A4A2A", "#F2ECE0", "#D8583E", LIT_H); bx(L, [REVEIL[0], REVEIL[1] - 0.05, REVEIL[2] - 0.03], [1.16, 0.1, 0.52], "#A8743E", "bois", undefined, null, undefined, "etagere"); for (const s of [-1, 1]) bx(L, [REVEIL[0] + s * 0.4, REVEIL[1] - 0.2, REVEIL[2] - 0.12], [0.08, 0.22, 0.3], "#8A5E36", "bois", undefined, null, undefined, N);
   affiche(L, [-0.45, 3.2, zb + 0.17], 0, [1.3, 1.0], texDessin(1)); affiche(L, [0.55, 3.55, zb + 0.17], 0, [0.7, 0.55], texDessin(0), -0.08); etagere(L, repere([3.2, 0, -0.9], -PI / 2), [1.7, 3.0, 0.56], 4, "#8A5E36", 4); tapis(L, [0.3, 0, 0.5], [3.4, 2.2], "#3E6EA8", "#F0D9A8"); suspension(L, [0.7, 3.8, -0.6], H, "#F0B43C", 0); sp(L, [2.3, 0.28, 0.3], [0.5, 0.5, 0.5], "#F0B43C", "lisse"); pileLivres(L, [-2.2, 0, 0.5], 5, 3);
+  jeux(L, 0.95, 0.85, { mules: "#E8604A", balle: "#4E9A80" });
   return L;
 }
 
@@ -118,6 +126,12 @@ function jadis(): ListeO {
   // le lit à barreaux
   { const [x, , z] = LIT_J, l = 1.6, p = 2.5, c = "#F2E2C2", B = (q: V3, s: V3, k = c, f: Fam = "bois", nom: string | false = N) => bx(L, q, s, k, f, undefined, null, undefined, nom); B([x, 0.42, z], [l, 0.16, p], c, "bois", "lit"); B([x, 0.62, z], [l - 0.12, 0.26, p - 0.12], "#FFFDF4", "tissu", "~matelas"); for (const a of [-1, 1]) for (const b of [-1, 1]) { B([x + a * l / 2, 0.8, z + b * p / 2], [0.12, 1.6, 0.12], c, "bois", "~montant"); sp(L, [x + a * l / 2, 1.66, z + b * p / 2], [0.2, 0.2, 0.2], "#F0B43C", "lisse"); } for (const b of [-1, 1]) { B([x, 1.2, z + b * p / 2], [l, 0.09, 0.09], c, "bois", N); for (let i = 1; i < 7; i++) B([x - l / 2 + (i * l) / 7, 0.82, z + b * p / 2], [0.055, 0.72, 0.055]); } for (const a of [-1, 1]) { B([x + a * l / 2, 1.2, z], [0.09, 0.09, p]); for (let i = 1; i < 10; i++) B([x + a * l / 2, 0.82, z - p / 2 + (i * p) / 10], [0.055, 0.72, 0.055]); } bx(L, [x, 0.84, z - 0.95], [1.0, 0.22, 0.5], "#FFFFFF", "tissu", [0.15, 0, 0], null, undefined, "~oreiller"); }
   { const [x, , z] = ARMOIRE, c = "#C88A4E", l = 2.1, h = 4.3, p = 1.2; bx(L, [x, h / 2, z - p / 2 + 0.05], [l, h, 0.1], nuance(c, 0.7), "bois", undefined, null, undefined, "armoire"); for (const s of [-1, 1]) bx(L, [x + s * (l / 2 - 0.05), h / 2, z], [0.1, h, p], c, "bois", undefined, null, undefined, "armoire"); for (const y of [0.1, h - 0.05]) bx(L, [x, y, z], [l, 0.14, p], c, "bois", undefined, null, undefined, "armoire"); bx(L, [x, h + 0.1, z + 0.03], [l + 0.24, 0.2, p + 0.2], nuance(c, 1.15), "bois", undefined, null, undefined, N); bx(L, [x, h / 2, z - 0.42], [l - 0.24, h - 0.3, 0.06], "#3A1E78", "lum", undefined, null, 0.6, N); tube(L, [x - 0.95, 3.6, z], [x + 0.95, 3.6, z], 0.06, "#C8923A", "metal"); }
+  // sur le tapis, tout devant : une pantoufle d'enfant (l'échelle du chiot), un petit train, des cubes
+  { const S0 = repere([0.42, 0.05, 1.35], 0.9); bx(L, [0, 0.03, 0], [0.24, 0.05, 0.5], "#FFF3DC", "mat", undefined, S0, undefined, N); bx(L, [0, 0.12, 0.1], [0.25, 0.16, 0.28], "#E8483A", "laine", undefined, S0, undefined, N); bx(L, [0, 0.09, -0.17], [0.25, 0.1, 0.14], "#E8483A", "laine", undefined, S0, undefined, N); sp(L, [0, 0.22, 0.14], [0.1, 0.1, 0.1], "#FFF3DC", "laine", undefined, S0); }
+  ["#E8604A", "#4E9A80", "#3E7CB8"].forEach((c, i) => { const M = repere([0.98 + i * 0.56, 0.05, 3.42 - 0.1 * i], 1.4); bx(L, [0, 0.19, 0], [0.3, 0.2, 0.44], c, "bois", undefined, M, undefined, N); for (const x of [-1, 1]) for (const z of [-0.14, 0.14]) cy(L, [x * 0.15, 0.08, z], [0.16, 0.05, 0.16], "#F6E2B0", "bois", [0, 0, PI / 2], M, undefined, N); if (i === 2) { bx(L, [0, 0.38, -0.1], [0.28, 0.22, 0.2], "#F0B43C", "bois", undefined, M, undefined, N); cy(L, [0, 0.36, 0.12], [0.1, 0.18, 0.1], "#2A2A34", "bois", undefined, M, undefined, N); } });
+  for (const [x, z, c, r] of [[-1.9, 2.3, "#F0B43C", 0.4], [-1.5, 2.45, "#8E5AC8", 1.1]] as const) bx(L, [x, 0.16, z], [0.3, 0.3, 0.3], c, "bois", [0, r, 0], null, undefined, N);
+  // les rails de bois du petit train : un ovale posé sur le parquet
+  for (let i = 0; i < 26; i++) { const a = (i / 26) * 2 * PI, x = 0.1 + 1.75 * Math.cos(a), z = 3.85 + 0.62 * Math.sin(a), M = repere([x, 0.03, z], Math.atan2(-1.75 * Math.sin(a), 0.62 * Math.cos(a))); bx(L, [0, 0, 0], [0.42, 0.05, 0.13], i % 2 ? "#E8C88A" : "#D8B06A", "bois", undefined, M, undefined, N); }
   // veilleuse lune, guirlande, prénom, jouets, la pantoufle qui donne l'échelle
   cy(L, [-2.75, 3.55, ZJ + 0.22], [0.98, 0.1, 0.98], "#FFE7A8", "lum", [PI / 2, 0, 0], null, 0.9, N); pq(L, [-2.75, 3.55, ZJ + 0.29], [1.0, 1.0], texLune(true), { alpha: true, brut: 1.05 });
   ["N", "I", "N", "O"].forEach((x, i) => affiche(L, [-2.72 + i * 0.52, 2.5 + 0.05 * (i % 2), ZJ + 0.17], 0, [0.46, 0.5], texPanneau({ lignes: [x], fond: ["#E8604A", "#F0B43C", "#4E9A80", "#5EB4E8"][i], encre: "#FFFFFF", bord: "#FFFFFF", ratio: 1.08, neuf: true }), 0.08 * (i % 2 ? 1 : -1)));
@@ -165,6 +179,7 @@ function entree(): ListeO {
   bx(L, [2.45, 2.75, ZE + 0.2], [1.5, 0.16, 0.1], "#8A5630", "bois", undefined, null, undefined, N); for (const [x, c, h] of [[1.98, "#3E6EA8", 1.25], [2.92, "#8A5A8A", 1.4]] as const) { sp(L, [x, 2.7, ZE + 0.34], [0.12, 0.12, 0.12], "#D8B44A", "metal"); bx(L, [x, 2.62 - h / 2, ZE + 0.36], [0.62, h, 0.26], c, "laine", undefined, null, undefined, N); for (const s of [-1, 1]) bx(L, [x + s * 0.36, 2.42 - h / 2, ZE + 0.36], [0.18, h * 0.8, 0.22], nuance(c, 0.88), "laine", [0, 0, s * 0.1], null, undefined, N); }
   bx(L, [-2.4, 0.42, ZE + 0.5], [1.6, 0.12, 0.6], "#A8743E", "bois", undefined, null, undefined, "banc"); for (const x of [-3.1, -1.7]) bx(L, [x, 0.2, ZE + 0.5], [0.1, 0.4, 0.56], "#8A5E36", "bois", undefined, null, undefined, N); for (const [x, c] of [[-2.8, "#E8483A"], [-2.5, "#E8483A"], [-2.1, "#5A3A2A"], [-1.84, "#5A3A2A"]] as const) bx(L, [x, 0.12, ZE + 0.55], [0.2, 0.2, 0.46], c, "cuir", undefined, null, undefined, N);
   cadre(L, [-2.4, 2.35, ZE + 0.18], 0, [1.1, 1.35], texDessin(1), "#8A5630"); plante(L, [-3.0, 0, 0.6], 2.2, 0, "#4E9A80", 6); cy(L, [3.05, 0.4, -0.9], [0.42, 0.8, 0.42], "#4E9A80", "beton", undefined, null, undefined, "porte-parapluies"); tube(L, [3.0, 0.3, -0.9], [3.12, 1.35, -0.85], 0.07, "#E8483A", "tissu"); suspension(L, [0.6, 3.9, -0.5], H, "#E8604A", 1);
+  jeux(L, 0.35, 2.45, { balle: "#F0B43C", os: true, mules: "#8E5AC8" });
   affiche(L, [3.32, 2.6, 0.9], -PI / 2, [1.0, 1.25], texPanneau({ titre: "VOISINS", lignes: ["CHUT !", "ON DORT"], bord: "#C8483A", ratio: 1.25 }));
   return L;
 }

@@ -1,6 +1,7 @@
 {
  "lot": 48,
  "regle": 33,
+ "transcrit": true,
  "videos": {
   "veto-une-minute": {
    "n": "118",

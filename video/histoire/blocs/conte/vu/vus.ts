@@ -36,7 +36,8 @@ if (PLACE.length !== NVUS) throw new Error(`vu : ${PLACE.length} places au lieu 
 
 /** Où montent les lampions : semés dans le ciel de la rue tel qu'on le voit du trottoir d'en face (`OEIL`), sept colonnes, plus ou moins loin. */
 const OEIL: V3 = [0.4, 2.5, 12.2];
-const CIEL = (i: number): V3 => { const c = i % 7, r = Math.floor(i / 7), z = mel(-8.5, 0.6, alea(i * 5 + 1)), D = OEIL[2] - z; return [OEIL[0] + mel(-0.225, 0.225, (c + 0.22 + 0.56 * alea(i * 7)) / 7) * D, OEIL[1] + mel(0.12, 0.325, (r + 0.2 + 0.6 * alea(i * 11 + 2)) / 7) * D, z]; };
+/** Le n° 1 passerait devant l'enseigne de l'arrêt : il se range à gauche. */
+const CIEL = (i: number): V3 => { if (i === 1) return [-1.95, 4.3, 0.44]; const c = i % 7, r = Math.floor(i / 7), z = mel(-8.5, 0.6, alea(i * 5 + 1)), D = OEIL[2] - z; return [OEIL[0] + mel(-0.225, 0.225, (c + 0.22 + 0.56 * alea(i * 7)) / 7) * D, OEIL[1] + mel(0.12, 0.325, (r + 0.2 + 0.6 * alea(i * 11 + 2)) / 7) * D, z]; };
 export const DOTS: ReadonlyArray<V3> = [[0.24, 2.36, 1.75], [0.92, 2.36, 1.75], [1.6, 2.36, 1.75]];
 /** Trajectoire d'un lampion depuis sa place : il s'arrache doucement, monte droit, puis dérive. */
 export function vol(d: Donnees, T: number, i: number): { p: V3; e: number } {

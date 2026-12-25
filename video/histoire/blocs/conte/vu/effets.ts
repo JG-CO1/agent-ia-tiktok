@@ -90,7 +90,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       if (pl === "abonne") { // le bouton, tenu à bout de pattes par deux petits yeux qui flottent
         const k = lisse(borne((u + 0.12) / 0.28)), p = borne((T - e.pousse) / 0.12) * (1 - borne((T - e.pousse - 0.18) / 0.2)), y = 2.0 + 0.04 * Math.sin(T * 3), x = 0.86, z = 1.75;
         bx(L, [x, y, z - 0.06 * p], [1.62 * k, 0.5 * k, 0.16], "#B8261E", "lisse", N, null, N, false); pq(L, [x, y, z + 0.085 - 0.06 * p], [1.6 * k, 0.47 * k], texBouton(), { alpha: true, brut: 0.9 });
-        [-1, 1].forEach((q, i) => { const v: V3 = [x + q * 0.78, y - 0.62 + 0.02 * Math.sin(T * 5 + i), z - 0.12]; oeil(L, { i: 130 + i, p: v, ry: -q * 0.2 + 0, rx: -0.28, e: 0.6, ferme: 0, pose: 1, iris: ["#3F7FB8", "#5A7A3A"][i], lettres: undefined }); for (const w of [-1, 1]) cy(L, [v[0] + w * 0.16, y - 0.34, z - 0.02], [0.05, 0.26, 0.05], NUIT2, "tissu", N, null, N, false); });
+        [-1, 1].forEach((q, i) => { const v: V3 = [x + q * 0.62, y - 0.62 + 0.02 * Math.sin(T * 5 + i), z - 0.12]; oeil(L, { i: 130 + i, p: v, ry: -q * 0.2 + 0, rx: -0.28, e: 0.6, ferme: 0, pose: 1, iris: ["#3F7FB8", "#5A7A3A"][i], lettres: undefined }); for (const w of [-1, 1]) cy(L, [v[0] + w * 0.16, y - 0.34, z - 0.02], [0.05, 0.26, 0.05], NUIT2, "tissu", N, null, N, false); });
       }
       if (pl === "question") { barquette(L, [0.1, H_BANC, 0.2]); gamelle(L, tr(null, [1.36, H_BANC, 0.04]), false); }
       if (pl === "aussi" || pl === "question") void 0;

@@ -1,6 +1,7 @@
 {
  "lot": 53,
  "regle": 38,
+ "transcrit": true,
  "videos": {
   "parking-voiture": {
    "n": "133",

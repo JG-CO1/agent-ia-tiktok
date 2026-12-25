@@ -59,9 +59,9 @@ function chiot(d: Donnees, T: number): Bete {
   return { id: "chiot", p, ry, e: EC, pose: q, v: { ...v, sansSablier: true, T }, bebe: true };
 }
 /** Salle d'attente : assis contre la chaise de Nino. */
-export const BIS_CH: V3 = [0.56, 0, -1.85];
+export const BIS_CH: V3 = [0.7, 0, -1.82];
 /** Coussin devant la porte : place de Biscotte. */
-export const SUR_COUSSIN: V3 = [0.42, 0.2, -0.52];
+export const SUR_COUSSIN: V3 = [-0.6, 0.2, -0.52];
 export function biscotte(d: Donnees, T: number): Bete | null {
   const e = E(d), pl = H.seg(d, T), B = (p: V3, ry: number, pose: PoseD, v: VieD, o: Partial<Bete> = {}): Bete => ({ id: "biscotte", p, ry, e: EB, pose, v: { T, sansSablier: true, ...v }, ...o });
   if (pl.startsWith("s8")) return chiot(d, T);
@@ -87,22 +87,22 @@ export function biscotte(d: Donnees, T: number): Bete | null {
   }
   if (pl === "s4p4") { const q0 = pieceDe(4), w = wouf(((T - e.allume[0]) % 0.42) + 0, 0.0); return B([q0.x + 0.55, q0.y + 0.1, -IMM.p + 1.35], -PI / 2 + 0.7, aboieD(QUATRE, w), { or: 0.8, sour: 0.5, mus: 0.9 * w }, { e: 0.62, loin: true }); }
   if (pl === "s5p1") { const p: V3 = [0.28, 0, 0.42], q = bouge(vers(p, 0.0, EB, souffleD(ASSIS, T), [-0.6, 1.2, 2.5], 0.5), [0, -0.12, 0.05], [0, 0.3, 0.06]); return B(p, -0.12, q, { or: -0.9, sour: -0.9, paup: paup(0.28, T, 0.2), reg: [-0.2 + 0.5 * Math.sin(T * 0.9), -0.4], bat: 0 }); }
-  if (pl === "s5p2") { const p: V3 = [0.12, 0, -1.72], q = vers(p, 0.7, EB, souffleD({ ...COUCHE, tete: [0, 0.78, 0.66] }, T, 0.8), [VALISE_P[0], 0.5, VALISE_P[2]], 0.95); return B(p, 0.7, q, { or: -0.7, sour: -0.95, paup: paup(0.25, T, 0.4), reg: [0.2, -0.1] }); }
-  if (pl === "s11p1") { const p: V3 = [0.62, 0, 0.55], ry = PI - 0.42, u = k01(T, e.ferme, e.ferme + 0.5); let q = souffleD(ASSIS, T); q = { ...vers(p, ry, EB, q, [0, 1.6, -3.2], 0.9, 0.16 * u) }; return B(p, ry, { ...q, q: { ...q.q, A: mel(0.4, 0.06, u) } }, { or: mel(0.7, 0.2, u), sour: -0.6, paup: paup(0.12, T), ph: T * 9, bat: 0.1 }); }
+  if (pl === "s5p2") { const p: V3 = [0.22, 0, -1.62], q = vers(p, 0.3, EB, souffleD({ ...COUCHE, tete: [0, 0.76, 0.66] }, T, 0.8), [VALISE_P[0], 0.45, VALISE_P[2] + 0.5], 0.62); return B(p, 0.3, q, { or: -0.7, sour: -0.95, paup: paup(0.25, T, 0.4), reg: [0.2, -0.1] }); }
+  if (pl === "s11p1") { const p: V3 = [1.2, 0, 0.75], ry = -PI + 0.34, u = k01(T, e.ferme, e.ferme + 0.5); let q = souffleD(ASSIS, T); q = { ...vers(p, ry, EB, q, [0, 1.6, -3.2], 0.9, 0.16 * u) }; return B(p, ry, { ...q, q: { ...q.q, A: mel(0.4, 0.06, u) } }, { or: mel(0.7, 0.2, u), sour: -0.6, paup: paup(0.12, T), ph: T * 9, bat: 0.1 }); }
   if (pl === "s11p2") { // il attend toute la journée, puis la porte s'ouvre
-    const p: V3 = [0.42, 0.04, -0.3], ry = -PI / 2 - 0.12, a = e.c("s11p2"), u = k01(T, e.ouvre2 - 0.18, e.ouvre2 + 0.12), s = k01(T, a, a + 0.3); let q = mixD(souffleD(DORT, T, 0.8), souffleD(COUCHE, T), u); const but = vers(p, ry, EB, souffleD({ ...COUCHE, tete: [0, 1.0, 0.56] }, T), [0, 1.7, -2.9], 1); q = mixD(q, but, u * k01(T, e.ouvre2 - 0.05, e.ouvre2 + 0.3)); void s;
+    const p: V3 = [1.42, 0.04, 0.02], ry = -PI / 2 + 0.16, a = e.c("s11p2"), u = k01(T, e.ouvre2 - 0.18, e.ouvre2 + 0.12), s = k01(T, a, a + 0.3); let q = mixD(souffleD(DORT, T, 0.8), souffleD(COUCHE, T), u); const but = vers(p, ry, EB, souffleD({ ...COUCHE, tete: [0, 1.0, 0.56] }, T), [0, 1.7, -2.9], 1); q = mixD(q, but, u * k01(T, e.ouvre2 - 0.05, e.ouvre2 + 0.3)); void s;
     return B(p, ry, { ...q, q: { ...q.q, A: mel(0.03, 0.6, u), a0: mel(-0.24, 0.3, u), y0: mel(0.6, 0, u), dy: mel(0.17, 0, u) } }, { or: mel(-0.15, 1, u), sour: mel(-0.7, 0.1, u), paup: mel(0.55, 0.0, u), joie: 0.8 * k01(T, e.ouvre2 + 0.15, e.ouvre2 + 0.5), mus: 0.3 * u, langue: T > e.ouvre2 + 0.4, ph: T * 17, bat: 0.4 * Math.sin(T * 8) * u });
   }
   if (pl === "s13p2") { const p: V3 = [0.5, 0, -0.38], ry = -PI / 2 + 0.55, w = woufs(T, e.wouf13); let q = vers(p, ry, EB, souffleD(QUATRE, T, 1.2), [-8, 1.0, 0], 0.4); q = aboieD(q, w); return B(p, ry, { ...q, q: { ...q.q, a0: 1.05, A: 0.3 } }, { or: 0.75 + 0.25 * w, sour: 0.45, joie: 0.3, paup: 0.06 + 0.2 * w, mus: 0.9 * w, bat: 0.7 * w, ph: T * 13 }); }
   if (pl === "s13p4") { // il regarde papa poser le coussin… puis il monte dessus
-    const j = trajet([[1.45, -0.34], [SUR_COUSSIN[0], -0.52]], e.monte, 1.9, { ry0: -PI / 2, ryFin: 0.1 }), m = marcheChien(j, T, EB), av = k01(T, j.t0 - 0.35, j.t0), y = SUR_COUSSIN[1] * k01(m.p[0], 0.98, 0.72 + 0.0) * 0 + SUR_COUSSIN[1] * (1 - k01(m.p[0], 0.72, 1.05)), as = k01(T, j.t1 - 0.1, j.t1 + 0.4), as0 = souffleD(ASSIS, T);
-    const attend = vers([1.45, 0, -0.34], -0.75, EB, as0, [0.1, 0.9, -0.2], 0.95, 0.18), p: V3 = [m.p[0], y, m.p[2]]; const ry = T < j.t0 ? mel(-0.75, -PI / 2, av) : m.ry; const q = T < j.t0 ? mixD(attend, QUATRE, av) : mixD(m.pose, vers(p, ry, EB, as0, [-0.6, 1.7, 0.3], 0.5), as);
+    const j = trajet([[-1.68, -0.3], [SUR_COUSSIN[0], -0.52]], e.monte, 1.9, { ry0: PI / 2, ryFin: 0.1 }), m = marcheChien(j, T, EB), av = k01(T, j.t0 - 0.35, j.t0), y = SUR_COUSSIN[1] * k01(m.p[0], -1.35, -0.95), as = k01(T, j.t1 - 0.1, j.t1 + 0.4), as0 = souffleD(ASSIS, T);
+    const attend = vers([-1.68, 0, -0.3], 0.75, EB, as0, [0.3, 0.9, -0.2], 0.95, -0.18), p: V3 = [m.p[0], y, m.p[2]]; const ry = T < j.t0 ? mel(0.75, PI / 2, av) : m.ry; const q = T < j.t0 ? mixD(attend, QUATRE, av) : mixD(m.pose, vers(p, ry, EB, as0, [1.2, 1.5, 0.6], 0.6), as);
     return B(p, ry, { ...q, q: { ...q.q, A: 0.35 } }, { or: 0.5, sour: -0.2, joie: 0.5 * as, paup: paup(0.12, T, 0.2), ph: T * 11 });
   }
   if (pl === "s13p5" || pl === "s14p1") {
-    const p = SUR_COUSSIN, fin = pl === "s14p1", ry = fin ? 0.0 : 0.02, u = k01(T, e.demi - 0.6, e.demi - 0.2), vu = 1 - k01(T, e.merci - 0.05, e.merci + 0.35); let q = souffleD(ASSIS, T);
-    if (!fin) { q = mixD(q, vers(p, ry, EB, q, [-8, 0.8, -0.4], 1), u * vu); q = bouge(q, [-0.1 * (1 - vu), -0.05 * (1 - vu), 0], [-0.35 * (1 - vu), 0.05 * (1 - vu), 0.26 * (1 - vu)]); return B(p, ry, { ...q, q: { ...q.q, A: 0.3 } }, { or: mel(0.3, 0.9, u * vu), sour: mel(0, 0.4, u * vu), joie: 0.8 * (1 - vu), paup: paup(mel(0.1, 0.5, 1 - vu), T, 0.2), ph: T * 10 }); }
-    const k = k01(T, t(d, 13, 3), t(d, 13, 5)); q = bouge(q, [0, 0.02, 0.02], [0, 0.02, -0.26 * k + 0.02 * Math.sin(T * 1.3)]); return B(p, ry, { ...q, q: { ...q.q, A: 0.34 } }, { or: mel(0.3, 0.8, k), sour: -0.2, joie: 0.35, paup: 0.1, ph: T * 10, bat: 0.15 * Math.sin(T * 2.2) });
+    const fin = pl === "s14p1", p: V3 = fin ? SUR_COUSSIN : [-0.66, 0.2, -0.24], ry = fin ? 0.0 : 0.5, u = k01(T, e.demi - 0.6, e.demi - 0.2), vu = 1 - k01(T, e.merci - 0.05, e.merci + 0.35); let q = souffleD(ASSIS, T);
+    if (!fin) { q = mixD(q, vers(p, ry, EB, q, [-8, 0.8, -0.4], 1), u * vu); q = bouge(q, [0.06 * (1 - vu), -0.05 * (1 - vu), 0], [0.4 * (1 - vu), 0.05 * (1 - vu), -0.2 * (1 - vu)]); return B(p, ry, { ...q, q: { ...q.q, A: 0.3 } }, { or: mel(0.3, 0.9, u * vu), sour: mel(0, 0.4, u * vu), joie: 0.8 * (1 - vu), paup: paup(mel(0.1, 0.5, 1 - vu), T, 0.2), ph: T * 10 }); }
+    const k = k01(T, t(d, 13, 3), t(d, 13, 5)); q = bouge(q, [0, 0.02, 0.02], [0, 0.02, 0.24 * k + 0.02 * Math.sin(T * 1.3)]); return B(p, ry, { ...q, q: { ...q.q, A: 0.34 } }, { or: mel(0.3, 0.8, k), sour: -0.2, joie: 0.35, paup: 0.1, ph: T * 10, bat: 0.15 * Math.sin(T * 2.2) });
   }
   const { q, v } = consult(d, T), front = pl === "s11p3", vide = T > e.vide;
   return B(front ? FRONT_B : BIS_C, front ? FRONT_R : RB, q, { ...v, T, sansSablier: false, lueur: lueur(d, T), niv: vide ? 0 : niveau(d, T) * 0.94 + 0.05 * k01(e.vide - T, 0, 1.5), bal: [0.03 * Math.sin(T * 2.2), 0.05 * Math.sin(T * 1.7)] }, { parle: gueule(d, T) > 0 });

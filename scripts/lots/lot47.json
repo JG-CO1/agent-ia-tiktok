@@ -1,6 +1,7 @@
 {
  "lot": 47,
  "regle": 32,
+ "transcrit": true,
  "videos": {
   "cordonnerie-soeur": {
    "n": "115",

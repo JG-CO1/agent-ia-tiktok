@@ -1,6 +1,7 @@
 {
  "lot": 51,
  "regle": 36,
+ "transcrit": true,
  "videos": {
   "marche-defauts": {
    "n": "127",

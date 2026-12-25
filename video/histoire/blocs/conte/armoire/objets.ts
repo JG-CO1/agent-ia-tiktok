@@ -117,12 +117,12 @@ export function pigeon(L: ListeO, M: M4, o: { aile?: number; cou?: number; pas?:
   if (o.noeud) for (const s of [-1, 1]) bx(L, [s * 0.11, o.noeud === "#F27FA0" ? 0.36 : -0.12, o.noeud === "#F27FA0" ? 0.0 : 0.19], [0.18, 0.15, 0.09], o.noeud, "tissu", [0, 0, s * 0.3], H, undefined, N);
 }
 /** Perroquet sur son perchoir, l'écriteau au cou. */
-export function perroquet(L: ListeO, M: M4, T: number, k = 0): void {
+export function perroquet(L: ListeO, M: M4, T: number, k = 0, ec = 1): void {
   cy(L, [0, 0.75, 0], [0.11, 1.5, 0.11], "#8A5A34", "bois", undefined, M, undefined, "perchoir"); bx(L, [0, 1.5, 0], [0.9, 0.1, 0.1], "#8A5A34", "bois", undefined, M, undefined, N); cy(L, [0, 0.05, 0], [0.5, 0.1, 0.5], "#6A4226", "bois", undefined, M, undefined, N);
   const R = tr(M, [0, 1.56, 0], [0, 0.18 * Math.sin(T * 1.1), 0.05 * Math.sin(T * 2.6)]), B = (p: V3, s: V3, c: string, r?: V3) => bx(L, p, s, c, "mat", r, R, undefined, N); B([0, 0.4, 0], [0.42, 0.66, 0.4], "#E8283C", [0.12, 0, 0]); B([0, -0.1, -0.24], [0.2, 0.6, 0.1], "#2E6AD8", [0.24, 0, 0]); for (const s of [-1, 1]) { B([s * 0.24, 0.4, -0.04], [0.1, 0.54, 0.34], "#2EA84A", [0.12, 0, s * (0.1 + 0.7 * k * (0.6 + 0.4 * Math.sin(T * 22)))]); B([s * 0.25, 0.2, -0.08], [0.09, 0.24, 0.26], "#F2C22E", [0.12, 0, s * 0.1]); B([s * 0.1, 0.04, 0.1], [0.1, 0.08, 0.14], "#F2B23A"); }
   const H = tr(R, [0, 0.92, 0.05], [0.05 + 0.12 * Math.sin(T * 3.1) * k, 0.3 * Math.sin(T * 0.9), 0]); bx(L, [0, 0, 0], [0.42, 0.42, 0.42], "#E8283C", "mat", undefined, H, undefined, N); for (const s of [-1, 1]) { sp(L, [s * 0.13, 0.05, 0.2], [0.15, 0.17, 0.06], "#FFFFFF", "lisse", undefined, H); sp(L, [s * 0.13, 0.05, 0.226], [0.07, 0.08, 0.04], "#14101A", "lisse", undefined, H); } bx(L, [0, -0.05, 0.27], [0.16, 0.2, 0.18], "#2A2630", "lisse", [0.3, 0, 0], H, undefined, N); for (let i = 0; i < 3; i++) bx(L, [0, 0.27, -0.02 - 0.1 * i], [0.08, 0.2, 0.08], "#F2C22E", "mat", [-0.4, 0, 0], H, undefined, N);
   // l'écriteau, pendu au perchoir
-  for (const s of [-1, 1]) tube(L, pt(M, [s * 0.36, 1.48, 0.06]), pt(M, [s * 0.5, 1.24, 0.12]), 0.03, "#E8DCB8"); bx(L, [0, 0.9, 0.14], [1.5, 0.72, 0.08], "#8A5230", "bois", undefined, M, undefined, N); pq(L, [0, 0.9, 0.186], [1.46, 0.68], texBois(["JE LUI", "AI DIT"], 0.466), { M, rug: 0.8 });
+  if (ec < 0.03) return; const W = M; M = tr(W, [0, 1.48 * (1 - ec), 0], undefined, [1, ec, 1]); for (const s of [-1, 1]) tube(L, pt(M, [s * 0.36, 1.48, 0.06]), pt(M, [s * 0.5, 1.24, 0.12]), 0.03, "#E8DCB8"); bx(L, [0, 0.9, 0.14], [1.5, 0.72, 0.08], "#8A5230", "bois", undefined, M, undefined, N); pq(L, [0, 0.9, 0.186], [1.46, 0.68], texBois(["JE LUI", "AI DIT"], 0.466), { M, rug: 0.8 });
 }
 
 // ------------------------------------------------------------------ Grands accessoires

@@ -103,7 +103,7 @@ function rue(L: ListeO): void {
   rueBase(L); const P = FONT; cy(L, [P[0], 0.3, P[2]], [3.0, 0.6, 3.0], "#D8CCBC", "pierre", undefined, null, undefined, "fontaine"); cy(L, [P[0], 0.63, P[2]], [3.2, 0.12, 3.2], "#EDE2D2", "pierre", undefined, null, undefined, "fontaine"); cy(L, [P[0], 0.68, P[2]], [2.66, 0.04, 2.66], "#5AB8D8", "lisse", undefined, null, undefined, N); cy(L, [P[0], 1.2, P[2]], [0.46, 1.2, 0.46], "#D8CCBC", "pierre", undefined, null, undefined, "fontaine"); cy(L, [P[0], 1.82, P[2]], [1.5, 0.16, 1.5], "#EDE2D2", "pierre", undefined, null, undefined, "fontaine"); cy(L, [P[0], 1.9, P[2]], [1.3, 0.05, 1.3], "#5AB8D8", "lisse", undefined, null, undefined, N); cy(L, [P[0], 2.1, P[2]], [0.24, 0.5, 0.24], "#D8CCBC", "pierre", undefined, null, undefined, N);
   // enseignes
   for (const [x, z, r, l] of [[-5.05, -1.5, PI / 2 - 0.14, "BOULANGERIE"], [5.1, -2.2, -PI / 2 + 0.14, "COIFFEUR"]] as Array<[number, number, number, string]>) { const M = tr(null, [x, 3.72, z], [0, r, 0]); bx(L, [0, 0, 0], [4.4, 0.72, 0.16], "#8A2E3E", "bois", undefined, M, undefined, N); pq(L, [0, 0, 0.09], [4.3, 0.64], texBois([l], 0.15, "#FFE9B0", "#8A2E3E"), { M }); }
-  pancarte(L, [-2.15, 0, -4.2], 0.12, [1.9, 0.62], texPanneau({ lignes: ["RUE DES MAMANS"], fond: "#2E4E9A", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.33, neuf: true }), 3.3); banc(L, repere([3.3, 0.18, -4.0], -0.9), 2.0);
+  pancarte(L, [-2.15, 0, -4.2], 0.12, [1.9, 0.62], texPanneau({ lignes: ["RUE DES MAMANS"], fond: "#2E4E9A", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.33, neuf: true }), 4.25); banc(L, repere([3.3, 0.18, -4.0], -0.9), 2.0);
   // le marchand de crêpes
   const C = repere([2.05, 0, -0.35], -0.35); bx(L, [0, 0.55, 0], [1.5, 1.1, 0.8], "#E8653A", "bois", undefined, C, undefined, "etal"); bx(L, [0, 1.13, 0], [1.64, 0.1, 0.94], "#FFF3DC", "bois", undefined, C, undefined, "etal"); cy(L, [-0.1, 1.22, 0], [0.7, 0.09, 0.7], "#2A2E38", "metal", undefined, C, undefined, N); pq(L, [0, 0.6, 0.41], [1.3, 0.46], texBois(["CRÊPES"], 0.35, "#FFF3DC", "#B8402A"), { M: C });
 }
@@ -121,7 +121,7 @@ function coupe(L: ListeO): void {
   for (const x of [-3.22, 0, 3.22]) bx(L, [x, 5.3, -0.3], [0.24, 11.2, 2.6], "#B8604A", "brique", undefined, null, undefined, "mur"); bx(L, [0, 10.75, -0.3], [6.9, 0.3, 2.8], "#7A3E3A", "beton", undefined, null, undefined, "toit"); for (const s of [-1, 1]) bx(L, [s * 1.85, 11.6, -0.3], [4.3, 0.22, 2.9], "#8A4A42", "beton", [0, 0, -s * 0.42], null, undefined, N); bx(L, [2.1, 12.3, -0.8], [0.6, 1.6, 0.6], "#A85A42", "brique", undefined, null, undefined, N); sol(L, 0, -2, 40, 30, "#8A9A6A", "herbe", -0.25); for (const s of [-1, 1]) maison(L, repere([s * 8.4, -0.2, -5], -s * 0.2), { l: 6, h: 8, p: 4, c: s > 0 ? "#D89A7A" : "#8AA8C8", toit: "#6A4A5A", volets: "#FFF3DC", lum: (k) => (k % 2 ? 0.7 : 0.4) });
 }
 // ------------------------------------------------------------------ L'île, l'observatoire
-export const PERCH: V3 = [1.62, 0.02, -0.75], BARQUE: V3 = [-3.35, 0.02, 2.2];
+export const PERCH: V3 = [1.74, 0.02, -1.2], BARQUE: V3 = [-3.35, 0.02, 2.2];
 export const TROUS: Array<[number, number]> = [[-1.9, -1.4], [-0.35, -2.3], [2.75, 0.9], [-2.9, 0.35], [2.6, -2.6], [0.9, -3.4]];
 function ile(L: ListeO): void {
   bx(L, [0, -0.36, -20], [160, 0.3, 110], "#2E9AB8", "lisse", undefined, null, undefined, "mer"); cy(L, [0, -0.2, -0.6], [12.6, 0.4, 9.6], "#F2D08A", "neige", undefined, null, undefined, "sol"); cy(L, [0, -0.24, -0.6], [13.6, 0.3, 10.6], "#D8B06A", "neige", undefined, null, undefined, N); bx(L, [COFFRE[0], COFFRE[1] / 2 - 0.05, COFFRE[2] - 0.1], [2.1, COFFRE[1] + 0.1, 1.5], "#F2D08A", "neige", undefined, null, undefined, "sol"); bx(L, [COFFRE[0], 0.05, COFFRE[2]], [2.9, 0.14, 2.2], "#EEC97E", "neige", [0, 0.2, 0], null, undefined, "sol");
@@ -133,7 +133,7 @@ function ile(L: ListeO): void {
 }
 /** Bloc oculaire du télescope, trois lunettes : une par savant. */
 export const OCUL: V3 = [0.1, 3.62, -2.0];
-export const OEIL: V3[] = [[-0.62, 2.28, -1.78], [0.12, 2.3, -2.42], [0.86, 2.28, -1.78]];
+export const OEIL: V3[] = [[-0.76, 2.28, -1.72], [0.12, 2.3, -2.62], [1.0, 2.28, -1.72]];
 /** Vers où regarde chaque savant (lacet) : les trois visages convergent, on les voit tous. */
 export const OEIL_RY = [0.85, 0, -0.85];
 function dome(L: ListeO): void {
@@ -145,9 +145,9 @@ function dome(L: ListeO): void {
   // fourche et socle derrière
   for (const s of [-1, 1]) bx(L, [O[0] + s * 1.25, 2.4, -4.1], [0.34, 4.8, 0.7], "#5A629A", "tole", [0.1, 0, 0], null, undefined, N); cy(L, [O[0], 0.4, -4.2], [3.2, 0.8, 2.2], "#5A629A", "tole", undefined, null, undefined, "socle");
   // consoles, écran, tasses de café, potelets de la file
-  const E = tr(null, [2.55, 0, -3.0], [0, -0.6, 0]); bx(L, [0, 0.75, 0], [1.9, 1.5, 0.7], "#4A5288", "tole", undefined, E, undefined, "console"); bx(L, [0, 2.35, -0.1], [1.75, 1.2, 0.12], "#1E2440", "tole", undefined, E, undefined, "console"); pq(L, [0, 2.35, -0.035], [1.62, 1.06], texPanneau({ lignes: ["TOUJOURS", "RIEN"], fond: "#0E2A3A", encre: "#7AF0C0", bord: "#2EA88A", ratio: 0.65, neuf: true }), { M: E, brut: 1.1 }); for (let i = 0; i < 10; i++) sp(L, [-0.75 + i * 0.165, 1.53, 0.2], [0.1, 0.07, 0.1], ["#FF5A4A", "#FFD93A", "#5AF08A"][i % 3], "lum", undefined, E, 1.3);
+  const E = tr(null, [2.95, 0, -3.3], [0, -0.55, 0]); bx(L, [0, 0.75, 0], [1.9, 1.5, 0.7], "#4A5288", "tole", undefined, E, undefined, "console"); bx(L, [0, 2.35, -0.1], [1.75, 1.2, 0.12], "#1E2440", "tole", undefined, E, undefined, "console"); pq(L, [0, 2.35, -0.035], [1.62, 1.06], texPanneau({ lignes: ["TOUJOURS", "RIEN"], fond: "#0E2A3A", encre: "#7AF0C0", bord: "#2EA88A", ratio: 0.65, neuf: true }), { M: E, brut: 1.1 }); for (let i = 0; i < 10; i++) sp(L, [-0.75 + i * 0.165, 1.53, 0.2], [0.1, 0.07, 0.1], ["#FF5A4A", "#FFD93A", "#5AF08A"][i % 3], "lum", undefined, E, 1.3);
   const F = tr(null, [-2.75, 0, -2.8], [0, 0.7, 0]); bx(L, [0, 0.6, 0], [1.7, 1.2, 0.7], "#4A5288", "tole", undefined, F, undefined, "console"); for (let i = 0; i < 11; i++) { const q = pt(F, [-0.66 + 0.3 * (i % 5), 1.2 + 0.23 * Math.floor(i / 5), 0.05]); tasse(L, q, ["#FFFFFF", "#F2C84A", "#E8653A"][i % 3]); }
-  for (const [x, z] of [[ALIEN[0] + 0.78, ALIEN[2] - 0.55], [ALIEN[0] + 0.78, ALIEN[2] + 1.2]]) { cy(L, [x, 0.55, z], [0.09, 1.1, 0.09], OR_, "metal", undefined, null, undefined, N); cy(L, [x, 0.04, z], [0.44, 0.08, 0.44], OR_, "metal", undefined, null, undefined, N); sp(L, [x, 1.14, z], [0.17, 0.17, 0.17], OR_, "metal"); } tube(L, [ALIEN[0] + 0.78, 0.98, ALIEN[2] - 0.55], [ALIEN[0] + 0.78, 0.98, ALIEN[2] + 1.2], 0.1, "#B8262E", "tissu"); pancarte(L, [ALIEN[0] + 0.62, 0, ALIEN[2] - 1.35], -0.15, [1.3, 0.62], texPanneau({ lignes: ["FILE", "D'ATTENTE"], fond: "#FFF3DC", encre: "#B8262E", ratio: 0.48, neuf: true }), 3.35);
+  for (const [x, z] of [[ALIEN[0] + 0.78, ALIEN[2] - 0.55], [ALIEN[0] + 0.78, ALIEN[2] + 1.2]]) { cy(L, [x, 0.55, z], [0.09, 1.1, 0.09], OR_, "metal", undefined, null, undefined, N); cy(L, [x, 0.04, z], [0.44, 0.08, 0.44], OR_, "metal", undefined, null, undefined, N); sp(L, [x, 1.14, z], [0.17, 0.17, 0.17], OR_, "metal"); } tube(L, [ALIEN[0] + 0.78, 0.98, ALIEN[2] - 0.55], [ALIEN[0] + 0.78, 0.98, ALIEN[2] + 1.2], 0.1, "#B8262E", "tissu"); pancarte(L, [ALIEN[0] + 0.62, 0, ALIEN[2] - 1.35], -0.15, [1.3, 0.62], texPanneau({ lignes: ["FILE", "D'ATTENTE"], fond: "#FFF3DC", encre: "#B8262E", ratio: 0.48, neuf: true }), 3.95);
 }
 const OR_ = "#E8B84A";
 /** Décors fixes, gardés en mémoire (un par nom). */

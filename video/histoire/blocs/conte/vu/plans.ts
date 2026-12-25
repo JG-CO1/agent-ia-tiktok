@@ -27,7 +27,7 @@ const HUB = (): EtatA => v([0, HB.y + 0.06, HB.z + 9.3], [0, HB.y, HB.z + 1.6], 
 export const PLANS_VU: PlanGen[] = [
   // 0. IL CLIGNE PAS
   P("cereales", "un œil énorme à dix centimètres de son nez : la cuillère se fige, le lait goutte ; la caméra plonge", 0, 0, (c) => { const k = pose(c, 0.55), h = S(c); return v(plus(m3([1.0, 3.85, 4.1], [3.7, 1.95, 3.7], k), secousse(c.T, 0.01)), m3([h[0] * 0.5 - 0.1, 1.5, 0.45], [h[0] * 0.5 - 0.12, 1.42, 0.46], k), mel(57, 47, k), 0.5, 0.45, { flou: 0.05, texte: c.T < e(c).c("gauche") ? 1 : 0 }); }),
-  P("gauche", "il se décale à gauche, l'œil aussi ; à droite, l'œil aussi", 0, 3, (c) => { const k = lisse(c.p); return v(m3([2.5, 2.2, 5.0], [2.0, 2.1, 4.95], k), [-0.02, 1.42, 0.4], 49, 0.5, 0.45, { flou: 0.08, texte: 1 - k01(c.t, 0.25, 0.45) }); }),
+  P("gauche", "il se décale à gauche, l'œil aussi ; à droite, l'œil aussi", 0, 3, (c) => { const k = lisse(c.p); return v(m3([2.5, 2.2, 5.0], [2.0, 2.1, 5.05], k), m3([-0.02, 1.42, 0.4], [-0.28, 1.42, 0.4], k), 50, 0.5, 0.45, { flou: 0.08, texte: 1 - k01(c.t, 0.25, 0.45) }); }),
   P("regarde", "« il me regarde » : tous les deux se tournent vers nous", 0, 7, (c) => { const k = pose(c, 0.9); return v(m3([0.9, 2.5, 6.0], [0.2, 2.0, 5.2], k), [-0.2, 1.42, 0.45], 47, 0.5, 0.45, { flou: 0.1 }); }),
   // 1. LA RÈGLE
   P("panneau", "le panneau de la règle n°32, une bulle avec un œil dedans, barrée", 1, 0, (c) => { const k = pose(c, 1.2); return v(m3([-4.6, 2.3, 8.4], [-5.2, 1.95, 7.7], k), m3([-5.2, 1.75, 0], [-5.3, 1.65, 0], k), 50, 0.5, 0.45, { flou: 0.1 }); }),
@@ -70,7 +70,7 @@ export const PLANS_VU: PlanGen[] = [
   // 12. TROIS PETITS POINTS
   P("points", "trois lampions montent et descendent ; la rue entière s'éclaire", 12, 0, (c) => { const k = 1 - (1 - c.p) ** 1.7; return v(m3([0, 2.4, 12.8], [0.3, 2.42, 12.9], k), m3([0, 3.1, 0], [0.03, 3.1, 0], k), 49, 0.5, 0.385, { flou: 0.03, ...SOIR, bloom: 0.26 }); }, { continu: true }),
   P("longtemps", "longtemps", 12, 3, (c) => { const k = lisse(c.p); return v(m3([0.95, 1.85, 7.4], [0.4, 2.5, 12.9], k), [mel(0.05, 0, k), mel(1.6, 3.1, k), 0.2], 49, 0.5, mel(0.44, 0.385, k), { flou: 0.12, ...SOIR, bloom: 0.24 }); }),
-  P("aussi", "au coin de la rue, le père rentre, téléphone à l'oreille : « Moi aussi. »", 12, 4, (c) => { const k = lisse(c.p); return v(m3([-3.3, 2.05, 7.5], [-3.0, 2.0, 6.9], k), [1.42, 1.5, -2.2], 47, 0.5, 0.45, { flou: 0.0, focus: 9.5, ...SOIR, bloom: 0.22 }); }),
+  P("aussi", "au coin de la rue, le père rentre, téléphone à l'oreille : « Moi aussi. »", 12, 4, (c) => { const k = lisse(c.p); return v(m3([-3.3, 2.05, 7.5], [-3.0, 2.0, 6.9], k), [1.3, 1.5, -2.2], 48, 0.5, 0.45, { flou: 0.0, focus: 9.5, ...SOIR, bloom: 0.22 }); }),
   // 13. ET CHEZ TOI ?
   P("abonne", "le bouton, tenu par deux petits yeux", 13, 0, (c) => { const k = pose(c, 1.2); return v(m3([0.6, 2.0, 10.4], [0.15, 1.95, 9.6], k), [0.05, 1.72, 1.6], 47, 0.5, 0.45, { flou: 0.12, ...SOIR }); }),
   P("demain", "le panneau pivote : règle n°33", 13, 6, (c) => { const k = pose(c, 1.0); return v(m3([PAN33[0] + 2.4, 2.3, 7.4], [PAN33[0] + 1.4, 2.0, 7.6], k), [PAN33[0] + 0.82, 1.78, 0], 48, 0.5, 0.45, { flou: 0.1, ...SOIR }); }),

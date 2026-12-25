@@ -79,7 +79,7 @@ export const E = (d: Donnees): ReturnType<typeof calcul> => { let e = memo.get(d
 /** échelles : Yanis, sa mère, le monsieur aux chaussettes, le pirate et sa mère, la dame aux courses, l'extraterrestre */
 export const EY = 0.82, EM = 1.0, EMO = 0.98, EPI = 0.9, EMP = 0.74, EC = 1.0, EAL = 0.9;
 /** LE GESTE, repère de celui qui montre (à multiplier par son échelle) : même place, même cible, même caméra, les quatre fois. */
-export const GESTE = { ry: 0.5, cible: [2.14, 1.8, 0.12] as V3, cam: [1.2, 2.3, 9.2] as V3, vers: [1.06, 2.2, 0] as V3, fov: 47 };
+export const GESTE = { ry: 0.5, cible: [2.14, 1.8, 0.12] as V3, cam: [1.2, 2.3, 9.2] as V3, vers: [1.08, 2.15, 0] as V3, fov: 52 };
 export type Lieu4 = { p: V3; e: number };
 /** Où se tient celui qui montre : la mère, la mère du pirate, la dame aux courses, Yanis. */
 export const G_MAMAN: Lieu4 = { p: [-1.05, 0, 0.1], e: EM }, G_PIRATE: Lieu4 = { p: [-1.05, 0, 0.6], e: EMP }, G_COURSES: Lieu4 = { p: [-1.1, 0, 0.6], e: EC }, G_YANIS: Lieu4 = { p: [-0.95, 0, 0.5], e: EY };
@@ -102,7 +102,7 @@ export const MERE_G: V3 = [G_YANIS.p[0] + EY * GESTE.cible[0] + 0.22, 0, 0.52];
 export const J_VOISIN = (d: Donnees): Trajet => trajet([[2.7, 1.5], [CAMPEUR[0], CAMPEUR[2]]], E(d).c("s2p2") - 0.35, 2.4, { ryFin: -0.35 });
 export const J_MAMIE = (d: Donnees): Trajet => trajet([[-2.5, 1.7], [G_PIRATE.p[0], G_PIRATE.p[2]]], E(d).c("s7p3") - 0.15, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s7p3") - 0.1 });
 export const J_COURSES = (d: Donnees): Trajet => trajet([[-3.5, 1.7], [G_COURSES.p[0], G_COURSES.p[2]]], E(d).c("s8p3") - 0.4, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s8p3") - 0.25 });
-export const J_MERE = (d: Donnees): Trajet => trajet([[-4.4, 1.2], [G_MAMAN.p[0], G_MAMAN.p[2]]], E(d).c("s5p2") - 1.2, 3.0, { ryFin: GESTE.ry, arrivee: E(d).c("s5p2") + 0.45 });
+export const J_MERE = (d: Donnees): Trajet => trajet([[-4.4, 1.9], [G_MAMAN.p[0], G_MAMAN.p[2]]], E(d).c("s5p2") - 1.2, 3.0, { ryFin: GESTE.ry, arrivee: E(d).c("s5p2") + 0.45 });
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] {

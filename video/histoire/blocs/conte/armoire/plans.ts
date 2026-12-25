@@ -31,13 +31,13 @@ export const PLANS_ARMOIRE: PlanGen[] = [
   P("s2p2", "un monsieur : il cherche ses chaussettes", 1, 5, (c) => v(m3([0.1, 1.95, 8.3], [-0.7, 1.8, 7.5], lisse(c.p)), [-0.52, 1.35, 0], 47, 0.5, 0.46, { flou: 0.2 })),
   P("s2p3", "« Depuis le CP. Courage, petit. »", 1, 13, (c) => v(m3([-0.95, 1.75, 7.3], [-0.6, 1.7, 6.6], lisse(c.p)), [-0.52, 1.35, -0.1], 47, 0.5, 0.46, { flou: 0.4 })),
   // 3. LES CRIS
-  P("s3p1", "« MAMAAAN ! » : le pull pend juste derrière sa tente", 2, 0, (c) => { const e = E(N(c)); return v(plusV(m3([0.9, 2.1, 7.4], [0.55, 2.1, 9.2], pose(c, 0.8)), secousse(c.T, 0.03 * fen(c.T, e.maman, e.maman + 0.05, e.maman + 0.4, e.maman + 0.6))), [0.55, 1.75, 0], 50, 0.5, 0.46, { flou: 0.04 }); }),
+  P("s3p1", "« MAMAAAN ! » : le pull pend juste derrière sa tente", 2, 0, (c) => { const e = E(N(c)); return v(plusV(m3([1.3, 2.1, 7.2], [1.3, 2.1, 8.0], pose(c, 0.8)), secousse(c.T, 0.03 * fen(c.T, e.maman, e.maman + 0.05, e.maman + 0.4, e.maman + 0.6))), [1.25, 1.75, 0], 49, 0.5, 0.46, { flou: 0.04 }); }),
   P("s3p2", "la mère essuie une assiette", 2, 8, (c) => v(m3([0.5, 1.9, 7.0], [0.05, 1.85, 6.2], lisse(c.p)), [-0.1, 1.5, 0.2], 45, 0.5, 0.47, { flou: 0.3 })),
   P("s3p3", "« OUI ! »", 2, 12, (c) => v(m3([0.7, 1.6, 7.0], [0.95, 1.6, 5.9], pose(c, 0.9)), [1.05, 1.35, 0.9], 48, 0.5, 0.46, { flou: 0.4 })),
   P("s3p4", "« Si je viens… » : le duel", 2, 15, (c) => v(m3([-0.9, 1.1, 7.4], [-0.3, 1.0, 6.2], lisse(c.p)), [-0.12, 1.45, 0.2], 46, 0.5, 0.49, { flou: 0.2, vig: 0.24, contraste: 1.12 })),
   P("s3p5", "le ciel du canyon s'assombrit", 2, 20, (c) => { const e = E(N(c)); return v(plusV(m3([0.1, 1.5, 7.2], [0.2, 1.3, 7.9], lisse(c.p)), secousse(c.T, 0.05 * fen(c.T, e.eclair, e.eclair + 0.04, e.eclair + 0.2, e.eclair + 0.5))), [0.15, 1.95, 0], 51, 0.5, 0.5, { flou: 0.04, vig: 0.24 }); }),
   // 4. LA VILLE
-  P("s4p1", "la rue vit… et se fige sur « ça »", 3, 0, (c) => { const k = lisse(c.p); return v(m3([1.5, 2.8, 11.6], [0.2, 2.4, 9.6], k), [0.0, 1.85, -0.4], 50, 0.5, 0.47, { flou: 0.04 }); }),
+  P("s4p1", "la rue vit… et se fige sur « ça »", 3, 0, (c) => { const k = lisse(c.p); return v(m3([1.5, 2.8, 11.6], [0.2, 2.4, 9.6], k), [-0.1, 1.9, -0.4], 52.5, 0.5, 0.47, { flou: 0.04 }); }),
   P("s4p2", "même les pigeons s'arrêtent, main dans l'aile", 3, 8, (c) => { const k = pose(c, 1.4), a = mel(0.62, -0.12, 0.55 * k + 0.45 * c.p), C: V3 = [-0.24, 1.0, FONT[2] + 1.43]; return v([C[0] + 0.12 + 4.4 * Math.sin(a), mel(2.1, 1.55, k), C[2] + mel(5.2, 4.2, k) * Math.cos(a)], [C[0] + 0.05, C[1] + 0.1, C[2]], 45, 0.5, 0.46, { flou: 0.3 }); }),
   // 5. ELLE ARRIVE
   P("s5p1", "les portes du ciel s'ouvrent", 4, 0, (c) => v(m3([0.5, 1.5, 7.3], [0.7, 1.3, 7.9], pose(c, 0.7)), [0.8, 1.9, 0], 51, 0.5, 0.5, { flou: 0.02 })),
@@ -54,7 +54,7 @@ export const PLANS_ARMOIRE: PlanGen[] = [
   // 7. LES SAVANTS
   P("s8p1", "trois savants, un œil chacun ; derrière eux, quelqu'un attend son tour", 7, 0, (c) => { const k = pose(c, 1.6); return v(m3([-1.4, 1.95, 7.9], [0.1, 1.9, 8.0], k), m3([0.1, 1.6, -1.0], [0.28, 1.6, -0.6], k), 48, 0.5, 0.46, { flou: 0.05, vig: 0.18 }); }),
   P("s8p2", "un télescope à deux milliards", 7, 5, (c) => v(m3([0.3, 2.2, 8.6], [-0.6, 1.4, 10.6], lisse(c.p)), m3([0.3, 2.4, -1], [0.4, 3.4, -1.2], lisse(c.p)), 54, 0.5, 0.48, { flou: 0.0, vig: 0.18 })),
-  P("s8p3", "une maman passe avec ses courses", 7, 10, (c) => v(m3([-1.3, 1.9, 9.0], [-0.5, 2.0, 9.0], lisse(c.p)), m3([-0.75, 1.5, 0.3], [-0.35, 1.55, 0.3], lisse(c.p)), 49, 0.5, 0.46, { flou: 0.06, vig: 0.18 })),
+  P("s8p3", "une maman passe avec ses courses", 7, 10, (c) => v(m3([-1.3, 1.9, 9.0], [-0.5, 2.0, 9.0], lisse(c.p)), m3([-0.55, 1.5, 0.3], [-0.35, 1.55, 0.3], lisse(c.p)), 49, 0.5, 0.46, { flou: 0.06, vig: 0.18 })),
   P("s8p4", "« Et là, c'est quoi ? » : « Bonjour. »", 7, 16, (c) => cadreGeste(c, G_COURSES)),
   P("s8p5", "« BONJOUR ?! »", 7, 22, (c) => v(plusV(m3([0.0, 1.7, 6.3], [0.15, 1.75, 7.0], pose(c, 0.4)), secousse(c.T, 0.03 * k01(c.t, 0.02, 0.05) * (1 - k01(c.t, 0.25, 0.5)))), [0.1, 1.5, 0.4], 50, 0.5, 0.46, { flou: 0.08, vig: 0.18 })),
   // 8. MAIS COMMENT VOUS FAITES ?!
@@ -66,11 +66,11 @@ export const PLANS_ARMOIRE: PlanGen[] = [
   P("s10p3", "elles sont sur sa tête", 9, 12, (c) => v(m3([-0.4, 1.95, 8.2], [0.05, 1.9, 7.4], pose(c, 1.1)), [0.1, 1.35, 0.5], 47, 0.5, 0.46, { flou: 0.2 })),
   // 10. SON MOMENT
   P("s11p1", "au ralenti, la cape prend le vent", 10, 0, (c) => v(m3([-0.5, 0.9, 6.6], [-0.95, 0.75, 5.7], lisse(c.p)), m3([-0.8, 1.2, 0.5], [-0.75, 1.35, 0.5], lisse(c.p)), 48, 0.5, 0.48, { flou: 0.2, vig: 0.2, contraste: 1.1 })),
-  P("s11p2", "tout le quartier est à sa fenêtre", 10, 4, (c) => v(m3([1.6, 3.2, 11.6], [0.2, 6.4, 12.6], lisse(c.p)), m3([0.1, 5.0, 0], [0, 6.6, 0], lisse(c.p)), 47, 0.5, 0.47, { flou: 0.0 })),
+  P("s11p2", "tout le quartier est à sa fenêtre", 10, 4, (c) => v(m3([1.7, 3.8, 11.0], [0.2, 6.1, 12.6], lisse(c.p)), m3([0.1, 5.62, 0], [0, 6.05, 0], lisse(c.p)), 47, 0.5, 0.47, { flou: 0.0 })),
   P("s11p3", "« Et là… c'est quoi ? »", 10, 7, (c) => cadreGeste(c, G_YANIS, { vig: 0.3, contraste: 1.12 })),
   // 11. « C'ÉTAIT POUR VOIR SI TU REGARDAIS »
   P("s12p1", "elle baisse ses lunettes, lui tapote la joue ; le projecteur s'éteint", 11, 0, (c) => v(m3([0.25, 2.1, 7.8], [0.0, 1.95, 6.9], lisse(c.p)), [0.0, 1.65, 0.45], 46, 0.5, 0.46, { flou: 0.25, vig: 0.2 })),
-  P("s12p2", "un bras entre, lui rend sa chaussette", 11, 6, (c) => v(m3([0.5, 1.7, 5.6], [0.0, 1.6, 6.3], lisse(c.p)), [0.0, 1.25, 0.6], 45, 0.5, 0.47, { flou: 0.4 })),
+  P("s12p2", "un bras entre, lui rend sa chaussette", 11, 6, (c) => v(m3([0.5, 1.75, 6.6], [0.1, 1.65, 7.1], lisse(c.p)), [0.18, 1.3, 0.6], 47, 0.5, 0.47, { flou: 0.4 })),
   // 12. ET TOI ?
   P("s13p1", "et toi ? derrière, la chaussette était sur l'oreille du chat", 12, 0, (c) => { const k = lisse(Math.min(1, c.p * 1.2)); return v(m3([-0.7, 1.85, 8.6], [0.25, 1.8, 7.9], k), m3([0.12, 1.45, 0.6], [0.2, 1.45, 0.6], k), 47, 0.5, 0.46, { flou: 0.1 }); }),
 ];

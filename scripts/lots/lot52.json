@@ -1,6 +1,7 @@
 {
  "lot": 52,
  "regle": 37,
+ "transcrit": true,
  "videos": {
   "arcade-souvenir": {
    "n": "130",

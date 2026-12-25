@@ -1,6 +1,7 @@
 {
  "lot": 50,
  "regle": 35,
+ "transcrit": true,
  "videos": {
   "fournil-souvenirs": {
    "n": "124",

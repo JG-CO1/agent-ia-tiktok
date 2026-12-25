@@ -39,15 +39,15 @@ export const EN = 0.8, EP = 0.5, EV = 1.06, EA = 1.0, /** Biscotte aujourd'hui, 
 /** Table d'examen : ronde et basse, les vieux chiens montent tout seuls. */
 export const TABLE = { c: [0.85, 0, -0.15] as V3, r: 1.5, h: 0.24 };
 /** Le sablier posé entre eux, sur le bord de la table. */
-export const SAB: V3 = [-0.14, TABLE.h, -0.34], SAB_H = 1.12, SAB_R = 0.33;
-export const NINO_C: V3 = [-1.12, 0, 0.12], RN = PI / 2 - 0.55;
-export const BIS_C: V3 = [1.12, TABLE.h, -0.02], RB = -PI / 2 + 0.62;
+export const SAB: V3 = [-0.1, TABLE.h, -0.62], SAB_H = 1.12, SAB_R = 0.33;
+export const NINO_C: V3 = [-0.98, 0, 0.12], RN = PI / 2 - 0.55;
+export const BIS_C: V3 = [0.84, TABLE.h, -0.02], RB = -PI / 2 + 0.62;
 /** Desserte aux gants, derrière Nino. */
 export const DESSERTE: V3 = [-2.55, 0, -0.62], DESS_H = 1.24;
 /** Le grand sablier « TORTUE » : contre le mur, ou devant pour la démonstration. */
-export const TORTUE_MUR: V3 = [-3.35, 0, -2.45], TORTUE_AV: V3 = [-0.98, 0, 0.05];
+export const TORTUE_MUR: V3 = [-3.35, 0, -2.45], TORTUE_AV: V3 = [-0.62, 0, 0.1];
 /** Salle d'attente. */
-export const CHATTE_P: V3 = [-2.95, 0, -0.75], BASSE: V3 = [-1.3, 0, -0.25], BASSE_H = 0.92, PERCHOIR: V3 = [1.62, 0, -0.95], PERCH_H = 1.5, CHAISE_N: V3 = [-0.42, 0, -2.2], PORTE_A = { x0: 1.95, l: 1.6 }, /** assise de la chaise de Nino */ ASSISE_N = 0.488;
+export const CHATTE_P: V3 = [-2.95, 0, 0.55], BASSE: V3 = [-1.3, 0, -0.25], BASSE_H = 0.92, PERCHOIR: V3 = [1.62, 0, -0.95], PERCH_H = 1.5, CHAISE_N: V3 = [-0.42, 0, -2.2], PORTE_A = { x0: 1.95, l: 1.6 }, /** assise de la chaise de Nino */ ASSISE_N = 0.488;
 /** Couloir : porte de Nino (charnière à gauche), fenêtre, coussin, fond du couloir. */
 export const ZC = -1.6, PORTE_N = { x0: -0.98, l: 1.6, h: 3.4 }, FEN_C = { x: 1.95, y: 2.08, l: 1.5, h: 1.75 }, COUSSIN: V3 = [-0.1, 0, -0.45], FOND: number = -9.6;
 /** Entrée : la porte de l'appartement au milieu du mur du fond. */
@@ -55,7 +55,7 @@ export const ZE = -2.7, PORTE_E = { x0: -0.9, l: 1.8, h: 3.5 }, VALISE_P: V3 = [
 /** Chambre d'il y a huit ans. */
 export const LIT_J: V3 = [-1.55, 0, -1.75], ARMOIRE: V3 = [1.95, 0, -2.75], FEN_J = { x: 0.0, y: 2.95, l: 1.7, h: 1.9 }, ZJ = -3.5, CHIOT: V3 = [-0.42, 0, 0.75], RC = PI / 2 - 0.3;
 /** Chambre d'aujourd'hui. */
-export const LIT_N: V3 = [-0.35, 0, -1.35], REVEIL: V3 = [-0.62, 1.0, 1.15], /** hauteur du lit bas, assise au bord */ LIT_H = 0.42, BORD_LIT: V3 = [-0.35, 0, -0.66];
+export const LIT_N: V3 = [-0.35, 0, -1.35], REVEIL: V3 = [0.5, 1.62, -2.56], /** hauteur du lit bas, assise au bord */ LIT_H = 0.42, BORD_LIT: V3 = [-0.7, 0, -0.66];
 /** Immeuble en coupe : 4 étages, 3 pièces. */
 export const IMM = { l: 3.1, h: 3.0, y0: 1.1, z: 0, p: 2.4 };
 export const pieceDe = (i: number): { x: number; y: number; et: number; col: number } => { const et = Math.floor(i / 3), col = i % 3; return { x: (col - 1) * IMM.l, y: IMM.y0 + et * IMM.h, et, col }; };
@@ -83,7 +83,7 @@ const calc = (d: Donnees) => {
     clac: t(d, 3, 11) + 0.06, wouf4: [c("s4p2") + 0.12, c("s4p2") + 0.62, t(d, 3, 7) + 0.42, t(d, 3, 9) + 0.12], sursaut: t(d, 3, 14) - 0.12,
     allume: ORDRE.map((_, i) => mel(debutAll, finAll, i / (ORDRE.length - 1))),
     // 8. le cauchemar
-    armoire: c("s8p1") + 0.02, penche: c("s8p2"), wouf8: t(d, 7, 7) + 0.06, eclate: Math.min(t(d, 7, 7) + 0.42, t(d, 7, 9)), caresse: t(d, 7, 15) - 0.1,
+    armoire: c("s8p1") + 0.02, penche: c("s8p2"), wouf8: t(d, 7, 7) + 0.06, eclate: Math.min(t(d, 7, 7) + 0.42, t(d, 7, 9)), caresse: t(d, 7, 16) - 0.1,
     // 9. de rien
     hausse: t(d, 8, 12) - 0.08, genou: f(d, 8, 13) + 0.12,
     // 10. mille questions
