@@ -2,13 +2,13 @@
 import * as THREE from "three";
 import type { ListeO } from "../atelier/Scene";
 import { alea, pt, tr, type M4 } from "../fleurs/poses";
-import { bx, chaise, cy, liste, nuance, poussiere, pq, tube } from "./outils";
+import { bx, chaise, cy, liste, poussiere, pq, tube } from "./outils";
 import { poitrine, teteDe, unDe, ELEVES, PAIRES } from "./acteurs";
 import type { ActeurM } from "../atelier/persos";
-import { MINI, AGES, D0, D1, E, H, PI, TB, XC, ageDe, borne, clarte, fen, k01, lisse, mel, place, pousse, refait, t, type Donnees, type V3 } from "./histoire";
+import { MINI, AGES, D1, E, H, PI, TB, XC, ageDe, borne, clarte, fen, k01, lisse, mel, place, pousse, refait, t, type Donnees, type V3 } from "./histoire";
 import { arc, bout, brins, corde, envol, image, lien, linge, lueur } from "./fils";
 import { GENS, MAISONS, H_MUR, MURET, PAN, chaises } from "./lieux";
-import { B, S, Y, assiette, chariot, creme, ecran, feutre, plateau, sac, verre } from "./objets";
+import { B, S, assiette, chariot, creme, ecran, feutre, plateau, sac, verre } from "./objets";
 import { texBouton, texCorbeille, texNote, texRegle, texRegle34 } from "./toile";
 
 export type Cam = { pos: V3; look: V3; fov: number };
@@ -73,6 +73,11 @@ function ciel(L: ListeO, d: Donnees, T: number): void {
   else if (A) { const w = T - e.eteint - 0.32; brins(L, corde(A, [0.8, 0, 0.6], 0.8, w + 0.25, T, 9), { n: 4, r: 0.06, ep: 0.034, eff: true, lum: () => 0.12, tours: 1.2, base: 0.8 }); if (w < 0.9) for (let i = 0; i < 9; i++) { const u = 0.35 + 0.075 * i, y = 1.4 - 0.25 * w - 1.1 * w * w - 0.2 * alea(i); if (y > 0.05) S(L, [mel(A[0], 1.0, u), y, 0.45 + 0.05 * Math.sin(i)], [0.06, 0.06, 0.06], "#8A8698", "mat"); } }
 }
 
+/** Un bras de Zoé qui entre par le bord du cadre : poing au bout de `dir`, manche rayée longue de `n` rayures (elle sort toujours de l'image). */
+function brasRaye(L: ListeO, main: V3, dir: V3, n: number, roulis = 0): void {
+  const F = vise(main, dir, roulis); B(L, [0, 0, 0], [0.2, 0.17, 0.22], "#F6CDA8", "peau", F); for (let i = 0; i < 4; i++) B(L, [0.07 - 0.047 * i, -0.02, 0.12], [0.042, 0.13, 0.09], "#FAD6B4", "peau", F); B(L, [0, 0.075, 0.1], [0.07, 0.06, 0.13], "#FAD6B4", "peau", F);
+  for (let i = 0; i < n; i++) B(L, [0, 0, -0.17 - 0.1 * i], [0.27 - 0.004 * (i % 2), 0.25 - 0.004 * (i % 2), 0.1], i % 2 ? "#FFFFFF" : "#2FA866", "laine", F);
+}
 /** Miniature 1 : la tresse claque entre les deux visages. Miniature 2 : le plateau orange, deux crèmes caramel, la main de Zoé. */
 function mini(d: Donnees, T: number, cam: Cam): ListeO {
   const L = liste(), A = poitrine(d, "ines", T), Q = poitrine(d, "zoe", T); if (!A) return L;
@@ -85,7 +90,7 @@ function mini(d: Donnees, T: number, cam: Cam): ListeO {
   }
   const h = TB.h; chaise(L, tr(null, [-0.3, 0, -1.44], [0, 0.12, 0], [0.92, 1, 0.92]), AGES[13].h, "#FF9A4A"); plateau(L, tr(null, [-0.1, h, 0.05], [0, PI / 2, 0]), 0.52, 0.94); creme(L, tr(null, [-0.32, h + 0.035, 0.06], [0, 0.4, 0], 0.92), 0, false); creme(L, tr(null, [0.1, h + 0.035, 0.05], [0, 2.4, 0], 0.92), 0, false);
   // la main de Zoé entre par le bord droit : poing, poignet blanc, manche rayée
-  { const F = vise([0.385, h + 0.17, 0.1], [-1, -0.2, -0.05]); B(L, [0, 0, 0], [0.2, 0.17, 0.22], "#F6CDA8", "peau", F); for (let i = 0; i < 4; i++) B(L, [0.07 - 0.047 * i, -0.02, 0.12], [0.042, 0.13, 0.09], "#FAD6B4", "peau", F); B(L, [0, 0.075, 0.1], [0.07, 0.06, 0.13], "#FAD6B4", "peau", F); for (let i = 0; i < 9; i++) B(L, [0, 0, -0.17 - 0.1 * i], [0.27 - 0.004 * (i % 2), 0.25 - 0.004 * (i % 2), 0.1], i % 2 ? "#FFFFFF" : "#2FA866", "laine", F); }
+  brasRaye(L, [0.385, h + 0.17, 0.1], [-1, -0.2, -0.05], 9);
   bout(L, A, T, 0.4, 0.8, 1, [0.5, 0, 0.7]); return L;
 }
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
@@ -161,6 +166,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (pl === "plateau") {
     const x = mel(1.35, 0, 1 - (1 - borne((T - e.entre) / 0.72)) ** 2.4), h = mel(0.3, 0, k01(T, e.pose - 0.4, e.pose)); couvert(L, T, { plateau: [0.33 + x * 0.9, TB.h + h, -0.34], tremble: 1.6 * Math.sin((T - e.pose) * 26) * fen(T, e.entre, e.entre + 0.2, e.pose + 0.15, e.pose + 0.6), feutre: FEU }); if (A) bout(L, A, T, 0.45, 0.6, 1, [0.9, 0, 0.45]);
+    // ses deux mains tiennent le plateau par le bord, le posent, le lâchent et se retirent par la droite
+    const la = lisse(borne((T - e.pose - 0.16) / 0.42)); if (la < 0.98) for (const s of [-1, 1]) { const m: V3 = [0.33 + x * 0.9 + 0.33 + 1.15 * la, TB.h + h + 0.08 + 0.16 * Math.sin(PI * Math.min(1, la * 1.4)), -0.34 + 0.26 * s]; brasRaye(L, m, [-1, -0.3, 0.12 * s], 15); }
     return L;
   }
   const dep = pl === "effet", G = pousse(dep ? T - e.p : pl === "zoe" || pl === "recommence" || pl === "debut" || pl === "question" ? 99 : -9), R = refait(d, T), W = T - e.p;
@@ -176,4 +183,3 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const ce = k01(T, e.cent, e.plein); if (ce > 0.01) for (let i = 0; i < 22; i++) { const a: V3 = [-6.4 + 12.8 * ((i * 0.381) % 1), 3.2 + 1.3 * alea(i), -7.0 + 4.6 * alea(i + 40)], b: V3 = [-6.4 + 12.8 * ((i * 0.381 + 0.45) % 1), 3.2 + 1.3 * alea(i + 9), -7.0 + 4.6 * alea(i + 70)], P = arc(a, b, 0.7 + 0.5 * alea(i + 5), 12), m = Math.round(12 * lisse(borne(ce * 1.8 - 0.8 * alea(i + 3)))); for (let j = 0; j < m; j++) tube(L, P[j], P[j + 1], 0.045, ["#FFC33E", "#FF7F9C", "#54D6C4", "#FFE9A8", "#A98BFF"][i % 5], "lum", 1.1); }
   return L;
 }
-void D0; void PAN; void Y; void nuance; void teteDe;

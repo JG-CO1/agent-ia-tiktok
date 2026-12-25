@@ -64,7 +64,7 @@ export const PLANS_NUMERO: PlanGen[] = [
   P("midi", "à midi, seule à la table ; elle pose le feutre devant elle", 8, 0, (c) => { const k = pose(c, 1.2); return v(m3([1.1, 2.2, 6.9], [0.5, 2.1, 6.2], k), [-0.45, 1.3, -0.2], 46, 0.5, 0.46, { flou: 0.15, ...amb(c) }); }),
   P("fond", "la cantine vit tout autour ; elle est au fond, minuscule", 8, 6, (c) => SALLE(c, 1 - (1 - c.p) ** 2)),
   // 9. UN PLATEAU
-  P("plateau", "un plateau orange entre par le bord : deux mains, un pull rayé, DEUX crèmes caramel", 9, 0, (c) => { const k = lisse(c.p); return v(plus(m3([0.3, 2.85, 3.4], [0.36, 2.7, 3.2], k), secousse(c.T, 0.012 * fen(c.T, e(c).pose, e(c).pose + 0.02, e(c).pose + 0.05, e(c).pose + 0.2))), [0.42, 0.95, -0.25], 41, 0.5, 0.45, { flou: 0.15, ...amb(c) }); }),
+  P("plateau", "un plateau orange entre par le bord : deux mains, un pull rayé, DEUX crèmes caramel", 9, 0, (c) => { const k = lisse(c.p); return v(plus(m3([0.28, 3.35, 2.75], [0.34, 3.15, 2.55], k), secousse(c.T, 0.012 * fen(c.T, e(c).pose, e(c).pose + 0.02, e(c).pose + 0.05, e(c).pose + 0.2))), [0.42, 0.95, -0.25], 41, 0.5, 0.5, { flou: 0.15, ...amb(c) }); }),
   P("enface", "Zoé s'assied en face", 9, 6, (c) => { const k = pose(c, 0.9); return v(m3([-1.7, 2.25, 8.0], [-1.1, 2.1, 7.6], k), [0.03, 1.4, -0.2], 49, 0.5, 0.45, { flou: 0.12, ...amb(c) }); }),
   // 10. DEUX DESSERTS
   P("saispas", "« Je sais pas qui t'es. »", 10, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 1.95, 5.0], [-0.6, 1.9, 4.5], k), [1.0, 1.45, -0.2], 42, 0.5, 0.45, { flou: 0.3, ...amb(c) }); }),
@@ -74,7 +74,7 @@ export const PLANS_NUMERO: PlanGen[] = [
   P("tete", "« Sa tête m'avait oubliée. »", 11, 0, (c) => { const k = lisse(c.p); return v(m3([0.6, 1.9, 4.9], [0.25, 1.85, 4.3], k), [-1.08, 1.4, -0.2], 43, 0.5, 0.45, { flou: 0.35, ...amb(c) }); }),
   P("effet", "L'EFFET : le même geste ; les trois âges se superposent ; un fil s'allume entre les deux cuillères", 11, 4, (c) => TAB(c, lisse(c.p))),
   // 12. ON A TOUT RECOMMENCÉ
-  P("zoe", "« Moi, c'est Zoé. Et toi ? » : dix fils, cent fils, la cantine s'éclaire", 12, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.0, 7.0], [-0.2, 2.5, 8.6], k), m3([0, 1.45, -0.2], [0, 1.85, -0.4], k), 47, 0.5, 0.46, { flou: 0.08, ...amb(c) }); }),
+  P("zoe", "« Moi, c'est Zoé. Et toi ? » : dix fils, cent fils, la cantine s'éclaire", 12, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.05, 7.8], [-0.2, 2.5, 8.9], k), m3([0, 1.45, -0.2], [0, 1.85, -0.4], k), 47, 0.5, 0.46, { flou: 0.08, ...amb(c) }); }),
   P("recommence", "la poignée de main secrète repart toute seule… elles éclatent de rire", 12, 6, (c) => { const k = pose(c, 1.0); return v(m3([0.9, 1.9, 8.6], [0.3, 1.95, 7.9], k), [0, 1.5, 1.35], 47, 0.5, 0.46, { flou: 0.15, ...amb(c) }); }),
   P("debut", "depuis le début : toute la cantine reliée", 12, 10, (c) => SALLE(c, 1 - (1 - c.p) ** 2)),
   // 13. ET TOI ?
@@ -82,4 +82,3 @@ export const PLANS_NUMERO: PlanGen[] = [
   P("demain", "le panneau pivote : règle n°34", 13, 6, (c) => { const k = pose(c, 1.0); return v(m3([PAN[0] - 1.8, 2.3, 8.2], [PAN[0] - 0.9, 2.05, 8.2], k), [0.22, 1.75, 0], 48, 0.5, 0.45, { flou: 0.1 }); }),
   P("question", "deux filles, deux desserts, un seul feutre au milieu : et toi ?", 13, 9, (c) => { const k = lisse(c.p); return v(m3([0.5, 2.5, 8.4], [0.05, 2.15, 7.6], k), [0, 1.36, -0.2], 49.5, 0.5, 0.45, { flou: 0.1, ...amb(c) }); }),
 ];
-void t; void k01;

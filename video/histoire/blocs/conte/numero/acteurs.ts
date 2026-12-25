@@ -24,13 +24,13 @@ const tel = (o: V3 = [-0.02, 0.02, 0.1], r: V3 = [-0.75, 0, 0]): O["plus"] => (L
 // ------------------------------------------------------------------ À LA table (six ans, neuf ans, treize ans, et maintenant)
 /** Regarder la table sans cacher son visage : l'œil descend, la tête à peine. */
 const leve = (r: [number, number, number]): [number, number, number] => [0.78 * r[0], Math.min(0.2, 0.42 * r[1]), r[2]];
-/** Une main posée au bord de LA table : côté (−1 Inès, +1 Zoé), av = vers nous ou vers le fond. */
-const BORD = (c: 1 | -1, av: 1 | -1): V3 => [c * 0.5, TB.h + 0.1, av > 0 ? 0.2 : -0.62];
+/** Mains au repos, à table : côté (−1 Inès, +1 Zoé) ; celle du fond est posée sur LA table, celle de devant sur la cuisse (jamais près du visage). */
+const BORD = (c: 1 | -1, av: 1 | -1, age: Age): V3 => { const { x, h, ei: e } = AGES[age]; return av > 0 ? [c * (x - 0.27 * e), h + 0.47 * e, -0.35 + 0.44 * e] : [c * 0.5, TB.h + 0.1, -0.62]; };
 /** Zoé à table ; `u` = secondes depuis le début du geste (négatif : pas encore ; très grand : fini). */
 function zoeTable(T: number, age: Age, u: number, face: Face, o: O & { reg?: V3; kr?: number; torse?: number; hausse?: number; g?: V3; d?: V3; kd?: number; kg?: number } = {}): ActeurM {
   const q = place(1, age), { ez: e, h } = AGES[age], G = pousse(u), { reg, kr, torse, hausse = 0, g, d, kd = 1, kg = 1, ...r } = o, R = leve(regarde(q.p, q.ry, e, reg ?? [-AGES[age].x, 1.7 * (e / EZ) + 0.2, 0.1], kr ?? 0.8));
   let pose: Pose = { ...assisSur(T, h, e, 1), tete: R }; pose = { ...pose, torse: (pose.torse ?? 0) + G.pen + (torse ?? 0) };
-  pose = saisir(q.p, q.ry, e, pose, { g: BORD(1, 1), d: BORD(1, -1) });
+  pose = saisir(q.p, q.ry, e, pose, { g: BORD(1, 1, age), d: BORD(1, -1, age) });
   if (hausse) pose = { ...pose, bg: mixM(pose.bg, [-0.5, 0.75, -1.5], hausse), bd: mixM(pose.bd, [-0.5, 0.75, -1.5], hausse), tete: [R[0], R[1], 0.2 * hausse] }; if (g) pose = saisir(q.p, q.ry, e, pose, { g }, kg); if (d) pose = saisir(q.p, q.ry, e, pose, { d }, kd);
   if (G.k > 0) pose = saisir(q.p, q.ry, e, pose, { d: G.h }, G.k);
   return zoe(q.p, q.ry, pose, face, { ...r, posture: "assis", etat: { touche: ["chaise", "table", "dossier"], saisit: ["table"], ...(r.etat ?? {}) } }, e);
@@ -38,7 +38,7 @@ function zoeTable(T: number, age: Age, u: number, face: Face, o: O & { reg?: V3;
 function inesTable(T: number, age: Age, face: Face, o: O & { reg?: V3; kr?: number; torse?: number; g?: V3; d?: V3; kg?: number; kd?: number } = {}): ActeurM {
   const q = place(-1, age), { ei: e, h } = AGES[age], { reg, kr, torse, g, d, kg = 1, kd = 1, ...r } = o, R = leve(regarde(q.p, q.ry, e, reg ?? [AGES[age].x, 1.7 * (e / EI) + 0.2, 0.1], kr ?? 0.8));
   let pose: Pose = { ...assisSur(T, h, e, 0), tete: R }; pose = { ...pose, torse: (pose.torse ?? 0) + (torse ?? 0) };
-  pose = saisir(q.p, q.ry, e, pose, { g: BORD(-1, -1), d: BORD(-1, 1) }); if (g) pose = saisir(q.p, q.ry, e, pose, { g }, kg); if (d) pose = saisir(q.p, q.ry, e, pose, { d }, kd);
+  pose = saisir(q.p, q.ry, e, pose, { g: BORD(-1, -1, age), d: BORD(-1, 1, age) }); if (g) pose = saisir(q.p, q.ry, e, pose, { g }, kg); if (d) pose = saisir(q.p, q.ry, e, pose, { d }, kd);
   return ines(q.p, q.ry, pose, face, { ...r, posture: "assis", etat: { touche: ["chaise", "table", "dossier"], saisit: ["table"], ...(r.etat ?? {}) } }, e);
 }
 /** Les trois âges, pour l'effet : les mêmes gestes, le même instant (fantômes dessinés en transparence par Decor.tsx). */
@@ -187,10 +187,9 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       return [inesTable(T, 13, F("bas", "triste", "triste"), { reg: [-0.4, 1.0, 0.4], kr: mel(0.75, 0.9, k), torse: 0.1 + 0.08 * k, d: [-0.58, 1.09 + 0.12 * (1 - k01(T, e.poseFeutre - 0.2, e.poseFeutre)), 0.24], kd: k }), ...eleves(T, 0, 0.84), dame(d, T)];
     }
     // ---- 9. UN PLATEAU
-    case "plateau": {
-      const p: V3 = [1.92, 0, -0.42], ry = -PI / 2 + 0.12, x = mel(1.35, 0, 1 - (1 - borne((T - e.entre) / 0.72)) ** 2.4), h = mel(0.3, 0, k01(T, e.pose - 0.4, e.pose)), P: V3 = [0.33 + x * 0.9, TB.h + h, -0.3], q: V3 = [mel(3.2, p[0], 1 - (1 - borne((T - e.entre + 0.25) / 0.8)) ** 2), 0, p[2]], la = k01(T, e.pose + 0.22, e.pose + 0.52);
-      const base = deb(q, ry, EZ, T, 1, { torse: 0.1 * k01(T, e.pose - 0.4, e.pose) * (1 - 0.6 * la), tete: [0, 0.3, 0] }), pose = saisir(q, ry, EZ, base, { d: [P[0] + 0.4, P[1] + 0.1, P[2] - 0.3], g: [P[0] + 0.4, P[1] + 0.1, P[2] + 0.3] }, 1 - la), lv = k01(T, e.pose - 0.1, e.pose + 0.25);
-      return [inesTable(T, 13, F(lv > 0.4 ? "grand" : "bas", lv > 0.4 ? "haut" : "triste", lv > 0.4 ? "o" : "triste"), { reg: [mel(-0.3, 0.3, lv), 1.1, -0.2], kr: 0.85, torse: 0.12 }), zoe(q, ry, pose, F("normal", "haut", "doux"), { etat: { touche: ["chaise", "table", "dossier"], saisit: ["table"], glisse: true } }), ...eleves(T, 0, 0.84, [1, 2, 3, 4, 5]), dame(d, T)];
+    case "plateau": { // Zoé n'est pas encore là : on ne voit que ses mains et ses manches (effets.ts), par le bord droit
+      const lv = k01(T, e.pose - 0.1, e.pose + 0.25);
+      return [inesTable(T, 13, F(lv > 0.4 ? "grand" : "bas", lv > 0.4 ? "haut" : "triste", lv > 0.4 ? "o" : "triste"), { reg: [mel(-0.3, 0.3, lv), 1.1, -0.2], kr: 0.85, torse: 0.12 }), ...eleves(T, 0, 0.84, [1, 2, 3, 4, 5]), dame(d, T)];
     }
     // ---- 10. DEUX DESSERTS
     case "enface": case "saispas": case "deuxd": case "pourquoi": case "tete": {

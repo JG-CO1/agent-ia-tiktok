@@ -13,7 +13,8 @@ import { fantomes } from "./acteurs";
 import { DEF } from "./def";
 import { AGES, E, H, TB, k01, pousse, type Age, type V3 } from "./histoire";
 import { creme, plateau } from "./objets";
-import { table, tr } from "./outils";
+import { tr } from "../fleurs/poses";
+import { table } from "./outils";
 
 const GEO = { b: new THREE.BoxGeometry(1, 1, 1), c: new THREE.CylinderGeometry(0.5, 0.5, 1, 20), s: new THREE.SphereGeometry(0.5, 18, 12), p: new THREE.PlaneGeometry(1, 1) };
 /** Présence des fantômes 0..1 : une montée, une descente, douces. */

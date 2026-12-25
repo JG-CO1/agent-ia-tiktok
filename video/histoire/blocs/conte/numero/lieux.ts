@@ -5,7 +5,7 @@
 import { memoLieu, type ListeO } from "../atelier/Scene";
 import { alea, PI, tr, type M4, type V3 } from "../fleurs/poses";
 import { arbre, banc, bx, cadre, chaise, commode, cy, etagere, lampadaire, liste, lit, maison, mur, nuance, pancarte, pileLivres, plante, pq, repere, sol, suspension, table, tapis, touffes, tube } from "./outils";
-import { AGES, BANC, TB, XB, XC, Z_CH, place } from "./histoire";
+import { AGES, BANC, TB, XB, XC, place } from "./histoire";
 import { S, assiette, verre } from "./objets";
 import { NB_IMAGES, texAffiche, texHorloge, texMenu, texSouvenir } from "./toile";
 
@@ -24,7 +24,7 @@ function peinture(L: ListeO, x0: number, g: number): void {
   const P = ["#F0705A", "#F7C531", "#4FB8C8", "#8EC86A", "#A98BFF"], q = (x: number, z: number, l: number, p: number, c: string, h = 0.012) => bx(L, [x0 + x, h / 2, z], [l, h, p], c, "beton", N, null, N, false), carre = (x: number, z: number, c: string) => { q(x, z, 1.0, 1.0, "#FFFDF4", 0.01); q(x, z, 0.86, 0.86, c, 0.018); };
   [[0], [0], [-0.52, 0.52], [0], [-0.52, 0.52], [0]].forEach((r, i) => r.forEach((x, k) => carre(x - 0.9 + 0.3 * g, 6.35 - 1.03 * i, P[(i + k + g) % 5])));
   for (const [x, z, r, c] of [[2.0, 3.1, 1.5, 2], [2.35, 5.2, 1.0, 0], [-3.0, 4.6, 1.3, 1], [-2.7, 2.6, 0.8, 3]] as Array<[number, number, number, number]>) { cy(L, [x0 + x, 0.006, z], [r, 0.012, r], "#FFFDF4", "beton", N, null, N, false); cy(L, [x0 + x, 0.01, z], [r * 0.86, 0.02, r * 0.86], P[(c + g) % 5], "beton", N, null, N, false); cy(L, [x0 + x, 0.013, z], [r * 0.42, 0.026, r * 0.42], "#FFFDF4", "beton", N, null, N, false); }
-  q(0, -1.55, 8.9, 0.09, "#FFFDF4"); q(0, 7.2, 8.9, 0.09, "#FFFDF4");
+  for (let i = 0; i < 6; i++) for (const z of [-1.55, 7.2]) q(-3.7 + 1.48 * i, z, 1.3, 0.09, "#FFFDF4");
 }
 function cour(): ListeO {
   const L = liste();

@@ -52,7 +52,7 @@ export function plongeon(d: Donnees, s: Seg): Plongeon | null {
     case "FAC-1": return { s, plouf: k.accident, n: 9 };
     case "FAC-2": return { s, plouf: k.tombe + 0.02, n: 10 };
     case "FAC-3": case "FAC-4": return { s, plouf: k.fontaine - 0.02, n: 11 };
-    case "QUE-4": case "QUE-5": return { s, plouf: k.retombe, n: 12 };
+    case "QUE-4": case "QUE-5": return { s, plouf: k.retombe - 0.1, n: 12 };
     case "FEN-4": case "FEN-5": return { s, plouf: k.fontaine6 - 0.05, n: 13, avant: true };
     default: return null;
   }

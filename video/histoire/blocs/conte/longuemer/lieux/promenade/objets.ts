@@ -21,7 +21,8 @@ export function chien(L: ListeO, p: V3, ry: number, T: number, o: { c: string; c
     if (o.oreilles === "pointe") B([s * 0.19, 0.42, 0.0], [0.15, 0.26, 0.08], o.c2, [0, 0, -s * 0.16], H); else B([s * 0.32, 0.08, 0.04], [0.09, 0.44, 0.26], o.c2, [0, 0, s * 0.12], H);
     if (o.dort && d < 0.5) bx(L, [s * 0.14, 0.17, 0.375], [0.13, 0.03, 0.02], "#2A2226", "mat", undefined, H, undefined, false); else { sp(L, [s * 0.14, 0.18, 0.37], [0.1, 0.12, 0.05], "#1E1A1C", "lisse", undefined, H); sp(L, [s * 0.14 + 0.025, 0.21, 0.395], [0.035, 0.035, 0.02], "#FFFFFF", "lum", undefined, H, 1); }
   }
-  bx(L, [0, -0.1, -0.1], [0.5, 0.09, 0.4], "#C2452F", "cuir", undefined, H, undefined, false);
+  if (d > 0.02) B([0, 0.44 + 0.2 * d, 0.34], [0.42, 0.3 + 0.24 * d, 0.36], o.c); // le cou se déplie avec la tête
+  bx(L, [0, 0.3 + 0.36 * d, 0.4 - 0.06 * d], [0.5, 0.09, 0.44], "#C2452F", "cuir", undefined, M, undefined, false);
 }
 /** Le chat qui triche, couché en pain, vers +z du repère. `oeil` 0..1 : un œil s'ouvre (l'autre reste fermé). */
 export function chat(L: ListeO, p: V3, ry: number, T: number, oeil: number): void {

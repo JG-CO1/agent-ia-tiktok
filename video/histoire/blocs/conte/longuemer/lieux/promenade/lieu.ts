@@ -2,15 +2,15 @@
  * Lieu « promenade » : l'ouverture (la vague arrêtée), le chapitre 1 (la ville qui regarde la mer, la table du soir) et la fête du chapitre 5.
  * Table des plans : `coupe.ts` ; décors fixes : `decor.ts` ; qui joue : `jeu.ts` ; objets : `objets.ts` ; textures : `toile.ts` ; caméras : `plans.ts` ; bruitages : `sons.ts`. PUR.
  */
-import { devant, poussiere, vapeur } from "../../../atelier/decors";
+import { poussiere, vapeur } from "../../../atelier/decors";
 import { bx, cy, liste, pq, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import type { Donnees } from "../../../atelier/temps";
-import { PI, alea, borne, fen, k01, mel, pt, type V3 } from "../../../fleurs/poses";
-import { HEURE, KIOSQUE, LAMPE, PROM, ROCHER_MERE, TETES_REVERBERES, Y_PROM, eau, halo, lame, mer, ou as corps, passants, paume, suspendues, surface, troisCoups, type Lame, type LieuLM, type Mer } from "../../commun";
+import { PI, alea, borne, fen, mel, pt, type V3 } from "../../../fleurs/poses";
+import { HEURE, KIOSQUE, LAMPE, PROM, ROCHER_MERE, Y_PROM, eau, halo, lame, mer, ou as corps, passants, paume, suspendues, surface, troisCoups, type Lame, type LieuLM, type Mer } from "../../commun";
 import { H, K, deb, ouDe, type Ou, type Seg } from "./coupe";
-import { BANC_SOIR, BOUGIES, CLASSE, ESTRADE, LAMPIONS, MAISON, TABLE, fixe } from "./decor";
-import { VOISINE, fouleLoin, glace, jeu, kCraie, marcheurs, platA, qui } from "./jeu";
+import { BANC_SOIR, BOUGIES, CLASSE, MAISON, TABLE, fixe } from "./decor";
+import { VOISINE, fouleLoin, jeu, kCraie, marcheurs, platA, qui } from "./jeu";
 import { ballon, casquette, chat, chien, lampions, mouette, plat, voilier } from "./objets";
 import { CENTRE_8, texLueur, texMaths, texOmbreChat, texOmbres } from "./toile";
 
@@ -48,10 +48,10 @@ function eclairage(d: Donnees, T: number): Eclairage {
 /** Les trois chiens et le chat, au bord du sable. */
 export const CHIENS: V3[] = [[-11.6, 0.6, 12.0], [-13.3, 0.6, 12.05], [-15.0, 0.6, 11.95]], CHAT: V3 = [-16.6, 0.6, 12.0];
 function betes(L: ListeO, d: Donnees, T: number): void {
-  const k = K(d), a = deb(d, "VIL-5"), oeil = fen(T, a + 0.12, a + 0.3, a + 0.78, a + 0.88), tete = fen(T, a + 0.5, a + 0.72, a + 1.15, a + 1.4);
+  const a = deb(d, "VIL-5"), oeil = fen(T, a + 0.12, a + 0.3, a + 0.78, a + 0.88), tete = fen(T, a + 0.5, a + 0.72, a + 1.15, a + 1.4);
   const R = [{ c: "#C89A62", c2: "#A87842", e: 1.05 }, { c: "#E8E2D6", c2: "#3A3436", e: 1.15 }, { c: "#7A5A42", c2: "#5A4030", e: 0.95 }];
   R.forEach((q, i) => chien(L, [CHIENS[i][0], 0.05 * CHIENS[i][2], CHIENS[i][2]], PI + 0.04 * (i - 1), T, { ...q, g: i * 2, oreilles: i === 1 ? "pointe" : "tombe", dort: true, dresse: i === 2 ? tete : 0, tourne: 1.2 }));
-  chat(L, [CHAT[0], 0.05 * CHAT[2], CHAT[2]], 0.25, T, oeil); void k;
+  chat(L, [CHAT[0], 0.05 * CHAT[2], CHAT[2]], 0.25, T, oeil);
 }
 const VENT_MOUETTES: Array<[number, number, number, number]> = [[-14, 11, 6, 0], [6, 13, 2, 2.1], [22, 10, 9, 4.2], [-30, 14, -4, 1.2], [38, 12, 4, 3.3]];
 const mouettes = (L: ListeO, T: number, n = 5, dy = 0): void => VENT_MOUETTES.slice(0, n).forEach(([x, y, z, g]) => mouette(L, [x + 7 * Math.sin(T * 0.35 + g), y + dy + 0.8 * Math.sin(T * 0.8 + g), z + 5 * Math.cos(T * 0.35 + g)], T * 0.35 + g + PI / 2, T, 0.9, g));
@@ -87,7 +87,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     pq(L, [MAISON.x + 0.9, Y + 1.32, MAISON.z0 + MAISON.p + 0.03], [2.5, 2.5], texOmbreChat(T * 5), { alpha: true, opac: 0.85 });
     mouettes(L, T, 2, 3); return L;
   }
-  if (p === "GLA") { const q = glace(d, T); void q; mouettes(L, T, 3, -1); for (let i = 0; i < 3; i++) { const u = (T * 0.5 + i / 3) % 1; sp(L, [KIOSQUE[0] - 0.6 + i * 0.5, Y + 1.15 + 0.5 * u, KIOSQUE[2] - 1.25], [0.16 + 0.2 * u, 0.12, 0.16 + 0.2 * u], "#F4F8FA", "sans"); } return L; }
+  if (p === "GLA") { mouettes(L, T, 3, -1); for (let i = 0; i < 3; i++) { const u = (T * 0.5 + i / 3) % 1; sp(L, [KIOSQUE[0] - 0.6 + i * 0.5, Y + 1.15 + 0.5 * u, KIOSQUE[2] - 1.25], [0.16 + 0.2 * u, 0.12, 0.16 + 0.2 * u], "#F4F8FA", "sans"); } return L; }
   if (p === "ECO") {
     const l = CLASSE.l, h = l * (640 / 1500), [x, y, z] = CLASSE.calcul; pq(L, [x, y, z], [l, h], texMaths(kCraie(d, T)), { alpha: true, brut: 1 });
     if (s === "ECO-3") { const u = (T - deb(d, "ECO-3")) / Math.max(0.3, k.vagues + 0.35 - deb(d, "ECO-3")), cx = x + (CENTRE_8[0] - 0.5) * l, cy8 = y + (0.5 - CENTRE_8[1]) * h; const zz = z - 2.6, f = (cam.pos[2] - zz) / (cam.pos[2] - z), px = cam.pos[0] + (cx - cam.pos[0]) * f, py = cam.pos[1] + (cy8 + 0.3 - cam.pos[1]) * f; mouette(L, [px + mel(-4.2, 4.2, u), py + 0.25 * Math.sin(u * 5) - 0.1, zz + 0.5 * Math.sin(u * 3)], PI / 2, T, 0.62); }
@@ -119,4 +119,3 @@ export const LIEU: LieuLM = {
   eaux: (d, T, ou) => { const s = H.seg(d, T), M = merA(d, T, s), E = [eau("mer", surface(M))]; if ((ou as Ou).startsWith("fige")) E.push(eau("lame", lame({ ...VAGUE, T: M.tm }), { ech: 0.5, opac: 0.92, ordre: 14 })); return E; },
   champs: (ou) => ({ sable: ou !== "ecole" && ou !== "table" }),
 };
-void devant; void ESTRADE; void LAMPIONS; void TETES_REVERBERES; void k01;

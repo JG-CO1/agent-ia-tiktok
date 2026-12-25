@@ -74,7 +74,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   const L = liste(), s = H.seg(d, T) as Seg, k = K(d), a0 = deb(d, s), v = ou as Ou, p = s.slice(0, 3);
   VOL.slice(0, s === "ECH-1" || v === "neuf" || v === "dos" ? 4 : 2).forEach(([x, y, z, g]) => mouette(L, [X0 + x + 6 * Math.sin(T * 0.35 + g), Y + y - 2 + 0.7 * Math.sin(T * 0.8 + g), z + 5 * Math.cos(T * 0.35 + g)], T * 0.35 + g + PI / 2, T, 0.9, g));
   if (v === "dos") {
-    OEILS.forEach((_, n) => { if (s === "FEN-2" || n < 2) percee(L, n, T, ouvre(d, n)); }); ARRIERE.forEach((_, i) => sourire(L, i, i === 0 ? (s === "FEN-1" ? k01(T, a0 + 0.6, a0 + 1.5) : 1) : s === "FEN-2" ? k01(T, ouvre(d, 2 * i + 1) + 0.2, ouvre(d, 2 * i + 1) + 0.7) : 0));
+    OEILS.forEach((_, n) => { if (s === "FEN-2" || n < 2) percee(L, n, T, ouvre(d, n)); }); ARRIERE.forEach((_, i) => sourire(L, i, i === 0 ? (s === "FEN-1" ? k01(T, a0 + 0.35, a0 + 1.05) : 1) : s === "FEN-2" ? k01(T, ouvre(d, 2 * i + 1) + 0.2, ouvre(d, 2 * i + 1) + 0.7) : 0));
     poussiere(L, T, { c: [X0, Y + 4, 41], s: [20, 6, 4] }, 30, "#FFE8C0"); return L;
   }
   bassin(L, d, T, s);

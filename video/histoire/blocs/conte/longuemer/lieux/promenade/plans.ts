@@ -6,7 +6,7 @@ import type { EtatA } from "../../../atelier/Scene";
 import type { Cam } from "../../../../maths";
 import { PI, k01, lisse, mel, type V3 } from "../../../fleurs/poses";
 import { KIOSQUE, PANNEAU, PROM, ROCHER_MERE, Y_PROM, ou as corps } from "../../commun";
-import { COUPE, H, K, deb, type Seg } from "./coupe";
+import { COUPE, deb, type Seg } from "./coupe";
 import { BANCS, BANC_SOIR, CLASSE, ESTRADE, MAISON, TABLE } from "./decor";
 import { CLIENT, DUO, GLACIER, RETRO, V_RUE, ZT, glace, jeu, qui } from "./jeu";
 import { CHAT, CHIENS } from "./lieu";
@@ -88,4 +88,4 @@ export const PLANS: PlanLong[] = [
   pl("FET-5", "Et moi, au milieu", (_c, k) => vue(m([3.6, 4.6, 13.6], [1.4, 4.3, 15.6], k), G0, 40, 0.5, 0.54, MOYEN)),
   pl("FET-6", "Je serrais ma vieille lampe de poche : on s'arrête sur lui", (_c, k) => vue(m([-1.4, 5.0, 17.8], [-0.6, 4.9, 19.2], k), [G0[0], Y + 1.25, G0[2]], 38, 0.5, 0.5, { ouverture: 0.0005, flou: 0.0055 })),
 ];
-void H; void K;
+

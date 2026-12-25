@@ -1,4 +1,4 @@
-/** Lieu « place » : 27 plans. Personnages entiers par défaut ; la fontaine garde la même taille et la même place à l'écran à chaque plongeon ; caméra toujours en mouvement. */
+/** Lieu « place » : 26 plans. Personnages entiers par défaut ; la fontaine garde la même taille et la même place à l'écran à chaque plongeon ; caméra toujours en mouvement. */
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { EtatA } from "../../../atelier/Scene";
 import type { Donnees } from "../../../atelier/temps";
@@ -64,20 +64,20 @@ export const PLANS: PlanLong[] = [
   }),
   pl("PER-4", "Et à tout le monde : chacun se penche et demande ; elle répond la même chose sans lever les yeux", (_c, k) => vue(m([X_PERLE - 1.8, Y + 1.8, 7.4], [X_PERLE - 0.4, Y + 2.0, 8.2], k), [X_PERLE, Y + 1.45, 16.2], 40, 0.5, 0.51, MOYEN)),
   pl("PER-5", "« La mer oublie ceux qui lui… » : elle parle, le petit la regarde", (_c, k) => vue(m([X_PERLE + 1.5, Y + 1.7, 9.6], [X_PERLE + 0.9, Y + 1.6, 10.4], k), DUO, 36, 0.52, 0.52, MOYEN)),
-  pl("PER-6", "« …tournent le dos » : les aiguilles s'arrêtent sur le dernier mot", (_c, k) => vue(m([X_PERLE - 1.9, Y + 1.75, 12.0], [X_PERLE - 1.6, Y + 1.7, 12.4], k), [X_PERLE - 0.2, Y + 1.32, 15.3], 40, 0.52, 0.5, PRES)),
+  pl("PER-6", "« …tournent le dos » : les aiguilles s'arrêtent sur le dernier mot", (_c, k) => vue(m([X_PERLE - 2.1, Y + 1.8, 11.3], [X_PERLE - 1.8, Y + 1.75, 11.8], k), [X_PERLE - 0.42, Y + 1.12, 15.35], 40, 0.52, 0.52, PRES)),
   // ================================================================= Chapitre 4 : les questions
   pl("QUE-1", "Derrière nous, personne n'en parle : une rangée de gens qui regardent ailleurs, et lui au milieu", (_c, k) => vue(m([X0 - 2.2, Y + 1.8, 6.6], [X0 + 0.8, Y + 1.75, 7.2], k), [X0 + 0.2, Y + 1.3, 15.1], 40, 0.5, 0.52, MOYEN)),
-  pl("QUE-2", "J'ai demandé au marchand de glaces : côte à côte, face à la mer", (_c, k) => vue(m([CHARIOT[0] + 4.6, Y + 2.0, 9.0], [CHARIOT[0] + 3.6, Y + 1.9, 9.6], k), [CHARIOT[0] + 1.35, Y + 1.45, 16.6], 38, 0.5, 0.53, MOYEN)),
-  pl("QUE-3", "Il a fait tomber trois boules d'un coup : au ralenti, splash", (_c, k) => vue(m([CHARIOT[0] + 1.0, Y + 1.2, 9.2], [CHARIOT[0] + 1.6, Y + 1.0, 9.8], k), [CHARIOT[0] + 1.7, Y + 1.25, 16.6], 38, 0.5, 0.52, MOYEN)),
+  pl("QUE-2", "J'ai demandé au marchand de glaces : côte à côte, face à la mer", (_c, k) => vue(m([CHARIOT[0] + 6.0, Y + 2.3, 8.2], [CHARIOT[0] + 4.8, Y + 2.1, 8.9], k), [CHARIOT[0] + 1.2, Y + 1.45, 16.6], 38, 0.5, 0.53, MOYEN)),
+  pl("QUE-3", "Il a fait tomber trois boules d'un coup : au ralenti, splash", (_c, k) => vue(m([CHARIOT[0] + 0.9, Y + 1.2, 9.6], [CHARIOT[0] + 1.6, Y + 1.0, 10.3], k), [CHARIOT[0] + 1.85, Y + 1.25, 16.5], 38, 0.5, 0.52, MOYEN)),
   pl("QUE-4", "J'ai demandé au facteur : le même grand cadre, on le voit venir", (_c, k) => plongeonCam(-0.36, -0.28, k)),
   pl("QUE-5", "Dans la fontaine : les jambes en l'air, il salue ; la margelle passe à 12", (_c, k) => vue(m([X0 + 2.0, Y + 1.9, 8.4], [X0 + 1.2, Y + 1.8, 9.2], k), [X0 + 0.35, Y + 1.15, 18.0], 40, 0.5, 0.54, MOYEN)),
   // ================================================================= Chapitre 4 : madame Perle
   pl("DEU-1", "Deuxième idée, madame Perle : le banc à l'heure bleue, les réverbères, l'écharpe", (_c, k) => vue(m([X_PERLE - 5.4, Y + 2.4, 5.6], [X_PERLE - 3.6, Y + 2.1, 6.8], k), [X_PERLE - 0.9, Y + 1.25, 15.4], 40, 0.52, 0.53, MOYEN)),
   pl("DEU-2", "Elle a pas répondu tout de suite : les aiguilles ralentissent, elle regarde le large", (_c, k) => vue(m([X_PERLE + 1.7, Y + 1.7, 9.8], [X_PERLE + 1.1, Y + 1.65, 10.4], k), DUO, 36, 0.52, 0.52, MOYEN)),
-  pl("DEU-3", "Mais ses mains tremblaient : une maille saute et file", (_c, k) => vue(m([X_PERLE - 1.2, Y + 1.7, 11.9], [X_PERLE - 0.9, Y + 1.62, 12.5], k), [X_PERLE - 0.22, Y + 1.2, 15.0], 40, 0.52, 0.52, PRES)),
+  pl("DEU-3", "Mais ses mains tremblaient : une maille saute et file", (_c, k) => vue(m([X_PERLE + 1.3, Y + 1.75, 11.3], [X_PERLE + 0.8, Y + 1.7, 11.9], k), [X_PERLE - 0.6, Y + 1.12, 15.2], 40, 0.5, 0.52, PRES)),
   pl("DEU-4", "« Il y a des choses, derrière nous… » : elle parle au large, lui l'écoute", (_c, k) => vue(m([X_PERLE - 3.4, Y + 1.7, 9.4], [X_PERLE - 2.7, Y + 1.65, 10.0], k), DUO, 38, 0.5, 0.52, MOYEN)),
   pl("DEU-5", "« …qui attendent » : dans ses lunettes, un reflet jaune", (_c, k) => vue(m([X_PERLE + 2.6, Y + 1.9, 9.0], [X_PERLE + 1.9, Y + 1.8, 9.8], k), [X_PERLE - 0.4, Y + 1.25, 15.3], 38, 0.52, 0.52, MOYEN)),
-  pl("DEU-6", "« …depuis très longtemps » : tout près, le reflet bat deux fois", (c, k) => { const s = tete(c, "perle"); return vue(m([X_PERLE - 0.7, Y + 1.95, 12.7], [X_PERLE - 0.45, Y + 1.95, 13.05], k), [s[0], s[1] - 0.06, s[2]], 34, 0.52, 0.45, PRES); }),
+  pl("DEU-6", "« …depuis très longtemps » : tout près, le reflet bat encore, puis s'éteint", (c, k) => { const s = tete(c, "perle"); return vue(m([X_PERLE - 0.7, Y + 1.95, 12.7], [X_PERLE - 0.45, Y + 1.95, 13.05], k), [s[0], s[1] - 0.06, s[2]], 34, 0.52, 0.45, PRES); }),
   // ================================================================= Chapitre 6 : elle se retourne la première
   pl("VIL-1", "Alors madame Perle s'est… : ses aiguilles s'arrêtent, elle lève les yeux", (_c, k) => vue(m([X_PERLE - 2.2, Y + 1.8, 8.4], [X_PERLE - 1.4, Y + 1.7, 9.3], k), [X_PERLE - 0.1, Y + 1.25, 15.4], 38, 0.5, 0.52, MOYEN)),
   pl("VIL-2", "…levée, et s'est retournée : la première de toute la ville ; l'écharpe tourne avec elle comme une vague", (_c, k) => vue(m([X_PERLE + 7.2, Y + 1.9, 18.3], [X_PERLE + 5.4, Y + 1.8, 17.8], k), [X_PERLE - 0.5, Y + 1.25, 14.9], 38, 0.5, 0.52, MOYEN)),

@@ -1,8 +1,8 @@
 /** Lieu « promenade » : qui est là, où, et ce qu'il fait, à chaque instant. PUR. Un objet tenu est dessiné dans `plus`, à partir des vraies mains. */
 import { bx, sp } from "../../../atelier/dessin";
-import { bavarde, dit, t, type Donnees } from "../../../atelier/temps";
+import { bavarde, dit, type Donnees } from "../../../atelier/temps";
 import { ASSISE } from "../../../atelier/decors";
-import { G, PI, alea, borne, debout, fen, k01, lisse, mel, mixM, mixP, pt, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
+import { G, PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, plante, regarde, respire, saisir } from "../../../physique/mouvement";
 import { epaule, joue, retro } from "../../../plage/poses";
 import { ECH, F, FACE, FACE_MER, KIOSQUE, PANNEAU, PROM, ROCHER_MERE, Y_PROM, aReculons, habitant, lampePoche, paume, perso, recule, retroviseur, type ActeurM, type Face, type Nom, type Passant, type Recul } from "../../commun";
@@ -39,7 +39,7 @@ const PLACES: Place[] = [], LOIN: Passant[] = [];
 for (const [r, z, pas] of [[0, 23.65, 1.95], [1, 25.7, 2.05], [2, 27.6, 2.15]] as const) for (let k = -26; k <= 26; k++) {
   const x = (k + (r % 2 ? 0.5 : 0)) * pas, i = r * 60 + k + 30, X = x + 0.14 * (alea(i) - 0.5), Z = z + 0.22 * (alea(i * 3) - 0.5);
   if (!libre(X, Z) || Math.abs(X) > 46) continue;
-  if (Math.abs(X) < (r === 0 ? 11 : 9.6)) PLACES.push({ p: [X, Y, Z], i, enfant: alea(i * 7) > 0.8 }); else LOIN.push({ p: [X, Y, Z], ry: FACE_MER, i, ech: 0.88 + 0.16 * alea(i * 2) });
+  if (Math.abs(X) < (r === 0 ? 11 : 9.6)) PLACES.push({ p: [X, Y, Z], i, enfant: alea(i * 7) > 0.8 || i === 86 }); else LOIN.push({ p: [X, Y, Z], ry: FACE_MER, i, ech: 0.88 + 0.16 * alea(i * 2) });
 }
 export const NB_FOULE = PLACES.length + LOIN.length;
 const CRIE = [F("grand", "inquiet", "o", [0, -0.15]), F("grand", "haut", "o", [0, -0.2]), F("grand", "inquiet", "rire", [0, -0.1])];
@@ -266,5 +266,4 @@ function maman(T: number): ActeurM {
   const p: V3 = [ROCHER_MERE[0], ROCHER_MERE[1], ROCHER_MERE[2] - 0.2], q = respire(assisSur(T, 0.55, ECH.mere, 0, { bg: [-0.8, -0.16, -0.9], bd: [-0.8, -0.16, -0.9] }), T, 0); q.tete = [0.05 * Math.sin(T * 0.5), 0.0, 0]; q.torse = 0.08;
   return perso("mere", p, FACE_MER, q, F("normal", "triste", "ferme", [0, -0.1]), { assise: true, posture: "assis" } as Partial<ActeurM>);
 }
-void epaule; void mixP; void t;
 export type { Seg };
