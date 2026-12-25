@@ -4,7 +4,7 @@
  */
 import type { Donnees } from "../../temps";
 import { dit } from "../../temps";
-import { PI, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type M4, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
+import { PI, borne, debout, k01, lisse, mel, mixM, pt, tr, type M4, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, mixP, plante, respire, saisir, suit, squelette, trajet, type P2 } from "../../../physique/mouvement";
 import { retro, surRocher } from "../../../plage/poses";
 import { D_COUPS, ECH, F, FACE, FACE_MER, ROCHER_MERE, lampePoche, paume, perso, recule, troisCoups, type ActeurM, type Face } from "../../commun";
@@ -25,14 +25,16 @@ export const POINT = (ou: Ou): V3 => (ou === "s1" ? surEau(ou, -0.3, 0.02) : ou 
 // ------------------------------------------------------------------ Les poses de base
 type Gs = { bg?: Mb; bd?: Mb; tete?: [number, number, number?]; torse?: number; roulis?: number };
 const MER = FACE_MER;
+/** La tête ne se fige jamais : un léger flottement par-dessus la pose demandée. */
+const vit = (h: [number, number, number?], T: number, g: number): [number, number, number] => [h[0] + 0.03 * Math.sin(T * 1.3 + g), h[1] + 0.02 * Math.sin(T * 1.7 + 2 * g), (h[2] ?? 0) + 0.015 * Math.sin(T * 0.9 + g)];
 /** Accroupi, pieds bien à plat, avant-bras sur les genoux. `k` : 0 debout → 1 accroupi (à étaler sur 0,3 s au moins). */
 function accroupi(p: V3, ech: number, T: number, g: number, k: number, o: Gs = {}): Pose {
-  const s = Math.sin(T * 1.6 + g) * 0.014, bas: Pose = { ...debout(T, g), y: -0.5, torse: 0.4 + s, tete: [0.04 * Math.sin(T * 0.7 + g), 0.22, 0], bg: [-0.95 + s, 0.06, -0.8], bd: [-0.95 - s, 0.06, -0.8], ...o };
+  const s = Math.sin(T * 1.6 + g) * 0.022, bas: Pose = { ...debout(T, g), y: -0.5, torse: 0.4 + s, tete: [0.04 * Math.sin(T * 0.7 + g), 0.22, 0], bg: [-0.95 + s, 0.06, -0.8], bd: [-0.95 - s, 0.06, -0.8], ...o }; bas.tete = vit(bas.tete as [number, number, number?], T, g); bas.torse = (bas.torse ?? 0) + (o.torse === undefined ? 0 : s * 0.8);
   return plante(p, MER, ech, mixP({ ...debout(T, g), ...(k < 1 ? { tete: o.tete ?? [0, 0.2, 0] } : {}) }, bas, lisse(k)), mel(0.23, 0.27, k));
 }
-const pose = (p: V3, ech: number, T: number, g: number, o: Gs = {}): Pose => plante(p, MER, ech, respire({ ...debout(T, g), y: -0.012 - 0.01 * Math.sin(T * 1.1 + g), roulis: 0.02 * Math.sin(T * 0.9 + g), ...o }, T, g), 0.23);
+const pose = (p: V3, ech: number, T: number, g: number, o: Gs = {}): Pose => plante(p, MER, ech, respire({ ...debout(T, g), y: -0.012 - 0.01 * Math.sin(T * 1.1 + g), roulis: 0.02 * Math.sin(T * 0.9 + g), ...o, ...(o.tete ? { tete: vit(o.tete, T, g) } : {}) }, T, g), 0.23);
 /** Assis dans le sable, genoux relevés. */
-const assis = (T: number, ech: number, g: number, o: Gs = {}): Pose => { const p = assisSur(T, 0.03, ech, g); return { ...p, torse: 0.16 + 0.012 * Math.sin(T * 1.5 + g), tete: [0, 0.12, 0], bg: [-1.05, 0.0, -0.5], bd: [-1.05, 0.0, -0.5], ...o }; };
+const assis = (T: number, ech: number, g: number, o: Gs = {}): Pose => { const p = assisSur(T, 0.03, ech, g); return { ...p, torse: 0.16 + 0.012 * Math.sin(T * 1.5 + g), tete: [0, 0.12, 0], bg: [-1.05, 0.0, -0.5], bd: [-1.05, 0.0, -0.5], ...o, ...(o.tete ? { tete: vit(o.tete, T, g) } : {}) }; };
 
 type Tenue = { casse?: boolean; k?: number; main?: (L: Parameters<typeof auPoignet>[0], sq: Sq, T: number) => void };
 const garcon = (p: V3, q: Pose, f: Face, o: Partial<ActeurM> & Tenue & { rx?: number } = {}): ActeurM => { const { casse, k, main, ...r } = o; return perso("garcon", p, MER, q, f, { ...r, plus: (L, sq, T) => { auPoignet(L, sq as Sq, !!casse, k ?? 0.05); main?.(L, sq as Sq, T); } }); };
@@ -68,6 +70,8 @@ export function houleA(d: Donnees, T: number): number {
   if (s === "RET-10" || s === "RET-11" || s === "RET-12") return b + 0.05 * k01(T, k.la, k.grogne);
   if (s === "CPT-9") return b * (1 - k01(T, k.arrete, k.respirer + 0.35)); if (s === "CPT-10" || s === "CPT-11") return 0; return b;
 }
+/** Où il pose le doigt : la main vise ce point, le bout du doigt arrive à la surface. */
+export const BOUT = (): V3 => { const g = pG("s1"); return [g[0] - 0.62, Y_EAU, g[2] - 0.9]; };
 /** Son doigt touche l'eau. */
 export const touche = (d: Donnees): number => deb(d, "FLA-6") + 0.34;
 export const troubleA = (d: Donnees, T: number): number => { const s = H.seg(d, T); return s === "FLA-6" || s === "FLA-7" ? k01(T, touche(d), touche(d) + 0.12) * Math.exp(-Math.max(0, T - touche(d) - 0.12) * 3.4) : 0; };
@@ -90,9 +94,9 @@ export const casse = (d: Donnees): number => K(d).casser + 0.12;
 export const CHEMIN: P2[] = (() => { const g = pG("lou"); return [[-7.8, -8.2], [-5.6, -5.2], [-6.4, -2.4], [-3.9, 0.1], [-1.6, 0.9], [1.7, 0.5], [2.1, 2.2], [0.9, 3.5], [g[0] - 0.92, g[2] - 0.98]]; })();
 /** La vague, fine comme un doigt : elle traverse toute la plage, se dresse, touche le miroir, et s'en retourne. */
 export function vagueA(d: Donnees, T: number): Doigt | null {
-  const s = H.seg(d, T), k = K(d), c = casse(d); if (s !== "RET-11" && s !== "RET-12" && s !== "RET-13" && s !== "RET-14") return null;
+  const s = H.seg(d, T), c = casse(d); if (s !== "RET-11" && s !== "RET-12" && s !== "RET-13" && s !== "RET-14") return null;
   const a0 = deb(d, "RET-11") - 0.35, arr = c - 0.62, a = T < arr ? mel(0.04, 1, borne((T - a0) / (arr - a0)) ** 1.08) : T < c + 1.0 ? 1 : 1 - 0.97 * lisse((T - c - 1.0) / 2.6), h = k01(T, arr - 0.02, c) * (1 - k01(T, c + 0.03, c + 0.55));
-  void k; return { sol: CHEMIN, cible: pMiroir(d, c), a, h, T, k: 1 };
+  return { sol: CHEMIN, cible: pMiroir(d, c), a, h, T, k: 1 };
 }
 /** Jusqu'où le sable a été mouillé. */
 export function mouille(d: Donnees, T: number): number { const v = vagueA(d, T); return !v ? 0 : T > casse(d) - 0.62 ? 1 : v.a; }
@@ -128,7 +132,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       const v = k01(T, a0 + 0.1, a0 + 0.5); return [garcon(G, accroupi(G, EG, T, 0, 1, { torse: mel(0.5, 0.2, v), tete: [0.24 * Math.sin((T - a0) * 2.4), mel(0.2, -0.16, v), 0], bg: [-0.95, 0.06, -0.8], bd: mixM([-0.95, 0.06, -0.8], [-2.2, -0.25, -2.0], v) }), FACE.etonne)];
     }
     case "FLA-6": { // le bout du doigt sur l'eau
-      const P = POINT(ou), but: V3 = [P[0] + 0.1, Y_EAU + 0.03, G[2] - 1.02], q0 = accroupi(G, EG, T, 0, 1, { torse: 0.72, tete: [-0.12, 0.02, 0] }), v = k01(T, a0 - 0.1, touche(d)) * (1 - 0.5 * k01(T, touche(d) + 0.12, touche(d) + 0.5));
+      const but = BOUT(), q0 = accroupi(G, EG, T, 0, 1, { torse: 0.88, tete: [-0.12, -0.12, 0] }), v = k01(T, a0 - 0.1, touche(d)) * (1 - 0.5 * k01(T, touche(d) + 0.12, touche(d) + 0.5));
       return [garcon(G, saisir(G, MER, EG, q0, { g: [but[0], but[1] + 0.32 * (1 - v), but[2]] }, 1), F("grand", "haut", "o", bas(-0.1, 0.4)), { main: (L, sq) => doigts(L, main(sq, "g"), 1, PEAU_G) })];
     }
     case "FLA-7": { // « derrière » : la tête commence à tourner… et s'arrête net
@@ -146,7 +150,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       return [garcon(G, assis(T, EG, 0, { tete: [-0.42 * k01(T, a0 + 0.15, a0 + 0.6), 0.08, 0] }), F("joie", "haut", "doux", bas(-0.5, 0.05)), { posture: "assis" }), lou(m.p, m.pose, F("joie", "haut", "sourire", bas(0, 0)), { ry: m.ry, etat: { recule: true } })];
     }
     case "RET-2": { // « ma meilleure amie » : le goûter passe d'une épaule à l'autre, sans quitter l'eau des yeux
-      const v = k01(T, a0 + 0.1, a0 + 0.5), pr = k01(T, a0 + 0.42, a0 + 0.62), m = k01(T, a0 + 0.62, a0 + 1.05), milieu: V3 = [mel(-0.35, 0.05, v) + G[0] - 0.85, YF + mel(0.95, 1.12, v), G[2] - 0.5], apres: V3 = [G[0] - 0.12, YF + 1.12, G[2] - 0.62], b: V3 = [mel(milieu[0], apres[0], m), mel(milieu[1], apres[1], m), mel(milieu[2], apres[2], m)];
+      const v = k01(T, a0 + 0.1, a0 + 0.5), pr = k01(T, a0 + 0.42, a0 + 0.62), m = k01(T, a0 + 0.62, a0 + 1.05), milieu: V3 = [mel(-0.35, 0.05, v) + G[0] - 0.85, YF + mel(0.95, 1.12, v), G[2] - 0.5], apres: V3 = [G[0] - 0.2, YF + 0.62, G[2] - 0.82], b: V3 = [mel(milieu[0], apres[0], m), mel(milieu[1], apres[1], m), mel(milieu[2], apres[2], m)];
       const gG = saisir(G, MER, EG, assis(T, EG, 0, { tete: [-0.16, 0.1, 0] }), { g: [b[0] + 0.24 - 0.1 * m, b[1], b[2] - 0.04] }, v), gL = saisir(B, MER, EL, assis(T, EL, 2, { tete: [0.16, 0.08, 0.05] }), { d: [milieu[0] - 0.26, milieu[1], milieu[2] + 0.02] }, 1 - 0.8 * m); void pr;
       return [garcon(G, gG, F("joie", "doux", "sourire", bas(-0.4, 0.2)), { posture: "assis" }), lou(B, gL, F("joie", "haut", "sourire", bas(0.3, 0.1)), { posture: "assis", main: (L, sq) => { if (m < 0.03) gouter(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 1.4, 0])); } })].map((a, i) => (i === 0 && m >= 0.03 ? garcon(G, gG, F("joie", "doux", "sourire", bas(-0.4, 0.2)), { posture: "assis", main: (L, sq) => gouter(L, tr(main(sq, "g"), [0, 0, 0], [-0.5, -1.4, 0]), true) }) : a));
     }
@@ -178,7 +182,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
     }
     case "RET-13": { // juste le miroir : il est sec, la coque est vide ; il passe le doigt dessus
       const v = k01(T, a0 - 0.1, a0 + 0.35), q = poseMiroir(d, k.dune, G, { bg: mixM(HAUT_G, [-1.05, -0.12, -1.35], v), tete: [0.16, mel(0.06, 0.26, v), 0], torse: 0.06 }), c = pt(mMiroir(squelette(G, MER, q, EG) as Sq), [0.02 * Math.sin(T * 5), 0.03, 0.24]);
-      return [garcon(G, saisir(G, MER, EG, q, { d: [c[0] + 0.12, c[1] - 0.02, c[2] + 0.02] }, k01(T, a0 + 0.1, a0 + 0.6)), F("grand", "triste", "ferme", bas(0.1, 0.35)), { casse: true, main: (L, sq) => doigts(L, main(sq, "d"), 1, PEAU_G) }), lou(B, pose(B, EL, T, 2, { torse: 0.1, tete: [0.4, 0.14, 0], bg: [-1.35, -0.3, -2.05], bd: [-1.35, -0.3, -2.05] }), F("grand", "inquiet", "ferme", bas(0.4, 0.2)))];
+      return [garcon(G, saisir(G, MER, EG, q, { d: [c[0] + 0.12, c[1] - 0.02, c[2] + 0.02] }, k01(T, a0 + 0.05, a0 + 0.8)), F("grand", "triste", "ferme", bas(0.1, 0.35)), { casse: true, main: (L, sq) => doigts(L, main(sq, "d"), 1, PEAU_G) }), lou(B, pose(B, EL, T, 2, { torse: 0.1, tete: [0.4, 0.14, 0], bg: [-1.35, -0.3, -2.05], bd: [-1.35, -0.3, -2.05] }), F("grand", "inquiet", "ferme", bas(0.4, 0.2)))];
     }
     case "RET-14": { // un avertissement : ils regardent la mer, toute calme
       const v = k01(T, a0, a0 + 0.55); return [garcon(G, poseMiroir(d, k.dune, G, { bg: mixM([-1.05, -0.12, -1.35], [-0.3, 0.1, -0.75], v), bd: [-0.1, 0.1, -0.25], tete: [0, mel(0.26, -0.04, v), 0], torse: 0.03 }), F("grand", "inquiet", "ferme", bas(0, -0.1)), { casse: true }), lou(B, pose(B, EL, T, 2, { tete: [mel(0.4, 0.06, v), -0.02, 0.05], bg: mixM([-1.35, -0.3, -2.05], [-0.05, 0.08, -0.15], v), bd: mixM([-1.35, -0.3, -2.05], [-0.35, 0.34, -0.5], v) }), F("normal", "inquiet", "ferme", bas(0, -0.1)))];
@@ -206,9 +210,9 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
 function tourne(p: V3, ry: number, q: Pose, f: Face, qui: "garcon" | "lou" = "garcon", main2?: (L: Parameters<typeof auPoignet>[0], sq: Sq, T: number) => void): ActeurM { return perso(qui, p, ry, q, f, { plus: (L, sq, T) => { if (qui === "garcon") auPoignet(L, sq as Sq, p[0] < -15, 0.05); main2?.(L, sq as Sq, T); } }); }
 /** Lou à plat ventre, menton au ras de l'eau ; ses pieds battent l'air ; `n` doigts levés. */
 function ventre(d: Donnees, T: number, s: Seg, n: number): ActeurM {
-  const p = pVentre("compte"), g = 0.22 * Math.sin(T * 2.3), rx = 1.56, parle = s === "CPT-4" ? dit(d, T, 4, 216, 217) : 0, lisseEau = s === "CPT-9" || s === "CPT-10" || s === "CPT-11" ? 0.25 : 1;
+  const p = pVentre("compte"), g = 0.22 * Math.sin(T * 2.3), rx = 1.56, parle = s === "CPT-4" ? dit(d, T, 4, 216, 217) : 0, baisse = s === "CPT-7" ? k01(T, deb(d, s) + 0.1, deb(d, s) + 0.55) : 0, lisseEau = s === "CPT-9" || s === "CPT-10" || s === "CPT-11" ? 0.25 : 1;
   const q: Pose = { y: 0, torse: -0.05, tete: [0.8, -1.05 + 0.02 * Math.sin(T * 1.7), -0.8], jg: [0.06, 0.03, 1.15 + g * lisseEau], jd: [0.06, -0.02, 1.35 - g * lisseEau], bg: [-1.9, 0.3, -1.4], bd: [-1.9, 0.1, -1.2] }, ry = MER + BIAIS, tete = pt(squelette(p, ry, q, EL, rx).tete, [0, 0, 0]);
-  const m = saisir(p, ry, EL, q, { g: [tete[0] - 0.42, YF + 0.08, tete[2] - 0.12], d: [tete[0] + 0.56, YF + 0.5, tete[2] - 0.22] }, 1, rx);
+  const m = saisir(p, ry, EL, q, { g: [tete[0] - 0.42, YF + 0.08, tete[2] - 0.12], d: [tete[0] + 0.56, YF + 0.5 - 0.4 * baisse, tete[2] - 0.22] }, 1, rx);
   return lou(p, m, s === "CPT-4" ? F("grand", "haut", "ferme", [0.15, 0.1]) : F("grand", "haut", n > 2.6 ? "sourire" : "pince", [0.15, 0.1]), { rx, ry, posture: "couche", ouv: parle, main: (L, sq) => doigts(L, main(sq, "d"), n, PEAU_L) });
 }
 /** Les deux séries de trois coups : elle lève les doigts, il compte sur les siens, puis il ne respire plus. */
@@ -220,4 +224,3 @@ function compte(d: Donnees, T: number, s: Seg, k: ReturnType<typeof K>, a0: numb
   return [garcon(G, saisir(G, MER, EG, q, { d: [G[0] + 0.62, YF + 0.72, G[2] - 0.6] }, r), f, { casse: true, main: (L, sq) => { if (r > 0.05) doigts(L, main(sq, "d"), main2, PEAU_G); } }), ventre(d, T, s, nL)];
 }
 export const qui = (A: ActeurM[], id: string): ActeurM => A.find((a) => a.id === id)!;
-void fen;

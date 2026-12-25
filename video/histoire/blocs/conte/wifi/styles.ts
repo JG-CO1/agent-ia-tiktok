@@ -13,6 +13,6 @@ const P = ["#F0C8A4", "#C98E62", "#8A5638", "#E8B48A", "#6E4228", "#D8A078"], HA
 const CO = ["court", "carre", "petard", "queue", "boucles", "meche", "couettes", "degrade", "afro", "long", "court", "tresses", "boucles", "queue"] as const, TE = ["hoodie", "tshirt", "pull", "chemise", "maillot", "hoodie", "salopette", "tshirt", "pull", "hoodie", "pyjama", "tshirt", "chemise", "maillot"] as const;
 /** Quatorze cousins. n°9 : la barbe de trois jours ; n°4 : la pile de feuilles ; n°6 : celui qui cherche le tiret du bas ; n°10 : la petite dernière. */
 export const COUSINS: Style[] = Array.from({ length: 14 }, (_, i) => ({ peau: P[(i * 5 + 1) % 6], poil: PO[(i * 3 + 2) % 7], coupe: CO[i], iris: "#4A3426", tenue: TE[i], haut: HA[(i * 3) % 10], bas: ["#3A4A7A", "#5A4A6A", "#4A5A4A", "#6A4A3A"][i % 4], pied: ["#F4ECDC", "#E8443A", "#2E6AB8", "#F2B83A"][i % 4], c2: HA[(i * 3 + 4) % 10], c3: HA[(i * 7 + 2) % 10], semelle: "#FFFFFF" }));
-export const ECHC = [0.92, 0.84, 0.66, 0.78, 0.7, 0.88, 0.8, 0.62, 0.86, 0.74, 0.58, 0.72, 0.9, 0.8];
+export const ECHC = [0.84, 0.78, 0.64, 0.74, 0.68, 0.74, 0.74, 0.62, 0.75, 0.74, 0.58, 0.7, 0.78, 0.74];
 /** Coques de téléphone (aucune marque). */
 export const COQUES = ["#E8443A", "#2E6AB8", "#F2B83A", "#2EA86A", "#8A5AC8", "#E0508E", "#22A8B4"];

@@ -7,7 +7,7 @@ import { RepeatWrapping } from "three";
 import { bx, cy, fondre, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 
 import { PI, alea, tr, type V3 } from "../../../fleurs/poses";
-import { Y_PROM, dune, ville, ySable } from "../../commun";
+import { Y_PROM, dune, ville } from "../../commun";
 import { barque } from "../ponton/barque";
 import { COQUES } from "../ponton/decor";
 import type { Ou } from "./coupe";
@@ -83,4 +83,3 @@ export function fixe(ou: string): ListeO {
     if (v === "compte") { echouee(L, -29.0, 6.8, 0.45, 2); seau(L, [f.c[0] + 4.7, YF, 5.9], "#3E6E9A"); }
   });
 }
-void ySable;

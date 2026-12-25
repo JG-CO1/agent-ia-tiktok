@@ -1,10 +1,10 @@
 /** Lieu « flaque » : le double de chacun dans l'eau, la lueur, le crabe, la vague fine comme un doigt, le rétroviseur (entier, cassé, vu de près), et ce qu'on tient. PUR. */
 import { Matrix4, Vector3 } from "three";
-import { bx, cy, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
+import { bx, cy, liste, pq, sp, type ListeO } from "../../../atelier/dessin";
 import { personnage } from "../../../atelier/persos";
-import { PI, alea, borne, k01, lisse, mel, pt, tr, type M4, type V3 } from "../../../fleurs/poses";
+import { PI, alea, borne, lisse, mel, tr, type M4, type V3 } from "../../../fleurs/poses";
 import { halo, retroviseur, type ActeurM, type Grille } from "../../commun";
-import { Y_EAU, YF, Z_RIVE, solF } from "./formes";
+import { Y_EAU, Z_RIVE, solF } from "./formes";
 import { FENETRE, texAutour, texCarnet, texMiroir, texNuage, texRond, texToits, texTrace, texVerre } from "./toile";
 
 export type Sq = Parameters<NonNullable<ActeurM["plus"]>>[1];
@@ -133,4 +133,3 @@ export function trace(L: ListeO, sol: Array<[number, number]>, a: number, w = 0.
 export function grains(L: ListeO, T: number, c: V3, s: [number, number], k: number, n = 150): void {
   if (k < 0.02) return; for (let i = 0; i < n; i++) { const f = 5.5 + 3.5 * alea(i * 3), u = (T * f + alea(i * 7)) % 1, x = c[0] + (alea(i * 11) - 0.5) * s[0], z = c[2] + (alea(i * 13) - 0.5) * s[1], e = 0.028 + 0.05 * alea(i * 5) ** 2; sp(L, [x, solF(x, z) + 0.02 + k * (0.1 + 0.34 * alea(i * 17)) * 4 * u * (1 - u), z], [e, e, e], ["#E8D4A8", "#8E8478", "#F4ECDC"][i % 3], "sans"); }
 }
-void cy; void tube; void k01; void pt; void YF;

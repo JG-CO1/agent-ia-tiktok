@@ -5,19 +5,19 @@
 import type { Minutage, PlanMinute, RecitBlocs } from "../../../../decoupage";
 import type { Son } from "../../../../minuit/sons";
 import type { PlanGen } from "../../../../types";
-import type { Donnees } from "../../../atelier/temps";
 import { chef, lire, valides, type Pt } from "../../../numbers";
 import { D_COUPS } from "../../commun";
-import { COUPE, H, K, deb, type Seg } from "./coupe";
+import { bornes, type Donnees } from "../../temps";
+import { K, deb, type Seg } from "./coupe";
 import DUREES from "./durees.json";
 import { casse, touche } from "./jeu";
 
 type Nom = keyof typeof DUREES;
 const src = (n: Nom) => `sfx/longuemer-flaque/${n}.wav`, PAS = D_COUPS / 3, D_LAMPE = 2.3;
 
-export function sons(_r: RecitBlocs, m: Minutage, plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
+export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
   const d = data as Donnees, c = chef(m, d), k = K(d), a = (s: Seg) => deb(d, s);
-  const P = passages(d, plans), [F, R, C] = P;
+  const P = [bornes(d, "reflet"), bornes(d, "retroviseur"), bornes(d, "compte")] as const, [F, R, C] = P;
   const S = (n: Nom, t: number, vol: number, o: { duck?: number; duree?: number; fade?: number } = {}) => {
     const q = P.find(([x, y]) => t >= x - 0.15 && t < y); if (!q) return; // hors de mes passages
     const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], q[1] + 0.2 - t); if (dur < 0.08) return; // rien ne déborde sur le lieu suivant
@@ -61,8 +61,3 @@ export function sons(_r: RecitBlocs, m: Minutage, plans: PlanMinute<PlanGen>[], 
   trois(k.je - 0.02, 0.52);
   return valides(c.sons);
 }
-/** Début et fin de mes trois passages (le dernier plan de chacun s'arrête où commence le lieu suivant). */
-function passages(d: Donnees, plans: PlanMinute<PlanGen>[]): Array<[number, number]> {
-  return (["FLA", "RET", "CPT"] as const).map((q) => { const L = COUPE.map((x) => x[0]).filter((s) => s.startsWith(q)), der = L[L.length - 1], t0 = deb(d, L[0]), t1 = deb(d, der), suiv = plans.map((p) => p.debut).filter((t) => t > t1 + 0.3).sort((x, y) => x - y)[0]; return [t0, suiv ?? t1 + 2]; });
-}
-void H;

@@ -85,14 +85,14 @@ export const ESC_HAUT = ESC.n * ESC.h, ESC_Z = ESC.z0 - ESC.n * ESC.g, PALIER = 
 /** Le parchemin : axe et largeur. */
 export const XR = -0.1, LR = 1.3;
 export const AUTEL: V3 = [-2.62, 0, -3.75], H_AUTEL = 1.42;
-export const TI1: V3 = [0.02, 0, 0.95], MA1: V3 = [0.98, ESC_HAUT, ESC_Z - 0.62];
+export const TI1: V3 = [0.02, 0, 0.95], MA1: V3 = [0.9, ESC_HAUT, ESC_Z - 0.62];
 export const TI2: V3 = [0.78, 0, 1.35], MA2: V3 = [-0.95, 0, 1.0];
 /** Le mur des chiens et le fauteuil qui avance tout seul. */
 export const MA4: V3 = [2.05, 0, -1.95], TI4: V3 = [3.75, 0, -1.55], H_FAUT = 0.44, FAUT0: V3 = [3.75, 0, -3.72], FAUT1: V3 = [3.75, 0, -1.92], SAL_CAM = 2.9;
 /** La galerie : dix-sept cadres tous les `PAS` u. */
 export const PAS = 2.3, CADRE_Z = -1.55, cadreX = (i: number): number => i * PAS, MEDOR2 = 17 * PAS + 1.4;
 /** Le tricot, le soir : guéridon, chaise de mamie, chaise vide. */
-export const GUER: V3 = [0.0, 0, 0.5], H_GUER = 0.98, R_GUER = 0.62, MA9: V3 = [-1.22, 0, 0.55], RY9 = 0.62, VIDE: V3 = [1.2, 0, 0.45], RYV = -0.7, TI9: V3 = [2.15, 0, -0.1], FAUT9: V3 = [0.98, 0, -1.25];
+export const GUER: V3 = [0.0, 0, 0.5], H_GUER = 0.98, R_GUER = 0.62, MA9: V3 = [-1.22, 0, 0.55], RY9 = 0.62, VIDE: V3 = [1.2, 0, 0.45], RYV = -0.7, TI9: V3 = [2.3, 0, -0.2], FAUT9: V3 = [0.98, 0, -1.25];
 /** La cuisine. */
 export const TAB: V3 = [0, 0, 0.0], TABS: V3 = [1.7, 0.96, 1.5], MAK: V3 = [-1.42, 0, 0.35], TIK: V3 = [1.42, 0, 0.35], RYK = 0.72;
 /** Les cousins : quatorze, en cercle ouvert vers nous. */
