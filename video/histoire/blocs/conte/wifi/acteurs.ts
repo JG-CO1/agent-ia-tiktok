@@ -37,7 +37,7 @@ function tiago(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: OT = {}): A
   return acteur("tiago", p, ry, ET, pose, TIAGO, { ...face, yeux: cligne(face.yeux, c.T, 0.9), traits: [...(use > 0.42 ? (["cernes"] as const) : []), ...(face.traits ?? [])] }, { ...r, ouv: ou, plus: (L, sq, T) => {
     const H = sq.tete, K = tr(H, [0, 0.9, 0], [0.03, 0.22 * use, -0.17 * use]); J0(L, [0, 0.05, -0.02], [0.95, 0.26, 0.95], VERT, "tissu", K); J0(L, [0, 0.19, -0.02], [0.8, 0.08, 0.8], VERT, "tissu", K); J0(L, [0, -0.05, -0.66], [0.8, 0.07, 0.48], VERT_O, "tissu", K, [-0.12, 0, 0]); sp(L, [0, 0.24, -0.02], [0.13, 0.07, 0.13], VERT_O, "mat", undefined, K); J0(L, [0, -0.04, 0.462], [0.42, 0.07, 0.03], VERT_O, "tissu", K); J0(L, [0, 0.03, 0.462], [0.34, 0.1, 0.02], TIAGO.poil, "mat", K);
     const n = 2 + Math.round(use * 6); for (let i = 0; i < n; i++) J0(L, [-0.4 + (0.8 * i) / Math.max(1, n - 1), 0.74 + 0.04 * alea(i), 0.42], [0.12, 0.15 + 0.12 * use * alea(i * 3), 0.09], TIAGO.poil, "mat", H, [-0.3 * use, 0, (alea(i * 7) - 0.5) * (0.5 + 1.4 * use)]);
-    for (const y of [0.16, 0.38, 0.6, 0.82]) J0(L, [0, y, 0], [0.953, 0.1, 0.533], RAYURE, "tissu", sq.torse); for (const b of [sq.brasG, sq.brasD]) J0(L, [0, -0.1, 0], [0.432, 0.1, 0.452], RAYURE, "tissu", b);
+    for (const y of [0.14, 0.35, 0.56, 0.76]) J0(L, [0, y, 0], [0.953, 0.1, 0.533], RAYURE, "tissu", sq.torse); for (const b of [sq.brasG, sq.brasD]) J0(L, [0, -0.1, 0], [0.432, 0.1, 0.452], RAYURE, "tissu", b);
     doigts(L, sq.coudeG, TIAGO.peau); doigts(L, sq.coudeD, TIAGO.peau); if (fr) frontale(L, H); if (bo) bottes(L, sq); if (sale) for (let i = 0; i < 7; i++) sp(L, [-0.34 + 0.11 * i, 0.2 + 0.6 * alea(i * 5), 0.262], [0.15, 0.12, 0.03], "#6A4A2E", "beton", undefined, sq.torse); r.plus?.(L, sq, T);
   } });
 }
@@ -100,7 +100,7 @@ export const ZG = 0.42;
 const PLANS: Partial<Record<Plan, Fn>> = {
   // 1. TROIS PAGES
   s1p1: (c) => {
-    const { T, e } = c, b = bond(T, e.saute, 1.2), u = borne((T - e.saute) / Math.max(0.1, b.t1 - e.saute)), air = lisse(borne(Math.min(u * 5, (1 - u) * 5))), p: V3 = [TI1[0], b.y, TI1[2]], ry = -0.5, se = k01(T, 0.42 / e.vit, 0.68 / e.vit), base = tient(T, p, ry, ET, { torse: mel(-0.1, 0.08, se), tete: [mel(-0.72, 0.42, se), mel(-0.1, 0.12, se), 0.06 * h(T, 14)], bg: bras([-0.9 + 0.2 * h(T, 18), 0.6, -1.1], haut2(T, 0), se), bd: bras([-0.7 + 0.2 * h(T, 16), 0.5, -1.2], haut2(T, 2), se) }, b.plie), saut: Pose = { ...base, jg: [-1.5, 0.2, 2.0], jd: [-1.15, 0.22, 1.95], pg: 0.3, pd: 0.4 };
+    const { T, e } = c, b = bond(T, e.saute, 1.2), u = borne((T - e.saute) / Math.max(0.1, b.t1 - e.saute)), air = lisse(borne(Math.min(u * 5, (1 - u) * 5))), p: V3 = [TI1[0], b.y, TI1[2]], ry = -0.3, se = k01(T, 0.42 / e.vit, 0.68 / e.vit), base = tient(T, p, ry, ET, { torse: mel(-0.1, 0.08, se), tete: [mel(-0.42, 0.22, se), mel(-0.1, 0.12, se), 0.06 * h(T, 14)], bg: bras([-0.9 + 0.2 * h(T, 18), 0.6, -1.1], haut2(T, 0), se), bd: bras([-0.7 + 0.2 * h(T, 16), 0.5, -1.2], haut2(T, 2), se) }, b.plie), saut: Pose = { ...base, jg: [-1.5, 0.2, 2.0], jd: [-1.15, 0.22, 1.95], pg: 0.3, pd: 0.4 };
     return [tiago(c, p, ry, mixP(base, saut, air), F("grand", "haut", "o", [mel(-0.8, 0, se), 0.2]), { ouv: 2, etat: { enLair: b.enLair, touche: [] } }), mamie(c, MA1, -0.12, tient(T, MA1, -0.12, EM, { tete: [0, 0.22, 0.03 * h(T, 2)], bd: [-0.42, 0.1, -0.5], bg: bras([-1.15, 0.0, -0.3], [-0.2, 0.04, -0.3], k01(T, 0.05, 0.6)) }), F("normal", "plat", "ferme"), { canne: 0.02 })];
   },
   s1p2: (c) => { const { T, e } = c, a = e.c("s1p2"), k = k01(T, a + 0.12, a + 0.55), q = k01(T, a + 0.75, a + 1.1); return [tiago(c, TI1, mel(-0.5, 0.05, k), tient(T, TI1, mel(-0.5, 0.05, k), ET, { torse: mel(0.12, 0.0, q), tete: [mel(0.3, -0.05, k), mel(0.42, -0.08, q), 0.05 * h(T, 3)], bg: bras([-0.7, 0.7, -0.6], [-0.5, 0.85, -0.7], k), bd: bras([-0.7, 0.7, -0.6], [-0.95, 0.7, -0.5], q) }, 0.1 * (1 - k)), F("grand", q > 0.5 ? "inquiet" : "haut", "triste", [0, mel(0.5, 0, q)])), mamie(c, MA1, -0.12, tient(T, MA1, -0.12, EM, { tete: [0, 0.2, 0.05 * h(T, 2.2)], bd: [-0.42, 0.1, -0.5], bg: bras([-0.2, 0.04, -0.3], [-0.95, 0.0, -1.0], fen(T, a + 0.5, a + 0.8, a + 1.4, a + 1.7)) }), F("normal", "plat", "sourire"), { canne: 0.02 })]; },
@@ -208,7 +208,7 @@ function emballe(c: Ctx, k: number, face: Face, T: number, o: OT & { bas?: numbe
 // ------------------------------------------------------------------ La cuisine
 /** Derrière la table : ceux qui veillent (place, qui). */
 export const VEILLEURS: Array<{ i: number; p: V3; ry: number }> = [{ i: 7, p: [-0.7, 0, -1.28], ry: 0.12 }, { i: 10, p: [0.08, 0, -1.22], ry: 0 }, { i: 2, p: [0.9, 0, -1.3], ry: -0.15 }, { i: 1, p: [-1.55, 0, -2.38], ry: 0.25 }, { i: 9, p: [-0.35, 0, -2.38], ry: 0.1 }, { i: 12, p: [0.9, 0, -2.38], ry: -0.1 }, { i: 5, p: [2.12, 0, -2.36], ry: -0.3 }, { i: 3, p: [-2.25, 0, -1.12], ry: 0.5 }, { i: 8, p: [2.4, 0, -1.05], ry: -0.5 }];
-export const TOMBE: V3 = [-0.3, 0, 1.35];
+export const TOMBE: V3 = [0.0, 0, 1.35];
 function cuisine(c: Ctx): ActeurM[] {
   const { T, p, e } = c, R: ActeurM[] = [], a = e.c(p as "s12p1"), rire = p === "s11p2", joie = p === "s12p2" ? k01(T, e.connecte, e.connecte + 0.2) : 0, sombre = p === "s12p4" ? k01(T, e.eteint, e.eteint + 0.3) : 0, dodo = p === "s13p1" || p === "s13p2" || p === "s13p3", vise: V3 = p === "s12p1" || p === "s12p4" || p === "s12p3" ? [0.75, 1.7, 0.75] : dodo ? [-0.2, 1.4, 0.3] : [0, 1.6, 3];
   for (const q of VEILLEURS) {
@@ -217,7 +217,7 @@ function cuisine(c: Ctx): ActeurM[] {
     R.push(cousin(c, g, P, q.ry, tient(T, P, q.ry, ec, haut, joie ? b.plie : 0, g), f, { ouv: rire || joie > 0.5 ? (h(T, 13, g) > 0 ? 2 : 1) : 0, etat: { enLair: joie ? b.enLair : false, touche: VEILLEURS.map((x) => `c${x.i}`) } }));
   }
   // celui qui tourne de l'œil
-  if (p === "s12p2" || p === "s12p4") { const k = p === "s12p4" ? 1 : k01(T, e.tombe, e.tombe + 0.5), ec = ECHC[13], ry = 3.3, P: V3 = [TOMBE[0], mel(0, 0.24 * ec, k), TOMBE[2]], ho = joie * (1 - k); R.push(cousin(c, 13, P, ry, { ...mixP(tient(T, [P[0], 0, P[2]], ry, ec, { bg: [-2.4 * ho, 0.4, -0.3], bd: [-2.4 * ho, 0.4, -0.3], tete: [0, -0.1, 0] }), { y: 0, torse: 0, tete: [0.25, 0, 0.1], bg: [-0.3, 0.7, -0.2], bd: [-0.2, 0.7, -0.2], jg: [-0.12, 0.22, 0.2], jd: [0.05, 0.2, 0.1], pg: 0, pd: 0 }, k) }, F(k > 0.3 ? "ferme" : "grand", "haut", k > 0.3 ? "sourire" : "o"), { rx: -1.52 * k, posture: k > 0.4 ? "couche" : "debout", etat: { enLair: k > 0 && k < 1, glisse: true } })); }
+  if (p === "s12p2" || p === "s12p4") { const k = p === "s12p4" ? 1 : k01(T, e.tombe, e.tombe + 0.5), ec = ECHC[13], ry = 3.3, P: V3 = [TOMBE[0], mel(0, 0.24 * ec, k), TOMBE[2]], ho = joie * (1 - k); R.push(cousin(c, 13, P, ry, { ...mixP(tient(T, [P[0], 0, P[2]], ry, ec, { bg: [-2.7 * ho, 0.08, -0.2], bd: [-2.7 * ho, 0.08, -0.2], tete: [0, -0.1, 0] }), { y: 0, torse: 0, tete: [0.25, 0, 0.1], bg: [-0.3, 0.7, -0.2], bd: [-0.2, 0.7, -0.2], jg: [-0.12, 0.22, 0.2], jd: [0.05, 0.2, 0.1], pg: 0, pd: 0 }, k) }, F(k > 0.3 ? "ferme" : "grand", "haut", k > 0.3 ? "sourire" : "o"), { rx: -1.52 * k, posture: k > 0.4 ? "couche" : "debout", etat: { enLair: k > 0 && k < 1, glisse: true } })); }
   // mamie
   const as = assisSur(T, 0.46 * EM, EM, 0), M0: Face = F("normal", "doux", "sourire", [0.3, 0.2]);
   if (p === "s13p1") { const s: V3 = [-1.12, 0, 0.95], k = k01(T, e.boite - 0.35, e.boite + 0.05); R.push(mamie(c, s, 0.42, tient(T, s, 0.42, EM, { torse: 0.04, tete: [mel(0.05, 0.25, k), mel(-0.02, 0.1, k), 0.05 * h(T, 2.4)], bg: bras([-0.4, 0.3, -0.8], [-1.0, 0.0, -0.75], k), bd: bras([-0.3, 0.35, -0.8], [-0.35, 0.5, -1.2], k) }), F("normal", "haut", "sourire", [0.2, 0.1]), { etat: { touche: ["tiago"] } })); }
@@ -242,7 +242,7 @@ function question(c: Ctx): ActeurM[] {
 }
 // ------------------------------------------------------------------ Miniatures
 function mini1(c: Ctx): ActeurM[] { const ry = -0.12; return [tiago(c, P9, ry, tient(c.T, P9, ry, ET, { torse: -0.03, roulis: 0.03, tete: [0.1, -0.05, 0.1], bg: [-2.45, 0.75, -0.55], bd: [-2.2, 0.85, -0.6] }), F("grand", "haut", "o"), { ouv: 2, use: 0.6 })]; }
-export const MI2: V3 = [-1.52, 0, -2.75];
+export const MI2: V3 = [-0.1, 0, -2.6];
 function mini2(c: Ctx): ActeurM[] { const b = tient(c.T, MI2, 0.1, EM, { torse: 0.02, tete: [-0.02, 0.03, 0.08], bg: [-0.3, 0.45, -1.2], bd: [-0.3, 0.45, -1.2] }), M = tr(null, [MI2[0] - 0.02, 0.98, MI2[2] + 0.62], [0, 0.1, 0], 0.96); return [mamie(c, MI2, 0.1, saisir(MI2, 0.1, EM, b, { g: pt(M, [0.56, -0.16, 0.0]), d: pt(M, [-0.56, -0.16, 0.0]) }), F("grand", "haut", "sourire", [0, 0]), {})]; }
 
 export function acteurs(d: Donnees, T: number): ActeurM[] { const p = planDe(d, T); return PLANS[p]?.({ d, T, p, e: E(d) }) ?? []; }

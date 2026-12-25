@@ -99,7 +99,7 @@ function porte(L: ListeO): void {
   for (const s of [-1, 1]) bx(L, [Fe.x + s * (Fe.l / 2 + 0.62), y + Fe.y + Fe.h / 2, -0.17], [1.12, Fe.h + 0.1, 0.08], "#3E8AA0", "bois", undefined, null, undefined, false);
   // la pièce derrière : murs, plafond, une lampe, un cadre
   bx(L, [0, y + H / 2, PO.piece + 0.15], [2 * X, H, 0.2], "#D8B890", "platre", undefined, null, undefined, "mur"); for (const s of [-1, 1]) bx(L, [s * X, y + H / 2, PO.piece / 2], [0.2, H, PO.piece], "#C8A880", "platre", undefined, null, undefined, "mur"); bx(L, [0, y + H - 0.4, PO.piece / 2 + 0.1], [2 * X, 0.2, PO.piece], "#E8D8BC", "platre", undefined, null, undefined, false);
-  bx(L, [-2.5, y + 2.7, PO.piece + 0.02], [0.8, 0.6, 0.06], "#5A3A22", "bois", undefined, null, undefined, false); bx(L, [-2.5, y + 2.7, PO.piece - 0.02], [0.66, 0.46, 0.03], "#9CC4DC", "papier", undefined, null, undefined, false); table(L, repere([-0.2, y, PO.piece - 0.7], 0), [1.8, 1.05, 0.7], "#8A5A36");
+  bx(L, [-2.5, y + 2.7, PO.piece + 0.02], [0.8, 0.6, 0.06], "#5A3A22", "bois", undefined, null, undefined, false); bx(L, [-2.5, y + 2.7, PO.piece - 0.02], [0.66, 0.46, 0.03], "#9CC4DC", "papier", undefined, null, undefined, false); table(L, repere([-0.2, y, PO.piece - 0.7], 0), [1.8, 1.05, 0.7], "#8A5A36"); bx(L, [Fe.x + 0.6, y + 0.31, 0.84], [0.8, 0.62, 0.66], "#A8743E", "bois", undefined, null, undefined, "marchepied");
   // les voisines : deux façades, une ruelle, des volets clos
   for (const [x, c, t, v] of [[-8.9, "#BFD8E8", "#5A6270", "#3E6E9A"], [8.9, "#F2C6BA", "#A8644A", "#5E8A5A"]] as const) maisonDos(L, [x, 0, 0.25], { l: 8.4, h: 7.2, p: 6, c, toit: t, volets: v, porte: "#8A4A3A", etages: 2 });
   bx(L, [0, H + y + 4.05, 1.4], [2 * X + 0.6, 0.26, 4.2], "#B4583A", "brique", [-0.42, 0, 0], null, undefined, false);
@@ -124,7 +124,7 @@ export function fixe(ou: string): ListeO {
   switch (ou as Ou) {
     case "fete": return garder("fete", (L) => { filtre(L, rochers("fige"), (p, s) => !(piste(p) && s[0] < 0.3 && s[1] > 0.3)); solDune(L); });
     // la ville des sept ans : la promenade du chapitre 3 devant, les maisons abaissées, la dune et la cabane du chapitre 6 derrière
-    case "vieux": return garder("vieux", (L) => { filtre(L, rochers("jour"), (p) => p[2] <= 29.45); filtre(L, rochers("fige"), (p, s) => p[2] > 29.45 && !(piste(p) && s[0] < 0.3 && s[1] > 0.3)); filtre(L, villeSoir(), (p) => p[2] <= 29.45); solDune(L); });
+    case "vieux": return garder("vieux", (L) => { filtre(L, rochers("jour"), (p) => p[2] <= 29.45); filtre(L, rochers("fige"), (p, s) => p[2] > 29.45 && !((piste(p) || (Math.abs(p[0]) < 5 && p[2] > 55.5 && p[2] < 61.8)) && s[0] < 0.3 && s[1] > 0.3)); filtre(L, villeSoir(), (p) => p[2] <= 29.45); solDune(L); });
     case "cabane": return garder("cabane", cabane);
     case "souvenir": return ponton("mer");
     case "versant": return garder("versant", versant);

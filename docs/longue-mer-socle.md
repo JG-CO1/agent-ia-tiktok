@@ -19,8 +19,10 @@ Régie contradictoire au chapitre 1 (promenade 140 à 231, place 123 à 195) : r
 
 ## À reprendre avant le rendu (relecture du 25 décembre 2026)
 
-- VIL-4 (484,6 à 486,7 s) : vue d'en haut à l'aube, la mer rose et bleue est mouchetée et peut scintiller. Adoucir les reflets fins de l'eau pour ce plan, puis le revoir sur 6 images de suite.
+- VIL-4 (484,6 à 486,7 s) : mesuré le 25 décembre au soir, la mer ne change pas plus que les pavés d'une image à l'autre ; rien à corriger, à revoir en pleine taille sur le rendu.
 - Sons des lieux : collectés par `npx tsx scripts/longue/sons.ts longue-mer` (rien d'autre à brancher).
 - **Ponton (chapitre 2 et tempête), retouché après la dernière planche en vraie lumière** : au premier rendu, regarder PAP-2 (94,4 s), BIS-1/2/3 (112,1, 113,2 et 114,3 s : maman embrasse la joue), SOI-6 (130,6 s : les deux lampes allumées ensemble), LAM-2 (133,4 s : visage de papa), TEM-4 et TEM-9 (pluie allégée), TEM-7 (173,1 s), TEM-10 (178,8 s).
 - Gestes à réutiliser dans `dune` : `bisou(T, t0, { p })` avec `camBisou(p, k)` et `porteHaut(T, t0, { p, pere, enfant })`, dans `lieux/ponton/gestes.ts`.
 - Rochers, à regarder d'abord dans le rendu : 196,6-198,2 s, 209-210,3 s, 215-216,5 s, 433,5 s, 451,4 s (planche à un seul œil et halo de la lanterne, vus au croquis seulement), 455,3-461,2 s (demi-tour de maman), 467,7-468,8 s, 478-480 s.
+- Vus en vraie lumière le 25 décembre au soir, bons : toute la liste du ponton (sauf TEM-4 et TEM-9) et des rochers jusqu'à 228 s, et 451,4 s.
+- Rendu d'avance : chapitres 0 à 3 (0 à 235 s), lieux finis. Le reste (4, 5, 6) après la flaque et la dune, avec un autre dossier `TMP_RENDU`.

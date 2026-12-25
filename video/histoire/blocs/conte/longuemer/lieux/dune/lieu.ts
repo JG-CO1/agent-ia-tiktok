@@ -18,7 +18,7 @@ import { PANIER, Y_AS } from "../rochers/decor";
 import { marques, osier, thermos } from "../rochers/objets";
 import { K, H, deb, fin, gel, ouDe, type Seg } from "./coupe";
 import { CH, PO, VER, fixe, yVersant } from "./decor";
-import { G0, J_COURT, MARCHE, MATIN, MINI, P_MF, POSEE, TASSES_P, auLoin, boucle, cornetsA, crueA, enMain, flamme, gorgee, hiver, jeu, lacheA, levee, mainsTasse, pasA, qui, retour, signalFin, verre } from "./jeu";
+import { DECALE, G0, J_COURT, MARCHES, MATIN, MINI, MONTES, P_MF, POSEE, TASSES_P, auLoin, boucle, cornetsA, crueA, enMain, flamme, gorgee, hiver, jeu, lacheA, levee, mainLampe, mainsTasse, pasA, qui, retour, signalFin, verre } from "./jeu";
 
 const Y = Y_PROM;
 // ------------------------------------------------------------------ Éclairages
@@ -104,7 +104,7 @@ export const niveauCrue = (d: Donnees, T: number): number => mel(-0.3, Y + 0.42,
 /** Devant la porte : l'eau vient lécher la marche, et s'arrête là. */
 export const niveauPorte = (d: Donnees, T: number): number => mel(0.02, PO.y0 - 0.13, k01(T, deb(d, "EAU-5") - 0.6, K(d).versNous + 0.1)) + 0.012 * Math.sin(T * 2.4);
 const monter = (G: Grille, dy: number): Grille => ({ ...G, f: (u, v) => { const q = G.f(u, v); return { ...q, p: [q.p[0], q.p[1] + dy, q.p[2]] as V3 }; } });
-const Y_MINI = MINI.p[1] - 0.18;
+const Y_MINI = MINI.p[1] - 0.4;
 function eaux(d: Donnees, T: number, ouv: string): Eau[] {
   const s = H.seg(d, T) as Seg, ou = ouDe(s); void ouv;
   if (ou === "cabane") return [];
@@ -127,7 +127,7 @@ function lanterne(L: ListeO, cam: V3, m: V3, k: number): void { if (k < 0.04) re
 const VOLS: Array<[number, number, number, number]> = [[-13, 8, -14, 0], [-20, 11, -4, 2.1], [9, 9.5, -20, 4.2], [18, 12, -12, 1.2]];
 const mouettes = (L: ListeO, T: number, c: V3, n: number): void => VOLS.slice(0, n).forEach(([x, y, z, g]) => mouette(L, [c[0] + x + 5 * Math.sin(T * 0.4 + g), c[1] + y + 0.8 * Math.sin(T * 0.8 + g), c[2] + z + 4 * Math.cos(T * 0.4 + g)], T * 0.4 + g + PI / 2, T, 0.95, g));
 /** La flaque au bord de la promenade, et la lumière qui s'y allume. */
-const FLAQUE: V3 = [0.1, Y + 0.012, G0[2] - 1.55];
+const FLAQUE: V3 = [0.1, Y + 0.012, G0[2] - 1.12];
 function flaque(L: ListeO, T: number, cam: V3, on: number): void {
   cy(L, FLAQUE, [2.3, 0.012, 1.25], "#1E3A66", "verre", undefined, null, undefined, false); cy(L, [FLAQUE[0] + 0.5, FLAQUE[1] + 0.002, FLAQUE[2] - 0.2], [1.5, 0.012, 1.0], "#2C4E80", "lisse", undefined, null, undefined, false);
   if (on < 0.03) return; const p: V3 = [FLAQUE[0] + 0.05, FLAQUE[1] + 0.02, FLAQUE[2]];
@@ -160,8 +160,8 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "ARR-3") { mouette(L, [-4.6, Y + 5.0, 19.4], PI / 2 + 0.3, 0.35, 1.25, 1); mouette(L, [3.2, Y + 6.2, 18.8], PI / 2, 0.62, 1.1, 2); }
     if (!["FEN-1", "HOM-1", "HAU-1", "SOR-1", "SOR-2", "COU-1", "PLA-1", "PLA-2"].includes(s)) feu(L, C, s === "BON-3" || s === "LAM-2" || s === "BON-1" || s === "COU-3" ? 0.9 : 1);
     if (s === "VIE-2" || s === "LEV-3" || s === "DUN-1" || s === "DUN-2" || s === "COU-2") { const rep = s === "LEV-3" ? 0.85 : 0.75 + 0.25 * Math.sin(T * 3.4); lanterne(L, C, [CABANE[0] - 0.55, CABANE[1] + 1.95, Z_CAB_AV - 0.2], rep); }
-    if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1" || s === "SOR-1" || s === "SOR-2") halo(L, flamme(qui(A, "pere7")), C, 0.95, s === "HAU-1" ? 0.4 : 0.5);
-    if (s === "HAU-1") { sp(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.5], [0.42, 0.42, 0.42], LAMPE, "lum", undefined, null, 2.2); halo(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.7], C, 2.6, 0.7); }
+    if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1" || s === "SOR-1" || s === "SOR-2") halo(L, flamme(qui(A, "pere7"), mainLampe(s), DECALE(s)), C, 0.95, s === "HAU-1" ? 0.4 : 0.5);
+    if (s === "HAU-1") { sp(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.5], [0.8, 0.8, 0.8], LAMPE, "lum", undefined, null, 2.4); halo(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.7], C, 2.6, 0.7); }
     if (s === "LEV-1" || s === "LEV-2" || s === "LEV-3" || s === "ATT-1" || s === "PAP-1") { const on = s === "LEV-3" ? Math.max(...[k.un, k.deux, k.trois].map((t0) => (T >= t0 && T < t0 + 0.62 ? troisCoups(T, t0) : 0))) : s === "LEV-1" ? k01(T, k.leve + 0.32, k.leve + 0.4) * 0.7 : s === "LEV-2" ? 0.3 : 0.6; halo(L, verre(qui(A, "garcon")), C, s === "LEV-3" ? 0.9 : 0.55, 0.6 * on); }
     if (s === "COU-2" || s === "COU-3") giclee(L, d, T, s);
     if (["COU-3", "BON-1", "BON-3"].includes(s)) { lampeTempete(L, tr(null, POSEE), 1); halo(L, [POSEE[0], POSEE[1] - 0.34, POSEE[2]], C, 0.95, 0.5); }
@@ -180,20 +180,20 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "REC-4" || s === "REC-6") for (const x of [-16, -5, 7, 18]) halo(L, [x, VER.yc + 1.0, VER.zc + 9], C, 9, 0.34); if (s === "REC-3" || s === "REC-5") { const p = qui(A, "pere"), h = corps(p, "tete"); for (let i = 0; i < 7; i++) { const q = (T * 1.6 + i / 7) % 1; sp(L, [h[0] + 0.42 * Math.sin(i * 2.4), h[1] - 0.2 - 1.5 * q * q, h[2] + 0.4 * Math.cos(i * 2.4)], [0.04, 0.09, 0.04], "#D8ECF6", "lisse"); } } return L;
   }
   if (ou === "porte") {
-    const n = niveauPorte(d, T), x = 0.15 - 0.22 * u, z = -2.6 + 0.12 * Math.sin(T * 1.1), M = tr(null, [x, n + 0.1, z], [0.05 * Math.sin(T * 2.2), 0.9 + 0.2 * Math.sin(T * 0.9), 0.07 * Math.sin(T * 1.9)]);
+    const n = niveauPorte(d, T), x = 0.5 - 0.3 * u, z = -1.95 + 0.12 * Math.sin(T * 1.1), M = tr(null, [x, n + 0.1, z], [0.05 * Math.sin(T * 2.2), 0.9 + 0.2 * Math.sin(T * 0.9), 0.07 * Math.sin(T * 1.9)]);
     bx(L, [0, 0, 0], [0.42, 0.22, 0.95], "#F2C21E", "bois", undefined, M, undefined, false); bx(L, [0, 0.0, 0.56], [0.3, 0.2, 0.3], "#F2C21E", "bois", [0, PI / 4, 0], M, undefined, false); bx(L, [0, 0.12, 0], [0.46, 0.05, 0.99], "#2F5F8A", "bois", undefined, M, undefined, false); cy(L, [0, 0.55, 0.05], [0.05, 0.85, 0.05], "#C89A5E", "bois", undefined, M, undefined, false); bx(L, [0.17, 0.6, 0.05], [0.32, 0.5, 0.02], "#F4F0E4", "tissu", undefined, M, undefined, false);
     for (let i = 0; i < 30; i++) { const X = -4 + 0.28 * i, W = Math.abs(X - PO.porte.x) < 0.95 ? -1.0 : -0.2; bx(L, [X, n + 0.02, W - 0.04 - 0.05 * Math.sin(X * 3 + T * 2)], [0.3, 0.03, 0.07 + 0.04 * Math.sin(X * 5 + T * 3)], "#F2FBFC", "neige", undefined, null, undefined, false); } halo(L, [PO.fen.x, PO.y0 + PO.fen.y + 1.2, -0.4], C, 2.6, 0.26); return L;
   }
   if (ou === "fenetre") {
     const h = hiver(d, T), n = mel(HIVERS[Math.max(0, h.i - 1)][4], HIVERS[h.i][4], h.i ? h.k : 1); if (n > 0.02) neige(L, T, { c: [-1, 1.5, -5.5], s: [13, 7, 8] }, Math.round(210 * n));
     // tout en bas, toute petite : maman sur ses rochers, et deux tasses
-    const [mx, my, mz] = MINI.p, e = MINI.e, p: V3 = [mx, my, mz]; personnage(L, perso("mere", p, FACE_MER + 0.35, assisSur(T, 0.55 * e, 0.97 * e, 0), F("normal", "triste", "ferme"), { ech: 0.97 * e }), T); for (const [x, y, z, l, hh, w] of [[0, 0.0, 0.1, 1.0, 0.36, 0.7], [0.55, -0.08, 0.2, 0.6, 0.3, 0.5], [-0.6, -0.06, 0.05, 0.6, 0.34, 0.6], [0.1, 0.08, 0.32, 0.8, 0.5, 0.3]]) bx(L, [mx + x, my + 0.11 - hh / 2 + y, mz + z], [l, hh, w], "#3A3D4A", "beton", [0, 0.3 * x, 0], null, undefined, false); if (n > 0.3) bx(L, [mx, my + 0.12, mz + 0.05], [0.9, 0.02, 0.5], "#F2F6FC", "neige", undefined, null, undefined, false);
-    for (const [i, c] of [[0, "#3E6E9A"], [1, "#F2C21E"]] as const) { cy(L, [mx + 0.27 + 0.16 * i, my + 0.17, mz - 0.02], [0.09, 0.1, 0.09], c, "lisse", undefined, null, undefined, false); vapeur(L, [mx + 0.27 + 0.16 * i, my + 0.24, mz], T, C, { n: 3, h: 0.35, r: 0.09, force: 0.5 }); }
+    const [mx, my, mz] = MINI.p, e = MINI.e, p: V3 = [mx, my, mz]; personnage(L, perso("mere", p, FACE_MER + 0.35, assisSur(T, 0.55 * e, 0.97 * e, 0), F("normal", "triste", "ferme"), { ech: 0.97 * e }), T); for (const [x, y, z, l, hh, w] of [[0, 0.07, 0.2, 1.5, 0.7, 1.0], [0.9, -0.1, 0.3, 0.9, 0.6, 0.8], [-1.0, -0.06, 0.1, 0.9, 0.7, 0.9], [0.1, 0.2, 0.62, 1.2, 0.9, 0.4]]) bx(L, [mx + x, my + 0.11 - hh / 2 + y, mz + z], [l, hh, w], "#3A3D4A", "beton", [0, 0.3 * x, 0], null, undefined, false); if (n > 0.3) bx(L, [mx, my + 0.2, mz + 0.2], [1.4, 0.03, 0.9], "#F2F6FC", "neige", undefined, null, undefined, false);
+    for (const [i, c] of [[0, "#3E6E9A"], [1, "#F2C21E"]] as const) { cy(L, [mx + 0.42 + 0.2 * i, my + 0.26, mz - 0.05], [0.13, 0.14, 0.13], c, "lisse", undefined, null, undefined, false); vapeur(L, [mx + 0.42 + 0.2 * i, my + 0.36, mz], T, C, { n: 3, h: 0.35, r: 0.09, force: 0.5 }); }
     // sept encoches dans l'encadrement ; la lampe sur le rebord ; son souffle sur la vitre
     for (let i = 0; i < 7; i++) if (h.i > i || (h.i === i && h.k > 0.4)) bx(L, [1.62, 2.72 - 0.2 * i, -0.2 + 0.36], [0.17, 0.035, 0.03], "#2E2018", "sans", [0, 0, 0.1 * (alea(i) - 0.5)], null, undefined, false); lampeTempete(L, tr(null, [-1.45, 1.1 + 0.62, 0.32]), 1); halo(L, [-1.45, 1.4, 0.4], C, 0.95, 0.45); poussiere(L, T, { c: [0.4, 2, 1.4], s: [4, 2.6, 2] }, 20, "#FFE0B8"); return L;
   }
   // ---------------------------------------------------------------- « vieux » : la ville sans la fête
-  if (s.startsWith("AUB")) { mouettes(L, T, s === "AUB-1" ? [-14, 0, 8] : [0, 12, 40], 4); if (s === "AUB-2" || s === "AUB-3" || s === "AUB-4") passants(L, s === "AUB-2" ? MATIN : MATIN.filter((q) => q.p[2] < (s === "AUB-3" ? 52.6 : 50.5)), T, { visage: s !== "AUB-4" }); if (s === "AUB-3" || s === "AUB-4") poussiere(L, T, { c: [0, 14.5, 54], s: [12, 4, 6] }, 30, "#FFE8C0"); void PROM; return L; }
+  if (s.startsWith("AUB")) { mouettes(L, T, s === "AUB-1" ? [-14, 0, 8] : [0, 12, 40], 4); if (s === "AUB-2") passants(L, MATIN, T, { visage: true }); if (s === "AUB-3") passants(L, MONTES, T, { visage: true }); if (s === "AUB-3" || s === "AUB-4") poussiere(L, T, { c: [0, 14.5, 54], s: [12, 4, 6] }, 30, "#FFE8C0"); void PROM; return L; }
   if (s === "TOI-2") { mouettes(L, T, [-14, 4, 14], 3); lueursVille(L, C, 0.8); feu(L, C, 0.45); const on = troisCoups(T, k.allume6 - 0.1) + troisCoups(T, k.allume6 + 2.1); const m: V3 = [CABANE[0] - 0.85, CABANE[1] + 2.0, Z_CAB_AV - 0.3]; lanterne(L, C, m, on); if (on > 0.03) halo(L, m, C, 7.5, 0.5 * on); return L; }
   if (["TAS-1", "TAS-2", "MER-1", "MER-2", "TOI-1", "FIN-1"].includes(s)) {
     dalle(L); mouettes(L, T, [-44, 0, 0], s === "MER-1" ? 4 : 3);
@@ -209,10 +209,10 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (s === "CRE-2" || s === "HIV-2") { for (let i = 0; i < 6; i++) gouttes(L, T, a - 0.8 + 0.62 * i, [-50 + 2.6 * ((i * 3) % 6), 0.6, -7.4], { n: 26, v: 7.4, dir: [0.1, 1.5, 0.35], c: "#EAF8FA", e: 0.16, sol: 0, g: i * 13 }); marques(L, MARQUES, 7); tasse3(L, [-43.32, Y_AS, -3.34], 0, T, C, 0.7); tasse3(L, [-42.78, Y_AS, -3.2], 1, T, C, 0.7); osier(L, PANIER); if (s === "HIV-2") neige(L, T, { c: [-43, 5, -2], s: [16, 9, 13] }, 120); }
   return L; void cy; void fin; void yVersant; void lacheA; void G0;
 }
-/** La marche devant la porte : elle est là quand papa sort. */
+/** Les deux marches devant la porte. */
 function mobile(d: Donnees, T: number, _ou: string): ListeO {
-  const L = liste(), s = H.seg(d, T) as Seg; if (ouDe(s) === "fete" || ouDe(s) === "vieux") bx(L, [MARCHE.x, MARCHE.y - 0.3, MARCHE.z], [MARCHE.l, 0.6, MARCHE.p], "#5A4A3A", "bois", undefined, null, undefined, "marche");
-  if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1") { const p = qui(jeu(d, T), "pere7").p; bx(L, [p[0], p[1] + 0.3, p[2] + 0.12], [0.62, 0.58, 0.5], "#6A5240", "bois", undefined, null, undefined, "tabouret"); } return L;
+  const L = liste(), s = H.seg(d, T) as Seg; if (ouDe(s) === "fete" || ouDe(s) === "vieux") for (const m of MARCHES) bx(L, [m.x, m.y - 0.4, m.z], [m.l, 0.8, m.p], "#5A4A3A", "bois", undefined, null, undefined, "marche");
+  if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1") { const p = qui(jeu(d, T), "pere7").p; bx(L, [p[0], p[1] + 0.165, p[2] + 0.12], [0.62, 0.32, 0.5], "#6A5240", "bois", undefined, null, undefined, "tabouret"); } return L;
 }
 export const LIEU: LieuLM = {
   id: "dune",

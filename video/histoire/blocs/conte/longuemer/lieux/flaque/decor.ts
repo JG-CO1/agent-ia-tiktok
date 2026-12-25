@@ -36,6 +36,8 @@ function sable(L: ListeO, ou: Ou): void {
   bande(L, X0, X1, Z_T1, 12, "#C6AE84"); bande(L, X0, X1, 12, 21.4, "#D2BB90");
   const n = Math.ceil((z1 - z0) / 0.075), dz = (z1 - z0) / n; // la lèvre de la flaque, rang par rang
   for (let i = 0; i < n; i++) { const z = z0 + (i + 0.5) * dz, q = largeurA(P, z); for (const [a, b] of q ? [[x0, q[0]], [q[1], x1]] : [[x0, x1]]) if (b - a > 0.02) bx(L, [(a + b) / 2, YF - EP / 2, z], [b - a, EP, dz + 0.01], S, "sans", undefined, null, undefined, "sable"); }
+  const B = contour(f, 1, 96); // un bourrelet de sable mouillé suit le vrai contour : il cache les marches des rangs
+  B.forEach((a, i) => { const b = B[(i + 1) % B.length], dx = b[0] - a[0], dz2 = b[1] - a[1]; bx(L, [(a[0] + b[0]) / 2, YF - 0.016, (a[1] + b[1]) / 2], [Math.hypot(dx, dz2) + 0.04, 0.056, 0.115], "#7A6850", "platre", [0, -Math.atan2(dz2, dx), 0], null, undefined, false); });
   const [l, p] = taillePlaque(f); pq(L, [f.c[0], YF + 0.018, f.c[1]], [l, p], texRive(f, S), { r: [-PI / 2, 0, 0], alpha: true, rug: 0.62 });
   pq(L, [f.c[0], Y_EAU, f.c[1]], [l, p], texPeau(f), { r: [-PI / 2, 0, 0], alpha: true, brut: 1 });
 }

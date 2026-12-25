@@ -39,8 +39,8 @@ export function mobile(d: Donnees, T: number, ou: Lieu): ListeO {
 function emballage(d: Donnees, T: number, f: number, plan: Plan): Ruban[] {
   const a = trouve(d, T, "tiago"), sq = plan.startsWith("s9") || plan === "m1" ? a?.sq : undefined, R = tr(null, P9, [0, -0.25, 0], ET), y0 = mel(0.22, 0.02, f), y1 = mel(1.52, 0.34, f), g = mel(1, 1.12, f), P: Array<{ p: V3; w: V3 }> = [], tours = 3.25, n = 46;
   // du sol au fauteuil, puis il monte en spirale
-  const S = (x: number, y: number, z: number): V3 => pt(R, [x, y, z]); const sol0: V3 = [P9[0] - 0.55, 0.035, 2.6];
-  P.push({ p: sol0, w: [1, 0, 0.1] }, { p: [P9[0] - 0.35, 0.035, 1.3], w: [1, 0, 0.1] }, { p: [P9[0] - 0.12, 0.04, 0.0], w: [1, 0, 0] }, { p: [P9[0] - 0.02, 0.1, FAUT9[2] + 0.62], w: [1, 0, 0] }, { p: [P9[0], H_FAUT + 0.08, FAUT9[2] + 0.5], w: [0.8, 0.4, 0] });
+  const S = (x: number, y: number, z: number): V3 => pt(R, [x, y, z]); const sol0: V3 = [P9[0] - 0.5, 0.09, 2.15];
+  P.push({ p: sol0, w: [1, 0, 0.1] }, { p: [P9[0] - 0.38, 0.09, 1.3], w: [1, 0, 0.1] }, { p: [P9[0] - 0.26, 0.09, 0.2], w: [1, 0, 0] }, { p: [P9[0] - 0.1, 0.075, -0.4], w: [1, 0, 0] }, { p: [P9[0] - 0.02, 0.1, FAUT9[2] + 0.62], w: [1, 0, 0] }, { p: [P9[0], H_FAUT + 0.08, FAUT9[2] + 0.5], w: [0.8, 0.4, 0] });
   for (let i = 0; i <= n; i++) { const u = i / n, th = 0.35 + u * tours * 2 * PI, y = mel(y0, y1, u), lac = sq ? 0.02 * h(T, 3.1) * y : 0, rx = (0.66 + 0.015 * h(th, 2) + 0.012 * i / 10) * g, rz = (0.48 + 0.012 * i / 10) * g, c = Math.sin(th), s = Math.cos(th), q = S(c * rx + lac, y, s * rz), o = S(lac, y, 0); const r: V3 = [q[0] - o[0], 0, q[2] - o[2]], m = Math.hypot(r[0], r[2]) || 1; P.push({ p: q, w: [-0.12 * r[0] / m, 1, -0.12 * r[2] / m] }); }
   if (sq && f < 0.4) { const m = pt(sq.coudeG, [0, -0.56, 0.12]), e = P[P.length - 1].p; P.push({ p: [mel(e[0], m[0], 0.5) + 0.12, mel(e[1], m[1], 0.35), mel(e[2], m[2], 0.5) + 0.22], w: [0.4, 0.9, 0] }, { p: [m[0] + 0.02, m[1], m[2] + 0.06], w: [1, 0.15, 0] }, { p: [m[0] + 0.14, m[1] + 0.12, m[2] - 0.12], w: [1, 0.1, 0] }, { p: [m[0] + 0.24, m[1] - 0.3, m[2] - 0.24], w: [1, 0.1, 0] }, { p: [m[0] + 0.28 + 0.04 * h(T, 3), m[1] - 0.95, m[2] - 0.24], w: [1, 0, 0.1] }); }
   return [parPoints("emballe", P, 0.52, 0.07, { s0: 1.0, k: 2.3 })];
@@ -61,12 +61,13 @@ export function rubans(d: Donnees, T: number): Ruban[] {
     case "s9p3": return emballage(d, T, k01(T, e.silence, e.silence + 0.5), p);
     case "s10p1": case "s10p2": case "s10p4": case "s11p1": return emballage(d, T, 1, p);
     case "m1": return emballage(d, T, 0, p);
+    case "m2": return [surEscalier("long", sDe(9), 0)];
     case "s11p2": case "s12p1": case "s12p2": case "s12p4": case "s13p1": case "s13p2": case "s13p3": { const y = TABS[1] + 0.06, z = TABS[2] / 2, x = p.startsWith("s13") ? -0.12 : 0.0, P: Array<{ p: V3; w: V3 }> = [{ p: [x, y, -0.55], w: [1, 0, 0] }, { p: [x, y, 0.1], w: [1, 0, 0] }, { p: [x, y + 0.005, z - 0.04], w: [1, 0, 0] }, { p: [x, y - 0.12, z + 0.1], w: [1, 0, 0] }, { p: [x, y - 0.5, z + 0.12], w: [1, 0, 0] }, { p: [x - 0.03, 0.12, z + 0.18], w: [1, 0, 0] }, { p: [x - 0.06, 0.075, z + 0.5], w: [1, 0, 0.05] }, { p: [x - 0.12, 0.07, z + 1.4], w: [1, 0, 0.1] }, { p: [x - 0.3, 0.07, z + 2.6], w: [1, 0, 0.2] }, { p: [x - 0.6, 0.05, z + 4.4], w: [1, 0, 0.2] }]; return [parPoints("table", P, 0.86, 0.1, { s0: 9.7, k: 1.5 })]; }
     default: return [];
   }
 }
 /** À la fin, le rouleau remonte l'escalier tout seul. */
-const frontFin = (d: Donnees, T: number): number => { const e = E(d), u = borne((T - e.question - 0.15) / 3.3); return mel(PIED - 0.3, 2.6, u) + 0.12 * h(T, 7); };
+const frontFin = (d: Donnees, T: number): number => { const e = E(d), u = borne((T - e.question - 0.15) / 3.3); return mel(PIED - 0.3, 2.6 + ESC.g, u) + 0.12 * h(T, 7); };
 function tambour(L: ListeO, p: V3, r: number, a: number, l: number): void { cy(L, p, [2 * r, l, 2 * r], PARCH, "papier", [a, 0, PI / 2], null, undefined, N); for (const s of [-1, 1]) pq(L, [p[0] + s * (l / 2 + 0.006), p[1], p[2]], [2 * r, 2 * r], texSpirale(), { r: [0, s * PI / 2, 0], alpha: true, rug: 0.9 }); for (let i = 0; i < 6; i++) { const b = a + i * PI / 3; B0(L, [p[0], p[1] + r * Math.cos(b), p[2] + r * Math.sin(b)], [l * 0.7, 0.012, 0.09], i ? "#4A3A4E" : "#D8372E", "papier", null, [b, 0, 0]); } }
 
 // ------------------------------------------------------------------ Le salon
@@ -90,7 +91,7 @@ function ouverture(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   { const u = T * v, ph = Math.min(u / 1.25, 1), q: V3 = [mel(-0.3, -1.75, ph), mel(3.3, 0.18, ph) + 1.0 * Math.sin(PI * ph) * (1 - ph) + 0.42 * Math.abs(Math.sin(ph * 9)) * (1 - ph), mel(-5.4, 1.5, ph)]; B0(L, q, [0.74, 0.28, 0.74], "#8A5AC8", "tissu", null, [6.2 * ph, 0.6 * ph, 0.9 * (1 - ph)]); }
   // le chat surfe, puis saute de côté
   { const u = T * v, f = frontOuv(d, T), s = f - 1.25, saute = 0.72; if (u < saute) { const q = chemin(s), an = Math.atan2(q.n[2], q.n[1]); chat(L, tr(null, [q.p[0] - 0.1, q.p[1] + 0.03, q.p[2]], [an, 0, 0.12 * h(T, 21)], 1.15), 1, T); } else { const q = chemin(S0(saute)), w = borne((u - saute) / 0.55), r: V3 = [mel(q.p[0] - 0.1, -1.7, w), 0.03 + 1.1 * 4 * w * (1 - w) * 0.8, mel(q.p[2], -0.5, w)]; chat(L, tr(null, r, [0, mel(0, 0.7, w), 0], 1.15), mel(1, 0.6, w), T); } }
-  const f = frontOuv(d, T), r = mel(0.66, 0.36, borne((f - 3) / 17)), R = rouleau(f, r); if (f < sDe(9)) { tambour(L, R.p, r, R.a, 1.36); for (let i = 0; i < 9; i++) { const u = (T * 2.4 + i / 9) % 1, q = chemin(Math.max(0.2, f - 0.5 - u * 2)); sp(L, [q.p[0] + (i % 2 ? 0.8 : -0.8) + 0.2 * (alea(i) - 0.5), q.p[1] + 0.12 + 0.5 * u, q.p[2]], [0.2 * (1 - u), 0.2 * (1 - u), 0.2 * (1 - u)], "#F2E4C8", "laine"); } } void cam;
+  const f = frontOuv(d, T), r = mel(0.66, 0.36, borne((f - 3 - ESC.g) / 17)), R = rouleau(f, r); if (f < sDe(9)) { tambour(L, R.p, r, R.a, 1.36); for (let i = 0; i < 9; i++) { const u = (T * 2.4 + i / 9) % 1, q = chemin(Math.max(0.2, f - 0.5 - u * 2)); sp(L, [q.p[0] + (i % 2 ? 0.8 : -0.8) + 0.2 * (alea(i) - 0.5), q.p[1] + 0.12 + 0.5 * u, q.p[2]], [0.2 * (1 - u), 0.2 * (1 - u), 0.2 * (1 - u)], "#F2E4C8", "laine"); } } void cam;
 }
 const S0 = (u: number): number => 3.2 + V_OUV * u - 1.25;
 /** Le vase cassé et la sellette couchée restent là ensuite. */
@@ -141,7 +142,7 @@ export function tiret(L: ListeO, M: M4, T: number, k: { regard: V3; peur: number
 /** Au fond de la rue, entre les touches : il regarde, puis il file se cacher derrière la touche. */
 export const TIR_Z = -4.35;
 function clavierVivant(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), p = planDe(d, T); for (const a of acteurs(d, T)) { const H = a.sq.tete, A = pt(H, [0, 0.74, 0.6]), D = pt(H, [0, 0.5, 5.2]); rai(L, A, D, 0.55, cam.pos, 0.42); L.p.push({ m: tr(null, A, [0, Math.atan2(cam.pos[0] - A[0], cam.pos[2] - A[2]), 0], [0.8, 0.8, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: 0.8, brut: 1 }); }
+  const e = E(d), p = planDe(d, T); for (const a of acteurs(d, T)) { const H = a.sq.tete, A = pt(H, [0, 0.74, 0.6]), D = pt(H, [0, 0.5, 5.2]); rai(L, A, D, 0.5, cam.pos, 0.16); L.p.push({ m: tr(null, A, [0, Math.atan2(cam.pos[0] - A[0], cam.pos[2] - A[2]), 0], [0.5, 0.5, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: 0.42, brut: 1 }); }
   for (const q of RAPPEL) { const a = trouve(d, T, `c${q.i}`); if (!a) continue; const m = pt(a.sq.coudeG, [0, -0.55, 0.05]), b = pt(a.sq.bassin, [0, 0, 0.25]), hx = q.x < -0.4 ? -1.22 : 1.24; tube(L, [hx, 0.02, q.z], m, 0.06, "#FFB23A", "laine"); tube(L, m, b, 0.06, "#FFB23A", "laine"); tube(L, b, [b[0] + 0.1 * h(T, 2), b[1] - 2.4, b[2]], 0.05, "#FFB23A", "laine"); cy(L, [hx + (hx < 0 ? -0.2 : 0.2), 0.08, q.z], [0.13, 0.2, 0.13], "#E8443A", "metal", undefined, null, undefined, N); }
   // ce qu'on perd sous un clavier : miettes, trombone, bonbon, un cheveu
   for (let i = 0; i < 26; i++) { const x = -1.9 + 3.0 * alea(i * 3), z = -4.3 + 5.6 * alea(i * 5 + 1), s = 0.12 + 0.24 * alea(i * 7); B0(L, [x, -PRO + s * 0.4, z], [s, s * 0.8, s * 0.9], ["#E8B060", "#D89040", "#F4D090"][i % 3], "beton", null, [alea(i), i, alea(i * 2)]); }

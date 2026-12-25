@@ -12,22 +12,23 @@ export type Ruban = { id: string; pts: V3[]; w: V3[]; /** largeur */ l: number; 
 /** Vrai seulement dans un navigateur : là, Decor.tsx dessine la vraie nappe. */
 export const REEL = typeof navigator !== "undefined" && /Chrome|Firefox|Safari/.test(navigator.userAgent ?? "");
 
-const L0 = 1.2, HY = Math.hypot(ESC.h, ESC.g), LS = ESC.n * HY, SAG = 0.13;
+const L0 = 1.2 + ESC.g, HY = Math.hypot(ESC.h, ESC.g), LS = ESC.n * HY, SAG = 0.13;
 /** Longueur du palier au pied de l'escalier. */
 export const PIED = L0 + LS;
 /** Abscisse du parchemin quand il passe au-dessus de la profondeur `z` du salon. */
 export const sDe = (z: number): number => PIED + (z - ESC.z0 - ESC.g);
 /** Un point du chemin : palier, nez de marche en nez de marche (la feuille creuse un peu entre deux), puis le plancher. `n` = vers le haut. */
 export function chemin(s: number): { p: V3; n: V3 } {
-  if (s <= L0) return { p: [XR, ESC_HAUT + 0.035, ESC_Z - L0 + s], n: [0, 1, 0] };
+  if (s <= L0) return { p: [XR, ESC_HAUT + 0.06, ESC_Z + ESC.g - L0 + s], n: [0, 1, 0] };
   if (s < PIED) {
-    const q = (s - L0) / HY, i = Math.min(ESC.n - 1, Math.floor(q)), u = q - i, a = ESC.g / HY, b = ESC.h / HY, e = 0.04 - SAG * Math.sin(Math.PI * u) * (i === ESC.n - 1 ? 0.6 : 1);
-    return { p: [XR, ESC_HAUT - (i + u) * ESC.h + e * a, ESC_Z + (i + u) * ESC.g + e * b], n: [0, a, b] };
+    const q = (s - L0) / HY, i = Math.min(ESC.n - 1, Math.floor(q)), u = q - i, a = ESC.g / HY, b = ESC.h / HY, e = 0.11 - SAG * Math.sin(Math.PI * u) * (i === ESC.n - 1 ? 0.6 : 1);
+    return { p: [XR, ESC_HAUT - (i + u) * ESC.h + e * a, ESC_Z + ESC.g + (i + u) * ESC.g + e * b], n: [0, a, b] };
   }
-  return { p: [XR + 0.16 * Math.sin((s - PIED) * 0.55) * borne((s - PIED) / 3), 0.034, ESC.z0 + ESC.g + s - PIED], n: [0, 1, 0] };
+  const z = ESC.z0 + ESC.g + s - PIED, tapis = borne((z + 1.0) / 0.35) * borne((4.2 - z) / 0.35); // le tapis du salon est plus épais que le plancher
+  return { p: [XR + 0.16 * Math.sin((s - PIED) * 0.55) * borne((s - PIED) / 3), 0.045 + 0.045 * tapis + 0.04 * borne(1 - (s - PIED) / 0.3), z], n: [0, 1, 0] };
 }
 /** Le front du rouleau dans l'ouverture (u). */
-export const V_OUV = 9.4, S_OUV = 3.2;
+export const V_OUV = 9.4, S_OUV = 3.2 + ESC.g;
 export const frontOuv = (d: Donnees, T: number): number => S_OUV + V_OUV * T * E(d).vit;
 /** La bande posée sur l'escalier et le plancher, de 0 à `front`. `houle` : elle claque encore juste derrière le rouleau. */
 export function surEscalier(id: string, front: number, T: number, o: { houle?: number; de?: number; bout?: number } = {}): Ruban {

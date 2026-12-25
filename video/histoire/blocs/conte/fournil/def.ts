@@ -29,7 +29,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   }
   if (ou === "chambre") {
     const { n: i, k } = pl === "cour" ? { n: 0, k: 1 } : soirDe(d, T), clair = (q: number): number => (METEO[q] === "clair" ? 1 : METEO[q] === "neige" ? 0.8 : 0.55), c = mel(i ? clair(i - 1) : 1, clair(i), k), av = (i + k) / SOIRS;
-    L.push({ p: [-3.2, -0.4, -11.4], c: OR, i: 60, dd: 15 }, { p: [-0.6, -1.4, -9.2], c: "#FFD8A0", i: 26, dd: 12 }, { p: [3.6, 4.0, 3.4], c: MIEL, i: pl === "cour" ? 7 : 19, dd: 10 }, { p: [-0.6, 3.0, 2.8], c: "#8EB2FF", i: 7 + 3 * c, dd: 8 }, { p: [0.6, 2.6, 4.6], c: "#FFE2BC", i: pl === "cour" ? 0 : 6, dd: 6 });
+    L.push({ p: [-3.0, 0.2, -9.6], c: OR, i: 50, dd: 14 }, { p: [-0.6, -0.9, -7.4], c: "#FFD8A0", i: 26, dd: 12 }, { p: [3.6, 4.0, 3.4], c: MIEL, i: pl === "cour" ? 7 : 19, dd: 10 }, { p: [-0.6, 3.0, 2.8], c: "#8EB2FF", i: 7 + 3 * c, dd: 8 }, { p: [0.6, 2.6, 4.6], c: "#FFE2BC", i: pl === "cour" ? 0 : 6, dd: 6 });
     return { ...n, ciel: { ...NUIT, zen: mc("#1A2450", "#0F1D58", c), mil: mc("#33406E", "#1F3E92", c), hor: mc("#5E6C98", "#4E78CC", c) }, envI: 0.34, hemi: ["#93A8F6", "#5A5484", mel(0.84, 0.94, av)], soleil: { dir: [-0.45, 0.85, 0.7], c: LUNE, i: mel(0.75, 1.15, c), ombre: 0.5, zone: 14 }, appoint: ["#FFE4CC", 0.2], lampes: L };
   }
   if (ou === "cour") {

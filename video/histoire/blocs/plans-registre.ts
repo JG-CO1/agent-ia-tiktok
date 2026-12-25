@@ -105,6 +105,7 @@ import { PLANS_VU } from "./conte/vu/plans";
 import { PLANS_NUMERO } from "./conte/numero/plans";
 import { PLANS_ATTENDRE } from "./conte/attendre/plans";
 import { PLANS_CAMPING } from "./conte/camping/plans";
+import { PLANS_FOURNIL } from "./conte/fournil/plans";
 import { PLANS_HORLOGERIE } from "./conte/horlogerie/plans";
 import { PLANS_PROMIS } from "./conte/promis/plans";
 import { PLANS_LITS } from "./conte/lits/plans";
@@ -257,6 +258,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "numero") return PLANS_NUMERO;
   if (nom === "attendre") return PLANS_ATTENDRE;
   if (nom === "camping") return PLANS_CAMPING;
+  if (nom === "fournil") return PLANS_FOURNIL;
   if (nom === "horlogerie") return PLANS_HORLOGERIE;
   if (nom === "promis") return PLANS_PROMIS;
   if (nom === "lits") return PLANS_LITS;

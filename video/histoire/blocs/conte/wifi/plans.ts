@@ -18,14 +18,14 @@ const coup = (T: number, t0: number, a = 0.06): V3 => secousse(T, a * fen(T, t0,
 
 export const PLANS_WIFI: PlanGen[] = [
   // 1. TROIS PAGES
-  P("s1p1", "le parchemin dévale l'escalier, un chat surfe dessus ; Tiago saute par-dessus", 0, 0, (c) => { const e = E(N(c)), u = c.T * e.vit, k = lisse(u / 1.35); return v(plus(m3([0.95, 3.1, 7.3], [0.3, 1.9, 9.3], k), coup(c.T, e.vase, 0.05)), m3([0.0, 1.95, -0.6], [-0.05, 1.75, 0.2], k), 50, 0.5, 0.5, { flou: 0.05, texte: 1 }); }),
+  P("s1p1", "le parchemin dévale l'escalier, un chat surfe dessus ; Tiago saute par-dessus", 0, 0, (c) => { const e = E(N(c)), u = c.T * e.vit, k = 1 - (1 - Math.min(1, u / 1.4)) ** 2.4; return v(plus(m3([2.1, 3.5, 7.0], [0.25, 1.9, 9.3], k), coup(c.T, e.vase, 0.05)), m3([0.0, 1.95, -0.6], [-0.05, 1.75, 0.2], k), 50, 0.5, 0.5, { flou: 0.05, texte: 1 }); }),
   P("s1p2", "trois pages, de l'escalier jusqu'à nous", 0, 5, (c) => v(m3([0.1, 4.6, 8.6], [-0.05, 4.2, 9.3], lisse(c.p)), m3([-0.05, 1.85, 0.4], [-0.05, 2.05, -0.4], lisse(c.p)), 55, 0.5, 0.47, { flou: 0.0, texte: 1 - k01(c.T, 1.6, 1.8) })),
   // 2. JUSTE UNE PHOTO
   P("s2p1", "« Moi, je voulais juste envoyer une photo. »", 1, 0, (c) => v(m3([0.25, 1.75, 8.2], [0.05, 1.7, 7.5], lisse(c.p)), [0.05, 1.65, 0.6], 50, 0.5, 0.5, { flou: 0.3 })),
   P("s2p2", "« Tu notes ? »", 1, 7, (c) => v(m3([0.35, 1.75, 7.9], [0.17, 1.7, 7.3], lisse(c.p)), [0.05, 1.5, 1.1], 55, 0.5, 0.5, { flou: 0.35 })),
   P("s2p3", "« Majuscule ! » : le stylo, le cahier, le classeur", 1, 10, (c) => { const e = E(N(c)); return v(plus(m3([-0.45, 1.8, 7.9], [-0.2, 1.75, 7.3], lisse(c.p)), coup(c.T, e.canne, 0.05)), [0.0, 1.55, 1.1], 54, 0.5, 0.5, { flou: 0.25 }); }),
   // 3. DANS MA VILLE
-  P("s3p1", "dans ma ville, à chaque fenêtre, une mamie", 2, 0, (c) => v(m3([-0.9, 1.9, 9.6], [0.2, 2.1, 9.0], lisse(c.p)), m3([-0.1, 2.1, 0.2], [0.0, 2.3, -0.2], lisse(c.p)), 50, 0.5, 0.52, { flou: 0.05 })),
+  P("s3p1", "dans ma ville, à chaque fenêtre, une mamie", 2, 0, (c) => v(m3([-0.9, 1.9, 9.6], [0.2, 2.1, 9.0], lisse(c.p)), m3([-0.1, 2.1, 0.2], [0.0, 2.3, -0.2], lisse(c.p)), 53, 0.5, 0.52, { flou: 0.05 })),
   P("s3p2", "« ça donne pas un code »", 2, 5, (c) => v(m3([0.3, 1.75, 8.1], [0.1, 1.75, 7.6], lisse(c.p)), [-0.08, 1.55, 0.0], 55, 0.5, 0.5, { flou: 0.25 })),
   P("s3p3", "« Ça le raconte. » : les parchemins tombent des fenêtres", 2, 10, (c) => v(m3([0.1, 2.0, 9.6], [-0.1, 3.0, 12.2], lisse(c.p)), m3([0.0, 2.4, 0.0], [0.0, 3.6, -1.6], lisse(c.p)), 50, 0.5, 0.5, { flou: 0.0 })),
   // 4. LE PRÉNOM DU CHIEN

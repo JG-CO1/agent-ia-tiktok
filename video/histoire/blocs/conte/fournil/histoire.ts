@@ -39,9 +39,9 @@ export const EA = 0.82, EB = 1.12, ER = 0.8;
 /** Boutique : là où l'on mord ; devant et derrière le comptoir (il va vers le fond, son bout vers nous). */
 export const P0: V3 = [0, 0, 5], CLIENT: V3 = [-1.42, 0, 0.3], PATRONNE: V3 = [1.52, 0, 0.0], COMPTOIR = { hx: 0.6, z0: -2.6, z1: 0.95, h: 1.22 } as const;
 /** Rue : le banc devant la vitrine, l'ardoise. */
-export const BANC_RUE: V3 = [-0.5, 0, 4.2], ARDOISE: V3 = [2.25, 0, 2.3];
+export const BANC_RUE: V3 = [-0.5, 0, 4.2], ARDOISE: V3 = [2.0, 0, 2.5];
 /** Chambre : la vitre (mur en z = 0) et la cour, plus bas. */
-export const VITRE = { x0: -2.05, x1: 1.15, y0: 0.5, y1: 4.7 } as const, BAS = -4.5, BANC_BAS: V3 = [-1.0, BAS, -13], POIGNEE: V3 = [1.0, 1.72, 0.2], ROM: V3 = [1.62, 0, 1.15];
+export const VITRE = { x0: -2.05, x1: 1.15, y0: 0.5, y1: 4.7 } as const, BAS = -3.7, BANC_BAS: V3 = [-1.0, BAS, -10.6], POIGNEE: V3 = [1.0, 1.72, 0.2], ROM: V3 = [1.62, 0, 1.15];
 /** Cour vue d'en bas : le banc, les deux immeubles (lui à gauche au rez-de-chaussée, elle à droite au deuxième). */
 export const BANC_COUR: V3 = [0, 0, 0], IMM_A = { p: [-4.7, 0, -4.2] as V3, ry: 0.62 }, IMM_R = { p: [4.7, 0, -4.2] as V3, ry: -0.62 }, H_BANC = 0.4;
 /** Porte de l'immeuble : façade tournée vers nous et vers la gauche. */

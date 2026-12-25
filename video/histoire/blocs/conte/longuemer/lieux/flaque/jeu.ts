@@ -84,6 +84,8 @@ export function levee(d: Donnees, T: number): number {
 /** Ce que montre le miroir : 0 ses pieds → 1 les toits et le bout de dune. */
 export const defile = (d: Donnees, T: number): number => borne((levee(d, T) - 0.36) / 0.6);
 const BAS_G: Mb = [-0.35, 0.1, -0.7], HAUT_G: Mb = [retro()[0] - 0.1, -0.06, -1.42];
+/** Le bras baissé, la coque vide tournée vers la mer (donc vers nous). */
+const COQUE_VIDE: Mb = [-0.42, 0.24, -0.12];
 export const brasMiroir = (k: number): Mb => mixM(BAS_G, HAUT_G, k);
 const poseMiroir = (d: Donnees, T: number, p: V3, o: Gs = {}): Pose => { const l = levee(d, T); return pose(p, EG, T, 0, { bg: brasMiroir(l), bd: [-0.12, 0.1, -0.25], tete: [mel(0.12, 0.2, l), mel(0.42, 0.04, l), 0], torse: 0.05, ...o }); };
 /** Milieu du miroir, en monde, quand le bras est levé. */
@@ -132,7 +134,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       const v = k01(T, a0 + 0.1, a0 + 0.5); return [garcon(G, accroupi(G, EG, T, 0, 1, { torse: mel(0.5, 0.2, v), tete: [0.24 * Math.sin((T - a0) * 2.4), mel(0.2, -0.16, v), 0], bg: [-0.95, 0.06, -0.8], bd: mixM([-0.95, 0.06, -0.8], [-2.2, -0.25, -2.0], v) }), FACE.etonne)];
     }
     case "FLA-6": { // le bout du doigt sur l'eau
-      const but = BOUT(), q0 = accroupi(G, EG, T, 0, 1, { torse: 0.88, tete: [-0.12, -0.12, 0] }), v = k01(T, a0 - 0.1, touche(d)) * (1 - 0.5 * k01(T, touche(d) + 0.12, touche(d) + 0.5));
+      const but = BOUT(), q0 = accroupi(G, EG, T, 0, 1, { torse: 0.88, tete: [-0.12, -0.26, 0] }), v = k01(T, a0 - 0.1, touche(d)) * (1 - 0.5 * k01(T, touche(d) + 0.12, touche(d) + 0.5));
       return [garcon(G, saisir(G, MER, EG, q0, { g: [but[0], but[1] + 0.32 * (1 - v), but[2]] }, 1), F("grand", "haut", "o", bas(-0.1, 0.4)), { main: (L, sq) => doigts(L, main(sq, "g"), 1, PEAU_G) })];
     }
     case "FLA-7": { // « derrière » : la tête commence à tourner… et s'arrête net
@@ -168,24 +170,24 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       return [garcon(G, pose(G, EG, T, 0, { bg: mixM(BAS_G, [-0.85, 0.1, -1.05], v), bd: [-0.05, 0.1, -0.2], tete: [mel(0, 0.12, v), mel(0.16, 0.44, v), 0], torse: 0.04 }), w > 0.5 ? F("grand", "haut", "sourire", bas(0.1, 0.5)) : F("normal", "inquiet", "ferme", bas(0, 0.2)), { k: 0.0 }), lou(B, saisir(B, MER, EL, pose(B, EL, T, 2, { tete: [0.34, 0.16, 0], bg: [-0.3, 0.45, -1.5] }), { d: [cible[0] - 0.42, cible[1] - 0.02 + 0.02 * Math.sin(T * 7), cible[2] + 0.02] }, v), F("joie", "haut", "sourire", bas(0.4, 0.2)), { main: (L, sq) => doigts(L, main(sq, "d"), 1, PEAU_L) })];
     }
     case "RET-6": case "RET-8": { // centimètre par centimètre
-      const tr0 = 0.01 * Math.sin(T * 23); return [garcon(G, poseMiroir(d, T, G, { bg: brasMiroir(levee(d, T) + tr0) }), F("grand", "inquiet", "pince", bas(0.1, 0.25)), { k: defile(d, T) }), lou(B, pose(B, EL, T, 2, { torse: 0.12, tete: [0.42, 0.06 + 0.05 * Math.sin(T * 1.7), 0], bg: [-0.95, -0.12, -1.75], bd: [-0.95, -0.12, -1.75] }), F("grand", "haut", "pince", bas(0.4, 0.1)))];
+      const tr0 = 0.01 * Math.sin(T * 23); return [garcon(G, poseMiroir(d, T, G, { bg: brasMiroir(levee(d, T) + tr0) }), F("grand", "inquiet", "pince", bas(0.1, 0.25)), { k: defile(d, T) }), lou(B, pose(B, EL, T, 2, { torse: 0.12, tete: [0.42, 0.06 + 0.05 * Math.sin(T * 1.7), 0], bg: [-0.8, -0.1, -1.62], bd: [-0.8, -0.1, -1.62] }), F("grand", "haut", "pince", bas(0.4, 0.1)))];
     }
     case "RET-7": case "RET-9": { const p: V3 = [G[0] + 0.5, G[1], G[2]]; return [perso("garcon", p, MER, pose(p, EG, T, 0, { bd: [-0.1, 0.1, -0.2], bg: [0.45, 0.02, -0.7], tete: [0, 0, 0] }), F("grand", "inquiet", "pince"), { etat: { fond: true } })]; } // dans le miroir : ses chaussures (le bras qui tient le miroir est derrière lui, hors du reflet)
     case "RET-10": { // la mer grogne : le sable tremble, ils se serrent
       const g = gronde(d, T), v = k01(T, k.mer - 0.05, k.mer + 0.3), t1 = 0.016 * g * Math.sin(T * 47), t2 = 0.016 * g * Math.sin(T * 53 + 1);
-      return [garcon(G, flechit(G, MER, EG, poseMiroir(d, k.dune, G, { roulis: t1, tete: [0.1 * (1 - v), mel(0.04, -0.12, v), t2], bd: mixM([-0.12, 0.1, -0.25], [-0.5, 0.45, -1.1], v) }), 0.1 * v), v > 0.4 ? FACE.peur : F("grand", "haut", "o", bas(0.1, 0)), { k: 1 }), lou(B, flechit(B, MER, EL, pose(B, EL, T, 2, { roulis: t2, torse: -0.06 * v, tete: [mel(0.4, 0.08, v), -0.1 * v, t1], bg: mixM([-0.95, -0.12, -1.75], [-0.6, 0.55, -0.9], v), bd: mixM([-0.95, -0.12, -1.75], [-0.9, 0.35, -1.0], v) }), 0.12 * v), v > 0.4 ? FACE.peur : F("grand", "haut", "pince", bas(0.4, 0.1)))];
+      return [garcon(G, flechit(G, MER, EG, poseMiroir(d, k.dune, G, { roulis: t1, tete: [0.1 * (1 - v), mel(0.04, -0.12, v), t2], bd: mixM([-0.12, 0.1, -0.25], [-0.5, 0.45, -1.1], v) }), 0.1 * v), v > 0.4 ? FACE.peur : F("grand", "haut", "o", bas(0.1, 0)), { k: 1 }), lou(B, flechit(B, MER, EL, pose(B, EL, T, 2, { roulis: t2, torse: -0.06 * v, tete: [mel(0.4, 0.08, v), -0.1 * v, t1], bg: mixM([-0.8, -0.1, -1.62], [-0.6, 0.55, -0.9], v), bd: mixM([-0.8, -0.1, -1.62], [-0.9, 0.35, -1.0], v) }), 0.12 * v), v > 0.4 ? FACE.peur : F("grand", "haut", "pince", bas(0.4, 0.1)))];
     }
     case "RET-11": case "RET-12": { // il ne bouge plus, le bras devant lui ; la vague passe à côté de ses pieds
       const c = casse(d), g = gronde(d, T), u = k01(T, c - 0.02, c + 0.24), re = u * (1 - 0.6 * k01(T, c + 0.5, c + 1.1)), t1 = 0.012 * g * Math.sin(T * 47), suivre = s === "RET-11" ? mel(-0.35, 0.3, k01(T, a0, a0 + 2)) : mel(0.3, 0.12, k01(T, a0, c));
       const qG = flechit(G, MER, EG, poseMiroir(d, k.dune, G, { roulis: t1, torse: 0.05 - 0.12 * re, tete: [s === "RET-11" ? suivre : 0.16, mel(0.14, 0.02, u), 0.05 * re], bd: mixM([-0.5, 0.45, -1.1], [-0.9, 0.7, -1.2], u) }), 0.1 - 0.02 * u);
       return [garcon(G, qG, T > c ? F("ferme", "inquiet", "pince") : F("grand", "inquiet", "o", bas(s === "RET-11" ? 0.4 : 0.1, 0.35)), { casse: T > c, k: 1 }), lou(B, flechit(B, MER, EL, pose(B, EL, T, 2, { roulis: -t1, torse: -0.05 - 0.1 * u, tete: [suivre, 0.06, 0], bg: mixM([-0.6, 0.55, -0.9], [-1.55, -0.3, -2.15], u), bd: mixM([-0.9, 0.35, -1.0], [-1.55, -0.3, -2.15], u) }), 0.12), F("grand", "inquiet", "o", bas(0.4, 0.2)))];
     }
-    case "RET-13": { // juste le miroir : il est sec, la coque est vide ; il passe le doigt dessus
-      const v = k01(T, a0 - 0.1, a0 + 0.35), q = poseMiroir(d, k.dune, G, { bg: mixM(HAUT_G, [-1.05, -0.12, -1.35], v), tete: [0.16, mel(0.06, 0.26, v), 0], torse: 0.06 }), c = pt(mMiroir(squelette(G, MER, q, EG) as Sq), [0.02 * Math.sin(T * 5), 0.03, 0.24]);
-      return [garcon(G, saisir(G, MER, EG, q, { d: [c[0] + 0.12, c[1] - 0.02, c[2] + 0.02] }, k01(T, a0 + 0.05, a0 + 0.8)), F("grand", "triste", "ferme", bas(0.1, 0.35)), { casse: true, main: (L, sq) => doigts(L, main(sq, "d"), 1, PEAU_G) }), lou(B, pose(B, EL, T, 2, { torse: 0.1, tete: [0.4, 0.14, 0], bg: [-1.35, -0.3, -2.05], bd: [-1.35, -0.3, -2.05] }), F("grand", "inquiet", "ferme", bas(0.4, 0.2)))];
+    case "RET-13": { // juste le miroir : il baisse le bras, la coque est vide ; lui, il est sec
+      const v = k01(T, a0 - 0.12, a0 + 0.36), q = poseMiroir(d, k.dune, G, { bg: mixM(HAUT_G, COQUE_VIDE, v), tete: [0.2, mel(0.06, 0.4, v), 0], torse: 0.06, bd: mixM([-0.9, 0.7, -1.2], [-0.3, 0.3, -1.15], v) });
+      return [garcon(G, q, F("grand", "triste", "ferme", bas(0.2, 0.45)), { casse: true }), lou(B, pose(B, EL, T, 2, { torse: 0.12, tete: [0.42, 0.18, 0], bg: [-1.05, -0.14, -1.72], bd: [-1.05, -0.14, -1.72] }), F("grand", "inquiet", "o", bas(0.4, 0.35)))];
     }
     case "RET-14": { // un avertissement : ils regardent la mer, toute calme
-      const v = k01(T, a0, a0 + 0.55); return [garcon(G, poseMiroir(d, k.dune, G, { bg: mixM([-1.05, -0.12, -1.35], [-0.3, 0.1, -0.75], v), bd: [-0.1, 0.1, -0.25], tete: [0, mel(0.26, -0.04, v), 0], torse: 0.03 }), F("grand", "inquiet", "ferme", bas(0, -0.1)), { casse: true }), lou(B, pose(B, EL, T, 2, { tete: [mel(0.4, 0.06, v), -0.02, 0.05], bg: mixM([-1.35, -0.3, -2.05], [-0.05, 0.08, -0.15], v), bd: mixM([-1.35, -0.3, -2.05], [-0.35, 0.34, -0.5], v) }), F("normal", "inquiet", "ferme", bas(0, -0.1)))];
+      const v = k01(T, a0, a0 + 0.55); return [garcon(G, poseMiroir(d, k.dune, G, { bg: mixM(COQUE_VIDE, [-0.3, 0.1, -0.75], v), bd: [-0.1, 0.1, -0.25], tete: [0, mel(0.26, -0.04, v), 0], torse: 0.03 }), F("grand", "inquiet", "ferme", bas(0, -0.1)), { casse: true }), lou(B, pose(B, EL, T, 2, { tete: [mel(0.4, 0.06, v), -0.02, 0.05], bg: mixM([-1.05, -0.14, -1.72], [-0.05, 0.08, -0.15], v), bd: mixM([-1.05, -0.14, -1.72], [-0.35, 0.34, -0.5], v) }), F("normal", "inquiet", "ferme", bas(0, -0.1)))];
     }
     // ================================================================= « Compte ! »
     case "CPT-1": { // la troisième idée : elle file devant, un doigt en l'air ; il la suit
