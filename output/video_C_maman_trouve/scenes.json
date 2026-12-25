@@ -1,0 +1,542 @@
+{
+ "titre": "Dans ma ville, quand ta mère cherche… elle TROUVE 😂",
+ "duree_s": 73.41,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 186,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Trois jours",
+   "debut_s": 0,
+   "fin_s": 3.18,
+   "texte": "Trois jours que je cherche mon pull. Dans mon armoire.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Trois jours que je cherche mon pull. Dans mon armoire.",
+     "debut_s": 0.11,
+     "fin_s": 3.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 0.73,
+     "image": "Yanis en rappel le long d'une falaise de t-shirts : la corde file, un pull géant lui tombe dessus"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 0.73,
+     "duree_s": 1.14,
+     "image": "sa tête ressort par le col, dix tailles trop grand"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 1.88,
+     "duree_s": 1.25,
+     "image": "le canyon, immense : le pull repart dans la brume"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le monsieur",
+   "debut_s": 3.18,
+   "fin_s": 10.94,
+   "texte": "J'ai une corde, un casque. J'ai croisé un monsieur. Il cherche ses chaussettes. Depuis le CP. Courage, petit.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "J'ai une corde, un casque. J'ai croisé un monsieur. Il cherche ses chaussettes.",
+     "debut_s": 3.18,
+     "fin_s": 7.77
+    },
+    {
+     "qui": "chaussettes",
+     "texte": "Depuis le CP. Courage, petit.",
+     "debut_s": 7.74,
+     "fin_s": 10.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.12,
+     "duree_s": 1.83,
+     "image": "une corde, un casque : clic"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 4.95,
+     "duree_s": 2.72,
+     "image": "un monsieur : il cherche ses chaussettes"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 7.68,
+     "duree_s": 3.2,
+     "image": "« Depuis le CP. Courage, petit. »"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Bien regardé",
+   "debut_s": 10.94,
+   "fin_s": 19,
+   "texte": "Maman ! Il est PAS LÀ, mon pull ! T'as bien regardé ? OUI ! Si je viens, et que je le trouve…",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Maman ! Il est PAS LÀ, mon pull !",
+     "debut_s": 10.94,
+     "fin_s": 13.31
+    },
+    {
+     "qui": "maman",
+     "texte": "T'as bien regardé ?",
+     "debut_s": 13.28,
+     "fin_s": 14.59
+    },
+    {
+     "qui": "yanis",
+     "texte": "OUI !",
+     "debut_s": 14.54,
+     "fin_s": 15.54
+    },
+    {
+     "qui": "maman",
+     "texte": "Si je viens, et que je le trouve…",
+     "debut_s": 15.56,
+     "fin_s": 18.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 10.88,
+     "duree_s": 1.9,
+     "image": "« MAMAAAN ! » : le pull pend juste derrière sa tente"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 12.78,
+     "duree_s": 1.28,
+     "image": "la mère essuie une assiette"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 14.06,
+     "duree_s": 1.44,
+     "image": "« OUI ! »"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 15.5,
+     "duree_s": 1.64,
+     "image": "« Si je viens… » : le duel"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 17.13,
+     "duree_s": 1.81,
+     "image": "le ciel du canyon s'assombrit"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La ville s'arrête",
+   "debut_s": 19,
+   "fin_s": 22.54,
+   "texte": "Dans ma ville, quand ta mère dit ça, même les pigeons s'arrêtent.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Dans ma ville, quand ta mère dit ça, même les pigeons s'arrêtent.",
+     "debut_s": 19,
+     "fin_s": 22.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 18.94,
+     "duree_s": 1.9,
+     "image": "la rue vit… et se fige sur « ça »"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 20.85,
+     "duree_s": 1.63,
+     "image": "même les pigeons s'arrêtent, main dans l'aile"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Une seconde",
+   "debut_s": 22.54,
+   "fin_s": 26.04,
+   "texte": "Elle arrive. Une seconde. Et là, c'est quoi ?",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Elle arrive. Une seconde.",
+     "debut_s": 22.54,
+     "fin_s": 24.23
+    },
+    {
+     "qui": "maman",
+     "texte": "Et là, c'est quoi ?",
+     "debut_s": 24.24,
+     "fin_s": 25.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 22.48,
+     "duree_s": 0.72,
+     "image": "les portes du ciel s'ouvrent"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 23.2,
+     "duree_s": 0.98,
+     "image": "une armoire, toute petite ; une seconde"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 24.18,
+     "duree_s": 1.8,
+     "image": "« Et là, c'est quoi ? »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Plié, repassé",
+   "debut_s": 26.04,
+   "fin_s": 31.12,
+   "texte": "Il était là. Plié. Repassé. J'avais planté ma tente DEVANT !",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Il était là. Plié. Repassé. J'avais planté ma tente DEVANT !",
+     "debut_s": 26.04,
+     "fin_s": 31.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 25.98,
+     "duree_s": 2.82,
+     "image": "plié, repassé : son visage se vide"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 28.8,
+     "duree_s": 2.26,
+     "image": "la tente, plantée DEVANT"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le pirate",
+   "debut_s": 31.12,
+   "fin_s": 40.47,
+   "texte": "Toutes les mères de ma ville, elles font ça. Le pirate, vingt ans qu'il cherche son trésor. Sa mère est venue. Et là, c'est quoi ? Il était assis dessus, le gars.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Toutes les mères de ma ville, elles font ça. Le pirate, vingt ans qu'il cherche son trésor. Sa mère est venue.",
+     "debut_s": 31.12,
+     "fin_s": 36.77
+    },
+    {
+     "qui": "mamiepirate",
+     "texte": "Et là, c'est quoi ?",
+     "debut_s": 36.78,
+     "fin_s": 38.48
+    },
+    {
+     "qui": "yanis",
+     "texte": "Il était assis dessus, le gars.",
+     "debut_s": 38.44,
+     "fin_s": 40.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 31.06,
+     "duree_s": 1.98,
+     "image": "un immeuble en coupe : six mères, six lumières"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 33.04,
+     "duree_s": 2.51,
+     "image": "le pirate cherche… assis dessus"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 35.55,
+     "duree_s": 1.17,
+     "image": "sa mère est venue"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 36.72,
+     "duree_s": 1.66,
+     "image": "« Et là, c'est quoi ? » (la mère du pirate)"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 38.38,
+     "duree_s": 2.03,
+     "image": "il était assis dessus, le gars"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le télescope",
+   "debut_s": 40.47,
+   "fin_s": 51.01,
+   "texte": "Des savants cherchent des extraterrestres. Un télescope à deux milliards. Une maman passe, avec ses courses. Et là, c'est quoi ? Bonjour. BONJOUR ?!",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Des savants cherchent des extraterrestres. Un télescope à deux milliards. Une maman passe, avec ses courses.",
+     "debut_s": 40.47,
+     "fin_s": 47.11
+    },
+    {
+     "qui": "courses",
+     "texte": "Et là, c'est quoi ?",
+     "debut_s": 47.13,
+     "fin_s": 48.9
+    },
+    {
+     "qui": "alien",
+     "texte": "Bonjour.",
+     "debut_s": 48.98,
+     "fin_s": 50.07
+    },
+    {
+     "qui": "yanis",
+     "texte": "BONJOUR ?!",
+     "debut_s": 49.87,
+     "fin_s": 50.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 40.41,
+     "duree_s": 2.4,
+     "image": "trois savants, un œil chacun ; derrière eux, quelqu'un attend son tour"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 42.81,
+     "duree_s": 2.02,
+     "image": "un télescope à deux milliards"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 44.83,
+     "duree_s": 2.24,
+     "image": "une maman passe avec ses courses"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 47.07,
+     "duree_s": 2.74,
+     "image": "« Et là, c'est quoi ? » : « Bonjour. »"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 49.81,
+     "duree_s": 1.14,
+     "image": "« BONJOUR ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Comment vous faites",
+   "debut_s": 51.01,
+   "fin_s": 55.21,
+   "texte": "Mais comment vous FAITES ?! Ben… on regarde.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Mais comment vous FAITES ?!",
+     "debut_s": 51.01,
+     "fin_s": 52.7
+    },
+    {
+     "qui": "maman",
+     "texte": "Ben… on regarde.",
+     "debut_s": 52.81,
+     "fin_s": 54.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 50.95,
+     "duree_s": 1.8,
+     "image": "toutes les mères ; il tourne au milieu"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 52.75,
+     "duree_s": 2.4,
+     "image": "« Ben… on regarde. » : les épaules, toutes ensemble"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Les lunettes",
+   "debut_s": 55.21,
+   "fin_s": 60.73,
+   "texte": "Et puis un matin, maman cherche ses lunettes. Dans toute la maison. Elles sont sur sa tête.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Et puis un matin, maman cherche ses lunettes. Dans toute la maison. Elles sont sur sa tête.",
+     "debut_s": 55.21,
+     "fin_s": 60.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 55.15,
+     "duree_s": 2.63,
+     "image": "un matin, maman cherche ses lunettes"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 57.78,
+     "duree_s": 1.3,
+     "image": "dans toute la maison"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 59.07,
+     "duree_s": 1.6,
+     "image": "elles sont sur sa tête"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Mon moment",
+   "debut_s": 60.73,
+   "fin_s": 64.96,
+   "texte": "J'attends ça depuis que je suis né. Et là… c'est quoi ?",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "J'attends ça depuis que je suis né. Et là… c'est quoi ?",
+     "debut_s": 60.73,
+     "fin_s": 64.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 60.67,
+     "duree_s": 0.91,
+     "image": "au ralenti, la cape prend le vent"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 61.59,
+     "duree_s": 0.95,
+     "image": "tout le quartier est à sa fenêtre"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 62.54,
+     "duree_s": 2.36,
+     "image": "« Et là… c'est quoi ? »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Pour voir",
+   "debut_s": 64.96,
+   "fin_s": 69.36,
+   "texte": "C'était pour voir si tu regardais. Elle est trop forte, wesh.",
+   "repliques": [
+    {
+     "qui": "maman",
+     "texte": "C'était pour voir si tu regardais.",
+     "debut_s": 64.96,
+     "fin_s": 67.03
+    },
+    {
+     "qui": "yanis",
+     "texte": "Elle est trop forte, wesh.",
+     "debut_s": 67.27,
+     "fin_s": 69.11
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 64.9,
+     "duree_s": 2.3,
+     "image": "elle baisse ses lunettes, lui tapote la joue ; le projecteur s'éteint"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 67.21,
+     "duree_s": 2.1,
+     "image": "un bras entre, lui rend sa chaussette"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 69.36,
+   "fin_s": 72.38,
+   "texte": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+     "debut_s": 69.36,
+     "fin_s": 72.12
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 69.3,
+     "duree_s": 4.07,
+     "image": "et toi ? derrière, la chaussette était sur l'oreille du chat"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ta mère, elle l'a trouvé où, ton truc ?"
+}

@@ -6,8 +6,8 @@ import { G, PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type Mb
 import { assisSur, flechit, melAngle, mixP, plante, regarde, respire, saisir, squelette, suit, trajet } from "../../../physique/mouvement";
 import { ECH, F, FACE, FACE_MER, aReculons, habitant, ou as corps, perso, recule, type ActeurM, type Face, type Nom, type Passant } from "../../commun";
 import { D_PLOUF, H, K, deb, fin, plongeon, type Plongeon, type Seg } from "./coupe";
-import { ARRIERE, BANC, CHARIOT, FON, H_FOND, H_MARG, OEILS, R_EXT, X0, Y, Z_DOS } from "./decor";
-import { X_PERLE, Z_PERLE, aiguilles, cornet3, mouette, tricot } from "./objets";
+import { ARRIERE, BANC, CHARIOT, FON, H_FOND, OEILS, R_EXT, X0, Y, Z_DOS } from "./decor";
+import { X_PERLE, Z_PERLE, aiguilles, cornet3, tricot } from "./objets";
 
 type O = { ry?: number; bg?: Mb; bd?: Mb; tete?: [number, number, number?]; regard?: V3; torse?: number; roulis?: number; fort?: number; ouv?: 0 | 1 | 2; g?: V3; d?: V3; kg?: number; kd?: number; plus?: ActeurM["plus"]; plie?: number; touche?: string[]; saisit?: string[]; glisse?: boolean; id?: string };
 /** Pose debout, pieds plantés ; `g` / `d` : points du monde que touchent les mains. */
@@ -37,7 +37,7 @@ const pieds = (b: V3, ry: number, rx: number, y: number, e: number): V3 => { con
 const P0: Pose = { bg: [0, 0.06, -0.05], bd: [0, 0.06, -0.05], jg: [0, 0.03, 0.04], jd: [0, 0.03, 0.04], tete: [0, 0, 0] };
 const po = (o: Partial<Pose>): Pose => ({ ...P0, ...o });
 /** Temps relatifs au plouf : il se relève en salua(n)t ; `salue` et `leve` = délais après le plouf (Infinity : jamais dans ce plan). */
-export type SpecPlouf = Plongeon & { leve?: number; salue?: number; z0?: number; v?: number };
+export type SpecPlouf = Plongeon & { leve?: number; salue?: number; v?: number };
 export const specPlouf = (d: Donnees, s: Seg): SpecPlouf | null => {
   const q = plongeon(d, s); if (!q) return null;
   switch (s) {
@@ -126,7 +126,7 @@ export function perle(T: number, o: OPerle = {}): ActeurM {
 }
 /** Le petit (ou le garçon) assis à côté d'elle, jambes ballantes. */
 const X_COTE = X_PERLE - 1.14;
-const aCote = (T: number, nom: "petit" | "garcon", face: Face, o: O = {}): ActeurM => { const e = ECH[nom], p: V3 = [X_COTE - (nom === "garcon" ? 0.22 : 0), Y, Z_PERLE + 0.02]; let q = respire(assisSur(T, ASSISE(), e, 5, { bg: o.bg, bd: o.bd }), T, 5); q.tete = o.tete ?? [0, 0.02, 0]; if (nom === "petit") { q.jg = [q.jg[0], 0.04, (q.jg[2] ?? 1) + 0.16 * Math.sin(T * 3.4)]; q.jd = [q.jd[0], 0.04, (q.jd[2] ?? 1) - 0.16 * Math.sin(T * 3.4)]; } const sq = squelette(p, FACE_MER, q, e), gen = (m: typeof sq.genouG, x: number): V3 => pt(m, [x, 0.36, 0.02]); q = saisir(p, FACE_MER, e, q, { g: gen(sq.genouG, 0.05), d: gen(sq.genouD, -0.05) }, 1); /* les mains sur les genoux */ return perso(nom, p, FACE_MER, q, face, { ouv: o.ouv, assise: true, posture: "assis", etat: { saisit: ["dossier", "banc"], enLair: nom === "petit" }, plus: o.plus } as Partial<ActeurM>); };
+const aCote = (T: number, nom: "petit" | "garcon", face: Face, o: O = {}): ActeurM => { const e = ECH[nom], p: V3 = [X_COTE - (nom === "garcon" ? 0.3 : 0), Y, Z_PERLE + 0.02]; let q = respire(assisSur(T, ASSISE(), e, 5, { bg: o.bg, bd: o.bd }), T, 5); q.tete = o.tete ?? [0, 0.02, 0]; if (nom === "petit") { q.jg = [q.jg[0], 0.04, (q.jg[2] ?? 1) + 0.16 * Math.sin(T * 3.4)]; q.jd = [q.jd[0], 0.04, (q.jd[2] ?? 1) - 0.16 * Math.sin(T * 3.4)]; } const sq = squelette(p, FACE_MER, q, e), gen = (m: typeof sq.genouG, x: number): V3 => pt(m, [x, 0.36, 0.02]); q = saisir(p, FACE_MER, e, q, { g: gen(sq.genouG, 0.05), d: gen(sq.genouD, -0.05) }, 1); /* les mains sur les genoux */ return perso(nom, p, FACE_MER, q, face, { ouv: o.ouv, assise: true, posture: "assis", etat: { saisit: ["dossier", "banc"], enLair: nom === "petit" }, plus: o.plus } as Partial<ActeurM>); };
 
 // ------------------------------------------------------------------ Se retourner
 /** Demi-tour sur place, à petits pas : le corps passe de la mer (π) à la ville (0) entre `t0` et `t0 + d`. */
@@ -147,7 +147,7 @@ export const chuteBoules = (d: Donnees) => { const k = K(d); return { t0: k.tomb
 
 // ------------------------------------------------------------------ L'arrière des maisons : les fenêtres qu'on perce
 /** Instant où chaque fenêtre s'ouvre. Les deux premières sont celles du plan rapproché. */
-export const ouvre = (d: Donnees, n: number): number => { const k = K(d), a = deb(d, "FEN-1"), b = deb(d, "FEN-2"); void k; return n === 0 ? a - 0.35 : n === 1 ? a + 0.34 : n < 6 ? b + 0.1 + 0.16 * (n - 2) : b + 0.2 + 0.095 * (n - 5); };
+export const ouvre = (d: Donnees, n: number): number => { const a = deb(d, "FEN-1"), b = deb(d, "FEN-2"); return n === 0 ? a - 0.35 : n === 1 ? a + 0.34 : n < 6 ? b + 0.1 + 0.16 * (n - 2) : b + 0.2 + 0.095 * (n - 5); };
 /** Quelqu'un penché à sa nouvelle fenêtre : le bas du corps est derrière le mur. */
 function auBalcon(T: number, n: number, t0: number): ActeurM | null {
   const k = k01(T, t0 + 0.3, t0 + 0.62); if (k < 0.02) return null; const q = OEILS[n], i = [7, 11, 3, 5, 9, 1, 4, 13, 2, 6, 10, 0, 8, 12][n % 14], e = n % 3 === 1 ? 0.68 : 0.9, salut = n % 2 === 0;
@@ -197,7 +197,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
     case "DEU-1": { const r = k01(T, k.perle2, k.perle2 + 0.4); A.push(perle(T), aCote(T, "garcon", F("normal", "haut", "doux"), { tete: [-0.75 * r, 0.02, 0], ouv: bavarde(T, k.perle2 + 0.2, a1 - 0.12, 1) }), hab(T, "v8", 8, [X0 - 2.6, Y, 15.0], FACE.loin), hab(T, "v9", 3, [X0 - 1.2, Y, 14.8], FACE.doux, { ech: 0.72 }), hab(T, "v7", 0, [X_PERLE + 6.6, Y, 19.4], FACE.loin)); return A; }
     case "DEU-2": A.push(perle(T, { vite: 1 - k01(T, a0 + 0.35, a0 + 0.9), face: T > a0 + 0.6 ? F("haut", "inquiet", "ferme", [0, 0]) : F("bas", "doux", "ferme"), tete: [0, mel(0.3, 0.04, k01(T, a0 + 0.45, a0 + 0.95)), 0] }), aCote(T, "garcon", F("normal", "haut", "ferme"), { tete: [-0.8, 0.02, 0] })); return A;
     case "DEU-3": A.push(perle(T, { vite: 0.15, tremble: k01(T, a0, k.mains), file: k01(T, k.tremblaient + 0.05, a1 - 0.2), face: F("bas", "inquiet", "pince"), tete: [0, 0.32, 0] }), aCote(T, "garcon", F("grand", "inquiet", "ferme"), { tete: [-0.7, 0.24, 0] })); return A;
-    case "DEU-4": case "DEU-5": case "DEU-6": { const f = s === "DEU-4" ? F("normal", "inquiet", "ferme") : F("grand", "doux", "doux"); A.push(perle(T, { vite: 0, tremble: 0.35, file: 1, ouv: dit(d, T, 4, 186, 197), face: f, tete: [0.03 * Math.sin(T * 0.9), mel(0.14, -0.02, s === "DEU-4" ? k01(T, a0, a0 + 0.6) : 1), 0] }), aCote(T, "garcon", F("grand", "haut", "ferme"), { tete: [s === "DEU-4" ? mel(-0.8, -0.6, k01(T, k.nous - 0.5, k.nous - 0.1)) : -0.72, 0.0, 0] })); if (s === "DEU-5") A.push(hab(T, "v8", 8, [X0 - 2.6, Y, 15.0], FACE.loin), hab(T, "v7", 0, [X_PERLE + 6.6, Y, 19.4], FACE.loin)); return A; }
+    case "DEU-4": case "DEU-5": case "DEU-6": { const f = s === "DEU-4" ? F("normal", "inquiet", "ferme") : F("grand", "inquiet", "ferme"); A.push(perle(T, { vite: 0, tremble: 0.35, file: 1, ouv: dit(d, T, 4, 186, 197), face: f, tete: [0.03 * Math.sin(T * 0.9), mel(0.14, -0.02, s === "DEU-4" ? k01(T, a0, a0 + 0.6) : 1), 0] }), aCote(T, "garcon", F("grand", "haut", "ferme"), { tete: [s === "DEU-4" ? mel(-0.8, -0.6, k01(T, k.nous - 0.5, k.nous - 0.1)) : -0.72, 0.0, 0] })); if (s === "DEU-5") A.push(hab(T, "v8", 8, [X0 - 2.6, Y, 15.0], FACE.loin), hab(T, "v7", 0, [X_PERLE + 6.6, Y, 19.4], FACE.loin)); return A; }
 
     // ---------------------------------------------------------------- Chapitre 6 : elle se retourne la première
     case "VIL-1": { const po1 = k01(T, k.madame, k.madame + 0.42); A.push(perle(T, { vite: 1 - k01(T, a0, a0 + 0.3), pose: 0, face: po1 > 0.5 ? F("normal", "doux", "doux") : F("bas", "doux", "ferme"), tete: [0, mel(0.3, -0.04, po1), 0] })); A.push(...rangDos(T, 2)); return A; }
@@ -232,4 +232,3 @@ function rangDos(T: number, v: 0 | 1 | 2): ActeurM[] {
   return D.map(([x, z, i, e], n) => hab(T, `r${v}${n}`, i, [x, Y, z], FACE.loin, { ech: e }));
 }
 export { corps };
-void H_MARG; void mouette;

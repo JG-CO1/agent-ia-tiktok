@@ -1,0 +1,317 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "armoire",
+  "episode": "humour-maman-trouve",
+  "id": "humour-maman-trouve",
+  "titre": "DANS MA VILLE, QUAND TA MÈRE CHERCHE… ELLE TROUVE 😂",
+  "publication": {
+    "titre": "Dans ma ville, quand ta mère cherche… elle TROUVE 😂",
+    "bio": [
+      "Trois jours que je cherche mon pull. Dans mon armoire. J'ai pris une corde et un casque.",
+      "Ma mère est venue. Ça a duré une seconde."
+    ],
+    "question": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Maman",
+      "#Drole",
+      "#Sketch",
+      "#Famille"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Trois jours que je cherche mon pull. Dans mon armoire.",
+      "gardee": true
+    },
+    {
+      "texte": "Je descends en rappel dans mon armoire."
+    },
+    {
+      "texte": "J'ai campé devant mon pull. Je l'ai pas vu."
+    },
+    {
+      "texte": "« Si je viens et que je le trouve… » Toute la ville s'arrête."
+    },
+    {
+      "texte": "Le pirate cherchait son trésor. Sa mère est venue."
+    }
+  ],
+  "twist": "Yanis (13 ans, héros) cherche son pull depuis trois jours dans son armoire, un canyon de vêtements où il descend en rappel et croise un monsieur qui cherche ses chaussettes depuis le CP. Il appelle sa mère : « T'as bien regardé ? Si je viens et que je le trouve… » Toute la ville se fige. Une seconde : « Et là, c'est quoi ? » Le pull est là, plié, repassé, éclairé comme dans un musée ; il avait campé devant. Toutes les mères de la ville ont ce don : la mère du pirate (il était assis sur son trésor), une dame qui rentre des courses devant le télescope à deux milliards (l'extraterrestre fait coucou). Il craque : « Mais comment vous FAITES ? — Ben… on regarde. » Et puis un matin, sa mère cherche ses lunettes : elles sont sur sa tête. Il attend ce moment depuis sa naissance : « Et là… c'est quoi ? » Silence. « C'était pour voir si tu regardais. »",
+  "cloture": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "pull",
+    "armoire",
+    "trésor",
+    "lunettes",
+    "maman",
+    "Maman",
+    "regardé",
+    "quoi"
+  ],
+  "mots_rouges": [
+    "trois",
+    "Trois",
+    "OUI",
+    "LÀ",
+    "FAITES",
+    "BONJOUR",
+    "seconde"
+  ],
+  "voix_persos": {
+    "yanis": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "maman": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "mamiepirate": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.02,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "courses": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "chaussettes": {
+      "voice_id": "DbbNuBL7lf62XwY7arQb",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "alien": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.0,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.25
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Trois jours",
+      "texte": "Trois jours que je cherche mon pull. Dans mon armoire.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Trois jours que je cherche mon pull. Dans mon armoire.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le monsieur",
+      "texte": "J'ai une corde, un casque. J'ai croisé un monsieur. Il cherche ses chaussettes. Depuis le CP. Courage, petit.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "J'ai une corde, un casque. J'ai croisé un monsieur. Il cherche ses chaussettes.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "chaussettes",
+          "texte": "Depuis le CP. Courage, petit.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Bien regardé",
+      "texte": "Maman ! Il est PAS LÀ, mon pull ! T'as bien regardé ? OUI ! Si je viens, et que je le trouve…",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Maman ! Il est PAS LÀ, mon pull !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "maman",
+          "texte": "T'as bien regardé ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "yanis",
+          "texte": "OUI !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "maman",
+          "texte": "Si je viens, et que je le trouve…",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La ville s'arrête",
+      "texte": "Dans ma ville, quand ta mère dit ça, même les pigeons s'arrêtent.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Dans ma ville, quand ta mère dit ça, même les pigeons s'arrêtent.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Une seconde",
+      "texte": "Elle arrive. Une seconde. Et là, c'est quoi ?",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Elle arrive. Une seconde.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "maman",
+          "texte": "Et là, c'est quoi ?",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Plié, repassé",
+      "texte": "Il était là. Plié. Repassé. J'avais planté ma tente DEVANT !",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Il était là. Plié. Repassé. J'avais planté ma tente DEVANT !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le pirate",
+      "texte": "Toutes les mères de ma ville, elles font ça. Le pirate, vingt ans qu'il cherche son trésor. Sa mère est venue. Et là, c'est quoi ? Il était assis dessus, le gars.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Toutes les mères de ma ville, elles font ça. Le pirate, vingt ans qu'il cherche son trésor. Sa mère est venue.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "mamiepirate",
+          "texte": "Et là, c'est quoi ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "yanis",
+          "texte": "Il était assis dessus, le gars.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le télescope",
+      "texte": "Des savants cherchent des extraterrestres. Un télescope à deux milliards. Une maman passe, avec ses courses. Et là, c'est quoi ? Bonjour. BONJOUR ?!",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Des savants cherchent des extraterrestres. Un télescope à deux milliards. Une maman passe, avec ses courses.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "courses",
+          "texte": "Et là, c'est quoi ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "alien",
+          "texte": "Bonjour.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "yanis",
+          "texte": "BONJOUR ?!",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Comment vous faites",
+      "texte": "Mais comment vous FAITES ?! Ben… on regarde.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Mais comment vous FAITES ?!",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "maman",
+          "texte": "Ben… on regarde.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Les lunettes",
+      "texte": "Et puis un matin, maman cherche ses lunettes. Dans toute la maison. Elles sont sur sa tête.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Et puis un matin, maman cherche ses lunettes. Dans toute la maison. Elles sont sur sa tête.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Mon moment",
+      "texte": "J'attends ça depuis que je suis né. Et là… c'est quoi ?",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "J'attends ça depuis que je suis né. Et là… c'est quoi ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pour voir",
+      "texte": "C'était pour voir si tu regardais. Elle est trop forte, wesh.",
+      "repliques": [
+        {
+          "qui": "maman",
+          "texte": "C'était pour voir si tu regardais.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "yanis",
+          "texte": "Elle est trop forte, wesh.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Et toi, ta mère, elle l'a trouvé où, ton truc ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

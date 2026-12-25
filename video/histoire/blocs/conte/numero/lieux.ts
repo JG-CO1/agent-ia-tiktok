@@ -113,7 +113,7 @@ function cantine(): ListeO {
   table(L, tr(null, [0, 0, (TB.z0 + TB.z1) / 2]), [TB.hx * 2, TB.h, TB.z1 - TB.z0], "#F0C27A"); bx(L, [0, TB.h + 0.002, (TB.z0 + TB.z1) / 2], [0.05, 0.004, TB.z1 - TB.z0 - 0.02], "#D8A45A", "bois", N, null, N, false);
   for (const q of TABLES) pieds(L, q, "#4F8AD8");
   TABLES.forEach((q, k) => { const M = repere(q.p, q.ry); for (const s of [-1, 1]) for (const r of [-1, 1]) { const o = tr(M, [s * 0.32, HT, r * 0.44]); const e = o.elements; assiette(L, [e[12], e[13], e[14]], (k + r) % 2); if ((k + s) % 2) verre(L, [e[12] + 0.05, e[13], e[14] + 0.32], ["#7CC4FF", "#FF9A9A", "#B4E08A"][(k + r + 3) % 3]); } });
-  for (const [x, z] of [[-3.3, -4.6], [0.4, -4.8], [4.0, -4.4], [0, -1.6], [-4.2, 0.6], [4.2, 0.4]]) { const nb = L.b.length, nc = L.c.length; suspension(L, [x, 4.1, z], HS + 0.1, "#F0705A", 0.55); for (const w of [...L.b.slice(nb), ...L.c.slice(nc)]) if (w.c === "#22201E") w.k = "sans"; } // le fil ne projette pas de barre noire sur les bras
+  for (const [x, z] of [[-3.3, -4.6], [0.4, -4.8], [4.0, -4.4], [0, -1.6], [-4.2, 0.6], [4.2, 0.4]]) suspension(L, [x, 4.1, z], HS + 0.1, "#F0705A", 0.55);
   plante(L, [6.2, 0, -6.6], 1.7, 0, "#C86A3E", 3); plante(L, [-6.3, 0, 3.6], 1.5, 0, "#C86A3E", 6); for (let i = 0; i < 4; i++) bx(L, [0, HS + 0.1, -4.6 + 6.2 * i], [14.2, 0.16, 6.2], "#FFF6E2", "platre", N, null, N, false);
   return L;
 }

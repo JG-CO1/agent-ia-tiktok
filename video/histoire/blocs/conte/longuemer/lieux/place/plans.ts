@@ -44,8 +44,8 @@ const parPoints = (P: Array<[number, V3, V3, number]>, t: number): { p: V3; v: V
   const herm = (g: (x: [number, V3, V3, number]) => number) => { const ma = i ? (g(c) - g(a)) / (c[0] - a[0]) : 0, mb = i + 2 < P.length ? (g(d) - g(b)) / (d[0] - b[0]) : 0, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * g(b) + (u3 - 2 * u2 + u) * h * ma + (-2 * u3 + 3 * u2) * g(c) + (u3 - u2) * h * mb; };
   return { p: [0, 1, 2].map((n) => herm((x) => x[1][n])) as V3, v: [0, 1, 2].map((n) => herm((x) => x[2][n])) as V3, f: herm((x) => x[3]) };
 };
-/** Milieu de madame Perle assise, et du duo sur le banc. */
-const PE: V3 = [X_PERLE, Y + 1.12, Z_PERLE - 0.3], DUO: V3 = [X_PERLE - 0.55, Y + 1.12, Z_PERLE - 0.3];
+/** Milieu du duo assis sur le banc. */
+const DUO: V3 = [X_PERLE - 0.55, Y + 1.12, Z_PERLE - 0.3];
 
 export const PLANS: PlanLong[] = [
   // ================================================================= Chapitre 1 : le facteur, trois saisons, la même fontaine
@@ -90,4 +90,3 @@ export const PLANS: PlanLong[] = [
   pl("FEN-4", "Le facteur tombe encore dans la fontaine : cette fois il marche en avant, fier, le nez en l'air", (_c, k) => plongeonCam(0.02, 0.1, k, 10.6, 1.8)),
   pl("FEN-5", "…mais ça, c'est lui : le canard sur la tête, il salue, tout le monde rit ; 13", (_c, k) => vue(m([X0 + 3.6, Y + 1.9, 10.4], [X0 + 2.8, Y + 1.8, 11.2], k), [X0 - 0.4, Y + 1.25, 19.6], 40, 0.5, 0.52, MOYEN)),
 ];
-void PE;

@@ -38,7 +38,7 @@ export const texEtapes = (): Tx => texture("oy-etapes", 800, 980, (c) => {
 export const texVille = (): Tx => texture("oy-ville", 900, 460, (c) => { c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, 900, 460); c.strokeStyle = "#D8242A"; c.lineWidth = 44; rr(c, 22, 22, 856, 416, 34); c.stroke(); ecrire(c, "LE COULOIR", 450, 168, 740, 160, "#1A1A22"); ecrire(c, "40 HABITANTS", 450, 326, 700, 104, "#1A1A22"); });
 export const texTableau = (): Tx => texture("oy-tableau", 1100, 420, (c) => {
   c.fillStyle = "#1F4438"; c.fillRect(0, 0, 1100, 420); for (let i = 0; i < 30; i++) { c.fillStyle = `rgba(255,255,255,${0.012 + 0.03 * al(i)})`; c.beginPath(); c.ellipse(al(i * 3) * 1100, al(i * 5) * 420, 60 + 100 * al(i * 7), 10 + 14 * al(i * 9), al(i) * 3, 0, 2 * PI); c.fill(); } c.strokeStyle = "#B8854A"; c.lineWidth = 30; c.strokeRect(15, 15, 1070, 390);
-  ecrire(c, "BON + BON + BON", 550, 138, 960, 130, "#FFFFFF", undefined, MAIN); ecrire(c, "= JAMAIS", 550, 288, 760, 150, "#FFE07A", undefined, MAIN);
+  ecrire(c, "BON + BON + BON", 680, 138, 750, 112, "#FFFFFF", undefined, MAIN); ecrire(c, "= JAMAIS", 680, 288, 700, 150, "#FFE07A", undefined, MAIN);
 });
 /** La toise : on y lit toute une enfance passée à attendre. */
 export const texToise = (): Tx => texture("oy-toise", 420, 1500, (c) => {

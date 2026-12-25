@@ -12,8 +12,7 @@ import { H, K, deb, ouDe, type Ou, type Seg } from "./coupe";
 import { A_COMPT, ARRIERE, CHARIOT, FON, H_EAU, H_REV, OEILS, REV, R_EXT, X0, Y, Z_DOS, fixe, surMargelle } from "./decor";
 import { CORNET, chuteBoules, foule, jeu, ouvre, qui, specPlouf } from "./jeu";
 import { BATEAUX, GENOUX, X_PERLE, bandeTournante, bateau, boule, canard, dessineBande, eauPort, filets, flaques, gerbe, lettres, mouette, panier, tourDuPort } from "./objets";
-import { RATIO_COMPTEUR, texCompteur, texReflet } from "./toile";
-import { texHorizon } from "./toile";
+import { RATIO_COMPTEUR, texCompteur, texHorizon, texReflet } from "./toile";
 
 // ------------------------------------------------------------------ Éclairages
 const la = (p: V3, c: string, i: number, dd = 12): Lampe => ({ p, c, i, dd });

@@ -166,8 +166,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (pl === "plateau") {
     const x = mel(1.35, 0, 1 - (1 - borne((T - e.entre) / 0.72)) ** 2.4), h = mel(0.3, 0, k01(T, e.pose - 0.4, e.pose)); couvert(L, T, { plateau: [0.33 + x * 0.9, TB.h + h, -0.34], tremble: 1.6 * Math.sin((T - e.pose) * 26) * fen(T, e.entre, e.entre + 0.2, e.pose + 0.15, e.pose + 0.6), feutre: FEU }); if (A) bout(L, A, T, 0.45, 0.6, 1, [0.9, 0, 0.45]);
-    // ses deux mains tiennent le plateau par le bord, le posent, le lâchent et se retirent par la droite
-    const la = lisse(borne((T - e.pose - 0.16) / 0.42)); if (la < 0.98) for (const s of [-1, 1]) { const m: V3 = [0.33 + x * 0.9 + 0.33 + 1.15 * la, TB.h + h + 0.08 + 0.16 * Math.sin(PI * Math.min(1, la * 1.4)), -0.34 + 0.26 * s]; brasRaye(L, m, [-1, -0.3, 0.12 * s], 15); }
+    // ses deux mains tiennent le plateau par le bord, le posent, le lâchent et se retirent par la droite (la main de devant un peu plus bas : son ombre ne barre pas l'autre manche)
+    const la = lisse(borne((T - e.pose - 0.16) / 0.42)); if (la < 0.98) for (const s of [-1, 1]) { const m: V3 = [0.33 + x * 0.9 + 0.33 + 1.15 * la, TB.h + h + (s > 0 ? 0.03 : 0.12) + 0.16 * Math.sin(PI * Math.min(1, la * 1.4)), -0.34 + 0.26 * s]; brasRaye(L, m, [-1, -0.3, -0.08 * s], 15); }
     return L;
   }
   const dep = pl === "effet", G = pousse(dep ? T - e.p : pl === "zoe" || pl === "recommence" || pl === "debut" || pl === "question" ? 99 : -9), R = refait(d, T), W = T - e.p;
