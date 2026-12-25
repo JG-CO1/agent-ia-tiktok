@@ -34,7 +34,7 @@ export const PLANS_WIFI: PlanGen[] = [
   P("s4p3", "« Assieds-toi. » : le fauteuil arrive tout seul", 3, 8, (c) => { const e = E(N(c)); return v(plus(m3([2.35, 1.7, 5.3], [2.7, 1.65, 4.77], lisse(c.p)), coup(c.T, e.colle + 0.2, 0.06)), [3.1, 1.45, -1.7], 55, 0.5, 0.5, { flou: 0.15 }); }),
   // 5. DIX-SEPT
   P("s5p1", "dix-sept chiens : le fauteuil file devant les cadres", 4, 0, (c) => { const x = fauteuilG(N(c), c.T).x; return v([x + mel(-0.9, 0.5, lisse(c.p)), 1.95, 7.2], [x - 0.35, 2.0, ZG], 50, 0.5, 0.5, { flou: 0.15 }); }),
-  P("s5p2", "dix-sept histoires : la pile de classeurs monte", 4, 2, (c) => { const x = 6.5 * PAS + 1.15; return v(m3([x + 0.1, 1.8, 8.8], [x - 0.25, 1.9, 9.1], lisse(c.p)), [x - 0.3, 1.75, ZG + 0.3], 50, 0.5, 0.5, { flou: 0.2 }); }),
+  P("s5p2", "dix-sept histoires : la pile de classeurs monte", 4, 2, (c) => { const x = 6.5 * PAS + 1.15; return v(m3([x - 0.1, 1.8, 8.8], [x - 0.35, 1.9, 9.1], lisse(c.p)), [x - 0.5, 1.75, ZG + 0.3], 53, 0.5, 0.5, { flou: 0.2 }); }),
   P("s5p3", "Médor Deux", 4, 4, (c) => v(m3([MEDOR2 - 0.9, 2.0, 10.6], [MEDOR2 + 0.1, 2.2, 10.37], lisse(c.p)), m3([MEDOR2 - 0.75, 2.2, 0], [MEDOR2 + 0.02, 2.45, -0.2], lisse(c.p)), 55, 0.5, 0.5, { flou: 0.05 })),
   P("s5p4", "« C'était le premier. »", 4, 11, (c) => v(m3([MEDOR2 - 1.77, 1.7, 6.3], [MEDOR2 - 1.57, 1.65, 5.6], lisse(c.p)), [MEDOR2 - 1.09, 1.75, ZG + 0.2], 50, 0.5, 0.49, { flou: 0.45 })),
   // 6. LE TRACTEUR
@@ -44,7 +44,7 @@ export const PLANS_WIFI: PlanGen[] = [
   // 7. QUATORZE COUSINS
   P("s7p1", "dans le salon, y'a mes cousins", 6, 0, (c) => v(m3([0.07, 1.95, 3.7], [-0.23, 1.95, 3.18], lisse(c.p)), [-0.43, 1.5, -1.6], 55, 0.5, 0.5, { flou: 0.1 })),
   P("s7p2", "quatorze", 6, 6, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v(m3([-0.23, 1.95, 3.18], [0.0, 5.0, 12.0], k), m3([-0.43, 1.5, -1.6], [0.0, 1.3, -1.3], k), 55, 0.5, 0.52, { flou: 0.0 }); }),
-  P("s7p3", "le sapin ET les œufs de Pâques", 6, 8, (c) => v(m3([0.8, 3.2, 5.5], [0.6, 3.0, 5.0], lisse(c.p)), [-1.15, 1.75, -2.8], 55, 0.5, 0.5, { flou: 0.05 })),
+  P("s7p3", "le sapin ET les œufs de Pâques", 6, 8, (c) => v(m3([0.8, 3.2, 5.5], [0.6, 3.0, 5.0], lisse(c.p)), [-0.9, 1.75, -2.8], 55, 0.5, 0.5, { flou: 0.05 })),
   // 8. LE TIRET DU BAS
   P("s8p1", "« Le tiret du bas… »", 7, 0, (c) => { const p = c.p; return v(m3([0.95, 2.05, 2.7], [0.8, 1.95, 2.1], lisse(p)), [0.42, 1.55, -4.0], 50, 0.5, 0.5, { flou: 0.2 }); }),
   P("s8p2", "« … il est OÙ ?! » : le clavier est une ville", 7, 4, (c) => v(m3([0.2, 3.2, 8.9], [0.1, 3.9, 10.2], lisse(c.p)), m3([-0.3, 0.9, 0.0], [-0.35, 0.3, -1.4], lisse(c.p)), 50, 0.5, 0.48, { flou: 0.0, vig: 0.18 })),

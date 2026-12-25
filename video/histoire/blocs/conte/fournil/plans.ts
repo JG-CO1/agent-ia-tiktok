@@ -37,17 +37,17 @@ export const PLANS_FOURNIL: PlanGen[] = [
   // 2. LA BOULANGERIE
   P("rue", "la rue noire, les pavés mouillés, une seule vitrine allumée ; il passe devant", 2, 0, (c) => { const k = lisse(c.p); return v(m3([2.0, 2.4, 19.0], [0.8, 2.3, 17.2], k), [-0.3, 2.9, 1.5], 49, 0.5, 0.55, { flou: 0.0 }); }),
   P("vitrine", "« ouvert quand tu dors » : il lève la tête vers l'enseigne", 2, 8, (c) => { const k = pose(c, 1.3); return v(m3([-1.4, 1.5, 14.6], [-0.7, 1.55, 13.8], k), [0.1, 2.6, 2], 50, 0.5, 0.54, { flou: 0.02 }); }),
-  P("garde", "à travers la vitre, une dame mord dans un pain : son premier vélo tourne autour d'elle", 2, 12, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.2, 12.6], [-0.4, 2.15, 11.6], k), [-0.1, 1.85, 0], 45, 0.5, 0.52, { flou: 0.02 }); }),
+  P("garde", "à travers la vitre, une dame mord dans un pain : son premier vélo tourne autour d'elle", 2, 12, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.1, 12.4], [-0.4, 2.0, 11.4], k), [-0.05, 1.7, 0.3], 42, 0.5, 0.5, { flou: 0.02 }); }),
   // 3. LA BOULANGÈRE
   P("velo", "« Celui-là, c'est un premier vélo. » : elle pose le pain, le vélo en sort", 3, 0, (c) => CPT(0.6 * lisse(c.p))),
   P("finale", "« une finale gagnée » : un but, une coupe, des confettis", 3, 4, (c) => { const k = lisse(c.p); return v(m3([0.7, 2.6, 12.4], [0.35, 2.5, 11.9], k), [0.02, 1.78, 0.2], 45, 0.5, 0.57); }),
   P("chaud", "« Attention, il est encore chaud. » : elle souffle ; il touche, il retire la main", 3, 8, (c) => { const k = pose(c, 1.0); return v(m3([-1.3, 2.3, 12.4], [-0.8, 2.35, 11.9], k), [0.02, 1.78, 0.2], 45, 0.5, 0.57); }),
   // 4. ZÉRO COPAIN
-  P("zero", "de jour : la ronde des autres, de dos ; lui devant un casier vide", 4, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.4, 14.6], [-0.4, 2.2, 13.0], k), m3([-0.1, 1.95, 2], [0.0, 1.75, 2.6], k), 44, 0.5, 0.55, { flou: 0.0, bloom: 0.1, sat: 1.06, chaud: 0.02 }); }),
+  P("zero", "de jour : la ronde des autres, de dos ; lui devant un casier vide", 4, 0, (c) => { const k = lisse(c.p); return v(m3([0.5, 2.4, 14.8], [0.35, 2.2, 13.4], k), m3([0.05, 1.95, 2], [0.1, 1.75, 2.6], k), 44, 0.5, 0.55, { flou: 0.0, bloom: 0.1, sat: 1.06, chaud: 0.02 }); }),
   // 5. TOUS LES SOIRS
   P("soirs", "tous les soirs, il court au comptoir ; il mord", 5, 0, (c) => { const k = lisse(c.p); return v(m3([0.9, 2.4, 13.8], [0.2, 2.4, 12.6], k), [-0.1, 1.75, 0.6], 45, 0.5, 0.57); }),
-  P("pique", "un pique-nique : l'herbe, la nappe, quatre copains", 5, 7, (c) => { const k = pose(c, 1.0); return v(m3([0.5, 3.2, 14.6], [0.1, 2.9, 16.2], k), [0, 1.55, 5.2], 45, 0.5, 0.56, { flou: 0.0 }); }),
-  P("neige", "une bataille de boules de neige", 5, 9, (c) => { const k = pose(c, 1.0); return v(m3([-0.6, 2.2, 14.6], [-0.1, 2.4, 16.2], k), [0, 1.7, 5.2], 45, 0.5, 0.55, { flou: 0.0, chaud: 0.0 }); }),
+  P("pique", "un pique-nique : l'herbe, la nappe, quatre copains", 5, 7, (c) => { const k = pose(c, 1.0); return v(m3([0.5, 3.1, 14.4], [0.1, 2.8, 15.4], k), [0, 1.55, 5.2], 45, 0.5, 0.56, { flou: 0.0 }); }),
+  P("neige", "une bataille de boules de neige", 5, 9, (c) => { const k = pose(c, 1.0); return v(m3([-0.6, 2.2, 14.4], [-0.1, 2.4, 15.6], k), [0, 1.7, 5.2], 45, 0.5, 0.55, { flou: 0.0, chaud: 0.0 }); }),
   P("copains", "un muret, un soleil couchant : il rit à côté d'eux ; personne ne le regarde ; tout s'efface", 5, 13, (c) => { const k = k01(c.T, e(c).seul5 - 0.1, e(c).seul5 + 0.7), q = pose(c, 1.0); return v(m3(m3([0.7, 2.2, 14.0], [0.35, 2.3, 15.2], q), [-0.7, 2.0, 13.4], k), m3([0.2, 1.75, 5], [-0.7, 1.55, 5], k), 44, 0.5, 0.55, { flou: 0.0 }); }),
   // 6. LE PETIT PAIN
   P("tendu", "elle se baisse, et lui tend un petit pain", 6, 0, (c) => CPT(lisse(c.p), 0.5)),
@@ -58,7 +58,7 @@ export const PLANS_FOURNIL: PlanGen[] = [
   P("pasfete", "il attend la fête, un œil ouvert : rien", 7, 2, (c) => { const k = lisse(c.p); return v(m3([0.7, 2.1, 13.4], [0.1, 2.0, 12.6], k), [-0.5, 1.6, 5], 42, 0.5, 0.54, { ...FROID, flou: 0.1 }); }),
   P("fenetre", "une fenêtre se dresse dans la lumière bleue ; un doigt y dessine un rond dans la buée", 7, 8, (c) => { const k = pose(c, 1.0); return v(m3([-0.2, 2.2, 15.0], [0.3, 2.1, 14.4], k), [0.35, 1.7, 4.8], 45, 0.5, 0.54, { ...FROID, flou: 0.0 }); }),
   // 8. LE BANC
-  P("cour", "par le rond de buée : la cour, un banc, un garçon", 8, 0, (c) => { const k = lisse(c.p), p: V3 = m3([-0.2, 3.7, 6.6], [-0.35, 3.0, 3.4], k); return vue({ pos: p, look: m3([-0.6, 1.0, -4], [-0.95, -2.3, -10.6], k), fov: mel(48, 42, k) }, m3([-0.5, 2.6, 0], [-1, -2.6, -10.6], k), { ...FROID, flou: 0.0 }); }),
+  P("cour", "par le rond de buée : la cour, un banc, un garçon", 8, 0, (c) => { const k = lisse(c.p), p: V3 = m3([-0.3, 3.7, 4.9], [-0.42, 3.0, 2.5], k); return vue({ pos: p, look: m3([-0.6, 1.0, -4], [-0.95, -2.3, -10.6], k), fov: mel(48, 42, k) }, m3([-0.5, 2.6, 0], [-1, -2.6, -10.6], k), { ...FROID, flou: 0.0 }); }),
   P("seul", "il mange un pain, tout seul ; on ne voit pas son visage", 8, 10, (c) => { const k = lisse(c.p); return v(m3([2.6, 6.4, 12.4], [1.6, 5.0, 11.0], k), [0, 1.15, 0], 42, 0.5, 0.52, { ...FROID, flou: 0.05 }); }),
   // 9. C'EST MOI
   P("garcon", "il lève la tête : une écharpe rouge", 9, 0, (c) => { const k = pose(c, 1.1); return v(m3([0.9, 2.0, 10.4], [0.4, 1.9, 9.4], k), [0, 1.3, 0], 40, 0.5, 0.54, { flou: 0.12 }); }),
