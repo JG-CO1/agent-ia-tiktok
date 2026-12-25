@@ -37,7 +37,7 @@ function instants(d: Donnees) {
     frere: m("bdansmatete"), entendu: m("bentendu"), regarde: m("bregarde"), perdu: m("bperdu"), finVoix: bout(d, "bperdu"),
     bosses: m("bbosses"), cogne: m("bcogne"), tout: m("btout"), fichait: m("bfichait"), compris: m("bcompris2"), donne: m("bdonne"), premiere: m("bpremiere"), chuteMot: m("bchute1"),
     tomber: m("btomber"), couru: m("bcouru"), bord: m("bbord"), fissure: m("bfissure2"), vasy: m("bvasy"), fort: m("bfort"), finFort: bout(d, "bfort"), /** Bako charge */ charge: m("btapeplus"),
-    tape: m("btape2"), ouvre: m("bouvert"), yeux: m("byeux"), lachait: m("bjaivu"), comprenait: m("bcomprenait"), laisser: m("blaisser"), attrape: m("battrape"), main: m("bmain"),
+    tape: m("btape2"), ouvre: m("bouvert") - 0.24, yeux: m("byeux"), lachait: m("bjaivu"), comprenait: m("bcomprenait"), laisser: m("blaisser"), attrape: m("battrape"), main: m("bmain"),
     pourquoi: m("bpourquoi"), jsaispas: m("bjsaispas"), quelquun: m("bquelquun"), appris: m("bappris"), finAppris: bout(d, "bappris"),
     assis: m("bassis"), mains: m("bsesmains"), tremblent: m("btremblent"), peur: m("bpeur"), finPeur: bout(d, "bpeur"), tusais: m("btusais"), toi: m("btoi"), petit: m("bpetit"), finPetit: bout(d, "bpetit"),
     venger: m("bvenger"), qui: m("bqui"), frere2: m("bsonpetit"), fin: m("bfrere"), finFrere: bout(d, "bfrere"),

@@ -32,12 +32,12 @@ export const LIEU: LieuAtelier = {
   mobile,
   effets: (d, T, cam, ou) => {
     const L = liste(), j = jeu(d, T), k = K(d);
-    if (ou === "pied") { anneau(L, T); chiffre(L, j.nino, 9, T, cam); lueur(L, [PIED[0], PIED[1] + 109, PIED[2] + 6], cam.pos, 11, 0.7, "#FFE0B4"); return L; }
+    if (ou === "pied") { anneau(L, T); chiffre(L, j.nino, 9, T, cam); lueur(L, [PIED[0], PIED[1] + 109, PIED[2] + 6], cam.pos, 11, 0.7, "#FFF3E4"); return L; }
     nuagesBas(L, T, { y: -11, trou: 11, rayon: 150, n: 120, centre: [4, 0, 1], c: (H.seg(d, T) as string).startsWith("PEU") ? "#F6E6E8" : "#F2F7FF" });
     vie(L, d, T, cam, null);
     chiffre(L, j.nino, 9, T, cam);
-    if (j.bako) { const s = H.seg(d, T) as Seg, a = s === "TOU-2" ? k01(T, k.vingt - 0.12, k.vingt + 0.12) : 1; const c = T - k.bosses, valse = s === "COM-1" && c > 0 ? 1.15 * (1 - Math.exp(-c / 0.07)) * (1 - 0.85 * k01(c, 0.55, 1.0)) : 0; // la lanterne bouscule aussi le chiffre
-      chiffre(L, j.bako, 20, T, cam, { k: borne(a), dy: 0.16, dx: pend(s) ? 0.75 : -valse }); }
+    if (j.bako) { const s = H.seg(d, T) as Seg, a = s === "TOU-2" ? k01(T, k.vingt - 0.12, k.vingt + 0.12) : 1; const c = T - k.bosses, valse = s !== "COM-1" ? 0 : c <= 0 ? -0.85 * k01(c, -0.6, -0.3) : (2.0 * (1 - Math.exp(-c / 0.07)) - 0.85) * (1 - 0.85 * k01(c, 0.55, 1.0)); // la lanterne bouscule aussi le chiffre
+      chiffre(L, j.bako, 20, T, cam, { k: borne(a), dy: 0.16, dx: pend(s) ? 0.75 : -valse, taille: s === "CHU-7" ? 0.72 : undefined }); }
     return L;
   },
   lumiere: (d, T) => lumiere(d, T),

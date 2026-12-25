@@ -31,18 +31,20 @@ function linteau(L: ListeO, d: Donnees, T: number): void {
 /** La lanterne au bout de sa chaîne : elle prend le front de Bako, et s'en va valser. */
 function lanterne(L: ListeO, d: Donnees, T: number): void {
   const k = K(d), c = T - k.bosses, a = c > 0 && c < 6 ? 0.55 * Math.exp(-c / 1.5) * Math.sin(c * 3.6) : 0.02 * Math.sin(T * 1.3), h = 9.98 - LANTERNE[1], M = tr(null, [LANTERNE[0], 9.98, LANTERNE[2]], [-a, 0, 0.35 * a]);
-  for (let i = 0; i < 12; i++) bx(L, [0, -0.2 - i * 0.36, 0], [0.07, 0.3, 0.12], "#5E6A80", "metal", [0, (i % 2) * (PI / 2), 0], M, undefined, false);
-  cy(L, [0, -h + 0.92, 0], [0.62, 0.12, 0.62], "#5E6A80", "metal", undefined, M, undefined, false); bx(L, [0, -h + 0.46, 0], [0.56, 0.8, 0.56], "#EAF3FF", "lum", undefined, M, 0.95, "lanterne"); for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) bx(L, [x * 0.29, -h + 0.46, z * 0.29], [0.07, 0.86, 0.07], "#5E6A80", "metal", undefined, M, undefined, false); cy(L, [0, -h + 0.03, 0], [0.7, 0.08, 0.7], "#5E6A80", "metal", undefined, M, undefined, false);
+  // quand le sol s'ouvre, la chaîne casse : la lanterne part avec les dalles, cinq maillons restent au plafond
+  const u = Math.max(0, T - k.ouvre - 0.08), M2 = u > 0 ? tr(M, [0.25 * u, -0.5 * u - 6.5 * u * u, 0], [0.5 * u, 0, 0.8 * u]) : M;
+  for (let i = 0; i < 12; i++) { if (i >= 5 && u > 2.2) break; bx(L, [0, -0.2 - i * 0.36, 0], [0.07, 0.3, 0.12], "#5E6A80", "metal", [0, (i % 2) * (PI / 2), 0], i < 5 ? M : M2, undefined, false); } if (u > 2.2) return;
+  cy(L, [0, -h + 0.92, 0], [0.62, 0.12, 0.62], "#5E6A80", "metal", undefined, M2, undefined, false); bx(L, [0, -h + 0.46, 0], [0.56, 0.8, 0.56], "#EAF3FF", "lum", undefined, M2, 0.95, u > 0 ? false : "lanterne"); for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) bx(L, [x * 0.29, -h + 0.46, z * 0.29], [0.07, 0.86, 0.07], "#5E6A80", "metal", undefined, M2, undefined, false); cy(L, [0, -h + 0.03, 0], [0.7, 0.08, 0.7], "#5E6A80", "metal", undefined, M2, undefined, false);
 }
 function tabouret(L: ListeO, d: Donnees, T: number): void {
   const k = K(d), c = T - (k.cogne + 0.04); if (c < 0) { cy(L, [TABOURET[0], 0.4, TABOURET[2]], [0.95, 0.8, 0.95], "#8E6A4A", "bois", undefined, null, undefined, "tabouret"); return; }
   const t = Math.min(c, 1.6), x = 3.4 * (1 - Math.exp(-t / 0.7)); cy(L, [TABOURET[0] - 0.72 * x, 0.475 + 0.5 * Math.max(0, Math.sin(Math.min(PI, c * 6))), TABOURET[2] - 0.25 * x], [0.95, 0.8, 0.95], "#8E6A4A", "bois", [x * 2.1, 0.98 + 0, PI / 2], null, undefined, false);
 }
 /** Le vent d'un coup de poing : traits pâles, poussière et petits cailloux qui filent vers −x. `u` = secondes depuis le coup (temps ralenti compris). */
-function souffle(L: ListeO, u: number, g: number, T: number): void {
+function souffle(L: ListeO, u: number, g: number, T: number, /** cailloux derrière Nino : rien ne passe devant son visage */ fond = false): void {
   if (u < 0 || u > 2.1) return;
   for (let i = 0; i < 34; i++) { const r = alea(g + i * 7), t = u - 0.35 * alea(g + i * 3); if (t < 0 || t > 1.5) continue; const x = -1.8 - 9.5 * (1 - Math.exp(-t * (1.6 + r))), k = Math.sin(PI * borne(t / 1.5)); bx(L, [x, 0.35 + 3.0 * alea(g + i), -3.0 + 5.6 * alea(g + i * 5) + 0.15 * Math.sin(T * 3 + i)], [0.5 + 1.3 * r * (1 - t / 1.5), 0.022, 0.022], "#F2F7FF", "lum", undefined, null, 0.35 + 0.6 * k, false); }
-  for (let i = 0; i < 26; i++) { const t = u - 0.2 * alea(g + i * 13); if (t < 0) continue; const x = -1.4 - 8.2 * (1 - Math.exp(-t * (0.9 + alea(g + i * 2)))), e = 0.09 + 0.16 * alea(g + i * 17); bx(L, [x, 0.1 + 2.2 * alea(g + i * 19) * Math.sin(PI * borne(t / 1.9)) + 0.05, -2.6 + 5 * alea(g + i * 23)], [e, e * 0.7, e], i % 2 ? PIERRE : SOMBRE, "pierre", [t * 7 * alea(i), i, t * 5], null, undefined, false); }
+  for (let i = 0; i < 26; i++) { const t = u - 0.2 * alea(g + i * 13); if (t < 0) continue; const x = -1.4 - 8.2 * (1 - Math.exp(-t * (0.9 + alea(g + i * 2)))), e = 0.09 + 0.16 * alea(g + i * 17); bx(L, [x, 0.1 + 2.2 * alea(g + i * 19) * Math.sin(PI * borne(t / 1.9)) + 0.05, fond ? -1.9 - 2.4 * alea(g + i * 23) : -2.6 + 5 * alea(g + i * 23)], [e, e * 0.7, e], i % 2 ? PIERRE : SOMBRE, "pierre", [t * 7 * alea(i), i, t * 5], null, undefined, false); }
   for (let i = 0; i < 5; i++) bouffee(L, [-2.2 - i * 1.7, 0, -0.6 + 0.9 * Math.sin(i * 2)], u - 0.08 - 0.09 * i, { n: 9, r: 1.0, dir: [-1.6, 0.15, 0], duree: 1.35, g: g + i * 40, e: 0.42 });
 }
 /** Elio en souvenir : la même silhouette, en lumière bleue, transparente. */
@@ -62,7 +64,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, poing: V3 | null): void {
   const k = K(d), a = deb(d, "COU-1"); poussiere(L, T, { c: [-2, 3.4, 0], s: [17, 6, 11] }, 70, "#F4F6FF", 0.95);
   if (T > a - 0.5 && T < deb(d, "COM-1")) {
-    const u = lent(d, T), u1 = u - lent(d, k.coup1 + 0.04), u2 = u - lent(d, k.bouffee + 0.12), p: V3 = [-1.8, 3.0, 0.75]; souffle(L, u1, 3, T); souffle(L, u2, 500, T);
+    const u = lent(d, T), u1 = u - lent(d, k.coup1 + 0.04), u2 = u - lent(d, k.bouffee + 0.12), p: V3 = [-1.8, 3.0, 0.75]; souffle(L, u1, 3, T); souffle(L, u2, 500, T, true);
     onde(L, p, -PI / 2, u1, 0, { r: 2.7, duree: 0.6 }); onde(L, p, -PI / 2, u2, 0, { r: 2.7, duree: 0.6 });
     bouffee(L, [-9.6, 0, NINO0[2]], T - k.mur, { n: 20, r: 1.7, dir: [0.7, 0.1, 0], duree: 1.3, g: 700, e: 0.46 }); pierres(L, [-10.2, 1.6, NINO0[2]], T - k.mur, { n: 8, v: 1.6, dir: [1, 0, 0], e: 0.14, g: 60 });
     const f = k01(T, k.frere + 0.35, k.frere + 1.0) * (1 - k01(T, k.regarde + 0.1, k.regarde + 0.6));

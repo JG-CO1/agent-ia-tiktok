@@ -27,14 +27,14 @@ export function yRadeau(d: Donnees, T: number): number {
   const secoue = -0.05 * borne((T - k.tape) / 0.08), e = -0.95 * lisse((T - k.ouvre) / (l - k.ouvre)) ** 1.3;
   return T < l ? secoue + (T > k.ouvre ? e : 0) : secoue - 0.95 - 0.9 * (T - l) - 4.2 * (T - l) ** 2;
 }
-const DEP = (q: Case): number => 0.05 * q.r + 0.4 * Math.abs(Math.sin(q.a * 2.5 + 0.4)) + 0.08 * alea(q.g * 3) - 0.22; // les branches d'abord
+const DEP = (q: Case): number => 0.03 * q.r + 0.26 * Math.abs(Math.sin(q.a * 2.5 + 0.4)) + 0.06 * alea(q.g * 3) - 0.12; // les branches d'abord
 /** La place d'une dalle : repère du milieu de son dessus ; null = déjà dans les nuages. */
 function place(q: Case, d: Donnees, T: number): M4 | null {
   const k = K(d); if (T <= k.tape) return tr(null, q.c);
   if (q.radeau) { const y = yRadeau(d, T); if (y < -26) return null; const u = T < lache(d) ? 0 : T - lache(d), inc = -0.05 * lisse((T - k.ouvre) / 2) - 0.5 * u; return tr(tr(null, [RADEAU[0], y, RADEAU[2]], [0.12 * u, 0, inc]), [q.c[0] - RADEAU[0], 0, q.c[2] - RADEAU[2]]); }
   const s = lisse((T - k.tape - 0.03 * q.r) / 0.12), t1 = k.ouvre + DEP(q), u = T - t1, g = alea(q.g * 5), jeu = 0.05 * s * (0.4 + g);
   if (u <= 0) return tr(null, [q.c[0], -jeu, q.c[2]], [0.035 * s * (g - 0.5), 0, 0.035 * s * (alea(q.g * 9) - 0.5)]);
-  const y = -jeu - 0.7 * u - 5.4 * u * u; if (y < -26) return null;
+  const y = -jeu - 1.0 * u - 7 * u * u; if (y < -26) return null;
   return tr(null, [q.c[0] + 0.25 * u * (g - 0.3), y, q.c[2] + 0.3 * u * (alea(q.g * 7) - 0.5)], [u * (1.5 * g - 0.7), 0.3 * u * (g - 0.5), u * (1.7 * alea(q.g * 11) - 0.8)]);
 }
 /** Hauteur du sol sous un point : dalles, sol solide, ou rien. */
@@ -70,7 +70,7 @@ export function dalles(d: Donnees, T: number): ListeO {
   }
   const f = lisse((T - k.tape) / 0.5);
   for (const t of TRAITS) {
-    const o = borne(f * 6 - 0.55 * t.r), w = t.e * (0.1 + 0.16 * o), M0 = t.q ? place(t.q, d, T) : tr(null, [0, 0, 0]); if (!M0) continue; const M = t.q ? tr(M0, [t.p[0] - t.q.c[0], 0, t.p[2] - t.q.c[2]], [0, t.ry, 0]) : tr(null, t.p, [0, t.ry, 0]);
+    const o = borne(f * 6 - 0.55 * t.r), w = t.q ? t.e * (0.1 + 0.16 * o) : 0.05, M0 = t.q ? place(t.q, d, T) : tr(null, [0, 0, 0]); if (!M0) continue; const M = t.q ? tr(M0, [t.p[0] - t.q.c[0], 0, t.p[2] - t.q.c[2]], [0, t.ry, 0]) : tr(null, t.p, [0, t.ry, 0]);
     bx(L, [0, 0.006, 0], [t.l, 0.016, w], "#47536E", "sans", undefined, M, undefined, false);
     if (t.q || T < k.ouvre) bx(L, [0, 0.012, 0], [t.l * 0.94, 0.016, w * (0.4 + 0.25 * o)], "#DDEBFF", "lum", undefined, M, 0.62 + 0.75 * o, false);
   }

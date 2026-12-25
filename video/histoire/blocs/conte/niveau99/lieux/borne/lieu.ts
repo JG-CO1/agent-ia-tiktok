@@ -6,10 +6,11 @@ import { feuilles, impacts, pluie, poussiere } from "../../../atelier/decors";
 import { liste, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { PI, alea, borne, k01, mel, tr, type V3 } from "../../../fleurs/poses";
-import { HEURE, bille, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
+import { HEURE, bille, billes, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
 import { K, ouDe, pas, type Ou } from "./coupe";
 import { CADRAN, EMPREINTE, FEUX, Z_FAC, feuBorne, mur, place, sousLaPluie } from "./decor";
-import { H_DAME, P_MUR, banc, billeNino, jeu, niveaux, placeChien, qui, trajetBille, type Souvenir } from "./jeu";
+import { H_DAME, P_MUR, banc, billeDonnee, billeNino, billesTour, dons, jeu, niveaux, placeChien, qui, trajetBille, type Souvenir } from "./jeu";
+import { centBilles, vision, visionCuisine, visionMaman, visionVelo } from "./visions";
 import { bancBorne, cadran, chien, cire, collier, echardes, laisse, lumiereFissure, morceaux, ondePaves, poussieres, verre } from "./objets";
 
 // ------------------------------------------------------------------ Lumières
@@ -18,9 +19,28 @@ const lampes = (c: string, i: number, dd = 13): Lampe[] => FEUX.map((p) => ({ p,
 const JOUR: Eclairage = { ...HEURE.jour, soleil: { dir: [0.45, 0.8, 0.62], c: "#FFF2DC", i: 2.3, ombre: 0.62 }, appoint: ["#FFF6EC", 0.2] };
 /** Le soir, sur la place : ciel lilas et pêche derrière le mur, lumière douce sur les visages. */
 const SOIR: Eclairage = { ...HEURE.aube, ciel: { ...HEURE.aube.ciel, zen: "#5E7EC8", mil: "#C6A8D0", hor: "#FFD2C2", sol: [0.02, 0.2, -0.98], solC: "#FFD8C8", halo: 0.55, disque: 0, nuages: 0.5, nuit: 0.1 }, envI: 0.44, hemi: ["#D8CCF0", "#A0909E", 0.96], soleil: { dir: [0.5, 0.62, 0.66], c: "#FFDCCB", i: 1.75, ombre: 0.55 }, appoint: ["#FFEDE4", 0.26], lampes: lampes("#FFE2C4", 4, 10) };
+/** La nuit de la fin : bleue et lisible. */
+const NUIT: Eclairage = { ...HEURE.nuit, envI: 0.4, hemi: ["#A6BAF6", "#535C84", 1.05], soleil: { dir: [0.42, 0.8, 0.45], c: "#BCCCFF", i: 1.65, ombre: 0.5 }, lampes: lampes("#DCE8FF", 5, 11) };
+/** Mélange de deux heures, par neuvièmes (peu de ciels différents à garder en mémoire). */
+const memoE = new Map<string, Eclairage>();
+const hx = (a: string, b: string, k: number): string => `#${[1, 3, 5].map((i) => Math.round(mel(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("")}`;
+function entre(cle: string, a: Eclairage, b: Eclairage, k0: number): Eclairage {
+  const n = Math.round(borne(k0) * 9), id = `${cle}${n}`; let e = memoE.get(id); if (e) return e; const k = n / 9, v = (x: V3, y: V3): V3 => [mel(x[0], y[0], k), mel(x[1], y[1], k), mel(x[2], y[2], k)], A = a.ciel, B = b.ciel;
+  e = { ciel: { zen: hx(A.zen, B.zen, k), mil: hx(A.mil, B.mil, k), hor: hx(A.hor, B.hor, k), sol: v(A.sol, B.sol), solC: hx(A.solC, B.solC, k), halo: mel(A.halo, B.halo, k), disque: 0, nuages: mel(A.nuages, B.nuages, k), eclair: 0, nuit: mel(A.nuit ?? 0, B.nuit ?? 0, k) }, envI: mel(a.envI, b.envI, k), hemi: [hx(a.hemi[0], b.hemi[0], k), hx(a.hemi[1], b.hemi[1], k), mel(a.hemi[2], b.hemi[2], k)], soleil: { dir: v(a.soleil.dir, b.soleil.dir), c: hx(a.soleil.c, b.soleil.c, k), i: mel(a.soleil.i, b.soleil.i, k), ombre: 0.55 }, appoint: [hx(a.appoint[0], b.appoint[0], k), mel(a.appoint[1], b.appoint[1], k)], lampes: (b.lampes ?? []).map((l) => ({ ...l, i: l.i * k })) };
+  memoE.set(id, e); return e;
+}
+/** Le soir gris-bleu du chapitre 3 : la couleur est partie de lui, et un peu de la place. */
+const TARD: Eclairage = { ...entre("t", SOIR, NUIT, 0.5), lampes: lampes("#E4ECFF", 5, 11) };
+/** Trois jours en une seconde et demie : la nuit passe trois fois (deux passages par seconde au plus), puis un soir clair. */
+export const nuitPasse = (d: Donnees, T: number): number => { const n = K(d).neuf, c = (n.neuf - n.jours) / 3, a = n.jours - 0.1; if (T < a) return 0; if (T > a + 3 * c) return 0.55 * k01(T, n.neuf + 0.3, n.velo + 0.4); return 0.8 * (0.5 - 0.5 * Math.cos((2 * PI * (T - a)) / c)); };
 const PLUIE: Eclairage = { ...HEURE.pluie, lampes: [{ p: [0, 3.3, Z_FAC + 1.6], c: "#FFE6C8", i: 6.5, dd: 9 }, { p: [-3.6, 2.8, Z_FAC + 1.1], c: "#FFE6C8", i: 3, dd: 6 }, { p: [3.6, 2.8, Z_FAC + 1.1], c: "#FFE6C8", i: 3, dd: 6 }] };
 function lumiere(d: Donnees, T: number, o: string): Eclairage {
   if (o === "pluie") return PLUIE;
+  if (o === "nuit") { const n = K(d).nuit, k = k01(T, n.allume, n.allume + 0.5), base = NUIT.lampes!.map((l) => ({ ...l, i: l.i * (1 - 0.6 * k) })); return { ...NUIT, lampes: [{ p: [0, 2.7, 2.6], c: "#9CCBFF", i: 24 * k, dd: 13 }, { p: [0, 1.5, 1.6], c: "#9CCBFF", i: 7 * k, dd: 7 }, ...base].slice(0, 6) as Lampe[] }; }
+  if (o === "neuf" || o === "encore") {
+    const e = o === "encore" ? TARD : entre("j", JOUR, NUIT, nuitPasse(d, T)); let f = 0; for (const x of dons(d)[o]) if (x.plus !== undefined) f = Math.max(f, k01(T, x.plus - 0.05, x.plus + 0.08) * (1 - k01(T, x.plus + 0.12, x.plus + 0.42)));
+    return { ...e, lampes: [{ p: [0.25, 2.4, 1.8] as V3, c: "#A8D0FF", i: 1.2 + 4 * Math.round(8 * f) / 8, dd: 7 }, ...(e.lampes ?? [])].slice(0, 6) };
+  }
   const base = o === "jour" ? JOUR : SOIR, q = K(d), b: Lampe[] = [...(base.lampes ?? [])];
   const s = pas(d, T) === "regle" ? { a: q.regle.contact, b: q.regle.plus } : { a: q.premier.contact, b: q.non.plus }, f = Math.max(0.35 * k01(T, s.a, s.a + 0.3) * (1 - k01(T, s.b + 0.8, s.b + 1.8)), k01(T, s.b - 0.05, s.b + 0.12) * (1 - k01(T, s.b + 0.4, s.b + 1.6)));
   if (f > 0.02 && o !== "mur") b.unshift({ p: [0.25, 2.4, 1.6], c: "#A8D0FF", i: Math.round(20 * 5 * f) / 20, dd: 7 });
@@ -78,6 +98,7 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
     const [dm, x, y] = rond(d, T); verre(L, cam, dm, x, y, FOND_VERRE);
     return L;
   }
+  if (o === "nuit") { fin(L, d, T, cam); return L; }
   monde(L, d, T, cam, o !== "jour");
   for (const n of niveaux(d, T, A)) chiffre(L, n.a, n.v, T, cam, { id: n.id, roule: n.roule, k: n.k });
   if (p === "regle") {
@@ -91,8 +112,43 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
     lumiereFissure(L, T, f, ov, cam.pos); morceaux(L, T, g.craque); poussieres(L, P_MUR, T, g, cam.pos);
     if (T > g.serre && T < g.craque) { const m = corps(A[0], "mainD"); lueur(L, m, cam.pos, 0.55, 0.5 * k01(T, g.serre + 0.2, g.onde)); }
   }
-  void PI; void paume; void mel;
+  if (p === "cent") {
+    const g = q.cent, moi = qui(A, "moi"); vieBorne(L, T, cam, Infinity, Infinity, Infinity);
+    if (moi) centBilles(L, moi.sq as Parameters<typeof centBilles>[1], T, cam, { k: k01(T, g.a + 0.25, g.a + 0.6) * (1 - k01(T, g.si - 0.45, g.si - 0.15)), r: 9 * borne((T - g.a - 0.45) / (g.cent + 0.25 - g.a - 0.45)), or: k01(T, g.dore - 0.75, g.dore + 0.05), tient: borne((T - g.lui) / 1.3) });
+    const b = billeDonnee(d, T, A); if (b) { bille(L, b, { T, cam, dedans: "chien", taille: 0.4 * k01(T, g.si, g.si + 0.3) }); lueur(L, b, cam.pos, 0.8, 0.35); }
+    const R = qui(A, "receveur"); if (R) eclat(L, corps(R, "torse"), T, g.descend - 0.02, { cam, force: 0.8, n: 14 });
+  } else if (p === "neuf" || p === "encore") {
+    const D = dons(d)[p], n = q.neuf; let c = Infinity; for (const x of D) if (x.plus !== undefined && T > x.plus - 0.3) c = x.plus; vieBorne(L, T, cam, c - 0.4, c - 0.3, c);
+    for (const b of billesTour(d, T)) dessineBille(L, b, T, cam, T - b.age);
+    if (p === "neuf") {
+      const V = VISIONS(d), i = V.findIndex(([a, b]) => T > a - 0.12 && T < b + 0.12);
+      if (i >= 0) { const [a, b, th, f] = V[i], k = k01(T, a - 0.1, a + 0.3) * (1 - k01(T, b - 0.3, b + 0.02)), P: V3 = [C_TOUR[0] + 4.3 * Math.sin(th - 0.4), 0, C_TOUR[2] + 4.3 * Math.cos(th - 0.4)]; vision(L, P, th - 0.12, k, T, cam, f(T, cam.pos)); }
+      // ce qu'il a déjà donné flotte au-dessus de la place, puis monte rejoindre le ciel
+      const m = k01(T, n.commence - 0.3, n.fin + 0.3), G: Array<{ p: V3; t: number; k: number }> = []; for (let k = 0; k < 9; k++) { const t0 = n.jours + 0.15 * k; if (T < t0) continue; const a = k * 0.7 + T * 0.35, ap = k01(T, t0, t0 + 0.5); G.push({ p: [C_TOUR[0] + (2.4 + 0.5 * Math.sin(k * 2)) * Math.sin(a), 4.9 + 0.35 * Math.sin(T * 1.1 + k) + 0.16 * k + (4 + k) * m, C_TOUR[2] - 1.2 + 2.4 * Math.cos(a)], t: 0.3 * ap, k: 0.9 * ap }); } billes(L, G, T, cam);
+    }
+  }
+  void paume;
   return L;
+}
+
+// ------------------------------------------------------------------ Les trois visions de « neuf »
+export const C_TOUR: V3 = [0.4, 1.75, 0.7];
+/** Angle de la caméra autour de la Borne : un seul mouvement, du début à la fin du passage. */
+export const angleTour = (d: Donnees, T: number, p: "neuf" | "encore"): number => { const q = K(d)[p], u = borne((T - q.a) / (q.fin - q.a)); return p === "neuf" ? mel(-1.0, 0.72, 0.5 * u + 0.5 * u * u * (3 - 2 * u)) : mel(-1.0, 0.72, 0.6 * u + 0.4 * u * u * (3 - 2 * u)); };
+const VISIONS = (d: Donnees): Array<[number, number, number, (T: number, c: V3) => (V: ListeO) => void]> => { const n = K(d).neuf, th = (a: number, b: number) => angleTour(d, (a + b) / 2, "neuf"); return [
+  [n.velo, n.mamie - 0.08, th(n.velo, n.mamie), (T) => visionVelo(T)], [n.mamie + 0.02, n.maman - 0.08, th(n.mamie, n.maman), (T, c) => visionCuisine(T, c)], [n.maman + 0.02, n.chaque - 0.05, th(n.maman, n.chaque), (T) => visionMaman(T, 1 - k01(T, n.endort - 0.35, n.endort + 0.25))]]; };
+
+// ------------------------------------------------------------------ La fin : la place vide, la Borne s'allume toute seule
+/** Ce que le cadran cherche, puis ce qu'il trouve. */
+export function cherche(d: Donnees, T: number): string { const n = K(d).nuit, t1 = n.pas + 1.05; if (T < n.affiche - 0.1) return "+1"; if (T >= t1) return "100"; const S = ["12", "41", "61", "7", "85", "98", "99", "97", "99", "98", "99"], u = borne((T - n.affiche + 0.1) / (t1 - n.affiche + 0.1)); return S[Math.min(S.length - 1, Math.floor((1 - (1 - u) ** 1.5) * S.length))]; }
+function fin(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
+  const n = K(d).nuit, on = k01(T, n.allume - 0.05, n.allume + 0.35), t1 = n.pas + 1.05, trouve = k01(T, t1 - 0.02, t1 + 0.12), P = k01(T, n.allume + 0.5, t1 + 0.2);
+  tourLoin(L, TOUR, { a20: 0, a40: 0, a60: 0, haut: 0, ech: 0.62, ry: -0.18, cam: cam.pos, T });
+  cielOublies(L, T, { centre: [0, 4, -22], rayon: 78, k: 1, n: 300, penche: 1.6 * P > 1 ? 1 : 1.6 * P, vers: [0, 4, 0], t: 1.25 });
+  feuBorne(L, { main: Math.max(0.1, on), monte: on * k01(T, n.allume + 0.1, n.allume + 0.5), cadran: Math.max(0.05, 0.55 * on, trouve) }); cadran(L, T < n.allume ? "" : cherche(d, T), Math.max(0.12, on)); lueur(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], cam.pos, 1.7, Math.max(0.55 * on, 0.8 * trouve)); eclat(L, [CADRAN[0], CADRAN[1], CADRAN[2] + 0.1], T, t1, { cam, force: 1.4, n: 26, duree: 1.4 }); onde(L, [0, 0.16, 0], 0, T, n.allume, { r: 7, sol: true, duree: 1.1 }); onde(L, [0, 0.16, 0], 0, T, t1, { r: 11, sol: true, duree: 1.4 });
+  // les lumières du ciel descendent vers elle, une par une, comme une neige qui se trompe de sens
+  const G: Array<{ p: V3; t: number; k: number }> = []; for (let i = 0; i < 46; i++) { const u = borne((T - n.allume - 0.5 - 0.09 * i) / 3.2); if (u <= 0 || u >= 1) continue; const a = i * 2.4 + 1.6 * u, r = (9 + 7 * alea(i)) * (1 - u) ** 1.3 + 0.5; G.push({ p: [r * Math.sin(a), mel(15 + 7 * alea(i * 3), 3.0, u ** 1.4), r * Math.cos(a) * 0.8 + 0.3], t: 0.17 * (1 - 0.5 * u), k: 0.9 }); } billes(L, G, T, cam);
+  poussiere(L, T, { c: [0, 2.5, 3], s: [12, 5, 9] }, 50, "#CFE2FF", 0.8 + 0.4 * on); feuilles(L, T, { c: [0, 1.4, 3], s: [14, 2.6, 7] }, 9, ["#9FB2D4", "#B7C6E2", "#8A9CC0"], 0.35);
 }
 
 const memo = new Map<string, ListeO>();

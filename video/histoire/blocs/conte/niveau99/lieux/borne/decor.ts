@@ -168,7 +168,7 @@ export function place(moment: Moment, m: "intact" | "fendu" | "rien"): ListeO {
   ville(L, moment); ecole(L, repere([0, 0, Z_ECOLE], PI), { lum: moment === "jour" ? 0 : 0.6 }); tableau(L); panneau(L);
   LAMPES.forEach(([x, z, r]) => lampadaire(L, [x, 0, z], r, moment === "jour" ? 0 : moment === "soir" ? 0.7 : 1, 5.45));
   arbre(L, [-11.6, 0, 0.6], 8.2, 0, { c: "#7FA06E", tronc: "#75685C", g: 2 }); arbre(L, [11.8, 0, -1.2], 7.4, 0, { c: "#86A878", tronc: "#75685C", g: 5 }); touffes(L, -11.6, 0.6, 2.4, 2.4, 14, 0, "#7E9A6A"); touffes(L, 11.8, -1.2, 2.4, 2.4, 14, 0, "#7E9A6A", 0, 9);
-  banc(L, repere([-7.6, 0, 3.6], PI / 2 + 0.5), 2.6, "#8C9AA6"); // un fil de fanions pâles entre deux réverbères, un vélo contre le tableau
+  banc(L, repere([-10.6, 0, 2.6], PI / 2 + 0.25), 2.6, "#8C9AA6"); // un fil de fanions pâles entre deux réverbères, un vélo contre le tableau
   const a: V3 = [-9.2, 5.2, -6.6], b: V3 = [9.4, 5.2, -5.4]; let p0 = a; for (let i = 1; i <= 12; i++) { const u = i / 12, p: V3 = [a[0] + (b[0] - a[0]) * u, 5.2 + 1.9 * u * (1 - u) * -1, a[2] + (b[2] - a[2]) * u]; tube(L, p0, p, 0.05, "#5A6472", "sans"); p0 = p; }
   return L;
 }

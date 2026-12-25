@@ -2,7 +2,8 @@
 Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique « Numbers » (musique.wav) + bruitages des lieux (sons.json), 100 % local.
   python3 scripts/longue/mixage.py [id]  → histoires/sorties/<id>/mixage.wav (stéréo 44,1 kHz) + mixage.m4a (AAC 192 kb/s)
 - sons.json : liste de {src,t,volume,duree?,boucle?,enveloppe?} en secondes globales (écrite par scripts/longue/sons.ts).
-- la musique est baissée de 2,5 dB quand la voix parle (lissage 0,35 s) ; les bruitages de 3 dB ; la voix n'est jamais touchée.
+- la musique est baissée de 3 dB quand la voix parle (lissage 0,35 s), et davantage là où la voix est douce : toujours au moins MARGE dB sous elle
+  (musique à 0,40 depuis le 26/12/2026, voix toujours bien compréhensible) ; les bruitages de 3 dB ; la voix n'est jamais touchée.
 - normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
   Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
@@ -44,7 +45,15 @@ e = np.sqrt(np.maximum(fftconvolve(voix ** 2, np.ones(bloc) / bloc), 0))
 act = np.clip((e - 0.01) / 0.03, 0, 1)
 k = int(0.35 * SR)
 act = fftconvolve(act, np.hanning(k) / np.hanning(k).sum())
-duck_m = 10 ** (-2.5 * act / 20)
+MARGE = 9.0  # dB entre la voix et la musique, mesurés sur 1,2 s glissantes de parole
+h = int(0.02 * SR); f_ = N // h  # une mesure tous les 20 ms : largement assez, et rapide
+par = lambda x: x[:f_ * h].reshape(f_, h).mean(1)
+liss = lambda x, s: np.maximum(fftconvolve(x, np.hanning(int(s / 0.02)) / np.hanning(int(s / 0.02)).sum()), 0)
+ac = par(act); pv = liss(par(voix ** 2) * ac, 1.2) / np.maximum(liss(ac, 1.2), 1e-3); pm = liss(par(musique ** 2) * ac, 1.2) / np.maximum(liss(ac, 1.2), 1e-3)
+manque = np.clip(MARGE - 10 * np.log10((pv + 1e-9) / (pm + 1e-9)), 3.0, 16.0)  # baisse nécessaire (dB) : 3 au moins, 16 au plus
+manque = np.where(liss(ac, 1.2) > 0.02, manque, 3.0)
+baisse = np.interp(np.arange(N), (np.arange(f_) + 0.5) * h, liss(manque, 0.6))
+duck_m = 10 ** (-baisse * act / 20)
 duck_s = 10 ** (-3.0 * act / 20)
 
 # bruitages
@@ -81,7 +90,7 @@ if manquants:
     print("sons introuvables :", sorted(set(manquants)))
 
 mix = voix + musique * duck_m + bus * duck_s
-_v = act > 0.5
+_v = (act > 0.5) & (musique != 0)
 _db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[_v] ** 2)) + 1e-9)
 print(f"niveaux RMS pendant la voix : voix {_db(voix):.1f} dBFS, musique {_db(musique * duck_m):.1f}, bruitages {_db(bus * duck_s):.1f}")
 np.save(D / "mixage-brut.npy", mix[:0])  # (réservé)

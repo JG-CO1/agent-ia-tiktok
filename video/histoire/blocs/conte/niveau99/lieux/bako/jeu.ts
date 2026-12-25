@@ -29,7 +29,7 @@ export const TABOURET: V3 = [-4.7, 0, -3.5];
 const PB = [[ARCHE.x, -10.4], [ARCHE.x, -4.4], [0.3, -0.4]] as P2[];
 /** Ses traversées : entrée ; les trois bosses ; vers le bord ; la charge. */
 const jEntree = (d: Donnees) => { const k = K(d); return trajet(PB, k.linteau - 3.2 / 2.6 - 0.22, 2.6, { ry0: 0, ryFin: -1.35 }); };
-const jLanterne = (d: Donnees) => trajet([[3.4, -4.6], [2.2, -2.3], [0.9, 0.6]], K(d).bosses - 1.36, 2.4, { ryFin: -0.3 });
+const jLanterne = (d: Donnees) => trajet([[5.0, -3.9], [2.2, -2.3], [0.7, 0.4]], K(d).bosses - 1.36, 2.4, { ryFin: -0.3 });
 const CHARGE0: P2 = [-2.8, -0.6];
 const jCharge = (d: Donnees) => trajet([CHARGE0, [0.2, -0.1], [RADEAU[0], RADEAU[2]]], K(d).charge - 0.1, 3, { arrivee: K(d).tape - 0.16, ry0: EST, ryFin: EST });
 
@@ -38,7 +38,7 @@ const RIRE = F("joie", "haut", "rire"), SOURIRE = F("joie", "doux", "sourire"), 
 /** Un coup de poing dans l'air : k 0 → armé → 1 lancé. `bras` droit. */
 function frappe(T: number, t0: number, p: V3, ry: number, base: Pose): Pose {
   const arme = fen(T, t0 - 0.36, t0 - 0.1, t0 - 0.07, t0 + 0.03), va = k01(T, t0 - 0.07, t0 + 0.05) * (1 - k01(T, t0 + 0.75, t0 + 1.25));
-  const q: Pose = { ...base, torse: (base.torse ?? 0) - 0.2 * arme + 0.26 * va, bg: [mel(mel(base.bg[0], 0.95, arme), -1.72, va), mel(0.2, 0.02, va), mel(mel(-0.1, -1.7, arme), -0.02, va)], bd: [mel(base.bd[0], -1.0, arme) + 0.55 * va, 0.25, mel(-0.1, -1.5, Math.max(arme, va))], y: -0.1 * arme - 0.18 * va };
+  const q: Pose = { ...base, torse: (base.torse ?? 0) - 0.2 * arme + 0.16 * va, bg: [mel(mel(base.bg[0], 0.95, arme), -1.22, va), mel(0.2, 0.02, va), mel(mel(-0.1, -1.7, arme), -0.02, va)], bd: [mel(base.bd[0], -1.0, arme) + 0.55 * va, 0.25, mel(-0.1, -1.5, Math.max(arme, va))], y: -0.1 * arme - 0.18 * va };
   return plante(p, ry, EB, q, 0.36 + 0.1 * va);
 }
 /** Assis au bord, jambes dans le vide. */
@@ -68,7 +68,7 @@ function corpsBako(d: Donnees, T: number, s: Seg): Corps | null {
   if (s === "COU-1" || s === "COU-2" || s === "COU-3" || s === "COU-4") {
     const u = L0(d, T), p: V3 = [0.3, 0, -0.4], ry = OUEST + 0.02, a = L0(d, k.coup1), b = L0(d, k.coup2 + 0.12); let pose = plante(p, ry, EB, { ...b0, torse: 0.08 }, 0.36);
     pose = u < a + 1.28 ? frappe(u, a, p, ry, pose) : frappe(u, b, p, ry, pose); const c = T > k.regarde - 0.1;
-    if (!c) pose = { ...pose, tete: nez(p, ry, ouNino(d, T), 0.8) };
+    if (!c) pose = { ...pose, tete: nez(p, ry, ouNino(d, T), 0.5) };
     else { // il se gratte la tête, il attend, il sourit : on voit ses bosses
       const g = k01(T, k.regarde - 0.1, k.regarde + 0.5); pose = { ...plante(p, ry, EB, { ...b0, torse: 0.1 }, 0.3), tete: [0.35 * Math.sin((T - k.regarde) * 1.3), 0.2, 0.1], bd: mb([-1.0, 0.2, -0.6], [-2.5, 0.35, -2.15 + 0.14 * Math.sin(T * 13)], g), bg: [0.2, 0.5, -1.2] };
     }
@@ -136,7 +136,7 @@ function yChute(d: Donnees, T: number): number { const l = lache(d), u = T - l; 
 export const NINO0: V3 = [-3.5, 0, 0.5];
 const PIED_MUR: V3 = [X_MUR + 1.05, 0, 0.35], AU_PILIER: V3 = [PILIER[0] - 1.35, 0, PILIER[2] - 0.35];
 const ATTEND: V3 = [5.0, 0, 1.15], REFUGE: V3 = [-0.55, 0, 1.55];
-const jCourse = (d: Donnees) => trajet([[-4.8, 3.3], [0.2, 3.2], [ATTEND[0], ATTEND[2]]], K(d).couru - 0.62, 5, { arrivee: K(d).bord + 0.34, ryFin: OUEST - 0.1 });
+const jCourse = (d: Donnees) => trajet([[-1.7, 3.2], [1.2, 3.1], [ATTEND[0], ATTEND[2]]], K(d).couru - 0.62, 5, { arrivee: K(d).bord + 0.34, ryFin: OUEST - 0.1 });
 /** Où est Nino (pieds), sans sa pose : pour que Bako le suive des yeux. */
 export function ouNino(d: Donnees, T: number): V3 {
   const k = K(d), s = H.seg(d, T) as Seg;
@@ -185,7 +185,7 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
     const j = jCourse(d), q = suit(j, T, EN, undefined, { amp: 1.2 }); if (T < j.t1) return { p: q.p, ry: q.ry, pose: { ...q.pose, torse: (q.pose.torse ?? 0) + 0.12, tete: [0, -0.05, 0] }, face: FACE.decide };
     const ba = fen(T, k.bord + 0.45, k.bord + 0.8, k.fissure + 0.35, k.vasy - 0.05), cri = k01(T, k.vasy - 0.12, k.vasy + 0.12), fort = k01(T, k.charge, k.charge + 0.3), so = Math.abs(Math.sin((T - k.charge) * 7.5)) * fort, p = q.p, ry = OUEST - 0.1;
     const pose = plante(p, ry, EN, { ...b0, y: -0.1 * ba - 0.06 * so, torse: 0.28 * ba + 0.12 * cri, tete: [0.25 * Math.sin((T - k.bord) * 2.4) * ba, 0.5 * ba - 0.22 * cri, 0], bg: mb([0.1, 0.35, -0.3], [-0.95, 0.5, -1.3 + 0.7 * so], cri), bd: mb([0.1, 0.35, -0.3], fort > 0.5 ? [-0.95, 0.5, -1.3 + 0.7 * so] : [-0.4, 0.6, -0.9], cri) }, 0.3);
-    return { p, ry: T < j.t1 + 0.01 ? q.ry : ry, pose, face: cri > 0.3 ? F("normal", "colere", "ouvert") : ba > 0.4 ? FACE.etonne : FACE.decide, ouv: parle(d, T, "bvasy", "bfort") };
+    return { p, ry: T < j.t1 + 0.01 ? q.ry : ry, pose, face: cri > 0.3 ? F("normal", "colere", "ferme") : ba > 0.4 ? FACE.etonne : FACE.decide, ouv: parle(d, T, "bvasy", "bfort") };
   }
   if (s === "CHU-1" || s === "CHU-2" || s === "CHU-3") { // la glissade, à genoux, sur le côté de Bako
     const a = k.tape - 0.3, b = k.tape + 0.5, u = borne((T - a) / (b - a)), g = 1 - (1 - u) ** 1.35, p = glissade(g), av = glissade(Math.min(1, g + 0.04)), dir = u < 0.96 ? vers(p, av) : -1.1, gl = fen(T, a - 0.02, a + 0.12, b + 0.05, b + 0.4), leve = k01(T, b + 0.1, b + 0.5), vise0 = vers([REFUGE[0], 0, REFUGE[2]], RADEAU), ry = melAngle(melAngle(OUEST - 0.1, dir, k01(T, a, a + 0.12)), vise0, leve);
@@ -207,7 +207,7 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
   p[1] = hop; const mains = k01(T, k.peur, k.peur + 0.6);
   const pose: Pose = { ...ASSIS, torse: 0.05 + 0.02 * Math.sin(T * 1.6), jg: [-1.5, 0.05, 1.36 + bal(0)], jd: [-1.5, 0.05, 1.36 + bal(2.2)], bg: [0.22, 0.32, -0.12], bd: [0.22, 0.32, -0.12], tete: [l[0] * vu * (1 - der), mel(l[1], 0.05, der) * vu, 0] };
   if (T > k.qui - 0.6) pose.bd = mb(pose.bd, [-0.35, 0.3, -1.1], fen(T, k.qui - 0.5, k.qui - 0.1, k.qui + 0.6, k.qui + 1.1));
-  return { p, ry: EST, pose, face: T > k.frere2 + 0.4 ? F("grand", "inquiet", "ferme") : s === "PEU-6" ? F("normal", "haut", "ouvert") : mains > 0.4 && T < k.venger ? F("normal", "doux", "sourire") : T < k.assis + 0.6 ? FACE.etonne : FACE.calme, ouv: parle(d, T, "bqui", "bfinqui"), posture: "assis", etat: { saisit: ["sol"], enLair: hop > 0.02 } };
+  return { p, ry: EST, pose, face: T > k.frere2 + 0.4 ? F("grand", "inquiet", "ferme") : s === "PEU-6" ? F("normal", "haut", "ferme") : mains > 0.4 && T < k.venger ? F("normal", "doux", "sourire") : T < k.assis + 0.6 ? FACE.etonne : FACE.calme, ouv: parle(d, T, "bqui", "bfinqui"), posture: "assis", etat: { saisit: ["sol"], enLair: hop > 0.02 } };
 }
 export type Joueurs = { nino: ActeurM; bako: ActeurM | null };
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();

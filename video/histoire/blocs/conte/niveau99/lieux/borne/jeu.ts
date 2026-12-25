@@ -4,7 +4,7 @@
  */
 import { G, PI, alea, borne, debout, k01, lisse, mel, mixM, pt, sursaut, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { bond, flechit, melAngle, mixP, plante, regarde, respire, saisir, suit, trajet } from "../../../physique/mouvement";
-import { F, FACE, dit, film, habitant, m3, ou, paume, perso, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
+import { F, FACE, NIVEAUX, dit, film, habitant, m3, ou, paume, perso, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
 import type { Dedans } from "../../toile";
 import { K, pas } from "./coupe";
 import { BANC, CADRAN, EMPREINTE, MARCHE, sol } from "./decor";
@@ -15,7 +15,7 @@ export const P_DAME: V3 = [1.16, Y0, 1.24], P_NINO: V3 = [0.92, Y0, 1.16], RY = 
 /** Où Nino retombe après son saut ; où il serre le poing. */
 export const P_BAS: V3 = [0.34, 0, 2.5], P_MUR: V3 = [1.95, 0, 2.95];
 const PAUME_BORNE: V3 = [EMPREINTE[0] + 0.03, EMPREINTE[1] - 0.02, EMPREINTE[2] + 0.12];
-const POING: Mb = [-1.2, 0.02, -1.35];
+const POING: V3 = [-1.2, 0.02, -1.35];
 
 // ------------------------------------------------------------------ Les billes
 export type Souvenir = { p: V3; taille: number; k: number; dedans: Dedans; age: number; part: number };
@@ -39,7 +39,7 @@ export const H_DAME: V3 = [-0.02, 2.0, 2.2], H_NINO: V3 = [-0.02, 1.72, 2.16];
 // ------------------------------------------------------------------ La dame et son chien
 export const LAISSE = 0.1, P_CHIEN: V3 = [2.15, 0, 2.45];
 function dame(d: Donnees, T: number): ActeurM {
-  const q = K(d).regle, ech = 1.0, j = trajet([[2.35, 5.7], [1.75, 3.4], [P_DAME[0], P_DAME[2]]], q.contact - 2.35, 2.4, { ryFin: RY, arrivee: q.contact - 0.56 });
+  const q = K(d).regle, ech = 1.0, j = trajet([[2.35, 5.5], [1.75, 3.4], [P_DAME[0], P_DAME[2]]], q.contact - 2.75, 2.4, { ryFin: RY, arrivee: q.contact - 0.56 });
   const m = suit(j, T, ech, sol), b = trajetBille(T, { s: q.sortie, h: H_DAME, e: q.plus - 0.42, dedans: "chien" });
   let pose: Pose = m.pose;
   if (T > q.contact - 0.34) {
@@ -91,7 +91,7 @@ function ninoNon(d: Donnees, T: number): ActeurM {
   const chif = k01(T, q.plus - 0.05, q.plus + 0.25), cible: V3 = bi ? bi.p : [-3, 9, -3], tA = regarde(p, ry, E_N, cible, 1), tB: [number, number, number] = [0.05, -0.55, 0];
   pose = { ...pose, tete: [0, 1, 2].map((i) => mel(tA[i], tB[i], chif)) as [number, number, number] };
   const parle = film(d) ? dit(d, T, 1, 527, 531) : 0;
-  return perso("nino", p, ry, pose, T < b.t1 + 0.1 ? FACE.peur : T < q.plus - 0.05 ? FACE.triste : FACE.etonne, { n: 0, ouv: parle, etat: { enLair: b.enLair } as ActeurM["etat"] });
+  return perso("nino", p, ry, pose, T < b.t1 + 0.1 ? FACE.peur : T < q.plus - 0.05 ? FACE.triste : FACE.etonne, { n: 0, ouv: parle, etat: { enLair: b.enLair, glisse: T > b.t1 - 0.05 && T < b.t1 + 0.6 } as ActeurM["etat"] }); // `glisse` : la réception du saut, pieds déjà plantés
 }
 /** La bille de l'école sous la pluie, du début à la fin. */
 export function billeNino(d: Donnees, T: number): Souvenir | null {
@@ -146,6 +146,73 @@ export function souvenirPluie(d: Donnees, T: number): ActeurM[] {
 const AUTOUR: Array<[number, V3, number]> = [[6, [-3.6, 0, -7.6], 0.35], [4, [-7.4, 0, -2.2], 1.0], [0, [6.6, 0, -6.4], -0.7], [7, [4.6, 0, -8.8], -0.3], [2, [7.9, 0, 3.4], -1.3]];
 const autour = (T: number, sauf: number[] = []): ActeurM[] => AUTOUR.filter(([i]) => !sauf.includes(i)).map(([i, p, ry]) => habitant(`h${i}`, i, p, ry, null, FACE.loin, { T }));
 
+// ------------------------------------------------------------------ Les cent souvenirs, et ce qu'on ne fait jamais : donner
+export const P_MOI: V3 = [-2.7, 0, 3.7], P_DONNE: V3 = [-1.25, 0, 7.0], P_RECOIT: V3 = [1.15, 0, 7.0];
+/** Le cercle : [habitant, place, il regarde le milieu]. */
+const CERCLE: Array<[number, V3]> = [[0, [-3.3, 0, 5.7]], [6, [-0.35, 0, 4.7]], [8, [3.1, 0, 5.7]], [1, [-4.3, 0, 7.6]], [9, [4.3, 0, 7.7]]];
+const MILIEU: V3 = [0, 0, 7.0];
+/** Un pas en arrière, d'un bond, à `t0` : décalage (0..1), hauteur, flexion. */
+function recule(T: number, t0: number): { k: number; b: ReturnType<typeof bond> } { const b = bond(T, t0, 0.14); return { k: lisse(borne((T - t0) / (b.t1 - t0))), b }; }
+function cent(d: Donnees, T: number): ActeurM[] {
+  const q = K(d).cent; if (T < q.si - 0.12) {
+    const ouvre = k01(T, q.a + 0.15, q.a + 0.6), garde = k01(T, q.touche - 0.05, q.touche + 0.3), rep = plante(P_MOI, -0.05, E_N, { ...debout(T, 5), y: -0.02 }), non = garde * 0.32 * Math.sin((T - q.touche) * 9) * (1 - k01(T, q.touche + 0.75, q.touche + 1.0));
+    const pose: Pose = { ...rep, bg: mixM(mixM(rep.bg, [-0.35, 0.55, -1.25], ouvre), [-0.62, -0.05, -1.75], garde), bd: mixM(mixM(rep.bd, [-0.35, 0.55, -1.25], ouvre), [-0.62, -0.05, -1.75], garde), torse: -0.06 * ouvre, tete: [non, mel(mel(0.05, 0.42, k01(T, q.a + 0.3, q.a + 0.7)), 0.0, k01(T, q.touche - 0.15, q.touche + 0.15)), 0.03 * Math.sin(T * 1.4)] };
+    return [perso("nino", P_MOI, -0.05, respire(pose, T), T < q.dore - 0.1 ? FACE.etonne : T < q.touche - 0.1 ? FACE.sourit : FACE.decide, { id: "moi", n: 0 }), ...autour(T, [0, 6])];
+  }
+  // quelqu'un donne un des siens : l'autre descend ; il le regrette ; tout le monde recule
+  const t1 = q.personne, t2 = q.personne + (q.fin - q.personne) * 0.5, X = (p: V3, m: V3, f: number): { p: V3; k: number; b: ReturnType<typeof bond> } => { const r1 = recule(T, t1), r2 = recule(T, t2), l = Math.hypot(p[0] - m[0], p[2] - m[2]) || 1, e = (r1.k + r2.k) * f; return { p: [p[0] + ((p[0] - m[0]) / l) * e, Math.max(r1.b.y, r2.b.y), p[2] + ((p[2] - m[2]) / l) * e], k: r1.k + r2.k, b: r1.b.enLair || r1.b.plie > r2.b.plie ? r1.b : r2.b }; };
+  const etat = (b: { enLair: boolean }) => ({ enLair: b.enLair, glisse: T > t1 && T < t2 + 0.9 }) as ActeurM["etat"], serre = k01(T, t1 - 0.05, t1 + 0.25), croise: Mb = [-0.72, -0.28, -1.75];
+  const A = X(P_DONNE, P_RECOIT, 0.75), ryA = PI / 2 - 0.42, tend = k01(T, q.donne - 0.35, q.donne + 0.05) * (1 - k01(T, q.descend + 0.1, q.descend + 0.5)), repA = plante(A.p, ryA, 1, { ...debout(T, 1), y: -0.02 });
+  let pA: Pose = { ...repA, bd: mixM(mixM(mixM(repA.bd, [-0.6, -0.35, -1.7], k01(T, q.si - 0.1, q.si + 0.25)), [-1.35, 0.0, -0.2], tend), croise, serre), bg: mixM(repA.bg, croise, serre), tete: regarde(A.p, ryA, 1, [P_RECOIT[0], 2.4, P_RECOIT[2] + 0.6], 0.9) };
+  if (A.b.plie > 0) pA = flechit(A.p, ryA, 1, pA, A.b.plie * 0.6);
+  const donneur = habitant("donneur", 2, A.p, ryA, pA, T < q.descend + 0.15 ? FACE.sourit : FACE.triste, { T, tour: false, ech: 1, figurant: false, n: 17, etat: etat(A.b) });
+  const ryB = -PI / 2 + 0.5, lourd = k01(T, q.descend + 0.1, q.descend + 0.4), rB = 0.03 * Math.sin(T * 17) * lourd, repB = plante(P_RECOIT, ryB, 1, { ...debout(T, 2), y: -0.02 }), haut = k01(T, q.descend, q.descend + 0.25) * (1 - k01(T, t1 - 0.2, t1 + 0.1));
+  const cherche: [number, number, number] = [0.8 * Math.sin((T - t1) * 2.6), 0.05, 0], vA = regarde(P_RECOIT, ryB, 1, [A.p[0], 2.3, A.p[2] + 0.4], 1), k2 = k01(T, t1 + 0.1, t1 + 0.4);
+  let pB: Pose = { ...repB, bd: [-2.2, 0.35, -1.9], bg: mixM(mixM(repB.bg, [-1.25, 0.05, -0.35], k01(T, q.donne - 0.2, q.donne + 0.2)), [-0.7, 0.55, -1.2], k01(T, q.descend, q.descend + 0.3)), roulis: 0.04 + 0.1 * lourd + rB, tete: [0, 1, 2].map((i) => mel(mel(vA[i], cherche[i], k2), [0.05, -0.55, 0][i], haut)) as [number, number, number] };
+  pB = flechit(P_RECOIT, ryB, 1, pB, 0.24 * lourd);
+  const receveur = habitant("receveur", 3, P_RECOIT, ryB, pB, T < q.descend ? FACE.sourit : FACE.peur, { T, ech: 1, figurant: false, n: 35 });
+  const autres = CERCLE.map(([i, p]) => { const c = X(p, MILIEU, 0.8), ry = Math.atan2(MILIEU[0] - p[0], MILIEU[2] - p[2]) * 0.72, a = habitant(`c${i}`, i, c.p, ry, null, T < q.descend ? FACE.calme : FACE.peur, { T, ech: 1, n: NIVEAUX[i], etat: etat(c.b) }); return { ...a, etat: { ...a.etat, ...etat(c.b), fond: true } } as ActeurM; });
+  return [donneur, receveur, ...autres];
+}
+/** La bille donnée passe d'une main à l'autre : position, ou null. */
+export function billeDonnee(d: Donnees, T: number, A: ActeurM[]): V3 | null {
+  const q = K(d).cent, a = A.find((x) => x.id === "donneur"), b = A.find((x) => x.id === "receveur"); if (!a || !b || T < q.si || T > q.descend + 0.05) return null;
+  const k = k01(T, q.donne + 0.1, q.descend - 0.05), m = pt(paume(a.sq as Parameters<typeof paume>[0], "d"), [0, -0.1, 0]), v: V3 = [m[0] + 0.06, m[1] + 0.26, m[2] + 0.1], c = ou(b, "torse"); return [mel(v[0], c[0], k), mel(v[1], c[1], k) + 0.45 * Math.sin(PI * k), mel(v[2], c[2], k) + 0.2 * Math.sin(PI * k)];
+}
+
+// ------------------------------------------------------------------ Trois jours, puis trop de jours : la même place, la même main dans la pierre
+export type Don = { s: number; e: number; dedans: Dedans; plus?: number };
+const memoDons = new WeakMap<Donnees, Record<"neuf" | "encore", Don[]>>();
+export function dons(d: Donnees): Record<"neuf" | "encore", Don[]> {
+  let R = memoDons.get(d); if (R) return R;
+  const q = K(d), n = q.neuf, e = q.encore, c = (n.neuf - n.jours) / 3;
+  R = { neuf: [{ s: n.voix, e: n.voix + 1.1, dedans: "maman" }, ...(["ami", "mer", "pain"] as const).map((x, i) => ({ s: n.jours - 0.32 + i * c, e: n.jours - 0.04 + i * c, dedans: x, plus: n.jours + 0.06 + i * c })), { s: n.celui - 0.55, e: n.commence - 0.1, dedans: "ami" }],
+    encore: [{ s: e.sort - 0.1, e: e.a1 - 0.12, dedans: "ecole", plus: e.a1 }, { s: e.a2 - 0.5, e: e.a2 - 0.12, dedans: "mer", plus: e.a2 }, { s: e.a3 - 0.5, e: e.a3 - 0.12, dedans: "velo", plus: e.a3 }] };
+  memoDons.set(d, R); return R;
+}
+/** Les crans du chiffre : 1, 3, 6, 9 (« 9 » tombe sur le mot) ; puis 41, 42, 43, 44. */
+export function crans(d: Donnees): Roule[] {
+  const n = K(d).neuf, e = K(d).encore, c = (n.neuf - n.jours) / 3; if (!film(d)) return [];
+  return [{ t0: n.jours - 0.1, de: 1, vers: 3, d: c * 0.8 }, { t0: n.jours + c - 0.05, de: 3, vers: 6, d: c * 0.8 }, { t0: n.jours + 2 * c, de: 6, vers: 9, d: c + 0.08 }, { t0: e.a - 0.02, de: 41, vers: 41, d: 0.01 }, ...[e.a1, e.a2, e.a3].map((t0, i) => ({ t0, de: 41 + i, vers: 42 + i, d: 0.42 }))];
+}
+export const billesTour = (d: Donnees, T: number): Souvenir[] => dons(d)[pas(d, T) === "encore" ? "encore" : "neuf"].map((x) => trajetBille(T, { s: x.s, e: x.e, h: H_NINO, dedans: x.dedans, vite: 1.1 })).filter((b): b is Souvenir => !!b && T < K(d).encore.fin);
+function ninoTour(d: Donnees, T: number): ActeurM {
+  const q = K(d), enc = pas(d, T) === "encore", D = dons(d)[enc ? "encore" : "neuf"], n = q.neuf, niv = valeurA(T, enc ? 44 : 9, crans(d)), g = enc ? 0.35 : 1;
+  let main = enc ? k01(T, q.encore.pose - 0.1, q.encore.pose + 0.4) : k01(T, n.a + 0.35, n.a + 0.85); // la main dans la pierre
+  for (const x of D) main *= 1 - 0.85 * k01(T, x.s, x.s + 0.14) * (1 - k01(T, Math.min(x.e, x.s + 0.5), Math.min(x.e, x.s + 0.5) + 0.2));
+  if (!enc) main *= 1 - k01(T, n.chaque - 0.1, n.chaque + 0.3) * (1 - k01(T, n.chaque + 0.75, n.chaque + 1.1)); // il hausse les épaules, puis recommence
+  const rep = plante(P_NINO, RY, E_N, { ...debout(T, 2), y: -0.02 + (enc ? -0.03 : 0), torse: enc ? 0.14 : 0.03 }), offre: Mb = [-1.2, 0.12, -0.65];
+  const hausse = enc ? 0 : k01(T, n.besoin - 0.55, n.besoin - 0.25) * (1 - k01(T, n.besoin + 0.55, n.besoin + 0.85)), jette = enc ? 0 : k01(T, n.commence - 0.25, n.commence) * (1 - k01(T, n.commence + 0.5, n.commence + 0.9));
+  let pose: Pose = saisir(P_NINO, RY, E_N, { ...rep, bd: mixM(rep.bd, offre, (enc ? T > q.encore.pose : T > n.a + 0.6) ? 0.9 : 0) }, { d: PAUME_BORNE }, main);
+  pose = { ...pose, bg: mixM(pose.bg, [-0.55, 0.55, -1.35], hausse), bd: mixM(mixM(pose.bd, [-0.55, 0.55, -1.35], hausse), [-2.3, 0.25, -0.2], jette) };
+  const b = D.map((x) => trajetBille(T, { s: x.s, e: x.e, h: H_NINO, dedans: x.dedans, vite: 1.1 })).filter((x): x is Souvenir => !!x && x.part < 1.1).pop();
+  const nous: [number, number, number] = [0.35 + 0.05 * Math.sin(T), 0.02, 0.1 * hausse], vide: [number, number, number] = [0.12 + 0.04 * Math.sin(T * 0.7), 0.16, 0], pierre = regarde(P_NINO, RY, E_N, EMPREINTE, 0.85), vb = b ? regarde(P_NINO, RY, E_N, b.p, 1) : pierre;
+  const kb = b ? k01(T, T - b.age, T - b.age + 0.25) * (1 - k01(b.part, 0.7, 1.1)) : 0, kn = enc ? 0 : k01(T, n.chaque + 0.1, n.chaque + 0.45);
+  const tete = enc ? vide : ([0, 1, 2].map((i) => mel(mel(pierre[i], nous[i], kn), vb[i], kb * (1 - 0.7 * hausse))) as [number, number, number]);
+  const f: Face = enc ? (T < q.encore.pose ? FACE.loin : FACE.vide) : T < n.jours - 0.4 ? (b ? FACE.inquiet : FACE.decide) : T < n.velo ? FACE.force : T < n.chaque ? FACE.doux : hausse > 0.5 ? FACE.sourit : FACE.calme;
+  void g; return perso("nino", P_NINO, RY, respire({ ...pose, tete }, T), f, { n: niv });
+}
+
 export function jeu(d: Donnees, T: number): ActeurM[] {
   switch (pas(d, T)) {
     case "regle": return [dame(d, T), ...autour(T)];
@@ -153,6 +220,8 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
     case "non": return [ninoNon(d, T), ...autour(T, [7, 2])];
     case "mur": return [ninoMur(d, T)];
     case "pluie": return souvenirPluie(d, T);
+    case "cent": return cent(d, T);
+    case "neuf": case "encore": return [ninoTour(d, T), ...(pas(d, T) === "neuf" ? autour(T, [2, 0, 4]) : [])];
     default: return [];
   }
 }
@@ -163,11 +232,16 @@ export type Niveau = { a: ActeurM; v: number; roule?: Roule | Roule[]; id: strin
 export function niveaux(d: Donnees, T: number, L = jeu(d, T)): Niveau[] {
   const q = K(d), R: Niveau[] = [];
   for (const a of L) {
-    if (a.id === "dame") R.push({ a, id: "dame", v: 6, roule: { t0: q.regle.plus - 0.02, de: 6, vers: 7, d: 0.5 } });
+    if (a.id === "nino" && (pas(d, T) === "neuf" || pas(d, T) === "encore")) R.push({ a, id: "nino", v: pas(d, T) === "neuf" ? 9 : 44, roule: crans(d) });
+    else if (a.id === "dame") R.push({ a, id: "dame", v: 6, roule: { t0: q.regle.plus - 0.02, de: 6, vers: 7, d: 0.5 } });
     else if (a.id === "nino") { const p = pas(d, T); R.push({ a, id: "nino", v: p === "premier" ? 0 : 1, roule: p === "non" ? { t0: q.non.plus, de: 0, vers: 1, d: q.non.un - q.non.plus + 0.08 } : undefined }); }
+    else if (a.id === "moi") R.push({ a, id: "moi", v: 0 });
+    else if (a.id === "donneur") R.push({ a, id: "donneur", v: 17 });
+    else if (a.id === "receveur") R.push({ a, id: "receveur", v: 34, roule: { t0: q.cent.descend + 0.02, de: 35, vers: 34, d: 0.5 } });
+    else if (a.id[0] === "c") R.push({ a, id: a.id, v: NIVEAUX[Number(a.id.slice(1))] });
     else if (a.id === "petit") R.push({ a, id: "petit", v: 0 });
     else if (a.id === "elio") R.push({ a, id: "elio", v: 12 });
-    else if (a.id[0] === "h") R.push({ a, id: a.id, v: [23, 31, 17, 35, 27, 14, 52, 38, 33, 46, 29, 9][Number(a.id.slice(1))] });
+    else if (a.id[0] === "h") R.push({ a, id: a.id, v: NIVEAUX[Number(a.id.slice(1))] });
   }
   return R;
 }

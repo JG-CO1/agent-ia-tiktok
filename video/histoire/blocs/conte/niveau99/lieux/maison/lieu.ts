@@ -1,5 +1,13 @@
-/** Lieu « maison » — en attente. PUR. */
-import { lieuVide } from "../attente";
-import { GALERIE } from "./galerie";
-const V = lieuVide("maison", "soir");
-export const LIEU: typeof V = { ...V, ou: (_d, T) => (T > 900 ? "galerie" : "base"), acteurs: (d, T) => (T > 900 ? GALERIE.acteurs(d, T) : V.acteurs(d, T)), fixe: (ou, d) => (ou === "galerie" ? GALERIE.fixe(ou, d) : V.fixe(ou, d)), effets: (d, T, cam, ou) => (T > 900 ? GALERIE.effets!(d, T, cam, ou) : V.effets!(d, T, cam, ou)), lumiere: (d, T, ou) => (T > 900 ? GALERIE.lumiere(d, T, ou) : V.lumiere(d, T, ou)) };
+/** Lieu « maison » — provisoire : le décor seul. PUR. */
+import { liste } from "../../../atelier/dessin";
+import { debout, type V3 } from "../../../fleurs/poses";
+import { plante } from "../../../physique/mouvement";
+import { FACE, HEURE, chiffre, cielOublies, perso, tourLoin, type LieuAtelier } from "../../commun";
+import { decor } from "./decor";
+import { DEDANS, ELIO_0, RY_U, CACHE, TOUR } from "./geo";
+const G = (T: number) => { const a: V3 = DEDANS; return [perso("n99", a, -0.6, debout(T), FACE.vide), perso("elio", ELIO_0, 2.6, plante(ELIO_0, 2.6, 1.02, debout(T)), FACE.decide), perso("nino", CACHE, RY_U, debout(T), FACE.peur)]; };
+export const LIEU: LieuAtelier = {
+  id: "maison", acteurs: (_d, T) => G(T), fixe: () => decor(),
+  effets: (_d, T, cam) => { const L = liste(); tourLoin(L, TOUR, { cam: cam.pos, T }); cielOublies(L, T, { centre: [0, 0, -60] }); G(T).forEach((a, i) => chiffre(L, a, [99, 61, 0][i], T, cam)); return L; },
+  lumiere: () => ({ ...HEURE.nuit, lampes: [{ p: [3.4, 3.3, 1.0], c: "#FFDDB8", i: 26, dd: 14 }, { p: [-13, 2.2, -4.6], c: "#FFDDB8", i: 16, dd: 11 }] }),
+};
