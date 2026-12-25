@@ -25,7 +25,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 
 // ------------------------------------------------------------------ Les surfaces de l'effet
 /** Le plan (vertical) posé devant les pins de gauche, et la nappe posée sur l'eau : centre, taille ; et la place du géant dessus (abscisse, pied, échelle). */
-export const S_PINS = { z: 2.8, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.35, ech: 3.15 } as const;
+export const S_PINS = { z: 2.8, x0: -12.6, x1: -2.4, y0: 0, y1: 13.4, x: -6.05, ech: 3.15 } as const;
 export const S_EAU = { y: -0.27, x0: -4, x1: 14.4, z0: -8.6, z1: -44, x: 4.7, ech: 3.4, etire: 3.0 } as const;
 
 // ------------------------------------------------------------------ Croquis : une ombre en bandes
