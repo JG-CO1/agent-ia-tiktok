@@ -16,3 +16,8 @@ SOCLE LONGUEMER PRÊT (toute la vidéo se dessine, types 0 erreur, vu au croquis
 11. L'eau (eaux) se dessine avant toutes les plaques transparentes : vapeur, craie, reflets, halos passent devant elle sans réglage. Une plaque transparente placée DERRIÈRE une lame ne se verra pas à travers. Les textures transparentes ne se voient pas au croquis (damier) : les juger en planche.
 
 Régie contradictoire au chapitre 1 (promenade 140 à 231, place 123 à 195) : retenu place 123 à 195, promenade reprend à 196.
+
+## À reprendre avant le rendu (relecture du 25 décembre 2026)
+
+- VIL-4 (484,6 à 486,7 s) : vue d'en haut à l'aube, la mer rose et bleue est mouchetée et peut scintiller. Adoucir les reflets fins de l'eau pour ce plan, puis le revoir sur 6 images de suite.
+- Sons des lieux : collectés par `npx tsx scripts/longue/sons.ts longue-mer` (rien d'autre à brancher).

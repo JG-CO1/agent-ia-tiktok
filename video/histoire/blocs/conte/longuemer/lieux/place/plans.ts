@@ -1,4 +1,4 @@
-/** Lieu « place » : 26 plans. Personnages entiers par défaut ; la fontaine garde la même taille et la même place à l'écran à chaque plongeon ; caméra toujours en mouvement. */
+/** Lieu « place » : 30 plans. Personnages entiers par défaut ; la fontaine garde la même taille et la même place à l'écran à chaque plongeon ; caméra toujours en mouvement. */
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { EtatA } from "../../../atelier/Scene";
 import type { Donnees } from "../../../atelier/temps";

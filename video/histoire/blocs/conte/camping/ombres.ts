@@ -39,8 +39,8 @@ export const profil = (id: string, x: number, y: number, sens: 1 | -1, ech: numb
 /** Un membre plat, bouts ronds, de `a` à `b`. */
 function membre(a: P2, b: P2, la: number, lb: number): P2[] {
   const t = Math.atan2(b[1] - a[1], b[0] - a[0]), R: P2[] = [];
-  for (let i = 0; i <= 8; i++) { const q = t + PI / 2 + (i * PI) / 8; R.push([a[0] + (la / 2) * Math.cos(q), a[1] + (la / 2) * Math.sin(q)]); }
-  for (let i = 0; i <= 8; i++) { const q = t - PI / 2 + (i * PI) / 8; R.push([b[0] + (lb / 2) * Math.cos(q), b[1] + (lb / 2) * Math.sin(q)]); }
+  for (let i = 0; i <= 4; i++) { const q = t + PI / 2 + (i * PI) / 4; R.push([a[0] + (la / 2) * Math.cos(q), a[1] + (la / 2) * Math.sin(q)]); }
+  for (let i = 0; i <= 4; i++) { const q = t - PI / 2 + (i * PI) / 4; R.push([b[0] + (lb / 2) * Math.cos(q), b[1] + (lb / 2) * Math.sin(q)]); }
   return R;
 }
 /** Bras d'ombre : manche, avant-bras, puis la main (poing, main ouverte aux doigts écartés, pouce, index). */
