@@ -68,6 +68,7 @@ function eclairage(d: Donnees, T: number): Eclairage {
   if (s.startsWith("NEI") || s.startsWith("MAI")) return HIVER;
   if (!nuit(s)) return s === "DET-3" ? melange(PLAT, ECL[3], 0.55 * k01(T, deb(d, s), deb(d, s) + 3.6)) : PLAT;
   const e = melange(NUIT0, NUIT1, 0.1 + 0.9 * k01(T, k.tourne - 4, k.bisou)), haut = s === "BAS-1" || s === "CRI-1" || s.startsWith("PAP-1") || s === "PAP-2" || s === "PAS-1" || s === "PAS-2" || s === "PAS-4";
+  if (s === "BAS-1") return { ...e, envI: 0.42, lampes: [la([4.2, CABANE[1] + 3.0, 62.6], "#FFC87A", 13, 12), la([5.2, CABANE[1] + 1.2, 59.4], "#FFD8A8", 6, 9), la([-41.5, 6.5, -7.6], "#DCE4FF", 22, 16)] };
   if (haut) return { ...e, lampes: devantCabane };
   if (s === "PAS-3" || s === "RET-1") return { ...e, lampes: [la([-3, 8.2, 20.4], "#9FC4F0", 9, 16), la([-6.5, 6.6, 26.4], "#FFC47A", 9, 15), la([3.5, 6.6, 26.4], "#FFC47A", 8, 15)] };
   if (ouDe(s) === "rive") return { ...e, soleil: { dir: [-0.3, 0.7, -0.6], c: "#FFE0D8", i: 1.5, ombre: 0.5 }, lampes: [la([-34.5, 4.2, -0.6], "#FFD8C0", 7, 12), la([-28.4, 4.0, 0.2], "#D8D0FF", 5, 11), la([-31.5, 5.4, 8.6], "#FFB070", 6, 10)] };
@@ -121,8 +122,8 @@ function mouettes(L: ListeO, T: number, c: V3, n: number, dec = 0): void { VOLS.
 /** La lampe de papa, la fenêtre de la cabane. */
 function feux(L: ListeO, cam: V3, s: Seg, A: ReturnType<typeof jeu>): void {
   const w: V3 = [CABANE[0] - 0.85, CABANE[1] + 1.98, Z_CAB_AV + 0.3]; bx(L, w, [1.35, 1.1, 0.04], "#FFCF70", "lum", undefined, null, 0.95, false);
-  const loin = Math.hypot(cam[0] - w[0], cam[2] - w[2]) > 40; halo(L, [w[0], w[1], Z_CAB_AV - 0.3], cam, loin ? 4.4 : 1.7, loin ? 0.75 : 0.3);
-  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const m = pt(paume(p.sq as never, "d"), [0, -0.3, 0.05]), la0 = Math.hypot(cam[0] - m[0], cam[2] - m[2]) > 30; if (la0) { sp(L, m, [0.62, 0.62, 0.62], LAMPE, "lum", undefined, null, 3.2); halo(L, m, cam, 6.2, 1); } else halo(L, m, cam, 0.95, 0.5); }
+  const loin = Math.hypot(cam[0] - w[0], cam[2] - w[2]) > 40; halo(L, [w[0], w[1], Z_CAB_AV - 0.3], cam, loin ? 2.6 : 1.7, loin ? 0.4 : 0.3); if (ouDe(s) === "rive") return; // au bord de l'eau, il l'a posée là-haut
+  const p = A.find((a) => a.id === "pere7"); if (p && s !== "PAS-2") { const m = pt(paume(p.sq as never, "d"), [0, -0.3, 0.05]), la0 = Math.hypot(cam[0] - m[0], cam[2] - m[2]) > 30; if (la0) { sp(L, m, [0.74, 0.74, 0.74], "#FFC23A", "lum", undefined, null, 1.9); halo(L, m, cam, 4.4, 0.62); } else halo(L, m, cam, 0.95, 0.5); }
 }
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T) as Seg, k = K(d), a0 = deb(d, s), v = ou as Ou, p = s.slice(0, 3), A = jeu(d, T), C = cam.pos;
@@ -161,7 +162,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (rocher) {
     const Q = liste(); suspendues(Q, M, { c: [-50, 4.2, -9.5], s: [17, 6.5, 10] }, { n: 130, e: 0.2, cam: C, sol: 0, g: 11 }); suspendues(Q, M, { c: [-39, 3.6, -7.5], s: [9, 5, 8] }, { n: 44, e: 0.15, cam: C, sol: 0, g: 700 });
     // aucune goutte entre la caméra et le visage de maman (la caméra tourne autour d'elle à moins de 7 u)
-    Q.b = Q.b.filter((b) => { const e = b.m.elements, r = Math.hypot(e[12] - M_DEBOUT[0], e[14] - M_DEBOUT[2]); return r > 7.4 || (r < 4.2 && Math.abs(e[13] - 4.15) > 0.8); }); fondre(L, Q);
+    Q.b = Q.b.filter((b) => { const e = b.m.elements, r = Math.hypot(e[12] - M_DEBOUT[0], e[14] - M_DEBOUT[2]); return r > 10.8 || ((r > 7.4 || r < 2.7) && Math.abs(e[13] - 4.1) > 0.85) || (r <= 7.4 && e[13] > 5.6); }); fondre(L, Q);
     const casse = T >= k.tombe + 0.06; marques(L, MARQUES, 7); osier(L, PANIER); thermos(L, tr(null, [-45.35, Y_AS + 0.31, -2.35])); tasse3(L, PLACE_LUI, 1, T, C, 0);
     if (casse && s !== "VU") { const m = entreMains(qui(jeu(d, k.tombe + 0.03), "mere").sq as never), q = chuteTasse(d, T, m); if (q.vole) tasse3(L, [0, -0.13, 0], 0, T, C, 0, tr(null, [q.p[0], q.p[1] + 0.13, q.p[2]], q.r)); else { morceaux(L, CASSE, q.u); theSuspendu(L, CASSE, q.u); } if (q.vole) for (let i = 0; i < 5; i++) sp(L, [q.p[0] + 0.06 * Math.sin(i * 2), q.p[1] + 0.34 + 0.13 * i * borne((T - k.tombe) * 1.6), q.p[2] + 0.06 * Math.cos(i * 3)], [0.05, 0.08, 0.05], "#9A5A30", "lisse"); }
     return L;

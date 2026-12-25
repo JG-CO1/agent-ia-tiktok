@@ -26,7 +26,7 @@ export function traces(L: ListeO): void {
 /** Le bonnet du garçon (repère = la tête qui le porte ; `e` = taille par rapport à une tête). */
 export function bonnet(L: ListeO, M: M4, e = 1): void {
   const c = "#3E7A9A";
-  bx(L, [0, 0.79 * e, -0.02], [1.0 * e, 0.18 * e, 1.0 * e], "#F2C21E", "laine", undefined, M, undefined, false); bx(L, [0, 0.97 * e, -0.02], [0.96 * e, 0.3 * e, 0.96 * e], c, "laine", undefined, M, undefined, false); bx(L, [0, 1.13 * e, -0.02], [0.7 * e, 0.12 * e, 0.7 * e], c, "laine", undefined, M, undefined, false); sp(L, [0, 1.27 * e, -0.02], [0.3 * e, 0.3 * e, 0.3 * e], "#F4ECD8", "laine", undefined, M);
+  bx(L, [0, 0.79 * e, 0], [1.13 * e, 0.2 * e, 1.15 * e], "#F2C21E", "laine", undefined, M, undefined, false); bx(L, [0, 0.97 * e, -0.02], [1.05 * e, 0.3 * e, 1.06 * e], c, "laine", undefined, M, undefined, false); bx(L, [0, 1.13 * e, -0.02], [0.76 * e, 0.12 * e, 0.76 * e], c, "laine", undefined, M, undefined, false); sp(L, [0, 1.27 * e, -0.02], [0.3 * e, 0.3 * e, 0.3 * e], "#F4ECD8", "laine", undefined, M);
 }
 /** Neige sur les épaules, la tête et les genoux (`k` 0..1). */
 export function neigeSur(L: ListeO, sq: Sq, k: number, o: { tete?: boolean; genoux?: boolean } = {}): void {

@@ -70,7 +70,7 @@ export const reposAiguilles = (d: Donnees, T: number): M4 | null => { const { b 
 function entree(d: Donnees, T: number): ActeurM[] {
   const k = K(d), a = k.pris - 0.5, b = k.pris + 0.08, c = k.echarpe + 0.45, P: V3 = [-0.12, 0, -1.42], [hx, hy, hz] = ENTREE.patere, haut: V3 = [hx + 0.05, hy - 0.32, hz + 0.16], coeur: V3 = [P[0], 1.62, P[2] - 0.5];
   const m = (dx: number): V3 => (T < b ? vers([P[0] + dx, 1.1, P[2] - 0.42], [haut[0] + dx * 0.55, haut[1], haut[2]], k01(T, a, b)) : vers([haut[0] + dx * 0.55, haut[1], haut[2]], [coeur[0] + dx * 0.62, coeur[1], coeur[2]], k01(T, b + 0.05, c))), prise = T >= b, serre = k01(T, c - 0.1, c + 0.5);
-  const maman = pers(T, "mere", P, serre > 0.4 ? F("ferme", "triste", "ferme", undefined, undefined, 1) : F("normal", "triste", "ferme", [0, -0.1], undefined, 1), { g: m(-0.24), d: m(0.24), torse: 0.05 + 0.05 * serre, tete: [0, mel(-0.24 * k01(T, a - 0.2, a + 0.3), 0.3, serre), 0], saisit: ["echarpe"], plus: (L, sq) => { if (!prise) return; const g = pt(paume(sq as Sq, "g"), [0, 0, 0]), dd = pt(paume(sq as Sq, "d"), [0, 0, 0]); echarpeTenue(L, g, dd, T, mel(0.12, 0.2, serre)); } });
+  const maman = pers(T, "mere", P, serre > 0.4 ? F("ferme", "triste", "ferme", undefined, undefined, 1) : F("normal", "triste", "ferme", [0, -0.1], undefined, 1), { g: m(-0.24), d: m(0.24), torse: 0.05 + 0.05 * serre, tete: [-0.72 * serre, mel(-0.24 * k01(T, a - 0.2, a + 0.3), 0.26, serre), 0], saisit: ["echarpe"], plus: (L, sq) => { if (!prise) return; const g = pt(paume(sq as Sq, "g"), [0, 0, 0]), dd = pt(paume(sq as Sq, "d"), [0, 0, 0]); echarpeTenue(L, g, dd, T, mel(0.12, 0.2, serre)); } });
   const petit = pers(T, "petit", [-1.62, 0, 0.35], F("normal", "inquiet", "ferme", [0.1, -0.1]), { regard: [P[0], 2.2, P[2]], bg: [-0.05, 0.1, -0.2], plus: (L, sq) => lampeMorte(L, sq as Sq) });
   return [maman, petit];
 }
@@ -111,7 +111,7 @@ const POSE_SOIR: Array<{ bg: Mb; bd: Mb; tete: [number, number, number]; torse: 
 ];
 function lesSoirs(d: Donnees, T: number): ActeurM[] {
   const { i, k, x } = soir(d, T), e = mel(TAILLE[Math.max(0, i - 1)], TAILLE[i], i ? k : 1), A = POSE_SOIR[Math.max(0, i - 1) % 6], B = POSE_SOIR[i % 6], v = i ? k : 1, mm = (a: Mb, b: Mb) => mixM(a, b, v), dors = 0.03 * Math.sin(T * 1.7);
-  const maman = mAssise(T, { face: F("normal", "triste", "ferme", [0, -0.1]), fige: deb(d, "SOIR-1"), plus: surGiron });
+  const maman = mAssise(T, { face: F("normal", "triste", "ferme", [0, -0.1]), tete: [-0.24, -0.02, 0], fige: deb(d, "SOIR-1"), plus: surGiron });
   const p: V3 = [G_SOIR[0], G_SOIR[1], G_SOIR[2]], t0 = [0, 1, 2].map((n) => mel(A.tete[n], B.tete[n], v)) as [number, number, number], pose = plante(p, FACE_MER, e, respire({ ...debout(0, 1), bg: mm(A.bg, B.bg), bd: mm(A.bd, B.bd), torse: mel(A.torse, B.torse, v), tete: [t0[0] * -1, t0[1] + dors, t0[2]] }, T, 1));
   void x; return [maman, perso("garcon", p, FACE_MER, pose, i % 3 === 1 ? F("bas", "triste", "ferme") : F("normal", "inquiet", "ferme", [0.08, 0]), { ech: e, id: "garcon" })];
 }
@@ -141,7 +141,7 @@ export function leThe(d: Donnees, T: number): The {
 function deuxTasses(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), h = leThe(d, T), q = s === "THE-1" ? 0 : 1, elle = q ? k01(T, k.elle - 0.05, k.elle + 0.3) : 0, lui = q ? k01(T, k.lui - 0.1, k.lui + 0.3) : 0, fin1 = q ? k01(T, k.regarde - 0.1, k.regarde + 0.5) : 0, pan = q ? 0 : fen(T, k.thermos - 0.9, k.thermos - 0.45, k.deux + 0.05, k.deux + 0.45);
   const roulis = q ? -0.12 * Math.max(elle * (1 - k01(T, k.elle + 0.5, k.elle + 0.8)), lui * (1 - k01(T, k.verse + 1.35, k.verse + 1.75))) : 0.1 * pan;
-  return [mAssise(T, { face: q && T > k.refroidir ? F("bas", "triste", "triste", [0.2, 0.1], undefined, 1) : q ? F("bas", "doux", "ferme") : F("bas", "triste", "doux"), roulis, torse: 0.08, tete: q ? [mel(-0.25 * elle - 0.45 * lui, -0.86, fin1), mel(0.36, 0.3, fin1), -0.06 * fin1] : [mel(0, 0.6, pan), 0.38, 0], g: h.mainG, d: h.mainD, saisit: ["tasse", "thermos"], plus: surGiron })];
+  return [mAssise(T, { face: q && T > k.refroidir ? F("bas", "triste", "triste", [0.2, 0.1], undefined, 1) : q ? F("bas", "doux", "ferme") : F("bas", "triste", "doux"), roulis, torse: 0.08, tete: q ? [mel(-0.25 * elle - 0.45 * lui, -0.92, fin1), mel(0.36, 0.42, fin1), -0.06 * fin1] : [mel(0, 0.6, pan), 0.38, 0], g: h.mainG, d: h.mainD, saisit: ["tasse", "thermos"], plus: surGiron })];
 }
 
 // --- L'hiver
@@ -226,8 +226,8 @@ export const CASSE: V3 = [-43.35, 1.76, -5.42];
 export function chuteTasse(d: Donnees, T: number, mains: V3): { p: V3; r: V3; vole: boolean; u: number } { const k = K(d), a = k.tombe + 0.06, b = k.casse, u = borne((T - a) / (b - a)), g = u * (0.35 + 0.65 * u); return { p: [mel(mains[0], CASSE[0], u), mel(mains[1], CASSE[1] + 0.05, g), mel(mains[2], CASSE[2], u)], r: [-1.5 * u, 0.6 * u, -0.7 * u], vole: T < b, u: T - b }; }
 /** LE retournement : lacet de son corps (`corps`, rad depuis la mer, vers l'ouest), de sa tête, et azimut de la caméra autour d'elle (0 = côté mer, + = côté est). Partagé avec `plans.ts`. */
 export function retournement(d: Donnees, T: number): { corps: number; tete: number; cam: number; leve: number; voit: number } {
-  const k = K(d), a = deb(d, "TOURNE"), b = k.et + 0.12, D = PI / 180, c = ES(a - 0.2, b, T), q = ES(a + 0.12, b + 0.25, T), h = ES(a + 0.0, b + 0.1, T);
-  return { corps: 142 * D * q, tete: mel(-52, 160, h) * D - 142 * D * q, cam: mel(114, -54, c) * D, leve: k01(T, k.et - 0.35, k.et + 0.45), voit: k01(T, k.et + 0.25, k.et + 0.6) };
+  const k = K(d), a = deb(d, "TOURNE"), b = k.et + 0.12, D = PI / 180, c = ES(a - 0.2, b, T), q = ES(a + 0.12, b + 0.25, T);
+  return { corps: 108 * D * q, tete: (mel(62, 54, c) - mel(114, -68, c)) * D - 108 * D * q, cam: mel(114, -68, c) * D, leve: k01(T, k.et - 0.35, k.et + 0.45), voit: k01(T, k.et + 0.25, k.et + 0.6) };
 }
 /** Tourner sur place à petits pas : chaque pied se pose, l'autre se lève (`a` = lacet du corps, `n` = nombre de pas). */
 function pieds(p: V3, ry0: number, a: number, max: number, ech: number, pose: Pose, n = 8): Pose {
@@ -245,7 +245,7 @@ function enBas(d: Donnees, T: number, s: Seg): ActeurM {
     let po: Pose = { ...debout(T, 0.7), torse: 0.05 - 0.05 * q.leve, tete: vu ? [0.02, -0.22, 0.02] : [borne(q.tete, -1.0, 0.9), mel(0.3 * (1 - k01(T, k.dos - 0.9, k.dos)), -0.12, q.leve) + 0.02, 0.03], bg: [-0.5 - 0.1 * Math.sin(u * 1.1), 0.12, -1.05], bd: [-0.5, 0.12, -1.05] };
     const main = k01(T, k.et + 0.1, k.et + 0.75); po = respire(po, T, 0.3, 0.32);
     if (vu) { const C = pt(squelette(p, ry, po, e).tete, [0, 0.1, 0.62]); po = saisir(p, ry, e, po, { g: [C[0] + 0.1, C[1] - 0.86, C[2] - 0.02], d: [C[0] - 0.12, C[1] - 0.94, C[2] - 0.02] }, 1); } else if (main > 0) po = mixP(po, { ...po, bg: [-1.05, -0.3, -1.6], bd: [-0.95, -0.3, -1.55] }, main);
-    po = vu ? plante(p, ry, e, po) : pieds(p, FACE_MER, a, (142 * PI) / 180, e, po);
+    po = vu ? plante(p, ry, e, po) : pieds(p, FACE_MER, a, (108 * PI) / 180, e, po);
     const f = vu ? (v < 0.42 ? F("grand", "haut", "o", [0, -0.15], undefined, 1) : F("grand", "triste", "sourire", [0, -0.15], undefined, 2)) : q.voit > 0.3 ? F("grand", "haut", "o", [0.3, -0.22], undefined, 1) : T < k.dos - 0.35 ? F("bas", "triste", "ferme", [0, 0.1], undefined, 1) : F("normal", "triste", "ferme", [0.16 * q.leve, -0.05], undefined, 1);
     return perso("mere", p, ry, po, f, { plus: sac, ouv: vu && v < 0.42 ? 1 : 0 });
   }
