@@ -1,0 +1,272 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "fournil",
+  "episode": "fournil-souvenirs",
+  "id": "fournil-souvenirs",
+  "titre": "CETTE BOULANGERIE CUIT LES SOUVENIRS DES GENS… ET J'AI CROQUÉ DEDANS 🥐",
+  "publication": {
+    "titre": "Cette boulangerie cuit les SOUVENIRS des gens… et j'ai croqué dedans 🥐",
+    "bio": [
+      "J'ai mordu dans un croissant et j'ai vécu l'anniversaire d'un inconnu.",
+      "Le dernier petit pain était tout moche. Dedans, y'avait moi."
+    ],
+    "question": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+    "rappel": "Règle n°36 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Amitie",
+      "#Boulangerie",
+      "#Nouveau",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai mordu dans un croissant. J'ai vécu l'anniversaire d'un autre.",
+      "gardee": true
+    },
+    {
+      "texte": "Ce pain au chocolat a gagné une finale de foot."
+    },
+    {
+      "texte": "Je mangeais les copains des autres. Tous les soirs."
+    },
+    {
+      "texte": "Dans ce petit pain, quelqu'un me regardait manger."
+    },
+    {
+      "texte": "La boulangère ne vend pas du pain. Elle vend des journées."
+    }
+  ],
+  "twist": "Anis (12 ans, narrateur) vient d'arriver : nouvelle ville, nouvelle école, zéro copain. Dans sa rue, une boulangerie n'ouvre que la nuit, et le pain y garde ce que les gens ont vécu : on mord, et on y est. Un premier vélo, une finale gagnée, l'anniversaire d'un inconnu. Il y va tous les soirs : il mange les copains des autres. Un soir, la boulangère lui donne un petit pain tout moche, un peu brûlé : « Celui-là, il est pour toi. » Pas de fête, pas de musique : une fenêtre, et quelqu'un qui regarde dehors. En bas, dans la cour, un garçon tout seul mange son pain sur un banc. Ce garçon, c'est lui, vu d'en face. Et une voix : « Demain, je lui parle. » Onze soirs qu'elle se le dit. Alors il prend deux croissants et il sonne en face. Romane ouvre : « T'en as mis, du temps. » Les croissants n'ont aucun goût : ils les remplissent eux-mêmes. Aucun parent critiqué, aucun mort ; la boulangère savait depuis le début.",
+  "cloture": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "croissant",
+    "souvenir",
+    "boulangerie",
+    "pain",
+    "copains",
+    "fenêtre",
+    "Demain"
+  ],
+  "mots_rouges": [
+    "autre",
+    "Zéro",
+    "seul",
+    "moi",
+    "moche"
+  ],
+  "voix_persos": {
+    "anis": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.58
+    },
+    "boulangere": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "romane": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.03,
+      "stabilite": 0.36,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Un croissant",
+      "texte": "J'ai mordu dans un croissant. J'ai vécu l'anniversaire d'un autre.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "J'ai mordu dans un croissant. J'ai vécu l'anniversaire d'un autre.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Personne",
+      "texte": "Des bougies. Des cousins. Une tarte à la fraise. Et personne que je connaissais.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Des bougies. Des cousins. Une tarte à la fraise. Et personne que je connaissais.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Que la nuit",
+      "texte": "Dans ma rue, il y a une boulangerie ouverte que la nuit. Là-bas, le pain garde ce que les gens ont vécu.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Dans ma rue, il y a une boulangerie ouverte que la nuit. Là-bas, le pain garde ce que les gens ont vécu.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il est chaud",
+      "texte": "Celui-là, un premier vélo. Celui-là, une finale gagnée. Attention, il est chaud.",
+      "repliques": [
+        {
+          "qui": "boulangere",
+          "texte": "Celui-là, un premier vélo. Celui-là, une finale gagnée. Attention, il est chaud.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Zéro copain",
+      "texte": "Moi, je venais d'arriver. Nouvelle ville. Nouvelle école. Zéro copain.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Moi, je venais d'arriver. Nouvelle ville. Nouvelle école. Zéro copain.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tous les soirs",
+      "texte": "Alors j'y suis allé tous les soirs. Un pique-nique. Une bataille de neige. Je mangeais les copains des autres.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Alors j'y suis allé tous les soirs. Un pique-nique. Une bataille de neige. Je mangeais les copains des autres.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Tout moche",
+      "texte": "Et puis un soir, elle m'a tendu un petit pain. Tout moche. Un peu brûlé. Celui-là, il est pour toi.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Et puis un soir, elle m'a tendu un petit pain. Tout moche. Un peu brûlé.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "boulangere",
+          "texte": "Celui-là, il est pour toi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Une fenêtre",
+      "texte": "J'ai mordu. Pas de fête. Pas de musique. Juste une fenêtre.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "J'ai mordu. Pas de fête. Pas de musique. Juste une fenêtre.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le banc",
+      "texte": "En bas, dans la cour, un garçon mange son pain. Tout seul, sur un banc.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "En bas, dans la cour, un garçon mange son pain. Tout seul, sur un banc.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Vu d'en face",
+      "texte": "Ce garçon… c'est moi.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Ce garçon… c'est moi.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Demain",
+      "texte": "Demain, je lui parle. Bon. Demain. Onze soirs qu'elle se disait ça.",
+      "repliques": [
+        {
+          "qui": "romane",
+          "texte": "Demain, je lui parle.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "romane",
+          "texte": "Bon. Demain.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "anis",
+          "texte": "Onze soirs qu'elle se disait ça.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Deux croissants",
+      "texte": "Alors j'ai pris deux croissants. Et j'ai sonné en face.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Alors j'ai pris deux croissants. Et j'ai sonné en face.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Du temps",
+      "texte": "T'en as mis, du temps.",
+      "repliques": [
+        {
+          "qui": "romane",
+          "texte": "T'en as mis, du temps.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Les nôtres",
+      "texte": "Ils avaient aucun goût, ces croissants. Alors, on les a remplis nous-mêmes.",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Ils avaient aucun goût, ces croissants. Alors, on les a remplis nous-mêmes.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+      "repliques": [
+        {
+          "qui": "anis",
+          "texte": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+ "titre": "Cette boulangerie cuit les SOUVENIRS des gens… et j'ai croqué dedans 🥐",
+ "duree_s": 78.25,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 186,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Un croissant",
+   "debut_s": 0,
+   "fin_s": 4.27,
+   "texte": "J'ai mordu dans un croissant. J'ai vécu l'anniversaire d'un autre.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "J'ai mordu dans un croissant. J'ai vécu l'anniversaire d'un autre.",
+     "debut_s": 0.11,
+     "fin_s": 4.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "craque",
+     "debut_s": 0,
+     "duree_s": 1.11,
+     "image": "il croque : le croissant craque et toute une fête en jaillit ; la caméra recule, soufflée"
+    },
+    {
+     "id": "chapeau",
+     "debut_s": 1.11,
+     "duree_s": 1.33,
+     "image": "un chapeau pointu lui tombe sur la tête ; il regarde à gauche, à droite : personne qu'il connaît"
+    },
+    {
+     "id": "souffle",
+     "debut_s": 2.45,
+     "duree_s": 1.76,
+     "image": "tout le monde se tourne vers lui et lui souffle les bougies dessus"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Personne",
+   "debut_s": 4.27,
+   "fin_s": 10,
+   "texte": "Des bougies. Des cousins. Une tarte à la fraise. Et personne que je connaissais.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Des bougies. Des cousins. Une tarte à la fraise. Et personne que je connaissais.",
+     "debut_s": 4.27,
+     "fin_s": 9.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "bougies",
+     "debut_s": 4.21,
+     "duree_s": 2.13,
+     "image": "les bougies magiques se rallument ; deux cousins de plus surgissent et le serrent"
+    },
+    {
+     "id": "tarte",
+     "debut_s": 6.34,
+     "duree_s": 1.45,
+     "image": "une grand-mère dorée tend sa tarte ; une fraise lui vole dans la bouche"
+    },
+    {
+     "id": "personne",
+     "debut_s": 7.79,
+     "duree_s": 2.15,
+     "image": "un inconnu le prend dans ses bras, voit qu'il s'est trompé, repart ; la fête rentre dans la mie"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Que la nuit",
+   "debut_s": 10,
+   "fin_s": 16.4,
+   "texte": "Dans ma rue, il y a une boulangerie ouverte que la nuit. Là-bas, le pain garde ce que les gens ont vécu.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Dans ma rue, il y a une boulangerie ouverte que la nuit. Là-bas, le pain garde ce que les gens ont vécu.",
+     "debut_s": 10,
+     "fin_s": 16.34
+    }
+   ],
+   "plans": [
+    {
+     "id": "rue",
+     "debut_s": 9.94,
+     "duree_s": 1.83,
+     "image": "la rue noire, les pavés mouillés, une seule vitrine allumée ; il passe devant"
+    },
+    {
+     "id": "vitrine",
+     "debut_s": 11.77,
+     "duree_s": 1.33,
+     "image": "« ouvert quand tu dors » : il lève la tête vers l'enseigne"
+    },
+    {
+     "id": "garde",
+     "debut_s": 13.11,
+     "duree_s": 3.24,
+     "image": "à travers la vitre, une dame mord dans un pain : son premier vélo tourne autour d'elle"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Il est chaud",
+   "debut_s": 16.4,
+   "fin_s": 22.44,
+   "texte": "Celui-là, un premier vélo. Celui-là, une finale gagnée. Attention, il est chaud.",
+   "repliques": [
+    {
+     "qui": "boulangere",
+     "texte": "Celui-là, un premier vélo. Celui-là, une finale gagnée. Attention, il est chaud.",
+     "debut_s": 16.4,
+     "fin_s": 22.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "velo",
+     "debut_s": 16.34,
+     "duree_s": 2.06,
+     "image": "« Celui-là, c'est un premier vélo. » : elle pose le pain, le vélo en sort"
+    },
+    {
+     "id": "finale",
+     "debut_s": 18.4,
+     "duree_s": 2.06,
+     "image": "« une finale gagnée » : un but, une coupe, des confettis"
+    },
+    {
+     "id": "chaud",
+     "debut_s": 20.46,
+     "duree_s": 1.92,
+     "image": "« Attention, il est encore chaud. » : elle souffle ; il touche, il retire la main"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Zéro copain",
+   "debut_s": 22.44,
+   "fin_s": 27.52,
+   "texte": "Moi, je venais d'arriver. Nouvelle ville. Nouvelle école. Zéro copain.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Moi, je venais d'arriver. Nouvelle ville. Nouvelle école. Zéro copain.",
+     "debut_s": 22.44,
+     "fin_s": 27.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "zero",
+     "debut_s": 22.38,
+     "duree_s": 5.08,
+     "image": "de jour : la ronde des autres, de dos ; lui devant un casier vide"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Tous les soirs",
+   "debut_s": 27.52,
+   "fin_s": 34.72,
+   "texte": "Alors j'y suis allé tous les soirs. Un pique-nique. Une bataille de neige. Je mangeais les copains des autres.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Alors j'y suis allé tous les soirs. Un pique-nique. Une bataille de neige. Je mangeais les copains des autres.",
+     "debut_s": 27.52,
+     "fin_s": 34.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "soirs",
+     "debut_s": 27.46,
+     "duree_s": 2.21,
+     "image": "tous les soirs, il court au comptoir ; il mord"
+    },
+    {
+     "id": "pique",
+     "debut_s": 29.67,
+     "duree_s": 1.07,
+     "image": "un pique-nique : l'herbe, la nappe, quatre copains"
+    },
+    {
+     "id": "neige",
+     "debut_s": 30.73,
+     "duree_s": 1.52,
+     "image": "une bataille de boules de neige"
+    },
+    {
+     "id": "copains",
+     "debut_s": 32.26,
+     "duree_s": 2.4,
+     "image": "un muret, un soleil couchant : il rit à côté d'eux ; personne ne le regarde ; tout s'efface"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Tout moche",
+   "debut_s": 34.72,
+   "fin_s": 42.11,
+   "texte": "Et puis un soir, elle m'a tendu un petit pain. Tout moche. Un peu brûlé. Celui-là, il est pour toi.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Et puis un soir, elle m'a tendu un petit pain. Tout moche. Un peu brûlé.",
+     "debut_s": 34.72,
+     "fin_s": 39.69
+    },
+    {
+     "qui": "boulangere",
+     "texte": "Celui-là, il est pour toi.",
+     "debut_s": 39.84,
+     "fin_s": 41.76
+    }
+   ],
+   "plans": [
+    {
+     "id": "tendu",
+     "debut_s": 34.66,
+     "duree_s": 2.86,
+     "image": "elle se baisse, et lui tend un petit pain"
+    },
+    {
+     "id": "moche",
+     "debut_s": 37.51,
+     "duree_s": 2.27,
+     "image": "tout moche, un coin brûlé ; elle le pousse du doigt"
+    },
+    {
+     "id": "pourtoi",
+     "debut_s": 39.78,
+     "duree_s": 2.27,
+     "image": "« Celui-là, il est pour toi. » ; elle ne sourit pas"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Une fenêtre",
+   "debut_s": 42.11,
+   "fin_s": 46.87,
+   "texte": "J'ai mordu. Pas de fête. Pas de musique. Juste une fenêtre.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "J'ai mordu. Pas de fête. Pas de musique. Juste une fenêtre.",
+     "debut_s": 42.11,
+     "fin_s": 46.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "mordu",
+     "debut_s": 42.05,
+     "duree_s": 1.14,
+     "image": "il mord : la lumière qui déborde est bleue"
+    },
+    {
+     "id": "pasfete",
+     "debut_s": 43.19,
+     "duree_s": 1.98,
+     "image": "il attend la fête, un œil ouvert : rien"
+    },
+    {
+     "id": "fenetre",
+     "debut_s": 45.17,
+     "duree_s": 1.64,
+     "image": "une fenêtre se dresse dans la lumière bleue ; un doigt y dessine un rond dans la buée"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le banc",
+   "debut_s": 46.87,
+   "fin_s": 52.45,
+   "texte": "En bas, dans la cour, un garçon mange son pain. Tout seul, sur un banc.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "En bas, dans la cour, un garçon mange son pain. Tout seul, sur un banc.",
+     "debut_s": 46.87,
+     "fin_s": 51.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "cour",
+     "debut_s": 46.81,
+     "duree_s": 3.31,
+     "image": "par le rond de buée : la cour, un banc, un garçon"
+    },
+    {
+     "id": "seul",
+     "debut_s": 50.12,
+     "duree_s": 2.27,
+     "image": "il mange un pain, tout seul ; on ne voit pas son visage"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Vu d'en face",
+   "debut_s": 52.45,
+   "fin_s": 55.46,
+   "texte": "Ce garçon… c'est moi.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Ce garçon… c'est moi.",
+     "debut_s": 52.45,
+     "fin_s": 54.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "garcon",
+     "debut_s": 52.39,
+     "duree_s": 1.45,
+     "image": "il lève la tête : une écharpe rouge"
+    },
+    {
+     "id": "moi",
+     "debut_s": 53.84,
+     "duree_s": 1.56,
+     "image": "la même écharpe, à son cou ; dans la vitre, l'autre lui"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Demain",
+   "debut_s": 55.46,
+   "fin_s": 62.2,
+   "texte": "Demain, je lui parle. Bon. Demain. Onze soirs qu'elle se disait ça.",
+   "repliques": [
+    {
+     "qui": "romane",
+     "texte": "Demain, je lui parle.",
+     "debut_s": 55.46,
+     "fin_s": 57.15
+    },
+    {
+     "qui": "romane",
+     "texte": "Bon. Demain.",
+     "debut_s": 57.59,
+     "fin_s": 59.21
+    },
+    {
+     "qui": "anis",
+     "texte": "Onze soirs qu'elle se disait ça.",
+     "debut_s": 59.46,
+     "fin_s": 61.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "demain",
+     "debut_s": 55.4,
+     "duree_s": 2.13,
+     "image": "Romane, à sa vitre, la veste sur le dos : « Demain, je lui parle. »"
+    },
+    {
+     "id": "effet",
+     "debut_s": 57.53,
+     "duree_s": 3.16,
+     "image": "autour de la même vitre, onze soirs défilent : lune, pluie, neige ; la main sur la poignée, la main qui retombe"
+    },
+    {
+     "id": "deux",
+     "debut_s": 60.7,
+     "duree_s": 1.45,
+     "image": "la cour : les deux fenêtres s'allument, face à face"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Deux croissants",
+   "debut_s": 62.2,
+   "fin_s": 66.49,
+   "texte": "Alors j'ai pris deux croissants. Et j'ai sonné en face.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Alors j'ai pris deux croissants. Et j'ai sonné en face.",
+     "debut_s": 62.2,
+     "fin_s": 65.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "court",
+     "debut_s": 62.14,
+     "duree_s": 2.06,
+     "image": "il court dans la rue, un sac de papier dans les bras"
+    },
+    {
+     "id": "sonne",
+     "debut_s": 64.2,
+     "duree_s": 2.23,
+     "image": "au pied de l'immeuble : il recule d'un pas, puis il sonne"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Du temps",
+   "debut_s": 66.49,
+   "fin_s": 68.85,
+   "texte": "T'en as mis, du temps.",
+   "repliques": [
+    {
+     "qui": "romane",
+     "texte": "T'en as mis, du temps.",
+     "debut_s": 66.49,
+     "fin_s": 68.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "dutemps",
+     "debut_s": 66.43,
+     "duree_s": 2.36,
+     "image": "la porte s'ouvre d'un coup : Romane avait déjà sa veste sur le dos"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Les nôtres",
+   "debut_s": 68.85,
+   "fin_s": 73.75,
+   "texte": "Ils avaient aucun goût, ces croissants. Alors, on les a remplis nous-mêmes.",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Ils avaient aucun goût, ces croissants. Alors, on les a remplis nous-mêmes.",
+     "debut_s": 68.85,
+     "fin_s": 73.21
+    }
+   ],
+   "plans": [
+    {
+     "id": "gout",
+     "debut_s": 68.79,
+     "duree_s": 2.21,
+     "image": "sur le banc, deux croissants pâles, sans lumière ; ils grimacent, ils rient"
+    },
+    {
+     "id": "remplis",
+     "debut_s": 71,
+     "duree_s": 2.69,
+     "image": "une petite lueur s'allume dans la mie"
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "titre": "La question",
+   "debut_s": 73.75,
+   "fin_s": 77.22,
+   "texte": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+   "repliques": [
+    {
+     "qui": "anis",
+     "texte": "Et toi, ton plus beau souvenir, il aurait quel goût ?",
+     "debut_s": 73.75,
+     "fin_s": 76.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 73.69,
+     "duree_s": 1.98,
+     "image": "les deux sur le banc, la vitrine au fond"
+    },
+    {
+     "id": "ardoise",
+     "debut_s": 75.67,
+     "duree_s": 2.55,
+     "image": "la boulangère note « 2 copains » sur l'ardoise"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ton plus beau souvenir, il aurait quel goût ?"
+}
