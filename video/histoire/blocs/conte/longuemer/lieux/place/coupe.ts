@@ -8,7 +8,7 @@ export const COUPE = [
   // ---- chapitre 4 : il demande au marchand, au facteur
   ["QUE-1", 4, 56], ["QUE-2", 4, 64], ["QUE-3", 4, 70], ["QUE-4", 4, 78], ["QUE-5", 4, 85], ["HORS-2", 4, 88],
   // ---- chapitre 4 : madame Perle
-  ["DEU-1", 4, 170], ["DEU-2", 4, 175], ["DEU-3", 4, 182], ["DEU-4", 4, 186], ["DEU-5", 4, 193], ["HORS-3", 4, 198],
+  ["DEU-1", 4, 170], ["DEU-2", 4, 175], ["DEU-3", 4, 182], ["DEU-4", 4, 186], ["DEU-5", 4, 193], ["DEU-6", 4, 196], ["HORS-3", 4, 198],
   // ---- chapitre 6 : elle se retourne la première
   ["VIL-1", 6, 137], ["VIL-2", 6, 141], ["VIL-3", 6, 146], ["VIL-4", 6, 149], ["HORS-4", 6, 156],
   // ---- aujourd'hui

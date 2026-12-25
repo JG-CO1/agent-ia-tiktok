@@ -59,12 +59,12 @@ export const PLANS_NUMERO: PlanGen[] = [
   P("chante", "leur chanson : elle applaudit, poliment ; deux élèves aussi", 6, 14, (c) => { const k = lisse(c.p); return v(m3([XC - 1.2, 1.85, 8.0], [XC + 0.9, 2.05, 7.7], k), [XC + 0.12, 1.5, 0], 48, 0.5, 0.45, { flou: 0.08 }); }),
   // 7. DANS L'AUTRE SENS
   P("remis", "elle a remis son numéro : un fil tout neuf jaillit de sa veste", 7, 0, (c) => { const k = pose(c, 0.8); return v(m3([-0.7, 1.7, 2.9], [-1.1, 1.85, 2.4], k), [-1.62, 1.3, -3.1], 46, 0.5, 0.45, { flou: 0.2 }); }),
-  P("sens", "le fil traverse la cour… et ne trouve rien où s'accrocher", 7, 4, (c) => { const k = lisse(c.p); return v(m3([-1.1, 2.35, 7.6], [-0.4, 2.2, 7.3], k), [-0.05, 1.42, -1.6], 48, 0.5, 0.45, { flou: 0.0 }); }),
+  P("sens", "le fil traverse la cour… et ne trouve rien où s'accrocher", 7, 4, (c) => { const k = lisse(c.p); return v(m3([-1.0, 2.35, 8.3], [-0.3, 2.2, 8.0], k), [-0.02, 1.42, -1.6], 48, 0.5, 0.45, { flou: 0.0 }); }),
   // 8. TOUTE SEULE
   P("midi", "à midi, seule à la table ; elle pose le feutre devant elle", 8, 0, (c) => { const k = pose(c, 1.2); return v(m3([1.1, 2.2, 6.9], [0.5, 2.1, 6.2], k), [-0.45, 1.3, -0.2], 46, 0.5, 0.46, { flou: 0.15, ...amb(c) }); }),
   P("fond", "la cantine vit tout autour ; elle est au fond, minuscule", 8, 6, (c) => SALLE(c, 1 - (1 - c.p) ** 2)),
   // 9. UN PLATEAU
-  P("plateau", "un plateau orange entre par le bord : deux mains, un pull rayé, DEUX crèmes caramel", 9, 0, (c) => { const k = lisse(c.p); return v(plus(m3([0.3, 2.85, 3.4], [0.45, 2.7, 3.2], k), secousse(c.T, 0.012 * fen(c.T, e(c).pose, e(c).pose + 0.02, e(c).pose + 0.05, e(c).pose + 0.2))), [0.46, 0.95, -0.25], 42, 0.5, 0.45, { flou: 0.15, ...amb(c) }); }),
+  P("plateau", "un plateau orange entre par le bord : deux mains, un pull rayé, DEUX crèmes caramel", 9, 0, (c) => { const k = lisse(c.p); return v(plus(m3([0.3, 2.85, 3.4], [0.36, 2.7, 3.2], k), secousse(c.T, 0.012 * fen(c.T, e(c).pose, e(c).pose + 0.02, e(c).pose + 0.05, e(c).pose + 0.2))), [0.42, 0.95, -0.25], 41, 0.5, 0.45, { flou: 0.15, ...amb(c) }); }),
   P("enface", "Zoé s'assied en face", 9, 6, (c) => { const k = pose(c, 0.9); return v(m3([-1.7, 2.2, 7.3], [-1.1, 2.1, 6.9], k), [0.08, 1.4, -0.2], 46, 0.5, 0.45, { flou: 0.12, ...amb(c) }); }),
   // 10. DEUX DESSERTS
   P("saispas", "« Je sais pas qui t'es. »", 10, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 1.95, 5.3], [-0.6, 1.9, 4.9], k), [1.02, 1.38, -0.2], 44, 0.5, 0.45, { flou: 0.3, ...amb(c) }); }),

@@ -75,7 +75,7 @@ export function poignee(u: number, s: 1 | -1): { a: V3; b: V3 } {
 /** Zones de la cour : A = l'ouverture et la dispute ; B = la grille (le lendemain) ; C = le préau (tout essayé). */
 export const XB = 9, XC = -9;
 /** Le banc d'où part le fil neuf, et l'endroit où Zoé rit avec d'autres. */
-export const BANC: V3 = [-1.7, 0, -3.3], ZSENS: V3 = [1.45, 0, -0.7];
+export const BANC: V3 = [-1.7, 0, -3.3], ZSENS: V3 = [1.3, 0, -0.8];
 const calcul = (d: Donnees) => {
   const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1];
   return {

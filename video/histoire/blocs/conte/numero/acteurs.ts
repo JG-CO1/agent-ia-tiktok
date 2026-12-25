@@ -168,7 +168,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     case "remis": case "sens": {
       const p: V3 = [BANC[0], 0, BANC[2] + 0.02], tp = tape(T, e.tape, -1) * (1 - k01(T, e.jaillit - 0.3, e.jaillit)), lev = k01(T, e.jaillit, e.jaillit + 0.25), base = assisSur(T, 0.46, EI), r = regarde(p, 0.2, EI, [ZSENS[0], 1.9, ZSENS[2]], 0.75), tri = k01(T, e.retombe, e.retombe + 0.4);
       const pose = saisir(p, 0.2, EI, { ...base, torse: mel(0.14, -0.02, lev) + 0.1 * tri, tete: [mel(0.05, r[0], lev), mel(0.26, -0.04, lev) + 0.12 * tri, 0] }, { g: [p[0] + 0.32, 1.0, p[2] + 0.74], d: [p[0] + mel(-0.14, 0.12, tp), mel(1.12, 1.05, tp), p[2] + mel(0.76, 0.86, tp)] });
-      const pz = ZSENS, rit = Math.sin(T * 9), zz = zoe(pz, 0.4, deb(pz, 0.4, EZ, T, 1, { torse: -0.05 + 0.02 * rit, tete: [0.15, -0.08 + 0.03 * rit, 0.1], bd: [-0.6, 0.2, -1.1] }), F("joie", "haut", "rire")), a1: V3 = [2.75, 0, -1.0], a2: V3 = [1.75, 0, -2.3];
+      const pz = ZSENS, rit = Math.sin(T * 9), zz = zoe(pz, 0.4, deb(pz, 0.4, EZ, T, 1, { torse: -0.05 + 0.02 * rit, tete: [0.15, -0.08 + 0.03 * rit, 0.1], bd: [-0.6, 0.2, -1.1] }), F("joie", "haut", "rire")), a1: V3 = [2.6, 0, -1.2], a2: V3 = [1.8, 0, -2.5];
       return [ines(p, 0.2, pose, tri > 0.5 ? F("normal", "triste", "triste") : lev > 0.4 ? F("grand", "haut", "sourire") : F("bas", "haut", "doux"), { posture: "assis", etat: { touche: ["banc", "dossier"] }, plus: tel([-0.1, 0.02, 0.12], [-0.7, 0.1, 0]) }), ...(pl === "sens" ? [zz, acteur("fc22", a1, -0.75, 0.86, deb(a1, -0.75, 0.86, T, 2, { tete: [0, 0.03 * rit, 0.06], bd: [-0.9, 0.2, -1.2] }), HAB[0], F("joie", "haut", "rire"), { ...FIG }), acteur("fc23", a2, 0.35, 0.84, deb(a2, 0.35, 0.84, T, 3, { tete: [0.1, -0.03 * rit, 0] }), HAB[4], F("joie", "haut", "rire"), { ...FIG })] : foule(T, [11, 12]))];
     }
     // ---- 8. TOUTE SEULE, AU FOND
@@ -178,7 +178,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     }
     // ---- 9. UN PLATEAU
     case "plateau": {
-      const p: V3 = [1.78, 0, -0.42], ry = -PI / 2 + 0.12, x = mel(1.35, 0, 1 - (1 - borne((T - e.entre) / 0.72)) ** 2.4), h = mel(0.3, 0, k01(T, e.pose - 0.4, e.pose)), P: V3 = [0.33 + x * 0.9, TB.h + h, -0.3], q: V3 = [mel(3.2, p[0], 1 - (1 - borne((T - e.entre + 0.25) / 0.8)) ** 2), 0, p[2]], la = k01(T, e.pose + 0.22, e.pose + 0.52);
+      const p: V3 = [1.92, 0, -0.42], ry = -PI / 2 + 0.12, x = mel(1.35, 0, 1 - (1 - borne((T - e.entre) / 0.72)) ** 2.4), h = mel(0.3, 0, k01(T, e.pose - 0.4, e.pose)), P: V3 = [0.33 + x * 0.9, TB.h + h, -0.3], q: V3 = [mel(3.2, p[0], 1 - (1 - borne((T - e.entre + 0.25) / 0.8)) ** 2), 0, p[2]], la = k01(T, e.pose + 0.22, e.pose + 0.52);
       const base = deb(q, ry, EZ, T, 1, { torse: 0.1 * k01(T, e.pose - 0.4, e.pose) * (1 - 0.6 * la), tete: [0, 0.3, 0] }), pose = saisir(q, ry, EZ, base, { d: [P[0] + 0.4, P[1] + 0.1, P[2] - 0.3], g: [P[0] + 0.4, P[1] + 0.1, P[2] + 0.3] }, 1 - la), lv = k01(T, e.pose - 0.1, e.pose + 0.25);
       return [inesTable(T, 13, F(lv > 0.4 ? "grand" : "bas", lv > 0.4 ? "haut" : "triste", lv > 0.4 ? "o" : "triste"), { reg: [mel(-0.3, 0.3, lv), 1.1, -0.2], kr: 0.85, torse: 0.12 }), zoe(q, ry, pose, F("normal", "haut", "doux"), { etat: { touche: ["chaise", "table", "dossier"], saisit: ["table"], glisse: true } }), ...eleves(T, 0, 0.84, [1, 2, 3, 4, 5]), dame(d, T)];
     }
