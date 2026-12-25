@@ -240,7 +240,7 @@
     ],
     "commentaire_epingle": "À qui tu proposerais ce service ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 134,
@@ -250,9 +250,9 @@
     "youtube": {
       "id": "3d6s79vCTUM",
       "url": "https://youtube.com/shorts/3d6s79vCTUM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-25T13:15:00Z",
-      "verifie_le": "2026-12-22T13:52:15.318Z"
+      "verifie_le": "2026-12-25T14:01:22.143Z"
     },
     "instagram": {
       "conteneur": "18184119103415126",
@@ -362,6 +362,11 @@
       "date": "2026-12-25T13:15:53.355Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-25T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhX3KDxzZ6n/"
+    },
+    {
+      "date": "2026-12-25T14:01:22.143Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

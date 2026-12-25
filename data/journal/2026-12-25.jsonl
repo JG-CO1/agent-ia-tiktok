@@ -152,3 +152,7 @@
 {"date":"2026-12-25T13:48:49.268Z","niveau":"ok","etape":"stats","message":"112 épisode(s) suivis"}
 {"date":"2026-12-25T13:48:49.621Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-25.md (39 vidéo(s))"}
 {"date":"2026-12-25T13:48:49.990Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-25T14:01:20.986Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-25T14:01:25.285Z","niveau":"ok","etape":"publication","message":"2026-12-25-2-small-business-factures-service : "}
+{"date":"2026-12-25T14:01:25.292Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-25T14:01:25.751Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
