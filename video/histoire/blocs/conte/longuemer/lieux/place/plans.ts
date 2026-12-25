@@ -52,7 +52,7 @@ export const PLANS: PlanLong[] = [
   pl("FAC-1", "Forcément, y'a des accidents : printemps, le facteur recule vers la fontaine, plouf", (_c, k) => plongeonCam(-0.36, -0.28, k)),
   pl("FAC-2", "Le facteur est tombé onze fois : automne, autre angle, plouf ; il se relève en saluant", (_c, k) => plongeonCam(0.42, 0.34, k, 10.2, 1.9)),
   pl("FAC-3", "Dans la fontaine : hiver, plouf ; la voisine avait ouvert son parapluie", (_c, k) => plongeonCam(-0.1, -0.02, k, 10.6, 1.6)),
-  pl("FAC-4", "Toujours la même fontaine : il se relève, le canard sur la casquette, il salue ; le compteur dit 11", (_c, k) => vue(m([X0 + 3.1, Y + 1.7, 11.9], [X0 + 2.5, Y + 1.75, 12.5], k), [X0 + 0.55, Y + 1.2, 18.4], 40, 0.5, 0.52, MOYEN)),
+  pl("FAC-4", "Toujours la même fontaine : il se relève, le canard sur la casquette, il salue ; le compteur dit 11", (_c, k) => vue(m([X0 + 1.5, Y + 1.7, 11.5], [X0 + 0.9, Y + 1.75, 12.1], k), [X0 - 0.35, Y + 1.2, 18.4], 40, 0.5, 0.52, MOYEN)),
   // ================================================================= Madame Perle
   pl("PER-1", "Et quand le petit demande « pourquoi ? » : il tire la main de maman, on part le long du quai", (c) => { const k = k01(c.T, K(D(c)).emmene - 0.25, K(D(c)).emmene + 1.2), q = lisse(c.p); return vue([mel(X0 - 3.0, X0 - 1.6, q) + 1.2 * k, Y + mel(1.9, 1.7, q), mel(8.2, 8.8, q)], [mel(X0 - 1.95, X0 - 1.7, q) + 1.3 * k, Y + 1.25, 15.2], 38, 0.5, 0.52, MOYEN); }),
   pl("PER-2", "Madame Perle, la plus vieille de la ville : sur son banc, face à la mer, elle tricote", (_c, k) => vue(m([X_PERLE + 1.8, Y + 2.0, 7.6], [X_PERLE - 0.2, Y + 1.75, 8.4], k), [X_PERLE - 1.3, Y + 1.2, 15.2], 40, 0.5, 0.52, MOYEN)),
@@ -68,9 +68,9 @@ export const PLANS: PlanLong[] = [
   // ================================================================= Chapitre 4 : les questions
   pl("QUE-1", "Derrière nous, personne n'en parle : une rangée de gens qui regardent ailleurs, et lui au milieu", (_c, k) => vue(m([X0 - 2.2, Y + 1.8, 6.6], [X0 + 0.8, Y + 1.75, 7.2], k), [X0 + 0.2, Y + 1.3, 15.1], 40, 0.5, 0.52, MOYEN)),
   pl("QUE-2", "J'ai demandé au marchand de glaces : côte à côte, face à la mer", (_c, k) => vue(m([CHARIOT[0] + 6.0, Y + 2.3, 8.2], [CHARIOT[0] + 4.8, Y + 2.1, 8.9], k), [CHARIOT[0] + 1.2, Y + 1.45, 16.6], 38, 0.5, 0.53, MOYEN)),
-  pl("QUE-3", "Il a fait tomber trois boules d'un coup : au ralenti, splash", (_c, k) => vue(m([CHARIOT[0] + 0.9, Y + 1.2, 9.6], [CHARIOT[0] + 1.6, Y + 1.0, 10.3], k), [CHARIOT[0] + 1.85, Y + 1.25, 16.5], 38, 0.5, 0.52, MOYEN)),
+  pl("QUE-3", "Il a fait tomber trois boules d'un coup : au ralenti, splash", (_c, k) => vue(m([CHARIOT[0] + 0.9, Y + 1.2, 9.6], [CHARIOT[0] + 1.6, Y + 1.0, 10.3], k), [CHARIOT[0] + 1.5, Y + 1.25, 16.5], 38, 0.5, 0.52, MOYEN)),
   pl("QUE-4", "J'ai demandé au facteur : le même grand cadre, on le voit venir", (_c, k) => plongeonCam(-0.36, -0.28, k)),
-  pl("QUE-5", "Dans la fontaine : les jambes en l'air, il salue ; la margelle passe à 12", (_c, k) => vue(m([X0 + 2.0, Y + 1.9, 8.4], [X0 + 1.2, Y + 1.8, 9.2], k), [X0 + 0.35, Y + 1.15, 18.0], 40, 0.5, 0.54, MOYEN)),
+  pl("QUE-5", "Dans la fontaine : les jambes en l'air, il salue ; la margelle passe à 12", (_c, k) => vue(m([X0 + 2.0, Y + 1.9, 8.4], [X0 + 1.2, Y + 1.8, 9.2], k), [X0 - 0.05, Y + 1.15, 18.0], 40, 0.5, 0.54, MOYEN)),
   // ================================================================= Chapitre 4 : madame Perle
   pl("DEU-1", "Deuxième idée, madame Perle : le banc à l'heure bleue, les réverbères, l'écharpe", (_c, k) => vue(m([X_PERLE - 5.4, Y + 2.4, 5.6], [X_PERLE - 3.6, Y + 2.1, 6.8], k), [X_PERLE - 0.9, Y + 1.25, 15.4], 40, 0.52, 0.53, MOYEN)),
   pl("DEU-2", "Elle a pas répondu tout de suite : les aiguilles ralentissent, elle regarde le large", (_c, k) => vue(m([X_PERLE + 1.7, Y + 1.7, 9.8], [X_PERLE + 1.1, Y + 1.65, 10.4], k), DUO, 36, 0.52, 0.52, MOYEN)),

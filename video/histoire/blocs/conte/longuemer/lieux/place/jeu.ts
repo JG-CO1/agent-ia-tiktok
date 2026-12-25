@@ -109,8 +109,8 @@ function voisine(T: number, s: Seg, pl: number): ActeurM {
   const leve: Mb = [-1.2, 0.3, -1.35], rab = s === "FAC-2" ? k01(u, 0.1, 0.36) : 1, f = s === "FAC-1" ? (u < 0.08 ? FACE.calme : F("ferme", "inquiet", "pince")) : s === "FAC-2" ? (u < 0.1 ? FACE.loin : F("grand", "haut", "pince")) : F("joie", "doux", "sourire");
   return hab(T, "voisine", 1, p, f, { ech: 0.96, bg: arr > 0 ? mixM([0, 0.06, -0.05], [-0.5, 0.9, -0.6], arr) : undefined, bd: s === "FAC-1" ? mixM([0, 0.06, -0.05], [-0.5, 0.9, -0.6], arr) : mixM([0, 0.06, -0.05], leve, rab), torse: 0.02 + 0.12 * arr, plie: 0.08 * arr, plus: s === "FAC-1" ? undefined : parapluie(k, "#E0506A") });
 }
-/** Trois habitants qui regardent la mer, de l'autre côté de la fontaine. */
-const trio = (T: number, ou: "gauche" | "loin" = "gauche"): ActeurM[] => ou === "gauche" ? [hab(T, "v1", 8, [X0 - 5.4, Y, 14.2], FACE.loin, { bd: [0.3, 0.1, -0.9], bg: [0.3, 0.1, -0.9] }), hab(T, "v2", 3, [X0 - 6.9, Y, 14.4], FACE.doux, { ech: 0.7 })] : [hab(T, "v3", 12, [X0 + 10.4, Y, 16.4], FACE.calme), hab(T, "v4", 6, [X0 - 7.4, Y, 17.2], FACE.loin)];
+/** Deux habitants derrière la fontaine : ils regardent la mer, et voient tout. */
+const temoins = (T: number, pl: number): ActeurM[] => { const vu = T > pl + 0.12, r = 0.05 * Math.sin(T * 8) * (vu ? 1 : 0); return [hab(T, "v1", 8, [X0 - 4.25, Y, 22.8], vu ? F("grand", "haut", "o") : FACE.loin, { bd: [0.3, 0.1, -0.9], bg: [0.3, 0.1, -0.9], tete: [0.45, 0.06, 0] }), hab(T, "v2", 3, [X0 - 5.75, Y, 22.5], vu ? FACE.rit : FACE.doux, { ech: 0.7, tete: [0.5, 0.02 + r, 0] })]; };
 
 // ------------------------------------------------------------------ Madame Perle, sur son banc
 const EP = ECH.perle, P_PERLE: V3 = [X_PERLE, Y, Z_PERLE];
@@ -155,10 +155,13 @@ function auBalcon(T: number, n: number, t0: number): ActeurM | null {
   return habitant(`f${n}`, i, p, 0, { ...debout(T, n), torse: 0.34 * k, tete: [0.14 * Math.sin(T * 1.6 + n), -0.24, 0.06 * Math.sin(T * 2 + n)], bg: salut ? [-2.7, 0.42 + s, -0.25] : [-1.0, 0.1, -0.9], bd: salut ? [-1.0, 0.1, -0.9] : [-2.7, 0.42 + s, -0.25] }, F("joie", "haut", "rire"), { ech: e, ouv: 1, etat: { enLair: true, fond: true, saisit: ["maison"] } });
 }
 
+/** Sa toque, un peu plus large que ses cheveux : on la voit aussi de dos. */
+const toque = (L: ListeO, sq: Parameters<NonNullable<ActeurM["plus"]>>[1]): void => { bx(L, [0, 0.99, 0], [1.0, 0.3, 1.0], "#FFFFFF", "tissu", undefined, sq.tete, undefined, false); bx(L, [0, 0.86, 0], [1.03, 0.09, 1.03], "#F2A0B8", "tissu", undefined, sq.tete, undefined, false); };
+
 // ------------------------------------------------------------------ La distribution
 export function jeu(d: Donnees, T: number): ActeurM[] {
   const s = H.seg(d, T) as Seg, k = K(d), A: ActeurM[] = [], a0 = deb(d, s), a1 = fin(d, s), sp = specPlouf(d, s);
-  if (s === "FAC-1" || s === "FAC-2" || s === "FAC-3" || s === "FAC-4") { A.push(facteur(T, sp!), voisine(T, s, sp!.plouf), ...trio(T)); return A; }
+  if (s === "FAC-1" || s === "FAC-2" || s === "FAC-3" || s === "FAC-4") { A.push(facteur(T, sp!), voisine(T, s, sp!.plouf), ...temoins(T, sp!.plouf)); return A; }
   switch (s) {
     case "PER-1": { // « pourquoi ? » : il tire la main de maman ; puis on y va, le long du quai
       const j = trajet([[X0 - 1.4, 15.0], [X_PERLE - 3.0, 14.75]], k.emmene - 0.12, 2.0), m = suit(j, T, ECH.petit, () => Y), jm = trajet([[X0 - 2.55, 15.35], [X_PERLE - 4.15, 15.1]], k.emmene - 0.02, 2.0), mm = suit(jm, T, ECH.mere, () => Y), parle = bavarde(T, k.pourquoi - 0.3, k.pourquoi + 0.5, 1);
@@ -187,7 +190,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       const parle = s === "QUE-2" ? bavarde(T, k.demande1 - 0.1, k.glaces + 0.45, 1) : 0, { t0 } = chuteBoules(d), peur = s === "QUE-3" ? k01(T, t0 - 0.3, t0 - 0.02) : 0, n = T < t0 ? 3 : 0, sec = peur * 0.05 * Math.sin(T * 21) * (1 - k01(T, t0 + 0.3, t0 + 0.7));
       const co: V3 = [CORNET[0], CORNET[1] + 0.14 * peur * (1 - k01(T, t0 + 0.2, t0 + 0.6)), CORNET[2]], pg: V3 = [CHARIOT[0] + 3.05, Y, CHARIOT[2] + 0.5];
       A.push(pers(T, "garcon", pg, s === "QUE-2" ? F("normal", "haut", "doux", [0.4, 0]) : F("grand", "haut", T > t0 + 0.2 ? "o" : "ferme", [0.4, 0.2]), { tete: [s === "QUE-2" ? 0.7 : 0.62, s === "QUE-3" ? 0.3 * k01(T, t0 + 0.1, t0 + 0.6) - 0.02 : -0.08, 0], ouv: parle, bd: [-0.1, 0.1, -0.2] }));
-      A.push(pers(T, "glacier", P_GLA, peur > 0.4 ? F("grand", "inquiet", "o") : F("normal", "doux", "sourire", [0, 0.2]), { d: [co[0] + sec, co[1], co[2]], bg: peur > 0.02 ? mixM([-0.75, 0.1, -0.9], [-1.5, 0.6, -1.0], peur) : [-0.75, 0.1, -0.9], tete: [mel(-0.28, 0.0, peur), mel(0.2, 0.05, peur), 0], torse: 0.04 - 0.1 * peur, ouv: peur > 0.4 ? 2 : 0, saisit: ["chariot"], plus: (L, sq) => { const h = pt(sq.coudeD, [0, -0.52, 0.08]); cornet3(L, [h[0], h[1] + 0.12, h[2]], n, [peur * 0.25, 0, -0.35 * peur]); } }));
+      A.push(pers(T, "glacier", P_GLA, peur > 0.4 ? F("grand", "inquiet", "o") : F("normal", "doux", "sourire", [0, 0.2]), { d: [co[0] + sec, co[1], co[2]], bg: peur > 0.02 ? mixM([-0.75, 0.1, -0.9], [-1.5, 0.6, -1.0], peur) : [-0.75, 0.1, -0.9], tete: [mel(-0.28, 0.0, peur), mel(0.2, 0.05, peur), 0], torse: 0.04 - 0.1 * peur, ouv: peur > 0.4 ? 2 : 0, saisit: ["chariot"], plus: (L, sq) => { toque(L, sq); const h = pt(sq.coudeD, [0, -0.52, 0.08]); cornet3(L, [h[0], h[1] + 0.12, h[2]], n, [peur * 0.25, 0, -0.35 * peur]); } }));
       A.push(hab(T, "v4", 6, [CHARIOT[0] - 3.4, Y, CHARIOT[2] + 0.6], FACE.loin)); return A; }
     case "QUE-4": case "QUE-5": { const parle = s === "QUE-4" ? bavarde(T, k.demande2 - 0.05, k.facteur + 0.35, 1) : 0, u = T - sp!.plouf, saut = fen(u, 0.02, 0.27, 0.6, 1.0);
       A.push(facteur(T, sp!), pers(T, "garcon", [X0 - 3.5, Y, 16.1], u < 0 ? F("normal", "haut", "doux", [-0.4, 0]) : F("ferme", "inquiet", "pince"), { ouv: parle, tete: [u < 0 ? -0.75 : -0.35, u < 0 ? -0.05 : 0.15, 0], bg: mixM([0, 0.06, -0.05], [-0.6, 0.8, -0.7], saut), bd: mixM([0, 0.06, -0.05], [-0.6, 0.8, -0.7], saut), torse: 0.02 + 0.08 * saut }), voisine(T, "FAC-3", sp!.plouf), hab(T, "v1", 8, [X0 - 6.6, Y, 15.0], FACE.loin, { bd: [0.3, 0.1, -0.9], bg: [0.3, 0.1, -0.9] })); return A; }
@@ -202,7 +205,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       const as0 = assisSur(T, ASSISE(), EP, 2), de = tenue(T, p, ry, EP, 2, { bg: mixM([-0.6, 0.1, -0.9], [-0.5, 0.25, -0.5], up), bd: mixM([-0.6, 0.1, -0.9], T > t1 + 0.2 ? mixM([0, 0.06, -0.05], [-0.95, -0.35, -1.75], k01(T, t1 + 0.2, t1 + 0.55)) : [0, 0.06, -0.05], up), tete: [0, mel(0.1, -0.12, k01(T, t1, t1 + 0.5)), 0] });
       A.push(perso("perle", p, ry, up < 1 ? { ...mixP(as0, de, up), torse: mel(0.05, 0.02, up) + 0.45 * Math.sin(PI * up) } : de, T < t1 + 0.3 ? F("normal", "doux", "ferme") : F("haut", "haut", "sourire"), { etat: { saisit: ["dossier", "banc"], enLair: up < 1, glisse: true }, posture: up < 0.7 ? "assis" : "debout" } as Partial<ActeurM>)); A.push(...rangDos(T, 0)); return A; }
     case "VIL-3": { const t0 = a0 + 0.02, ry = tourne(T, t0 - 0.05, 0.58), vu = T > t0 + 0.5; A.push(pers(T, "facteur", [X0 - 2.3, Y, 16.4], vu ? F("grand", "haut", "o") : FACE.calme, { ry, glisse: true, tete: [0, 0.22 * k01(T, t0 + 0.4, t0 + 0.7), 0], bg: mixM([0, 0.06, -0.05], [-0.5, 0.7, -0.7], k01(T, t0 + 0.4, t0 + 0.7)), bd: mixM([0, 0.06, -0.05], [-0.5, 0.7, -0.7], k01(T, t0 + 0.4, t0 + 0.7)) })); A.push(...rangDos(T, 1)); return A; }
-    case "VIL-4": { A.push(pers(T, "perle", [X_PERLE, Y, Z_PERLE - 1.0], F("joie", "doux", "sourire"), { ry: 0.0, bd: [-0.95, -0.35, -1.75] }), pers(T, "facteur", [X0 - 2.3, Y, 16.4], FACE.rit, { ry: 0, bd: [-2.5, 0.4 + 0.16 * Math.sin(T * 7), -0.4] })); const tg = tourne(T, a0 + 0.35); A.push(pers(T, "glacier", P_GLA, T > a0 + 0.7 ? FACE.etonne : FACE.calme, { ry: tg, glisse: true, saisit: ["chariot"] })); return A; }
+    case "VIL-4": { A.push(pers(T, "perle", [X_PERLE, Y, Z_PERLE - 1.0], F("joie", "doux", "sourire"), { ry: 0.0, bd: [-0.95, -0.35, -1.75] }), pers(T, "facteur", [X0 - 2.3, Y, 16.4], FACE.rit, { ry: 0, bd: [-2.5, 0.4 + 0.16 * Math.sin(T * 7), -0.4] })); const tg = tourne(T, a0 + 0.35); A.push(pers(T, "glacier", P_GLA, T > a0 + 0.7 ? FACE.etonne : FACE.calme, { ry: tg, glisse: true, saisit: ["chariot"], plus: toque })); return A; }
 
     // ---------------------------------------------------------------- Aujourd'hui
     case "FEN-1": case "FEN-2": { OEILS.forEach((_, n) => { const a = auBalcon(T, n, ouvre(d, n)); if (a && (s === "FEN-2" || n < 2)) A.push(a); });
@@ -210,7 +213,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       return A; }
     case "FEN-3": { // face à face : il sert des gens qui ont des yeux
       const t0 = k.regarde - 0.35, ry = tourne(T, a0 + 0.02, 0.55, -0.35), p: V3 = [P_GLA[0] - 0.2, Y, P_GLA[2] + 0.3], tend = k01(T, a0 + 0.55, a0 + 1.0), vu = T > t0 + 0.2;
-      A.push(pers(T, "glacier", p, vu ? F("grand", "haut", T > k.yeux + 0.1 ? "rire" : "o") : F("joie", "doux", "sourire"), { ry, glisse: true, saisit: ["chariot"], tete: [0.12 * Math.sin((T - a0) * 2.4), -0.02, 0], bg: mixM([-0.7, 0.08, -0.9], [-0.98, 0.0, -0.4], tend), bd: mixM([0, 0.06, -0.05], [-1.0, 0.7, -0.8], k01(T, k.yeux - 0.2, k.yeux + 0.15)), plus: (L, sq) => { const h = pt(sq.coudeG, [0, -0.52, 0.08]); cornet3(L, [h[0], h[1] + 0.12, h[2]], 2); } }));
+      A.push(pers(T, "glacier", p, vu ? F("grand", "haut", T > k.yeux + 0.1 ? "rire" : "o") : F("joie", "doux", "sourire"), { ry, glisse: true, saisit: ["chariot"], tete: [0.12 * Math.sin((T - a0) * 2.4), -0.02, 0], bg: mixM([-0.7, 0.08, -0.9], [-0.98, 0.0, -0.4], tend), bd: mixM([0, 0.06, -0.05], [-1.0, 0.7, -0.8], k01(T, k.yeux - 0.2, k.yeux + 0.15)), plus: (L, sq) => { toque(L, sq); const h = pt(sq.coudeG, [0, -0.52, 0.08]); cornet3(L, [h[0], h[1] + 0.12, h[2]], 2); } }));
       const C: Array<[number, number, number, number]> = [[-0.35, 2.4, 7, 0.74], [1.25, 2.95, 0, 0.98], [2.6, 2.7, 9, 0.95], [3.9, 3.1, 3, 0.72]];
       C.forEach(([dx, dz, i, e], n) => { const q: V3 = [p[0] + dx, Y, p[2] + dz], r = Math.atan2(p[0] - q[0], p[2] - q[2]), r1 = n === 0 ? k01(T, a0 + 0.85, a0 + 1.25) : 0; A.push(hab(T, `c${n}`, i, q, F("grand", "haut", n % 2 ? "sourire" : "rire", [0, -0.2]), { ry: r, ech: e, regard: [p[0], Y + 2.4, p[2]], bd: n ? [-0.1, 0.1, -0.2] : mixM([0, 0.06, -0.05], [-1.7, 0.0, -0.3], r1), bg: n === 1 ? [-0.75, 0.3, -1.3] : undefined })); });
       return A; }

@@ -185,7 +185,7 @@ export const MONDE_TABLE: Array<Nom | number> = [10, 6, "facteur", 7, "perle", "
 /** Où est le plat (monde) : il passe de main en main, une place toutes les 0,62 s. */
 export function platA(d: Donnees, T: number): { p: V3; x: number } {
   const u = (T - deb(d, "TAB-1") + 0.5) / 0.62, i = Math.floor(u), k = lisse(borne((u - i - 0.35) / 0.65)), x = xDineur(0) + borne(i + k, 0, 10.5) * TABLE.pas;
-  return { x, p: [x + 0.0, TABLE.y + TABLE.h + 0.16 + 0.12 * Math.sin(PI * k), TABLE.zd - 0.98] };
+  return { x, p: [x + 0.0, TABLE.y + TABLE.h + 0.05 + 0.07 * Math.sin(PI * k), TABLE.zd - 0.98] };
 }
 function dineurs(d: Donnees, T: number): ActeurM[] {
   const k = K(d), P = platA(d, T);

@@ -22,11 +22,11 @@ const pancarte = (p: V3): boolean => Math.abs(p[0] - PANNEAU[0]) < 0.95 && Math.
 /** Sans façades (la caméra est à leur place), regard vers la mer. */
 const versMer = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("mer-fete", (p) => p[2] < 29.3 && !pancarte(p)) : ville("mer", (p) => p[2] < 29.3 && !surPanneau(p) && !(Math.abs(p[0] - 23.6) < 0.05 && Math.abs(p[2] - 26.7) < 0.05) && !(Math.abs(p[0] + 6) < 0.12 && Math.abs(p[2] - 21.9) < 0.6 && p[1] > Y + 0.1 && Math.abs(p[1] - Y - 1.12) > 0.02 && Math.abs(p[1] - Y - 0.6) > 0.02))); bx(L, [0, Y - 0.05, 37], [160, 0.1, 15.2], "#CDBFA6", "pave", undefined, null, undefined, "sol"); if (!sansPanneau) regle(L); };
 const versVille = (L: ListeO, sansPanneau = false): void => { plage(L); fondre(L, sansPanneau ? ville("fete", (p) => !pancarte(p)) : ville("sauf-panneau", (p) => !surPanneau(p) && !(Math.abs(p[0] - 23.6) < 0.05 && Math.abs(p[2] - 26.7) < 0.05) && !(Math.abs(p[0] + 42) < 0.4 && Math.abs(p[2] - 21.9) < 0.6))); if (!sansPanneau) regle(L); arriere(L); };
-/** Le panneau de la règle, lisible côté ville (on le lit en regardant la mer). */
+/** Le panneau de la règle, lisible côté ville (on le lit en regardant la mer), posé DEVANT ses deux poteaux. */
 function regle(L: ListeO): void {
   const [x, y, z] = PANNEAU;
-  bx(L, [x, y + 2.35, z - 0.04], [1.72, 2.12, 0.06], "#2E3A44", "metal", undefined, null, undefined, "panneau");
-  pq(L, [x, y + 2.35, z + 0.0], [1.62, 1.62 * RATIO_REGLE], texRegle(), { rug: 0.5 });
+  bx(L, [x, y + 2.35, z + 0.12], [1.72, 2.12, 0.06], "#2E3A44", "metal", undefined, null, undefined, "panneau");
+  pq(L, [x, y + 2.35, z + 0.16], [1.62, 1.62 * RATIO_REGLE], texRegle(), { rug: 0.5 });
 }
 const PASTEL = ["#F4EEE2", "#F2DDA4", "#BFD8E8", "#F2C6BA", "#CFE3D0", "#F0D2A0", "#D8CCE6", "#E8B8A0"], TUILE = ["#5A6270", "#B4583A", "#6A5A52", "#A8644A"];
 /** Maison lointaine : corps, toit, fenêtres côté mer seulement. */

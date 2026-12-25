@@ -9,12 +9,14 @@ import { LAINES, texLettre, texMailles, texNom } from "./toile";
 
 // ------------------------------------------------------------------ L'eau du port
 /** Eau calme entre les jetées, plus ample au large ; `gel` : la mer s'est arrêtée. Du quai (z = 12) à l'horizon. */
+const LOIN = 30;
 export function eauPort(T: number, o: { cx?: number; amp?: number } = {}): Grille {
   const cx = o.cx ?? X0, amp = o.amp ?? 1;
   return { nu: 150, nv: 116, f: (u, v) => {
     const a = (u - 0.5) * 2, x = cx + Math.sign(a) * (Math.abs(a) * 30 + Math.abs(a) ** 3.4 * 420), z = v < 0.72 ? Z_QUAI + 0.3 - (v / 0.72) ** 1.15 * 52 : -39.7 - ((v - 0.72) / 0.28) ** 2.3 * 440;
+    const D = Math.max(0, Z_QUAI - z), loin = LOIN / (LOIN + D); // les rides grandissent avec la distance : rien ne scintille à l'horizon
     const large = lisse((-z - 4) / 26), A = amp * mel(0.07, 0.46, large), h = A * (0.5 * Math.sin(x * 0.55 + z * 0.35 - T * 1.1) + 0.5 * Math.sin(x * 0.23 - z * 0.5 + T * 0.9) + 0.3 * Math.sin(x * 1.3 + z * 1.1 + T * 1.7) + 0.2 * Math.sin(z * 2.3 - x * 0.7 + T * 2.1));
-    return { p: [x, h * (z < -60 ? 0.5 : 1), z], l: [x, z * 0.9 - h * 1.2, 0], s: borne(mel(0.5, 0.2, large) + 0.5 * h + 0.05 * Math.sin(x * 0.3 + z * 0.5)), e: borne(large * lisse((h - 0.3) / 0.14) * 0.7 + 0.55 * lisse((z - Z_QUAI + 0.5) / 0.6) * (0.5 + 0.5 * Math.sin(x * 2.1 + T * 1.3))) };
+    return { p: [x, h * (z < -60 ? 0.5 : 1), z], l: [(x - cx) * loin, -LOIN * Math.log(1 + D / LOIN) * 0.9 - h * 1.2 * loin, 0], s: borne(mel(0.5, 0.2, large) + 0.5 * h + 0.05 * Math.sin(x * 0.3 + z * 0.5)), e: borne(large * lisse((h - 0.3) / 0.14) * 0.7 + 0.55 * lisse((z - Z_QUAI + 0.5) / 0.6) * (0.5 + 0.5 * Math.sin(x * 2.1 + T * 1.3))) };
   } };
 }
 
@@ -130,7 +132,11 @@ export function gerbe(L: ListeO, T: number, t0: number, p: V3, f = 1): void {
   const t = T - t0; if (t < 0 || t > 1.6) return;
   gouttes(L, T, t0, p, { n: 90, v: 7.0 * f, dir: [0, 1, 0], c: "#D6F4F8", e: 0.2, sol: Y + 0.02, g: 40, duree: 0.1 }); gouttes(L, T, t0 + 0.03, p, { n: 60, v: 5.0 * f, dir: [0, 0.8, -0.35], c: "#8ADCE6", e: 0.24, sol: Y + 0.02, g: 400, duree: 0.16 });
   const k = lisse(t / 0.16) * (1 - lisse((t - 0.22) / 0.42)); // colonne d'écume
-  if (k > 0.02) for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.95 * f * (0.35 + 0.65 * alea(i * 3)) * (0.5 + 1.3 * Math.min(1, t * 2.4)), h = 2.3 * f * k * (0.25 + 0.75 * alea(i * 5)); sp(L, [p[0] + r * Math.cos(a), p[1] + h * 0.6, p[2] + r * Math.sin(a) * 0.7], [0.4 * k + 0.08, 0.3 + h * 0.5, 0.4 * k + 0.08], i % 3 ? "#EEFBFC" : "#B8EEF2", "lisse"); }
+  if (k > 0.02) for (let i = 0; i < 44; i++) { // des jets fins, penchés vers l'extérieur, coiffés d'une goutte
+    const a = i * 2.4, ti = 0.08 + 0.62 * alea(i * 3), h = f * k * (0.7 + 2.1 * alea(i * 5) * (1.1 - ti)), r = 0.35 + 0.75 * alea(i * 7) + 0.7 * t, d: V3 = [Math.sin(ti) * Math.cos(a), Math.cos(ti), Math.sin(ti) * Math.sin(a) * 0.8], o: V3 = [p[0] + r * Math.cos(a), p[1] - 0.05, p[2] + r * Math.sin(a) * 0.7], w = 0.1 + 0.09 * alea(i * 11);
+    sp(L, [o[0] + d[0] * h * 0.5, o[1] + d[1] * h * 0.5, o[2] + d[2] * h * 0.5], [w * 1.5, h, w * 1.5], i % 3 ? "#F2FCFD" : "#A8E8EE", "lisse", [Math.atan2(d[2], d[1]), 0, -Math.asin(d[0])]); sp(L, [o[0] + d[0] * h * 1.05, o[1] + d[1] * h * 1.05, o[2] + d[2] * h * 1.05], [w * 1.2, w * 1.5, w * 1.2], "#FFFFFF", "lisse");
+    if (i % 2) sp(L, [o[0], p[1] + 0.06, o[2]], [0.5 * k, 0.26 * k, 0.42 * k], "#FFFFFF", "lisse"); // l'écume au pied
+  }
   for (let q = 0; q < 3; q++) { const u = t * 1.5 - q * 0.22, r = 0.4 + 2.0 * u; if (u < 0 || r > R_INT * 0.92) continue; for (let i = 0; i < 22; i++) { const a = (i * PI) / 11, x = p[0] + r * Math.cos(a), z = p[2] + r * Math.sin(a); if (Math.hypot(x - FON[0], z - FON[2]) > R_INT - 0.1) continue; sp(L, [x, Y + H_EAU + 0.03, z], [0.3, 0.1 * (1 - r / 2.6) + 0.02, 0.12], "#F2FCFD", "lisse", [0, -a + PI / 2, 0]); } }
 }
 /** Flaques et gouttes sur les pavés après le plongeon. */

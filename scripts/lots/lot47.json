@@ -106,9 +106,11 @@
  },
  "remarques": {
   "cordonnerie-soeur": {
-   "corrections": [],
+   "corrections": [
+    "À 23,4 s, quand les chaussures démarrent, le corps de Manon changeait de pose d'une image à l'autre : la bascule prend maintenant 0,3 s, cinq secondes d'image refaites."
+   ],
    "limites": [
-    "Dans la course, le garçon au tuyau d'arrosage est coupé à droite 0,7 s ; Anaïs est coupée 1,5 s quand elle quitte la cour.",
+    "Le garçon à la fleur est coupé à droite 0,7 s ; Anaïs est coupée 1,5 s quand elle quitte la cour.",
     "Le panneau « ATTENTION ÇA DESCEND » est en partie caché pendant la première seconde, et « ÉCOLE DES TILLEULS » est coupé au bord dans quelques plans ; il se lit en entier ailleurs."
    ]
   },

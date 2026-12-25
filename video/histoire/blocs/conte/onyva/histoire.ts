@@ -43,7 +43,7 @@ const LIEU: Record<Plan, Lieu> = {
   s4p1: "long", s4p2: "long", s5p1: "ancien", s5p2: "ancien", s5p3: "ancien",
   s6p1: "ecole", s6p2: "marche", s6p3: "foot", s6p4: "marche",
   s7p1: "ville", s7p2: "ville", s7p3: "ville", s7p4: "salon",
-  s8p1: "ville", s8p2: "seuil", s8p3: "seuil", s8p4: "seuil", s8p5: "seuil", s8p6: "seuil",
+  s8p1: "seuil", s8p2: "seuil", s8p3: "seuil", s8p4: "seuil", s8p5: "seuil", s8p6: "seuil",
   s9p1: "allee", s9p2: "allee", s9p3: "allee", s9p4: "allee", s9p5: "allee", s9p6: "allee", s10p1: "allee",
   s11p1: "seuil", s11p2: "seuil", s12p1: "entree", s12p2: "seuil", s12p3: "entree", s13p1: "seuil", s14p1: "seuil",
   m1: "entree", m2: "long",
@@ -91,7 +91,7 @@ export const PLAF = 7.2;
 /** Un couloir : bords, porte d'entrée (bord gauche de la porte, profondeur du mur du fond), début côté caméra. */
 export type Couloir = { x0: number; x1: number; dx: number; zp: number; z1: number };
 export const COULOIRS = {
-  entree: { x0: -2.9, x1: 3.75, dx: 1.88, zp: -5.2, z1: 13 }, long: { x0: -2.9, x1: 2.9, dx: 0.0, zp: -56, z1: 20 }, ancien: { x0: -2.9, x1: 3.3, dx: 0.9, zp: -30, z1: 12 },
+  entree: { x0: -2.9, x1: 4.3, dx: 1.75, zp: -5.2, z1: 13 }, long: { x0: -2.9, x1: 2.9, dx: 0.0, zp: -56, z1: 20 }, ancien: { x0: -2.9, x1: 3.3, dx: 0.9, zp: -30, z1: 12 },
   ecole: { x0: -2.9, x1: 3.0, dx: 0.9, zp: -26, z1: 12 }, marche: { x0: -3.0, x1: 2.9, dx: -2.4, zp: -24, z1: 12 }, foot: { x0: -2.9, x1: 2.9, dx: 0.6, zp: -28, z1: 12 },
   ville: { x0: -2.9, x1: 2.9, dx: 0.6, zp: -32, z1: 12 }, seuil: { x0: -2.9, x1: 2.9, dx: 0.95, zp: -8, z1: 32 },
 } as const satisfies Record<string, Couloir>;
@@ -111,9 +111,9 @@ export const VOIT: V3 = [0.45, 0, 0], RV = 0.42, H_SIEGE = 0.5, PLANCHER = 0.42,
 export const VM = tr(null, VOIT, [0, RV, 0]);
 export const vp = (p: V3): V3 => pt(VM, p);
 export const SAL9: V3 = vp([-0.8, PLANCHER, -0.1]), PAPA9: V3 = vp([0.8, PLANCHER, -0.12]), TONTON9: V3 = vp([-2.42, 0, 0.42]), VITRE9: V3 = [-1.62, 2.0, 0.28];
-export const J_TONTON = (d: Donnees): Trajet => trajet([[-3.3, -6.4], [-3.0, -3.0], [TONTON9[0], TONTON9[2]]], E(d).c("s9p2") - 0.7, 2.6, { ryFin: 0.9, arrivee: E(d).tape - 0.42 });
+export const J_TONTON = (d: Donnees): Trajet => trajet([[-3.3, -6.4], [-3.0, -3.0], [TONTON9[0], TONTON9[2]]], E(d).c("s9p2") - 0.7, 2.6, { ryFin: 0.3, arrivee: E(d).tape - 0.42 });
 /** Elle file jouer, raquette à la main. */
-export const J_JOUE = (d: Donnees): Trajet => trajet([[0.55, 0.9], [1.3, 0.2], [2.35, 2.6]], E(d).c("s11p2") + 0.75, 2.6, {});
+export const J_JOUE = (d: Donnees): Trajet => trajet([[0.55, 0.9], [1.25, 4.0], [1.5, 8.6]], E(d).c("s11p2") + 0.72, 3.3, {});
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] {
