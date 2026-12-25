@@ -27,7 +27,7 @@ function enGrains(m: THREE.Material, envers: boolean): THREE.Material {
   if (m.userData.grain === envers) return m;
   const deja = GRAINS.get(m) ?? []; GRAINS.set(m, deja as [THREE.Material?, THREE.Material?]); const n = envers ? 1 : 0; if (deja[n]) return deja[n]!;
   const c = m.clone(), avant = m.onBeforeCompile, cle = m.customProgramCacheKey.bind(m)(); c.userData = { ...m.userData, grain: envers }; if (m.defines) c.defines = { ...m.defines };
-  c.onBeforeCompile = (s, r) => { avant.call(m, s, r); s.uniforms.uK = UK; s.fragmentShader = s.fragmentShader.replace("void main() {", `uniform float uK;\nfloat grain(vec2 p){ p = floor(p / 2.0); return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }\nvoid main() {\n if (${envers ? "grain(gl_FragCoord.xy) < uK" : "grain(gl_FragCoord.xy) >= uK"}) discard;`); };
+  c.onBeforeCompile = (s, r) => { avant.call(m, s, r); s.uniforms.uK = UK; s.fragmentShader = s.fragmentShader.replace("void main() {", `uniform float uK;\nfloat grain(vec2 p){ p = floor(p); return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }\nvoid main() {\n if (${envers ? "grain(gl_FragCoord.xy) < uK" : "grain(gl_FragCoord.xy) >= uK"}) discard;`); };
   c.customProgramCacheKey = () => `${cle}|grain-${n}`; deja[n] = c; return c;
 }
 /** Une Romane d'un soir : `soir` = part visible. Celle qui domine porte l'ombre, l'autre n'en reçoit pas (elles sont au même endroit). */

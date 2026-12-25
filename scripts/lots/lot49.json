@@ -126,6 +126,16 @@
     "La nuit, le bronze tire vers le brun.",
     "De 70 à 75 s, le bas de l'image est une large bande de pavés."
    ]
+  },
+  "humour-wifi": {
+   "corrections": [
+    "Avant le rendu : le parchemin ne passe plus dans l'escalier ni dans le tapis ; enseigne « JOYEUSES PÂQUES » recentrée ; écran « 1 % » agrandi ; cadenas du chargeur agrandi."
+   ],
+   "limites": [
+    "Dans la cuisine (52 à 65 s), la lampe cache en partie l'écriteau « BON APPÉTIT ».",
+    "À 63-65 s, le cadenas du chargeur est petit dans le cadre, au milieu de la table ; la voix et la miniature 2 l'expliquent.",
+    "À 0 s, le bandeau « ÇA CONTINUE… » passe devant mamie, en haut de l'escalier."
+   ]
   }
  }
 }

@@ -4,11 +4,11 @@
  */
 import { gouttes, impacts, neige, pluie, poussiere, vapeur } from "../../../atelier/decors";
 import { bx, cy, liste, sp, type ListeO } from "../../../atelier/dessin";
-import { personnage } from "../../../atelier/persos";
+import { acteur, personnage } from "../../../atelier/persos";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
-import { PI, alea, borne, k01, lisse, mel, tr, type V3 } from "../../../fleurs/poses";
+import { PI, alea, borne, debout, k01, lisse, mel, tr, type V3 } from "../../../fleurs/poses";
 import { assisSur, suit } from "../../../physique/mouvement";
-import { CABANE, ECH, F, FACE_MER, HEURE, KIOSQUE, LAMPE, PROM, TETES_REVERBERES, Y_PROM, Z_CAB_AV, eau, halo, lame, lampeTempete, mer, ou as corps, passants, perso, surface, suspendues, tasse3, troisCoups, ySable, yDune, type Eau, type Grille, type LieuLM, type Mer } from "../../commun";
+import { CABANE, ECH, F, FACE_MER, HEURE, KIOSQUE, LAMPE, PROM, STYLES, TETES_REVERBERES, Y_PROM, Z_CAB_AV, eau, halo, lame, lampeTempete, mer, ou as corps, passants, perso, surface, suspendues, tasse3, troisCoups, ySable, yDune, type ActeurM, type Eau, type Grille, type LieuLM, type Mer } from "../../commun";
 import type { Donnees } from "../../temps";
 import { barque } from "../ponton/barque";
 import { VAGUE } from "../promenade/lieu";
@@ -17,8 +17,8 @@ import { MARQUES } from "../rochers/jeu";
 import { PANIER, Y_AS } from "../rochers/decor";
 import { marques, osier, thermos } from "../rochers/objets";
 import { K, H, deb, fin, gel, ouDe, type Seg } from "./coupe";
-import { CH, PO, VER, fixe, yVersant } from "./decor";
-import { DECALE, G0, J_COURT, MARCHES, MATIN, MINI, MONTES, P_MF, POSEE, TASSES_P, auLoin, boucle, cornetsA, crueA, enMain, flamme, gorgee, hiver, jeu, lacheA, levee, mainLampe, mainsTasse, pasA, qui, retour, signalFin, verre } from "./jeu";
+import { CH, PO, VER, filtre, fixe, yVersant } from "./decor";
+import { DECALE, G0, J_COURT, MARCHES, MATIN, MINI, MONTES, P_MF, POSEE, TASSES_P, auLoin, boucle, cornetsA, crueA, enMain, flamme, gorgee, hiver, jeu, lacheA, levee, mainLampe, mainsTasse, pasA, qui, retour, signalFin, tempete, verre } from "./jeu";
 
 const Y = Y_PROM;
 // ------------------------------------------------------------------ Éclairages
@@ -61,7 +61,7 @@ function eclairage(d: Donnees, T: number): Eclairage {
     case "TOUR": return { ...FETE, lampes: [...FETE.lampes!, la([-1.6, Y + 3.4, 21.6], "#FFD8A8", 5 * (1 - k01(T, k.dos, k.mer + 0.8)), 8)] };
     case "GLA-1": return { ...FETE, lampes: [la([KIOSQUE[0] - 6, Y + 4.4, 21.6], "#FFB45A", 10, 14), la([KIOSQUE[0] - 1, Y + 4.4, 21.0], "#FFC88A", 10, 14), la([KIOSQUE[0] - 4, Y + 4.8, 28], "#FF9A6A", 7, 14)] };
     case "ARR-2": case "VIE-1": case "ATT-1": case "PAP-1": case "LEV-1": case "LEV-2": { const c = s === "ARR-2" ? 0 : 1; return { ...FETE, lampes: [...FETE.lampes!, la([PROM[0] + 1.3, Y + 2.5, PROM[2] + 2.6], c ? LAMPE : "#FFD8B0", c ? (s === "PAP-1" ? 7 : 5.5) : 3.5, 7)] }; }
-    case "DUN-1": case "DUN-2": case "COU-2": return { ...NUIT, lampes: [...devant, la([2.4, 11.5, 46], "#FFC88A", 9, 14)] };
+    case "DUN-1": case "DUN-2": case "COU-2": return { ...NUIT, appoint: s === "DUN-1" ? ["#E0DCFF", 0.02] : NUIT.appoint, lampes: [...devant, la(s === "DUN-1" ? [-0.4, 13.2, 47.5] : [2.4, 11.5, 46], "#FFC88A", s === "DUN-1" ? 5 : 9, 14)] };
     case "PLA-1": case "PLA-2": return { ...NUIT, lampes: [la([CABANE[0] - 0.2, CABANE[1] + 2.9, Z_CAB_AV - 2.0], "#FFD08A", 8, 9), dedans, la([3.6, CABANE[1] + 2.4, 58.6], "#AFC0FF", 7, 12)] };
     case "FEN-1": case "HOM-1": return { ...NUIT, lampes: [la([CABANE[0] - 1.6, CABANE[1] + 2.4, Z_CAB_AV - 1.7], "#FFD08A", 5, 8), dedans, la([CABANE[0] - 0.5, CABANE[1] + 2.0, 62.75], LAMPE, 5, 5)] };
     case "HAU-1": return { ...NUIT, lampes: [la([CABANE[0] - 0.7, CABANE[1] + 2.2, 62.95], LAMPE, 8, 6), la([CABANE[0] + 0.8, CABANE[1] + 2.5, 64.8], "#FFB45A", 3, 6)] };
@@ -74,14 +74,14 @@ function eclairage(d: Donnees, T: number): Eclairage {
     case "EAU-5": return { ...BLEUE, lampes: [la([P_MF[0] + 0.7, PO.y0 + 2.7, 0.35], "#FFC46A", 10, 6), la([P_MF[0] + 0.4, PO.y0 + 2.6, 2.4], "#FFC46A", 9, 7), la([0.4, 2.6, -2.6], "#FFD8A8", 6, 9), la([4.5, 5, -6], "#A8C0FF", 7, 14)] };
     case "HIV-1": { const h = hiver(d, T); return melange(ECL_H[Math.max(0, h.i - 1)], ECL_H[h.i], h.i ? h.k : 1); }
     case "HIV-2": case "CRE-2": return { ...BLEUE, lampes: [la([-41, 5.4, -8.6], "#C8D0FF", 9, 14), la([-47.6, 4.6, -7.4], "#FFD0B0", 5, 12)] };
-    case "EAU-1": case "EAU-2": case "EAU-3": case "EAU-4": case "EAU-6": case "CRE-1": case "LAM-1": { const A = jeu(d, T), p = qui(A, "pere"), m = flamme(p, "d", DECALE(s)), on = s === "LAM-1" ? 0.25 + 1.2 * Math.max(troisCoups(T, k.allumait), 0) : 1; return { ...BLEUE, lampes: [la([m[0] - 0.4, m[1] + 0.3, m[2] - 0.8], LAMPE, 7 * on, 9), la([5.6, 19.4, 55.2], "#C8D4FF", 7, 14), la([CABANE[0] - 0.4, CABANE[1] + 2.5, Z_CAB_AV - 2.6], "#FFC46A", 5, 11)] }; }
+    case "EAU-1": case "EAU-2": case "EAU-3": case "EAU-4": case "EAU-6": case "CRE-1": case "LAM-1": { const A = jeu(d, T), p = qui(A, "pere"), m = flamme(p, "d", DECALE(s)), on = s === "LAM-1" ? 0.25 + 1.2 * Math.max(troisCoups(T, k.allumait), 0) : 1; return { ...BLEUE, appoint: s === "EAU-6" ? ["#E4E6FF", 0.02] : BLEUE.appoint, lampes: [la([m[0] - 0.4, m[1] + 0.3, m[2] - 0.8], LAMPE, 7 * on, 9), la([5.6, 19.4, 55.2], "#C8D4FF", 7, 14), la([CABANE[0] - 0.4, CABANE[1] + 2.5, Z_CAB_AV - 2.6], "#FFC46A", 5, 11)] }; }
     case "AUB-1": { const u = lisse((T - deb(d, s)) / 1.1); return { ...AUBE, soleil: { ...AUBE.soleil, dir: [0.16, mel(0.27, 0.62, u), 0.9], zone: 40 } }; }
     case "AUB-2": case "AUB-3": return { ...AUBE, soleil: { ...AUBE.soleil, dir: [0.12, 0.62, 0.78], zone: s === "AUB-2" ? 26 : undefined } };
     case "AUB-4": { const u = lisse((T - deb(d, s)) / 2.5); return { ...AUBE, ciel: { ...AUBE.ciel, sol: [0.17, mel(0.42, 0.56, u), 0.86], disque: 2.2, halo: 0.7 }, soleil: { ...AUBE.soleil, dir: [0.17, mel(0.48, 0.6, u), 0.86] }, hemi: ["#FFE0D0", "#B0948A", 0.72] }; }
     case "TAS-1": case "TAS-2": case "MER-1": case "MER-2": return DOUX;
     case "TOI-1": return melange(DOUX, TARD, 0.55);
     case "TOI-2": return { ...TARD, ciel: { ...TARD.ciel, sol: [0.3, 0.05, 0.95], hor: "#F0A8A0", solC: "#F0A0A0" }, soleil: { ...TARD.soleil, dir: [-0.5, 0.42, -0.7] } };
-    case "FIN-1": { const on = signalFin(d, T), v = qui(jeu(d, T), "garcon"), q = verre(v); return { ...TARD, lampes: [la([-43.4, 5.2, 0.6], "#FFD8B8", 4.5, 8), la([-43.0, 4.9, 1.0], LAMPE, 3 * retour(d, T), 7), la([q[0], q[1] + 0.2, q[2] + 0.6], LAMPE, 6 * on, 6)] }; }
+    case "FIN-1": { const on = signalFin(d, T), v = qui(jeu(d, T), "garcon"), q = verre(v); return { ...TARD, lampes: [la([-43.4, 5.2, 0.6], "#FFD8B8", 4.5, 8), la([-43.0, 4.9, 1.0], LAMPE, 3 * retour(d, T), 7), la([q[0], q[1] + 0.2, q[2] + 0.6], LAMPE, 4.4 * on, 6)] }; }
   }
   return NUIT;
 }
@@ -143,6 +143,8 @@ function eclaboussures(L: ListeO, d: Donnees, T: number, M: Mer, cam: V3, large:
 /** Sable soulevé par chaque foulée. */
 function giclee(L: ListeO, d: Donnees, T: number, s: Seg): void { const j = J_COURT(d, s), pas = 0.17; for (let i = 0; i < 40; i++) { const t0 = j.t0 + i * pas; if (t0 > T || t0 < T - 0.7) continue; const q = suit(j, t0, ECH.garcon, (x, z) => yDune(x, z) - 0.05).p; gouttes(L, T, t0, [q[0] + (i % 2 ? 0.16 : -0.16), q[1] + 0.06, q[2] - 0.1], { n: 10, v: 2.6, dir: [0, 1, -0.7], c: "#E8D2A2", e: 0.075, sol: q[1] - 0.6, g: i * 11 }); } }
 /** Les reverbères et quelques fenêtres : la ville, vue de la dune. */
+/** Le même point, `r` mètres plus loin sur le rayon de la caméra : un grand halo passe derrière le personnage, jamais sur son visage. */
+const derriere = (m: V3, cam: V3, r: number): V3 => { const n = Math.hypot(m[0] - cam[0], m[1] - cam[1], m[2] - cam[2]) || 1; return [m[0] + ((m[0] - cam[0]) * r) / n, m[1] + ((m[1] - cam[1]) * r) / n, m[2] + ((m[2] - cam[2]) * r) / n]; };
 function lueursVille(L: ListeO, cam: V3, k: number): void { for (const p of TETES_REVERBERES) if (Math.abs(p[0]) < 44) { sp(L, p, [0.34, 0.34, 0.34], "#FFD89A", "lum", undefined, null, 1.6 * k); halo(L, p, cam, 1.6, 0.34 * k); } }
 /** Les choses de la dalle : le panier, le thermos, les sept marques. */
 function dalle(L: ListeO): void { marques(L, MARQUES, 7); osier(L, [PANIER[0] - 0.05, PANIER[1], PANIER[2] + 0.75]); thermos(L, tr(null, [-45.05, Y_AS + 0.31, -2.35])); }
@@ -158,11 +160,11 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "GLA-1") { for (const q of cornetsA(d, T)) cornet(L, q.p, 0, q.r); for (let i = 0; i < 5; i++) gouttes(L, T, a - 0.3 + 0.4 * i, [KIOSQUE[0] - 9 + 3.4 * i, Y + 0.4, 21.2], { n: 16, v: 6.6, dir: [0, 1.5, 0.4], c: "#D8F4F4", e: 0.15, sol: Y, g: i * 23 }); }
     if (["ARR-1", "ARR-2", "ARR-3", "VIE-1", "LEV-1", "LEV-2", "LEV-3", "VIE-2", "ATT-1", "PAP-1", "COU-1"].includes(s)) eclaboussures(L, d, T, M, C, s === "ARR-3" || s === "COU-1");
     if (s === "ARR-3") { mouette(L, [-4.6, Y + 5.0, 19.4], PI / 2 + 0.3, 0.35, 1.25, 1); mouette(L, [3.2, Y + 6.2, 18.8], PI / 2, 0.62, 1.1, 2); }
-    if (!["FEN-1", "HOM-1", "HAU-1", "SOR-1", "SOR-2", "COU-1", "PLA-1", "PLA-2"].includes(s)) feu(L, C, s === "BON-3" || s === "LAM-2" || s === "BON-1" || s === "COU-3" ? 0.9 : 1);
+    if (!["FEN-1", "HOM-1", "HAU-1", "SOR-1", "SOR-2", "COU-1", "PLA-2"].includes(s)) feu(L, C, s === "BON-3" || s === "LAM-2" || s === "BON-1" || s === "COU-3" ? 0.9 : 1);
     if (s === "VIE-2" || s === "LEV-3" || s === "DUN-1" || s === "DUN-2" || s === "COU-2") { const rep = s === "LEV-3" ? 0.85 : 0.75 + 0.25 * Math.sin(T * 3.4); lanterne(L, C, [CABANE[0] - 0.55, CABANE[1] + 1.95, Z_CAB_AV - 0.2], rep); }
     if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1" || s === "SOR-1" || s === "SOR-2") halo(L, flamme(qui(A, "pere7"), mainLampe(s), DECALE(s)), C, 0.95, s === "HAU-1" ? 0.4 : 0.5);
     if (s === "HAU-1") { sp(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.5], [0.8, 0.8, 0.8], LAMPE, "lum", undefined, null, 2.4); halo(L, [G0[0] - 0.4, Y + 2.0, G0[2] + 0.7], C, 2.6, 0.7); }
-    if (s === "LEV-1" || s === "LEV-2" || s === "LEV-3" || s === "ATT-1" || s === "PAP-1") { const on = s === "LEV-3" ? Math.max(...[k.un, k.deux, k.trois].map((t0) => (T >= t0 && T < t0 + 0.62 ? troisCoups(T, t0) : 0))) : s === "LEV-1" ? k01(T, k.leve + 0.32, k.leve + 0.4) * 0.7 : s === "LEV-2" ? 0.3 : 0.6; halo(L, verre(qui(A, "garcon")), C, s === "LEV-3" ? 0.9 : 0.55, 0.6 * on); }
+    if (s === "LEV-1" || s === "LEV-2" || s === "LEV-3" || s === "ATT-1" || s === "PAP-1") { const on = s === "LEV-3" ? Math.max(...[k.un, k.deux, k.trois].map((t0) => (T >= t0 && T < t0 + 0.62 ? troisCoups(T, t0) : 0))) : s === "LEV-1" ? k01(T, k.leve + 0.32, k.leve + 0.4) * 0.38 : s === "LEV-2" ? 0.3 : 0.6; halo(L, verre(qui(A, "garcon")), C, s === "LEV-3" ? 0.9 : 0.55, 0.6 * on); }
     if (s === "COU-2" || s === "COU-3") giclee(L, d, T, s);
     if (["COU-3", "BON-1", "BON-3"].includes(s)) { lampeTempete(L, tr(null, POSEE), 1); halo(L, [POSEE[0], POSEE[1] - 0.34, POSEE[2]], C, 0.95, 0.5); }
     if (s === "BON-1") for (let i = 0; i < 2; i++) gouttes(L, T, k.attrape - 0.7 + 0.1 * i, [1.75, yDune(1.75, 58.9) + 0.05, 58.9], { n: 18, v: 3, dir: [0, 1, 0.2], c: "#E8D2A2", e: 0.08, sol: yDune(1.75, 58.9) - 0.3, g: i * 9 });
@@ -175,14 +177,14 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   }
   if (ou === "cabane") { lampeTempete(L, tr(null, [CH.lampe[0], 0.6 + 0.6, CH.lampe[2]]), 1); halo(L, [CH.lampe[0], 0.86, CH.lampe[2] - 0.1], C, 1.3, 0.5 + 0.05 * Math.sin(T * 9)); const [px, , pz] = CH.poele; halo(L, [px - 0.1, 0.72, pz - 0.6], C, 0.8, 0.3 + 0.06 * Math.sin(T * 11)); poussiere(L, T, { c: [0, 1.9, 1], s: [8, 3, 4] }, 34, "#FFD8A0"); for (let i = 0; i < 4; i++) { const q = (T * 0.5 + i / 4) % 1; sp(L, [px - 0.1 + 0.14 * Math.sin(i * 3 + T), 1.4 + 1.0 * q, pz - 0.35], [0.035, 0.05, 0.035], "#FFA04A", "lum", undefined, null, 1.5 * (1 - q)); } return L; }
   if (ou === "versant") {
-    const c: V3 = s === "REC-4" || s === "REC-6" ? [-0.5, 5, 12] : [0, 4, 5]; pluie(L, T, { c, s: [24, 11, 17] }, 300); impacts(L, T, { c: [0, ySable(6), 6], s: [14, 0.2, 8] }, 36);
+    const c: V3 = s === "REC-4" || s === "REC-6" ? [-0.5, 5, 12] : [0, 4, 5]; { const R = liste(); pluie(R, T, { c, s: [24, 11, 17] }, 340); filtre(L, R, (q) => Math.hypot(q[0] - C[0], q[2] - C[2]) > 4.4); } /* pas de goutte collée à l'objectif */ impacts(L, T, { c: [0, ySable(6), 6], s: [14, 0.2, 8] }, 36);
     for (let i = 0; i < 5; i++) gouttes(L, T, a - 0.6 + 0.7 * i, [-6 + 3.5 * ((i * 3) % 5), 0.3, -1.4], { n: 20, v: 5, dir: [0, 1.4, 0.4], c: "#CFE4EE", e: 0.14, sol: 0, g: i * 31 });
     if (s === "REC-4" || s === "REC-6") for (const x of [-16, -5, 7, 18]) halo(L, [x, VER.yc + 3.2, VER.zc + 9], C, 13, 0.62); if (s === "REC-3" || s === "REC-5") { const p = qui(A, "pere"), h = corps(p, "tete"); for (let i = 0; i < 7; i++) { const q = (T * 1.6 + i / 7) % 1; sp(L, [h[0] + 0.42 * Math.sin(i * 2.4), h[1] - 0.2 - 1.5 * q * q, h[2] + 0.4 * Math.cos(i * 2.4)], [0.04, 0.09, 0.04], "#D8ECF6", "lisse"); } } return L;
   }
   if (ou === "porte") {
     const n = niveauPorte(d, T), x = 0.5 - 0.3 * u, z = -1.95 + 0.12 * Math.sin(T * 1.1), M = tr(null, [x, n + 0.1, z], [0.05 * Math.sin(T * 2.2), 0.9 + 0.2 * Math.sin(T * 0.9), 0.07 * Math.sin(T * 1.9)]);
     bx(L, [0, 0, 0], [0.42, 0.22, 0.95], "#F2C21E", "bois", undefined, M, undefined, false); bx(L, [0, 0.0, 0.56], [0.3, 0.2, 0.3], "#F2C21E", "bois", [0, PI / 4, 0], M, undefined, false); bx(L, [0, 0.12, 0], [0.46, 0.05, 0.99], "#2F5F8A", "bois", undefined, M, undefined, false); cy(L, [0, 0.55, 0.05], [0.05, 0.85, 0.05], "#C89A5E", "bois", undefined, M, undefined, false); bx(L, [0.17, 0.6, 0.05], [0.32, 0.5, 0.02], "#F4F0E4", "tissu", undefined, M, undefined, false);
-    for (let i = 0; i < 30; i++) { const X = -4 + 0.28 * i, W = Math.abs(X - PO.porte.x) < 0.95 ? -1.0 : -0.2; bx(L, [X, n + 0.02, W - 0.04 - 0.05 * Math.sin(X * 3 + T * 2)], [0.3, 0.03, 0.07 + 0.04 * Math.sin(X * 5 + T * 3)], "#F2FBFC", "neige", undefined, null, undefined, false); } halo(L, [PO.fen.x, PO.y0 + PO.fen.y + 1.2, -0.4], C, 2.6, 0.26); return L;
+    for (let i = 0; i < 30; i++) { const X = -4 + 0.28 * i, W = Math.abs(X - PO.porte.x) < 0.95 ? -1.0 : -0.2; bx(L, [X, n + 0.02, W - 0.04 - 0.05 * Math.sin(X * 3 + T * 2)], [0.3, 0.03, 0.07 + 0.04 * Math.sin(X * 5 + T * 3)], "#F2FBFC", "neige", undefined, null, undefined, false); } halo(L, [PO.fen.x, PO.y0 + PO.fen.y + 1.3, 2.5], C, 1.9, 0.3); return L;
   }
   if (ou === "fenetre") {
     const h = hiver(d, T), n = mel(HIVERS[Math.max(0, h.i - 1)][4], HIVERS[h.i][4], h.i ? h.k : 1); if (n > 0.02) neige(L, T, { c: [-1, 1.5, -5.5], s: [13, 7, 8] }, Math.round(210 * n));
@@ -199,12 +201,12 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     dalle(L); mouettes(L, T, [-44, 0, 0], s === "MER-1" ? 4 : 3);
     if (s === "MER-1") { const M = tr(null, [-58 + 0.35 * (T - deb(d, s)), 0.35 + 0.1 * Math.sin(T * 1.1), -47], [0.03 * Math.sin(T * 1.1), 0.25, 0.04 * Math.sin(T * 0.9)], 1.25); bx(L, [0, 0.1, 0], [4.2, 0.7, 1.3], "#F2C21E", "bois", undefined, M, undefined, false); bx(L, [0, -0.22, 0], [3.7, 0.3, 1.2], "#C8322A", "bois", undefined, M, undefined, false); bx(L, [0.2, 2.6, 0], [0.12, 4.6, 0.12], "#8A5E38", "bois", undefined, M, undefined, false); for (let i = 0; i < 6; i++) bx(L, [0.36 + (1.9 - 0.3 * i) / 2, 0.95 + 0.66 * i, 0], [1.9 - 0.3 * i, 0.64, 0.05], "#FBF3E2", "tissu", undefined, M, undefined, false); } // un petit voilier jaune, au large
     for (const i of [0, 1, 2] as const) { const dansM = enMain(d, T, i), q = dansM ? mainsTasse(qui(A, (["mere", "pere7", "garcon"] as const)[i])) : TASSES_P[i]; if (!dansM && s !== "MER-1") tasse3(L, q, i, T, C, 0); if (s !== "MER-1") vapeur(L, [q[0], q[1] + 0.3, q[2]], T, C, { n: 5, h: s === "TOI-1" || s === "FIN-1" ? 0.95 : 0.62, r: s === "TOI-1" || s === "FIN-1" ? 0.25 : 0.15, force: s === "TAS-2" ? 0.5 * (1 - 0.6 * gorgee(d, T, i)) : 0.42 }); }
-    if (s === "FIN-1") { const g = qui(A, "garcon"), on = signalFin(d, T); if (on > 0.03) { const v = verre(g); halo(L, v, C, 1.15, 0.75 * on); halo(L, v, C, 2.6, 0.22 * on); } poussiere(L, T, { c: [-43.8, 4, -1], s: [7, 4, 5] }, 22, "#FFE0B0"); }
+    if (s === "FIN-1") { const g = qui(A, "garcon"), on = signalFin(d, T); if (on > 0.03) { const v = verre(g); halo(L, v, C, 1.05, 0.52 * on); halo(L, v, C, 2.6, 0.16 * on); } poussiere(L, T, { c: [-43.8, 4, -1], s: [7, 4, 5] }, 22, "#FFE0B0"); }
     return L;
   }
   const p = A.find((q) => q.id === "pere"); mouettes(L, T, s === "CRE-2" || s === "HIV-2" ? [-44, 0, 0] : [0, 14, 30], 2);
   if (s !== "CRE-2" && s !== "HIV-2") lueursVille(L, C, s === "EAU-1" ? 1 : 0.8); feu(L, C, s === "LAM-1" ? 0 : 0.7);
-  if (p && s !== "CRE-1") { if (s === "CRE-2") lanterne(L, C, [CABANE[0] - 0.55, CABANE[1] + 1.95, Z_CAB_AV - 0.2], 0.9); else { const on = s === "LAM-1" ? troisCoups(T, k.allumait) : 1; halo(L, flamme(p, "d", DECALE(s)), C, 1.0, 0.5 * on); if (s === "LAM-1") halo(L, flamme(p, "d", DECALE(s)), C, 3.2, 0.34 * on); if (s === "EAU-2") { sp(L, flamme(p), [0.5, 0.5, 0.5], LAMPE, "lum", undefined, null, 1.6); halo(L, flamme(p), C, 3.0, 0.5); } } }
+  if (p && s !== "CRE-1") { if (s === "CRE-2") lanterne(L, C, [CABANE[0] - 0.55, CABANE[1] + 1.95, Z_CAB_AV - 0.2], 0.9); else { const on = s === "LAM-1" ? troisCoups(T, k.allumait) : 1; halo(L, flamme(p, "d", DECALE(s)), C, 1.0, 0.5 * on); if (s === "LAM-1") halo(L, derriere(flamme(p, "d", DECALE(s)), C, 1.5), C, 2.4, 0.34 * on); if (s === "EAU-2") { sp(L, flamme(p), [0.5, 0.5, 0.5], LAMPE, "lum", undefined, null, 1.6); halo(L, flamme(p), C, 3.0, 0.5); } } }
   if (s === "CRE-1") { lampeTempete(L, tr(null, POSEE), 1); halo(L, [POSEE[0], POSEE[1] - 0.34, POSEE[2]], C, 0.95, 0.5); }
   if (s === "EAU-4") for (const t0 of pasA(d)) for (const x of [-9, -3, 3, 9]) gouttes(L, T, t0 + 0.2, [x, niveauCrue(d, t0 + 0.4), 24 + 0.6 * x], { n: 12, v: 4, dir: [0, 1.4, 0.5], c: "#E8F6F8", e: 0.2, sol: 0, g: x + 20 });
   if (s === "CRE-2" || s === "HIV-2") { for (let i = 0; i < 6; i++) gouttes(L, T, a - 0.8 + 0.62 * i, [-50 + 2.6 * ((i * 3) % 6), 0.6, -7.4], { n: 26, v: 7.4, dir: [0.1, 1.5, 0.35], c: "#EAF8FA", e: 0.16, sol: 0, g: i * 13 }); marques(L, MARQUES, 7); tasse3(L, [-43.32, Y_AS, -3.34], 0, T, C, 0.7); tasse3(L, [-42.78, Y_AS, -3.2], 1, T, C, 0.7); osier(L, PANIER); if (s === "HIV-2") neige(L, T, { c: [-43, 5, -2], s: [16, 9, 13] }, 120); }
@@ -216,14 +218,21 @@ function mobile(d: Donnees, T: number, _ou: string): ListeO {
   if (s === "FEN-1" || s === "HOM-1" || s === "HAU-1") { const p = qui(jeu(d, T), "pere7").p; bx(L, [p[0], p[1] + 0.165, p[2] + 0.12], [0.62, 0.32, 0.5], "#6A5240", "bois", undefined, null, undefined, "tabouret"); }
   if (s === "HAU-1") bx(L, [CABANE[0], CABANE[1] + 2.98, CABANE[2]], [4.4, 0.1, 3.7], "#4A3A30", "bois", undefined, null, undefined, false); return L; // vu du dedans : le plafond
 }
+/** Miniature « Qui est là ? » : scène POSÉE hors du film (T ≥ 600, voir `scripts/histoire.ts miniature`). La cabane allumée, et une silhouette, la lampe au bout du bras. */
+const POSE_MINI = 600, SOMBRE = "#11142A";
+const inconnu = (T: number): ActeurM => acteur("pere", [1.95, yDune(1.95, 60.3) - 0.05, 60.3], FACE_MER - 0.22, ECH.pere, { ...debout(T, 2), pg: 0, pd: 0, bd: [-0.95, 0.62, -0.3], bg: [0.04, 0.1, -0.12], tete: [0.02, -0.1, 0] }, { ...STYLES.pere, peau: SOMBRE, poil: SOMBRE, iris: SOMBRE, haut: SOMBRE, c2: SOMBRE, c3: "#1A1830", bas: SOMBRE, pied: SOMBRE, semelle: SOMBRE }, F("ferme", "plat", "ferme"), { plus: tempete(1, "d") });
+const ECL_MINI: Eclairage = { ...NUIT, ciel: { ...NUIT.ciel, zen: "#0C1440", mil: "#34408C", hor: "#C89AC0", halo: 0.5 }, envI: 0.18, hemi: ["#6A7CCC", "#2E2846", 0.4], soleil: { dir: [0.55, 0.5, 0.67], c: "#9AAEFF", i: 1.1, ombre: 0.6 }, appoint: ["#E0DCFF", 0.04], lampes: [dedans, la([CABANE[0] - 0.85, CABANE[1] + 1.7, 61.5], "#FFC24A", 7, 6)] };
+function effetsMini(T: number, C: V3): ListeO {
+  const L = liste(), m = flamme(inconnu(T)); feu(L, C, 1); halo(L, [CABANE[0] - 0.85, CABANE[1] + 1.98, Z_CAB_AV - 0.4], C, 2.6, 0.4); const f = derriere(m, C, 1.3); halo(L, f, C, 1.5, 0.6); halo(L, [f[0], f[1] + 0.35, f[2]], C, 2.1, 0.2); return L;
+}
 export const LIEU: LieuLM = {
   id: "dune",
-  ou: (d, T) => ouDe(H.seg(d, T) as Seg),
-  acteurs: jeu,
+  ou: (d, T) => (T >= POSE_MINI ? "vieux" : ouDe(H.seg(d, T) as Seg)),
+  acteurs: (d, T) => (T >= POSE_MINI ? [inconnu(T)] : jeu(d, T)),
   fixe,
   mobile,
-  effets,
-  lumiere: (d, T) => eclairage(d, T),
+  effets: (d, T, cam, ou) => (T >= POSE_MINI ? effetsMini(T, cam.pos) : effets(d, T, cam, ou)),
+  lumiere: (d, T) => { if (T < POSE_MINI) return eclairage(d, T); const m = flamme(inconnu(T)); return { ...ECL_MINI, lampes: [...ECL_MINI.lampes!, la([m[0] + 0.1, m[1] + 0.1, m[2] - 0.5], LAMPE, 5, 6)] }; },
   eaux,
   champs: (ou) => ({ sable: ou === "fete" || ou === "vieux", dune: ou === "fete" || ou === "vieux" }),
 };

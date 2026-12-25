@@ -149,7 +149,7 @@ function comptoir(d: Donnees, T: number, pl: string): ActF[] {
   }
   if (pl === "soirs") {
     const m = suit(trajets(d).vient, T, EA), k = k01(T, e.prend - 0.3, e.prend), r = k01(T, e.prend + 0.06, e.prend + 0.4), mo = k01(T, e.mord5 - 0.02, e.mord5 + 0.26); ap0 = m.p; ary = m.ry; ap = m.pose; const donne: V3 = [-0.06, 1.62, 0.66], ch = W(m.p, m.ry, [0, mel(1.2, 1.46, mo), 0.62]), P = T < e.prend ? donne : m3(donne, ch, r);
-    if (T > e.prend - 0.5) ap = saisir(ap0, ary, EA, ap, { d: [P[0] - 0.12, P[1], P[2] + 0.1], g: r > 0.3 ? [P[0] + 0.1, P[1], P[2] - 0.1] : undefined }, k); ap = { ...ap, tete: [0.1, 0.02 + 0.14 * mo, 0] }; af = mo > 0.6 ? F("joie", "haut", "rire") : F("grand", "haut", "sourire"); aplus = (L) => { if (T >= e.prend) pain(L, tr(null, P, [0, ary, 0]), "croissant", 0.62, 0.5 * mo, "#D8FF8A"); };
+    if (T > e.prend - 0.5) ap = saisir(ap0, ary, EA, ap, { d: [P[0] - 0.12, P[1], P[2] + 0.1], g: r > 0.3 ? [P[0] + 0.1, P[1], P[2] - 0.1] : undefined }, k); ap = { ...ap, tete: [mel(0.1, -0.55, k), 0.02 + 0.1 * mo, 0] }; af = mo > 0.6 ? F("joie", "haut", "rire") : F("grand", "haut", "sourire"); aplus = (L) => { if (T >= e.prend) pain(L, tr(null, P, [0, ary, 0]), "croissant", 0.62, 0.5 * mo, "#D8FF8A"); };
     pp = saisir(Q, RY_P, EB, { ...pp, torse: 0.1, tete: [0.2, 0.12, 0] }, { d: [donne[0] + 0.24, donne[1] + 0.02, donne[2]], g: [0.78, COMPTOIR.h + 0.08, -0.42] }, 1 - k01(T, e.prend + 0.05, e.prend + 0.4) * 0.8); pf = F("normal", "doux", "doux", [-0.3, 0]); pplus = (L) => { if (T < e.prend) pain(L, tr(null, donne, [0, 0.4, 0]), "croissant", 0.62); };
   }
   if (pl === "tendu" || pl === "moche" || pl === "pourtoi") {
@@ -253,7 +253,7 @@ export function acteurs(d: Donnees, T: number): ActF[] {
     default: {
       R.push(...aDeux(d, T, BANC_RUE, pl)); const p: V3 = [ARDOISE[0] - 0.12, 0, ARDOISE[2] + 1.02], ry = PI - 0.5, k = k01(T, e.ecrit - 0.3, e.ecrit), v = k01(T, e.ecritFin, e.ecritFin + 0.35), u = borne((T - e.ecrit) / (e.ecritFin - e.ecrit)); void p; void ry;
       if (pl === "question") { const b: V3 = [1.0, 0.15, -2.9]; R.push({ ...patronne(b, -0.25, deb(b, -0.25, EB, T, 1, { tete: [0, 0.14, 0] }), F("normal", "doux", "sourire")), figurant: true }); return R; }
-      const q: V3 = [3.1, 0, 2.75], r = -1.25, c = pt(tr(null, ARDOISE, [0, -0.28, 0]), [-0.36 + 0.78 * u, 0.62 + 0.05 * Math.sin(T * 15) * (1 - v), 0.34]); let po = deb(q, r, EB, T, 1, { torse: 0.14, tete: [mel(0.1, 0.75, v), mel(0.3, 0.05, v), 0] }); po = saisir(q, r, EB, po, { d: c }, k * (1 - 0.6 * v));
+      const q: V3 = [3.1, 0, 2.75], r = -1.25, c = pt(tr(null, ARDOISE, [0, -0.28, 0]), [-0.36 + 0.78 * u, 1.18 + 0.05 * Math.sin(T * 15) * (1 - v), 0.34]); let po = deb(q, r, EB, T, 1, { torse: 0.1, tete: [mel(0.1, 0.75, v), mel(0.2, 0.05, v), 0] }); po = saisir(q, r, EB, po, { d: c }, k * (1 - 0.6 * v));
       R.push(patronne(q, r, po, F(v > 0.5 ? "joie" : "normal", "doux", v > 0.4 ? "sourire" : "doux", [0.2, 0]), { etat: { touche: ["ardoise"], saisit: ["ardoise"] }, plus: (L, sq) => { const m = paume(sq as never, "d", [0, -0.06, 0.05]); B(L, [0, 0, 0.06], [0.06, 0.06, 0.24], "#FF9FB0", "mat", m); } })); return R;
     }
   }
@@ -284,7 +284,7 @@ function palier(d: Donnees, T: number, pl: string): ActF[] {
 // ------------------------------------------------------------------ Miniatures
 function mini(d: Donnees, T: number): ActF[] {
   const q = Math.round(T), p = P0, R: ActF[] = [];
-  if (q === 201) { let po = deb(p, 0, EA, 0.2, 0, { torse: -0.04, tete: [0, 0.03, 0.05] }); po = tient(p, 0, po, 1.06, 0.72, 0.42); R.push(anis(p, 0, po, F("grand", "haut", "o"), { chap: 0 }, { ouv: 2 })); ([[0, [-1.5, 0, 3.4], 0.98], [2, [1.5, 0, 3.3], 1.0]] as Array<[number, V3, number]>).forEach(([i, a, ec], n) => R.push(...dore(i, `m${n}`, a, vers(a, [0, 0, 8]), ec, { ...debout(0.3, n), bg: [-2.7, 0.4, -0.3], bd: [-2.7, 0.4, -0.3] }, F("joie", "haut", "rire"), 1, "#FFC44A", { ouv: 2 }))); }
+  if (q === 201) { let po = deb(p, 0, EA, 0.2, 0, { torse: -0.04, tete: [0, 0.03, 0.05] }); po = tient(p, 0, po, 1.24, 0.72, 0.42); R.push(anis(p, 0, po, F("grand", "haut", "o"), { chap: 0 }, { ouv: 2 })); ([[0, [-1.5, 0, 3.4], 0.98], [2, [1.5, 0, 3.3], 1.0]] as Array<[number, V3, number]>).forEach(([i, a, ec], n) => R.push(...dore(i, `m${n}`, a, vers(a, [0, 0, 8]), ec, { ...debout(0.3, n), bg: [-2.7, 0.4, -0.3], bd: [-2.7, 0.4, -0.3] }, F("joie", "haut", "rire"), 1, "#FFC44A", { ouv: 2 }))); }
   void d; void alea; void BAS; void lisse; void ballonFoot; return R;
 }
 /** Où est la tête de quelqu'un (monde). */

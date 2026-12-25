@@ -36,13 +36,13 @@ export function pain(L: ListeO, M: M4, quoi: Sorte, s: number, k = 0, coul = "#F
   }
 }
 /** LE petit pain : tout de travers, un coin noir. Il s'ouvre comme un livre : le dessus bascule vers l'arrière, la lumière monte. */
-export function petit(L: ListeO, M: M4, s: number, k = 0, coul = "#7CC4FF"): void {
-  const G = tr(M, [0, 0, 0], undefined, s), D = tr(G, [0, 0.28, -0.34], [-1.95 * k, 0, 0.05]);
+export function petit(L: ListeO, M: M4, s: number, k = 0, coul = "#7CC4FF", rabat = 1): void {
+  const G = tr(M, [0, 0, 0], undefined, s), D = tr(G, [0, 0.28, -0.34], [-1.95 * k * rabat, 0, 0.05]);
   S(L, [0, 0.2, 0], [1.0, 0.42, 0.78], "#B8702E", "mat", G); S(L, [-0.3, 0.17, 0.16], [0.44, 0.34, 0.42], "#A9642A", "mat", G); S(L, [0.24, 0.16, 0.2], [0.42, 0.3, 0.4], "#C07A36", "mat", G);
   // le dessus : quatre bosses, la fente, le coin brûlé
   S(L, [0, 0.12, 0.34], [0.94, 0.36, 0.74], "#C8853C", "mat", D); S(L, [-0.27, 0.22, 0.3], [0.42, 0.28, 0.42], "#D79A4C", "mat", D); S(L, [0.12, 0.27, 0.42], [0.36, 0.24, 0.34], "#CC8A40", "mat", D); S(L, [-0.05, 0.25, 0.16], [0.36, 0.22, 0.34], "#B87634", "mat", D);
   S(L, [0.35, 0.15, 0.46], [0.36, 0.3, 0.36], "#2A1C14", "mat", D); S(L, [0.24, 0.22, 0.56], [0.2, 0.14, 0.16], "#4A3020", "mat", D); for (let i = 0; i < 3; i++) B(L, [-0.2 + i * 0.12, 0.32 - 0.03 * i, 0.3 + 0.08 * i], [0.2, 0.02, 0.028], "#5A3416", "mat", D, [0, 0.5 + 0.5 * i, 0]);
-  if (k > 0.02) { S(L, [0, 0.31, 0.02], [0.84, 0.16, 0.64], MIE, "laine", G); S(L, [0, 0.36, 0.02], [0.66 * k, 0.12, 0.48 * k], coul, "lum", G, undefined, 1.7); S(L, [0, 0.02, 0.33], [0.8, 0.14, 0.62], MIE, "laine", D); }
+  if (k > 0.02) { S(L, [0, 0.31, 0.02], [0.84, 0.16, 0.64], MIE, s > 2 ? "mat" : "laine", G); S(L, [0, 0.36, 0.02], [0.66 * k, 0.12, 0.48 * k], coul, "lum", G, undefined, 1.7); S(L, [0, 0.02, 0.33], [0.8, 0.14, 0.62], MIE, "laine", D); }
 }
 /** Sac de papier, deux croissants qui dépassent. */
 export function sacPapier(L: ListeO, M: M4, s = 1): void {

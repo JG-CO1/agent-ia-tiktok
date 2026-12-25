@@ -1,0 +1,279 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "attendre",
+  "episode": "regle-attendre",
+  "id": "regle-attendre",
+  "titre": "DANS MA VILLE, IL EST INTERDIT D'ATTENDRE TOUT SEUL… RÈGLE N°34",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit d'attendre tout seul… Règle n°34",
+    "bio": [
+      "J'ai attendu mon meilleur ami jusqu'à la nuit. Le bronze est monté jusqu'à mon menton.",
+      "Et puis quelqu'un en pyjama m'a dit : pousse-toi."
+    ],
+    "question": "Et toi, qui a déjà attendu avec toi ?",
+    "rappel": "Règle n°35 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle34",
+      "#InThisTown",
+      "#PetiteSoeur",
+      "#Amitie",
+      "#Statue"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai attendu trop longtemps. Mes doigts sont en bronze.",
+      "gardee": true
+    },
+    {
+      "texte": "Un pigeon dort sur ma tête. Il me prend pour une statue."
+    },
+    {
+      "texte": "Il devait venir à quatre heures. Je suis devenu une statue."
+    },
+    {
+      "texte": "Les statues, chez nous, c'est des gens qui attendent."
+    },
+    {
+      "texte": "Mes pieds sont en bronze. Il est toujours pas là."
+    }
+  ],
+  "twist": "Malo (12 ans, narrateur) : dans sa ville, il est interdit d'attendre tout seul, sinon on devient une statue. Sur la place, il y en a douze : la dame au bouquet, le monsieur sous l'horloge, le gardien de but. Malo attend Théo, son meilleur ami, depuis quatre heures : il avait promis. Cinq heures, un pigeon se pose sur sa tête ; à la nuit, le bronze lui arrive au menton. Il aurait pu partir, mais partir, c'était dire que Théo ne viendrait pas. Alors une petite voix : « Pousse-toi. » Sa petite sœur, en pyjama. « On attend quoi ? — Théo. — Il vient ? — Non. — D'accord. » Elle s'assoit quand même, et le bronze craque. Et elle regarde le monsieur sous l'horloge, là depuis quarante ans : « Pousse-toi, monsieur. » Maintenant, le soir, toute la ville descend attendre avec eux. Il n'en reste plus que trois. Aucun mort, pas de mère ; leur père les regarde depuis la fenêtre d'en face.",
+  "cloture": "Et toi, qui a déjà attendu avec toi ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "bronze",
+    "attendre",
+    "statue",
+    "promis",
+    "Pousse-toi",
+    "sœur",
+    "horloge"
+  ],
+  "mots_rouges": [
+    "Interdit",
+    "seul",
+    "menton",
+    "Non",
+    "trois"
+  ],
+  "voix_persos": {
+    "malo": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.58
+    },
+    "lucie": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.02,
+      "stabilite": 0.36,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°34": "numéro-trente-quatre",
+    "n°35": "numéro-trente-cinq"
+  },
+  "scenes": [
+    {
+      "titre": "En bronze",
+      "texte": "J'ai attendu trop longtemps. Mes doigts sont en bronze.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "J'ai attendu trop longtemps. Mes doigts sont en bronze.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°34",
+      "texte": "C'est la règle n°34, dans ma ville. Interdit d'attendre tout seul. Sinon, tu deviens une statue. Pour de vrai.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "C'est la règle n°34, dans ma ville. Interdit d'attendre tout seul. Sinon, tu deviens une statue. Pour de vrai.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Il y en a douze",
+      "texte": "Sur la place, il y en a douze. La dame au bouquet. Le gardien de but. Et le monsieur sous l'horloge.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Sur la place, il y en a douze. La dame au bouquet. Le gardien de but. Et le monsieur sous l'horloge.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Théo",
+      "texte": "Moi, j'attendais Théo. Mon meilleur ami. Quatre heures, devant la fontaine. Il avait promis.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Moi, j'attendais Théo. Mon meilleur ami. Quatre heures, devant la fontaine. Il avait promis.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le pigeon",
+      "texte": "Cinq heures. Un pigeon s'est posé sur ma tête.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Cinq heures. Un pigeon s'est posé sur ma tête.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Mes pieds",
+      "texte": "Six heures. Je sentais plus mes pieds.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Six heures. Je sentais plus mes pieds.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Partir",
+      "texte": "J'aurais pu partir. Mais partir, c'était dire qu'il viendrait pas.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "J'aurais pu partir. Mais partir, c'était dire qu'il viendrait pas.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Au menton",
+      "texte": "La nuit est tombée. Le bronze est monté. Jusqu'au menton.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "La nuit est tombée. Le bronze est monté. Jusqu'au menton.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pousse-toi",
+      "texte": "Pousse-toi. Ma petite sœur. Cinq ans. En pyjama.",
+      "repliques": [
+        {
+          "qui": "lucie",
+          "texte": "Pousse-toi.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "malo",
+          "texte": "Ma petite sœur. Cinq ans. En pyjama.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "On attend quoi",
+      "texte": "On attend quoi ? Théo. Il vient ? … Non. D'accord.",
+      "repliques": [
+        {
+          "qui": "lucie",
+          "texte": "On attend quoi ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "malo",
+          "texte": "Théo.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "lucie",
+          "texte": "Il vient ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "malo",
+          "texte": "… Non.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "lucie",
+          "texte": "D'accord.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Quand même",
+      "texte": "Et elle s'est assise. Quand même. Et mon doigt a bougé.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Et elle s'est assise. Quand même.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "malo",
+          "texte": "Et mon doigt a bougé.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le monsieur sous l'horloge",
+      "texte": "Alors, elle a regardé le monsieur sous l'horloge. Quarante ans qu'il attend. Tout seul. Pousse-toi, monsieur.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Alors, elle a regardé le monsieur sous l'horloge. Quarante ans qu'il attend. Tout seul.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "lucie",
+          "texte": "Pousse-toi, monsieur.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "Maintenant, le soir, toute la ville descend. On s'assoit. On attend avec eux. Il en reste plus que trois.",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Maintenant, le soir, toute la ville descend. On s'assoit. On attend avec eux. Il en reste plus que trois.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°35. Et toi, qui a déjà attendu avec toi ?",
+      "repliques": [
+        {
+          "qui": "malo",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°35. Et toi, qui a déjà attendu avec toi ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

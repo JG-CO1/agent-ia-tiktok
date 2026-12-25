@@ -1,0 +1,571 @@
+{
+ "titre": "Ma mamie a le WIFI… le mot de passe fait trois pages 😂",
+ "duree_s": 68.67,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 150,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Trois pages",
+   "debut_s": 0,
+   "fin_s": 3.26,
+   "texte": "Ma mamie a le wifi. Le code fait trois pages.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Ma mamie a le wifi. Le code fait trois pages.",
+     "debut_s": 0.11,
+     "fin_s": 3.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.5,
+     "image": "le parchemin dévale l'escalier, un chat surfe dessus ; Tiago saute par-dessus"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.5,
+     "duree_s": 1.7,
+     "image": "trois pages, de l'escalier jusqu'à nous"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Tu notes",
+   "debut_s": 3.26,
+   "fin_s": 8.09,
+   "texte": "Moi, je voulais juste envoyer une photo. Tu notes ? Majuscule !",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Moi, je voulais juste envoyer une photo.",
+     "debut_s": 3.26,
+     "fin_s": 5.71
+    },
+    {
+     "qui": "mamie",
+     "texte": "Tu notes ? Majuscule !",
+     "debut_s": 5.68,
+     "fin_s": 7.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.2,
+     "duree_s": 2.42,
+     "image": "« Moi, je voulais juste envoyer une photo. »"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.62,
+     "duree_s": 0.99,
+     "image": "« Tu notes ? »"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 6.61,
+     "duree_s": 1.42,
+     "image": "« Majuscule ! » : le stylo, le cahier, le classeur"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Ça le raconte",
+   "debut_s": 8.09,
+   "fin_s": 12.05,
+   "texte": "Dans ma ville, une mamie, ça donne pas un code. Ça le raconte.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Dans ma ville, une mamie, ça donne pas un code. Ça le raconte.",
+     "debut_s": 8.09,
+     "fin_s": 11.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 8.03,
+     "duree_s": 1.56,
+     "image": "dans ma ville, à chaque fenêtre, une mamie"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 9.59,
+     "duree_s": 1.22,
+     "image": "« ça donne pas un code »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 10.81,
+     "duree_s": 1.18,
+     "image": "« Ça le raconte. » : les parchemins tombent des fenêtres"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le chien",
+   "debut_s": 12.05,
+   "fin_s": 17.23,
+   "texte": "Ensuite, le prénom de mon chien. Lequel ? Assieds-toi.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Ensuite, le prénom de mon chien.",
+     "debut_s": 12.05,
+     "fin_s": 14.58
+    },
+    {
+     "qui": "tiago",
+     "texte": "Lequel ?",
+     "debut_s": 14.5,
+     "fin_s": 15.58
+    },
+    {
+     "qui": "mamie",
+     "texte": "Assieds-toi.",
+     "debut_s": 15.74,
+     "fin_s": 17.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 11.99,
+     "duree_s": 2.45,
+     "image": "« Ensuite, le prénom de mon chien. »"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 14.44,
+     "duree_s": 1.24,
+     "image": "« Lequel ? » : tous les chiens se tournent vers lui"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 15.68,
+     "duree_s": 1.5,
+     "image": "« Assieds-toi. » : le fauteuil arrive tout seul"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Dix-sept",
+   "debut_s": 17.23,
+   "fin_s": 22.92,
+   "texte": "Dix-sept chiens. Dix-sept histoires. Y'en a un, il s'appelait Médor Deux. C'était le premier.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Dix-sept chiens. Dix-sept histoires. Y'en a un, il s'appelait Médor Deux. C'était le premier.",
+     "debut_s": 17.23,
+     "fin_s": 22.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 17.17,
+     "duree_s": 1.18,
+     "image": "dix-sept chiens : le fauteuil file devant les cadres"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 18.35,
+     "duree_s": 1.18,
+     "image": "dix-sept histoires : la pile de classeurs monte"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 19.53,
+     "duree_s": 2.13,
+     "image": "Médor Deux"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 21.67,
+     "duree_s": 1.19,
+     "image": "« C'était le premier. »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le tracteur",
+   "debut_s": 22.92,
+   "fin_s": 28.36,
+   "texte": "Maintenant, le numéro du tracteur. Quel tracteur ?! Prends des bottes.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Maintenant, le numéro du tracteur.",
+     "debut_s": 22.92,
+     "fin_s": 25.52
+    },
+    {
+     "qui": "tiago",
+     "texte": "Quel tracteur ?!",
+     "debut_s": 25.44,
+     "fin_s": 26.75
+    },
+    {
+     "qui": "mamie",
+     "texte": "Prends des bottes.",
+     "debut_s": 26.89,
+     "fin_s": 28.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 22.86,
+     "duree_s": 2.52,
+     "image": "« Maintenant, le numéro du tracteur. »"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 25.38,
+     "duree_s": 1.45,
+     "image": "« Quel tracteur ?! » : le lierre tombe"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 26.83,
+     "duree_s": 1.47,
+     "image": "« Prends des bottes. »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Les cousins",
+   "debut_s": 28.36,
+   "fin_s": 32.76,
+   "texte": "Dans le salon, y'a mes cousins. Quatorze. Ils tapent depuis Pâques.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Dans le salon, y'a mes cousins. Quatorze. Ils tapent depuis Pâques.",
+     "debut_s": 28.36,
+     "fin_s": 32.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 28.3,
+     "duree_s": 1.9,
+     "image": "dans le salon, y'a mes cousins"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 30.2,
+     "duree_s": 1.14,
+     "image": "quatorze"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 31.34,
+     "duree_s": 1.35,
+     "image": "le sapin ET les œufs de Pâques"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le tiret",
+   "debut_s": 32.76,
+   "fin_s": 37.88,
+   "texte": "Le tiret du bas, il est où ?! Personne sait. Personne a jamais su.",
+   "repliques": [
+    {
+     "qui": "cousin",
+     "texte": "Le tiret du bas, il est où ?!",
+     "debut_s": 32.76,
+     "fin_s": 34.83
+    },
+    {
+     "qui": "tiago",
+     "texte": "Personne sait. Personne a jamais su.",
+     "debut_s": 34.89,
+     "fin_s": 37.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 32.7,
+     "duree_s": 1.14,
+     "image": "« Le tiret du bas… »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 33.84,
+     "duree_s": 0.99,
+     "image": "« … il est OÙ ?! » : le clavier est une ville"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 34.83,
+     "duree_s": 1.26,
+     "image": "« Personne sait. »"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 36.09,
+     "duree_s": 1.73,
+     "image": "tout au fond, un petit tiret nous regarde… et se cache"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Plus court",
+   "debut_s": 37.88,
+   "fin_s": 44.15,
+   "texte": "MAMIE ! T'as pas un code plus court ?! Si. Mais tu resterais moins longtemps.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "MAMIE ! T'as pas un code plus court ?!",
+     "debut_s": 37.88,
+     "fin_s": 40.1
+    },
+    {
+     "qui": "mamie",
+     "texte": "Si. Mais tu resterais moins longtemps.",
+     "debut_s": 40.53,
+     "fin_s": 43.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 37.82,
+     "duree_s": 2.65,
+     "image": "« MAMIE ! T'as pas un code plus court ?! »"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 40.47,
+     "duree_s": 1.22,
+     "image": "« Si. »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 41.69,
+     "duree_s": 2.4,
+     "image": "les aiguilles s'arrêtent"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le téléphone posé",
+   "debut_s": 44.15,
+   "fin_s": 49.02,
+   "texte": "Ah. J'ai posé le téléphone. Et après Médor Deux, y'a eu qui ?",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Ah.",
+     "debut_s": 44.15,
+     "fin_s": 45.08
+    },
+    {
+     "qui": "tiago",
+     "texte": "J'ai posé le téléphone. Et après Médor Deux, y'a eu qui ?",
+     "debut_s": 45.59,
+     "fin_s": 48.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 44.09,
+     "duree_s": 1.45,
+     "image": "« Ah. » : la chaise vide"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 45.53,
+     "duree_s": 1.3,
+     "image": "il pose le téléphone, face contre table"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 46.83,
+     "duree_s": 1.1,
+     "image": "quatorze téléphones, comme des dominos"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 47.93,
+     "duree_s": 1.03,
+     "image": "« … et après Médor Deux, y'a eu qui ? »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Minuit",
+   "debut_s": 49.02,
+   "fin_s": 53.8,
+   "texte": "Ah ! Médor Un ! On a ri jusqu'à minuit.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Ah ! Médor Un !",
+     "debut_s": 49.02,
+     "fin_s": 51.25
+    },
+    {
+     "qui": "tiago",
+     "texte": "On a ri jusqu'à minuit.",
+     "debut_s": 51.48,
+     "fin_s": 53.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 48.96,
+     "duree_s": 2.46,
+     "image": "« Ah ! Médor Un ! »"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 51.42,
+     "duree_s": 2.32,
+     "image": "on a ri jusqu'à minuit"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Connecté",
+   "debut_s": 53.8,
+   "fin_s": 60.01,
+   "texte": "Et là, dernière lettre. Connecté ! OUI ! Batterie : un pour cent.",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Et là, dernière lettre. Connecté ! OUI !",
+     "debut_s": 53.8,
+     "fin_s": 57.17
+    },
+    {
+     "qui": "tiago",
+     "texte": "Batterie : un pour cent.",
+     "debut_s": 57.33,
+     "fin_s": 59.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 53.74,
+     "duree_s": 1.52,
+     "image": "la dernière lettre"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 55.27,
+     "duree_s": 2,
+     "image": "« Connecté ! OUI ! »"
+    },
+    {
+     "id": "s12p3",
+     "debut_s": 57.27,
+     "duree_s": 0.96,
+     "image": "batterie : un pour cent"
+    },
+    {
+     "id": "s12p4",
+     "debut_s": 58.23,
+     "duree_s": 1.72,
+     "image": "il s'éteint, avec un petit soupir"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Le chargeur",
+   "debut_s": 60.01,
+   "fin_s": 65.16,
+   "texte": "C'est pas grave. J'ai un chargeur. Mais il a un code.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "C'est pas grave. J'ai un chargeur.",
+     "debut_s": 60.01,
+     "fin_s": 62.47
+    },
+    {
+     "qui": "mamie",
+     "texte": "Mais il a un code.",
+     "debut_s": 62.72,
+     "fin_s": 64.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 59.95,
+     "duree_s": 2.7,
+     "image": "« J'ai un chargeur. »"
+    },
+    {
+     "id": "s13p2",
+     "debut_s": 62.66,
+     "duree_s": 1.14,
+     "image": "« Mais il a un code. »"
+    },
+    {
+     "id": "s13p3",
+     "debut_s": 63.8,
+     "duree_s": 1.3,
+     "image": "il nous regarde… et il s'assoit"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "La question",
+   "debut_s": 65.16,
+   "fin_s": 67.64,
+   "texte": "Et toi, chez ta mamie, ça capte ?",
+   "repliques": [
+    {
+     "qui": "tiago",
+     "texte": "Et toi, chez ta mamie, ça capte ?",
+     "debut_s": 65.16,
+     "fin_s": 67.38
+    }
+   ],
+   "plans": [
+    {
+     "id": "s14p1",
+     "debut_s": 65.1,
+     "duree_s": 3.54,
+     "image": "et toi, chez ta mamie, ça capte ? le parchemin remonte tout seul"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, chez ta mamie, ça capte ?"
+}

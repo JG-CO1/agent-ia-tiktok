@@ -1,0 +1,530 @@
+{
+ "titre": "Dans ma ville, il est interdit d'attendre tout seul… Règle n°34",
+ "duree_s": 76.65,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 178,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "En bronze",
+   "debut_s": 0,
+   "fin_s": 3.66,
+   "texte": "J'ai attendu trop longtemps. Mes doigts sont en bronze.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "J'ai attendu trop longtemps. Mes doigts sont en bronze.",
+     "debut_s": 0.11,
+     "fin_s": 3.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "signe",
+     "debut_s": 0,
+     "duree_s": 0.96,
+     "image": "il fait signe : ses doigts claquent en bronze, un par un"
+    },
+    {
+     "id": "cloche",
+     "debut_s": 0.96,
+     "duree_s": 0.84,
+     "image": "il tape sa main contre le banc : ça sonne ; les pigeons s'envolent"
+    },
+    {
+     "id": "doigts",
+     "debut_s": 1.8,
+     "duree_s": 1.8,
+     "image": "sa main de bronze, à côté de son visage"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°34",
+   "debut_s": 3.66,
+   "fin_s": 10.72,
+   "texte": "C'est la règle n°34, dans ma ville. Interdit d'attendre tout seul. Sinon, tu deviens une statue. Pour de vrai.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "C'est la règle n°34, dans ma ville. Interdit d'attendre tout seul. Sinon, tu deviens une statue. Pour de vrai.",
+     "debut_s": 3.66,
+     "fin_s": 10.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 3.6,
+     "duree_s": 2.44,
+     "image": "la règle n°34"
+    },
+    {
+     "id": "interdit",
+     "debut_s": 6.04,
+     "duree_s": 1.68,
+     "image": "il toque sur le panneau : clong"
+    },
+    {
+     "id": "statue",
+     "debut_s": 7.71,
+     "duree_s": 1.75,
+     "image": "un homme attend tout seul : le bronze monte"
+    },
+    {
+     "id": "vrai",
+     "debut_s": 9.47,
+     "duree_s": 1.19,
+     "image": "pour de vrai : un pigeon s'installe, seuls ses yeux bougent"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Il y en a douze",
+   "debut_s": 10.72,
+   "fin_s": 17.29,
+   "texte": "Sur la place, il y en a douze. La dame au bouquet. Le gardien de but. Et le monsieur sous l'horloge.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Sur la place, il y en a douze. La dame au bouquet. Le gardien de but. Et le monsieur sous l'horloge.",
+     "debut_s": 10.72,
+     "fin_s": 17.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "place",
+     "debut_s": 10.66,
+     "duree_s": 2.21,
+     "image": "la place : la fontaine, l'horloge, douze statues"
+    },
+    {
+     "id": "dame",
+     "debut_s": 12.87,
+     "duree_s": 1.22,
+     "image": "la dame au bouquet : les fleurs sont fraîches"
+    },
+    {
+     "id": "gardien",
+     "debut_s": 14.09,
+     "duree_s": 1.14,
+     "image": "le gardien de but, bras ouverts, gants usés"
+    },
+    {
+     "id": "monsieur",
+     "debut_s": 15.23,
+     "duree_s": 2,
+     "image": "le monsieur sous l'horloge, une place vide à côté de lui"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Théo",
+   "debut_s": 17.29,
+   "fin_s": 23.35,
+   "texte": "Moi, j'attendais Théo. Mon meilleur ami. Quatre heures, devant la fontaine. Il avait promis.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Moi, j'attendais Théo. Mon meilleur ami. Quatre heures, devant la fontaine. Il avait promis.",
+     "debut_s": 17.29,
+     "fin_s": 23.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "moi",
+     "debut_s": 17.23,
+     "duree_s": 1.68,
+     "image": "le ballon saute d'une main à l'autre : il attend Théo"
+    },
+    {
+     "id": "ami",
+     "debut_s": 18.91,
+     "duree_s": 1.14,
+     "image": "MALO + THÉO, écrit sur le ballon"
+    },
+    {
+     "id": "quatre",
+     "debut_s": 20.05,
+     "duree_s": 1.75,
+     "image": "quatre heures à l'horloge ; devant la fontaine ; il regarde le coin de la rue"
+    },
+    {
+     "id": "promis",
+     "debut_s": 21.8,
+     "duree_s": 1.49,
+     "image": "l'angle de la rue : personne"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le pigeon",
+   "debut_s": 23.35,
+   "fin_s": 26.49,
+   "texte": "Cinq heures. Un pigeon s'est posé sur ma tête.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Cinq heures. Un pigeon s'est posé sur ma tête.",
+     "debut_s": 23.35,
+     "fin_s": 26.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "cinq",
+     "debut_s": 23.29,
+     "duree_s": 1.03,
+     "image": "le même angle, au coucher du soleil : personne"
+    },
+    {
+     "id": "pigeon",
+     "debut_s": 24.31,
+     "duree_s": 2.11,
+     "image": "un pigeon se pose sur sa tête, tourne deux fois, s'installe"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Mes pieds",
+   "debut_s": 26.49,
+   "fin_s": 29.5,
+   "texte": "Six heures. Je sentais plus mes pieds.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Six heures. Je sentais plus mes pieds.",
+     "debut_s": 26.49,
+     "fin_s": 29.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "six",
+     "debut_s": 26.43,
+     "duree_s": 1.07,
+     "image": "six heures : il attend toujours, sous l'horloge"
+    },
+    {
+     "id": "pieds",
+     "debut_s": 27.5,
+     "duree_s": 1.94,
+     "image": "ses chaussures claquent en bronze"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Partir",
+   "debut_s": 29.5,
+   "fin_s": 33.8,
+   "texte": "J'aurais pu partir. Mais partir, c'était dire qu'il viendrait pas.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "J'aurais pu partir. Mais partir, c'était dire qu'il viendrait pas.",
+     "debut_s": 29.5,
+     "fin_s": 33.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "partir",
+     "debut_s": 29.44,
+     "duree_s": 1.37,
+     "image": "il soulève une chaussure de bronze"
+    },
+    {
+     "id": "mais",
+     "debut_s": 30.81,
+     "duree_s": 2.93,
+     "image": "il regarde le coin de la rue… et la repose"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Au menton",
+   "debut_s": 33.8,
+   "fin_s": 38.64,
+   "texte": "La nuit est tombée. Le bronze est monté. Jusqu'au menton.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "La nuit est tombée. Le bronze est monté. Jusqu'au menton.",
+     "debut_s": 33.8,
+     "fin_s": 38.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "nuit",
+     "debut_s": 33.74,
+     "duree_s": 1.37,
+     "image": "le même angle, la nuit : personne"
+    },
+    {
+     "id": "menton",
+     "debut_s": 35.11,
+     "duree_s": 3.47,
+     "image": "le bronze monte jusqu'au menton ; la fontaine s'éteint ; il est la treizième statue"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Pousse-toi",
+   "debut_s": 38.64,
+   "fin_s": 43.4,
+   "texte": "Pousse-toi. Ma petite sœur. Cinq ans. En pyjama.",
+   "repliques": [
+    {
+     "qui": "lucie",
+     "texte": "Pousse-toi.",
+     "debut_s": 38.64,
+     "fin_s": 39.8
+    },
+    {
+     "qui": "malo",
+     "texte": "Ma petite sœur. Cinq ans. En pyjama.",
+     "debut_s": 40.03,
+     "fin_s": 43.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "bottes",
+     "debut_s": 38.58,
+     "duree_s": 1.39,
+     "image": "deux bottes jaunes ; elle saute sur le banc et le pousse : clong"
+    },
+    {
+     "id": "petite",
+     "debut_s": 39.97,
+     "duree_s": 1.37,
+     "image": "Lucie, sa lampe de poche, un gâteau dans une serviette"
+    },
+    {
+     "id": "pyjama",
+     "debut_s": 41.34,
+     "duree_s": 2,
+     "image": "cinq ans, en pyjama : les bottes, les étoiles, le sourire"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "On attend quoi",
+   "debut_s": 43.4,
+   "fin_s": 49.39,
+   "texte": "On attend quoi ? Théo. Il vient ? … Non. D'accord.",
+   "repliques": [
+    {
+     "qui": "lucie",
+     "texte": "On attend quoi ?",
+     "debut_s": 43.4,
+     "fin_s": 44.64
+    },
+    {
+     "qui": "malo",
+     "texte": "Théo.",
+     "debut_s": 44.7,
+     "fin_s": 45.55
+    },
+    {
+     "qui": "lucie",
+     "texte": "Il vient ?",
+     "debut_s": 45.57,
+     "fin_s": 46.57
+    },
+    {
+     "qui": "malo",
+     "texte": "… Non.",
+     "debut_s": 46.92,
+     "fin_s": 47.92
+    },
+    {
+     "qui": "lucie",
+     "texte": "D'accord.",
+     "debut_s": 48.06,
+     "fin_s": 49.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "onattend",
+     "debut_s": 43.34,
+     "duree_s": 5.99,
+     "image": "« On attend quoi ? — Théo. — Il vient ? — Non. — D'accord. »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Quand même",
+   "debut_s": 49.39,
+   "fin_s": 54.57,
+   "texte": "Et elle s'est assise. Quand même. Et mon doigt a bougé.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Et elle s'est assise. Quand même.",
+     "debut_s": 49.39,
+     "fin_s": 51.85
+    },
+    {
+     "qui": "malo",
+     "texte": "Et mon doigt a bougé.",
+     "debut_s": 52.38,
+     "fin_s": 54.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "assise",
+     "debut_s": 49.33,
+     "duree_s": 1.45,
+     "image": "elle se serre contre lui et casse le gâteau en deux"
+    },
+    {
+     "id": "quandmeme",
+     "debut_s": 50.78,
+     "duree_s": 1.54,
+     "image": "elle lui met la moitié dans la main"
+    },
+    {
+     "id": "doigt",
+     "debut_s": 52.32,
+     "duree_s": 2.19,
+     "image": "le petit doigt bouge ; le bronze s'écaille en feuilles d'or"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Le monsieur sous l'horloge",
+   "debut_s": 54.57,
+   "fin_s": 62.38,
+   "texte": "Alors, elle a regardé le monsieur sous l'horloge. Quarante ans qu'il attend. Tout seul. Pousse-toi, monsieur.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Alors, elle a regardé le monsieur sous l'horloge. Quarante ans qu'il attend. Tout seul.",
+     "debut_s": 54.57,
+     "fin_s": 59.7
+    },
+    {
+     "qui": "lucie",
+     "texte": "Pousse-toi, monsieur.",
+     "debut_s": 60.04,
+     "fin_s": 61.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "regarde",
+     "debut_s": 54.51,
+     "duree_s": 2.74,
+     "image": "elle regarde le monsieur sous l'horloge"
+    },
+    {
+     "id": "quarante",
+     "debut_s": 57.26,
+     "duree_s": 2.72,
+     "image": "quarante ans qu'il attend, la place vide usée par la pluie"
+    },
+    {
+     "id": "effet",
+     "debut_s": 59.98,
+     "duree_s": 3.84,
+     "image": "L'EFFET : elle s'assoit ; tic ; l'œil de bronze se tourne ; l'horloge repart, les statues s'allument, la fontaine jaillit"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Toute la ville",
+   "debut_s": 62.38,
+   "fin_s": 69.11,
+   "texte": "Maintenant, le soir, toute la ville descend. On s'assoit. On attend avec eux. Il en reste plus que trois.",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Maintenant, le soir, toute la ville descend. On s'assoit. On attend avec eux. Il en reste plus que trois.",
+     "debut_s": 62.38,
+     "fin_s": 68.57
+    }
+   ],
+   "plans": [
+    {
+     "id": "soir",
+     "debut_s": 63.82,
+     "duree_s": 1.21,
+     "image": "le soir, toute la ville descend"
+    },
+    {
+     "id": "assoit",
+     "debut_s": 65.03,
+     "duree_s": 1.98,
+     "image": "une voisine lit le journal au gardien de but ; on partage un thermos"
+    },
+    {
+     "id": "trois",
+     "debut_s": 67.01,
+     "duree_s": 2.04,
+     "image": "des socles vides, fleuris ; il en reste trois, bien entourées"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Et toi",
+   "debut_s": 69.11,
+   "fin_s": 75.63,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°35. Et toi, qui a déjà attendu avec toi ?",
+   "repliques": [
+    {
+     "qui": "malo",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°35. Et toi, qui a déjà attendu avec toi ?",
+     "debut_s": 69.11,
+     "fin_s": 75.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 69.05,
+     "duree_s": 1.83,
+     "image": "la petite plaque de bronze vissée sur le banc s'allume"
+    },
+    {
+     "id": "demain",
+     "debut_s": 70.88,
+     "duree_s": 2.17,
+     "image": "le panneau pivote : règle n°35"
+    },
+    {
+     "id": "question",
+     "debut_s": 73.05,
+     "duree_s": 3.58,
+     "image": "le monsieur, Lucie, Malo, sur le même banc : et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui a déjà attendu avec toi ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°35."
+}

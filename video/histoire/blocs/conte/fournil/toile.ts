@@ -18,8 +18,8 @@ export const texOuvert = (): THREE.CanvasTexture => texture("fou|ouv", 1280, 190
 export const texArdoise = (k = 0): THREE.CanvasTexture => texture(`fou|ard${k}`, 640, 860, (c) => {
   c.fillStyle = "#26352F"; c.fillRect(0, 0, 640, 860); user(c, 640, 860, 9, 0.5);
   ecrire(c, "CE SOIR", 320, 92, 520, 104, "#FFE08A", undefined, MAIN); trait(c, [[90, 158], [550, 150]], 6, "#FFE08A");
-  const plein = k > 0; ["1 vélo", "2 finales", "3 mercredis"].forEach((s, i) => ecrire(c, s, 320, (plein ? 232 : 266) + i * (plein ? 116 : 186), 540, plein ? 96 : 118, "#F4F1E6", undefined, MAIN));
-  if (plein) { trait(c, [[70, 562], [570, 556]], 4, "rgba(255,255,255,0.35)"); c.save(); c.beginPath(); c.rect(0, 570, 60 + 520 * Math.min(1, k / 9), 280); c.clip(); ecrire(c, "2 copains", 320, 690, 548, 150, "#FF9FB0", undefined, MAIN); c.restore(); }
+  const plein = k > 0; ["1 vélo", "2 finales", "3 mercredis"].forEach((s, i) => ecrire(c, s, 320, (plein ? 520 : 266) + i * (plein ? 118 : 186), 540, plein ? 92 : 118, "#F4F1E6", undefined, MAIN));
+  if (plein) { trait(c, [[70, 424], [570, 418]], 4, "rgba(255,255,255,0.35)"); c.save(); c.beginPath(); c.rect(0, 170, 60 + 520 * Math.min(1, k / 9), 240); c.clip(); ecrire(c, "2 copains", 320, 292, 556, 158, "#FF9FB0", undefined, MAIN); c.restore(); }
 });
 export const texEcole = (): THREE.CanvasTexture => texture("fou|ecole", 768, 190, (c) => { c.fillStyle = "#F6EFD9"; c.fillRect(0, 0, 768, 190); c.strokeStyle = "#2F5E8A"; c.lineWidth = 14; c.strokeRect(12, 12, 744, 166); ecrire(c, "ÉCOLE", 384, 102, 640, 140, "#2F5E8A"); });
 export const texNom = (s: string): THREE.CanvasTexture => texture(`fou|nom|${s}`, 384, 150, (c) => { c.fillStyle = "#FFFDF4"; c.fillRect(0, 0, 384, 150); c.strokeStyle = "#D8453A"; c.lineWidth = 12; c.strokeRect(8, 8, 368, 134); ecrire(c, s, 192, 80, 320, 104, "#2A3350", undefined, MAIN); });
@@ -49,7 +49,7 @@ export const texLune = (n: number): THREE.CanvasTexture => texture(`fou|lune${n}
 /** Une vitre : où est le rond (fractions de la feuille, depuis le coin haut gauche ; rayon en part de la largeur), densité du voile et sa teinte. */
 export type Buee = { u: number; v: number; r: number; voile: number; bord: number; teinte: string };
 /** `sept` = la fenêtre sortie du petit pain ; `cour` = la vitre de Romane quand on y colle le nez ; `soirs` = la même, vue de la chambre (le voile est fin : on doit voir la lune, la pluie, le banc). Les ronds sont centrés sur le garçon, vu de la caméra de chaque plan. */
-export const BUEE = { sept: { u: 0.525, v: 0.72, r: 0.265, voile: 0.56, bord: 0.46, teinte: "184,210,240" }, cour: { u: 0.475, v: 0.685, r: 0.24, voile: 0.6, bord: 0.4, teinte: "168,198,234" }, soirs: { u: 0.715, v: 0.81, r: 0.25, voile: 0.26, bord: 0.4, teinte: "142,176,226" } } as const satisfies Record<string, Buee>;
+export const BUEE = { sept: { u: 0.525, v: 0.72, r: 0.265, voile: 0.56, bord: 0.46, teinte: "184,210,240" }, cour: { u: 0.475, v: 0.685, r: 0.24, voile: 0.6, bord: 0.4, teinte: "168,198,234" }, soirs: { u: 0.715, v: 0.81, r: 0.25, voile: 0.2, bord: 0.16, teinte: "128,162,222" } } as const satisfies Record<string, Buee>;
 /** Buée sur la vitre. `rond` 0..16 = part du rond déjà dessinée (16 = le rond est essuyé, on voit à travers) ; `traits` = bâtons du compte des soirs, tracés du bout du doigt. */
 export const texBuee = (rond: number, traits = 0, ou: keyof typeof BUEE = "sept"): THREE.CanvasTexture => texture(`fou|buee|${rond}|${traits}|${ou}`, 640, 840, (c) => {
   const V: Buee = BUEE[ou];

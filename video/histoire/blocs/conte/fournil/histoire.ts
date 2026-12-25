@@ -102,7 +102,7 @@ export function trajets(d: Donnees): Trajets {
   memoT.set(d, (q = {
     /** le premier soir, il passe devant */ rue: trajet([[-2.0, 5.9], [0.55, 5.7]], e.c("rue") - 0.25, 1.7, { arrivee: e.fc("rue") - 0.25, ryFin: 2.75 }),
     /** l'inconnu arrive, serre, repart */ entre: trajet([[-2.6, 5.9], [-0.92, 5.24]], e.entre, 3.4, { arrivee: e.serre - 0.12, ryFin: PI / 2 }), sort: trajet([[-1.22, 5.36], [-1.75, 5.5], [-3.6, 4.6]], e.repart, 2.9, { ry0: 0.3 }),
-    /** tous les soirs, il court au comptoir */ vient: trajet([[-2.0, 5.2], [CLIENT[0] - 0.06, CLIENT[2] + 0.12]], e.c("soirs") - 0.2, 3.8, { arrivee: e.prend - 0.1, ryFin: 0.95 }),
+    /** tous les soirs, il court au comptoir */ vient: trajet([[-3.4, 0.7], [CLIENT[0] - 0.06, CLIENT[2] + 0.12]], e.c("soirs") - 0.05, 2.7, { arrivee: e.prend - 0.1, ryFin: 0.95 }),
     /** les deux croissants */ court: trajet([[-6.2, 5.4], [6.4, 5.2]], e.court, 5.0, { arrivee: e.fc("court") + 0.35 }),
   }));
   return q as Trajets;

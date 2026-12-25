@@ -23,7 +23,7 @@ const FROID: O = { chaud: 0.0, sat: 1.16, bloom: 0.2 };
 /** LE cadre du comptoir : lui à gauche, elle à droite, les pains entre eux. */
 const CPT = (k: number, dx = 0, o: O = {}): EtatA => v(m3([-0.35 + dx, 2.5, 13.0], [0.1 + dx, 2.4, 12.2], k), [0.02, 1.78, 0.2], 44, 0.5, 0.57, o);
 /** LE cadre de la vitre : Romane à droite, la cour et le banc en bas, la lune en haut. */
-const VIT = (k: number, o: O = {}): EtatA => { const p: V3 = m3([1.15, 3.72, 6.7], [1.0, 3.66, 6.3], k); return vue({ pos: p, look: [p[0] - 0.05, p[1] - 2.95, p[2] - 10], fov: 50 }, [1.7, 1.9, 0.9], { flou: 0.0, ...o }); };
+const VIT = (k: number, o: O = {}): EtatA => { const p: V3 = m3([1.15, 3.72, 6.7], [1.0, 3.66, 6.3], k); return vue({ pos: p, look: [p[0] + 0.2, p[1] - 2.95, p[2] - 10], fov: 50 }, [1.7, 1.9, 0.9], { flou: 0.0, ...o }); };
 
 export const PLANS_FOURNIL: PlanGen[] = [
   // 0. ÇA SORT DU PAIN
@@ -76,6 +76,6 @@ export const PLANS_FOURNIL: PlanGen[] = [
   P("gout", "sur le banc, deux croissants pâles, sans lumière ; ils grimacent, ils rient", 13, 0, (c) => { const k = lisse(c.p); return v(m3([-0.9, 2.1, 12.0], [-0.3, 2.0, 11.0], k), [0, 1.4, 0], 42, 0.5, 0.54, { flou: 0.06 }); }),
   P("remplis", "une petite lueur s'allume dans la mie", 13, 6, (c) => { const k = lisse(c.p); return v(m3([0.7, 2.0, 11.2], [0.2, 1.9, 9.8], k), [0, 1.35, 0.1], 41, 0.5, 0.54, { flou: 0.1, bloom: 0.22 }); }),
   // 14. ET TOI ?
-  P("question", "les deux sur le banc, la vitrine au fond", 14, 0, (c) => { const k = lisse(c.p); return v(m3([-1.2, 2.1, 15.6], [-0.8, 2.05, 14.8], k), [-0.35, 1.75, 4.2], 45, 0.5, 0.55, { flou: 0.04 }); }),
-  P("ardoise", "la boulangère note « 2 copains » sur l'ardoise", 14, 6, (c) => { const k = pose(c, 1.4); return v(m3([0.3, 2.3, 16.6], [0.7, 2.3, 16.2], k), [0.8, 1.8, 3.6], 45, 0.5, 0.55, { flou: 0.0 }); }),
+  P("question", "les deux sur le banc, la vitrine au fond", 14, 0, (c) => { const k = lisse(c.p); return v(m3([-1.2, 1.9, 15.6], [-0.8, 1.85, 14.8], k), [-0.35, 1.75, 4.2], 45, 0.5, 0.5, { flou: 0.04 }); }),
+  P("ardoise", "la boulangère note « 2 copains » sur l'ardoise", 14, 6, (c) => { const k = pose(c, 1.4); return v(m3([0.3, 1.95, 16.6], [0.7, 1.95, 16.2], k), [0.8, 1.8, 3.6], 45, 0.5, 0.45, { flou: 0.0 }); }),
 ];

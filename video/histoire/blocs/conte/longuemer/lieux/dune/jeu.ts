@@ -26,7 +26,7 @@ const coups3 = (T: number, a: number, b: number, c: number): number => Math.max(
 // ------------------------------------------------------------------ Les deux lampes
 const poche = (on: number, main: "g" | "d" = "d"): ActeurM["plus"] => (L, sq) => lampePoche(L, paume(sq as Sq, main), on);
 const plusV = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], NUL: V3 = [0, 0, 0];
-const tempete = (on: number, main: "g" | "d" = "d", dec: V3 = NUL): ActeurM["plus"] => (L, sq) => lampeTempete(L, tr(null, plusV(pt(paume(sq as Sq, main), [0, 0, 0.06]), dec), [0, 0.3, 0]), on);
+export const tempete = (on: number, main: "g" | "d" = "d", dec: V3 = NUL): ActeurM["plus"] => (L, sq) => lampeTempete(L, tr(null, plusV(pt(paume(sq as Sq, main), [0, 0, 0.06]), dec), [0, 0.3, 0]), on);
 /** Le verre de la lampe-tempête, dans la main de quelqu'un. */
 export const flamme = (a: ActeurM, main: "g" | "d" = "d", dec: V3 = NUL): V3 => { const h = plusV(pt(paume(a.sq as Sq, main), [0, 0, 0.06]), dec); return [h[0], h[1] - 0.34, h[2]]; };
 export const verre = (a: ActeurM, main: "g" | "d" = "d"): V3 => pt(paume(a.sq as Sq, main), [0, 0, 0.46]);
@@ -115,18 +115,18 @@ function regardeVille(d: Donnees, T: number, s: Seg): ActeurM {
 const SOLC = CABANE[1] + 0.08;
 /** « La barbe toute blanche » : le visage peint n'a qu'une ombre ; la barbe est posée dessus, en laine, la bouche libre. `k` 0..1 : elle pousse. */
 export function barbeBlanche(L: ListeO, tete: M4, k = 1, c = "#F6F3EC"): void {
-  if (k < 0.05) return; const B = (p: V3, s: V3) => bx(L, p, s, c, "laine", undefined, tete, undefined, false), h = mel(0.08, 0.27, k);
+  if (k < 0.34) return; const B = (p: V3, s: V3) => bx(L, p, s, c, "laine", undefined, tete, undefined, false), h = mel(0.08, 0.27, k);
   B([0, 0.075 - h / 2, 0.3], [0.84, h, 0.34]); B([0, 0.06 - h, 0.34], [0.5 * k, 0.12, 0.24]); // le menton, et la pointe
-  for (const s of [-1, 1]) { B([s * 0.355, 0.17, 0.4], [0.13, 0.3 * k + 0.04, 0.09]); B([s * 0.43, 0.2, 0.2], [0.07, 0.42 * k, 0.42]); if (k > 0.6) B([s * 0.115, 0.248, 0.43], [0.2, 0.055, 0.07]); }
+  for (const s of [-1, 1]) { B([s * 0.355, 0.17 * k, 0.4], [0.13, 0.34 * k, 0.09]); B([s * 0.43, 0.2 * k, 0.2], [0.07, 0.42 * k, 0.42]); if (k > 0.6) B([s * 0.115, 0.248, 0.43], [0.2, 0.055, 0.07]); }
 }
 const avecBarbe = (A: ActeurM[]): ActeurM[] => A.map((a) => (a.id === "pere7" ? { ...a, plus: (L, sq, t) => { a.plus?.(L, sq, t); barbeBlanche(L, (sq as Sq).tete); } } : a));
 /** À la fenêtre, la lampe pend devant ses doigts, du côté de celui qui regarde. */
-export const DECALE = (s: Seg): V3 => (s === "HAU-1" ? [0.24, 0.0, 0.02] : s === "FEN-1" || s === "HOM-1" ? [-0.08, 0.02, -0.2] : s === "LAM-1" ? [0.16, 0.06, -0.3] : NUL);
+export const DECALE = (s: Seg): V3 => (s === "HAU-1" ? [0.24, 0.0, 0.02] : s === "FEN-1" ? [-0.08, 0.02, -0.2] : s === "HOM-1" ? [-0.06, 0.04, -0.42] : s === "LAM-1" ? [0.16, 0.06, -0.3] : NUL);
 /** Papa, assis derrière la fenêtre. `x` : le long du mur. */
 function aLaFenetre(d: Donnees, T: number, s: Seg): ActeurM {
   // « une lampe » : lui est caché derrière le mur, entre la fenêtre et la porte ; on ne voit que sa main. Puis il est là, assis derrière la vitre absente.
   const k = K(d), haut = s === "HAU-1", x = CABANE[0] + (s === "FEN-1" ? 0.32 : haut ? -1.22 : -0.5), p: V3 = [x, SOLC, 63.24], e = ECH.pere7, fige = haut ? 1 - k01(T, k.bouge - 0.55, k.bouge - 0.1) : 1, bal = 0.06 * fige * Math.sin(T * 3.4);
-  const main: V3 = [CABANE[0] + (haut ? -0.68 : s === "FEN-1" ? -0.84 : -1.22) + bal, CABANE[1] + (haut ? 1.66 : 2.2), 62.74];
+  const main: V3 = [CABANE[0] + (haut ? -0.68 : s === "FEN-1" ? -0.84 : -1.22) + bal, CABANE[1] + (haut ? 1.66 : 2.2), s === "HOM-1" ? 62.95 : 62.74];
   let q = assisSur(T, haut ? 0.14 : 0.33, e, 1.1); q = { ...q, torse: 0.1, tete: [s === "HOM-1" ? 0.12 * Math.sin(T * 0.8) : 0, haut ? 0.2 : 0.02, 0], bg: haut ? [-0.75, -0.5, -1.7] : [-0.8, -0.1, -0.9], bd: [-0.8, -0.1, -0.9] }; q = respire(q, T, 1, 0.2);
   q = saisir(p, FACE_MER, e, q, haut ? { d: main } : { g: main });
   return perso("pere7", p, FACE_MER, q, s === "HOM-1" ? F("normal", "inquiet", "ferme", [0.1, 0.12]) : F("grand", "haut", "ferme", [0, 0.1]), { plus: tempete(1, haut ? "d" : "g", DECALE(s)), posture: "assis", etat: { saisit: ["tabouret"] } });

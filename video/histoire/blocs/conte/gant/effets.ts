@@ -1,6 +1,6 @@
 /** « Règle n°35 » (regle-gant) — LE gant quand il court tout seul, les autres gants, la neige, la vapeur, le manège et les lampions d'autrefois, la radio, la lampe. Tout est fonction de T. PUR. */
 import * as THREE from "three";
-import { G_DEDANS, P_DOIGT, acteurs, unDe } from "./acteurs";
+import { CAISSE_H, G_DEDANS, P_DOIGT, acteurs, unDe } from "./acteurs";
 import { DMAIN, E, EG, EP, H, HT, JOINT, J_CHAINE, J_G1, J_G2, J_G3, J_MOUFLE, MAN, MINI, PAN, PAN2, PI, POINTE, RACK, alea, arrache, borne, fen, k01, lieuDe, lisse, lumCuisine, lumFoire, mel, parcouru, t, tempsFoire, trajet, type Donnees, type P2, type Trajet, type V3 } from "./histoire";
 import { FILS, POTEAU } from "./lieux";
 import { B, OUVERT, REPOS, S, Y, bonnet, centre, gant, m3, manege, marcheGant, melM, melMain, panneau, poudre, radio, surPointe, traces, type M4, type Main } from "./objets";
@@ -22,8 +22,8 @@ const mj = new WeakMap<Donnees, Record<string, Trajet>>();
 const J = (d: Donnees, nom: string, pts: P2[], t0: number, t1: number): Trajet => { let m = mj.get(d); if (!m) mj.set(d, (m = {})); return (m[nom] ??= trajet(pts, t0, 2, { arrivee: t1 })); };
 /** Bout des doigts de papi, main posée ; et l'axe de sa main. */
 const L_MAIN = 0.55 * EP, AXE: V3 = [Math.sin(DMAIN), 0, Math.cos(DMAIN)], BOUT: V3 = [JOINT[0] + AXE[0] * L_MAIN, JOINT[1], JOINT[2] + AXE[2] * L_MAIN];
-const devantBout = (x: number, dy = 0): V3 => { const c = 0.092 * EP; return [BOUT[0] + AXE[0] * x - AXE[2] * c * -1, HT + 0.066 + dy, BOUT[2] + AXE[2] * x + AXE[0] * c * -1]; };
-export type Leg = { M: M4; main: Main; trou: number };
+const devantBout = (x: number, dy = 0): V3 => { const c = 0.092 * EP; return [BOUT[0] + AXE[0] * x - AXE[2] * c * -1, HT + 0.078 + dy, BOUT[2] + AXE[2] * x + AXE[0] * c * -1]; };
+export type Leg = { M: M4; main: Main; trou: number; /** demi-largeur de la manchette (élargie quand il coiffe deux doigts) */ large?: number };
 const J_CHERCHE = (d: Donnees): Trajet => J(d, "cherche", [[-0.62, 0.1], [-0.42, 0.42], [-0.02, 0.52], [0.12, 0.34]], E(d).c("cherche") - 0.1, t(d, 11, 9) + 0.05);
 const FRISSON = (T: number, g = 0, k = 1): Main => ({ a: [0, 1, 2, 3].map((i) => 0.12 + 0.22 * k * Math.sin(T * (3.1 + i * 0.4) + i * 1.1 + g)), b: [0.2, 0.18, 0.22, 0.3], pouce: [0.2, 0.75 + 0.2 * k * Math.sin(T * 3.7 + g)], ec: 0.09 });
 /** Où est LE gant quand il n'est pas dans une main. */
@@ -31,9 +31,9 @@ export function leGant(d: Donnees, T: number): Leg | null {
   if (T >= MINI) return null; const e = E(d), pl = H.seg(d, T), c = e.c(pl), cou = (o: Parameters<typeof marcheGant>[3] = {}, j: Trajet, y: (x: number, z: number) => number = () => 0): Leg => { const s = parcouru(j, T), [x, z, a] = sur(j, s); return { ...marcheGant([x, y(x, z), z], a, s, { T, ...o }), trou: 0.3 }; };
   switch (pl) {
     case "dedans": { const g = G_DEDANS(T), w = Math.sin(T * 19), v = Math.sin(T * 19 + 2); return { M: tr(null, g, [0.56, 0.06 * w, 0.07 * v], EG, "YXZ"), main: { a: [0.5 * w, -0.5 * w, 0.45 * v, -0.4 * v], b: [0.3 + 0.3 * w, 0.3 - 0.3 * w, 0.3, 0.4], pouce: [0.1 + 0.2 * v, 0.95], cou: [0.1, 0.05 * w], ec: 0.09 }, trou: 1 }; }
-    case "rouge": { const hop = fen(T, t(d, 2, 3) - 0.1, t(d, 2, 3) + 0.15, t(d, 2, 3) + 0.4, t(d, 2, 3) + 0.7); return { M: surPointe(POINTE, 0.35, { r: 0.1 * Math.sin(T * 2.2) - 0.16 * hop, dy: 0.0 }), main: melMain(FRISSON(T), { ...OUVERT, a: [-0.1, -0.1, 0.6 + 0.5 * Math.sin(T * 13), 0.7 + 0.5 * Math.sin(T * 13)] }, hop), trou: 0.4 }; }
-    case "grille": return { M: surPointe(POINTE, 0.2, { r: 0.12 * Math.sin(T * 2.4) }), main: FRISSON(T, 1), trou: 0.4 };
-    case "doigt": { if (T >= e.tire) return null; const k = k01(T, e.serre, e.serre + 0.13), r = k01(T, e.entre - 0.15, e.entre + 0.1); return { M: surPointe(POINTE, 0.2, { r: 0.1 * Math.sin(T * 2.4) * (1 - r) + 0.1 * k, dy: 0.06 * r * (1 - k) }), main: melMain(melMain(FRISSON(T), OUVERT, r), { a: [1.1, 1.1, 1.1, 1.0], b: [1.1, 1.1, 1.1, 1.1], pouce: [0.9, 0.2], ec: 0 }, k), trou: 0.4 }; }
+    case "rouge": { const hop = fen(T, t(d, 2, 3) - 0.1, t(d, 2, 3) + 0.15, t(d, 2, 3) + 0.4, t(d, 2, 3) + 0.7); return { M: surPointe(POINTE, PI + 0.35, { r: 0.1 * Math.sin(T * 2.2) - 0.16 * hop, dy: 0.0 }), main: melMain(FRISSON(T), { ...OUVERT, a: [-0.1, -0.1, 0.6 + 0.5 * Math.sin(T * 13), 0.7 + 0.5 * Math.sin(T * 13)] }, hop), trou: 0.4 }; }
+    case "grille": return { M: surPointe(POINTE, PI + 0.2, { r: 0.12 * Math.sin(T * 2.4) }), main: FRISSON(T, 1), trou: 0.4 };
+    case "doigt": { if (T >= e.tire) return null; const k = k01(T, e.serre, e.serre + 0.13), r = k01(T, e.entre - 0.15, e.entre + 0.1); return { M: surPointe(POINTE, PI + 0.2, { r: 0.1 * Math.sin(T * 2.4) * (1 - r) + 0.1 * k, dy: 0.06 * r * (1 - k) }), main: melMain(melMain(FRISSON(T), OUVERT, r), { a: [1.1, 1.1, 1.1, 1.0], b: [1.1, 1.1, 1.1, 1.1], pouce: [0.9, 0.2], ec: 0 }, k), trou: 0.4 }; }
     case "ecole": { const j = J(d, "ecole", [[-2.5, 2.7], [-0.5, 1.2], [0.36, -1.62]], c - 0.45, e.toc1), n = T - e.toc1, toc = n > 0 ? Math.max(0, Math.sin(n * 20)) * (1 - k01(n, 0.5, 0.75)) : 0; return cou({ agite: 0.8, h: 0.1 * k01(T, e.toc1 - 0.1, e.toc1 + 0.05), rz: 0.28 * toc, flair: 0.25 * toc }, j, (_x, z) => 0.2 * k01(-z, 0.86, 1.02)); }
     case "pont": { const j = J(d, "pont", [[-3.1, -1.4], [2.1, -1.4]], c - 0.7, e.fc("pont") + 0.3), s = parcouru(j, T), x = sur(j, s)[0]; return cou({ agite: 1, saute: 0.62 * Math.exp(-((x / 0.42) ** 2)) }, j, () => 1.23); }
     case "foire0": {
@@ -43,10 +43,10 @@ export function leGant(d: Donnees, T: number): Leg | null {
     case "table": { const j = J(d, "table", [[1.02, 0.5], [0.5, 0.3], [0.1, 0.48], [-0.3, 0.32]], e.monte - 0.1, e.arrive); return cou({ agite: 0.9, flair: 0.75 * fen(T, e.q("table", 0.42), e.q("table", 0.5), e.q("table", 0.66), e.q("table", 0.76)) }, j, () => HT); }
     case "glisse": case "trop": case "retrouve": {
       const D = 0.3 * EG / 0.82, deb = marcheGant([-0.3, HT, 0.32], -1.9, 1.45, { T, agite: 0.8 }), k = pl === "glisse" ? k01(T, e.essaie - 0.3, e.essaie + 0.05) : 1, x = pl === "glisse" ? D + mel(0.34, mel(0.05, -0.17, k01(T, e.coiffe - 0.22, e.coiffe + 0.08)), k01(T, e.essaie + 0.05, e.coiffe - 0.4)) + 0.05 * Math.sin((T - e.essaie) * 15) * fen(T, e.essaie + 0.2, e.essaie + 0.3, e.coiffe - 0.3, e.coiffe - 0.1) : D - 0.17, a = devantBout(x, 0.0), W = pl === "glisse" ? 1 : 0.35, w = 0.05 * Math.sin(T * 12) * W;
-      const M = melM(deb.M, couche(a, DMAIN + w), k); if (k > 0 && k < 1) M.elements[13] += 0.22 * Math.sin(PI * k); return { M, main: melMain(deb.main, { a: [0.05 + 0.16 * W * Math.sin(T * 8), 0.05 + 0.16 * W * Math.sin(T * 8 + 1), 0.05 + 0.14 * W * Math.sin(T * 8 + 2), 0.08], b: [0.1, 0.1, 0.1, 0.15], pouce: [0.05, 0.7 + 0.15 * Math.sin(T * 5)], ec: 0.09 }, k), trou: 0.3 };
+      const M = melM(deb.M, couche(a, DMAIN + w), k); if (k > 0 && k < 1) M.elements[13] += 0.22 * Math.sin(PI * k); return { M, main: melMain(deb.main, { a: [0.05 + 0.16 * W * Math.sin(T * 8), 0.05 + 0.16 * W * Math.sin(T * 8 + 1), 0.05 + 0.14 * W * Math.sin(T * 8 + 2), 0.08], b: [0.1, 0.1, 0.1, 0.15], pouce: [0.05, 0.7 + 0.15 * Math.sin(T * 5)], ec: 0.09 }, k), trou: 0.3, large: mel(0.155, 0.186, k) };
     }
     case "foire": case "seconde": {
-      if (T < e.lache) return null; const a: V3 = [0.23, 1.0, 3.4], h = k01(T, e.lache, e.fige + 0.4), u = borne((T - e.tombe) / Math.max(0.2, e.pose - e.tombe)), y = mel(a[1], 0.075, u * u * (1.6 - 0.6 * u)), rot = lisse(borne(u * 1.1)); return { M: tr(null, [a[0] + 0.1 * Math.sin(u * 5) * (1 - u), y + 0.03 * Math.sin(PI * h), a[2] + 0.12 * u], [mel(0.1, -PI / 2, rot), mel(-0.25, 0.5, u) + 1.4 * Math.sin(PI * u) * 0.5, 0.35 * Math.sin(u * 7) * (1 - u) + 0.12], EG, "YXZ"), main: melMain({ a: [0.5, 0.5, 0.5, 0.5], b: [0.6, 0.6, 0.6, 0.6], pouce: [0.4, 0.5], ec: 0.03 }, { ...REPOS, ec: 0.1 }, h), trou: 0.5 };
+      if (T < e.lache) return null; const a: V3 = [0.0, 1.46, 3.42], h = k01(T, e.lache, e.fige + 0.4), u = borne((T - e.tombe) / Math.max(0.2, e.pose - e.tombe)), y = mel(a[1], 0.075, u * u * (1.6 - 0.6 * u)), rot = lisse(borne(u * 1.1)); return { M: tr(null, [mel(0.23, a[0], h) + 0.1 * Math.sin(u * 5) * (1 - u), y - 0.46 * (1 - h), a[2] + 0.12 * u], [mel(0.1, -PI / 2, rot), mel(-0.25, 0.5, u) + 1.4 * Math.sin(PI * u) * 0.5, 0.35 * Math.sin(u * 7) * (1 - u) + 0.12], EG, "YXZ"), main: melMain({ a: [0.5, 0.5, 0.5, 0.5], b: [0.6, 0.6, 0.6, 0.6], pouce: [0.4, 0.5], ec: 0.03 }, { ...REPOS, ec: 0.1 }, h), trou: 0.5 };
     }
     case "personne": case "lache": { const f = 0.05 * Math.sin(T * 1.6) * (1 - k01(T, t(d, 10, 5), t(d, 10, 6))); return { M: couche([-0.62, HT + 0.066, 0.1], 0.9), main: { ...REPOS, a: REPOS.a.map((x) => x + f), ec: 0.07 }, trou: 0.3 }; }
     case "autre": { const k = k01(T, e.va - 0.35, e.va), deb = couche([-0.62, HT + 0.066, 0.1], 0.9), m = marcheGant([-0.62, HT, 0.1], 0.6, 0, { T, agite: 0.5, h: 0.04 }); return { M: melM(deb, m.M, k), main: melMain({ ...REPOS, ec: 0.07 }, m.main, k), trou: 0.3 }; }
@@ -78,7 +78,7 @@ function lampions(L: ListeO, k: number, T: number): void { const C = ["#FFD070",
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), pl = T >= MINI ? "mini" : H.seg(d, T), e = E(d), c = T >= MINI ? 0 : e.c(pl as never), min = miniature(cam), dehors = !["cuisine", "piscine", "photo"].includes(ou), Q = pl === "foire" || pl === "seconde" ? tempsFoire(d, T) : T;
   const vis: V3 = [mel(cam.pos[0], cam.look[0], 0.55), 0, mel(cam.pos[2], cam.look[2], 0.55)]; if (dehors) { const g = pl === "ville" ? 26 : pl === "guide" || pl === "chaine" ? 15 : 11; neige(L, Q, { c: [Math.round(vis[0] / 4) * 4, g * 0.34, Math.round(vis[2] / 4) * 4], s: [g, g * 0.72, g] }, pl === "ville" ? 220 : 170, pl === "ville" ? 2.0 : 1.05, cam.pos); }
-  const G = leGant(d, T); if (G) gant(L, G.M, G.main, { trou: G.trou });
+  const G = leGant(d, T); if (G) gant(L, G.M, G.main, { trou: G.trou, large: G.large });
   if (ou === "parc" && pl !== "mini") { perdus(L, d, T, pl); panneau(L, PAN, 0, 4.0, 0); }
   if (min && ou === "parc") { panneauFond(L); }
   if (ou === "cuisine") {
@@ -111,12 +111,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "foire": case "seconde": if (ou === "foire") {
       const k = lumFoire(d, T); manege(L, MAN, Q * 0.9, false, k); lampions(L, k, Q); vapeur(L, [-5.2, 1.7, -4.2], Q, cam.pos, { n: 5, h: 1.6, r: 0.6, force: 0.35 * k });
       for (let i = 0; i < 5; i++) { const x = -5.9 + 0.35 * Math.sin(i * 2), y = 4.4 + 0.5 * alea(i * 3) + 0.08 * Math.sin(Q * 2 + i); S(L, [x, y, 1.0 + 0.5 * Math.cos(i * 2)], [0.55, 0.66, 0.55], ["#E8384A", "#3F9AE0", "#F2C02E", "#4EB060", "#E070B0"][i], "lisse"); }
-      if (T > e.pose - 0.04) for (let i = 0; i < 18; i++) { const u = T - e.pose + 0.04, a = i * 0.7, v = 0.5 + 0.7 * alea(i), y = 0.04 + (0.7 + 0.8 * alea(i * 3)) * u - 3 * u * u; if (y > 0) S(L, [0.24 + Math.sin(a) * v * u, y, 3.55 + Math.cos(a) * v * u], [0.06, 0.06, 0.06], "#FFFFFF", "neige"); }
+      if (T > e.pose - 0.04) for (let i = 0; i < 18; i++) { const u = T - e.pose + 0.04, a = i * 0.7, v = 0.5 + 0.7 * alea(i), y = 0.04 + (0.7 + 0.8 * alea(i * 3)) * u - 3 * u * u; if (y > 0) S(L, [0.0 + Math.sin(a) * v * u, y, 3.55 + Math.cos(a) * v * u], [0.06, 0.06, 0.06], "#FFFFFF", "neige"); }
     } break;
     case "heures": case "moinon": { lampionsStand(L, T); vapeur(L, [1.3, 3.4, -1.6], T, cam.pos, { n: 5, h: 1.4, r: 0.55, force: 0.35 }); if (pl === "heures") for (let i = 0; i < 14; i++) { const u = (T * 0.8 + alea(i)) % 1; S(L, [0.42 + 0.4 * (alea(i * 3) - 0.5), 1.35 - 0.9 * u, 0.5 + 0.2 * alea(i * 5)], [0.035, 0.035, 0.035], "#FFFFFF", "neige"); } if (pl === "moinon") gant(L, couche([-1.35, 0.075, 1.9], 2.2), { ...REPOS, ec: 0.08 }, { c: 0 }); break; }
     case "chaine": { const j = J_CHAINE(d), s = parcouru(j, T), z = sur(j, s)[1]; for (let i = 0; i < 6; i++) { const m = marcheGant([-1.62 - 0.12 * (i % 2), 0, z + 1.5 - i * 0.62], 0.04 * Math.sin(T * 3 + i), s + i * 0.3, { T: T + i, agite: 0.7, e: 0.95 }); gant(L, m.M, m.main, { c: [0, 1, 4, 3, 2, 7][i] }); } break; }
-    case "abonne": moufleBouton(L, T, e.salut); break;
-    case "demain": panneau(L, PAN2, 0, 4.25, k01(T, e.tournePan, e.tournePan + 0.42)); break;
+    case "abonne": { moufleBouton(L, T, e.salut); const p = unDe(d, "ines", T)!.p, K = tr(null, [p[0], 0, p[2] + 0.02], [0, 0.1, 0]); for (let i = 0; i < 4; i++) B(L, [0, 0.12 + i * (CAISSE_H / 4), 0], [1.0, CAISSE_H / 4 - 0.03, 0.86], i % 2 ? "#B87A44" : "#C88A50", "bois", K); for (const x of [-0.44, 0.44]) B(L, [x, CAISSE_H / 2, 0.02], [0.1, CAISSE_H - 0.02, 0.88], "#8E5A30", "bois", K); break; }
+    case "demain": panneau(L, PAN2, 0, 4.72, k01(T, e.tournePan, e.tournePan + 0.42)); break;
     default: break;
   }
   if (T >= MINI && T < 201.5) for (const [x, c2] of [[-1.6, 1], [1.6, 3], [2.4, 4], [-2.6, 2]] as Array<[number, number]>) gant(L, surPointe([x - (((x % 0.4) + 0.4) % 0.4), HP0, 0], 0), FRISSON(1, x), { c: c2 });
@@ -126,7 +126,7 @@ function panneauFond(_L: ListeO): void { /* fond simple : rien devant ni derriè
 function lampionsStand(L: ListeO, T: number): void { const C = ["#FFD070", "#FF8A5A", "#FFE9B0", "#7FD0E8", "#FF9AB0"]; for (const [q, [a, b]] of ([[[-3.0, 4.4, -0.4], [3.1, 4.4, -0.4]], [[-3.0, 4.4, -0.4], [-6, 5.4, -6]], [[3.1, 4.4, -0.4], [6, 5.4, -6]]] as Array<[V3, V3]>).entries()) cable(L, a, b, 0.55 + 0.03 * Math.sin(T * 1.4 + q), 0.035, "#2A3048", 8).forEach((p, i) => { if (i > 0 && i < 8) S(L, [p[0], p[1] - 0.2, p[2]], [0.31, 0.35, 0.31], C[(i + q) % 5], "lum", null, undefined, 1.05); }); }
 /** L'étiquette cousue sur une grande moufle qui fait signe : c'est le bouton. */
 function moufleBouton(L: ListeO, T: number, t0: number): void {
-  const k = k01(T, t0 - 0.3, t0 + 0.2), w = 0.26 * Math.sin((T - t0) * 8.5) * k, x = MOUFLE[0], y = MOUFLE[1] - 0.95, z = MOUFLE[2]; B(L, [x, y / 2, z], [0.24, y, 0.24], "#7A4A2C", "bois"); S(L, [x, y, z], [0.5, 0.26, 0.5], "#FFFFFF", "neige"); const M = tr(tr(null, [x, y, z], [0, -0.05, w]), [0, mel(0.4, 0.95, k), 0], [0, 0, PI], 2.6); gant(L, M, { a: [0, 0.12 + 0.25 * Math.sin(T * 8.5), 0, 0], b: [0, 0.15, 0, 0], pouce: [0, 0.7 + 0.2 * Math.sin(T * 8.5)], cou: [0, -w * 0.4], ec: 0 }, { c: 6, moufle: true, motif: false }); pq(L, [0, 0.0, 0.088], [0.36, 0.168], texEtiquette(), { M, r: [0, 0, PI], rug: 0.8, alpha: true });
+  const k = k01(T, t0 - 0.3, t0 + 0.2), w = 0.26 * Math.sin((T - t0) * 8.5) * k, x = MOUFLE[0], y = MOUFLE[1] - 0.8, z = MOUFLE[2]; B(L, [x, y / 2, z], [0.24, y, 0.24], "#7A4A2C", "bois"); S(L, [x, y, z], [0.5, 0.26, 0.5], "#FFFFFF", "neige"); const M = tr(tr(null, [x, y, z], [0, -0.05, w]), [0, mel(0.35, 0.8, k), 0], [0, 0, PI], 2.2); gant(L, M, { a: [0, 0.12 + 0.25 * Math.sin(T * 8.5), 0, 0], b: [0, 0.15, 0, 0], pouce: [0, 0.7 + 0.2 * Math.sin(T * 8.5)], cou: [0, -w * 0.4], ec: 0 }, { c: 6, moufle: true, motif: false }); pq(L, [0, 0.0, 0.088], [0.36, 0.168], texEtiquette(), { M, r: [0, 0, PI], rug: 0.8, alpha: true });
 }
 /** Centre de la grande moufle qui fait signe, au-dessus et derrière eux. */
-export const MOUFLE: V3 = [0.5, 4.35, 0.9];
+export const MOUFLE: V3 = [0.42, 4.5, 0.9];

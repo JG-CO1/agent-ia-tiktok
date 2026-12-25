@@ -1,0 +1,528 @@
+{
+ "titre": "Dans ce camping, les tentes rejouent ce que tu dis la nuit… en OMBRES ⛺",
+ "duree_s": 78.02,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 197,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Une ombre",
+   "debut_s": 0,
+   "fin_s": 3.51,
+   "texte": "Il y a une ombre dans ma tente. Ma tente est vide.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Il y a une ombre dans ma tente. Ma tente est vide.",
+     "debut_s": 0.11,
+     "fin_s": 3.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "dresse",
+     "debut_s": 0,
+     "duree_s": 1.15,
+     "image": "une ombre immense se dresse dans la tente orange, bras levés ; Alma sursaute, sa lampe lui échappe"
+    },
+    {
+     "id": "ouvre",
+     "debut_s": 1.15,
+     "duree_s": 1.18,
+     "image": "d'un trait, elle ouvre la fermeture : dedans, personne ; l'ombre bouge toujours"
+    },
+    {
+     "id": "vide",
+     "debut_s": 2.33,
+     "duree_s": 1.11,
+     "image": "vue de dedans : elle passe la tête ; deux sacs de couchage, une lampe, personne"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Les tentes n'oublient rien",
+   "debut_s": 3.51,
+   "fin_s": 10.03,
+   "texte": "Dans ce camping, les tentes n'oublient rien. La nuit, elles rejouent ce qui s'est passé dedans. En ombres.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Dans ce camping, les tentes n'oublient rien. La nuit, elles rejouent ce qui s'est passé dedans. En ombres.",
+     "debut_s": 3.51,
+     "fin_s": 9.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "rien",
+     "debut_s": 3.45,
+     "duree_s": 2.74,
+     "image": "l'arche du camping, l'allée des tentes allumées, le lac au bout"
+    },
+    {
+     "id": "rejouent",
+     "debut_s": 6.19,
+     "duree_s": 2.67,
+     "image": "Alma avance dans l'allée ; de chaque côté, les toiles jouent leurs souvenirs"
+    },
+    {
+     "id": "enombres",
+     "debut_s": 8.86,
+     "duree_s": 1.11,
+     "image": "deux vieux amoureux dansent, en ombres, sur la toile violette"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La rouge et la verte",
+   "debut_s": 10.03,
+   "fin_s": 16.53,
+   "texte": "La rouge, c'est un monsieur qui chante. La verte, une partie de cartes d'il y a vingt ans. Quelqu'un triche.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "La rouge, c'est un monsieur qui chante. La verte, une partie de cartes d'il y a vingt ans. Quelqu'un triche.",
+     "debut_s": 10.03,
+     "fin_s": 16.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "rouge",
+     "debut_s": 9.97,
+     "duree_s": 2.36,
+     "image": "la rouge : un monsieur en caleçon long chante dans sa brosse"
+    },
+    {
+     "id": "verte",
+     "debut_s": 12.33,
+     "duree_s": 2.78,
+     "image": "la verte : une partie de cartes, quatre ombres"
+    },
+    {
+     "id": "triche",
+     "debut_s": 15.11,
+     "duree_s": 1.35,
+     "image": "quelqu'un triche : les trois autres se tournent vers lui"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Mon beau-père",
+   "debut_s": 16.53,
+   "fin_s": 24.41,
+   "texte": "Moi, j'étais là avec mon beau-père. Juste nous deux. Trois étés qu'on se parle comme à la caisse : bonjour, merci, bonne journée.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Moi, j'étais là avec mon beau-père. Juste nous deux. Trois étés qu'on se parle comme à la caisse : bonjour, merci, bonne journée.",
+     "debut_s": 16.53,
+     "fin_s": 24.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "nous",
+     "debut_s": 16.47,
+     "duree_s": 3.12,
+     "image": "l'arrivée : ils montent la tente dos à dos ; leurs regards se ratent"
+    },
+    {
+     "id": "ete1",
+     "debut_s": 19.59,
+     "duree_s": 1.1,
+     "image": "premier été : la table, le bol, un hochement de tête"
+    },
+    {
+     "id": "ete2",
+     "debut_s": 20.7,
+     "duree_s": 1.1,
+     "image": "deuxième été : le même cadre, elle a grandi"
+    },
+    {
+     "id": "ete3",
+     "debut_s": 21.8,
+     "duree_s": 2.55,
+     "image": "troisième été : bonjour, merci, bonne journée ; il remonte ses lunettes du bout du doigt"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "C'est lui",
+   "debut_s": 24.41,
+   "fin_s": 28.72,
+   "texte": "Et cette nuit, l'ombre, dans ma tente… c'est lui.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Et cette nuit, l'ombre, dans ma tente… c'est lui.",
+     "debut_s": 24.41,
+     "fin_s": 28.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "nuit",
+     "debut_s": 24.35,
+     "duree_s": 1.07,
+     "image": "la nuit : la tente orange, elle est assise devant, l'ombre va et vient"
+    },
+    {
+     "id": "ombre",
+     "debut_s": 25.42,
+     "duree_s": 2.02,
+     "image": "l'ombre s'agenouille et remonte ses lunettes : exactement son geste"
+    },
+    {
+     "id": "lui",
+     "debut_s": 27.44,
+     "duree_s": 1.22,
+     "image": "elle a compris : les deux mains sur la poitrine"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il répète",
+   "debut_s": 28.72,
+   "fin_s": 36.77,
+   "texte": "Bon. Alma. Je voulais te dire… Non. Trop sérieux. Salut, championne ! … Non. N'importe quoi.",
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "Bon. Alma. Je voulais te dire… Non. Trop sérieux.",
+     "debut_s": 28.72,
+     "fin_s": 33
+    },
+    {
+     "qui": "marc",
+     "texte": "Salut, championne ! … Non. N'importe quoi.",
+     "debut_s": 33.16,
+     "fin_s": 36.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "bon",
+     "debut_s": 28.66,
+     "duree_s": 2.7,
+     "image": "la main dans les cheveux : « Bon. Alma. Je voulais te dire… »"
+    },
+    {
+     "id": "non1",
+     "debut_s": 31.36,
+     "duree_s": 1.73,
+     "image": "« Non. Trop sérieux. »"
+    },
+    {
+     "id": "salut",
+     "debut_s": 33.1,
+     "duree_s": 1.57,
+     "image": "« Salut, championne ! » le pouce, puis le check qui ne trouve personne"
+    },
+    {
+     "id": "non2",
+     "debut_s": 34.67,
+     "duree_s": 2.04,
+     "image": "il se tape le front : « N'importe quoi. »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Au sac de couchage",
+   "debut_s": 36.77,
+   "fin_s": 40.53,
+   "texte": "Il parlait à mon sac de couchage. Il répétait.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Il parlait à mon sac de couchage. Il répétait.",
+     "debut_s": 36.77,
+     "fin_s": 39.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "sac",
+     "debut_s": 36.71,
+     "duree_s": 1.98,
+     "image": "dedans : il parle à son sac de couchage vide ; elle regarde par la porte"
+    },
+    {
+     "id": "repete",
+     "debut_s": 38.7,
+     "duree_s": 1.77,
+     "image": "elle écoute ; elle sourit"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pas loin",
+   "debut_s": 40.53,
+   "fin_s": 46.41,
+   "texte": "Je suis pas ton père. Je le sais. Mais si un jour tu cherches quelqu'un… je suis pas loin.",
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "Je suis pas ton père. Je le sais. Mais si un jour tu cherches quelqu'un… je suis pas loin.",
+     "debut_s": 40.53,
+     "fin_s": 45.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "pere",
+     "debut_s": 40.47,
+     "duree_s": 2.29,
+     "image": "« Je suis pas ton père. Je le sais. »"
+    },
+    {
+     "id": "cherches",
+     "debut_s": 42.75,
+     "duree_s": 1.98,
+     "image": "« Mais si un jour tu cherches quelqu'un… »"
+    },
+    {
+     "id": "loin",
+     "debut_s": 44.73,
+     "duree_s": 1.62,
+     "image": "très large : la nuit, le lac, elle est toute petite devant l'ombre"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "L'été d'avant",
+   "debut_s": 46.41,
+   "fin_s": 50.79,
+   "texte": "Et là, la toile a rejoué l'été d'avant. Puis celui d'avant.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Et là, la toile a rejoué l'été d'avant. Puis celui d'avant.",
+     "debut_s": 46.41,
+     "fin_s": 50.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "avant1",
+     "debut_s": 46.35,
+     "duree_s": 2.63,
+     "image": "à côté de lui, l'été d'avant : la même ombre, le même geste"
+    },
+    {
+     "id": "avant2",
+     "debut_s": 48.98,
+     "duree_s": 1.75,
+     "image": "et celui d'avant : trois Marc côte à côte"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Trois étés",
+   "debut_s": 50.79,
+   "fin_s": 54.34,
+   "texte": "La même phrase. Trois étés qu'il la répète.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "La même phrase. Trois étés qu'il la répète.",
+     "debut_s": 50.79,
+     "fin_s": 54.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "effet",
+     "debut_s": 50.73,
+     "duree_s": 3.54,
+     "image": "les ombres débordent de la toile et courent sur les pins et sur l'eau"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Bien dormi",
+   "debut_s": 54.34,
+   "fin_s": 58.85,
+   "texte": "Et chaque matin, il me disait juste… Bien dormi ?",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Et chaque matin, il me disait juste…",
+     "debut_s": 54.34,
+     "fin_s": 57.1
+    },
+    {
+     "qui": "marc",
+     "texte": "Bien dormi ?",
+     "debut_s": 57.33,
+     "fin_s": 58.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "matin1",
+     "debut_s": 54.28,
+     "duree_s": 1.14,
+     "image": "premier matin : il tend un bol, il sourit, il tourne la tête trop tard"
+    },
+    {
+     "id": "matin2",
+     "debut_s": 55.42,
+     "duree_s": 1.85,
+     "image": "un autre été, le même matin"
+    },
+    {
+     "id": "matin3",
+     "debut_s": 57.27,
+     "duree_s": 1.52,
+     "image": "encore un autre : « Bien dormi ? »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Mon ombre",
+   "debut_s": 58.85,
+   "fin_s": 62.95,
+   "texte": "Alors, le lendemain, j'ai laissé une ombre, moi aussi.",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Alors, le lendemain, j'ai laissé une ombre, moi aussi.",
+     "debut_s": 58.85,
+     "fin_s": 62.6
+    }
+   ],
+   "plans": [
+    {
+     "id": "laisse",
+     "debut_s": 58.79,
+     "duree_s": 2.51,
+     "image": "elle répète à son tour, devant la chaussure de Marc ; elle se tape le front, comme lui"
+    },
+    {
+     "id": "dehors",
+     "debut_s": 61.31,
+     "duree_s": 1.58,
+     "image": "dehors, sur la toile : son ombre à elle ; Marc revient avec la vaisselle"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Moi non plus",
+   "debut_s": 62.95,
+   "fin_s": 68.3,
+   "texte": "Il l'a lue, tout seul, dans le noir. « Moi non plus, je suis pas loin. »",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Il l'a lue, tout seul, dans le noir. « Moi non plus, je suis pas loin. »",
+     "debut_s": 62.95,
+     "fin_s": 67.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "lue",
+     "debut_s": 62.89,
+     "duree_s": 2.74,
+     "image": "il s'arrête ; la casserole glisse dans l'herbe, sans un bruit"
+    },
+    {
+     "id": "plus",
+     "debut_s": 65.63,
+     "duree_s": 1.14,
+     "image": "l'ombre d'Alma : « Moi non plus, je suis pas loin. »"
+    },
+    {
+     "id": "enleve",
+     "debut_s": 66.77,
+     "duree_s": 1.47,
+     "image": "il enlève ses lunettes"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Le matin",
+   "debut_s": 68.3,
+   "fin_s": 72.83,
+   "texte": "Bien dormi ? Et cette fois, on a parlé jusqu'à midi.",
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "Bien dormi ?",
+     "debut_s": 68.3,
+     "fin_s": 69.38
+    },
+    {
+     "qui": "alma",
+     "texte": "Et cette fois, on a parlé jusqu'à midi.",
+     "debut_s": 69.63,
+     "fin_s": 72.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "matin4",
+     "debut_s": 68.24,
+     "duree_s": 2.17,
+     "image": "le même matin, le même cadre ; elle pousse son tabouret à côté du sien"
+    },
+    {
+     "id": "midi",
+     "debut_s": 70.41,
+     "duree_s": 2.36,
+     "image": "ils parlent, ils parlent ; le soleil monte jusqu'à midi"
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "titre": "La question",
+   "debut_s": 72.83,
+   "fin_s": 76.99,
+   "texte": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?",
+   "repliques": [
+    {
+     "qui": "alma",
+     "texte": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?",
+     "debut_s": 72.83,
+     "fin_s": 76.73
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 72.77,
+     "duree_s": 2.21,
+     "image": "les deux devant le lac, visages vers nous ; la tente veille derrière"
+    },
+    {
+     "id": "check",
+     "debut_s": 74.98,
+     "duree_s": 3.01,
+     "image": "sur la toile, derrière eux, leurs deux ombres réussissent le check"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?"
+}

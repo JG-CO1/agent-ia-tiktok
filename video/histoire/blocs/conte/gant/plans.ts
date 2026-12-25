@@ -22,20 +22,20 @@ export const PLANS_GANT: PlanGen[] = [
   // ------ la règle
   P("panneau", "Règle n°35", 1, 0, (c) => { const k = pose(c, 1.1), q = lisse(c.p); return v([PAN[0] + mel(-1.7, 0.35, k) + 0.3 * q, mel(0.9, 1.25, k), PAN[2] + mel(8.6, 7.6, k) - 0.35 * q], [PAN[0] + 0.05, 2.35, PAN[2] + 1.0], 47, 0.5, 0.48, NEIGE); }),
   P("interdit", "Tout seul sur sa pointe", 1, 7, (c) => { const k = lisse(c.p); return v([mel(-7.6, -6.1, k), mel(2.0, 1.85, k), mel(4.6, 3.6, k)], [mel(-6.6, -6.0, k), 1.42, 0], 42, 0.5, 0.47, { ...NEIGE, flou: 0.35 }); }),
-  P("guide", "C'est lui qui te guide", 1, 14, (c) => { const k = lisse(c.p); return v([mel(-1.0, 0.7, k), mel(1.4, 1.7, k), mel(9.2, 11.2, k)], [0.1, 1.45, mel(0.4, 2.6, k)], 45, 0.5, 0.54, NEIGE); }),
+  P("guide", "C'est lui qui te guide", 1, 14, (c) => { const k = lisse(c.p); return v([mel(-1.0, 0.7, k), mel(1.4, 1.7, k), mel(8.0, 9.7, k)], [0.1, 1.45, mel(0.4, 2.6, k)], 45, 0.5, 0.58, NEIGE); }),
   // ------ le rouge
-  P("rouge", "Nez à nez", 2, 0, (c) => v(m3([0.1, 1.75, -4.9], [0.45, 1.6, -4.2], lisse(c.p)), [1.62, 1.15, 0.35], 42, 0.5, 0.5, { ...NEIGE, flou: 0.4 })),
+  P("rouge", "Nez à nez", 2, 0, (c) => v(m3([-0.5, 1.75, -4.9], [-0.15, 1.6, -4.3], lisse(c.p)), [1.62, 1.15, 0.35], 42, 0.5, 0.555, { ...NEIGE, flou: 0.4 })),
   P("grille", "Accroché à la grille du parc", 2, 6, (c) => { const k = lisse(c.p); return v([mel(6.4, 5.2, k), mel(2.3, 1.9, k), mel(5.6, 5.0, k)], [mel(1.9, 1.7, k), 1.15, 0.3], 43, 0.5, 0.55, NEIGE); }),
-  P("doigt", "Un doigt dedans, et il tire", 2, 12, (c) => { const e = E(N(c)), p = ou(c), k = k01(c.T, e.tire + 0.04, e.tire + 0.5), a: V3 = m3([0.7, 1.5, -4.0], [0.85, 1.4, -3.6], k01(c.T, e.c("doigt"), e.tire)), b: V3 = [p[0] - 0.4, 0.95, -4.2]; return v(m3(a, b, k), m3([1.62, 1.12, 0.35], [p[0] + 0.45, 1.05, p[2]], k), mel(42, 47, k), 0.5, 0.5, { ...NEIGE, flou: 0.35 }); }),
+  P("doigt", "Un doigt dedans, et il tire", 2, 12, (c) => { const e = E(N(c)), p = ou(c), k = k01(c.T, e.tire + 0.04, e.tire + 0.5), a: V3 = m3([0.05, 1.5, -4.2], [0.25, 1.4, -3.8], k01(c.T, e.c("doigt"), e.tire)), b: V3 = [p[0] - 0.4, 0.95, -4.2]; return v(m3(a, b, k), m3([1.62, 1.12, 0.35], [p[0] + 0.45, 1.05, p[2]], k), mel(42, 47, k), 0.5, 0.5, { ...NEIGE, flou: 0.35 }); }),
   // ------ d'habitude
   P("poche", "Une poche", 3, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.c("poche"), e.plonge); return v(m3([-0.7, 1.1, 7.7], [0.3, 1.75, 7.0], k), m3([0.1, 1.4, 0.8], [0.55, 1.6, 0.5], k), 45, 0.5, 0.48, NEIGE); }),
   P("manteau", "Un porte-manteau", 3, 7, (c) => v(m3([-2.2, 1.4, 10.4], [-2.8, 1.6, 9.8], pose(c, 0.9)), [-3.2, 1.55, 2.6], 44, 0.5, 0.53, NEIGE)),
-  P("ville", "Toute la ville", 3, 9, (c) => { const p = ou(c), k = lisse(c.p); return v([p[0] + mel(5.0, 3.6, k), mel(14.5, 17.5, k), mel(14.5, 18.5, k)], [p[0] + 0.9, 1.2, mel(-0.4, -1.4, k)], 44, 0.5, 0.56, { ...NEIGE, flou: 0.1 }); }),
+  P("ville", "Toute la ville", 3, 9, (c) => { const p = ou(c), k = lisse(c.p); return v([p[0] + mel(5.6, 9.4, k), mel(5.2, 8.6, k), p[2] + mel(2.0, 1.3, k)], [p[0] + 0.5, 1.2, p[2]], mel(46, 53, k), 0.5, mel(0.56, 0.6, k), { ...NEIGE, flou: 0.1 }); }),
   // ------ il cherche
   P("ecole", "La vieille école", 4, 0, (c) => v(m3([3.4, 1.5, 7.2], [2.7, 1.7, 6.5], pose(c, 1.2)), [-0.62, 1.45, -0.1], 46, 0.5, 0.53, NEIGE)),
-  P("pont", "Le pont", 4, 3, (c) => { const p = ou(c); return v([p[0] + mel(2.6, 2.1, c.p), 1.5, 6.3], [p[0] + 0.45, 1.2, 0.1], 46, 0.5, 0.53, NEIGE); }),
-  P("foire0", "La place de la foire : il tremble", 4, 5, (c) => { const e = E(N(c)), k = k01(c.T, e.toc3, e.tremble + 1.3), q = pose(c, 1.2); return v([mel(mel(4.2, 3.0, q), 1.9, k), mel(2.0, 1.45, k), mel(mel(8.4, 7.5, q), 6.1, k)], [mel(-0.35, -0.15, k), mel(1.85, 1.2, k), 0.5], mel(48, 44, k), 0.5, mel(0.52, 0.5, k), { ...NEIGE, sat: 1.12 }); }),
-  P("repart", "Il repart plus vite", 4, 14, (c) => { const p = ou(c), k = pose(c, 1.0); return v([p[0] + mel(1.0, 2.0, k), 0.75, p[2] + mel(4.8, 5.6, k)], [p[0] + 0.3, 1.12, p[2] + 0.3], 46, 0.5, 0.54, { ...NEIGE, sat: 1.12, flou: 0.3 }); }),
+  P("pont", "Le pont", 4, 3, (c) => { const p = ou(c); return v([p[0] + mel(2.6, 2.1, c.p), 1.5, 6.3], [p[0] + 0.45, 1.2, 0.1], 46, 0.5, 0.565, NEIGE); }),
+  P("foire0", "La place de la foire : il tremble", 4, 5, (c) => { const e = E(N(c)), k = k01(c.T, e.toc3, e.tremble + 1.3), q = pose(c, 1.2); return v([mel(mel(4.2, 3.0, q), 1.9, k), mel(2.0, 1.45, k), mel(mel(8.6, 7.8, q), 6.7, k)], [mel(-0.3, -0.05, k), mel(1.85, 1.3, k), 0.5], mel(48, 44, k), 0.5, mel(0.52, 0.5, k), { ...NEIGE, sat: 1.12 }); }),
+  P("repart", "Il repart plus vite", 4, 14, (c) => { const p = ou(c), k = pose(c, 1.0); return v([p[0] + mel(1.0, 2.0, k), 0.75, p[2] + mel(4.8, 5.6, k)], [p[0] + 0.3, 1.12, p[2] + 0.3], 46, 0.5, 0.585, { ...NEIGE, sat: 1.12, flou: 0.3 }); }),
   // ------ chez moi
   P("portail", "Chez moi", 5, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.c("portail"), e.freine + 0.2), q = k01(c.T, e.moi - 0.3, e.fc("portail")); return v([mel(-2.4, 1.1, k) + 0.3 * q, 1.7, mel(8.0, 7.4, k) - 0.6 * q], [mel(-2.0, 0.05, k), mel(1.75, 1.6, q), 0], 47, 0.5, 0.53, { chaud: 0.06, sat: 1.18, vig: 0.17, bloom: 0.18, expo: 1.08 }); }),
   P("cuisine", "Devant papi", 5, 6, (c) => { const k = lisse(c.p); return v([mel(1.2, 0.7, k), mel(2.4, 2.2, k), mel(8.8, 8.2, k)], [-0.45, 1.6, -0.4], 46, 0.5, 0.53, CUIS); }),
@@ -48,7 +48,7 @@ export const PLANS_GANT: PlanGen[] = [
   P("glisse", "Dans sa main", 7, 7, (c) => { const k = lisse(c.p); return v([mel(-1.3, -0.8, k), mel(3.1, 3.0, k), mel(6.6, 6.0, k)], [-0.14, 1.5, -0.6], 46, 0.5, 0.5, { ...CUIS, flou: 0.22 }); }),
   P("trop", "Bien trop grande", 7, 14, (c) => { const k = lisse(c.p); return v([mel(1.3, 0.8, k), mel(2.1, 2.15, k), mel(5.8, 5.2, k)], [0.42, 1.62, -0.7], 46, 0.5, 0.52, CUIS); }),
   // ------ L'EFFET
-  P("foire", "La foire se rallume autour de la table", 8, 3, (c) => { const e = E(N(c)); if (c.T < e.bascule) return v([0.72, 2.15, 5.3], [0.4, 1.62, -0.7], 46, 0.5, 0.52, CUIS); const k = k01(c.T, e.bascule, e.pousse + 0.3); return v([mel(0.6, 0.12, k), mel(1.9, 2.6, k), mel(8.2, 11.2, k)], [mel(0.22, 0.16, k), mel(2.0, 2.3, k), 0.6], 46, 0.5, mel(0.52, 0.55, k), { ...FOIRE, flou: 0.12, focus: mel(6.4, 8.2, k) }); }),
+  P("foire", "La foire se rallume autour de la table", 8, 3, (c) => { const e = E(N(c)); if (c.T < e.bascule) return v([0.72, 2.15, 5.3], [0.4, 1.62, -0.7], 46, 0.5, 0.52, CUIS); const k = k01(c.T, e.bascule, e.pousse + 0.3); return v([mel(0.6, 0.12, k), mel(1.45, 1.6, k), mel(8.2, 11.2, k)], [mel(0.22, 0.16, k), mel(2.0, 2.3, k), 0.6], 46, 0.5, mel(0.46, 0.485, k), { ...FOIRE, flou: 0.12, focus: mel(6.4, 8.2, k) }); }),
   P("seconde", "Une seconde", 8, 14, (c) => { const k = lisse(c.p); return v([mel(0.55, 0.3, k), mel(0.52, 0.46, k), mel(11.0, 10.4, k)], [0.1, 1.42, 3.1], 45, 0.5, 0.6, { ...FOIRE, flou: 0.3, sat: 1.12, vig: 0.24 }); }),
   // ------ trois heures
   P("retrouve", "Et tu l'as retrouvé ?", 9, 0, (c) => { const k = lisse(c.p); return v([mel(2.0, 1.6, k), 2.3, mel(6.8, 6.5, k)], [-0.06, 1.6, -0.7], 46, 0.5, 0.51, CUIS); }),
@@ -65,8 +65,8 @@ export const PLANS_GANT: PlanGen[] = [
   P("soir", "On a traversé la rue", 12, 0, (c) => { const d = N(c), z = -8.5 + parcouru(J_SOIR(d), c.T), k = lisse(c.p); return v([mel(-1.3, 0.8, k), mel(1.35, 1.6, k), z + mel(8.7, 7.9, k)], [0.2, 1.45, z], 45, 0.5, 0.53, SOIR); }),
   P("chaine", "Toute la ville", 12, 10, (c) => { const d = N(c), z = -8 + parcouru(J_CHAINE(d), c.T), k = lisse(c.p); return v([mel(0.6, -0.2, k), mel(2.6, 4.9, k), z + mel(7.4, 9.2, k)], [0, mel(1.6, 1.5, k), z - mel(0.4, 2.2, k)], 47, 0.5, mel(0.53, 0.54, k), { ...SOIR, flou: 0.1 }); }),
   // ------ abonnement, demain, question
-  P("abonne", "La moufle fait signe", 13, 0, (c) => { const k = pose(c, 1.0); return v([mel(-1.9, -0.9, k), mel(1.7, 1.9, k), mel(11.8, 11.0, k)], [-0.05, 2.75, 1.9], 45, 0.5, 0.46, SOIR); }),
-  P("demain", "Règle n°36", 13, 6, (c) => { const k = pose(c, 0.9), q = lisse(c.p); return v([PAN2[0] + mel(1.9, 0.35, k) - 0.2 * q, mel(1.5, 1.7, k), mel(12.0, 11.4, k) - 0.35 * q], [0.05, 2.55, 2.0], 45, 0.5, 0.49, SOIR); }),
+  P("abonne", "La moufle fait signe", 13, 0, (c) => { const k = pose(c, 1.0); return v([mel(-1.9, -0.7, k), mel(1.6, 1.9, k), mel(12.2, 11.5, k)], [0.05, 1.5, 2.6], 45, 0.5, 0.595, { ...SOIR, focus: 9 }); }),
+  P("demain", "Règle n°36", 13, 6, (c) => { const k = pose(c, 0.9), q = lisse(c.p); return v([PAN2[0] + mel(1.9, 0.35, k) - 0.2 * q, mel(1.5, 1.7, k), mel(12.6, 12.0, k) - 0.35 * q], [0.05, 2.55, 2.0], 45, 0.5, 0.5, SOIR); }),
   P("question", "Quelle main tu lâcheras jamais ?", 13, 9, (c) => { const k = lisse(c.p); return v([mel(-0.9, 0.35, k), mel(1.9, 2.0, k), mel(9.8, 8.9, k)], [0.2, 1.62, 1.2], 44, 0.5, 0.535, { ...SOIR, flou: 0.28 }); }),
 ];
 void MAN; void RACK; void J_G3;

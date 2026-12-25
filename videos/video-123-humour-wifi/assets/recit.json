@@ -1,0 +1,302 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "wifi",
+  "episode": "humour-wifi",
+  "id": "humour-wifi",
+  "titre": "MA MAMIE A LE WIFI… LE MOT DE PASSE FAIT TROIS PAGES 😂",
+  "publication": {
+    "titre": "Ma mamie a le WIFI… le mot de passe fait trois pages 😂",
+    "bio": [
+      "Je voulais juste envoyer une photo. Mamie m'a dit : assieds-toi, tu notes ?",
+      "Mes cousins tapent le code depuis Pâques."
+    ],
+    "question": "Et toi, chez ta mamie, ça capte ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Mamie",
+      "#Wifi",
+      "#Famille",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma mamie a le wifi. Le code fait trois pages.",
+      "gardee": true
+    },
+    {
+      "texte": "Mes cousins tapent le code depuis Pâques."
+    },
+    {
+      "texte": "Tiret du haut, tiret du bas ? Ma vie a basculé."
+    },
+    {
+      "texte": "J'ai demandé le wifi. Je suis sur un tracteur."
+    },
+    {
+      "texte": "Le mot de passe, c'est le prénom du chien. Elle en a eu dix-sept."
+    }
+  ],
+  "twist": "Tiago (13 ans, héros) veut juste envoyer une photo : il demande le code du wifi à sa mamie. Mais une mamie, ça donne pas un code, ça le raconte. Le prénom du chien : elle en a eu dix-sept, dont Médor Deux, qui était le premier. Le numéro du tracteur : il faut aller le lire au fond du champ. Dans le salon, quatorze cousins tapent depuis Pâques et se battent : le tiret du bas, il est où ? Tiago craque : « Mamie ! T'as pas un code plus court ?! — Si. Mais tu resterais moins longtemps. » Il pose son téléphone : « Et après Médor Deux, y'a eu qui ? » Ils rient jusqu'à minuit. Il tape la dernière lettre : connecté ! Batterie : un pour cent. Noir. « C'est pas grave. J'ai un chargeur. Mais il a un code. » Aucune autorité, aucune moquerie envers un groupe ; mamie mène le jeu du début à la fin.",
+  "cloture": "Et toi, chez ta mamie, ça capte ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "wifi",
+    "code",
+    "chien",
+    "tracteur",
+    "tiret",
+    "Mamie",
+    "chargeur"
+  ],
+  "mots_rouges": [
+    "trois",
+    "dix-sept",
+    "bas",
+    "MAMIE",
+    "moins",
+    "un"
+  ],
+  "voix_persos": {
+    "tiago": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.68
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.03,
+      "stabilite": 0.36,
+      "style": 0.62
+    },
+    "cousin": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.08,
+      "stabilite": 0.3,
+      "style": 0.66
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Trois pages",
+      "texte": "Ma mamie a le wifi. Le code fait trois pages.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Ma mamie a le wifi. Le code fait trois pages.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Tu notes",
+      "texte": "Moi, je voulais juste envoyer une photo. Tu notes ? Majuscule !",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Moi, je voulais juste envoyer une photo.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mamie",
+          "texte": "Tu notes ? Majuscule !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Ça le raconte",
+      "texte": "Dans ma ville, une mamie, ça donne pas un code. Ça le raconte.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Dans ma ville, une mamie, ça donne pas un code. Ça le raconte.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Ensuite, le prénom de mon chien. Lequel ? Assieds-toi.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Ensuite, le prénom de mon chien.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "tiago",
+          "texte": "Lequel ?",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "mamie",
+          "texte": "Assieds-toi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dix-sept",
+      "texte": "Dix-sept chiens. Dix-sept histoires. Y'en a un, il s'appelait Médor Deux. C'était le premier.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Dix-sept chiens. Dix-sept histoires. Y'en a un, il s'appelait Médor Deux. C'était le premier.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le tracteur",
+      "texte": "Maintenant, le numéro du tracteur. Quel tracteur ?! Prends des bottes.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Maintenant, le numéro du tracteur.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "tiago",
+          "texte": "Quel tracteur ?!",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "mamie",
+          "texte": "Prends des bottes.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Les cousins",
+      "texte": "Dans le salon, y'a mes cousins. Quatorze. Ils tapent depuis Pâques.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Dans le salon, y'a mes cousins. Quatorze. Ils tapent depuis Pâques.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le tiret",
+      "texte": "Le tiret du bas, il est où ?! Personne sait. Personne a jamais su.",
+      "repliques": [
+        {
+          "qui": "cousin",
+          "texte": "Le tiret du bas, il est où ?!",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "tiago",
+          "texte": "Personne sait. Personne a jamais su.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Plus court",
+      "texte": "MAMIE ! T'as pas un code plus court ?! Si. Mais tu resterais moins longtemps.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "MAMIE ! T'as pas un code plus court ?!",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "mamie",
+          "texte": "Si. Mais tu resterais moins longtemps.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le téléphone posé",
+      "texte": "Ah. J'ai posé le téléphone. Et après Médor Deux, y'a eu qui ?",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Ah.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "tiago",
+          "texte": "J'ai posé le téléphone. Et après Médor Deux, y'a eu qui ?",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Minuit",
+      "texte": "Ah ! Médor Un ! On a ri jusqu'à minuit.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Ah ! Médor Un !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "tiago",
+          "texte": "On a ri jusqu'à minuit.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Connecté",
+      "texte": "Et là, dernière lettre. Connecté ! OUI ! Batterie : un pour cent.",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Et là, dernière lettre. Connecté ! OUI !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "tiago",
+          "texte": "Batterie : un pour cent.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le chargeur",
+      "texte": "C'est pas grave. J'ai un chargeur. Mais il a un code.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "C'est pas grave. J'ai un chargeur.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "mamie",
+          "texte": "Mais il a un code.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, chez ta mamie, ça capte ?",
+      "repliques": [
+        {
+          "qui": "tiago",
+          "texte": "Et toi, chez ta mamie, ça capte ?",
+          "pause_avant": 0.8
+        }
+      ]
+    }
+  ]
+}

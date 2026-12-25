@@ -1,0 +1,303 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99",
+  "episode": "niveau99-ep1",
+  "id": "niveau99-ep1",
+  "titre": "MON FRÈRE ÉTAIT NIVEAU 61… CELUI QUI A SONNÉ ÉTAIT NIVEAU 99 (ÉPISODE 1)",
+  "publication": {
+    "titre": "Mon frère était niveau 61… celui qui a sonné était niveau 99 (épisode 1)",
+    "bio": [
+      "Mon frère était le plus fort du quartier. Hier soir, un niveau 99 a sonné chez nous.",
+      "Pour le venger, j'ai donné un souvenir… et j'ai perdu le mauvais."
+    ],
+    "question": "Toi, tu te rappelles comment il m'appelait ?",
+    "rappel": "Écris-le. Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon frère était niveau 61. Celui qui a sonné chez nous était niveau 99.",
+      "gardee": true
+    },
+    {
+      "texte": "Un niveau 99 a sonné chez nous."
+    },
+    {
+      "texte": "Ça a duré quatre secondes."
+    },
+    {
+      "texte": "Dans ma ville, pour devenir fort, tu donnes tes souvenirs."
+    },
+    {
+      "texte": "J'ai donné un souvenir. J'ai perdu le mauvais."
+    }
+  ],
+  "twist": "Nino (11 ans, niveau 0, narrateur) vit dans une ville où l'on échange ses souvenirs contre des niveaux, à la Borne de la place. Son grand frère Elio, niveau 61, lui tend le poing tous les soirs : « T'es prêt, Minus ? — Né prêt. » Un soir, un niveau 99 sonne. En quatre secondes, il prend à Elio son dernier souvenir, le doré : Elio s'éteint, debout. Puis il voit Nino sous la table, tend la main, et se met à pleurer sans savoir pourquoi. Pour devenir fort, Nino donne son premier souvenir : un jour de pluie, son frère qui vient le chercher à l'école. Niveau un. Mais devant la photo, le poing tendu, il ne sait plus comment son frère l'appelait : c'était dans ce souvenir-là. Le spectateur, lui, l'a entendu deux fois.",
+  "cloture": "Il m'appelait comment, déjà ?",
+  "queue": 2.0,
+  "mots_jaunes": [
+    "61",
+    "99",
+    "souvenirs",
+    "souvenir",
+    "poing",
+    "Borne",
+    "sauvegarde"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.04,
+  "scenes": [
+    {
+      "titre": "La porte",
+      "texte": "Mon frère était niveau 61. Celui qui a sonné chez nous était niveau 99. Ça a duré quatre secondes.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mon frère était niveau 61. Celui qui a sonné chez nous était niveau 99. Ça a duré quatre secondes.",
+          "pause_avant": 0.1,
+          "dit": "Mon frère était niveau soixante-et-un. Celui qui a sonné chez nous était niveau quatre-vingt-dix-neuf. Ça a duré quatre secondes."
+        }
+      ]
+    },
+    {
+      "titre": "La Borne",
+      "texte": "Dans ma ville, pour devenir fort, tu donnes tes souvenirs. Un souvenir, un niveau.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Dans ma ville, pour devenir fort, tu donnes tes souvenirs. Un souvenir, un niveau.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le boulanger",
+      "texte": "Le boulanger, il porte son four sur le dos… mais il sait plus pourquoi il aimait le pain.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le boulanger, il porte son four sur le dos… mais il sait plus pourquoi il aimait le pain.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Niveau zéro",
+      "texte": "Moi, j'suis niveau zéro. J'arrive pas à oublier.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Moi, j'suis niveau zéro. J'arrive pas à oublier.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le poing",
+      "texte": "Mon frère, il s'en fichait. Tous les soirs, il me tendait son poing. T'es prêt, Minus ? Né prêt.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mon frère, il s'en fichait. Tous les soirs, il me tendait son poing.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "elio",
+          "texte": "T'es prêt, Minus ?",
+          "pause_avant": 0.35,
+          "dit": "T'es prêt, Minusse ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Né prêt.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Hier soir",
+      "texte": "Hier soir. Toc. Toc. Toc. Minus. Sous la table.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Hier soir.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "nino",
+          "texte": "Toc. Toc. Toc.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "elio",
+          "texte": "Minus. Sous la table.",
+          "pause_avant": 0.45,
+          "dit": "Minusse. Sous la table."
+        }
+      ]
+    },
+    {
+      "titre": "Le manteau gris",
+      "texte": "Un manteau gris. Une écharpe d'enfant, trop petite pour lui. 99.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Un manteau gris. Une écharpe d'enfant, trop petite pour lui.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "99.",
+          "pause_avant": 0.45,
+          "dit": "quatre-vingt-dix-neuf."
+        }
+      ]
+    },
+    {
+      "titre": "Quatre secondes",
+      "texte": "Une seconde : mon frère frappe. Deux : le mec bouge pas. Trois : il lui prend son dernier souvenir. Quatre : mon frère s'éteint. Debout.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Une seconde : mon frère frappe.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "nino",
+          "texte": "Deux : le mec bouge pas.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "nino",
+          "texte": "Trois : il lui prend son dernier souvenir.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "nino",
+          "texte": "Quatre : mon frère s'éteint. Debout.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il pleure",
+      "texte": "Et là, il m'a vu. Il a tendu la main vers moi… et il s'est mis à pleurer. Il savait même pas pourquoi. Il est parti.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et là, il m'a vu.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tendu la main vers moi… et il s'est mis à pleurer. Il savait même pas pourquoi. Il est parti.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Un jour de pluie",
+      "texte": "Alors j'suis allé à la Borne. J'ai donné mon premier souvenir. Un jour de pluie, mon frère qui vient me chercher à l'école. Plus un.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Alors j'suis allé à la Borne. J'ai donné mon premier souvenir. Un jour de pluie, mon frère qui vient me chercher à l'école.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Plus un.",
+          "pause_avant": 0.6,
+          "dit": "Plusse un."
+        }
+      ]
+    },
+    {
+      "titre": "Le mur",
+      "texte": "J'ai serré le poing. Le mur a craqué. Niveau un.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'ai serré le poing. Le mur a craqué. Niveau un.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La photo",
+      "texte": "J'suis rentré. J'ai pris sa photo. J'ai tendu mon poing. T'es prêt… T'es prêt… Il m'appelait comment, déjà ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'suis rentré. J'ai pris sa photo. J'ai tendu mon poing.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nino",
+          "texte": "T'es prêt…",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nino",
+          "texte": "T'es prêt…",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Il m'appelait comment, déjà ?",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Toi",
+      "texte": "Toi, t'étais là. Écris-le-moi. Le film entier est sur ma chaîne. Abonne-toi, t'es ma sauvegarde.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Toi, t'étais là. Écris-le-moi.",
+          "pause_avant": 1.3
+        },
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne. Abonne-toi, t'es ma sauvegarde.",
+          "pause_avant": 0.3
+        }
+      ]
+    }
+  ],
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 1,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  }
+}

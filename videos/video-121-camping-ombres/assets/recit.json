@@ -1,0 +1,266 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "camping",
+  "episode": "camping-ombres",
+  "id": "camping-ombres",
+  "titre": "DANS CE CAMPING, LES TENTES REJOUENT CE QUE TU DIS LA NUIT… EN OMBRES ⛺",
+  "publication": {
+    "titre": "Dans ce camping, les tentes rejouent ce que tu dis la nuit… en OMBRES ⛺",
+    "bio": [
+      "Il y avait une ombre dans ma tente. Et ma tente était vide.",
+      "C'était mon beau-père. Il répétait une phrase. Depuis trois étés."
+    ],
+    "question": "Et toi, t'as déjà répété une phrase sans jamais oser la dire ?",
+    "rappel": "Règle n°35 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Famille",
+      "#BeauPere",
+      "#Camping",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Il y a une ombre dans ma tente. Ma tente est vide.",
+      "gardee": true
+    },
+    {
+      "texte": "Ma tente parle toute seule. Avec la voix de mon beau-père."
+    },
+    {
+      "texte": "Dans ce camping, les ombres restent. Les gens, non."
+    },
+    {
+      "texte": "Cette ombre répète la même phrase depuis trois étés."
+    },
+    {
+      "texte": "La nuit, ma tente rejoue ce qu'on a dit dedans."
+    }
+  ],
+  "twist": "Alma (12 ans, narratrice) campe seule avec Marc, son beau-père : trois étés ensemble, et ils se parlent comme à la caisse d'un magasin. Dans ce camping, les tentes n'oublient rien : la nuit, la toile rejoue en ombres ce qui s'est passé dedans. Ce soir, dans la sienne, l'ombre c'est lui : tout seul, à genoux devant le sac de couchage, il répète une phrase qu'il n'ose pas lui dire. « Championne ! Non. N'importe quoi. » Puis il y arrive : « Je suis pas ton père. Je le sais. Mais si un jour tu cherches quelqu'un, je suis pas loin. » Et la toile rejoue l'été d'avant, et celui d'avant : trois Marc, la même phrase, trois étés qu'il répète. Et chaque matin, il disait juste : « Bien dormi ? » Alors, le lendemain, Alma laisse une ombre à son tour ; lui la lit du dehors : « Moi non plus, je suis pas loin. » Au matin : « Bien dormi ? » et cette fois elle s'assoit à côté de lui. Le père d'Alma n'est ni mort ni critiqué : on n'en parle pas.",
+  "cloture": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "ombre",
+    "tente",
+    "beau-père",
+    "phrase",
+    "étés",
+    "loin",
+    "dormi"
+  ],
+  "mots_rouges": [
+    "vide",
+    "lui",
+    "trois",
+    "Non",
+    "juste"
+  ],
+  "voix_persos": {
+    "alma": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "marc": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Une ombre",
+      "texte": "Il y a une ombre dans ma tente. Ma tente est vide.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Il y a une ombre dans ma tente. Ma tente est vide.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Les tentes n'oublient rien",
+      "texte": "Dans ce camping, les tentes n'oublient rien. La nuit, elles rejouent ce qui s'est passé dedans. En ombres.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Dans ce camping, les tentes n'oublient rien. La nuit, elles rejouent ce qui s'est passé dedans. En ombres.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La rouge et la verte",
+      "texte": "La rouge, c'est un monsieur qui chante. La verte, une partie de cartes d'il y a vingt ans. Quelqu'un triche.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "La rouge, c'est un monsieur qui chante. La verte, une partie de cartes d'il y a vingt ans. Quelqu'un triche.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Mon beau-père",
+      "texte": "Moi, j'étais là avec mon beau-père. Juste nous deux. Trois étés qu'on se parle comme à la caisse : bonjour, merci, bonne journée.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Moi, j'étais là avec mon beau-père. Juste nous deux. Trois étés qu'on se parle comme à la caisse : bonjour, merci, bonne journée.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "C'est lui",
+      "texte": "Et cette nuit, l'ombre, dans ma tente… c'est lui.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Et cette nuit, l'ombre, dans ma tente… c'est lui.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Il répète",
+      "texte": "Bon. Alma. Je voulais te dire… Non. Trop sérieux. Salut, championne ! … Non. N'importe quoi.",
+      "repliques": [
+        {
+          "qui": "marc",
+          "texte": "Bon. Alma. Je voulais te dire… Non. Trop sérieux.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "marc",
+          "texte": "Salut, championne ! … Non. N'importe quoi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Au sac de couchage",
+      "texte": "Il parlait à mon sac de couchage. Il répétait.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Il parlait à mon sac de couchage. Il répétait.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pas loin",
+      "texte": "Je suis pas ton père. Je le sais. Mais si un jour tu cherches quelqu'un… je suis pas loin.",
+      "repliques": [
+        {
+          "qui": "marc",
+          "texte": "Je suis pas ton père. Je le sais. Mais si un jour tu cherches quelqu'un… je suis pas loin.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "L'été d'avant",
+      "texte": "Et là, la toile a rejoué l'été d'avant. Puis celui d'avant.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Et là, la toile a rejoué l'été d'avant. Puis celui d'avant.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Trois étés",
+      "texte": "La même phrase. Trois étés qu'il la répète.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "La même phrase. Trois étés qu'il la répète.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Bien dormi",
+      "texte": "Et chaque matin, il me disait juste… Bien dormi ?",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Et chaque matin, il me disait juste…",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "marc",
+          "texte": "Bien dormi ?",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Mon ombre",
+      "texte": "Alors, le lendemain, j'ai laissé une ombre, moi aussi.",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Alors, le lendemain, j'ai laissé une ombre, moi aussi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Moi non plus",
+      "texte": "Il l'a lue, tout seul, dans le noir. « Moi non plus, je suis pas loin. »",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Il l'a lue, tout seul, dans le noir. « Moi non plus, je suis pas loin. »",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le matin",
+      "texte": "Bien dormi ? Et cette fois, on a parlé jusqu'à midi.",
+      "repliques": [
+        {
+          "qui": "marc",
+          "texte": "Bien dormi ?",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "alma",
+          "texte": "Et cette fois, on a parlé jusqu'à midi.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?",
+      "repliques": [
+        {
+          "qui": "alma",
+          "texte": "Et toi, t'as déjà répété une phrase, sans jamais oser la dire ?",
+          "pause_avant": 0.8
+        }
+      ]
+    }
+  ]
+}

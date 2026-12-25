@@ -65,11 +65,11 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
       const attendus = rep.texte.split(/\s+/).filter(Boolean);
       if (attendus.length !== mots.length) throw new Error(`Réplique ${nom} : ${mots.length} mots alignés pour ${attendus.length} écrits`);
       mots.forEach((m, i) => (m.texte = attendus[i]));
-      // traitement : hauteur (durée inchangée), coupe de la queue, niveau moyen vers -19 dB
+      // traitement : hauteur (durée inchangée ; remise à 48 kHz d'abord, les clips arrivent en 44,1 kHz), coupe de la queue, niveau moyen vers -19 dB
       const fin = mots[mots.length - 1].fin + 0.12;
       const traite = path.join(dossier, `${nom}.wav`);
       const h = p.hauteur ?? 1;
-      const filtre = [`atrim=0:${fin.toFixed(3)}`, "asetpts=PTS-STARTPTS", ...(h !== 1 ? [`asetrate=${Math.round(48000 * h)}`, "aresample=48000", `atempo=${(1 / h).toFixed(4)}`] : [])].join(",");
+      const filtre = [`atrim=0:${fin.toFixed(3)}`, "asetpts=PTS-STARTPTS", ...(h !== 1 ? ["aresample=48000", `asetrate=${Math.round(48000 * h)}`, "aresample=48000", `atempo=${(1 / h).toFixed(4)}`] : [])].join(",");
       ff(["-i", brut, "-af", filtre, "-ar", "48000", "-ac", "1", traite]);
       let debut: number;
       if (rep.fond) debut = dernierDebut + (rep.pause_avant ?? 0.04);
