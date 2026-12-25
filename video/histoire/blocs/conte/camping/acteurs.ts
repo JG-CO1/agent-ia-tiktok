@@ -260,8 +260,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const v = k01(T, e.fc("effet") - 1.7, e.fc("effet") - 1.15), m = Math.sin((T - e.c("effet")) * 1.3) * (1 - v); return [ecoute(T, fa(v > 0.5 ? "normal" : "grand", v > 0.5 ? "doux" : "haut", v > 0.5 ? "sourire" : "o", oeil(-0.3 * (1 - v)), 1), { ry: -0.75, tete: [mel(-0.35 + 0.4 * m, 0.62, v), mel(-0.3, -0.12, v), 0], torse: -0.05 })];
     }
     case "laisse": {
-      const C = [G.tend(T - e.chaussure, 0.55), G.front(T - e.front2, 0.4)], p: V3 = [-0.62, 0, 4.1], j = G.jouer({ ...genouxSol(T, 1.3, 0.1) }, C), f = k01(T, e.front2 + 0.3, e.front2 + 0.55);
-      return [alma(p, 0.85, j.pose, fa(f > 0.5 ? "ferme" : "normal", f > 0.5 ? "triste" : "doux", f > 0.5 ? "pince" : "doux", oeil(0.3, 0.3)), { posture: "genoux", ouv: f > 0.3 ? 0 : borne(murmure(T) * 0.8, 0, 1) > 0.4 ? 1 : 0, etat: { glisse: true } })];
+      const C = [G.tend(T - e.chaussure, 0.55), G.front(T - e.front2, 0.4)], p: V3 = [-0.62, 0, 4.7], j = G.jouer({ ...genouxSol(T, 1.3, 0.1) }, C), f = k01(T, e.front2 + 0.3, e.front2 + 0.55);
+      return [alma(p, 0.95, j.pose, fa(f > 0.5 ? "ferme" : "normal", f > 0.5 ? "triste" : "doux", f > 0.5 ? "pince" : "doux", oeil(0.3, 0.3)), { posture: "genoux", ouv: f > 0.3 ? 0 : borne(murmure(T) * 0.8, 0, 1) > 0.4 ? 1 : 0, etat: { glisse: true } })];
     }
     case "dehors": case "lue": {
       const m = suit(J.marc, T, EM, () => 0, {}), k = k01(T, e.arrete - 0.2, e.arrete + 0.25), dis = k01(T, e.tombe - 0.2, e.tombe + 0.2);

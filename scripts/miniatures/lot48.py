@@ -33,7 +33,17 @@ def numero(quoi=(1, 2)):
                   coupe=["ELLE A", "OUBLIÉ"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
 
 
-TOUT = {"veto": veto, "numero": numero}
+def onyva(quoi=(1, 2)):
+    i = "humour-on-y-va"
+    if 1 in quoi:
+        fabriquer(f"{S}/{i}/miniature-brut-1.png", f"{D[i]}/miniature.jpg", "IL A MENTI", y=430, taille=200, couleur=JAUNE,
+                  coupe=["IL A", "MENTI"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
+    if 2 in quoi:
+        fabriquer(f"{S}/{i}/miniature-brut-2.png", f"{D[i]}/miniature_b.jpg", "DEPUIS 3 H", y=1450, taille=165, couleur=JAUNE,
+                  coupe=["DEPUIS 3 H"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.06, 1.08, 1.0))
+
+
+TOUT = {"veto": veto, "numero": numero, "onyva": onyva}
 if __name__ == "__main__":
     noms = [a for a in sys.argv[1:] if a in TOUT] or list(TOUT)
     q = tuple(int(a) for a in sys.argv[1:] if a in ("1", "2")) or (1, 2)
