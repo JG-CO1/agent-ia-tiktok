@@ -2,7 +2,7 @@
 import { PI, alea, tr, type V3 } from "../fleurs/poses";
 import { bx, cy, liste, pq, sp, tube, type Fam, type ListeO } from "../atelier/dessin";
 import { ASSISE, affiche, cadre, chaise, commode, etagere, fenetre, lit, memoLieu, mur, nuance, pileLivres, plante, radiateur, repere, sol, suspension, table, tapis, tasse } from "./kit";
-import { ARMOIRE, BASSE, BASSE_H, CHAISE_N, CHATTE_P, FEN_C, FEN_J, FOND, IMM, LIT_J, LIT_N, PORTE_A, PORTE_E, PORTE_N, REVEIL, TABLE, ZC, ZE, ZJ, pieceDe, type Lieu } from "./histoire";
+import { ARMOIRE, BASSE, BASSE_H, CHAISE_N, CHATTE_P, FEN_C, FEN_J, FOND, IMM, LIT_H, LIT_J, LIT_N, PORTE_A, PORTE_E, PORTE_N, REVEIL, TABLE, ZC, ZE, ZJ, pieceDe, type Lieu } from "./histoire";
 import { magazines, sablier, sablierNomme } from "./objets";
 import { perchoir } from "./animaux";
 import { PERCHOIR, PERCH_H } from "./histoire";
@@ -105,7 +105,7 @@ function chambre(): ListeO {
   const L = liste(), zb = -2.9, H = 4.6, C = "#4E7AB8";
   sol(L, 0, 2.4, 7.4, 11, "#B8824E"); plafond(L, 0, -0.9, 7.4, 4.4, H, "#38588A"); mur(L, [-3.6, zb], [3.6, zb], H, { c: C, plinthe: "#F0E6D4", cadre: "#F0E6D4", ouv: [{ d: 1.05 + 3.6, l: 1.6, h: 3.4 }, { d: 0.5, l: 1.5, h: 1.6, y: 1.9 }] }); mur(L, [-3.6, 4.0], [-3.6, zb], H, { c: nuance(C, 0.93), plinthe: "#F0E6D4" }); mur(L, [3.6, zb], [3.6, 4.0], H, { c: nuance(C, 0.93), plinthe: "#F0E6D4" });
   fenetre(L, [-2.35, 2.7, zb], 0, 1.5, 1.6, { rideau: "#F0B43C" }); nuit(L, -3.4, 4.6, -9, 1.5, 26, 5); bx(L, [1.85, 1.68, zb + 0.02], [1.56, 3.36, 0.12], "#F0E6D4", "bois", undefined, null, undefined, "porte"); for (const y of [0.9, 2.45]) bx(L, [1.85, y, zb + 0.1], [1.1, 1.2, 0.05], "#E0D2B8", "bois", undefined, null, undefined, N); sp(L, [1.25, 1.55, zb + 0.2], [0.15, 0.15, 0.15], "#D8B44A", "metal"); bx(L, [1.85, 0.03, zb + 0.14], [1.5, 0.05, 0.05], "#FFD890", "lum", undefined, null, 1.1, N);
-  lit(L, repere([LIT_N[0], 0, LIT_N[2]], PI / 2), [1.75, 3.4], "#7A4A2A", "#F2ECE0", "#D8583E", 0.78); table(L, repere([REVEIL[0], 0, REVEIL[2]]), [1.7, REVEIL[1], 0.72], "#A8743E", "bois", "chevet"); tasse(L, [REVEIL[0] + 0.66, REVEIL[1], REVEIL[2] + 0.05], "#4E9A80");
+  lit(L, repere([LIT_N[0], 0, LIT_N[2]], PI / 2), [1.75, 3.4], "#7A4A2A", "#F2ECE0", "#D8583E", LIT_H); table(L, repere([REVEIL[0], 0, REVEIL[2]]), [1.7, REVEIL[1], 0.72], "#A8743E", "bois", "chevet"); tasse(L, [REVEIL[0] + 0.66, REVEIL[1], REVEIL[2] + 0.05], "#4E9A80");
   affiche(L, [-0.45, 3.2, zb + 0.17], 0, [1.3, 1.0], texDessin(1)); affiche(L, [0.55, 3.55, zb + 0.17], 0, [0.7, 0.55], texDessin(0), -0.08); etagere(L, repere([3.2, 0, -0.9], -PI / 2), [1.7, 3.0, 0.56], 4, "#8A5E36", 4); tapis(L, [0.3, 0, 0.5], [3.4, 2.2], "#3E6EA8", "#F0D9A8"); suspension(L, [0.7, 3.8, -0.6], H, "#F0B43C", 0); sp(L, [2.3, 0.28, 0.3], [0.5, 0.5, 0.5], "#F0B43C", "lisse"); pileLivres(L, [-2.2, 0, 0.5], 5, 3);
   return L;
 }

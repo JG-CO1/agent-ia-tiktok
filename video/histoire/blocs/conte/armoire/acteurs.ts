@@ -2,7 +2,7 @@
 import { G, PI, debout, fen, k01, lisse, mel, pt, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
 import { assisSur, bond, flechit, mainDe, plante, regarde, respire, saisir, squelette, suit } from "../physique/mouvement";
 import { F, acteur, paume, type ActeurM, type Face, type Style } from "../atelier/persos";
-import { bx, cy, pq, sp, type ListeO } from "../atelier/dessin";
+import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { ALIEN, ARM, BOITE, CAMPEUR, COFFRE, CRIEUR, E, EAL, EC, EM, EMO, EMP, EPI, EY, GESTE, G_COURSES, G_MAMAN, G_PIRATE, G_YANIS, H, H_BOITE, H_COFFRE, J_COURSES, J_MAMIE, J_MERE, J_VOISIN, MERE_G, alea, borne, descente, lieuDe, parle, type Donnees, type Lieu4, type Moment, type Plan } from "./histoire";
 import { FEN, OEIL, OEIL_RY, fenetreP, pieceP } from "./lieux";
 import { BLEU, ECLAIR, OR, ROUGE, barbe, baudrier, cape, carte, casque, chaussette, corde, indexPointe, lovee, lunettes, pois, pull, ticket, torchon, tricorne, tricot, vers } from "./objets";
@@ -49,10 +49,10 @@ const pieds = (p: V3, ry: number, e: number, q: Pose, plie = 0): Pose => (plie >
 type OY = Partial<ActeurM> & { rx?: number; lampe?: number; baud?: boolean; lov?: boolean; pull?: boolean; vent?: number };
 /** Yanis : baskets dépareillées, casque à lampe et baudrier tant qu'il « explore » ; ensuite, LE pull. */
 function yanis(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: OY = {}): ActeurM {
-  const { lampe, baud, lov, pull: pl, vent, ...r } = o, st = pl ? YPULL : YANIS;
+  const { lampe, baud, lov, pull: pl, vent, ...r } = o, st: Style = pl ? YPULL : lampe !== undefined ? { ...YANIS, coupe: "court" } : YANIS;
   return acteur(r.id ?? "yanis", p, ry, EY, pose, st, yeux(c.T, face, 0.37), { ...r, ouv: r.ouv ?? parle(c.d, c.T, "yanis"), plus: (L, sq, T) => {
     bx(L, [0, -0.035, 0], [0.456, 0.14, 0.556], "#2E8AD8", "cuir", undefined, sq.piedD, undefined, N); bx(L, [0, -0.055, 0.29], [0.436, 0.1, 0.212], "#2E8AD8", "cuir", [0.12, 0, 0], sq.piedD, undefined, N);
-    if (pl) pq(L, [0, 0.48, 0.264], [0.66, 0.66], texMotif("eclair", ECLAIR, "#FFFFFF"), { M: sq.torse, alpha: true, rug: 0.9 }); if (lampe !== undefined) casque(L, sq.tete, lampe); if (baud) baudrier(L, sq); if (lov) lovee(L, sq.torse); if (vent !== undefined) cape(L, sq.torse, T, vent); r.plus?.(L, sq, T); } });
+    if (pl) pq(L, [0, 0.48, 0.264], [0.66, 0.66], texMotif("eclair", ECLAIR, "#FFFFFF"), { M: sq.torse, alpha: true, rug: 0.9 }); if (lampe !== undefined) { casque(L, sq.tete, lampe); for (let i = 0; i < 9; i++) { const a = -0.45 + (i / 8) * (PI + 0.9); sp(L, [0.44 * Math.cos(a), 0.62 - 0.05 * (i % 2), -0.06 - 0.42 * Math.sin(a) * (a > 0 && a < PI ? 1 : 0.1)], [0.24, 0.24, 0.24], YANIS.poil, "mat", undefined, sq.tete); } } if (baud) baudrier(L, sq); if (lov) lovee(L, sq.torse); if (vent !== undefined) cape(L, sq.torse, T, vent); r.plus?.(L, sq, T); } });
 }
 type OM = Partial<ActeurM> & { rx?: number; /** 0 = sur la tête, 1 = sur le nez ; absent = pas de lunettes */ lun?: number; jet?: number };
 /** Sa mère : robe rouge à pois, chignon, torchon sur l'épaule. Ne crie jamais, ne grimace jamais. */
@@ -91,22 +91,22 @@ const FGESTE = (k: number): Face => F(k > 0.6 ? "plisse" : "normal", k > 0.6 ? "
 /** Suspendu dans son baudrier : une main sur la corde, l'autre qui freine, les jambes qui pédalent. */
 function suspendu(c: Ctx): { p: V3; pose: Pose; k: number } {
   const { T, e } = c, y = descente(c.d, T), v = (descente(c.d, T - 0.03) - descente(c.d, T + 0.03)) / 0.06, k = borne(v / 9);
-  return { p: [0.1 * h(T, 2.3) * (1 - k), y, 0], k, pose: { y: -0.1, torse: -0.1 - 0.12 * k + 0.04 * h(T, 3), roulis: 0.07 * h(T, 2.6), tete: [0.12 * h(T, 2.2), -0.1, 0.05 * h(T, 3)], bg: [-2.55 + 0.1 * h(T, 9), 0.16, -0.75], bd: [-0.7, 0.36, -0.9 + 0.16 * h(T, 13)], jg: [-1.0 + 0.3 * h(T, 7.5), 0.18, 0.95 + 0.25 * h(T, 6)], jd: [-0.75 - 0.3 * h(T, 7.5), 0.2, 1.1 - 0.25 * h(T, 6)], ...(T < e.c("s1p2") ? { tete: [0.1, -0.42, 0.04 * h(T, 20)] as [number, number, number] } : {}) } };
+  const P: V3 = [-0.56 + 0.05 * h(T, 2.3) * (1 - k), y, 0], q: Pose = { y: -0.1, torse: -0.1 - 0.12 * k + 0.04 * h(T, 3), roulis: 0.07 * h(T, 2.6), tete: [0.12 * h(T, 2.2), -0.1, 0.05 * h(T, 3)], bg: [-2.4, 0.16, -0.75], bd: [-0.35 + 0.2 * h(T, 11), 1.15 + 0.2 * h(T, 8), -0.5], jg: [-1.0 + 0.3 * h(T, 7.5), 0.18, 0.95 + 0.25 * h(T, 6)], jd: [-0.75 - 0.3 * h(T, 7.5), 0.2, 1.1 - 0.25 * h(T, 6)], ...(T < e.c("s1p2") ? { tete: [0.1, -0.42, 0.04 * h(T, 20)] as [number, number, number] } : {}) }; return { p: P, k, pose: saisir(P, 0, EY, q, { g: [0, y + 2.02 + 0.06 * h(T, 9), 0.2] }, 1) };
 }
 function canyon(c: Ctx): ActeurM[] {
   const { T, e, p } = c, s = suspendu(c), et = { enLair: true };
-  const cordeP = (L: ListeO, sq: Sqt): void => { const B = pt(sq.torse, [0, 0.06, 0.36]); corde(L, B[0], B[2], B[1], 36); corde(L, B[0] + 0.02, B[2] - 0.02, B[1] - 9, B[1], 1); };
+  const cordeP = (L: ListeO, sq: Sqt): void => { const B = pt(sq.torse, [0.1, 0.06, 0.36]), y = s.p[1]; corde(L, 0, 0.2, y + 0.7, 36); corde(L, 0, 0.2, y - 9, y + 0.7, 1); tube(L, B, [0, y + 1.05, 0.22], 0.07, "#F2C84A", "tissu"); cy(L, [0, y + 1.02, 0.22], [0.16, 0.26, 0.12], "#C8CCD4", "metal", undefined, null, undefined, N); };
   if (p === "s1p1") return [yanis(c, s.p, 0.06 * h(T, 4), s.pose, F("grand", "haut", "o", [0, -0.6]), { lampe: 1, baud: true, ouv: 2, etat: et, plus: cordeP })];
   if (p === "s1p2") {
     const q = k01(T, e.sort - 0.06, e.sort + 0.12), a = 0.22 * h(T, 11); void q; // la tête a traversé le col ; il s'agite dans un pull dix fois trop grand
-    return [yanis(c, s.p, 0.1 * h(T, 5), { ...s.pose, torse: 0, tete: [0.3 * h(T, 6.5), 0.02, 0.1 * h(T, 5)], bg: [-0.9 + a, 0.95, -0.5], bd: [-0.9 - a, 0.95, -0.5] }, F("grand", "colere", "o", [0.3 * h(T, 5), 0], ["joues"]), { lampe: 1, etat: et, plus: (L, sq) => { cordeP(L, sq); pull(L, tr(sq.torse, [0, 1.07, 0], [0.03 * h(T, 7), 0, 0.04 * h(T, 6)], [1.72, 1.36, 2.1]), "#8A4AB0", "#F2C84A", { bras: 0.55 + 0.2 * h(T, 11), vol: 0.35 * h(T, 9), creux: true }); } })];
+    return [yanis(c, s.p, 0.1 * h(T, 5), { ...s.pose, torse: 0, tete: [0.3 * h(T, 6.5), 0.02, 0.1 * h(T, 5)], bg: [0.05, 0.05, 0], bd: [0.05, 0.05, 0], jg: [-0.12 + a, 0.06, 0.2], jd: [-0.12 - a, 0.06, 0.2] }, F("grand", "colere", "o", [0.3 * h(T, 5), 0], ["joues"]), { lampe: 1, etat: et, plus: (L, sq) => { cordeP(L, sq); pull(L, tr(sq.torse, [0, 1.07, 0], [0.03 * h(T, 7), 0, 0.04 * h(T, 6)], [1.72, 1.36, 2.1]), "#8A4AB0", "#F2C84A", { bras: 0.55 + 0.2 * h(T, 11), vol: 0.35 * h(T, 9), creux: true }); } })];
   }
   const k = k01(T, e.c("s1p3") + 0.5, e.c("s1p3") + 0.8); return [yanis(c, s.p, 0.35 * h(T, 1.4), { ...s.pose, bd: mb(s.pose.bd, [-1.15, 0.75, -0.35], k), tete: [-0.4 * h(T, 1.4), 0.08, 0.05] }, F("normal", "inquiet", "pince", [0, 0.2], ["joues"]), { lampe: 1, baud: true, etat: et, plus: cordeP })];
 }
 // ------------------------------------------------------------------ 2. Le camp, au fond du canyon
 /** Le monsieur assis sur sa boîte (`main` = point que touche sa main gauche). */
 function campeur(c: Ctx, face: Face, o: { tete?: Pose["tete"]; mainG?: V3; kg?: number; leve?: number; plus?: ActeurM["plus"]; ry?: number } = {}): ActeurM {
-  const { T } = c, P: V3 = [BOITE[0], 0, BOITE[2] + 0.22], ry = o.ry ?? 0.3, a = assisSur(T, H_BOITE, EMO, 1), lv = o.leve ?? 0, b: Pose = { ...a, torse: 0.08, tete: o.tete ?? [0, 0.05, 0], bg: [-0.6, 0.12, -0.95], bd: mb([-0.75, 0.05, -1.0], [-1.7, 0.35, -1.1], lv), jg: [(a.jg[0] ?? 0) - 0.02, 0.1, a.jg[2]] };
+  const { T } = c, P: V3 = [BOITE[0], 0, BOITE[2] + 0.22], ry = o.ry ?? 0.3, a = assisSur(T, H_BOITE, EMO, 1), lv = o.leve ?? 0, b: Pose = { ...a, torse: 0.08, tete: o.tete ?? [0, 0.05, 0], bg: mb([-0.6, 0.12, -0.95], [-1.75, 0.1, -0.95], lv), bd: [-0.75, 0.05, -1.0], jg: [(a.jg[0] ?? 0) - 0.02, 0.1, a.jg[2]] };
   return monsieur(c, P, ry, o.mainG ? saisir(P, ry, EMO, b, { g: o.mainG }, o.kg ?? 1) : b, face, { posture: "assis", plus: o.plus });
 }
 function camp(c: Ctx): ActeurM[] {
@@ -121,7 +121,7 @@ function camp(c: Ctx): ActeurM[] {
     const j = J_VOISIN(c.d), m = suit(j, T, EY), arr = T > j.t1, P: V3 = m.p, mt = fen(T, e.montre - 0.1, e.montre + 0.2, e.fc("s2p2") - 0.2, e.fc("s2p2")), co = p === "s2p3" ? k01(T, e.courage - 0.1, e.courage + 0.2) : 0, tp = co * 0.05 * Math.max(0, h(T - e.courage, 13)) * (T < e.courage + 0.75 ? 1 : 0);
     const ya = yanis(c, P, m.ry, arr ? { ...m.pose, torse: 0.03 + 0.05 * co, tete: [-0.42, 0.06 + 0.06 * co, 0.05 * h(T, 1.8)] } : m.pose, p === "s2p3" ? F(T > e.trait ? "grand" : "normal", "inquiet", co > 0.5 ? "pince" : "ferme", [-0.6, 0.1]) : F("normal", "haut", "ferme", [-0.6, 0.2]), { lampe: 1, baud: true, lov: true, ouv: 0, etat: { touche: ["chaussettes"] } });
     const ep = pt(ya.sq.torse, [-0.56, 1.06, 0.12]);
-    return [ya, campeur(c, p === "s2p3" ? F(T < e.courage ? "haut" : "normal", T < e.courage ? "triste" : "doux", "ferme", [co > 0.5 ? 0.6 : 0, T < e.courage ? -0.4 : 0]) : F(mt > 0.4 ? "bas" : "normal", mt > 0.4 ? "triste" : "haut", "ferme", [0.5, mt > 0.4 ? 0.4 : 0]), { tete: [p === "s2p3" ? mel(-0.15, 0.55, co) : 0.62 * k01(T, e.voit, e.voit + 0.25) - 0.35 * mt, -0.02 + 0.12 * mt, 0], leve: mt, mainG: [ep[0], ep[1] + tp, ep[2]], kg: co, plus: (L, sq) => { if (p === "s2p2" && mt > 0.02) { const M = pt(mainDe(sq, "d"), [0, 0, 0.05]); chaussette(L, tr(null, [M[0], M[1] + 0.02, M[2] + 0.12], [0.1 * h(T, 4), -0.5, 0.12 * h(T, 3)], 0.9), "#8A8E98", "#5A5E68"); } } })];
+    return [ya, campeur(c, p === "s2p3" ? F(T < e.courage ? "haut" : "normal", T < e.courage ? "triste" : "doux", "ferme", [co > 0.5 ? 0.6 : 0, T < e.courage ? -0.4 : 0]) : F(mt > 0.4 ? "bas" : "normal", mt > 0.4 ? "triste" : "haut", "ferme", [0.5, mt > 0.4 ? 0.4 : 0]), { tete: [p === "s2p3" ? mel(-0.15, 0.55, co) : 0.62 * k01(T, e.voit, e.voit + 0.25) - 0.35 * mt, -0.02 + 0.12 * mt, 0], leve: mt, mainG: [ep[0], ep[1] + tp, ep[2]], kg: co, plus: (L, sq) => { if (p === "s2p2" && mt > 0.02) { const M = pt(mainDe(sq, "g"), [0, 0, 0.05]); chaussette(L, tr(null, [M[0], M[1] + 0.02, M[2] + 0.12], [0.1 * h(T, 4), -0.5, 0.12 * h(T, 3)], 0.9), "#8A8E98", "#5A5E68"); } } })];
   }
   if (p === "s3p1") {
     const k = k01(T, e.pasla - 0.16, e.pasla + 0.06), cri = fen(T, e.maman - 0.04, e.maman + 0.06, e.maman + 0.5, e.maman + 0.7), tr_ = 0.03 * h(T, 34) * (cri + 0.6 * k), P: V3 = CRIEUR, b = pieds(P, 0, EY, { ...respire(debout(T), T, 0, 0.8), torse: -0.16 * cri + 0.06 * k, tete: [0.1 * tr_ + 0.35 * k * h(T, 9), mel(-0.36, -0.05, k), tr_], bg: mb([-1.95, -0.02, -1.55], [-0.95, 0.85, -0.45], k), bd: mb([-1.95, -0.02, -1.55], [-0.95, 0.85, -0.45], k) }, 0.1 * k);
@@ -129,7 +129,7 @@ function camp(c: Ctx): ActeurM[] {
   }
   if (p === "s3p3") {
     const k = k01(T, e.oui - 0.1, e.oui + 0.05), P: V3 = CRIEUR, b = pieds(P, 0, EY, { ...respire(debout(T), T, 0, 0.8), torse: mel(-0.05, 0.26, k), tete: [0, mel(0, -0.2, k) + 0.02 * h(T, 40) * k, 0], bg: mb([-0.5, 0.2, -1.2], [0.55, 0.3, -0.7], k), bd: mb([-0.5, 0.2, -1.2], [0.55, 0.3, -0.7], k) }, 0.12 * k);
-    return [yanis(c, P, 0, b, F(k > 0.5 ? "grand" : "normal", "colere", "force", [0, 0], ["joues"]), { lampe: 1, baud: true, lov: true, ouv: k > 0.3 ? 2 : 0 }), campeur(c, F("ferme", "inquiet", "pince"), { tete: [0.35, 0.18, -0.12] })];
+    return [yanis(c, P, 0, b, F(k > 0.5 ? "grand" : "normal", "colere", "force", [0, 0], ["joues"]), { lampe: 1, baud: true, lov: true, ouv: k > 0.3 ? 2 : 0 })];
   }
   if (p === "s3p5") {
     // la voix vient du ciel : tout s'assombrit, il avale sa salive, le monsieur se fait tout petit
@@ -137,8 +137,8 @@ function camp(c: Ctx): ActeurM[] {
     return [yanis(c, P, -0.1, b, F("grand", "inquiet", k > 0.5 ? "pince" : "o", [0, -0.7], ["sueur"]), { lampe: 1, baud: true, lov: true, ouv: 0 }), campeur(c, F("grand", "inquiet", "o", [0.2, -0.7]), { tete: [0.25, -0.38, 0], ry: 0.15 })];
   }
   // s5p1 : les portes du ciel s'ouvrent ; ELLE, immense, à contre-jour
-  const k = k01(T, e.ouvre, e.ouvre + 0.25), P: V3 = CRIEUR, b = pieds(P, 0.2, EY, { ...respire(debout(T), T, 0, 0.4), tete: [mel(0.05, 0.62, k), mel(-0.05, -0.28, k), 0], bg: mb([0, 0.08, -0.1], [-0.6, 0.55, -0.5], k), bd: mb([0, 0.08, -0.1], [-0.6, 0.55, -0.5], k), torse: -0.06 * k }), G0: V3 = [1.1, -2.2, -23 + 1.6 * k];
-  return [yanis(c, P, 0.2, b, F("grand", "haut", "o", [0.5, -0.4]), { lampe: 1, baud: true, lov: true, ouv: k > 0.5 ? 2 : 0 }), acteur("geante", G0, -0.04, 4.4, pieds(G0, -0.04, 4.4, { ...debout(T), bg: G.hanche(), bd: G.hanche(), tete: [0, 0.12, 0] }), { ...MAMAN, peau: "#7A4A34", haut: "#A81A26" }, F("plisse", "plat", "ferme"), { ouv: 0, figurant: true, plus: (L, sq) => torchon(L, sq.torse) })];
+  const k = k01(T, e.ouvre, e.ouvre + 0.25), P: V3 = CRIEUR, b = pieds(P, 0.2, EY, { ...respire(debout(T), T, 0, 0.4), tete: [mel(0.05, 0.62, k), mel(-0.05, -0.28, k), 0], bg: mb([0, 0.08, -0.1], [-0.6, 0.55, -0.5], k), bd: mb([0, 0.08, -0.1], [-0.6, 0.55, -0.5], k), torse: -0.06 * k }), G0: V3 = [1.15, -1.75 + 0.2 * k, -10.9], EG = 3.75;
+  return [yanis(c, P, 0.2, b, F("grand", "haut", "o", [0.5, -0.4]), { lampe: 1, baud: true, lov: true, ouv: k > 0.5 ? 2 : 0 }), acteur("geante", G0, -0.04, EG, pieds(G0, -0.04, EG, { ...debout(T), bg: G.hanche(), bd: G.hanche(), tete: [0, 0.12, 0] }), { ...MAMAN, peau: "#7A4A34", haut: "#A81A26" }, F("plisse", "plat", "ferme"), { ouv: 0, figurant: true, plus: (L, sq) => torchon(L, sq.torse) })];
 }
 // ------------------------------------------------------------------ 3. La mère, dans sa cuisine
 function cuisine(c: Ctx): ActeurM[] {
@@ -164,10 +164,10 @@ function rue(c: Ctx): ActeurM[] {
   let qc: Pose = { ...debout(T), torse: 0.34 - cb, tete: [-0.2, -0.24 + (fig ? 0.05 : 0), 0], bg: [-1.2, 0, -0.3], bd: [-1.2, 0, -0.3], jg: [-1.0 + 0.35 * Math.sin(w), 0.02, 0.9 + 0.3 * Math.cos(w)], jd: [-1.0 - 0.35 * Math.sin(w), 0.02, 0.9 - 0.3 * Math.cos(w)] }; qc = saisir(pc, VELO_RY, ec, qc, { g: pt(M, [0.4, 1.7, 0.4]), d: pt(M, [-0.4, 1.7, 0.4]) });
   r.push(acteur("cycliste", pc, VELO_RY, ec, qc, cy_, F("grand", "haut", fig ? "o" : "sourire", fig ? [0.3, -0.4] : [0, 0]), { figurant: true, ouv: 0, etat: { enLair: true } }));
   // le marchand de crêpes, la crêpe en l'air ; une petite qui saute à la corde
-  const C: V3 = [2.33, 0, -1.12]; r.push(acteur("crepier", C, -0.35, 0.95, pieds(C, -0.35, 0.95, { ...debout(T), tete: [0.05, -0.36, 0], bg: [-1.25 - 0.25 * k01(T, e.gel - 0.6, e.gel - 0.3), 0.1, -0.5], bd: [-0.8, 0.15, -0.7] }), { peau: "#F2C8A6", poil: "#C8742A", coupe: "degrade", tenue: "tablier", haut: "#FFFFFF", bas: "#3A4A6A", pied: "#3A2A24", c2: "#E8483A", acc: ["toque"] }, F("grand", "haut", "o", [0, -0.7], ["moustache"]), { figurant: true, ouv: 0, plus: (L, sq) => { const q = pt(mainDe(sq, "g"), [0, 0, 0]); cy(L, [q[0] - 0.12, q[1] + 0.02, q[2] + 0.42], [0.62, 0.06, 0.62], "#2A2E38", "metal", [0, 0, 0.1], null, undefined, N); bx(L, [q[0], q[1], q[2] + 0.1], [0.08, 0.06, 0.4], "#8A5A34", "bois", undefined, null, undefined, N); } }));
+  const C: V3 = [2.13, 0, -1.2]; r.push(acteur("crepier", C, -0.35, 0.95, pieds(C, -0.35, 0.95, { ...debout(T), tete: [0.05, -0.36, 0], bg: [-1.25 - 0.25 * k01(T, e.gel - 0.6, e.gel - 0.3), 0.1, -0.5], bd: [-0.8, 0.15, -0.7] }), { peau: "#F2C8A6", poil: "#C8742A", coupe: "degrade", tenue: "tablier", haut: "#FFFFFF", bas: "#3A4A6A", pied: "#3A2A24", c2: "#E8483A", acc: ["toque"] }, F("grand", "haut", "o", [0, -0.7], ["moustache"]), { figurant: true, ouv: 0, plus: (L, sq) => { const q = pt(mainDe(sq, "g"), [0, 0, 0]); cy(L, [q[0] - 0.12, q[1] + 0.02, q[2] + 0.42], [0.62, 0.06, 0.62], "#2A2E38", "metal", [0, 0, 0.1], null, undefined, N); bx(L, [q[0], q[1], q[2] + 0.1], [0.08, 0.06, 0.4], "#8A5A34", "bois", undefined, null, undefined, N); } }));
   const u = (T - e.gel) * 1.75 + 0.25, f = u - Math.floor(u), y = 0.62 * 4 * f * (1 - f), Q: V3 = [-2.3, y, -1.6], a = 2 * PI * f; r.push(acteur("sauteuse", Q, 0.35, 0.66, { ...pieds([Q[0], 0, Q[2]], 0.35, 0.66, { ...debout(T), tete: [0, -0.1, 0], bg: [-0.5, 0.62, -0.7], bd: [-0.5, 0.62, -0.7] }), jg: [-0.4, 0, 0.9], jd: [-0.4, 0, 0.9], pg: undefined, pd: undefined }, PETITS[1], F("grand", "haut", "sourire", [0.3, -0.2]), { figurant: true, ouv: 0, etat: { enLair: true }, plus: (L, sq) => { const g = pt(mainDe(sq, "g"), [0, 0, 0]), d_ = pt(mainDe(sq, "d"), [0, 0, 0]), m: V3 = [(g[0] + d_[0]) / 2, (g[1] + d_[1]) / 2, (g[2] + d_[2]) / 2]; let v: V3 = g; for (let i = 1; i <= 12; i++) { const s = i / 12, l = Math.sin(PI * s), w_: V3 = [mel(g[0], d_[0], s), mel(g[1], d_[1], s) - 1.35 * l * Math.cos(a), mel(g[2], d_[2], s) + 1.1 * l * Math.sin(a)]; bx(L, [(v[0] + w_[0]) / 2, (v[1] + w_[1]) / 2, (v[2] + w_[2]) / 2], [0.07, 0.07, Math.hypot(v[0] - w_[0], v[1] - w_[1], v[2] - w_[2]) + 0.03], "#F2C84A", "tissu", [-Math.atan2(w_[1] - v[1], Math.hypot(w_[0] - v[0], w_[2] - v[2])), Math.atan2(w_[0] - v[0], w_[2] - v[2]), 0], null, undefined, N); v = w_; } void m; } }));
   // un facteur au fond, les lettres suspendues
-  const X: V3 = [1.05, 0, -5.4]; r.push(acteur("facteur", X, -0.2, 0.96, pieds(X, -0.2, 0.96, { ...debout(T), tete: [0.2, -0.2, 0], bg: [-1.0, 0.7, -0.4], bd: [-1.2, 0.5, -0.4] }), { peau: "#6A4028", poil: "#17100C", coupe: "court", tenue: "veste", haut: "#2E5EA8", bas: "#2A3450", pied: "#2A2024", c2: "#F2C84A", mhaut: "tissu", c3: "#2E5EA8", acc: ["casquette"] }, F("grand", "haut", "o", [0, -0.5]), { figurant: true, ouv: 0 }));
+  const X: V3 = [-1.35, 0, -4.6]; r.push(acteur("facteur", X, 0.2, 0.96, pieds(X, 0.2, 0.96, { ...debout(T), tete: [0.2, -0.2, 0], bg: [-1.0, 0.7, -0.4], bd: [-1.2, 0.5, -0.4] }), { peau: "#6A4028", poil: "#17100C", coupe: "court", tenue: "veste", haut: "#2E5EA8", bas: "#2A3450", pied: "#2A2024", c2: "#F2C84A", mhaut: "tissu", c3: "#2E5EA8", acc: ["casquette"] }, F("grand", "haut", "o", [0, -0.5]), { figurant: true, ouv: 0 }));
   void p; return r;
 }
 // ------------------------------------------------------------------ 5. La chambre : une seconde
@@ -177,11 +177,11 @@ const parTerre = (T: number, x: number, z: number, o: Partial<Pose> = {}): { p: 
 function chambre(c: Ctx): ActeurM[] {
   const { T, e, p } = c, m = e.G1;
   if (p === "s5p2") {
-    const j = J_MERE(c.d), w = suit(j, T, EM, undefined, { amp: 0.6 }), q = parTerre(T, 0.02, 1.0, { tete: [-0.62, -0.42, 0], bg: [0.5, 0.35, -0.3], bd: [0.5, 0.35, -0.3], torse: -0.16 });
+    const j = J_MERE(c.d), w = suit(j, T, EM, undefined, { amp: 0.6 }), q = parTerre(T, 0.14, 1.35, { tete: [-0.62, -0.42, 0], bg: [0.5, 0.35, -0.3], bd: [0.5, 0.35, -0.3], torse: -0.42 });
     return [maman(c, w.p, w.ry, w.pose, F("normal", "plat", "ferme", [0.3, 0])), yanis(c, q.p, 0.1, q.pose, F("grand", "haut", "o", [-0.6, -0.5]), { lampe: 1, baud: true, ouv: 0, posture: "assis" })];
   }
   if (p === "s5p3") {
-    const g = geste(T, m, G_MAMAN, PULL_V, MAMAN.peau), b = k01(T, m.quoi, m.quoi + 0.18), q = parTerre(T, 0.02, 1.0, { tete: [mel(-0.6, 0.72, b), mel(-0.35, -0.4, b), 0], bg: [0.5, 0.35, -0.3], bd: [0.5, 0.35, -0.3], torse: -0.16 });
+    const g = geste(T, m, G_MAMAN, PULL_V, MAMAN.peau), b = k01(T, m.quoi, m.quoi + 0.18), q = parTerre(T, 0.14, 1.35, { tete: [mel(-0.6, 0.72, b), mel(-0.35, -0.4, b), 0], bg: [0.5, 0.35, -0.3], bd: [0.5, 0.35, -0.3], torse: -0.42 });
     return [maman(c, g.p, g.ry, g.pose, FGESTE(g.k), { plus: g.plus }), yanis(c, q.p, 0.1, q.pose, F("grand", "haut", "o", [b > 0.5 ? 0.6 : -0.6, -0.5]), { lampe: 1, baud: true, ouv: b > 0.5 ? 2 : 0, posture: "assis" })];
   }
   const P: V3 = [-0.3, 0, 0.75];
@@ -190,8 +190,8 @@ function chambre(c: Ctx): ActeurM[] {
     const v = k01(T, e.plie - 0.1, e.plie + 0.3), w = k01(T, e.repasse, e.repasse + 0.3), b = pieds(P, 0.12, EY, { ...respire(debout(T), T, 0, 0.1), torse: 0.05 + 0.06 * w, tete: [mel(0.55, -0.02, v), mel(-0.12, 0.05, v) + 0.1 * w, 0.06 * w], bg: [0.02, 0.05, -0.04], bd: [0.02, 0.05, -0.04] });
     return [yanis(c, P, 0.12, b, v < 0.5 ? F("grand", "haut", "o", [0.6, 0]) : F("bas", "triste", w > 0.5 ? "triste" : "ferme", [0, 0]), { lampe: w > 0.5 ? 0 : 1, baud: true, ouv: 0 })];
   }
-  const t1 = k01(T, e.tente - 0.25, e.tente), g = k01(T, e.tente + 0.12, e.tente + 0.42), P2: V3 = [-0.1, 0, 1.0], b = pieds(P2, 0.2, EY, { ...respire(debout(T), T, 0, 0.5), torse: 0.1 + 0.14 * g, tete: [mel(0, 0.6, t1) - 0.55 * g, 0.12 * t1 - 0.1 * g, 0.03 * h(T, 24) * g], bg: mb([-0.4, 0.2, -0.6], [-1.0, 0.45, -0.25], t1), bd: mb([-0.4, 0.2, -0.6], mb([-1.05, -0.3, -0.35], G.tete(), g), t1) }, 0.1 * g), Mm: V3 = [-1.55, 0, -0.35];
-  return [yanis(c, P2, 0.2, b, F("grand", g > 0.5 ? "colere" : "inquiet", "force", [g > 0.5 ? 0 : 0.6, 0.2], ["joues"]), { lampe: 0, baud: true }), maman(c, Mm, 0.45, pieds(Mm, 0.45, EM, { ...respire(debout(T), T), bg: [-0.9, -0.3, -1.45], bd: [-0.9, -0.3, -1.45], tete: [0.15, 0.1, 0.03] }), F("normal", "plat", "sourire", [0.4, 0.2]), { ouv: 0 })];
+  const t1 = k01(T, e.tente - 0.25, e.tente), g = k01(T, e.tente + 0.12, e.tente + 0.42), P2: V3 = [-0.1, 0, 1.0], b = pieds(P2, 0.2, EY, { ...respire(debout(T), T, 0, 0.5), torse: 0.1 + 0.1 * g, tete: [mel(0, 0.6, t1) - 0.55 * g, 0.12 * t1 - 0.1 * g, 0.03 * h(T, 24) * g], bg: mb([-0.4, 0.2, -0.6], [-1.0, 0.45, -0.25], t1), bd: mb([-0.4, 0.2, -0.6], mb([-1.05, -0.3, -0.35], [-0.95, 0.35, -0.45], g), t1) }, 0.1 * g), Mm: V3 = [-1.4, 0, -0.45];
+  return [yanis(c, P2, 0.2, b, F("grand", g > 0.5 ? "colere" : "inquiet", "force", [g > 0.5 ? 0 : 0.6, 0.2], ["joues"]), { lampe: 0, baud: true }), maman(c, Mm, 0.45, pieds(Mm, 0.45, EM, { ...respire(debout(T), T), bg: G.hanche(), bd: G.hanche(), tete: [0.15, 0.1, 0.03] }), F("normal", "plat", "sourire", [0.4, 0.2]), { ouv: 0 })];
 }
 // ------------------------------------------------------------------ 6. Toutes les mères ; le pirate et la sienne
 export const petitP = (i: number): V3 => { const q = pieceP(i); return [q[0] + 0.78, q[1], -0.15]; };
@@ -250,7 +250,7 @@ function dome(c: Ctx): ActeurM[] {
   return [...savants(c), yanis(c, P2, 0.35, b, F("grand", "haut", "force", [0.5, 0]), { pull: true, etat: { enLair: y.enLair } }), invite(c, { salut: 0.35, tete: [-0.35, 0.05, 0.08], face: F("joie", "haut", "sourire", [-0.4, 0]), tend: [ALIEN[0] - 0.95, 1.5, ALIEN[2] + 0.55] })];
 }
 // ------------------------------------------------------------------ 8. Toutes les mères de la ville
-const RANG: Array<{ q: number | "maman" | "mamie" | "dame"; p: V3; ry: number }> = [{ q: "maman", p: [-1.35, 0, -1.35], ry: 0.18 }, { q: "dame", p: [1.35, 0, -1.35], ry: -0.18 }, { q: "mamie", p: [2.15, 0, 0.35], ry: -0.5 }, { q: 1, p: [-2.2, 0, 0.25], ry: 0.5 }, { q: 0, p: [-2.0, 0.56, -3.75], ry: 0.12 }, { q: 3, p: [0, 0.56, -3.75], ry: 0 }, { q: 5, p: [2.0, 0.56, -3.75], ry: -0.12 }];
+const RANG: Array<{ q: number | "maman" | "mamie" | "dame"; p: V3; ry: number }> = [{ q: "maman", p: [-1.35, 0, -1.35], ry: 0.18 }, { q: "dame", p: [1.35, 0, -1.35], ry: -0.18 }, { q: "mamie", p: [2.05, 0, 0.0], ry: -0.4 }, { q: 1, p: [-2.1, 0, -0.1], ry: 0.4 }, { q: 0, p: [-2.1, 1.02, -3.75], ry: 0.12 }, { q: 3, p: [0, 1.02, -3.75], ry: 0 }, { q: 5, p: [2.1, 1.02, -3.75], ry: -0.12 }];
 function place(c: Ctx): ActeurM[] {
   const { T, e, p } = c, a = e.c("s9p1"), tour = p === "s9p1" ? 2 * PI * lisse((T - a) / Math.max(0.4, e.faites - 0.05 - a)) : 0, k = p === "s9p1" ? k01(T, e.faites - 0.12, e.faites + 0.05) : 0, hs = k01(T, e.hausse, e.hausse + 0.16) * (1 - 0.55 * k01(T, e.hausse + 0.75, e.hausse + 1.1)), P: V3 = [0, 0, 0.75];
   const b = p === "s9p1" ? pieds(P, tour, EY, { ...respire(debout(T), T, 0, 0.8), torse: -0.12 * k, tete: [0.2 * h(T, 8) * (1 - k), -0.08 - 0.12 * k, 0.03 * h(T, 34) * k], bg: mb([-0.8, 0.9, -0.5], [-1.35, 0.75, -0.6], k), bd: mb([-0.8, 0.9, -0.5], [-1.35, 0.75, -0.6], k) }, 0.05 * Math.abs(h(T, 9)) * (1 - k)) : pieds(P, 0, EY, { ...respire(debout(T), T, 0, 0.3), torse: 0.07, tete: [0, 0.1 + 0.06 * hs, 0.05], bg: [0, 0.05, -0.05], bd: [0, 0.05, -0.05] });
@@ -272,7 +272,7 @@ const bol = (L: ListeO, p: V3): void => { cy(L, p, [0.42, 0.22, 0.42], "#5AB8C8"
 function salon(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
   if (p === "s10p1" || p === "s10p2") {
-    const fg = k01(T, e.fige, e.fige + 0.15), mange = p === "s10p1" ? 0.5 + 0.5 * h(T, 7) : 0, a = assisSur(T, H_TAB, EY, 0), Y: V3 = TABOURET, B: V3 = [Y[0] + 0.05, 1.42, Y[2] + 0.62], q = saisir(Y, 0.3, EY, { ...a, torse: 0.08 + 0.06 * mange * (1 - fg), tete: p === "s10p2" ? [0.62 * h(T - e.c("s10p2"), 3.2), -0.05, 0] : [mel(0, 0.6, fg), mel(0.12, -0.06, fg), 0] }, { g: [B[0] + 0.24, B[1], B[2] - 0.05], d: [B[0] - 0.18, mel(B[1] + 0.12, B[1] + 0.32, mange * (1 - fg)), B[2] - 0.02] });
+    const fg = k01(T, e.fige, e.fige + 0.15), mange = p === "s10p1" ? 0.5 + 0.5 * h(T, 7) : 0, a = assisSur(T, H_TAB, EY, 0), Y: V3 = TABOURET, B: V3 = [Y[0] + 0.1, 1.1, Y[2] + 0.62], q = saisir(Y, 0.3, EY, { ...a, torse: 0.08 + 0.06 * mange * (1 - fg), tete: p === "s10p2" ? [0.62 * h(T - e.c("s10p2"), 3.2), -0.05, 0] : [mel(0, 0.6, fg), mel(0.12, -0.06, fg), 0] }, { g: [B[0] + 0.24, B[1], B[2] - 0.05], d: [B[0] - 0.2, mel(B[1] + 0.12, B[1] + 0.26, mange * (1 - fg)), B[2] - 0.02] });
     const ya = yanis(c, Y, 0.3, q, F(fg > 0.5 ? "grand" : "normal", fg > 0.5 ? "haut" : "plat", fg > 0.5 ? "o" : "pince", [0.6, 0.1]), { pull: true, ouv: 0, posture: "assis", plus: (L, sq) => { bol(L, B); const D = pt(mainDe(sq, "d"), [0, 0, 0.05]); bx(L, [D[0] + 0.05, D[1] + 0.06, D[2] + 0.1], [0.05, 0.05, 0.42], "#D8DCE4", "metal", [-0.5, 0.4, 0], null, undefined, N); } });
     if (p === "s10p1") {
       // elle soulève un coussin, regarde dessous, le repose
@@ -285,7 +285,7 @@ function salon(c: Ctx): ActeurM[] {
   if (p === "s10p3") { const k = k01(T, e.saTete - 0.1, e.saTete + 0.15), b = pieds(g0.p, 0.45, EY, { ...respire(debout(T), T), torse: 0.05 - 0.09 * k, tete: [0.2, mel(0.12, 0.04, k), 0], bg: mb([-0.95, -0.2, -1.2], [-0.4, 0.35, -0.5], k), bd: mb([-0.95, -0.2, -1.2], [-0.4, 0.35, -0.5], k) }); return [yanis(c, g0.p, 0.45, b, F("grand", k > 0.5 ? "haut" : "plat", k > 0.5 ? "o" : "ferme", [0.6, 0.1]), { pull: true, ouv: k > 0.5 ? 1 : 0 }), genoux(c, 0)]; }
   if (p === "s11p1") {
     // il se redresse au ralenti ; la nappe devient une cape
-    const k = lisse((T - e.leve) / 0.75), v = k01(T, e.cape - 0.15, e.cape + 0.35), b = pieds(g0.p, mel(0.5, 0.12, k), EY, { ...respire(debout(T), T, 0, 0.2), torse: mel(0.34, -0.1, k), tete: [0, mel(0.5, -0.04, k), 0], bg: mb([-0.5, 0.05, -0.6], [0.22, 0.5, -0.5], k), bd: mb([-0.5, 0.05, -0.6], [0.22, 0.5, -0.5], k) }, 0.3 * (1 - k)); return [yanis(c, g0.p, mel(0.5, 0.12, k), b, k > 0.6 ? F("plisse", "colere", "ferme", [0, 0]) : F("bas", "colere", "ferme"), { pull: true, vent: v, ouv: 0 }), genoux(c, 0)];
+    const k = lisse((T - e.leve) / 0.75), v = k01(T, e.cape - 0.15, e.cape + 0.35), b = pieds(g0.p, mel(0.5, 0.12, k), EY, { ...respire(debout(T), T, 0, 0.2), torse: mel(0.34, -0.1, k), tete: [0, mel(0.5, -0.04, k), 0], bg: mb([-0.5, 0.05, -0.6], [0.22, 0.5, -0.5], k), bd: mb([-0.5, 0.05, -0.6], [0.22, 0.5, -0.5], k) }, 0.3 * (1 - k)); return [yanis(c, g0.p, mel(0.5, 0.12, k), b, k > 0.6 ? F("plisse", "colere", "ferme", [0, 0]) : F("bas", "colere", "ferme"), { pull: true, vent: v, ouv: 0 })];
   }
   if (p === "s11p3") { const m = e.G4, L0 = (() => { const a = genoux(c, k01(T, m.quoi, m.quoi + 0.3), { main: 1 - k01(T, m.la, m.la + 0.1), face: T > m.quoi + 0.1 ? F("haut", "haut", "ferme", [-0.2, -0.7]) : undefined }); return a; })(), vise = pt(L0.sq.tete, [0, 1.0, 0.36]), g = geste(T, m, g0, vise, YANIS.peau); return [yanis(c, g.p, g.ry, g.pose, FGESTE(g.k), { pull: true, vent: 0.92 * (1 - 0.6 * k01(T, m.quoi + 0.2, m.quoi + 0.9)), plus: g.plus }), L0]; }
   if (p === "s12p1") {
@@ -307,11 +307,11 @@ function facade(c: Ctx): ActeurM[] {
   return r;
 }
 // ------------------------------------------------------------------ 10. La question
-export const CHAT_P: V3 = [0.72, 0.62, 0.35], MONSIEUR_F: V3 = [1.42, 0, -0.1];
+export const CHAT_P: V3 = [0.24, 0.62, 0.5], MONSIEUR_F: V3 = [1.42, 0, 0.1];
 /** L'oreille du chat (monde), là où est la chaussette. */
 const OREILLE: V3 = [CHAT_P[0] + 0.2, CHAT_P[1] + 1.55, CHAT_P[2] + 0.02];
 function question(c: Ctx): ActeurM[] {
-  const { T, e } = c, P: V3 = [-0.62, 0, 1.5], q = k01(T, e.c("s13p1") + 0.05, e.c("s13p1") + 0.3), t2 = k01(T, t0q(c) - 0.1, t0q(c) + 0.15), b = pieds(P, 0.06, EY, { ...respire(debout(T), T, 0, 0.1), torse: 0.06 * q, tete: [0.05 * h(T, 1.9), -0.02, 0.07 * t2], bg: mb([0.02, 0.05, -0.05], [-0.75, 0.6, -1.1], t2), bd: mb([0.02, 0.05, -0.05], [-1.2, 0.06, -0.55], q * (1 - 0.6 * t2)) });
+  const { T, e } = c, P: V3 = [-1.0, 0, 1.0], q = k01(T, e.c("s13p1") + 0.05, e.c("s13p1") + 0.3), t2 = k01(T, t0q(c) - 0.1, t0q(c) + 0.15), b = pieds(P, 0.06, EY, { ...respire(debout(T), T, 0, 0.1), torse: 0.06 * q, tete: [0.05 * h(T, 1.9), -0.02, 0.07 * t2], bg: mb([0.02, 0.05, -0.05], [-0.55, 0.12, -1.25], t2), bd: mb([0.02, 0.05, -0.05], [-1.2, 0.06, -0.55], q * (1 - 0.6 * t2)) });
   const v = k01(T, e.trouveCh, e.trouveCh + 0.25), pr = k01(T, e.prend, e.prend + 0.3), M = MONSIEUR_F, ry = mel(-0.35, -0.6, v), w = pieds(M, ry, EMO, { ...respire(debout(T, 2), T, 2), torse: 0.1 + 0.08 * v, tete: [mel(0.35 * h(T, 2.6), -0.3, v), mel(0.3, 0.1, v), 0], bg: [-0.5, 0.2, -0.6], bd: mb([-0.8, 0.1, -0.7], [-0.9, 0.5, -0.8], v) }), s = saisir(M, ry, EMO, w, { d: [OREILLE[0] + 0.16, OREILLE[1] + 0.05, OREILLE[2]] }, pr);
   return [yanis(c, P, 0.06, b, F("normal", "haut", "sourire", [0, 0], ["joues"]), { pull: true }), monsieur(c, M, ry, s, v > 0.5 ? F("grand", "haut", "rire", [-0.6, 0]) : F("bas", "triste", "ferme", [0.4 * h(T, 2.6), 0.5]), { ouv: v > 0.5 ? 1 : 0 })];
 }

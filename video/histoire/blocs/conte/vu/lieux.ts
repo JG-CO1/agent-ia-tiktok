@@ -105,7 +105,7 @@ function bain(): ListeO {
 // ------------------------------------------------------------------ Le bus du matin : plein jour, turquoise et corail
 function bus(): ListeO {
   const L = liste(), T0 = "#2FB3B8", C0 = "#FF7F62";
-  for (let i = -1; i < 3; i++) { sol(L, 0, 2.6 - i * 4.4, 4.5, 4.4, "#AEB8C4", "beton"); bx(L, [0, 0.008, 2.6 - i * 4.4], [0.9, 0.02, 4.36], "#5E6C80", "mat", N, null, N, false); bx(L, [0, 3.72, 2.6 - i * 4.4], [4.5, 0.12, 4.4], "#F6F4EC", "tole", N, null, N, false); }
+  for (let i = -1; i < 3; i++) { sol(L, 0, 2.6 - i * 4.4, 4.5, 4.4, "#AEB8C4", "beton"); for (let k = 0; k < 4; k++) bx(L, [0, -0.012, 4.26 - k * 1.1 - i * 4.4], [0.9, 0.06, 1.1], "#5E6C80", "mat", N, null, N, false); bx(L, [0, 3.72, 2.6 - i * 4.4], [4.5, 0.12, 4.4], "#F6F4EC", "tole", N, null, N, false); }
   for (const s of [-1, 1]) {
     for (let i = -1; i < 3; i++) { bx(L, [s * 2.2, 0.72, 2.6 - i * 4.4], [0.14, 1.44, 4.4], T0, "tole", N, null, N, "paroi"); bx(L, [s * 2.2, 3.34, 2.6 - i * 4.4], [0.14, 0.72, 4.4], "#F6F4EC", "tole", N, null, N, "paroi"); bx(L, [s * 1.92, 3.1, 2.6 - i * 4.4], [0.06, 0.06, 4.38], "#FFD23A", "metal", N, null, N, false); bx(L, [s * 1.2, 3.63, 2.6 - i * 4.4], [0.34, 0.05, 3.6], "#FFFFFF", "lum", N, null, 1.2, false); }
     for (let i = 0; i < 8; i++) bx(L, [s * 2.2, 2.2, 4.0 - i * 1.75], [0.18, 1.6, 0.16], "#F6F4EC", "tole", N, null, N, false);
@@ -153,7 +153,7 @@ export const H_PAPA = 0.5;
 function chantier(rond = false): ListeO {
   const L = liste();
   // vu à travers la pupille, le sol s'arrête dans l'œil : rien ne dépasse devant le globe
-  if (rond) { sol(L, 0, -5.45, 22, 11, "#D8B888", "beton"); sol(L, 0, 0.5, 2.8, 0.9, "#D8B888", "beton"); } else sol(L, 0, -3, 22, 16, "#D8B888", "beton"); if (!rond) for (let i = 0; i < 16; i++) bx(L, [-7 + 14 * alea(i * 3), 0.04, -6 + 8 * alea(i * 7)], [0.2 + 0.2 * alea(i), 0.1, 0.24], "#B89868", "pierre", [0, i, 0], null, N, false);
+  if (rond) { sol(L, 0, -5.45, 22, 11, "#D8B888", "beton"); sol(L, 0, 0.5, 2.6, 0.9, "#D8B888", "beton", 0, 0.08); } else sol(L, 0, -3, 22, 16, "#D8B888", "beton"); if (!rond) for (let i = 0; i < 16; i++) bx(L, [-7 + 14 * alea(i * 3), 0.04, -6 + 8 * alea(i * 7)], [0.2 + 0.2 * alea(i), 0.1, 0.24], "#B89868", "pierre", [0, i, 0], null, N, false);
   // assise : parpaings et planche ; à côté, la bouteille d'eau et le pain
   for (const x of [-0.42, 0.42]) bx(L, [x, 0.2, -0.05], [0.42, 0.4, 0.82], "#A8ACB0", "beton", N, null, N, "parpaing"); bx(L, [0, H_PAPA - 0.05, -0.02], [1.9, 0.1, 0.86], "#C98A4C", "bois", N, null, N, "planche");
   cy(L, [0.82, H_PAPA + 0.24, 0.1], [0.17, 0.46, 0.17], "#8FD0F0", "lisse", N, null, N, false); cy(L, [0.82, H_PAPA + 0.5, 0.1], [0.08, 0.08, 0.08], "#F0506A", "lisse", N, null, N, false);
@@ -165,7 +165,7 @@ function chantier(rond = false): ListeO {
   for (const x of [-1.9, 2.1]) { cy(L, [x * 1.9, 0.42, -0.4], [0.34, 0.84, 0.34], "#FF7A1A", "lisse", N, null, N, false); cy(L, [x * 1.9, 0.5, -0.4], [0.36, 0.14, 0.36], "#FFFFFF", "lisse", N, null, N, false); }
   // la grue, loin
   bx(L, [5.6, 8, -16], [0.6, 16, 0.6], "#FFD23A", "tole", N, null, N, false); for (let i = 0; i < 3; i++) bx(L, [-1.2 + i * 4.8, 15.4, -16], [4.8, 0.5, 0.5], "#FFD23A", "tole", N, null, N, false); tube(L, [-2, 15.2, -16], [-2, 10.6, -16], 0.07, "#2A2E38"); bx(L, [-2, 10.4, -16], [1.6, 0.3, 0.8], "#B8523A", "brique", N, null, N, false);
-  pq(L, [-0.9, 3.0, -2.5], [1.5, 0.62], texAffiche(["PAUSE", "MIDI"], "#FFF6E2", "#C8452F", 0.42), {}); for (let i = 0; i < 6; i++) { const c = COUL[i % 8]; maison(L, repere([-15 + i * 6, 0, -22 - 2 * alea(i)], 0), { l: 5, h: 6 + alea(i), p: 4, c: c[0], toit: c[1], etages: 2 }); }
+  pq(L, [-1.3, 2.62, -2.5], [1.1, 0.66], texAffiche(["PAUSE", "MIDI"], "#FFF6E2", "#C8452F", 0.42), {}); for (let i = 0; i < 6; i++) { const c = COUL[i % 8]; maison(L, repere([-15 + i * 6, 0, -22 - 2 * alea(i)], 0), { l: 5, h: 6 + alea(i), p: 4, c: c[0], toit: c[1], etages: 2 }); }
   return L;
 }
 

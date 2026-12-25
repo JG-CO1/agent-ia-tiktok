@@ -14,7 +14,7 @@ const vers = (p: V3, ry: number, e: number, q: PoseD, c: V3, k = 1, roul = 0): P
 /** Tête de Nino pendant la consultation (debout, puis à genoux). */
 export const TETE_N: V3 = [-1.0, 1.9, 0.14], TETE_NG: V3 = [-0.86, 1.62, 0.12];
 /** Front contre front : Biscotte s'avance au bord de la table. */
-export const FRONT_B: V3 = [0.92, TABLE.h, 0.06], FRONT_R = -PI / 2 + 0.12;
+export const FRONT_B: V3 = [0.92, TABLE.h, 0.55], FRONT_R = -PI / 2;
 export const poseFront = (T: number): PoseD => { const q = souffleD(ASSIS, T, 0.7); return { ...q, C: [0, 0.92, 0.12], tete: [0, 1.46, 0.5], rt: [0, 0.98, 0.0], q: { ...q.q, A: 0.16 } }; };
 
 function consult(d: Donnees, T: number): { q: PoseD; v: VieD } {
@@ -58,6 +58,8 @@ function chiot(d: Donnees, T: number): Bete {
   } else { const a = e.c("s8p5"), u = k01(T, a + 0.15, a + 0.55); ry = 0.3; q = trembleD(bouge(base, [0, 0.05 * u, 0.02], [mel(0.0, -0.12, u), mel(0.45, -0.12, u), 0]), T, mel(1.3, 0.75, u)); q = { ...q, q: { ...q.q, a0: mel(-0.75, 0.7, u), A: 0.25 * u } }; v = { or: mel(-0.5, 0.7, u), sour: mel(-0.9, 0.5, u), paup: 0.02, reg: [0, mel(0.6, -0.1, u)], mus: 0.08, humide: true, bat: 0.25 * Math.sin(T * 41), ph: T * 12 }; }
   return { id: "chiot", p, ry, e: EC, pose: q, v: { ...v, sansSablier: true, T }, bebe: true };
 }
+/** Salle d'attente : assis contre la chaise de Nino. */
+export const BIS_CH: V3 = [0.56, 0, -1.85];
 /** Coussin devant la porte : place de Biscotte. */
 export const SUR_COUSSIN: V3 = [0.42, 0.2, -0.52];
 export function biscotte(d: Donnees, T: number): Bete | null {
@@ -67,10 +69,10 @@ export function biscotte(d: Donnees, T: number): Bete | null {
   if (pl === "s1p1" || pl === "s1p2" || pl === "s1p3") {
     const L = { lueur: lueur(d, T), niv: niveau(d, T), sansSablier: false };
     if (pl === "s1p1") { // le sablier se retourne, la lumière jaillit, il sursaute de sa propre voix
-      const u = (T - 0.1) / 0.42, y = u > 0 && u < 1 ? 4 * 0.52 * u * (1 - u) : 0, sa = k01(T, 0.02, 0.18), ret = k01(T, 0.62, 0.95);
+      const u = (T - 0.02) / 0.42, y = u > 0 && u < 1 ? 4 * 0.52 * u * (1 - u) : 0, sa = k01(T, 0.02, 0.18), ret = k01(T, 0.62, 0.95);
       let q = mixD(ASSIS, { ...QUATRE, g: [[0.34, 0, 0.56], [-0.34, 0, 0.56], [0.36, 0, -0.62], [-0.36, 0, -0.62]], C: [0, 0.88, 0.3], tete: [0, 1.5, 0.6], q: { a0: 1.25, da: 0.02, y0: 0, dy: 0, A: 0.1 } }, sa); q = bouge(q, [0, 0.1 * sursaut(T, 0.5), 0], [mel(0.25, 0, sa), mel(0.1, 0.5, ret), 0.12 * Math.sin(T * 13) * (1 - ret)]);
       if (y > 0) q = { ...q, g: q.g.map((g, i) => [g[0], g[1] + (i % 2 ? 0.06 : 0.1) * Math.sin(PI * u), g[2]]) as PoseD["g"] };
-      return B([BIS_C[0] + 0.12 * k01(T, 0.1, 0.5), BIS_C[1] + y, BIS_C[2]], RB, q, { ...L, ang: PI * (1 - (1 - borne((T + 0.09) / 0.36)) ** 2.2), bal: [0.5 * sursaut(T, 0.12, 9, 0.35), 0.45 * sursaut(T, 0.05, 11, 0.3)], or: mel(0.2, 1, sa), sour: -0.5, paup: 0, reg: [0, mel(0, 0.75, ret)], mus: 0.3 * fen(T, 0, 0.06, 0.24, 0.4), bat: Math.sin(T * 17) * (1 - ret) });
+      return B([BIS_C[0] + 0.12 * k01(T, 0.02, 0.42), BIS_C[1] + y, BIS_C[2]], RB, q, { ...L, ang: PI * (1 - (1 - borne((T + 0.09) / 0.36)) ** 2.2), bal: [0.5 * sursaut(T, 0.12, 9, 0.35), 0.45 * sursaut(T, 0.05, 11, 0.3)], or: mel(0.2, 1, sa), sour: -0.5, paup: 0, reg: [0, mel(0, 0.75, ret)], mus: 0.3 * fen(T, 0, 0.06, 0.24, 0.4), bat: Math.sin(T * 17) * (1 - ret) });
     }
     const c = e.c(pl), u = k01(T, c, c + 0.5), q0 = pl === "s1p2" ? QUATRE : ASSIS, p: V3 = [BIS_C[0] + (pl === "s1p2" ? 0.12 : 0), BIS_C[1], BIS_C[2]];
     let q = souffleD(pl === "s1p2" ? bouge(QUATRE, [0, 0, 0], [0.12, mel(0.5, 0.1, u), 0.1]) : ASSIS, T, 1.2); if (pl === "s1p3") q = vers(p, RB, EB, q, [-1.3, 1.9, 0.1], 0.9, 0.24 * k01(T, c + 0.2, c + 0.7)); void q0;
@@ -78,7 +80,7 @@ export function biscotte(d: Donnees, T: number): Bete | null {
   }
   if (H.seg(d, T) === "s3p1" || pl === "s3p2" || pl === "s3p3") { const p: V3 = [0.72, 0, -1.62]; const q = vers(p, 0.12, EB, souffleD(ASSIS, T), pl === "s3p3" ? [1.6, 2.4, -0.9] : [-1.3, 1.4, -0.2], 0.8); return B(p, 0.12, q, { or: 0.4, paup: paup(0.2, T), ph: T * 3 }); }
   if (pl === "s4p1") { // la tête posée sur le genou de Nino, il lève les yeux vers lui
-    const p: V3 = [0.62, 0, -1.4], a = e.c("s4p1"), u = k01(T, a + 0.25, a + 0.9), q = vers(p, -0.5, EB, souffleD(ASSIS, T, 0.9), [-0.42, 1.55, -2.1], 0.8, -0.2 * u); return B(p, -0.5, bouge(q, [-0.04 * u, -0.05 * u, 0.03 * u]), { or: mel(0.4, -0.1, u), sour: -0.35, paup: paup(mel(0.12, 0.35, u), T), reg: [-0.4, -0.5], joie: 0.3 * u, ph: T * 5 });
+    const p = BIS_CH, a = e.c("s4p1"), u = k01(T, a + 0.25, a + 0.9), q = vers(p, -0.35, EB, souffleD(ASSIS, T, 0.9), [-0.42, 1.55, -1.6], 0.7, -0.2 * u); return B(p, -0.35, bouge(q, [-0.04 * u, -0.05 * u, 0.03 * u]), { or: mel(0.4, -0.1, u), sour: -0.35, paup: paup(mel(0.12, 0.35, u), T), reg: [-0.4, -0.5], joie: 0.3 * u, ph: T * 5 });
   }
   if (pl === "s4p2") { // trois heures : il fait face au bout du couloir, pas à la porte
     const p: V3 = [0.35, 0, -0.42], ry = -PI / 2 + 0.42, w = woufs(T, e.wouf4); let q = vers(p, ry, EB, souffleD(QUATRE, T, 1.2), [-8, 1.0, 0], 0.5); q = aboieD(q, w); return B([p[0] + 0.05 * w, p[1], p[2]], ry, { ...q, q: { ...q.q, a0: 1.05, A: 0.05 } }, { or: 0.75 + 0.25 * w, sour: 0.7, paup: 0.06 + 0.2 * w, mus: 0.9 * w, bat: 0.7 * w });

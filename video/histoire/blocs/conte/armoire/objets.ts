@@ -92,7 +92,7 @@ export function indexPointe(L: ListeO, M: M4, peau: string): void {
 /** Cape rouge qui prend le vent (repère du torse) ; `v` 0 = pend, 1 = claque à l'horizontale. */
 export function cape(L: ListeO, T: M4, t: number, v: number): void {
   const c = ROUGE; bx(L, [0, 0.98, 0.0], [0.86, 0.13, 0.62], c, "tissu", undefined, T, undefined, N); sp(L, [0, 0.94, 0.33], [0.16, 0.16, 0.1], OR, "metal", undefined, T);
-  for (let j = 0; j < 4; j++) { let M = tr(T, [-0.39 + j * 0.26, 0.96, -0.3], [0.12 + 1.02 * v, 0, (j - 1.5) * 0.07 * (0.4 + v)]); for (let i = 0; i < 6; i++) { bx(L, [0, -0.17, 0], [0.285 + 0.02 * i * v, 0.38, 0.075], (i + j) % 2 ? nuance(c, 0.9) : c, "tissu", undefined, M, undefined, N); M = tr(M, [0, -0.34, 0], [(0.1 + 0.3 * v) * Math.sin(t * 5.2 - i * 0.85 + j * 0.35) - 0.03 * v, 0, 0.05 * v * Math.sin(t * 3.7 + j)]); } }
+  for (let j = 0; j < 4; j++) { let M = tr(T, [-0.39 + j * 0.26, 0.96, -0.3], [0.12 + 0.72 * v, 0, (j - 1.5) * 0.07 * (0.4 + v) - 1.0 * v]); for (let i = 0; i < 6; i++) { bx(L, [0, -0.17, 0], [0.285 + 0.02 * i * v, 0.38, 0.075], (i + j) % 2 ? nuance(c, 0.9) : c, "tissu", undefined, M, undefined, N); M = tr(M, [0, -0.34, 0], [(0.1 + 0.3 * v) * Math.sin(t * 5.2 - i * 0.85 + j * 0.35) - 0.03 * v, 0, 0.05 * v * Math.sin(t * 3.7 + j)]); } }
 }
 /** Tricot en cours : deux aiguilles, un petit rectangle rayé, une pelote. `M` = entre les deux mains. */
 export function tricot(L: ListeO, M: M4, T: number): void { for (const s of [-1, 1]) { bx(L, [s * 0.17, 0.05, 0], [0.05, 0.72, 0.05], "#E8C88A", "bois", [0.2, 0, s * (1.05 + 0.12 * Math.sin(T * 9 + s))], M, undefined, N); } for (let i = 0; i < 4; i++) bx(L, [0, -0.09 - i * 0.12, 0.03], [0.42, 0.125, 0.09], i % 2 ? "#F2C84A" : "#8A4AB0", "laine", undefined, M, undefined, N); }

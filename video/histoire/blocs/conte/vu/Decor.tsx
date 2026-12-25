@@ -41,7 +41,7 @@ const Hublot: React.FC<{ d: Donnees; T: number }> = ({ d, T }) => {
       <mesh geometry={iris} material={m.iris} frustumCulled={false} />
       <mesh geometry={g.fond} material={m.fond} position={[0, 0, 0.02]} frustumCulled={false} />
       {/* « VU » sous l'iris, et deux petites pattes */}
-      <group rotation={[1.02, 0, 0]}>
+      <group rotation={[0.93, 0, 0]} scale={[0.92, 0.86, 1]}>
         {([[-0.2, 0, 0.27, 0.075, 0.36], [-0.1, 0, -0.27, 0.075, 0.36], [0.1, 0.02, 0, 0.075, 0.32], [0.3, 0.02, 0, 0.075, 0.32], [0.2, -0.13, 0, 0.26, 0.075]] as number[][]).map((q, i) => <mesh key={i} position={[q[0], q[1], HB.R + 0.01]} rotation={[0, 0, q[2]]} material={m.encre}><boxGeometry args={[q[3], q[4], 0.03]} /></mesh>)}
       </group>
       {[-1, 1].map((s) => <group key={s} position={[s * 0.62, -HB.R + 0.02, 0.45]}><mesh position={[0, -0.28, 0]} material={m.encre}><cylinderGeometry args={[0.13, 0.13, 0.7, 18]} /></mesh><mesh position={[0, -0.66, 0.16]} scale={[0.34, 0.2, 0.5]} material={m.encre}><sphereGeometry args={[1, 24, 16]} /></mesh></group>)}

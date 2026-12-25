@@ -47,15 +47,15 @@ export const DESSERTE: V3 = [-2.55, 0, -0.62], DESS_H = 1.24;
 /** Le grand sablier « TORTUE » : contre le mur, ou devant pour la démonstration. */
 export const TORTUE_MUR: V3 = [-3.35, 0, -2.45], TORTUE_AV: V3 = [-0.98, 0, 0.05];
 /** Salle d'attente. */
-export const CHATTE_P: V3 = [-2.95, 0, -0.75], BASSE: V3 = [-1.3, 0, -0.25], BASSE_H = 0.92, PERCHOIR: V3 = [1.62, 0, -0.95], PERCH_H = 1.5, CHAISE_N: V3 = [-0.42, 0, -2.2], PORTE_A = { x0: 1.95, l: 1.6 };
+export const CHATTE_P: V3 = [-2.95, 0, -0.75], BASSE: V3 = [-1.3, 0, -0.25], BASSE_H = 0.92, PERCHOIR: V3 = [1.62, 0, -0.95], PERCH_H = 1.5, CHAISE_N: V3 = [-0.42, 0, -2.2], PORTE_A = { x0: 1.95, l: 1.6 }, /** assise de la chaise de Nino */ ASSISE_N = 0.488;
 /** Couloir : porte de Nino (charnière à gauche), fenêtre, coussin, fond du couloir. */
 export const ZC = -1.6, PORTE_N = { x0: -0.98, l: 1.6, h: 3.4 }, FEN_C = { x: 1.95, y: 2.08, l: 1.5, h: 1.75 }, COUSSIN: V3 = [-0.1, 0, -0.45], FOND: number = -9.6;
 /** Entrée : la porte de l'appartement au milieu du mur du fond. */
 export const ZE = -2.7, PORTE_E = { x0: -0.9, l: 1.8, h: 3.5 }, VALISE_P: V3 = [1.5, 0, -1.35];
 /** Chambre d'il y a huit ans. */
-export const LIT_J: V3 = [-1.55, 0, -1.75], ARMOIRE: V3 = [1.95, 0, -2.75], FEN_J = { x: 0.0, y: 2.95, l: 1.7, h: 1.9 }, ZJ = -3.5, CHIOT: V3 = [-0.42, 0, 0.75], RC = PI / 2 + 0.32;
+export const LIT_J: V3 = [-1.55, 0, -1.75], ARMOIRE: V3 = [1.95, 0, -2.75], FEN_J = { x: 0.0, y: 2.95, l: 1.7, h: 1.9 }, ZJ = -3.5, CHIOT: V3 = [-0.42, 0, 0.75], RC = PI / 2 - 0.3;
 /** Chambre d'aujourd'hui. */
-export const LIT_N: V3 = [-0.35, 0, -1.35], REVEIL: V3 = [-0.62, 1.0, 1.15];
+export const LIT_N: V3 = [-0.35, 0, -1.35], REVEIL: V3 = [-0.62, 1.0, 1.15], /** hauteur du lit bas, assise au bord */ LIT_H = 0.42, BORD_LIT: V3 = [-0.35, 0, -0.66];
 /** Immeuble en coupe : 4 étages, 3 pièces. */
 export const IMM = { l: 3.1, h: 3.0, y0: 1.1, z: 0, p: 2.4 };
 export const pieceDe = (i: number): { x: number; y: number; et: number; col: number } => { const et = Math.floor(i / 3), col = i % 3; return { x: (col - 1) * IMM.l, y: IMM.y0 + et * IMM.h, et, col }; };
@@ -74,7 +74,7 @@ const calc = (d: Donnees) => {
     /** les dix derniers grains : le dernier tombe sur « vide » */ grains: Array.from({ length: 10 }, (_, i) => mel(dix + 0.15, vide - 0.26, (i / 9) ** 0.96)),
     parle,
     // 1. l'image 0
-    flip: 0.02, bond: 0.1, gants: 0.3,
+    flip: 0.02, bond: 0.03, gants: 0.24,
     // 2. la tortue
     tourne: t(d, 1, 10) + 0.02, eteint: f(d, 1, 14) + 0.02, prend: t(d, 1, 5),
     // 3. salle d'attente

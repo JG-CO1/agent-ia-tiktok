@@ -108,7 +108,7 @@ function rue(L: ListeO): void {
   const C = repere([2.05, 0, -0.35], -0.35); bx(L, [0, 0.55, 0], [1.5, 1.1, 0.8], "#E8653A", "bois", undefined, C, undefined, "etal"); bx(L, [0, 1.13, 0], [1.64, 0.1, 0.94], "#FFF3DC", "bois", undefined, C, undefined, "etal"); cy(L, [-0.1, 1.22, 0], [0.7, 0.09, 0.7], "#2A2E38", "metal", undefined, C, undefined, N); pq(L, [0, 0.6, 0.41], [1.3, 0.46], texBois(["CRÊPES"], 0.35, "#FFF3DC", "#B8402A"), { M: C });
 }
 function place(L: ListeO): void {
-  rueBase(L); bx(L, [0, 0.27, -3.9], [6.6, 0.54, 1.7], "#E0D4C4", "pierre", undefined, null, undefined, "estrade"); bx(L, [0, 0.52, -3.9], [6.7, 0.08, 1.8], "#F2E8DA", "pierre", undefined, null, undefined, "estrade");
+  rueBase(L); bx(L, [0, 0.5, -3.9], [6.6, 1.0, 1.7], "#E0D4C4", "pierre", undefined, null, undefined, "estrade"); bx(L, [0, 0.98, -3.9], [6.7, 0.08, 1.8], "#F2E8DA", "pierre", undefined, null, undefined, "estrade");
   for (const s of [-1, 1]) cy(L, [s * 3.3, 3.2, -4.9], [0.16, 6.4, 0.16], "#8A5A34", "bois", undefined, null, undefined, N); bx(L, [0, 5.75, -4.9], [6.5, 1.1, 0.06], "#D8232F", "tissu", undefined, null, undefined, N); pq(L, [0, 5.75, -4.86], [6.3, 1.0], texPanneau({ lignes: ["ELLES TROUVENT TOUT"], fond: "#D8232F", encre: "#FFF3DC", bord: "#FFF3DC", ratio: 0.16, neuf: true }), {}); for (let i = 0; i < 13; i++) bx(L, [-3.2 + i * 0.53, 4.98 - 0.1 * Math.sin((i / 12) * PI), -4.8], [0.34, 0.34, 0.04], ["#F2C84A", "#FFFFFF", "#5AB8C8"][i % 3], "tissu", [0, 0, PI / 4], null, undefined, N);
 }
 /** L'immeuble vu en coupe : deux colonnes, trois étages (le bas passe sous les sous-titres). */

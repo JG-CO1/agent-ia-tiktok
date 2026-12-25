@@ -60,7 +60,7 @@ const calcul = (d: Donnees) => {
     /** la cuillère se fige ; il se décale à gauche, puis à droite ; ils se tournent vers nous */ fige: 0.2, g: c("gauche") + 0.06, dr: mel(c("gauche"), fc("gauche"), 0.5), nous: t(d, 0, 9) - 0.12,
     /** la rue : elle répond vite ; lui range son téléphone ; plop */ envoie: t(d, 1, 11), range: t(d, 1, 17) + 0.05, plop: t(d, 1, 20) - 0.08,
     /** l'œil sort du téléphone ; Samir s'en va ; il souffle, il agite la main */ sort: t(d, 2, 2) - 0.1, part: t(d, 2, 5) - 0.1, souffle: t(d, 2, 8) + 0.1, agite: t(d, 2, 10) - 0.05,
-    /** les volets ; les 46 se tournent ENSEMBLE ; il referme */ ouvre: c("volets") + 0.12, tourne: t(d, 3, 11) - 0.05, claque: t(d, 4, 1) - 0.1 + 0.0,
+    /** les volets ; les 46 se tournent ENSEMBLE ; il referme */ ouvre: c("volets") + 0.12, tourne: t(d, 3, 11) - 0.05, claque: Math.max(c("claque") + 0.3, fc("claque") - 0.55),
     tourneB: c("douche") + 0.3, cart: t(d, 4, 7) - 0.15, pris: t(d, 4, 13),
     /** la copine arrive ; il remonte son col ; il part comme une vedette */ col: t(d, 5, 11) - 0.05, marche: c("vedette") - 0.4,
     touche: t(d, 6, 5) - 0.1, iris: c("un") + 0.02,

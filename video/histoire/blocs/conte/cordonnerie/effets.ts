@@ -25,6 +25,12 @@ const manonDe = (d: Donnees, T: number) => acteurs(d, T).find((a) => a.id === "m
 /** Vitesse et cap de Manon, mesurés sur deux images. */
 const allure = (d: Donnees, T: number): [number, number] => { const a = manonDe(d, T), b = manonDe(d, T - 1 / 30); if (!a || !b) return [0, 0]; const x = a.p[0] - b.p[0], z = a.p[2] - b.p[2], v = Math.hypot(x, z) * 30; return v > 9 ? [0, 0] : [v, Math.atan2(x, z)]; };
 
+/** Rien ne passe devant un visage : on retire de `G` ce qui tombe entre l'objectif et une tête. */
+function degage(L: ListeO, G: ListeO, d: Donnees, T: number, cam: Cam): void {
+  const C = cam.pos, tetes = acteurs(d, T).map((a) => { const e = a.sq.tete.elements, v = [e[12] + 0.5 * e[4] - C[0], e[13] + 0.5 * e[5] - C[1], e[14] + 0.5 * e[6] - C[2]], D = Math.hypot(v[0], v[1], v[2]); return { v: v.map((q) => q / D), D, r: 0.74 * Math.hypot(e[4], e[5], e[6]) }; });
+  for (const b of G.b) { const e = b.m.elements, w = [e[12] - C[0], e[13] - C[1], e[14] - C[2]]; if (!tetes.some(({ v, D, r }) => { const t = w[0] * v[0] + w[1] * v[1] + w[2] * v[2]; return t > 0.05 && t < D + 0.3 && (Math.hypot(w[0] - t * v[0], w[1] - t * v[1], w[2] - t * v[2]) * D) / t < r; })) L.b.push(b); }
+  L.s.push(...G.s); L.c.push(...G.c); L.p.push(...G.p);
+}
 /** Le houppier du platane : `f` = feuillage 0 (nu) .. 1, couleur. */
 export function houppier(L: ListeO, p: V3, T: number, c: string, f: number): void {
   if (f < 0.03) return; for (let i = 0; i < 40; i++) { const u = (i + 0.5) / 40, a = i * 2.4, r = Math.sqrt(1 - (2 * u - 1) ** 2), s = (0.95 + 0.55 * alea(i * 3)) * mel(0.35, 1, f); if (alea(i * 17) > f + 0.02) continue; bx(L, [p[0] + 2.7 * r * Math.sin(a) + 0.05 * h(T, 1.1, i), p[1] + 6.7 + 1.75 * (2 * u - 1), p[2] + 2.5 * r * Math.cos(a)], [s, s * 0.72, s], nuance(c, 0.8 + 0.42 * alea(i * 5)), "herbe", [0.3 * (alea(i) - 0.5), a, 0.3 * (alea(i * 9) - 0.5)], null, undefined, "~feuillage"); }
@@ -48,7 +54,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), p = H.seg(d, T), e = E(d), mini = miniature(cam);
   if (ou === "pente" || ou === "coin" || ou === "quartier" || ou === "devanture") {
-    const [v, cap] = allure(d, T), M = manonDe(d, T), q = M?.p ?? [0, 0, 0]; trainee(L, M, T, v, cap, ou === "pente" ? PENTE : 0); feuilles(L, T, { c: [q[0], q[1] + 3.2, q[2] - 1.5], s: [9, 6.6, 8] }, 42, ROUSSES, 1.1);
+    const [v, cap] = allure(d, T), M = manonDe(d, T), q = M?.p ?? [0, 0, 0]; const G = liste(); trainee(G, M, T, v, cap, ou === "pente" ? PENTE : 0); feuilles(G, T, { c: [q[0], q[1] + 3.2, q[2] - 1.5], s: [9, 6.6, 8] }, 42, ROUSSES, 1.1); degage(L, G, d, T, cam);
     if (p === "s1p1") { const c = chienP(T, e.c("s1p1")); chien(L, c.p, -0.75, T, c.s, Math.max(0, h(T, 15))); }
     // une branche rousse, floue, tout près de l'objectif
     if (!mini && (p === "s5p1" || p === "s6p2")) for (let i = 0; i < 9; i++) { const c = devant(cam, -0.98 + 0.13 * i + 0.02 * h(T, 1.4, i), -0.99 + 0.07 * (i % 3), 2.2); bx(L, c, [0.26, 0.02, 0.18], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
@@ -72,12 +78,13 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (p === "s4p3") for (let k = 0; k < 20; k++) { const a = e.film + 0.1 + k * 0.115, o = k01(T, a, a + 0.22); if (o < 0.04) continue; const u = k / 19, w = Math.min(1, u / 0.42), z = Math.max(0, (u - 0.42) / 0.58), x = 0.4 + 0.24 * lisse(Math.min(1, w * 4)) + 0.04 * Math.sin(w * 5) - 1.9 * lisse(z), y = 1.86 + 1.5 * w + 0.55 * Math.sin(z * PI * 0.75) + 0.04 * h(T, 2.4, k), tg = mel(0, 1.5, lisse(Math.min(1, z * 2.4))), s = k % 2 ? 1 : -1, c = Math.round(o * (0.72 + 0.28 * h(T, 2.2, -k * 0.6)) * 20) / 20; L.p.push({ m: tr(null, [x + s * 0.11 * Math.cos(tg), y + s * 0.11 * Math.sin(tg), 0.98 + 0.25 * z], [0, 0, tg], [0.25 * s, 0.38, 1]), tex: texEmpreinte(), alpha: true, additif: true, opac: c, brut: 1.1 }); }
     return L;
   }
-  if (ou === "appel") { feuilles(L, T, { c: [-2.4, 3, -0.8], s: [4, 6, 3] }, 16, ROUSSES, 0.7); poussiere(L, T, { c: [1.8, 2.4, -0.4], s: [2.6, 3, 2] }, 18); suspension(L, [2.35, 3.9, -1.3], 6.6, "#F2B830", 1); return L; }
+  if (ou === "appel") { const G = liste(); feuilles(G, T, { c: [-2.4, 3, -0.8], s: [4, 6, 3] }, 16, ROUSSES, 0.7); degage(L, G, d, T, cam); poussiere(L, T, { c: [1.8, 2.4, -0.4], s: [2.6, 3, 2] }, 18); suspension(L, [2.35, 3.9, -1.3], 6.6, "#F2B830", 1); return L; }
   // ---------------------------------------------------------------- l'école : l'arbre et ses saisons
   const ef = p === "s10p3", s = ef ? saison(d, T) : { aut: 1, hiv: 0, pri: 0, ete: 0 }, souv = p === "s9p1" || p === "s9p2" || p === "s10p1" || p === "s10p2", base = souv ? "#D8B04A" : "#E8872E", c = mix(mix(mix(base, "#C9A98A", s.hiv), "#FFB6D0", s.pri), "#5DB04A", s.ete);
   houppier(L, TRONC, T, c, mini ? 1 : 1 - 0.97 * s.hiv);
   const Z = { c: [0.4, 3.3, -0.4] as V3, s: [7.5, 6.8, 7] as V3 }, nb = (k: number, n: number) => Math.round(k * n);
-  if (s.aut > 0.05) feuilles(L, T, Z, nb(s.aut, ef ? 60 : 24), ROUSSES, ef ? 1.7 : 0.75); if (s.pri > 0.05) feuilles(L, T, Z, nb(s.pri, 60), ["#FFC4DA", "#FFFFFF", "#FF9ABF"], 1.2); if (s.hiv > 0.05) neige(L, T, { c: [0, 3, -3], s: [9, 6.5, 11] }, nb(s.hiv, 190), 2.2); if (s.ete > 0.05) { pluie(L, T, { c: [0, 3.2, -2.5], s: [9, 7, 9] }, nb(s.ete, 170)); impacts(L, T, { c: [0, 0.02, -2.4], s: [7, 1, 5] }, nb(s.ete, 26)); }
+  const V = liste(); if (s.aut > 0.05) feuilles(V, T, Z, nb(s.aut, ef ? 60 : 24), ROUSSES, ef ? 1.7 : 0.75); if (s.pri > 0.05) feuilles(V, T, Z, nb(s.pri, 60), ["#FFC4DA", "#FFFFFF", "#FF9ABF"], 1.2); if (s.hiv > 0.05) neige(V, T, { c: [0, 3, -3], s: [9, 6.5, 11] }, nb(s.hiv, 190), 2.2); if (s.ete > 0.05) { pluie(L, T, { c: [0, 3.2, -2.5], s: [9, 7, 9] }, nb(s.ete, 170)); impacts(L, T, { c: [0, 0.02, -2.4], s: [7, 1, 5] }, nb(s.ete, 26)); }
+  degage(L, V, d, T, cam);
   if (s.hiv > 0.03) { const o = Math.round(s.hiv * 20) / 20, P = PELOUSE; pq(L, [(P.x0 + P.x1) / 2, 0.028, (P.z0 + P.z1) / 2], [P.x1 - P.x0 + 0.9, P.z1 - P.z0 + 0.9], texNeige(), { r: [-PI / 2, 0, 0], alpha: true, opac: o, rug: 0.95 }); pq(L, [0, 0.021, -6.4], [11, 5.2], texNeige(), { r: [-PI / 2, 0, 0], alpha: true, opac: Math.round(o * 14) / 20, rug: 0.95 }); }
   if (s.pri > 0.05) for (let i = 0; i < 46; i++) { const x = PELOUSE.x0 + 0.3 + alea(i * 3) * 5.8, z = PELOUSE.z0 + 0.25 + alea(i * 7) * 4, q = 0.16 * s.pri; if (Math.abs(x - TRONC[0]) < 0.8 && Math.abs(z) < 0.8) continue; sp(L, [x, 0.06 + q * 0.7, z], [q, q, q], ["#FF8AB0", "#FFD24A", "#FFFFFF"][i % 3], "laine"); }
   // l'herbe, partout sauf là

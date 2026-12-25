@@ -17,7 +17,7 @@ export type { V3 };
 export const DECOUPE = [
   ["s1p1", 0, 0], ["s1p2", 0, 3], ["s1p3", 0, 7],
   ["s2p1", 1, 0], ["s2p2", 1, 5], ["s2p3", 1, 13],
-  ["s3p1", 2, 0], ["s3p2", 2, 9], ["s3p3", 2, 13], ["s3p4", 2, 15], ["s3p5", 2, 19],
+  ["s3p1", 2, 0], ["s3p2", 2, 8], ["s3p3", 2, 12], ["s3p4", 2, 15], ["s3p5", 2, 20],
   ["s4p1", 3, 0], ["s4p2", 3, 8],
   ["s5p1", 4, 0], ["s5p2", 4, 2], ["s5p3", 4, 4],
   ["s6p1", 5, 0], ["s6p2", 5, 5],
@@ -79,7 +79,7 @@ export const E = (d: Donnees): ReturnType<typeof calcul> => { let e = memo.get(d
 /** échelles : Yanis, sa mère, le monsieur aux chaussettes, le pirate et sa mère, la dame aux courses, l'extraterrestre */
 export const EY = 0.82, EM = 1.0, EMO = 0.98, EPI = 0.9, EMP = 0.74, EC = 1.0, EAL = 0.9;
 /** LE GESTE, repère de celui qui montre (à multiplier par son échelle) : même place, même cible, même caméra, les quatre fois. */
-export const GESTE = { ry: 0.5, cible: [2.14, 1.8, 0.12] as V3, cam: [1.2, 2.3, 8.3] as V3, vers: [1.06, 2.2, 0] as V3, fov: 47 };
+export const GESTE = { ry: 0.5, cible: [2.14, 1.8, 0.12] as V3, cam: [1.2, 2.3, 9.2] as V3, vers: [1.06, 2.2, 0] as V3, fov: 47 };
 export type Lieu4 = { p: V3; e: number };
 /** Où se tient celui qui montre : la mère, la mère du pirate, la dame aux courses, Yanis. */
 export const G_MAMAN: Lieu4 = { p: [-1.05, 0, 0.1], e: EM }, G_PIRATE: Lieu4 = { p: [-1.05, 0, 0.6], e: EMP }, G_COURSES: Lieu4 = { p: [-1.1, 0, 0.6], e: EC }, G_YANIS: Lieu4 = { p: [-0.95, 0, 0.5], e: EY };
@@ -94,14 +94,14 @@ export const CAMPEUR: V3 = [0.32, 0, -0.2], CRIEUR: V3 = [0.75, 0, 0.9];
 /** Chambre : l'armoire (façade en z = ARM[2]), la petite tente. */
 export const ARM: V3 = [1.1, 0, -0.55], TENTE_P: V3 = [1.25, 0, 0.55];
 /** Île : le coffre, le perchoir ; la barque de la mère du pirate. */
-export const COFFRE: V3 = [G_PIRATE.p[0] + EMP * GESTE.cible[0] + 0.12, 0.28, 0.62], H_COFFRE = 1.02;
+export const COFFRE: V3 = [G_PIRATE.p[0] + EMP * GESTE.cible[0] + 0.02, 0.28, 0.62], H_COFFRE = 1.02;
 /** Observatoire : l'extraterrestre fait la queue derrière les trois savants. */
 export const ALIEN: V3 = [G_COURSES.p[0] + GESTE.cible[0] + 0.12, 0, 0.62];
 /** Salon : la mère à genoux, les lunettes sur la tête. */
 export const MERE_G: V3 = [G_YANIS.p[0] + EY * GESTE.cible[0] + 0.22, 0, 0.52];
 export const J_VOISIN = (d: Donnees): Trajet => trajet([[2.7, 1.5], [CAMPEUR[0], CAMPEUR[2]]], E(d).c("s2p2") - 0.35, 2.4, { ryFin: -0.35 });
-export const J_MAMIE = (d: Donnees): Trajet => trajet([[-3.3, 1.9], [G_PIRATE.p[0], G_PIRATE.p[2]]], E(d).c("s7p3") - 0.3, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s7p3") - 0.1 });
-export const J_COURSES = (d: Donnees): Trajet => trajet([[-4.2, 1.9], [G_COURSES.p[0], G_COURSES.p[2]]], E(d).c("s8p3") - 0.7, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s8p3") - 0.25 });
+export const J_MAMIE = (d: Donnees): Trajet => trajet([[-2.5, 1.7], [G_PIRATE.p[0], G_PIRATE.p[2]]], E(d).c("s7p3") - 0.15, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s7p3") - 0.1 });
+export const J_COURSES = (d: Donnees): Trajet => trajet([[-3.5, 1.7], [G_COURSES.p[0], G_COURSES.p[2]]], E(d).c("s8p3") - 0.4, 1.8, { ryFin: GESTE.ry, arrivee: E(d).fc("s8p3") - 0.25 });
 export const J_MERE = (d: Donnees): Trajet => trajet([[-4.4, 1.2], [G_MAMAN.p[0], G_MAMAN.p[2]]], E(d).c("s5p2") - 1.2, 3.0, { ryFin: GESTE.ry, arrivee: E(d).c("s5p2") + 0.45 });
 
 /** Pas réels d'un trajet humain (un son par appui). */

@@ -1,1 +1,1386 @@
-{"duree": 75.977, "mots": [{"texte": "Mon", "debut": 0.1, "fin": 0.289, "scene": 0}, {"texte": "chien", "debut": 0.289, "fin": 0.569, "scene": 0}, {"texte": "m'a", "debut": 0.569, "fin": 0.758, "scene": 0}, {"texte": "parlé.", "debut": 0.758, "fin": 1.037, "scene": 0}, {"texte": "Une", "debut": 1.285, "fin": 1.475, "scene": 0}, {"texte": "minute.", "debut": 1.475, "fin": 1.799, "scene": 0}, {"texte": "Pas", "debut": 2.047, "fin": 2.236, "scene": 0}, {"texte": "une", "debut": 2.236, "fin": 2.425, "scene": 0}, {"texte": "de", "debut": 2.425, "fin": 2.57, "scene": 0}, {"texte": "plus.", "debut": 2.57, "fin": 2.804, "scene": 0}, {"texte": "Dans", "debut": 3.502, "fin": 3.768, "scene": 1}, {"texte": "ma", "debut": 3.768, "fin": 3.932, "scene": 1}, {"texte": "ville,", "debut": 3.932, "fin": 4.249, "scene": 1}, {"texte": "une", "debut": 4.378, "fin": 4.593, "scene": 1}, {"texte": "vétérinaire", "debut": 4.593, "fin": 5.217, "scene": 1}, {"texte": "prête", "debut": 5.217, "fin": 5.535, "scene": 1}, {"texte": "une", "debut": 5.535, "fin": 5.75, "scene": 1}, {"texte": "voix", "debut": 5.75, "fin": 6.016, "scene": 1}, {"texte": "aux", "debut": 6.016, "fin": 6.231, "scene": 1}, {"texte": "animaux.", "debut": 6.231, "fin": 6.651, "scene": 1}, {"texte": "Un", "debut": 6.933, "fin": 7.097, "scene": 1}, {"texte": "tour", "debut": 7.097, "fin": 7.363, "scene": 1}, {"texte": "de", "debut": 7.363, "fin": 7.527, "scene": 1}, {"texte": "sablier,", "debut": 7.527, "fin": 7.947, "scene": 1}, {"texte": "et", "debut": 8.075, "fin": 8.239, "scene": 1}, {"texte": "c'est", "debut": 8.239, "fin": 8.556, "scene": 1}, {"texte": "fini.", "debut": 8.556, "fin": 8.823, "scene": 1}, {"texte": "Encore", "debut": 9.504, "fin": 9.843, "scene": 2}, {"texte": "du", "debut": 9.843, "fin": 9.994, "scene": 2}, {"texte": "saumon", "debut": 9.994, "fin": 10.333, "scene": 2}, {"texte": "?!", "debut": 10.333, "fin": 10.39, "scene": 2}, {"texte": "Le", "debut": 10.999, "fin": 11.158, "scene": 2}, {"texte": "poisson", "debut": 11.158, "fin": 11.565, "scene": 2}, {"texte": "rouge,", "debut": 11.565, "fin": 11.873, "scene": 2}, {"texte": "il", "debut": 11.997, "fin": 12.156, "scene": 2}, {"texte": "avait", "debut": 12.156, "fin": 12.464, "scene": 2}, {"texte": "oublié", "debut": 12.464, "fin": 12.822, "scene": 2}, {"texte": "sa", "debut": 12.822, "fin": 12.98, "scene": 2}, {"texte": "question.", "debut": 12.98, "fin": 13.437, "scene": 2}, {"texte": "Et", "debut": 13.711, "fin": 13.87, "scene": 2}, {"texte": "le", "debut": 13.87, "fin": 14.028, "scene": 2}, {"texte": "perroquet", "debut": 14.028, "fin": 14.535, "scene": 2}, {"texte": "a", "debut": 14.535, "fin": 14.644, "scene": 2}, {"texte": "dit", "debut": 14.644, "fin": 14.853, "scene": 2}, {"texte": ":", "debut": 14.853, "fin": 14.913, "scene": 2}, {"texte": "non", "debut": 15.037, "fin": 15.245, "scene": 2}, {"texte": "merci,", "debut": 15.245, "fin": 15.553, "scene": 2}, {"texte": "moi,", "debut": 15.677, "fin": 15.886, "scene": 2}, {"texte": "ça", "debut": 16.01, "fin": 16.169, "scene": 2}, {"texte": "va.", "debut": 16.169, "fin": 16.328, "scene": 2}, {"texte": "Moi,", "debut": 17.101, "fin": 17.316, "scene": 3}, {"texte": "j'en", "debut": 17.444, "fin": 17.711, "scene": 3}, {"texte": "avais", "debut": 17.711, "fin": 18.028, "scene": 3}, {"texte": "une", "debut": 18.028, "fin": 18.244, "scene": 3}, {"texte": "seule.", "debut": 18.244, "fin": 18.561, "scene": 3}, {"texte": "Pourquoi", "debut": 18.843, "fin": 19.314, "scene": 3}, {"texte": "Biscotte", "debut": 19.314, "fin": 19.786, "scene": 3}, {"texte": "aboie", "debut": 19.786, "fin": 20.103, "scene": 3}, {"texte": "toutes", "debut": 20.103, "fin": 20.472, "scene": 3}, {"texte": "les", "debut": 20.472, "fin": 20.687, "scene": 3}, {"texte": "nuits,", "debut": 20.687, "fin": 21.005, "scene": 3}, {"texte": "à", "debut": 21.133, "fin": 21.246, "scene": 3}, {"texte": "trois", "debut": 21.246, "fin": 21.563, "scene": 3}, {"texte": "heures,", "debut": 21.563, "fin": 21.932, "scene": 3}, {"texte": "devant", "debut": 22.06, "fin": 22.429, "scene": 3}, {"texte": "ma", "debut": 22.429, "fin": 22.593, "scene": 3}, {"texte": "chambre", "debut": 22.593, "fin": 23.013, "scene": 3}, {"texte": "?", "debut": 23.013, "fin": 23.074, "scene": 3}, {"texte": "Il", "debut": 23.356, "fin": 23.52, "scene": 3}, {"texte": "réveille", "debut": 23.52, "fin": 23.991, "scene": 3}, {"texte": "tout", "debut": 23.991, "fin": 24.258, "scene": 3}, {"texte": "l'immeuble.", "debut": 24.258, "fin": 24.831, "scene": 3}, {"texte": "Les", "debut": 25.563, "fin": 25.77, "scene": 4}, {"texte": "voisins", "debut": 25.77, "fin": 26.173, "scene": 4}, {"texte": "en", "debut": 26.173, "fin": 26.33, "scene": 4}, {"texte": "peuvent", "debut": 26.33, "fin": 26.733, "scene": 4}, {"texte": "plus.", "debut": 26.733, "fin": 26.989, "scene": 4}, {"texte": "On", "debut": 27.259, "fin": 27.417, "scene": 4}, {"texte": "m'a", "debut": 27.417, "fin": 27.623, "scene": 4}, {"texte": "dit", "debut": 27.623, "fin": 27.83, "scene": 4}, {"texte": ":", "debut": 27.83, "fin": 27.889, "scene": 4}, {"texte": "soit", "debut": 28.012, "fin": 28.267, "scene": 4}, {"texte": "il", "debut": 28.267, "fin": 28.424, "scene": 4}, {"texte": "arrête,", "debut": 28.424, "fin": 28.778, "scene": 4}, {"texte": "soit", "debut": 28.901, "fin": 29.157, "scene": 4}, {"texte": "il", "debut": 29.157, "fin": 29.314, "scene": 4}, {"texte": "part.", "debut": 29.314, "fin": 29.57, "scene": 4}, {"texte": "Une", "debut": 30.34, "fin": 30.517, "scene": 5}, {"texte": "minute.", "debut": 30.517, "fin": 30.82, "scene": 5}, {"texte": "Choisis", "debut": 31.051, "fin": 31.396, "scene": 5}, {"texte": "bien.", "debut": 31.396, "fin": 31.615, "scene": 5}, {"texte": "Pourquoi", "debut": 32.246, "fin": 32.677, "scene": 6}, {"texte": "t'aboies,", "debut": 32.677, "fin": 33.109, "scene": 6}, {"texte": "la", "debut": 33.226, "fin": 33.376, "scene": 6}, {"texte": "nuit", "debut": 33.376, "fin": 33.619, "scene": 6}, {"texte": "?", "debut": 33.619, "fin": 33.675, "scene": 6}, {"texte": "Ben…", "debut": 34.533, "fin": 34.71, "scene": 6}, {"texte": "pour", "debut": 34.941, "fin": 35.16, "scene": 6}, {"texte": "les", "debut": 35.16, "fin": 35.337, "scene": 6}, {"texte": "cauchemars.", "debut": 35.337, "fin": 35.808, "scene": 6}, {"texte": "Quand", "debut": 36.639, "fin": 36.94, "scene": 7}, {"texte": "t'étais", "debut": 36.94, "fin": 37.337, "scene": 7}, {"texte": "petit,", "debut": 37.337, "fin": 37.638, "scene": 7}, {"texte": "tu", "debut": 37.759, "fin": 37.914, "scene": 7}, {"texte": "criais,", "debut": 37.914, "fin": 38.264, "scene": 7}, {"texte": "la", "debut": 38.385, "fin": 38.54, "scene": 7}, {"texte": "nuit.", "debut": 38.54, "fin": 38.792, "scene": 7}, {"texte": "J'aboyais,", "debut": 39.059, "fin": 39.553, "scene": 7}, {"texte": "et", "debut": 39.675, "fin": 39.83, "scene": 7}, {"texte": "ils", "debut": 39.83, "fin": 40.033, "scene": 7}, {"texte": "partaient.", "debut": 40.033, "fin": 40.528, "scene": 7}, {"texte": "J'avais", "debut": 40.795, "fin": 41.192, "scene": 7}, {"texte": "peur", "debut": 41.192, "fin": 41.444, "scene": 7}, {"texte": "aussi.", "debut": 41.444, "fin": 41.745, "scene": 7}, {"texte": "J'aboyais", "debut": 42.012, "fin": 42.506, "scene": 7}, {"texte": "quand", "debut": 42.506, "fin": 42.807, "scene": 7}, {"texte": "même.", "debut": 42.807, "fin": 43.059, "scene": 7}, {"texte": "Mais…", "debut": 43.926, "fin": 44.164, "scene": 8}, {"texte": "j'en", "debut": 44.416, "fin": 44.654, "scene": 8}, {"texte": "fais", "debut": 44.654, "fin": 44.892, "scene": 8}, {"texte": "plus,", "debut": 44.892, "fin": 45.13, "scene": 8}, {"texte": "des", "debut": 45.244, "fin": 45.437, "scene": 8}, {"texte": "cauchemars.", "debut": 45.437, "fin": 45.95, "scene": 8}, {"texte": "Depuis", "debut": 46.201, "fin": 46.531, "scene": 8}, {"texte": "des", "debut": 46.531, "fin": 46.723, "scene": 8}, {"texte": "années", "debut": 46.723, "fin": 47.053, "scene": 8}, {"texte": "!", "debut": 47.053, "fin": 47.108, "scene": 8}, {"texte": "Je", "debut": 48.16, "fin": 48.278, "scene": 8}, {"texte": "sais.", "debut": 48.278, "fin": 48.469, "scene": 8}, {"texte": "De", "debut": 48.672, "fin": 48.79, "scene": 8}, {"texte": "rien.", "debut": 48.79, "fin": 48.981, "scene": 8}, {"texte": "Il", "debut": 49.984, "fin": 50.137, "scene": 9}, {"texte": "restait", "debut": 50.137, "fin": 50.529, "scene": 9}, {"texte": "dix", "debut": 50.529, "fin": 50.73, "scene": 9}, {"texte": "secondes.", "debut": 50.73, "fin": 51.17, "scene": 9}, {"texte": "J'avais", "debut": 51.433, "fin": 51.826, "scene": 9}, {"texte": "mille", "debut": 51.826, "fin": 52.122, "scene": 9}, {"texte": "questions.", "debut": 52.122, "fin": 52.61, "scene": 9}, {"texte": "Lui,", "debut": 52.873, "fin": 53.074, "scene": 9}, {"texte": "il", "debut": 53.194, "fin": 53.347, "scene": 9}, {"texte": "en", "debut": 53.347, "fin": 53.5, "scene": 9}, {"texte": "avait", "debut": 53.5, "fin": 53.797, "scene": 9}, {"texte": "une.", "debut": 53.797, "fin": 53.998, "scene": 9}, {"texte": "Le", "debut": 54.861, "fin": 55.007, "scene": 10}, {"texte": "matin,", "debut": 55.007, "fin": 55.289, "scene": 10}, {"texte": "tu", "debut": 55.403, "fin": 55.549, "scene": 10}, {"texte": "pars.", "debut": 55.549, "fin": 55.786, "scene": 10}, {"texte": "Tu", "debut": 56.037, "fin": 56.183, "scene": 10}, {"texte": "reviens", "debut": 56.183, "fin": 56.556, "scene": 10}, {"texte": "toujours,", "debut": 56.556, "fin": 56.976, "scene": 10}, {"texte": "hein", "debut": 57.09, "fin": 57.327, "scene": 10}, {"texte": "?", "debut": 57.327, "fin": 57.381, "scene": 10}, {"texte": "Toujours.", "debut": 58.332, "fin": 58.671, "scene": 10}, {"texte": "Le", "debut": 59.774, "fin": 59.929, "scene": 11}, {"texte": "sablier", "debut": 59.929, "fin": 60.326, "scene": 11}, {"texte": "était", "debut": 60.326, "fin": 60.626, "scene": 11}, {"texte": "vide.", "debut": 60.626, "fin": 60.877, "scene": 11}, {"texte": "Il", "debut": 61.144, "fin": 61.298, "scene": 11}, {"texte": "a", "debut": 61.298, "fin": 61.405, "scene": 11}, {"texte": "juste", "debut": 61.405, "fin": 61.705, "scene": 11}, {"texte": "remué", "debut": 61.705, "fin": 62.005, "scene": 11}, {"texte": "la", "debut": 62.005, "fin": 62.16, "scene": 11}, {"texte": "queue.", "debut": 62.16, "fin": 62.46, "scene": 11}, {"texte": "Cette", "debut": 63.726, "fin": 64.03, "scene": 12}, {"texte": "nuit,", "debut": 64.03, "fin": 64.284, "scene": 12}, {"texte": "à", "debut": 64.407, "fin": 64.514, "scene": 12}, {"texte": "trois", "debut": 64.514, "fin": 64.818, "scene": 12}, {"texte": "heures,", "debut": 64.818, "fin": 65.171, "scene": 12}, {"texte": "il", "debut": 65.293, "fin": 65.45, "scene": 12}, {"texte": "a", "debut": 65.45, "fin": 65.557, "scene": 12}, {"texte": "aboyé.", "debut": 65.557, "fin": 65.861, "scene": 12}, {"texte": "Personne", "debut": 66.13, "fin": 66.581, "scene": 12}, {"texte": "a", "debut": 66.581, "fin": 66.689, "scene": 12}, {"texte": "râlé.", "debut": 66.689, "fin": 66.943, "scene": 12}, {"texte": "Papa", "debut": 67.213, "fin": 67.467, "scene": 12}, {"texte": "avait", "debut": 67.467, "fin": 67.771, "scene": 12}, {"texte": "mis", "debut": 67.771, "fin": 67.977, "scene": 12}, {"texte": "un", "debut": 67.977, "fin": 68.133, "scene": 12}, {"texte": "coussin", "debut": 68.133, "fin": 68.535, "scene": 12}, {"texte": "devant", "debut": 68.535, "fin": 68.888, "scene": 12}, {"texte": "ma", "debut": 68.888, "fin": 69.044, "scene": 12}, {"texte": "porte.", "debut": 69.044, "fin": 69.348, "scene": 12}, {"texte": "Et", "debut": 69.617, "fin": 69.774, "scene": 12}, {"texte": "moi,", "debut": 69.774, "fin": 69.98, "scene": 12}, {"texte": "j'ai", "debut": 70.102, "fin": 70.357, "scene": 12}, {"texte": "dit", "debut": 70.357, "fin": 70.563, "scene": 12}, {"texte": "merci.", "debut": 70.563, "fin": 70.866, "scene": 12}, {"texte": "Et", "debut": 72.036, "fin": 72.192, "scene": 13}, {"texte": "toi,", "debut": 72.192, "fin": 72.398, "scene": 13}, {"texte": "ton", "debut": 72.521, "fin": 72.727, "scene": 13}, {"texte": "animal,", "debut": 72.727, "fin": 73.08, "scene": 13}, {"texte": "tu", "debut": 73.202, "fin": 73.359, "scene": 13}, {"texte": "lui", "debut": 73.359, "fin": 73.565, "scene": 13}, {"texte": "demanderais", "debut": 73.565, "fin": 74.163, "scene": 13}, {"texte": "quoi", "debut": 74.163, "fin": 74.418, "scene": 13}, {"texte": "?", "debut": 74.418, "fin": 74.477, "scene": 13}], "scenes": [{"debut": 0.0, "fin": 3.052}, {"debut": 3.052, "fin": 9.104}, {"debut": 9.104, "fin": 16.601}, {"debut": 16.601, "fin": 25.113}, {"debut": 25.113, "fin": 29.84}, {"debut": 29.84, "fin": 31.846}, {"debut": 31.846, "fin": 36.039}, {"debut": 36.039, "fin": 43.326}, {"debut": 43.326, "fin": 49.184}, {"debut": 49.184, "fin": 54.261}, {"debut": 54.261, "fin": 58.874}, {"debut": 58.874, "fin": 62.726}, {"debut": 62.726, "fin": 71.136}, {"debut": 71.136, "fin": 74.746}], "repliques": [{"qui": "nino", "scene": 0, "debut": 0.1, "fin": 2.804, "mot0": 0, "mot1": 9}, {"qui": "nino", "scene": 1, "debut": 3.502, "fin": 8.823, "mot0": 10, "mot1": 26}, {"qui": "chatte", "scene": 2, "debut": 9.504, "fin": 10.39, "mot0": 27, "mot1": 30}, {"qui": "nino", "scene": 2, "debut": 10.999, "fin": 16.328, "mot0": 31, "mot1": 49}, {"qui": "nino", "scene": 3, "debut": 17.101, "fin": 24.831, "mot0": 50, "mot1": 71}, {"qui": "nino", "scene": 4, "debut": 25.563, "fin": 29.57, "mot0": 72, "mot1": 86}, {"qui": "docteure", "scene": 5, "debut": 30.34, "fin": 31.615, "mot0": 87, "mot1": 90}, {"qui": "nino", "scene": 6, "debut": 32.246, "fin": 33.675, "mot0": 91, "mot1": 95}, {"qui": "biscotte", "scene": 6, "debut": 34.533, "fin": 35.808, "mot0": 96, "mot1": 99}, {"qui": "biscotte", "scene": 7, "debut": 36.639, "fin": 43.059, "mot0": 100, "mot1": 116}, {"qui": "nino", "scene": 8, "debut": 43.926, "fin": 47.108, "mot0": 117, "mot1": 126}, {"qui": "biscotte", "scene": 8, "debut": 48.16, "fin": 48.981, "mot0": 127, "mot1": 130}, {"qui": "nino", "scene": 9, "debut": 49.984, "fin": 53.998, "mot0": 131, "mot1": 142}, {"qui": "biscotte", "scene": 10, "debut": 54.861, "fin": 57.381, "mot0": 143, "mot1": 151}, {"qui": "nino", "scene": 10, "debut": 58.332, "fin": 58.671, "mot0": 152, "mot1": 152}, {"qui": "nino", "scene": 11, "debut": 59.774, "fin": 62.46, "mot0": 153, "mot1": 162}, {"qui": "nino", "scene": 12, "debut": 63.726, "fin": 70.866, "mot0": 163, "mot1": 186}, {"qui": "nino", "scene": 13, "debut": 72.036, "fin": 74.477, "mot0": 187, "mot1": 195}], "voix": null, "estime": true}
+{
+  "duree": 79.69380952380953,
+  "mots": [
+    {
+      "texte": "Mon",
+      "debut": 0.10809523809523808,
+      "fin": 0.3366666666666666,
+      "scene": 0
+    },
+    {
+      "texte": "chien",
+      "debut": 0.4128571428571429,
+      "fin": 0.5652380952380952,
+      "scene": 0
+    },
+    {
+      "texte": "m'a",
+      "debut": 0.6414285714285715,
+      "fin": 0.7938095238095237,
+      "scene": 0
+    },
+    {
+      "texte": "parlé.",
+      "debut": 0.87,
+      "fin": 1.3652380952380954,
+      "scene": 0
+    },
+    {
+      "texte": "Une",
+      "debut": 1.5557142857142856,
+      "fin": 1.631904761904762,
+      "scene": 0
+    },
+    {
+      "texte": "minute.",
+      "debut": 1.7080952380952379,
+      "fin": 2.165238095238095,
+      "scene": 0
+    },
+    {
+      "texte": "Pas",
+      "debut": 2.3176190476190475,
+      "fin": 2.546190476190476,
+      "scene": 0
+    },
+    {
+      "texte": "une",
+      "debut": 2.6223809523809525,
+      "fin": 2.7747619047619048,
+      "scene": 0
+    },
+    {
+      "texte": "de",
+      "debut": 2.8509523809523807,
+      "fin": 2.927142857142857,
+      "scene": 0
+    },
+    {
+      "texte": "plus.",
+      "debut": 3.1176190476190477,
+      "fin": 3.612857142857143,
+      "scene": 0
+    },
+    {
+      "texte": "Dans",
+      "debut": 3.965238095238095,
+      "fin": 4.117619047619048,
+      "scene": 1
+    },
+    {
+      "texte": "ma",
+      "debut": 4.193809523809524,
+      "fin": 4.2700000000000005,
+      "scene": 1
+    },
+    {
+      "texte": "ville,",
+      "debut": 4.346190476190476,
+      "fin": 4.803333333333333,
+      "scene": 1
+    },
+    {
+      "texte": "une",
+      "debut": 4.87952380952381,
+      "fin": 4.9557142857142855,
+      "scene": 1
+    },
+    {
+      "texte": "vétérinaire",
+      "debut": 5.031904761904761,
+      "fin": 5.641428571428571,
+      "scene": 1
+    },
+    {
+      "texte": "prête",
+      "debut": 5.717619047619047,
+      "fin": 5.946190476190476,
+      "scene": 1
+    },
+    {
+      "texte": "une",
+      "debut": 6.022380952380952,
+      "fin": 6.098571428571429,
+      "scene": 1
+    },
+    {
+      "texte": "voix",
+      "debut": 6.174761904761904,
+      "fin": 6.3271428571428565,
+      "scene": 1
+    },
+    {
+      "texte": "aux",
+      "debut": 6.403333333333332,
+      "fin": 6.555714285714285,
+      "scene": 1
+    },
+    {
+      "texte": "animaux.",
+      "debut": 6.631904761904761,
+      "fin": 7.317619047619048,
+      "scene": 1
+    },
+    {
+      "texte": "Un",
+      "debut": 7.355714285714285,
+      "fin": 7.405714285714285,
+      "scene": 1
+    },
+    {
+      "texte": "tour",
+      "debut": 7.47,
+      "fin": 7.6223809523809525,
+      "scene": 1
+    },
+    {
+      "texte": "de",
+      "debut": 7.6985714285714275,
+      "fin": 7.774761904761905,
+      "scene": 1
+    },
+    {
+      "texte": "sablier,",
+      "debut": 7.825238095238094,
+      "fin": 8.46047619047619,
+      "scene": 1
+    },
+    {
+      "texte": "et",
+      "debut": 8.536666666666665,
+      "fin": 8.612857142857141,
+      "scene": 1
+    },
+    {
+      "texte": "c'est",
+      "debut": 8.663333333333332,
+      "fin": 8.765238095238095,
+      "scene": 1
+    },
+    {
+      "texte": "fini.",
+      "debut": 8.84142857142857,
+      "fin": 9.298571428571426,
+      "scene": 1
+    },
+    {
+      "texte": "Encore",
+      "debut": 9.603333333333333,
+      "fin": 10.06047619047619,
+      "scene": 2
+    },
+    {
+      "texte": "du",
+      "debut": 10.136666666666667,
+      "fin": 10.289047619047619,
+      "scene": 2
+    },
+    {
+      "texte": "saumon",
+      "debut": 10.365238095238094,
+      "fin": 10.746190476190474,
+      "scene": 2
+    },
+    {
+      "texte": "?!",
+      "debut": 10.822380952380952,
+      "fin": 11.05095238095238,
+      "scene": 2
+    },
+    {
+      "texte": "Le",
+      "debut": 11.308095238095236,
+      "fin": 11.46047619047619,
+      "scene": 2
+    },
+    {
+      "texte": "poisson",
+      "debut": 11.498571428571426,
+      "fin": 11.765238095238095,
+      "scene": 2
+    },
+    {
+      "texte": "rouge,",
+      "debut": 11.84142857142857,
+      "fin": 12.374761904761902,
+      "scene": 2
+    },
+    {
+      "texte": "il",
+      "debut": 12.450952380952378,
+      "fin": 12.527142857142856,
+      "scene": 2
+    },
+    {
+      "texte": "avait",
+      "debut": 12.565238095238094,
+      "fin": 12.679523809523808,
+      "scene": 2
+    },
+    {
+      "texte": "oublié",
+      "debut": 12.755714285714284,
+      "fin": 12.984285714285713,
+      "scene": 2
+    },
+    {
+      "texte": "sa",
+      "debut": 13.060476190476189,
+      "fin": 13.136666666666665,
+      "scene": 2
+    },
+    {
+      "texte": "question.",
+      "debut": 13.365238095238094,
+      "fin": 13.669999999999998,
+      "scene": 2
+    },
+    {
+      "texte": "Et",
+      "debut": 14.05095238095238,
+      "fin": 14.127142857142855,
+      "scene": 2
+    },
+    {
+      "texte": "le",
+      "debut": 14.203333333333333,
+      "fin": 14.279523809523807,
+      "scene": 2
+    },
+    {
+      "texte": "perroquet",
+      "debut": 14.355714285714285,
+      "fin": 14.660476190476189,
+      "scene": 2
+    },
+    {
+      "texte": "a",
+      "debut": 14.736666666666665,
+      "fin": 14.81285714285714,
+      "scene": 2
+    },
+    {
+      "texte": "dit",
+      "debut": 14.927142857142854,
+      "fin": 15.04142857142857,
+      "scene": 2
+    },
+    {
+      "texte": ":",
+      "debut": 15.42238095238095,
+      "fin": 15.47238095238095,
+      "scene": 2
+    },
+    {
+      "texte": "non",
+      "debut": 15.498571428571427,
+      "fin": 15.574761904761905,
+      "scene": 2
+    },
+    {
+      "texte": "merci,",
+      "debut": 15.689047619047617,
+      "fin": 16.184285714285714,
+      "scene": 2
+    },
+    {
+      "texte": "moi,",
+      "debut": 16.222380952380956,
+      "fin": 16.38714285714286,
+      "scene": 2
+    },
+    {
+      "texte": "ça",
+      "debut": 16.43857142857143,
+      "fin": 16.489047619047618,
+      "scene": 2
+    },
+    {
+      "texte": "va.",
+      "debut": 16.565238095238097,
+      "fin": 16.946190476190477,
+      "scene": 2
+    },
+    {
+      "texte": "Moi,",
+      "debut": 17.34619047619048,
+      "fin": 17.803333333333335,
+      "scene": 3
+    },
+    {
+      "texte": "j'en",
+      "debut": 17.87952380952381,
+      "fin": 18.031904761904762,
+      "scene": 3
+    },
+    {
+      "texte": "avais",
+      "debut": 18.108095238095242,
+      "fin": 18.336666666666666,
+      "scene": 3
+    },
+    {
+      "texte": "une",
+      "debut": 18.450952380952383,
+      "fin": 18.565238095238097,
+      "scene": 3
+    },
+    {
+      "texte": "seule.",
+      "debut": 18.641428571428573,
+      "fin": 18.946190476190477,
+      "scene": 3
+    },
+    {
+      "texte": "Pourquoi",
+      "debut": 19.250952380952384,
+      "fin": 19.631904761904764,
+      "scene": 3
+    },
+    {
+      "texte": "Biscotte",
+      "debut": 19.70809523809524,
+      "fin": 20.08904761904762,
+      "scene": 3
+    },
+    {
+      "texte": "aboie",
+      "debut": 20.203333333333333,
+      "fin": 20.470000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "toutes",
+      "debut": 20.54619047619048,
+      "fin": 20.774761904761906,
+      "scene": 3
+    },
+    {
+      "texte": "les",
+      "debut": 20.850952380952382,
+      "fin": 20.927142857142858,
+      "scene": 3
+    },
+    {
+      "texte": "nuits,",
+      "debut": 21.003333333333334,
+      "fin": 21.384285714285717,
+      "scene": 3
+    },
+    {
+      "texte": "à",
+      "debut": 21.460476190476193,
+      "fin": 21.536666666666665,
+      "scene": 3
+    },
+    {
+      "texte": "trois",
+      "debut": 21.612857142857145,
+      "fin": 21.765238095238097,
+      "scene": 3
+    },
+    {
+      "texte": "heures,",
+      "debut": 21.91761904761905,
+      "fin": 22.298571428571428,
+      "scene": 3
+    },
+    {
+      "texte": "devant",
+      "debut": 22.374761904761908,
+      "fin": 22.52714285714286,
+      "scene": 3
+    },
+    {
+      "texte": "ma",
+      "debut": 22.603333333333335,
+      "fin": 22.67952380952381,
+      "scene": 3
+    },
+    {
+      "texte": "chambre",
+      "debut": 22.755714285714287,
+      "fin": 23.06047619047619,
+      "scene": 3
+    },
+    {
+      "texte": "?",
+      "debut": 23.44142857142857,
+      "fin": 23.49142857142857,
+      "scene": 3
+    },
+    {
+      "texte": "Il",
+      "debut": 23.491904761904763,
+      "fin": 23.541904761904764,
+      "scene": 3
+    },
+    {
+      "texte": "réveille",
+      "debut": 23.593809523809522,
+      "fin": 23.974761904761905,
+      "scene": 3
+    },
+    {
+      "texte": "tout",
+      "debut": 24.05095238095238,
+      "fin": 24.12714285714286,
+      "scene": 3
+    },
+    {
+      "texte": "l'immeuble.",
+      "debut": 24.17761904761905,
+      "fin": 24.812857142857144,
+      "scene": 3
+    },
+    {
+      "texte": "Les",
+      "debut": 25.24142857142857,
+      "fin": 25.393809523809523,
+      "scene": 4
+    },
+    {
+      "texte": "voisins",
+      "debut": 25.47,
+      "fin": 25.850952380952382,
+      "scene": 4
+    },
+    {
+      "texte": "en",
+      "debut": 25.927142857142858,
+      "fin": 26.003333333333334,
+      "scene": 4
+    },
+    {
+      "texte": "peuvent",
+      "debut": 26.07952380952381,
+      "fin": 26.30809523809524,
+      "scene": 4
+    },
+    {
+      "texte": "plus.",
+      "debut": 26.49857142857143,
+      "fin": 26.993809523809524,
+      "scene": 4
+    },
+    {
+      "texte": "On",
+      "debut": 27.07,
+      "fin": 27.146190476190476,
+      "scene": 4
+    },
+    {
+      "texte": "m'a",
+      "debut": 27.19666666666667,
+      "fin": 27.298571428571428,
+      "scene": 4
+    },
+    {
+      "texte": "dit",
+      "debut": 27.412857142857145,
+      "fin": 27.527142857142856,
+      "scene": 4
+    },
+    {
+      "texte": ":",
+      "debut": 27.90809523809524,
+      "fin": 27.95857142857143,
+      "scene": 4
+    },
+    {
+      "texte": "soit",
+      "debut": 28.01,
+      "fin": 28.136666666666667,
+      "scene": 4
+    },
+    {
+      "texte": "il",
+      "debut": 28.212857142857143,
+      "fin": 28.28904761904762,
+      "scene": 4
+    },
+    {
+      "texte": "arrête,",
+      "debut": 28.403333333333332,
+      "fin": 28.974761904761905,
+      "scene": 4
+    },
+    {
+      "texte": "soit",
+      "debut": 29.012857142857143,
+      "fin": 29.127142857142857,
+      "scene": 4
+    },
+    {
+      "texte": "il",
+      "debut": 29.203333333333333,
+      "fin": 29.279523809523813,
+      "scene": 4
+    },
+    {
+      "texte": "part.",
+      "debut": 29.355714285714285,
+      "fin": 29.88904761904762,
+      "scene": 4
+    },
+    {
+      "texte": "Une",
+      "debut": 30.28904761904762,
+      "fin": 30.441428571428574,
+      "scene": 5
+    },
+    {
+      "texte": "minute.",
+      "debut": 30.517619047619046,
+      "fin": 30.97476190476191,
+      "scene": 5
+    },
+    {
+      "texte": "Choisis",
+      "debut": 31.35571428571429,
+      "fin": 31.660476190476192,
+      "scene": 5
+    },
+    {
+      "texte": "bien.",
+      "debut": 31.69857142857143,
+      "fin": 32.269999999999996,
+      "scene": 5
+    },
+    {
+      "texte": "Pourquoi",
+      "debut": 32.650952380952376,
+      "fin": 32.955714285714286,
+      "scene": 6
+    },
+    {
+      "texte": "t'aboies,",
+      "debut": 32.993809523809524,
+      "fin": 33.64142857142857,
+      "scene": 6
+    },
+    {
+      "texte": "la",
+      "debut": 33.717619047619046,
+      "fin": 33.79380952380952,
+      "scene": 6
+    },
+    {
+      "texte": "nuit",
+      "debut": 33.83190476190476,
+      "fin": 34.09857142857143,
+      "scene": 6
+    },
+    {
+      "texte": "?",
+      "debut": 34.1747619047619,
+      "fin": 34.403333333333336,
+      "scene": 6
+    },
+    {
+      "texte": "Ben…",
+      "debut": 34.974761904761905,
+      "fin": 35.88904761904762,
+      "scene": 6
+    },
+    {
+      "texte": "pour",
+      "debut": 35.9652380952381,
+      "fin": 36.04142857142857,
+      "scene": 6
+    },
+    {
+      "texte": "les",
+      "debut": 36.11761904761905,
+      "fin": 36.19380952380953,
+      "scene": 6
+    },
+    {
+      "texte": "cauchemars.",
+      "debut": 36.231904761904765,
+      "fin": 36.955714285714286,
+      "scene": 6
+    },
+    {
+      "texte": "Quand",
+      "debut": 37.527142857142856,
+      "fin": 37.67952380952381,
+      "scene": 7
+    },
+    {
+      "texte": "t'étais",
+      "debut": 37.71761904761905,
+      "fin": 37.98428571428571,
+      "scene": 7
+    },
+    {
+      "texte": "petit,",
+      "debut": 38.09857142857143,
+      "fin": 38.593809523809526,
+      "scene": 7
+    },
+    {
+      "texte": "tu",
+      "debut": 38.67,
+      "fin": 38.74619047619048,
+      "scene": 7
+    },
+    {
+      "texte": "criais,",
+      "debut": 38.86047619047619,
+      "fin": 39.35571428571429,
+      "scene": 7
+    },
+    {
+      "texte": "la",
+      "debut": 39.39380952380952,
+      "fin": 39.44380952380952,
+      "scene": 7
+    },
+    {
+      "texte": "nuit.",
+      "debut": 39.50809523809524,
+      "fin": 40.19380952380952,
+      "scene": 7
+    },
+    {
+      "texte": "J'aboyais,",
+      "debut": 40.231904761904765,
+      "fin": 41.10809523809524,
+      "scene": 7
+    },
+    {
+      "texte": "et",
+      "debut": 41.146190476190476,
+      "fin": 41.19619047619047,
+      "scene": 7
+    },
+    {
+      "texte": "ils",
+      "debut": 41.2604761904762,
+      "fin": 41.336666666666666,
+      "scene": 7
+    },
+    {
+      "texte": "partaient.",
+      "debut": 41.41285714285714,
+      "fin": 42.32714285714286,
+      "scene": 7
+    },
+    {
+      "texte": "J'avais",
+      "debut": 42.3652380952381,
+      "fin": 42.631904761904764,
+      "scene": 7
+    },
+    {
+      "texte": "peur",
+      "debut": 42.67,
+      "fin": 42.86047619047619,
+      "scene": 7
+    },
+    {
+      "texte": "aussi.",
+      "debut": 42.974761904761905,
+      "fin": 43.62238095238095,
+      "scene": 7
+    },
+    {
+      "texte": "J'aboyais",
+      "debut": 43.66047619047619,
+      "fin": 44.07952380952381,
+      "scene": 7
+    },
+    {
+      "texte": "quand",
+      "debut": 44.13,
+      "fin": 44.231904761904765,
+      "scene": 7
+    },
+    {
+      "texte": "même.",
+      "debut": 44.34619047619047,
+      "fin": 44.7652380952381,
+      "scene": 7
+    },
+    {
+      "texte": "Mais…",
+      "debut": 45.26047619047619,
+      "fin": 46.02238095238095,
+      "scene": 8
+    },
+    {
+      "texte": "j'en",
+      "debut": 46.060476190476194,
+      "fin": 46.25095238095238,
+      "scene": 8
+    },
+    {
+      "texte": "fais",
+      "debut": 46.301428571428566,
+      "fin": 46.403333333333336,
+      "scene": 8
+    },
+    {
+      "texte": "plus,",
+      "debut": 46.51761904761905,
+      "fin": 46.784285714285716,
+      "scene": 8
+    },
+    {
+      "texte": "des",
+      "debut": 46.86047619047619,
+      "fin": 46.93666666666666,
+      "scene": 8
+    },
+    {
+      "texte": "cauchemars.",
+      "debut": 46.9747619047619,
+      "fin": 47.47,
+      "scene": 8
+    },
+    {
+      "texte": "Depuis",
+      "debut": 47.7747619047619,
+      "fin": 48.079523809523806,
+      "scene": 8
+    },
+    {
+      "texte": "des",
+      "debut": 48.15571428571428,
+      "fin": 48.38428571428572,
+      "scene": 8
+    },
+    {
+      "texte": "années",
+      "debut": 48.460476190476186,
+      "fin": 48.7652380952381,
+      "scene": 8
+    },
+    {
+      "texte": "!",
+      "debut": 48.841428571428565,
+      "fin": 49.07,
+      "scene": 8
+    },
+    {
+      "texte": "Je",
+      "debut": 49.755714285714284,
+      "fin": 49.908095238095235,
+      "scene": 8
+    },
+    {
+      "texte": "sais.",
+      "debut": 49.98428571428571,
+      "fin": 50.28904761904762,
+      "scene": 8
+    },
+    {
+      "texte": "De",
+      "debut": 50.822380952380946,
+      "fin": 50.89857142857143,
+      "scene": 8
+    },
+    {
+      "texte": "rien.",
+      "debut": 51.05095238095238,
+      "fin": 51.50809523809524,
+      "scene": 8
+    },
+    {
+      "texte": "Il",
+      "debut": 52.19380952380952,
+      "fin": 52.346190476190465,
+      "scene": 9
+    },
+    {
+      "texte": "restait",
+      "debut": 52.460476190476186,
+      "fin": 52.80333333333333,
+      "scene": 9
+    },
+    {
+      "texte": "dix",
+      "debut": 52.841428571428565,
+      "fin": 52.95571428571428,
+      "scene": 9
+    },
+    {
+      "texte": "secondes.",
+      "debut": 53.031904761904755,
+      "fin": 53.793809523809514,
+      "scene": 9
+    },
+    {
+      "texte": "J'avais",
+      "debut": 53.844285714285704,
+      "fin": 54.174761904761894,
+      "scene": 9
+    },
+    {
+      "texte": "mille",
+      "debut": 54.21285714285713,
+      "fin": 54.40333333333333,
+      "scene": 9
+    },
+    {
+      "texte": "questions.",
+      "debut": 54.4795238095238,
+      "fin": 55.241428571428564,
+      "scene": 9
+    },
+    {
+      "texte": "Lui,",
+      "debut": 55.2795238095238,
+      "fin": 55.85095238095238,
+      "scene": 9
+    },
+    {
+      "texte": "il",
+      "debut": 55.927142857142854,
+      "fin": 56.00333333333332,
+      "scene": 9
+    },
+    {
+      "texte": "en",
+      "debut": 56.04142857142856,
+      "fin": 56.09142857142856,
+      "scene": 9
+    },
+    {
+      "texte": "avait",
+      "debut": 56.155714285714275,
+      "fin": 56.3842857142857,
+      "scene": 9
+    },
+    {
+      "texte": "une.",
+      "debut": 56.460476190476186,
+      "fin": 56.99380952380952,
+      "scene": 9
+    },
+    {
+      "texte": "Le",
+      "debut": 57.48904761904761,
+      "fin": 57.64142857142856,
+      "scene": 10
+    },
+    {
+      "texte": "matin,",
+      "debut": 57.755714285714284,
+      "fin": 58.1747619047619,
+      "scene": 10
+    },
+    {
+      "texte": "tu",
+      "debut": 58.25095238095237,
+      "fin": 58.32714285714285,
+      "scene": 10
+    },
+    {
+      "texte": "pars.",
+      "debut": 58.40333333333333,
+      "fin": 58.78428571428571,
+      "scene": 10
+    },
+    {
+      "texte": "Tu",
+      "debut": 59.16523809523809,
+      "fin": 59.24142857142857,
+      "scene": 10
+    },
+    {
+      "texte": "reviens",
+      "debut": 59.31761904761905,
+      "fin": 59.54619047619047,
+      "scene": 10
+    },
+    {
+      "texte": "toujours,",
+      "debut": 59.58428571428571,
+      "fin": 59.95285714285714,
+      "scene": 10
+    },
+    {
+      "texte": "hein",
+      "debut": 59.977619047619044,
+      "fin": 60.079523809523806,
+      "scene": 10
+    },
+    {
+      "texte": "?",
+      "debut": 60.155714285714275,
+      "fin": 60.38428571428571,
+      "scene": 10
+    },
+    {
+      "texte": "Toujours.",
+      "debut": 60.9747619047619,
+      "fin": 61.81285714285713,
+      "scene": 10
+    },
+    {
+      "texte": "Le",
+      "debut": 62.59380952380952,
+      "fin": 62.74619047619047,
+      "scene": 11
+    },
+    {
+      "texte": "sablier",
+      "debut": 62.82238095238094,
+      "fin": 63.2795238095238,
+      "scene": 11
+    },
+    {
+      "texte": "était",
+      "debut": 63.431904761904754,
+      "fin": 63.58428571428571,
+      "scene": 11
+    },
+    {
+      "texte": "vide.",
+      "debut": 63.774761904761895,
+      "fin": 64.11761904761904,
+      "scene": 11
+    },
+    {
+      "texte": "Il",
+      "debut": 64.27000000000001,
+      "fin": 64.34619047619049,
+      "scene": 11
+    },
+    {
+      "texte": "a",
+      "debut": 64.42238095238096,
+      "fin": 64.49857142857142,
+      "scene": 11
+    },
+    {
+      "texte": "juste",
+      "debut": 64.5747619047619,
+      "fin": 64.87952380952382,
+      "scene": 11
+    },
+    {
+      "texte": "remué",
+      "debut": 64.9557142857143,
+      "fin": 65.26047619047618,
+      "scene": 11
+    },
+    {
+      "texte": "la",
+      "debut": 65.33666666666666,
+      "fin": 65.41285714285713,
+      "scene": 11
+    },
+    {
+      "texte": "queue.",
+      "debut": 65.52714285714286,
+      "fin": 65.94619047619048,
+      "scene": 11
+    },
+    {
+      "texte": "Cette",
+      "debut": 66.82238095238095,
+      "fin": 67.05095238095238,
+      "scene": 12
+    },
+    {
+      "texte": "nuit,",
+      "debut": 67.12714285714284,
+      "fin": 67.58428571428571,
+      "scene": 12
+    },
+    {
+      "texte": "à",
+      "debut": 67.66047619047619,
+      "fin": 67.73666666666666,
+      "scene": 12
+    },
+    {
+      "texte": "trois",
+      "debut": 67.81285714285715,
+      "fin": 67.96523809523809,
+      "scene": 12
+    },
+    {
+      "texte": "heures,",
+      "debut": 68.04142857142857,
+      "fin": 68.57476190476191,
+      "scene": 12
+    },
+    {
+      "texte": "il",
+      "debut": 68.65095238095238,
+      "fin": 68.72714285714285,
+      "scene": 12
+    },
+    {
+      "texte": "a",
+      "debut": 68.7652380952381,
+      "fin": 68.8152380952381,
+      "scene": 12
+    },
+    {
+      "texte": "aboyé.",
+      "debut": 68.8795238095238,
+      "fin": 69.71761904761905,
+      "scene": 12
+    },
+    {
+      "texte": "Personne",
+      "debut": 69.87,
+      "fin": 70.09857142857143,
+      "scene": 12
+    },
+    {
+      "texte": "a",
+      "debut": 70.13666666666667,
+      "fin": 70.18666666666667,
+      "scene": 12
+    },
+    {
+      "texte": "râlé.",
+      "debut": 70.21285714285715,
+      "fin": 71.01285714285714,
+      "scene": 12
+    },
+    {
+      "texte": "Papa",
+      "debut": 71.1147619047619,
+      "fin": 71.31761904761905,
+      "scene": 12
+    },
+    {
+      "texte": "avait",
+      "debut": 71.35571428571428,
+      "fin": 71.54619047619047,
+      "scene": 12
+    },
+    {
+      "texte": "mis",
+      "debut": 71.62238095238095,
+      "fin": 71.69857142857143,
+      "scene": 12
+    },
+    {
+      "texte": "un",
+      "debut": 71.7747619047619,
+      "fin": 71.85095238095238,
+      "scene": 12
+    },
+    {
+      "texte": "coussin",
+      "debut": 71.88904761904763,
+      "fin": 72.15571428571428,
+      "scene": 12
+    },
+    {
+      "texte": "devant",
+      "debut": 72.23190476190476,
+      "fin": 72.38428571428571,
+      "scene": 12
+    },
+    {
+      "texte": "ma",
+      "debut": 72.46047619047619,
+      "fin": 72.53666666666666,
+      "scene": 12
+    },
+    {
+      "texte": "porte.",
+      "debut": 72.61285714285714,
+      "fin": 73.29857142857142,
+      "scene": 12
+    },
+    {
+      "texte": "Et",
+      "debut": 73.33666666666667,
+      "fin": 73.38666666666667,
+      "scene": 12
+    },
+    {
+      "texte": "moi,",
+      "debut": 73.45095238095237,
+      "fin": 73.9842857142857,
+      "scene": 12
+    },
+    {
+      "texte": "j'ai",
+      "debut": 74.02238095238096,
+      "fin": 74.13666666666666,
+      "scene": 12
+    },
+    {
+      "texte": "dit",
+      "debut": 74.17476190476191,
+      "fin": 74.2247619047619,
+      "scene": 12
+    },
+    {
+      "texte": "merci.",
+      "debut": 74.28904761904762,
+      "fin": 74.89857142857143,
+      "scene": 12
+    },
+    {
+      "texte": "Et",
+      "debut": 75.67952380952381,
+      "fin": 75.83190476190477,
+      "scene": 13
+    },
+    {
+      "texte": "toi,",
+      "debut": 75.94619047619048,
+      "fin": 76.21285714285716,
+      "scene": 13
+    },
+    {
+      "texte": "ton",
+      "debut": 76.28904761904762,
+      "fin": 76.3652380952381,
+      "scene": 13
+    },
+    {
+      "texte": "animal,",
+      "debut": 76.59380952380953,
+      "fin": 77.05095238095238,
+      "scene": 13
+    },
+    {
+      "texte": "tu",
+      "debut": 77.08904761904763,
+      "fin": 77.13904761904763,
+      "scene": 13
+    },
+    {
+      "texte": "lui",
+      "debut": 77.16523809523811,
+      "fin": 77.27952380952382,
+      "scene": 13
+    },
+    {
+      "texte": "demanderais",
+      "debut": 77.39380952380954,
+      "fin": 77.6604761904762,
+      "scene": 13
+    },
+    {
+      "texte": "quoi",
+      "debut": 77.73666666666668,
+      "fin": 77.81285714285714,
+      "scene": 13
+    },
+    {
+      "texte": "?",
+      "debut": 77.9652380952381,
+      "fin": 78.19380952380953,
+      "scene": 13
+    }
+  ],
+  "scenes": [
+    {
+      "debut": 0,
+      "fin": 3.965238095238095
+    },
+    {
+      "debut": 3.965238095238095,
+      "fin": 9.603333333333333
+    },
+    {
+      "debut": 9.603333333333333,
+      "fin": 17.34619047619048
+    },
+    {
+      "debut": 17.34619047619048,
+      "fin": 25.24142857142857
+    },
+    {
+      "debut": 25.24142857142857,
+      "fin": 30.28904761904762
+    },
+    {
+      "debut": 30.28904761904762,
+      "fin": 32.650952380952376
+    },
+    {
+      "debut": 32.650952380952376,
+      "fin": 37.527142857142856
+    },
+    {
+      "debut": 37.527142857142856,
+      "fin": 45.26047619047619
+    },
+    {
+      "debut": 45.26047619047619,
+      "fin": 52.19380952380952
+    },
+    {
+      "debut": 52.19380952380952,
+      "fin": 57.48904761904761
+    },
+    {
+      "debut": 57.48904761904761,
+      "fin": 62.59380952380952
+    },
+    {
+      "debut": 62.59380952380952,
+      "fin": 66.82238095238095
+    },
+    {
+      "debut": 66.82238095238095,
+      "fin": 75.67952380952381
+    },
+    {
+      "debut": 75.67952380952381,
+      "fin": 78.69380952380953
+    }
+  ],
+  "repliques": [
+    {
+      "qui": "nino",
+      "scene": 0,
+      "debut": 0.10809523809523808,
+      "fin": 3.8571428571428577,
+      "mot0": 0,
+      "mot1": 9
+    },
+    {
+      "qui": "nino",
+      "scene": 1,
+      "debut": 3.965238095238095,
+      "fin": 9.542857142857143,
+      "mot0": 10,
+      "mot1": 26
+    },
+    {
+      "qui": "chatte",
+      "scene": 2,
+      "debut": 9.603333333333333,
+      "fin": 11.295238095238096,
+      "mot0": 27,
+      "mot1": 30
+    },
+    {
+      "qui": "nino",
+      "scene": 2,
+      "debut": 11.308095238095236,
+      "fin": 17.19047619047619,
+      "mot0": 31,
+      "mot1": 49
+    },
+    {
+      "qui": "nino",
+      "scene": 3,
+      "debut": 17.34619047619048,
+      "fin": 25.057142857142857,
+      "mot0": 50,
+      "mot1": 71
+    },
+    {
+      "qui": "nino",
+      "scene": 4,
+      "debut": 25.24142857142857,
+      "fin": 30.133333333333333,
+      "mot0": 72,
+      "mot1": 86
+    },
+    {
+      "qui": "docteure",
+      "scene": 5,
+      "debut": 30.28904761904762,
+      "fin": 32.51428571428571,
+      "mot0": 87,
+      "mot1": 90
+    },
+    {
+      "qui": "nino",
+      "scene": 6,
+      "debut": 32.650952380952376,
+      "fin": 34.647619047619045,
+      "mot0": 91,
+      "mot1": 95
+    },
+    {
+      "qui": "biscotte",
+      "scene": 6,
+      "debut": 34.974761904761905,
+      "fin": 37.20000000000001,
+      "mot0": 96,
+      "mot1": 99
+    },
+    {
+      "qui": "biscotte",
+      "scene": 7,
+      "debut": 37.527142857142856,
+      "fin": 45.00952380952381,
+      "mot0": 100,
+      "mot1": 116
+    },
+    {
+      "qui": "nino",
+      "scene": 8,
+      "debut": 45.26047619047619,
+      "fin": 49.31428571428572,
+      "mot0": 117,
+      "mot1": 126
+    },
+    {
+      "qui": "biscotte",
+      "scene": 8,
+      "debut": 49.755714285714284,
+      "fin": 51.75238095238095,
+      "mot0": 127,
+      "mot1": 130
+    },
+    {
+      "qui": "nino",
+      "scene": 9,
+      "debut": 52.19380952380952,
+      "fin": 57.238095238095234,
+      "mot0": 131,
+      "mot1": 142
+    },
+    {
+      "qui": "biscotte",
+      "scene": 10,
+      "debut": 57.48904761904761,
+      "fin": 60.62857142857142,
+      "mot0": 143,
+      "mot1": 151
+    },
+    {
+      "qui": "nino",
+      "scene": 10,
+      "debut": 60.9747619047619,
+      "fin": 62.05714285714285,
+      "mot0": 152,
+      "mot1": 152
+    },
+    {
+      "qui": "nino",
+      "scene": 11,
+      "debut": 62.59380952380952,
+      "fin": 66.19047619047619,
+      "mot0": 153,
+      "mot1": 162
+    },
+    {
+      "qui": "nino",
+      "scene": 12,
+      "debut": 66.82238095238095,
+      "fin": 75.14285714285712,
+      "mot0": 163,
+      "mot1": 186
+    },
+    {
+      "qui": "nino",
+      "scene": 13,
+      "debut": 75.67952380952381,
+      "fin": 78.43809523809524,
+      "mot0": 187,
+      "mot1": 195
+    }
+  ],
+  "voix": "histoires/veto-une-minute.mp3"
+}
