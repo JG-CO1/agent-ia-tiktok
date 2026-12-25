@@ -92,12 +92,12 @@ export const MA4: V3 = [2.05, 0, -1.95], TI4: V3 = [3.75, 0, -1.55], H_FAUT = 0.
 /** La galerie : dix-sept cadres tous les `PAS` u. */
 export const PAS = 2.3, CADRE_Z = -1.55, cadreX = (i: number): number => i * PAS, MEDOR2 = 17 * PAS + 1.4;
 /** Le tricot, le soir : guéridon, chaise de mamie, chaise vide. */
-export const GUER: V3 = [0.0, 0, 0.5], H_GUER = 0.98, R_GUER = 0.62, MA9: V3 = [-1.22, 0, 0.55], RY9 = 0.62, VIDE: V3 = [1.2, 0, 0.45], RYV = -0.7, TI9: V3 = [2.05, 0, -0.05], FAUT9: V3 = [0.98, 0, -1.25];
+export const GUER: V3 = [0.0, 0, 0.5], H_GUER = 0.98, R_GUER = 0.62, MA9: V3 = [-1.22, 0, 0.55], RY9 = 0.62, VIDE: V3 = [1.2, 0, 0.45], RYV = -0.7, TI9: V3 = [2.15, 0, -0.1], FAUT9: V3 = [0.98, 0, -1.25];
 /** La cuisine. */
 export const TAB: V3 = [0, 0, 0.0], TABS: V3 = [1.7, 0.96, 1.5], MAK: V3 = [-1.42, 0, 0.35], TIK: V3 = [1.42, 0, 0.35], RYK = 0.72;
 /** Les cousins : quatorze, en cercle ouvert vers nous. */
-export const CERCLE: V3 = [0, 0, -1.4];
-export const placeC = (i: number): { p: V3; ry: number } => { const a = PI + ((i - 6.5) / 13) * 2 * PI * 0.81, rx = 2.75, rz = 3.5, p: V3 = [CERCLE[0] + rx * Math.sin(a), 0, CERCLE[2] + rz * Math.cos(a)]; return { p, ry: Math.atan2(CERCLE[0] - p[0], CERCLE[2] + 1.4 - p[2]) }; };
+export const CERCLE: V3 = [0, 0, -1.1];
+export const placeC = (i: number): { p: V3; ry: number } => { const a = PI + ((i - 6.5) / 13) * 2 * PI * 0.81, rx = 3.1, rz = 3.8, p: V3 = [CERCLE[0] + rx * Math.sin(a), 0, CERCLE[2] + rz * Math.cos(a)]; return { p, ry: Math.atan2(CERCLE[0] - p[0], CERCLE[2] + 1.3 - p[2]) }; };
 
 // ------------------------------------------------------------------ Qui parle, mot par mot
 type MotDe = { s: number; k: number; qui: string };

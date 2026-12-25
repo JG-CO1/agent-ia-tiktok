@@ -147,7 +147,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
     }
     case "RET-2": { // « ma meilleure amie » : le goûter passe d'une épaule à l'autre, sans quitter l'eau des yeux
       const v = k01(T, a0 + 0.1, a0 + 0.5), pr = k01(T, a0 + 0.42, a0 + 0.62), m = k01(T, a0 + 0.62, a0 + 1.05), milieu: V3 = [mel(-0.35, 0.05, v) + G[0] - 0.85, YF + mel(0.95, 1.12, v), G[2] - 0.5], apres: V3 = [G[0] - 0.12, YF + 1.12, G[2] - 0.62], b: V3 = [mel(milieu[0], apres[0], m), mel(milieu[1], apres[1], m), mel(milieu[2], apres[2], m)];
-      const gG = saisir(G, MER, EG, assis(T, EG, 0, { tete: [-0.16, 0.1, 0] }), { g: [b[0] + 0.12, b[1], b[2]] }, v), gL = saisir(B, MER, EL, assis(T, EL, 2, { tete: [0.16, 0.08, 0.05] }), { d: [milieu[0] - 0.16, milieu[1], milieu[2]] }, 1 - 0.8 * m); void pr;
+      const gG = saisir(G, MER, EG, assis(T, EG, 0, { tete: [-0.16, 0.1, 0] }), { g: [b[0] + 0.24 - 0.1 * m, b[1], b[2] - 0.04] }, v), gL = saisir(B, MER, EL, assis(T, EL, 2, { tete: [0.16, 0.08, 0.05] }), { d: [milieu[0] - 0.26, milieu[1], milieu[2] + 0.02] }, 1 - 0.8 * m); void pr;
       return [garcon(G, gG, F("joie", "doux", "sourire", bas(-0.4, 0.2)), { posture: "assis" }), lou(B, gL, F("joie", "haut", "sourire", bas(0.3, 0.1)), { posture: "assis", main: (L, sq) => { if (m < 0.03) gouter(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 1.4, 0])); } })].map((a, i) => (i === 0 && m >= 0.03 ? garcon(G, gG, F("joie", "doux", "sourire", bas(-0.4, 0.2)), { posture: "assis", main: (L, sq) => gouter(L, tr(main(sq, "g"), [0, 0, 0], [-0.5, -1.4, 0]), true) }) : a));
     }
     case "RET-3": { // « Et si c'était quelqu'un ? » : elle le dit à l'eau ; il s'arrête de mâcher
