@@ -18,7 +18,7 @@ export const pG = (ou: Ou): V3 => { const f = FLAQUES[ou]; return [f.c[0] + (ou 
 export const pL = (ou: Ou): V3 => { const f = FLAQUES[ou]; return [f.c[0] - (ou === "compte" ? 1.0 : 0.85), YF, f.c[1] + f.rz * 1.1 + 0.55]; };
 /** Lou à plat ventre, un peu en biais (ses bottes du côté des rochers) : on voit tout son corps, et pas seulement sa tête. */
 const BIAIS = -0.5;
-export const pVentre = (ou: Ou): V3 => { const p = pL(ou); return [p[0] - 0.8, YF + 0.3, p[2] + 1.4]; };
+export const pVentre = (ou: Ou): V3 => { const p = pL(ou); return [p[0] - 0.8, YF + 0.21, p[2] + 0.75]; };
 /** Le point jaune, à la surface. */
 export const POINT = (ou: Ou): V3 => (ou === "s1" ? surEau(ou, -0.3, 0.02) : ou === "s2" ? surEau(ou, -0.38, 0.0) : ou === "s3" ? surEau(ou, -0.26, 0.02) : surEau(ou, 0.0, 0.25));
 
@@ -79,7 +79,7 @@ export function levee(d: Donnees, T: number): number {
 }
 /** Ce que montre le miroir : 0 ses pieds → 1 les toits et le bout de dune. */
 export const defile = (d: Donnees, T: number): number => borne((levee(d, T) - 0.36) / 0.6);
-const BAS_G: Mb = [-0.35, 0.1, -0.7], HAUT_G: Mb = [retro()[0] - 0.1, -0.22, -1.42];
+const BAS_G: Mb = [-0.35, 0.1, -0.7], HAUT_G: Mb = [retro()[0] - 0.1, -0.06, -1.42];
 export const brasMiroir = (k: number): Mb => mixM(BAS_G, HAUT_G, k);
 const poseMiroir = (d: Donnees, T: number, p: V3, o: Gs = {}): Pose => { const l = levee(d, T); return pose(p, EG, T, 0, { bg: brasMiroir(l), bd: [-0.12, 0.1, -0.25], tete: [mel(0.12, 0.2, l), mel(0.42, 0.04, l), 0], torse: 0.05, ...o }); };
 /** Milieu du miroir, en monde, quand le bras est levé. */
@@ -91,7 +91,7 @@ export const CHEMIN: P2[] = (() => { const g = pG("lou"); return [[-7.8, -8.2], 
 /** La vague, fine comme un doigt : elle traverse toute la plage, se dresse, touche le miroir, et s'en retourne. */
 export function vagueA(d: Donnees, T: number): Doigt | null {
   const s = H.seg(d, T), k = K(d), c = casse(d); if (s !== "RET-11" && s !== "RET-12" && s !== "RET-13" && s !== "RET-14") return null;
-  const a0 = deb(d, "RET-11") - 0.35, arr = c - 0.62, a = T < arr ? mel(0.04, 1, borne((T - a0) / (arr - a0)) ** 1.08) : T < c + 1.0 ? 1 : 1 - 0.97 * lisse((T - c - 1.0) / 2.6), h = k01(T, arr - 0.02, c) * (1 - k01(T, c + 0.12, c + 0.85));
+  const a0 = deb(d, "RET-11") - 0.35, arr = c - 0.62, a = T < arr ? mel(0.04, 1, borne((T - a0) / (arr - a0)) ** 1.08) : T < c + 1.0 ? 1 : 1 - 0.97 * lisse((T - c - 1.0) / 2.6), h = k01(T, arr - 0.02, c) * (1 - k01(T, c + 0.03, c + 0.55));
   void k; return { sol: CHEMIN, cible: pMiroir(d, c), a, h, T, k: 1 };
 }
 /** Jusqu'où le sable a été mouillé. */
@@ -155,7 +155,7 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
       return [garcon(G, assis(T, EG, 0, { torse: mel(0.18, 0.08, v), tete: [mel(-0.05, -0.26, v), mel(0.16, 0.02, v), 0], bg: [-1.25, 0, -1.2] }), v > 0.5 ? F("grand", "haut", "pince", bas(-0.3, 0.1)) : F("normal", "doux", "ferme", bas(-0.1, 0.3)), { posture: "assis", main: (L, sq) => gouter(L, tr(main(sq, "g"), [0, 0, 0], [-0.4, 0, 0]), true) }), lou(B, q, F("grand", "haut", "ferme", bas(0.2, 0.3)), { posture: "assis", ouv: parle, main: (L, sq) => doigts(L, main(sq, "d"), 1, PEAU_L) })];
     }
     case "RET-4": { // l'enquête : la loupe, le carnet
-      const P = POINT(ou), w = 0.12 * Math.sin((T - a0) * 2.6), qL = saisir(B, MER, EL, accroupi(B, EL, T, 2, 1, { torse: 0.66, tete: [0.14 + w, 0.12, 0] }), { d: [P[0] - 0.24 + w, Y_EAU + 0.46, B[2] - 0.92] }, 1);
+      const P = POINT(ou), w = 0.12 * Math.sin((T - a0) * 2.6), qL = saisir(B, MER, EL, accroupi(B, EL, T, 2, 1, { torse: 0.6, tete: [0.14 + w, -0.02, 0] }), { d: [P[0] - 0.24 + w, Y_EAU + 0.46, B[2] - 0.92] }, 1);
       const qG = saisir(G, MER, EG, accroupi(G, EG, T, 0, 1, { torse: 0.3, tete: [-0.1, 0.34 - 0.16 * k01(T, a0 + 0.7, a0 + 1.0), 0] }), { g: [G[0] - 0.12, YF + 0.62, G[2] - 0.86], d: [G[0] + 0.16 + 0.05 * Math.sin(T * 11), YF + 0.74, G[2] - 0.9 + 0.03 * Math.sin(T * 17)] }, 1);
       return [garcon(G, qG, F("bas", "colere", "pince", bas(0, 0.4)), { main: (L, sq) => carnet(L, tr(main(sq, "g"), [0, 0, 0], [1.1, 0, 0]), main(sq, "d")) }), lou(B, qL, F("grand", "haut", "o", bas(0.2, 0.5)), { main: (L, sq) => loupe(L, tr(main(sq, "d"), [0, 0, 0], [0.9, 0, 0])) })];
     }
@@ -194,11 +194,11 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
     }
     case "CPT-4": case "CPT-5": case "CPT-6": case "CPT-7": case "CPT-8": case "CPT-9": return compte(d, T, s, k, a0, G);
     case "CPT-10": { // la vieille lampe sort de sa poche
-      const v = k01(T, a0 + 0.05, a0 + 0.55), u = k01(T, a0 + 0.55, a0 + 1.05), po: V3 = [G[0] + 0.42, YF + 0.52, G[2] - 0.02], ha: V3 = [G[0] + 0.12, YF + 0.72, G[2] - 0.86], q = accroupi(G, EG, T * 0.3, 0, 1, { torse: mel(0.5, 0.34, u), tete: [mel(-0.12, 0.02, v), mel(0.2, 0.34, v), 0] });
-      return [garcon(G, saisir(G, MER, EG, q, { d: [mel(po[0], ha[0], u), mel(po[1], ha[1], u) + 0.14 * Math.sin(PI * u), mel(po[2], ha[2], u)], g: [G[0] - 0.14, YF + 0.66, G[2] - 0.84] }, 1), u > 0.4 ? F("grand", "triste", "o", bas(0, 0.45)) : F("grand", "haut", "ferme", bas(-0.1, 0.4)), { casse: true, main: (L, sq) => { if (v > 0.6) lampePoche(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 0, 0]), 0); } }), ventre(d, T, s, 3)];
+      const v = k01(T, a0 + 0.05, a0 + 0.55), u = k01(T, a0 + 0.55, a0 + 1.05), po: V3 = [G[0] + 0.42, YF + 0.52, G[2] - 0.02], ha: V3 = [G[0] + 0.14, YF + 0.66, G[2] - 0.9], q = accroupi(G, EG, T * 0.3, 0, 1, { torse: mel(0.5, 0.2, u), tete: [mel(-0.12, 0.02, v), mel(0.2, 0.36, v), 0] });
+      return [garcon(G, saisir(G, MER, EG, q, { d: [mel(po[0], ha[0], u), mel(po[1], ha[1], u) + 0.14 * Math.sin(PI * u), mel(po[2], ha[2], u)], g: [G[0] - 0.16, YF + 0.58, G[2] - 0.86] }, 1), u > 0.4 ? F("grand", "triste", "o", bas(0, 0.45)) : F("grand", "haut", "ferme", bas(-0.1, 0.4)), { casse: true, main: (L, sq) => { if (v > 0.6) lampePoche(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 0, 0]), 0); } }), ventre(d, T, s, 3)];
     }
     default: { // CPT-11 : la flaque lisse comme un miroir, le signal, la lampe éteinte contre lui
-      const q = accroupi(G, EG, T * 0.3, 0, 1, { torse: 0.36, tete: [-0.1 + 0.1 * k01(T, k.connais, k.connais + 0.4), 0.2, 0] }); return [garcon(G, saisir(G, MER, EG, q, { d: [G[0] + 0.12, YF + 0.72, G[2] - 0.86], g: [G[0] - 0.14, YF + 0.66, G[2] - 0.84] }, 1), F("grand", "triste", "doux", bas(-0.2, 0.35)), { casse: true, main: (L, sq) => lampePoche(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 0, 0]), 0) }), ventre(d, T, s, 3)];
+      const q = accroupi(G, EG, T * 0.3, 0, 1, { torse: 0.2, tete: [-0.1 + 0.1 * k01(T, k.connais, k.connais + 0.4), 0.2, 0] }); return [garcon(G, saisir(G, MER, EG, q, { d: [G[0] + 0.14, YF + 0.66, G[2] - 0.9], g: [G[0] - 0.16, YF + 0.58, G[2] - 0.86] }, 1), F("grand", "triste", "doux", bas(-0.2, 0.35)), { casse: true, main: (L, sq) => lampePoche(L, tr(main(sq, "d"), [0, 0, 0], [-0.5, 0, 0]), 0) }), ventre(d, T, s, 3)];
     }
   }
 }
@@ -206,9 +206,9 @@ export function jeu(d: Donnees, T: number): ActeurM[] {
 function tourne(p: V3, ry: number, q: Pose, f: Face, qui: "garcon" | "lou" = "garcon", main2?: (L: Parameters<typeof auPoignet>[0], sq: Sq, T: number) => void): ActeurM { return perso(qui, p, ry, q, f, { plus: (L, sq, T) => { if (qui === "garcon") auPoignet(L, sq as Sq, p[0] < -15, 0.05); main2?.(L, sq as Sq, T); } }); }
 /** Lou à plat ventre, menton au ras de l'eau ; ses pieds battent l'air ; `n` doigts levés. */
 function ventre(d: Donnees, T: number, s: Seg, n: number): ActeurM {
-  const p = pVentre("compte"), g = 0.22 * Math.sin(T * 2.3), rx = 1.5, parle = s === "CPT-4" ? dit(d, T, 4, 216, 217) : 0, lisseEau = s === "CPT-9" || s === "CPT-10" || s === "CPT-11" ? 0.25 : 1;
-  const q: Pose = { y: 0, torse: -0.34, tete: [0.1 - BIAIS * 0.7, -0.86, 0.04 * Math.sin(T * 1.7)], jg: [0.06, 0.03, 1.15 + g * lisseEau], jd: [0.06, -0.02, 1.35 - g * lisseEau], bg: [-1.9, 0.3, -1.4], bd: [-1.9, 0.1, -1.2] }, ry = MER + BIAIS, tete = pt(squelette(p, ry, q, EL, rx).tete, [0, 0, 0]);
-  const m = saisir(p, ry, EL, q, { g: [tete[0] - 0.42, YF + 0.08, tete[2] - 0.12], d: [tete[0] + 0.5, YF + 0.42, tete[2] - 0.3] }, 1, rx);
+  const p = pVentre("compte"), g = 0.22 * Math.sin(T * 2.3), rx = 1.56, parle = s === "CPT-4" ? dit(d, T, 4, 216, 217) : 0, lisseEau = s === "CPT-9" || s === "CPT-10" || s === "CPT-11" ? 0.25 : 1;
+  const q: Pose = { y: 0, torse: -0.05, tete: [0.8, -1.05 + 0.02 * Math.sin(T * 1.7), -0.8], jg: [0.06, 0.03, 1.15 + g * lisseEau], jd: [0.06, -0.02, 1.35 - g * lisseEau], bg: [-1.9, 0.3, -1.4], bd: [-1.9, 0.1, -1.2] }, ry = MER + BIAIS, tete = pt(squelette(p, ry, q, EL, rx).tete, [0, 0, 0]);
+  const m = saisir(p, ry, EL, q, { g: [tete[0] - 0.42, YF + 0.08, tete[2] - 0.12], d: [tete[0] + 0.56, YF + 0.5, tete[2] - 0.22] }, 1, rx);
   return lou(p, m, s === "CPT-4" ? F("grand", "haut", "ferme", [0.15, 0.1]) : F("grand", "haut", n > 2.6 ? "sourire" : "pince", [0.15, 0.1]), { rx, ry, posture: "couche", ouv: parle, main: (L, sq) => doigts(L, main(sq, "d"), n, PEAU_L) });
 }
 /** Les deux séries de trois coups : elle lève les doigts, il compte sur les siens, puis il ne respire plus. */
@@ -217,7 +217,7 @@ function compte(d: Donnees, T: number, s: Seg, k: ReturnType<typeof K>, a0: numb
   const stop = s === "CPT-9" ? k01(T, k.arrete, k.arrete + 0.3) : 0, souffle = 0.018 * Math.sin(T * 2.6) * (1 - stop), v = s === "CPT-5" ? k01(T, a0, a0 + 0.6) : 1, creux = s === "CPT-7" ? k01(T, a0 + 0.1, a0 + 0.5) : 0;
   const q = accroupi(G, EG, T * (1 - stop) + k.arrete * stop, 0, 1, { torse: mel(0.46, 0.62, v) + souffle - 0.1 * creux, tete: [-0.14, 0.12 - 0.1 * creux + souffle, 0] }), main2 = s === "CPT-8" || s === "CPT-9" ? n2 : 0, r = s === "CPT-8" ? k01(T, a0, a0 + 0.35) : s === "CPT-9" ? 1 : 0;
   const f: Face = s === "CPT-9" ? F("grand", "haut", "pince", [-0.2, 0.35]) : s === "CPT-7" ? F("grand", "inquiet", "ferme", [-0.2, 0.3]) : lueurA(d, T) > 0.4 ? F("grand", "haut", "o", [-0.2, 0.35]) : F("grand", "haut", "ferme", [-0.2, 0.35]);
-  return [garcon(G, saisir(G, MER, EG, q, { d: [G[0] + 0.42, YF + 0.84, G[2] - 0.7] }, r), f, { casse: true, main: (L, sq) => { if (r > 0.05) doigts(L, main(sq, "d"), main2, PEAU_G); } }), ventre(d, T, s, nL)];
+  return [garcon(G, saisir(G, MER, EG, q, { d: [G[0] + 0.62, YF + 0.72, G[2] - 0.6] }, r), f, { casse: true, main: (L, sq) => { if (r > 0.05) doigts(L, main(sq, "d"), main2, PEAU_G); } }), ventre(d, T, s, nL)];
 }
 export const qui = (A: ActeurM[], id: string): ActeurM => A.find((a) => a.id === id)!;
 void fen;

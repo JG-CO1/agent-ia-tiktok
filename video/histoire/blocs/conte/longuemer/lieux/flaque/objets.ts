@@ -114,14 +114,14 @@ export function axeDoigt(o: Doigt, u: number): V3 {
   const part = 0.6, us = o.h > 0.001 ? Math.min(1, u / part) : u, g = surSol(o.sol, us * o.a), vag = 0.1 * Math.sin(us * 21 - o.T * 7) * (1 - us) + 0.04 * Math.sin(us * 40 - o.T * 11), x = g.p[0] - g.d[1] * vag, z = g.p[1] + g.d[0] * vag;
   if (o.h <= 0.001 || u <= part) return [x, solF(x, z) + 0.07, z];
   // la partie dressée : un quart d'arc, puis le bout se penche sur le miroir
-  const v = (u - part) / (1 - part), c = o.cible, k = o.h, y0 = solF(x, z) + 0.07, w = v * k, monte = Math.sin((w * PI) / 2 * 1.12);
+  const v = (u - part) / (1 - part), c = o.cible, k = o.h, y0 = solF(x, z) + 0.07, w = v * k, wm = (1.16 * w * w) / (w + 0.16), monte = Math.sin((wm * PI) / 2 * 1.1);
   return [mel(x, c[0], lisse(w)) + 0.05 * Math.sin(v * 6 - o.T * 8) * (1 - v), mel(y0, c[1], borne(monte)) + 0.16 * Math.sin(PI * borne(w)) * k, mel(z, c[2], w ** 2.2)];
 }
 export function doigt(o: Doigt): Grille {
   const N = 100, A = Array.from({ length: N + 1 }, (_, i) => axeDoigt(o, i / N)), r0 = 0.15 * (o.k ?? 1), vec = (i: number): V3 => { const a = A[Math.max(0, i - 1)], b = A[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]; };
-  const long = A.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1], p[2] - A[i - 1][2]) : 0), 0), bout = Math.min(0.3, 0.34 / Math.max(0.4, long));
+  const fin = surSol(o.sol, o.a).d, long = A.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1], p[2] - A[i - 1][2]) : 0), 0), bout = Math.min(0.3, 0.34 / Math.max(0.4, long));
   return { nu: N, nv: 16, f: (u, v) => {
-    const i = Math.min(N, Math.round(u * N)), p = A[i], t = vec(i), hx = -t[2], hz = t[0], hl = Math.hypot(hx, hz) || 1, n: V3 = [hx / hl, 0, hz / hl], b: V3 = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]];
+    const i = Math.min(N, Math.round(u * N)), p = A[i], t = vec(i), hx = -t[2] - 0.4 * fin[1], hz = t[0] + 0.4 * fin[0], hl = Math.hypot(hx, hz) || 1, n: V3 = [hx / hl, 0, hz / hl], b: V3 = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]];
     const q = borne((1 - u) / bout), r = r0 * Math.sqrt(1 - (1 - q) ** 2) * (1 + 0.1 * Math.sin(u * 46 - o.T * 13) + 0.28 * Math.exp(-(((1 - u) / bout - 1) ** 2) * 1.4)) * (0.75 + 0.6 * (1 - u) ** 6 * 1.6), an = v * 2 * PI, cs = Math.cos(an) * r * 1.12, sn = Math.sin(an) * r;
     return { p: [p[0] + n[0] * cs - b[0] * sn, p[1] + n[1] * cs - b[1] * sn, p[2] + n[2] * cs - b[2] * sn], l: [u * long * 1.6, v * 2, 0], s: 0.5 + 0.28 * Math.sin(an) + 0.1 * u, e: borne(0.95 * lisse((u - 0.965) / 0.03) + 0.35 * lisse((Math.sin(u * 30 - o.T * 9) - 0.72) / 0.3) * lisse(Math.sin(an) * 1.4)) };
   } };
