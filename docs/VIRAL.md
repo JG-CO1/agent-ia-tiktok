@@ -7,13 +7,13 @@ NOTRE univers (ville en blocs, règle bizarre, retournement personnel), sans cop
 ## Vue d'ensemble
 
 ```
-06:35  viral.yml (GitHub Actions, sans l'ordinateur de Gabriel)
+~07:00 viral.yml (programmé 00:05) (GitHub Actions, sans l'ordinateur de Gabriel)
         ├─ fm viral collecte   API YouTube officielle : Shorts récents par univers, suivi jour après jour, nos Shorts
         ├─ fm viral radar      Radar AUTOMATIQUE (chiffres mesurés seulement)          → data/viral/radar/<date>.md
         └─ lun · mer · ven : Claude Code + skill viral-researcher
               TikTok/sons (tokchart), tendances (Virlo), mèmes (Know Your Meme), analyse 13 points,
               3 adaptations A/B/C, score /100 → fm viral ajout → Radar COMPLET + fiches de production
-07:57  Agent chef In This Town : lit le dernier radar et les fiches → directives (vidéos A, B, C)
+07:46  Agent chef In This Town : lit le dernier radar et les fiches → directives (vidéos A, B, C)
        Créateur → Claude Code (branche de production) : fiche = référence, mécanisme, accroche, chute, sons, montage
 ```
 

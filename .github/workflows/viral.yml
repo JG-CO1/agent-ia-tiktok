@@ -6,7 +6,8 @@ name: Viral Radar (histoire-roblox)
 #    montage, propose 3 adaptations par tendance et écrit le radar complet + les fiches de production.
 on:
   schedule:
-    - cron: "35 6 * * *"
+    # GitHub lance ce radar avec 5 à 7 h de retard : programmé à 0 h 05 pour être prêt avant l'agent chef (7 h 46)
+    - cron: "5 0 * * *"
       timezone: "Europe/Paris"
   workflow_dispatch:
     inputs:
