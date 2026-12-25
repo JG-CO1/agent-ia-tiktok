@@ -17,7 +17,7 @@ export const D_LUNETTES = 1.1;
 export function lunettes(u: number): Calque {
   if (u <= 0 || u >= D_LUNETTES) return RIEN;
   const k = k01(u, 0, 0.34) * (1 - k01(u, 0.72, D_LUNETTES)), p = k01(u, 0.34, 0.6);
-  return { k, vise: [-0.36, mel(0.17, 0.26, p), 0.6], tete: [0, mel(0.14, -0.1, p), 0], torse: 0.02, index: k, lun: mel(-0.055, 0, k01(u, 0.34, 0.6)) };
+  return { k, vise: [-0.5, mel(0.2, 0.29, p), 0.5], tete: [0, mel(0.14, -0.1, p), 0], torse: 0.02, index: k, lun: mel(-0.055, 0, k01(u, 0.34, 0.6)) };
 }
 /** Descente de la monture AVANT le geste : elle a glissé sur le nez, il la remonte. */
 export const glisse = (u: number): number => (u < 0.34 ? -0.055 * k01(u, -1.4, -0.4) : u < D_LUNETTES ? -0.055 * (1 - k01(u, 0.34, 0.6)) : 0);

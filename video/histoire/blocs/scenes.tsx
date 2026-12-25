@@ -272,6 +272,10 @@ import { VU } from "./conte/vu/Decor";
 import { sonsVu } from "./conte/vu/sons";
 import { NUMERO } from "./conte/numero/Decor";
 import { sonsNumero } from "./conte/numero/sons";
+import { ATTENDRE } from "./conte/attendre/Decor";
+import { sonsAttendre } from "./conte/attendre/sons";
+import { CAMPING } from "./conte/camping/Decor";
+import { sonsCamping } from "./conte/camping/sons";
 import { HORLOGERIE } from "./conte/horlogerie/Decor";
 import { sonsHorlogerie } from "./conte/horlogerie/sons";
 import { MAREE } from "./conte/maree/Decor";
@@ -443,6 +447,8 @@ export const SCENES: Record<string, MiseEnScene> = {
   cordonnerie: { ...CORDONNERIE, sons: sonsCordonnerie, preparer: preparerAtelier },
   vu: { ...VU, sons: sonsVu, preparer: preparerAtelier },
   numero: { ...NUMERO, sons: sonsNumero, preparer: preparerAtelier },
+  attendre: { ...ATTENDRE, sons: sonsAttendre, preparer: preparerAtelier },
+  camping: { ...CAMPING, sons: sonsCamping, preparer: preparerAtelier },
   horlogerie: { ...HORLOGERIE, sons: sonsHorlogerie, preparer: preparerAtelier },
   maree: { ...MAREE, sons: sonsMaree, preparer: preparerAtelier },
   carton: { ...CARTON, sons: sonsCarton, preparer: preparerAtelier },

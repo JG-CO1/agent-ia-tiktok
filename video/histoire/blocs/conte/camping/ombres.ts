@@ -11,7 +11,7 @@ export type P2 = [number, number];
 /** Contours (repère de la toile : x à droite, y en haut), dans l'ordre du dessin : `corps`, puis `trous` (bouche, verre des lunettes : la toile éclairée), puis `bras` (posé devant, cerné d'un filet clair : on lit le geste même devant le corps). */
 export type Contours = { corps: P2[][]; trous: P2[][]; bras: P2[][] };
 /** Une ombre : ActeurM posé dans le repère de la toile, opacité 0..1, et ce qu'il tient. */
-export type Ombre = { a: ActeurM; k: number; /** ouverture de la bouche 0..2 */ ouv: number; /** lunettes rondes : décalage, ou null */ lun: number | null; /** main droite */ index?: number; pouce?: number; ouverte?: number; /** objets plats en plus (repère de la toile) */ plus?: (L: ListeO) => void; /** objets devant le bras */ tenu?: (L: ListeO, main: V3, k: number) => void };
+export type Ombre = { a: ActeurM; k: number; /** ouverture de la bouche 0..2 */ ouv: number; /** lunettes rondes : décalage, ou null */ lun: number | null; /** main droite */ index?: number; pouce?: number; ouverte?: number; /** objets plats en plus (repère de la toile) */ plus?: (L: ListeO) => void; /** bras allongés (l'ombre immense du début) */ allonge?: number; /** objets devant le bras */ tenu?: (L: ListeO, main: V3, k: number) => void };
 
 /** Enveloppe convexe (chaîne monotone). */
 export function enveloppe(P: P2[]): P2[] {
@@ -45,9 +45,9 @@ function membre(a: P2, b: P2, la: number, lb: number): P2[] {
 }
 /** Bras d'ombre : manche, avant-bras, puis la main (poing, main ouverte aux doigts écartés, pouce, index). */
 function brasPlat(a: ActeurM, cote: "g" | "d", k: number, o: Ombre): P2[][] {
-  const e = cote === "g" ? a.sq.brasG : a.sq.brasD, c = cote === "g" ? a.sq.coudeG : a.sq.coudeD, S = pt(e, [0, 0, 0]), E = pt(c, [0, 0, 0]), M = pt(c, [0, -0.46, 0]), s: P2 = [S[0], S[1]], q: P2 = [E[0], E[1]], m: P2 = [M[0], M[1]];
+  const e = cote === "g" ? a.sq.brasG : a.sq.brasD, c = cote === "g" ? a.sq.coudeG : a.sq.coudeD, S = pt(e, [0, 0, 0]), g = o.allonge ?? 1, au = (p: V3): V3 => [S[0] + g * (p[0] - S[0]), S[1] + g * (p[1] - S[1]), 0], E = au(pt(c, [0, 0, 0])), M = au(pt(c, [0, -0.46, 0])), s: P2 = [S[0], S[1]], q: P2 = [E[0], E[1]], m: P2 = [M[0], M[1]];
   const R: P2[][] = [membre(s, q, 0.38 * k, 0.33 * k), membre(q, m, 0.32 * k, 0.25 * k)], d = Math.atan2(m[1] - q[1], m[0] - q[0]), court = Math.hypot(m[0] - q[0], m[1] - q[1]) < 0.12 * k, t = court ? PI / 2 : d;
-  const va = (r: number, w: number): P2 => [m[0] + r * k * Math.cos(t + w), m[1] + r * k * Math.sin(t + w)], ouv = cote === "d" ? o.ouverte ?? 0 : 0;
+  const va = (r: number, w: number): P2 => [m[0] + r * k * Math.cos(t + w), m[1] + r * k * Math.sin(t + w)], ouv = cote === "d" || g > 1.01 ? o.ouverte ?? 0 : 0;
   R.push(membre(va(-0.04, 0), va(0.09, 0), 0.31 * k, 0.29 * k));
   if (ouv > 0.05) for (let i = 0; i < 4; i++) { const w = (i - 1.5) * 0.27 * ouv; R.push(membre(va(0.12, w), va(0.14 + 0.22 * ouv, w), 0.085 * k, 0.075 * k)); }
   if (cote === "d") {

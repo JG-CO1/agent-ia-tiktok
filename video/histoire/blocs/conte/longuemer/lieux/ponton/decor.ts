@@ -35,6 +35,7 @@ export const PIEUX: Array<[number, number]> = Array.from({ length: 9 }, (_, i) =
 function ponton(L: ListeO): void {
   const n = Math.round((Z0 - ZB) / 0.54);
   for (let i = 0; i < n; i++) { const z = Z0 - (i + 0.5) * ((Z0 - ZB) / n), l = 3.4 + 0.1 * (alea(i * 7) - 0.5); bx(L, [PX + 0.05 * (alea(i * 3) - 0.5), YD - 0.055, z], [l, 0.11, 0.5], BOIS[Math.floor(alea(i * 5) * 5)], "bois", [0, 0.012 * (alea(i) - 0.5), 0], null, undefined, "ponton"); }
+  bx(L, [PX, YD - 0.1, (Z0 + ZB) / 2], [3.2, 0.06, Z0 - ZB - 0.1], "#4E3824", "bois", undefined, null, undefined, "ponton"); // l'ombre entre les planches, et un sol sans trou
   for (const s of [-1, 1]) bx(L, [PX + s * 1.25, YD - 0.24, (Z0 + ZB) / 2], [0.22, 0.26, Z0 - ZB - 0.2], "#6A4A30", "bois", undefined, null, undefined, false);
   for (let i = 0; i < 9; i++) bx(L, [PX, YD - 0.42, 7.4 - i * 3.9], [3.7, 0.16, 0.2], "#5E4028", "bois", undefined, null, undefined, false);
   bx(L, [PX, YD - 0.16, ZB + 0.02], [3.5, 0.3, 0.12], "#6A4A30", "bois", undefined, null, undefined, false);

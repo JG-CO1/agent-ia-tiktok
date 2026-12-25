@@ -53,7 +53,7 @@ export const eteDe = (p: Plan): Ete => (p === "ete1" || p === "matin1" ? 1 : p =
 
 // ------------------------------------------------------------------ Places
 /** Alma écoute, assise dans l'herbe ; la même place, tout le film. Marc s'arrêtera au même endroit. */
-export const ECOUTE: V3 = [1.62, 0, 3.0];
+export const ECOUTE: V3 = [1.22, 0, 3.0];
 /** La table du matin (vue du lac) : les deux tabourets, puis le sien à côté de l'autre. */
 export const TABLE = { p: [0.02, 0, 0.35] as V3, s: [1.5, 0.96, 0.9] as V3 }, T_MARC: V3 = [-1.38, 0, 0.55], T_ALMA: V3 = [1.42, 0, 0.55], T_PRES: V3 = [0.02, 0, 1.62], H_TAB = 0.42;
 /** Le bord du ponton. */

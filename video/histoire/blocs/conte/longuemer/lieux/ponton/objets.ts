@@ -31,7 +31,10 @@ export function filet(L: ListeO, haut: V3, p: V3, T: number): void {
   for (let i = 0; i < 13; i++) { const a = i * 2.4, r = 0.24 * ((i % 3) / 2), F0 = tr(M, [r * Math.cos(a), 0.12 - i * 0.052, r * Math.sin(a)], [0.5 * Math.sin(i), a, 0.5 * Math.sin(T * 13 + i * 2) * (i % 3 === 0 ? 1 : 0.2)]); sp(L, [0, 0, 0], [0.15, 0.2, 0.5], i % 3 ? "#C8D8E4" : "#8FB4CC", "metal", undefined, F0); bx(L, [0, 0, -0.28], [0.03, 0.18, 0.12], "#8FB4CC", "metal", undefined, F0, undefined, false); sp(L, [0.07, 0.04, 0.16], [0.04, 0.05, 0.05], "#1A1A1E", "lisse", undefined, F0); }
 }
 /** Pinceau : du poing vers +z du repère, poils chargés de blanc. */
-export function pinceau(L: ListeO, M: M4, c = "#1C2A44"): void { cy(L, [0, 0, 0.14], [0.05, 0.42, 0.05], "#D88A3A", "bois", [PI / 2, 0, 0], M, undefined, false); cy(L, [0, 0, 0.38], [0.075, 0.08, 0.075], "#C8CCD4", "metal", [PI / 2, 0, 0], M, undefined, false); cy(L, [0, 0, 0.47], [0.085, 0.13, 0.07], c, "laine", [PI / 2, 0, 0], M, undefined, false); }
+export function pinceau(L: ListeO, a: V3, vers: V3, c = "#1C2A44"): void {
+  const d: V3 = [vers[0] - a[0], vers[1] - a[1], vers[2] - a[2]], n = Math.hypot(...d) || 1, P = (k: number): V3 => [a[0] + (d[0] / n) * k, a[1] + (d[1] / n) * k, a[2] + (d[2] / n) * k];
+  tube(L, P(-0.16), P(0.24), 0.05, "#D88A3A", "bois"); tube(L, P(0.24), P(0.32), 0.078, "#C8CCD4", "metal"); tube(L, P(0.32), P(0.45), 0.09, c, "laine");
+}
 /** Pot de peinture ouvert, coulures sur le côté. */
 export function pot(L: ListeO, p: V3, c: string): void { cy(L, [p[0], p[1] + 0.17, p[2]], [0.34, 0.34, 0.34], "#C8CCD4", "metal", undefined, null, undefined, false); cy(L, [p[0], p[1] + 0.325, p[2]], [0.29, 0.02, 0.29], c, "lisse", undefined, null, undefined, false); for (let i = 0; i < 3; i++) bx(L, [p[0] - 0.1 + 0.1 * i, p[1] + 0.26 - 0.03 * i, p[2] - 0.168], [0.05, 0.12 + 0.05 * i, 0.02], c, "lisse", undefined, null, undefined, false); }
 /** Canne à pêche dans la main, fil jusqu'à l'eau. */

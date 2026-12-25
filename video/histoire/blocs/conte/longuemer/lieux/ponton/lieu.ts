@@ -46,7 +46,7 @@ function eclairage(d: Donnees, T: number): Eclairage {
     if (s === "SOI-1") return { ...NUIT, lampes: [la([FEN.x + 0.3, YC + 2.7, 32.2], "#FFC27A", 9, 9), la([FEN.x + 0.2, FEN.y0 + 1.1, 28.6], "#FFD09A", 2.6, 6)] };
     if (p === "LAM") return { ...NUIT, lampes: [la([P_LAMPE[0], YD + 0.62, P_LAMPE[2] - 0.12], LAMPE, 7.5 + 0.5 * Math.sin(T * 9), 9), la([P_LAMPE[0], YD + 1.0, P_LAMPE[2] - 1.5], "#FFB45A", 3.6, 7)] };
     const B = barqueA(d, T, s); if (!B) return NUIT;
-    const c = s === "SOI-4" ? 0.8 : lampePapa(d, T), l: V3 = s === "SOI-4" ? dans(B.M, [0, 1.75, 2.75]) : dans(B.M, [0.34, 2.35, -0.6]);
+    const c = s === "SOI-4" ? 0.8 : lampePapa(d, T), l: V3 = s === "SOI-4" ? dans(B.M, [0, 1.75, 2.75]) : dans(B.M, [1.12, 2.0, -1.3]);
     return { ...NUIT, lampes: [la(l, LAMPE, 10 * c, 14), la(dans(B.M, [0, 2.0, -2.6]), "#B8C4F4", s === "SOI-2" || s === "SOI-3" ? 4 : 0, 9), la([FEN.x, FEN.y0 + 1, 28.4], LAMPE, s === "SOI-6" ? 14 * lampePetit(d, T) : 0, 16)] };
   }
   if (p === "DIM") return s === "DIM-5" ? { ...OR, ciel: { ...DIMANCHE.ciel }, hemi: DIMANCHE.hemi } : DIMANCHE;
@@ -69,7 +69,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T), B = barqueA(d, T, s);
   if (B) { barque(L, B.M, { oeil: B.oeil }); if (B.rames !== "non") rames(L, B.M, B.ph, { rentre: B.rentre }); else if (s !== "PAP-5" && s !== "PAP-6") for (const x of [-0.42, -0.2]) tube(L, dans(B.M, [x, 0.72, -2.3]), dans(B.M, [x - 0.1, 0.74, 1.9]), 0.075, "#C8925A", "bois"); }
   if (s === "PAP-5" || s === "PAP-6") for (const z of [4.4, 7.2]) cy(L, [-20.5, 0.05 * z + 0.12, z], [0.26, 2.7, 0.26], "#8E6A46", "bois", [0, 0, PI / 2], null, undefined, false);
-  for (const a of autresA(d, T, s)) { barque(L, a.M, { ...COQUES[a.i], mat: true, charge: !a.nage || a.i === 3 }); if (a.nage) rames(L, a.M, a.ph); }
+  for (const a of autresA(d, T, s)) { barque(L, a.M, { ...COQUES[a.i], mat: s !== "SOI-6", charge: !a.nage || a.i === 3 }); if (a.nage) rames(L, a.M, a.ph); }
   if (ou !== "mer") battants(L, s.startsWith("TEM") ? 0 : s === "SOI-1" ? k01(T, deb(d, s) + 0.75, deb(d, s) + 1.35) : 1);
   return L;
 }
@@ -81,7 +81,7 @@ function mouettes(L: ListeO, d: Donnees, T: number, s: Seg): void {
   PERCHOIRS.forEach(([q, a], i) => {
     const p = dans(B.M, q), t = T - D[i];
     if (t < 0) mouettePosee(L, p, ry + a, T, { e: 0.78, g: i * 2, cou: 0.5 + 0.5 * Math.sin(T * 4.6), aile: i === 3 ? k01(T, k.allaient - 0.35, k.allaient + 0.05) : 0 });
-    else { const v = 1.4 * t + 2.2 * t * t, x = (i - 1) * 0.55; mouette(L, [p[0] + (1.0 + x) * v * 0.55 + 0.2 * t, p[1] + 0.35 + 1.25 * v * 0.6, p[2] - v * 0.55], ry - 0.7 - 0.2 * i, T * 1.6, 0.8, i); }
+    else { const v = 1.4 * t + 2.2 * t * t, x = (i - 1) * 0.3; mouette(L, [p[0] + (0.35 + x) * v * 0.5, p[1] + 0.3 + 0.62 * v, p[2] - v * 0.95], ry - 0.2 - 0.15 * i, T * 1.6, 0.8, i); }
   });
 }
 /** Le couvercle : des rouleaux de nuages noirs qui descendent du zénith jusqu'à l'horizon ; il ne reste qu'une fente, puis plus rien. `k` 0..1. */
@@ -106,7 +106,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (B && B.rames === "nage") { eclabousse(L, d, T, B.M, B.ph, 3); sillage(L, B.M, T, m); }
   if (ou === "chambre" || s === "SOI-1") { if (lampeSurTablette(d, T, s)) lampePoche(L, tr(null, LAMPE_POSEE, [0, -PI / 2 - 0.3, 0]), 0); }
   if (p === "PAP" || p === "FIN" || p === "BIS") {
-    if (s === "PAP-3") { const y = yFilet(d, T); filet(L, [PX - 0.76, YD + 1.4 + 0.12 * Math.sin((T - a0) * 9), ZB - 0.2], [PX - 0.8, y, Z_FILET - 0.1], T); for (let i = 0; i < 34; i++) { const u = (T * 1.9 + alea(i)) % 1; sp(L, [PX - 0.8 + 0.8 * (alea(i * 3) - 0.5), Math.max(0.05, y - 0.35 - 4 * u * u), Z_FILET - 0.1 + 0.8 * (alea(i * 7) - 0.5)], [0.05, 0.1, 0.05], "#DCEFFA", "lisse"); } }
+    if (s === "PAP-3") { const y = yFilet(d, T); filet(L, [PX - 0.76, YD + 1.08 + 0.12 * Math.sin((T - a0) * 9), ZB - 0.2], [PX - 0.8, y, Z_FILET - 0.1], T); for (let i = 0; i < 34; i++) { const u = (T * 1.9 + alea(i)) % 1; sp(L, [PX - 0.8 + 0.8 * (alea(i * 3) - 0.5), Math.max(0.05, y - 0.35 - 4 * u * u), Z_FILET - 0.1 + 0.8 * (alea(i * 7) - 0.5)], [0.05, 0.1, 0.05], "#DCEFFA", "lisse"); } }
     if (s === "PAP-5" || s === "PAP-6") { const q: V3 = s === "PAP-5" ? [-18.6, 0.44, 8.7] : [-19.9, 0.5, 9.95]; pot(L, q, "#1C2A44"); pot(L, [q[0] + 0.42, q[1], q[2] + 0.28], "#FFFDF4"); mouettePosee(L, [-21.9, 1.62, 4.2], PI + 0.3, T, { e: 0.8, cou: 0.3 }); envol(L, T, 3, 4, 10, 1); }
     else if (s === "BIS-1" || s === "BIS-2" || s === "BIS-3") { const i = s === "BIS-1" ? 0 : s === "BIS-2" ? 1 : 2; mouettePosee(L, [XE + 0.12, YD + 0.62 + 0.1, -23.8], PI, T, { e: 0.8, cou: 0.5, g: i }); if (i) envol(L, T + 9 * i, 3, 6, 4, -1.5); }
     else if (s !== "PAP-7" && s !== "FIN-2") envol(L, T, s === "PAP-1" || s === "PAP-2" ? 5 : 3, s === "PAP-2" ? 2 : 0, s === "PAP-1" ? 8 : 0);
@@ -119,7 +119,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     TETES_REVERBERES.filter((q) => q[0] < 20).forEach((q) => { if (ou === "terre" && s !== "SOI-6") halo(L, q, cam.pos, 1.0, 0.24); sp(L, q, [0.34, 0.4, 0.34], "#FFE0A8", "lum", undefined, null, s === "SOI-6" ? 0.55 : 1.0); });
     const c = s === "SOI-4" ? 0.8 : lampePapa(d, T);
     if (B && p === "SOI" && s !== "SOI-1") {
-      const l = s === "SOI-4" ? dans(B.M, [0, 1.95, 2.72]) : (() => { const q = corps(qui(jeu(d, T), "pere"), "mainD"); return s === "SOI-5" ? dans(B.M, [0.34, 2.4, -0.4]) : [q[0], q[1] - 0.33, q[2]] as V3; })();
+      const l = s === "SOI-4" ? dans(B.M, [0, 1.95, 2.72]) : (() => { const q = corps(qui(jeu(d, T), "pere"), "mainD"); return s === "SOI-5" ? dans(B.M, [1.12, 1.95, -0.9]) : [q[0], q[1] - 0.33, q[2]] as V3; })();
       const loin = Math.hypot(cam.pos[0] - l[0], cam.pos[2] - l[2]);
       if (s === "SOI-4") { tube(L, dans(B.M, [0, 1.1, 2.78]), dans(B.M, [0, 2.5, 2.72]), 0.07, "#8A5A36", "bois"); lampeTempete(L, tr(null, dans(B.M, [0, 2.42, 2.95]), [0.1 * Math.sin(T * 2.3), 0, 0.12 * Math.sin(T * 1.9)]), c); halo(L, dans(B.M, [0, 2.1, 2.95]), cam.pos, 1.5, 0.5 * c); }
       else { halo(L, l, cam.pos, s === "SOI-6" ? 3.4 : loin > 25 ? 1.9 : 1.6, (s === "SOI-6" ? 1.0 : 0.7) * c); if (s === "SOI-6") { sp(L, l, [0.55, 0.55, 0.55], LAMPE, "lum", undefined, null, 0.4 + 2.6 * c); halo(L, l, cam.pos, 1.3, 0.9 * c); } }
@@ -159,7 +159,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
 }
 /** Où l'écharpe reste, à la fin du chapitre 2. */
 export const ECHARPE_OUBLIEE: V3 = [PX + 0.55, YD, ZB + 1.35];
-const RANG_MOUETTE: V3 = [-23.1, 0.15, 3.1];
+const RANG_MOUETTE: V3 = [-23.9, 0.15, 3.1];
 /** Paquets de mer qui se brisent sur le bout du ponton et sur les rochers. */
 function embruns(L: ListeO, T: number): void { for (const [x, z, g, h] of [[PX, ZB - 0.6, 0, 3.4], [PX - 6, -9, 1.3, 2.6], [-41, -15, 0.7, 5.2], [-46, -16, 2.0, 5.8], [PX + 9, -4, 2.4, 2.4]]) { const per = 2.3, n = Math.floor((T + g) / per), t = (T + g) - n * per; for (let i = 0; i < 46; i++) { const v = 0.5 + 0.7 * alea(i * 3 + n * 7), y = h * v * 1.9 * t - 4.6 * t * t; if (y < -0.2) continue; const e = 0.12 + 0.26 * alea(i * 11); sp(L, [x + (alea(i * 5 + n) - 0.5) * 5 * (0.4 + t), 0.3 + y, z + 1.4 * t + (alea(i * 9) - 0.5) * 1.2], [e, e, e], "#DCE8F4", "sans"); } } }
 /** Le faisceau de la lampe de poche : des disques additifs de plus en plus larges, vers la mer. */

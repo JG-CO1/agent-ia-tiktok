@@ -65,9 +65,9 @@ function ombreAlma(T: number, s: Spec, C: G.Calque[]): OmbrePosee {
   return { toile: s.toile ?? "A", a: profil(s.id, s.x + sens * j.avance * s.ech, s.y ?? 0.02, sens, s.ech, j.pose, ALMA, OF), k: s.k ?? 1, ouv: s.ouv ?? 0, lun: null, index: 0, pouce: j.pouce, ouverte: j.ouverte };
 }
 /** Place et taille de l'ombre de Marc sur la toile orange, et de celle d'Alma. */
-export const XO = -1.12, EO = 1.34, XOA = -1.0, EOA = 1.2;
+export const XO = -1.3, EO = 1.3, XOA = -1.1, EOA = 1.2;
 /** Les trois étés côte à côte. */
-export const TROIS: Record<Ete, { x: number; ech: number }> = { 3: { x: 1.02, ech: 0.98 }, 2: { x: -0.42, ech: 0.98 }, 1: { x: -1.86, ech: 0.9 } };
+export const TROIS: Record<Ete, { x: number; ech: number }> = { 3: { x: 0.7, ech: 0.98 }, 2: { x: -0.66, ech: 0.98 }, 1: { x: -2.02, ech: 0.9 } };
 /** Une voix sans son : la bouche s'ouvre et se ferme doucement (on n'entend pas, on voit). */
 const murmure = (T: number, g = 0): number => Math.max(0, 0.9 * Math.sin(T * 7 + g) + 0.5 * Math.sin(T * 11.3 + 2 * g));
 /** Tous les gestes de Marc en ombre, dans l'ordre : une seule partition, du premier « Bon » à « je suis pas loin ». */
@@ -94,14 +94,14 @@ function voisins(d: Donnees, T: number): OmbrePosee[] {
   // rouge : le monsieur en caleçon long chante dans sa brosse
   { const s = Math.sin(T * 4.1), b = Math.max(0, Math.sin(T * 5.3)), base: Pose = { ...debout(T), torse: -0.1 + 0.07 * s, tete: [0, -0.2 - 0.12 * b, 0], bg: [-2.2 + 0.25 * s, 0.1, -0.35], bd: [-1, 0, -1], jg: [-0.12 - 0.06 * s, 0, 0.1], jd: [0.14, 0, 0.05] };
     const j = G.jouer(base, [{ k: 1, vise: [-0.2, 0.06, 0.66] }]);
-    pose("rouge", "chanteur", -0.55 + 0.1 * s, 1, 1.32, { ...j.pose, y: 0.02 }, st({ carrure: 1.5, acc: ["bonnet"], c3: "#FFFFFF" }), { ouv: 0.5 + 1.5 * b, tenu: (L, m, k) => { plat(L, [m[0] + 0.03 * k, m[1] + 0.02 * k, 0], [0.09 * k, 0.6 * k], -0.25); plat(L, [m[0] + 0.12 * k, m[1] + 0.36 * k, 0], [0.24 * k, 0.32 * k], -0.25); } }); }
+    pose("rouge", "chanteur", -0.42 + 0.1 * s, 1, 1.24, { ...j.pose, y: 0.02 }, st({ carrure: 1.5, acc: ["bonnet"], c3: "#FFFFFF" }), { ouv: 0.5 + 1.5 * b, tenu: (L, m, k) => { plat(L, [m[0] + 0.03 * k, m[1] + 0.02 * k, 0], [0.09 * k, 0.6 * k], -0.25); plat(L, [m[0] + 0.12 * k, m[1] + 0.36 * k, 0], [0.24 * k, 0.32 * k], -0.25); } }); }
   // verte : une partie de cartes vieille de vingt ans ; quelqu'un triche
   { const k = k01(T, e.triche, e.triche + 0.34), c = k01(T, e.cache, e.cache + 0.42), pris = k01(T, e.vus + 0.35, e.vus + 0.8), jeu = (L: ListeO, m: V3, q: number, n = 3, s = 1): void => { for (let i = 0; i < n; i++) plat(L, [m[0] + s * (0.1 + 0.11 * (i - 1)) * q, m[1] + 0.27 * q, 0], [0.17 * q, 0.34 * q], -s * 0.32 * (i - 1)); };
-    const J: Array<[string, number, 1 | -1, Partial<Style>, number]> = [["joueur1", -1.95, 1, { coupe: "chauve", carrure: 1.2 }, 0.2], ["joueur2", -0.98, 1, { coupe: "chignon" }, 1.7], ["joueur3", 0.98, -1, { acc: ["beret"], coupe: "court", c3: "#334455" }, 2.9], ["tricheur", 1.98, -1, { acc: ["chapeau"], c3: "#6A3A2A", coupe: "court" }, 4.1]];
+    const J: Array<[string, number, 1 | -1, Partial<Style>, number]> = [["joueur1", -2.06, 1, { coupe: "chauve", carrure: 1.2 }, 0.2], ["joueur2", -1.02, 1, { coupe: "chignon" }, 1.7], ["joueur3", 1.02, -1, { acc: ["beret"], coupe: "court", c3: "#334455" }, 2.9], ["tricheur", 2.06, -1, { acc: ["chapeau"], c3: "#6A3A2A", coupe: "court" }, 4.1]];
     for (const [id, x, sens, s, g] of J) {
       const tri = id === "tricheur", b = genoux(T, g, 0.08), pose3 = Math.max(0, Math.sin((T - e.carte) * 2.6 + g * 1.4)) ** 6, dos = id === "joueur3" ? PI * k : 0;
-      const p: Pose = { ...b, torse: (b.torse ?? 0) + (tri ? -0.22 * pris : 0.2 * k * (id === "joueur3" ? -0.6 : 1)), tete: [dos, tri ? mel(-0.05, 0.12, pris) : -0.08 - 0.05 * k, 0], bd: [-0.95 - 0.35 * pose3 * (1 - k), 0, -0.95 + 0.6 * pose3 * (1 - k)], bg: tri ? [mel(-0.7, 0.95, c), 0, mel(-0.9, -0.3, c)] : [-0.7, 0, -0.9] };
-      pose("verte", id, x + (tri ? 0.06 * pris * Math.sin(T * 30) * 0.2 : 0), sens, tri ? 0.98 : 1.04, p, st(s), { ouv: tri ? 1.2 * pris : k > 0.5 ? 1.0 : 0, tenu: (L, m, q) => jeu(L, m, q, 3, sens), plus: tri && c > 0.05 ? (L) => { const m = pt(R[R.length - 1]?.a.sq.torse ?? tr(null, [x, 1, 0]), [0, 0, 0]); void m; const ch = Math.max(0, T - e.vus - 0.3), y = Math.max(0.12, 0.92 - 4.5 * ch * ch); plat(L, [x + 0.62 * c, y, 0], [0.2, 0.36], 0.5 + 3 * Math.min(ch, 0.45)); } : undefined });
+      const p: Pose = { ...b, torse: (b.torse ?? 0) + (tri ? -0.22 * pris : 0.2 * k * (id === "joueur3" ? -0.6 : 1)), tete: [dos, tri ? mel(-0.05, 0.12, pris) : -0.08 - 0.05 * k, 0], bd: [-0.62 - 0.6 * pose3 * (1 - k), 0, -1.5 + 1.2 * pose3 * (1 - k)], bg: tri ? [mel(-0.4, 0.95, c), 0, mel(-1.2, -0.3, c)] : [-0.35, 0, -0.9] };
+      pose("verte", id, x + (tri ? 0.06 * pris * Math.sin(T * 30) * 0.2 : 0), sens, 0.84, p, st(s), { ouv: tri ? 1.2 * pris : k > 0.5 ? 1.0 : 0, tenu: (L, m, q) => jeu(L, m, q, 3, sens), plus: tri && c > 0.05 ? (L) => { const ch = Math.max(0, T - e.vus - 0.3), y = Math.max(0.12, 0.86 - 4.5 * ch * ch); plat(L, [x + 0.5 * c, y, 0], [0.18, 0.32], 0.5 + 3 * Math.min(ch, 0.45)); } : undefined });
     } }
   // violette : deux vieux amoureux dansent
   { const s = Math.sin(T * 2.3), a = Math.sin(T * 4.6); for (const [id, sens, sty] of [["danseur", 1, { acc: ["beret"], c3: "#2A2A3A" }], ["danseuse", -1, { coupe: "chignon", tenue: "robe" }]] as Array<[string, 1 | -1, Partial<Style>]>) pose("violette", id, sens * -0.56 + 0.42 * s, sens, sens > 0 ? 1.22 : 1.1, { ...debout(T), y: 0.02 * Math.abs(a), torse: 0.05 - 0.05 * s * sens, tete: [0, sens > 0 ? 0.06 : -0.16, 0], bd: [-1.55 - 0.1 * s, 0, -0.35], bg: [-1.05, 0, -0.7], jg: [-0.22 * s * sens, 0, 0.1 + 0.12 * Math.max(0, a)], jd: [0.22 * s * sens, 0, 0.1 + 0.12 * Math.max(0, -a)] }, st(sty)); }
@@ -124,8 +124,8 @@ function calcule(d: Donnees, T: number): OmbrePosee[] {
   const e = E(d), pl = H.seg(d, T);
   switch (pl) {
     case "dresse": case "ouvre": case "vide": {
-      const k = k01(T, e.dresse, 0.72), v = 0.1 * Math.sin(T * 5), base = mixP({ ...genoux(T, 0, 0.75), tete: [0, 0.25, 0], bg: [-0.9, 0, -1.2], bd: [-0.7, 0, -1.4] }, { ...debout(T), torse: 0.2 + 0.3 * v, tete: [0, -0.05 - v, 0], bg: [-2.75 + v, 0.1, -0.5], bd: [-2.35 - v, 0.1, -0.7], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] }, k), o = ombreMarc(T, { id: "ombre", x: mel(-1.25, -0.85, k), ech: 1.36, ouv: 0.4 + 0.9 * k * (0.6 + 0.4 * Math.sin(T * 6)), base }, []);
-      return [{ ...o, ouverte: k }];
+      const k = k01(T, e.dresse, 0.72), v = 0.1 * Math.sin(T * 5), base = mixP({ ...genoux(T, 0, 0.75), tete: [0, 0.25, 0], bg: [-0.9, 0, -1.2], bd: [-0.7, 0, -1.4] }, { ...debout(T), torse: 0.1 + 0.3 * v, tete: [0, -0.05 - v, 0], bg: [-3.95 - v, 0.1, -0.12], bd: [-2.18 + v, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] }, k), o = ombreMarc(T, { id: "ombre", x: mel(-1.25, -0.85, k), ech: 1.36, ouv: 0.4 + 0.9 * k * (0.6 + 0.4 * Math.sin(T * 6)), base }, []);
+      return [{ ...o, ouverte: k, allonge: mel(1, 1.42, k) }];
     }
     case "rien": case "rejouent": case "enombres": case "rouge": case "verte": case "triche": return voisins(d, T);
     case "nuit": case "ombre": case "lui": {
@@ -162,7 +162,7 @@ function calcule(d: Donnees, T: number): OmbrePosee[] {
   }
 }
 function miniOmbres(T: number): OmbrePosee[] {
-  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.62, ech: 1.38, ouv: 1.5, base: { ...debout(T), torse: 0.22, tete: [0, -0.08, 0], bg: [-2.6, 0.1, -0.55], bd: [-2.0, 0.1, -0.75], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1 }];
+  if (T < 201.5) return [{ ...ombreMarc(T, { id: "ombre", x: -0.62, ech: 1.38, ouv: 1.5, base: { ...debout(T), torse: 0.1, tete: [0, -0.08, 0], bg: [-3.95, 0.1, -0.12], bd: [-2.18, 0.1, -0.12], jg: [-0.2, 0, 0.2], jd: [0.22, 0, 0.12] } }, []), ouverte: 1, allonge: 1.42 }];
   const C = [G.tend(0.9, 1)];
   return ([1, 2, 3] as Ete[]).map((ete) => ombreMarc(T, { id: `ombre${ete}`, x: ({ 1: -1.78, 2: -0.2, 3: 1.36 } as Record<Ete, number>)[ete], ech: ete === 1 ? 1.0 : 1.04, ete, ouv: 1.2 }, C));
 }
@@ -171,13 +171,14 @@ function miniOmbres(T: number): OmbrePosee[] {
 const oeil = (x: number, y = 0): [number, number] => [x, y];
 /** Alma assise dans l'herbe, tournée vers la toile. */
 function ecoute(T: number, face: Face, o: { tete?: [number, number, number]; torse?: number; bras?: Partial<Pose>; ry?: number; plus?: ActeurM["plus"] } = {}): ActeurM {
-  const b = assisSur(T, 0.03, EA, 0.7), p: Pose = { ...b, torse: (b.torse ?? 0) + 0.1 + (o.torse ?? 0), tete: o.tete ?? [0.12, -0.16, 0], bg: [-1.0, 0.0, -0.5], bd: [-1.0, 0.0, -0.5], ...o.bras };
+  const b = assisSur(T, 0.03, EA, 0.7), p: Pose = { ...b, torse: (b.torse ?? 0) + 0.1 + (o.torse ?? 0), tete: o.tete ?? [-0.04, -0.16, 0], bg: [-1.0, 0.0, -0.5], bd: [-1.0, 0.0, -0.5], ...o.bras };
   return alma(ECOUTE, o.ry ?? -1.4, p, cl(face, T, 0.3), { posture: "assis", ouv: 0, plus: o.plus });
 }
 /** La table du matin, LE même plan à chaque fois. `u` = secondes depuis la coupe. */
 export function bolDe(u: number): { p: V3; k: number } { const k = k01(u, 0.02, 0.5); return { p: [mel(-0.42, 0.24, k), 0.96 + 0.13 * Math.sin(PI * k), mel(0.5, 0.42, k)], k }; }
+export const instantBol = (d: Donnees, T: number, pl: string): number => T - E(d).c(pl as "ete1") - (pl === "ete3" ? E(d).merci - E(d).c("ete3") - 0.25 : 0);
 function aTable(d: Donnees, T: number, pl: Plan2): ActeurM[] {
-  const e = E(d), ete = eteDe(pl), u = T - e.c(pl), ea = ETES[ete].ea, court = pl.startsWith("matin"), bol = bolDe(u - (pl === "ete3" ? e.merci - e.c(pl) - 0.25 : 0)), R: ActeurM[] = [];
+  const e = E(d), ete = eteDe(pl), u = T - e.c(pl), ea = ETES[ete].ea, court = pl.startsWith("matin"), bol = bolDe(instantBol(d, T, pl)), R: ActeurM[] = [];
   // Marc : il tend le bol, il sourit, et il tourne la tête une demi-seconde trop tard
   const tard = court ? k01(u, 0.95, 1.3) : k01(u, pl === "ete3" ? 1.35 : 0.6, pl === "ete3" ? 1.7 : 0.95), hoche = pl === "ete3" ? 0.22 * Math.sin(borne((T - e.hoche3) / 0.5) * PI) : court ? 0 : 0.22 * Math.sin(borne((u - 0.12) / 0.45) * PI);
   const lun = pl === "ete3" ? T - e.lunVrai : -9, C = [G.lunettes(lun)], base = assisSur(T, H_TAB, EM, 0), rm = 0.72;
@@ -192,7 +193,7 @@ function aTable(d: Donnees, T: number, pl: Plan2): ActeurM[] {
 }
 type Plan2 = "ete1" | "ete2" | "ete3" | "matin1" | "matin2" | "matin3" | "matin4";
 /** Le tabouret qu'elle pousse : position au fil du geste. */
-export function tabouretDe(d: Donnees, T: number): V3 { const e = E(d), k = H.seg(d, T) === "midi" ? 1 : H.seg(d, T) === "matin4" ? k01(T, e.pousse, e.pousseFin) : 0; return [mel(T_ALMA[0], T_PRES[0], k), 0, mel(T_ALMA[2], T_PRES[2], k)]; }
+export function tabouretDe(d: Donnees, T: number): V3 { const e = E(d), k = H.seg(d, T) === "midi" ? 1 : H.seg(d, T) === "matin4" ? k01(T, e.pousse, e.pousseFin) : 0; return [mel(T_ALMA[0], T_PRES[0], k), 0, mel(T_ALMA[2], T_PRES[2], k) + 0.32 * Math.sin(PI * k)]; }
 
 /** La bassine de vaisselle, tenue devant lui. */
 export const BASSINE: V3 = [0, 0.34, 0.66];
@@ -211,7 +212,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
   switch (pl) {
     case "dresse": {
       // elle sursaute : les mains partent en l'air, la lampe s'échappe
-      const s = k01(T, -0.12, 0.18), r = k01(T, 0.18, 0.75), p: V3 = [1.5 + 0.22 * r, 0, 3.15 + 0.28 * r], b = debout(T), pose = plante(p, -0.72, EA, { ...b, torse: -0.16 * s + 0.04 * r, tete: [-0.5, -0.14 + 0.06 * Math.sin(T * 26) * (1 - r), 0], bg: [mel(-0.8, -2.2 + 0.7 * r, s), 0.45 * s, -0.7], bd: [mel(-1.1, -1.9 + 0.6 * r, s), 0.4 * s, -0.9], y: -0.03 - 0.05 * s });
+      const s = k01(T, -0.12, 0.18), r = k01(T, 0.18, 0.75), p: V3 = [1.12 + 0.2 * r, 0, 3.15 + 0.28 * r], b = debout(T), pose = plante(p, -0.72, EA, { ...b, torse: -0.16 * s + 0.04 * r, tete: [-0.5, -0.14 + 0.06 * Math.sin(T * 26) * (1 - r), 0], bg: [mel(-0.8, -2.2 + 0.7 * r, s), 0.45 * s, -0.7], bd: [mel(-1.1, -1.9 + 0.6 * r, s), 0.4 * s, -0.9], y: -0.03 - 0.05 * s });
       return [alma(p, -0.72, pose, fa("grand", "haut", "o", oeil(-0.8, -0.2)), { ouv: 2 })];
     }
     case "ouvre": {
@@ -221,19 +222,19 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "vide": {
       // vue de dedans : elle passe la tête entre les pans ; à gauche, à droite : personne
-      const u = T - e.c("vide"), r = 0.62 * Math.sin(borne((u - 0.05) / 1.05) * PI * 1.5), p: V3 = [-1.3, 0, -0.62], b = debout(T); return [alma(p, 0.12, plante(p, 0.12, EA, { ...b, y: -0.12, torse: 0.24, tete: [-r, -0.1, 0.06 * Math.sin(u * 5)], bg: [-0.75, 0.38, -0.7], bd: [-0.75, 0.38, -0.7] }), fa("grand", "haut", "o", oeil(-r)), { ouv: 1 })];
+      const u = T - e.c("vide"), r = 0.62 * Math.sin(borne((u - 0.05) / 1.05) * PI * 1.5), p: V3 = [-1.3, 0, -0.78], b = debout(T); return [alma(p, 0.12, plante(p, 0.12, EA, { ...b, y: -0.42, torse: 0.42, tete: [-r, -0.3, 0.06 * Math.sin(u * 5)], bg: [-0.75, 0.38, -0.7], bd: [-0.75, 0.38, -0.7] }), fa("grand", "haut", "o", oeil(-r)), { ouv: 1 })];
     }
     case "rien": return [];
     case "rejouent": case "enombres": {
       const m = suit(J.alma, T, EA, () => 0, { regard: undefined }), s = pl === "rejouent" ? 0.75 * Math.sin((T - e.c("rejouent")) * 1.9) : 0, p: Pose = { ...m.pose, tete: [s, -0.14, 0], bd: [-0.85, 0.05, -0.75] };
-      if (pl === "enombres") { const q = locTente("violette", [1.95, 0, 2.7]); return [alma(q.p, q.ry - 0.85, respire({ ...debout(T), tete: [-0.3, -0.18, 0.08], bg: [-0.8, -0.2, -1.4], bd: [-0.8, -0.2, -1.4] }, T), cl(fa("normal", "doux", "sourire", oeil(-0.6, -0.2)), T))]; }
+      if (pl === "enombres") { const q = locTente("violette", [1.78, 0, 2.4]); return [alma(q.p, q.ry - 0.85, respire({ ...debout(T), tete: [-0.3, -0.18, 0.08], bg: [-0.8, -0.2, -1.4], bd: [-0.8, -0.2, -1.4] }, T), cl(fa("normal", "doux", "sourire", oeil(-0.6, -0.2)), T))]; }
       return [alma(m.p, m.ry, p, cl(fa("normal", "haut", "doux", oeil(borne(s * 1.2, -1, 1), -0.2)), T), { plus: (L, sq) => torche(L, tr(sq.coudeD, [0, -0.5, 0.08], [PI / 2 + 0.2, 0, 0]), 1) })];
     }
-    case "rouge": { const q = locTente("rouge", [1.95, 0, 2.7]), s = Math.sin(T * 4.1); return [alma(q.p, q.ry - 0.72, { ...debout(T), torse: 0.03 * s, tete: [-0.36, -0.14, 0.12 * s], bg: [-0.5, 0.15, -1.3 + 0.12 * s], bd: [-0.5, 0.15, -1.3 - 0.12 * s] }, fa("joie", "haut", "sourire"), {})]; }
-    case "verte": case "triche": { const q = locTente("verte", [-2.0, 0, 2.7]), k = k01(T, e.vus, e.vus + 0.35); return [alma(q.p, q.ry + 0.72, respire({ ...debout(T), torse: 0.06 + 0.1 * k, tete: [0.34, -0.1, -0.08], bg: [mel(-0.3, -1.45, k), 0.02, mel(-0.5, -0.4, k)], bd: [-0.3, 0.1, -0.5] }, T), fa(k > 0.4 ? "grand" : "normal", "haut", k > 0.4 ? "o" : "doux", oeil(0.6, -0.1)), { ouv: k > 0.4 ? 1 : 0 })]; }
+    case "rouge": { const q = locTente("rouge", [1.72, 0, 2.4]), s = Math.sin(T * 4.1); return [alma(q.p, q.ry - 0.72, { ...debout(T), torse: 0.03 * s, tete: [-0.36, -0.14, 0.12 * s], bg: [-0.5, 0.15, -1.3 + 0.12 * s], bd: [-0.5, 0.15, -1.3 - 0.12 * s] }, fa("joie", "haut", "sourire"), {})]; }
+    case "verte": case "triche": { const q = locTente("verte", [-1.9, 0, 2.3]), k = k01(T, e.vus, e.vus + 0.35); return [alma(q.p, q.ry + 0.72, respire({ ...debout(T), torse: 0.06 + 0.1 * k, tete: [0.34, -0.1, -0.08], bg: [mel(-0.3, -1.45, k), 0.02, mel(-0.5, -0.4, k)], bd: [-0.3, 0.1, -0.5] }, T), fa(k > 0.4 ? "grand" : "normal", "haut", k > 0.4 ? "o" : "doux", oeil(0.6, -0.1)), { ouv: k > 0.4 ? 1 : 0 })]; }
     case "nous": {
       // chacun de son côté : quand l'un regarde, l'autre vient de détourner les yeux
-      const u = T - e.c(pl), fr = (u * 1.75) % 1, h = u < 1.9 || u > 2.75 ? Math.max(0, Math.sin(fr * PI)) : 0.5, ra = k01(u, 0.7, 1.0) * (1 - k01(u, 1.7, 1.95)), rm = k01(u, 1.85, 2.15), pm: V3 = [1.62, 0, 2.2], pa: V3 = [-1.55, 0, 2.6];
+      const u = T - e.c(pl), fr = (u * 1.75) % 1, h = u < 1.9 || u > 2.75 ? Math.max(0, Math.sin(fr * PI)) : 0.5, ra = k01(u, 0.7, 1.0) * (1 - k01(u, 1.7, 1.95)), rm = k01(u, 1.85, 2.15), pm: V3 = [1.45, 0, 2.2], pa: V3 = [-1.3, 0, 2.6];
       const pmz: Pose = { ...genouxSol(T, 0, 0.3), torse: mel(0.34, 0.14, rm), tete: [mel(0.1, -0.85, rm), mel(0.2, -0.12, rm), 0], bd: [mel(-1.0, -2.1, h), 0.05, -0.5], bg: [-0.7, 0.1, -0.5] };
       return [marcV(pm, 0.35, pmz, cl(fm("normal", rm > 0.5 ? "inquiet" : "plat", rm > 0.5 ? "doux" : "ferme", oeil(rm > 0.5 ? -0.8 : 0.1, rm > 0.5 ? 0 : 0.4)), T), 3, -0.03, 0, { posture: "genoux", plus: (L, sq) => maillet(L, sq.coudeD) }),
         alma(pa, 0.1, respire({ ...debout(T), tete: [mel(-0.55, 0.75, ra), 0.04, 0], bg: [-1.05, -0.24, -1.15], bd: [-1.05, -0.24, -1.15] }, T), cl(fa("normal", "inquiet", "pince", oeil(mel(-0.4, 0.8, ra))), T, 0.4), { plus: (L, sq) => rouleau(L, tr(sq.torse, [0, 0.42, 0.62])) })];
@@ -288,7 +289,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
         alma(T_PRES, -0.42, { ...ba, torse: 0.02 + 0.05 * r, tete: [-0.42, -0.1, 0.06 * r], bg: [-1.35 - 0.45 * r, 0.45, -0.6], bd: [-1.2 + 0.45 * r, 0.42, -0.65] }, fa(q > 0.5 ? "joie" : "grand", "haut", "rire", oeil(-0.6)), { posture: "assis", ouv: bavarde(T, e.midi, e.fc(pl)) })];
     }
     case "question": case "check": {
-      const pm: V3 = [-0.86, QUAI.y - 0.5, QUAI.z - 0.12], pa: V3 = [0.82, QUAI.y - 0.44, QUAI.z - 0.12], bal = Math.sin(T * 2.1), v = k01(T, e.checkQ + 0.62, e.checkQ + 1.0), h = 0.5, ha = 0.44, parle = dit(d, T, 14, 0, 11);
+      const pm: V3 = [-0.98, QUAI.y - 0.5, QUAI.z - 0.12], pa: V3 = [0.95, QUAI.y - 0.44, QUAI.z - 0.12], bal = Math.sin(T * 2.1), v = k01(T, e.checkQ + 0.62, e.checkQ + 1.0), h = 0.5, ha = 0.44, parle = dit(d, T, 14, 0, 11);
       const bm = assisSur(T, h, EM), ba = assisSur(T, ha, EA, 1);
       return [marcV(pm, 0.26, { ...bm, jg: [-1.5, 0.04, 1.35 + 0.12 * bal], jd: [-1.5, 0.04, 1.35 - 0.12 * bal], pg: 0.25, pd: 0.25, torse: 0.1, tete: [mel(0.28, 0.4, v), -0.04, 0.03 * bal], bg: [-0.55, 0.05, -0.75], bd: [-0.55, 0.05, -0.75] }, cl(fm(v > 0.5 ? "joie" : "normal", "doux", "sourire", oeil(mel(0.5, 0.8, v))), T, 0.6), 3, 0, 0, { posture: "assis" }),
         alma(pa, -0.22, { ...ba, jg: [-1.5, 0.04, 1.3 - 0.25 * bal], jd: [-1.5, 0.04, 1.3 + 0.25 * bal], pg: 0.25, pd: 0.25, torse: 0.05, tete: [mel(0.12, -0.3, v), -0.05 + 0.03 * Math.sin(T * 3), 0.05], bg: [mel(-0.6, -1.0, k01(T, e.toi, e.toi + 0.35) * (1 - k01(T, e.toi + 1.0, e.toi + 1.4))), 0.1, -0.8], bd: [-0.55, 0.05, -0.75] }, cl(fa(v > 0.5 ? "joie" : "normal", "haut", v > 0.5 ? "rire" : "sourire", oeil(v > 0.5 ? -0.6 : -0.1)), T, 0.2), { posture: "assis", ouv: v > 0.5 ? 0 : parle })];

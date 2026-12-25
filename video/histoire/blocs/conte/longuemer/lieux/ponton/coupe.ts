@@ -20,7 +20,7 @@ export const fin = (d: Donnees, s: Seg): number => H.bornes(d, s)[1];
 
 /** « mer » : on regarde vers le large (façades ôtées derrière la caméra) ; « terre » : la ville et la maison du petit ; « chambre » : dans sa chambre. */
 export type Ou = "mer" | "terre" | "chambre";
-const MER: Seg[] = ["PAP-5", "PAP-7", "SOI-2", "DIM-3", "DEM-2", "FIN-2", "TEM-2", "TEM-3", "TEM-5"], CHAMBRE: Seg[] = ["SOI-5", "TEM-6", "TEM-7", "TEM-10"];
+const MER: Seg[] = ["PAP-6", "PAP-7", "SOI-2", "DIM-3", "DEM-2", "FIN-2", "TEM-2", "TEM-3", "TEM-5"], CHAMBRE: Seg[] = ["SOI-5", "TEM-6", "TEM-7", "TEM-10"];
 export const ouDe = (s: Seg): Ou => (MER.includes(s) ? "mer" : CHAMBRE.includes(s) ? "chambre" : "terre");
 
 const calcul = (d: Donnees) => ({

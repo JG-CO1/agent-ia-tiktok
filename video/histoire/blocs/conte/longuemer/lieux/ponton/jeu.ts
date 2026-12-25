@@ -26,6 +26,8 @@ function tenue(T: number, p: V3, ry: number, ech: number, gr: number, o: O): Pos
   if (o.d) q = saisir(p, ry, ech, q, { d: o.d }, o.kd ?? 1);
   return plante(p, ry, ech, q);
 }
+/** Dans un bateau : la houle porte les pieds. */
+const MER: ActeurM["etat"] = { glisse: true };
 const etatDe = (o: O): ActeurM["etat"] => ({ touche: o.touche, saisit: o.saisit, ...(o.etat ?? {}) });
 /** Un personnage nommé, debout. */
 export const pers = (T: number, nom: Nom, p: V3, face: Face, o: O = {}): ActeurM => perso(nom, p, o.ry ?? FACE_MER, tenue(T, p, o.ry ?? FACE_MER, ECH[nom], (nom.length * 1.7) % 6, o), face, { ouv: o.ouv, plus: o.plus, etat: etatDe(o) });
@@ -108,45 +110,45 @@ const P_FILET: V3 = [PX - 0.75, Y, ZB + 0.62];
 export const yFilet = (d: Donnees, T: number): number => { const u = T - deb(d, "PAP-3"); return mel(0.2, 1.75, k01(u, -0.35, 1.05)) + 0.05 * Math.sin(u * 9); };
 export const Z_FILET = ZB - 0.62;
 /** Le petit au grand œil : il peint le flanc de l'avant (le bateau est tiré au sec, l'avant vers la ville). */
-export const OEIL_G: V3 = [-19.86, 1.53, 8.3];
-const PEINTRE: V3 = [-19.3, 0.05 * 8.95, 8.95], ACCROUPI: V3 = [-20.75, 0.05 * 10.0, 10.0];
+export const OEIL_G: V3 = [-19.99, 1.505, 8.27];
+const PEINTRE: V3 = [-19.62, 0.05 * 8.97, 8.97], ACCROUPI: V3 = [-18.75, 0.05 * 10.3, 10.3];
 export const FLOTTE_DIM = (d: Donnees, T: number): M4 => barqueA(d, T, "DIM-2")!.M;
 /** Le rang des marins, sur la grève : celui du milieu essaie de se retourner. */
-export const RANG = [0, 1, 2, 3, 4].map((i): V3 => [-21.4 + 1.62 * i, 0.05 * 3.4, 3.4]);
+export const RANG = [0, 1, 2, 3, 4].map((i): V3 => [-22.2 + 1.84 * i, 0.05 * 3.4, 3.4]);
 
 function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), a0 = deb(d, s), u = T - a0, B = barqueA(d, T, s)!, ep = ECH.pere, cou = (v = 0.4) => (L: ListeO, sq: Parameters<NonNullable<ActeurM["plus"]>>[1]) => echarpeCou(L, sq, T, v);
   switch (s) {
     case "PAP-1": { const w = 0.14 * Math.sin(T * 8), m = suit(PETIT_COURT(d), T, ECH.petit, () => Y, { haut: { bg: [0.1, 1.42 + w, -0.1], bd: [0.1, 1.42 - w, -0.1], tete: [0.1 * Math.sin(T * 4), -0.12, 0.05 * Math.sin(T * 6)] } }); return [perso("petit", m.p, m.ry, m.pose, FACE.rit, { ouv: 1 })]; }
     case "PAP-2": return porteHaut(T, a0 - 0.12, { p: P_LEVE });
-    case "PAP-3": { const y = yFilet(d, T), b = 0.12 * Math.sin(u * 9), h: V3 = [P_FILET[0], Y + 1.55 + b, ZB - 0.18]; return [
-      pers(T, "pere", P_FILET, FACE.sourit, { g: [h[0] + 0.05, h[1] + 0.28, h[2]], d: [h[0] - 0.05, h[1] - 0.12 - 2 * b, h[2]], torse: 0.1 + b, tete: [0.08, 0.12, 0], plie: 0.06 + 0.05 * Math.sin(u * 9), fort: 0.3 }),
+    case "PAP-3": { const y = yFilet(d, T), b = 0.12 * Math.sin(u * 9), h: V3 = [P_FILET[0], Y + 1.18 + b, ZB - 0.12]; return [
+      pers(T, "pere", P_FILET, FACE.sourit, { g: [h[0] + 0.05, h[1] + 0.24, h[2]], d: [h[0] - 0.05, h[1] - 0.12 - 2 * b, h[2]], torse: 0.1 + b, tete: [0.08, 0.12, 0], plie: 0.06 + 0.05 * Math.sin(u * 9), fort: 0.3 }),
       pers(T, "petit", [PX + 0.75, Y, ZB + 0.7], FACE.rit, { bg: G.victoire(0.12 * Math.sin(T * 12)), bd: G.victoire(-0.12 * Math.sin(T * 12)), regard: [P_FILET[0], y + 0.6, Z_FILET], ouv: 2 })]; }
     case "PAP-4": { const p = dans(B.M, [0, FOND, -0.95]); return [pers(T, "pere", p, FACE.sourit, { ry: cap(B.M), bg: G.hanche(), bd: G.hanche(), tete: [0.12 * Math.sin(T * 1.6), -0.06, 0], torse: -0.05 })]; }
     case "PAP-5": case "PAP-6": {
-      const fini = s === "PAP-6", c = fini ? 0 : 1, pin: V3 = [OEIL_G[0] + 0.34 + 0.05 * Math.sin(T * 7), OEIL_G[1] + 0.05 * Math.cos(T * 7), OEIL_G[2] + 0.3], rP = PI + 0.0, pe: V3 = fini ? [-18.95, 0.05 * 10.1, 10.1] : PEINTRE, pa: V3 = fini ? [-21.95, 0.05 * 10.2, 10.2] : ACCROUPI;
+      const fini = s === "PAP-6", c = fini ? 0 : 1, pin: V3 = [OEIL_G[0] + 0.33 + 0.03 * Math.sin(T * 7), OEIL_G[1] + 0.05 * Math.cos(T * 7), OEIL_G[2] + 0.25 + 0.04 * Math.sin(T * 7)], rP = PI + 0.0, pe: V3 = fini ? [-18.95, 0.05 * 10.1, 10.1] : PEINTRE, pa: V3 = fini ? [-22.1, 0.05 * 9.9, 9.9] : ACCROUPI;
       const penche = fini ? 0.42 * k01(T, a0 + 0.35, a0 + 0.75) : 0, nez = (L: ListeO, sq: Parameters<NonNullable<ActeurM["plus"]>>[1]) => { sp(L, [0, 0.3, 0.45], [0.14, 0.13, 0.08], "#F2C21E", "lisse", undefined, sq.tete); sp(L, [0.24, 0.2, 0.41], [0.1, 0.05, 0.03], "#F2C21E", "lisse", undefined, sq.tete); };
-      const qa = saisir(pa, rP, ep, agenou(T, 1, { tete: fini ? [-0.35 - 0.06 * Math.sin(T * 2), 0.02, -0.4 * penche] : [-0.34, 0.16, 0.05 * Math.sin(T * 2)] }), {});
-      return [pers(T, "petit", pe, fini ? F("grand", "haut", "sourire") : F("plisse", "doux", "langue", [-0.4, 0.05]), { ry: fini ? PI - 0.12 : PI + 0.62, d: fini ? undefined : pin, bd: fini ? [-0.35, 0.3, -0.5] : undefined, bg: fini ? G.hanche() : [-0.5, 0.35, -0.8], tete: fini ? [0.12, -0.05, penche] : [0.02, -0.02 + 0.05 * Math.sin(T * 3), 0.12 * c], torse: fini ? -0.04 : 0.12, plus: (L, sq) => { pinceau(L, paume(sq, "d", [0, 0, 0.02])); sp(L, [-0.2, 0.22, 0.41], [0.09, 0.07, 0.02], "#F2C21E", "lisse", undefined, sq.tete); } }),
+      const qa = saisir(pa, rP, ep, agenou(T, 1, { tete: fini ? [-0.35 - 0.06 * Math.sin(T * 2), 0.02, -0.4 * penche] : [0.12, 0.12, 0.05 * Math.sin(T * 2)] }), {});
+      return [pers(T, "petit", pe, fini ? F("grand", "haut", "sourire") : F("plisse", "doux", "langue", [-0.4, 0.05]), { ry: fini ? PI - 0.12 : PI + 0.2, d: fini ? undefined : pin, bd: fini ? [-0.35, 0.3, -0.5] : undefined, bg: fini ? G.hanche() : [-0.5, 0.35, -0.8], tete: fini ? [0.12, -0.05, penche] : [-0.12, -0.02 + 0.05 * Math.sin(T * 3), 0.12 * c], torse: fini ? -0.04 : 0.12, plus: (L, sq) => { const m = pt(paume(sq, "d"), [0, 0, 0.02]); pinceau(L, m, fini ? [m[0] + 0.12, m[1] + 0.3, m[2] - 0.2] : [OEIL_G[0] + 0.03, OEIL_G[1] + 0.05 * Math.cos(T * 7), OEIL_G[2] + 0.05 * Math.sin(T * 7)]); sp(L, [-0.2, 0.22, 0.41], [0.09, 0.07, 0.02], "#F2C21E", "lisse", undefined, sq.tete); } }),
         perso("pere", pa, rP, qa, fini ? FACE.rit : FACE.sourit, { posture: "genoux", plus: nez, ouv: fini ? 1 : 0 })];
     }
-    case "PAP-7": case "FIN-2": { const q = pousse(T, B.M, B.ph, ep); return [perso("pere", q.p, q.ry, q.pose, FACE.calme)]; }
+    case "PAP-7": case "FIN-2": { const q = pousse(T, B.M, B.ph, ep); return [perso("pere", q.p, q.ry, q.pose, FACE.calme, { etat: MER })]; }
     case "PAP-8": { const m = suit(MAMAN_COURT(d), T, ECH.mere, () => Y, { haut: { bd: [-2.5 + 0.2 * Math.sin(T * 6), 0.35, -0.3], tete: [0, -0.1, 0.05 * Math.sin(T * 8)] } }); return [perso("mere", m.p, m.ry, m.pose, FACE.crie, { ouv: 2, plus: (L, sq) => echarpeVole(L, pt(paume(sq, "d"), [0, 0, 0.02]), [0.25, 0.1, 1], T) })]; }
     case "PAP-9": {
-      const q = pousse(T, B.M, B.ph, ep, {}), r = B.rentre, faux = fen(T, k.oublie + 0.15, k.oublie + 0.45, a0 + 9, a0 + 10), p = q.p, pose = mixP(q.pose, plante(p, q.ry, ep, { ...debout(T, 1), torse: -0.04, bd: mixM([-0.4, 0.12, -0.6], [-2.35, 0.1, -2.35], faux), bg: [-0.4, 0.12, -0.6], tete: [0.1 * Math.sin(T * 2), 0.02, -0.12 * faux] }), r);
+      const q = pousse(T, B.M, B.ph, ep, {}), r = B.rentre, faux = fen(T, k.oublie + 0.1, k.oublie + 0.72, a0 + 9, a0 + 10), p = q.p, pose = mixP(q.pose, plante(p, q.ry, ep, { ...debout(T, 1), torse: -0.04, bd: mixM([-0.4, 0.12, -0.6], [-2.35, 0.1, -2.35], faux), bg: [-0.4, 0.12, -0.6], tete: [0.1 * Math.sin(T * 2), 0.02, -0.12 * faux] }), r);
       const mp: V3 = [PX + 0.35, Y, ZB + 0.8], v = dit(d, T, 2, 53, 56);
-      return [perso("pere", p, q.ry, pose, faux > 0.5 ? F("haut", "haut", "pince") : FACE.secret, {}), pers(T, "mere", mp, FACE.crie, { bg: portevoix(0.05 * Math.sin(T * 9)), bd: [-2.75 + 0.22 * Math.sin(T * 8), 0.3, -0.25], ouv: v, torse: 0.1 + 0.04 * v, tete: [0, -0.12, 0.05 * Math.sin(T * 5)], plus: (L, sq) => echarpeVole(L, pt(paume(sq, "d"), [0, 0, 0.02]), [0.75, 0.2 * Math.sin(T * 8), 0.65], T, 1.8) })];
+      return [perso("pere", p, q.ry, pose, faux > 0.5 ? F("haut", "haut", "pince") : FACE.secret, { etat: MER }), pers(T, "mere", mp, FACE.crie, { bg: portevoix(0.05 * Math.sin(T * 9)), bd: [-2.75 + 0.22 * Math.sin(T * 8), 0.3, -0.25], ouv: v, torse: 0.1 + 0.04 * v, tete: [0, -0.12, 0.05 * Math.sin(T * 5)], plus: (L, sq) => echarpeVole(L, pt(paume(sq, "d"), [0, 0, 0.02]), [0.75, 0.2 * Math.sin(T * 8), 0.65], T, 1.8) })];
     }
-    case "PAP-10": { const q = nage(T, B.M, B.ph, ep), t = Math.max(0, Math.sin(T * 9)); return [perso("pere", q.p, q.ry, q.pose, FACE.rit, { ouv: 1 }), pers(T, "mere", [PX + 0.2, Y, ZB + 0.8], F("normal", "colere", "doux"), { bg: G.hanche(), bd: G.hanche(), tete: [0.2 * Math.sin(T * 5), 0, 0.05 * t], plus: (L, sq) => echarpeVole(L, pt(sq.torse, [-0.62, 0.5, 0.1]), [0.5, -0.9, 0.4], T, 1.1, 7) })]; }
+    case "PAP-10": { const q = nage(T, B.M, B.ph, ep), t = Math.max(0, Math.sin(T * 9)); return [perso("pere", q.p, q.ry, q.pose, FACE.rit, { ouv: 1, posture: "assis", etat: MER }), pers(T, "mere", [PX + 0.2, Y, ZB + 0.8], F("normal", "colere", "doux"), { bg: G.hanche(), bd: G.hanche(), tete: [0.2 * Math.sin(T * 5), 0, 0.05 * t], plus: (L, sq) => echarpeVole(L, pt(sq.torse, [-0.62, 0.5, 0.1]), [0.5, -0.9, 0.4], T, 1.1, 7) })]; }
     case "BIS-1": case "BIS-2": case "BIS-3": return bisou(T, a0 - 0.02, { p: P_BIS });
     case "SOI-1": { const m = k01(T, a0 + 0.35, a0 + 1.15), r = k01(T, a0 + 1.35, a0 + 1.75); return [fenetre(d, T, { x: mel(0.5, 0, m), z: mel(0.9, 0, m), leve: r, face: FACE.sourit })]; }
-    case "SOI-2": case "SOI-4": { const q = nage(T, B.M, B.ph, ep); return [perso("pere", q.p, q.ry, q.pose, s === "SOI-4" ? FACE.sourit : FACE.calme, { plus: cou(0.5) })]; }
+    case "SOI-2": case "SOI-4": { const q = nage(T, B.M, B.ph, ep); return [perso("pere", q.p, q.ry, q.pose, s === "SOI-4" ? FACE.sourit : FACE.calme, { posture: "assis", etat: MER, plus: cou(0.5) })]; }
     case "SOI-3": case "SOI-6": {
-      const q = nage(T, B.M, B.ph, ep, 1), l = s === "SOI-6" ? 1 : k01(T, a0 + 0.1, a0 + 0.75), p = q.p, h = dans(B.M, [0.34, 2.72 + 0.03 * Math.sin(T * 2), -0.42]), c = lampePapa(d, T);
+      const q = nage(T, B.M, B.ph, ep, 1), l = s === "SOI-6" ? 1 : k01(T, a0 + 0.1, a0 + 0.75), p = q.p, h = dans(B.M, [1.12, 2.24 + 0.03 * Math.sin(T * 2), -0.8]), c = lampePapa(d, T);
       const pose = { ...saisir(p, q.ry, ep, { ...q.pose, bg: q.pose.bg }, { d: [mel(dans(B.M, [0.5, 1.2, -0.7])[0], h[0], l), mel(dans(B.M, [0.5, 1.2, -0.7])[1], h[1], l), mel(dans(B.M, [0.5, 1.2, -0.7])[2], h[2], l)] }), tete: [0.12 * l, -0.12 * l, 0] as [number, number, number] };
-      return [perso("pere", p, q.ry, pose, FACE.sourit, { plus: (L, sq) => { cou(0.3)(L, sq); const m = pt(paume(sq, "d"), [0, 0, 0.02]); lampeTempete(L, tr(null, m, [0.08 * Math.sin(T * 2.3), 0, 0.08 * Math.sin(T * 1.9)]), c); } })];
+      return [perso("pere", p, q.ry, pose, FACE.sourit, { posture: "assis", etat: MER, plus: (L, sq) => { cou(0.3)(L, sq); const m = pt(paume(sq, "d"), [0, 0, 0.02]); lampeTempete(L, tr(null, m, [0.08 * Math.sin(T * 2.3), 0, 0.08 * Math.sin(T * 1.9)]), c); } })];
     }
-    case "SOI-5": { const pr = k01(T, k.fenetre - 0.35, k.fenetre + 0.1), v = k01(T, k.poche - 0.55, k.poche - 0.1); return [fenetre(d, T, { x: 0, z: 0, leve: v, prend: pr, face: FACE.sourit })]; }
+    case "SOI-5": { const pr = k01(T, k.fenetre - 0.35, k.fenetre + 0.1), v = k01(T, k.poche - 0.55, k.poche - 0.1); return [fenetre(d, T, { x: 0, z: 0, leve: v, prend: pr, face: FACE.sourit, tete: [-0.42 + 0.3 * v, mel(0.16, -0.08, v), 0] })]; }
     case "LAM-1": case "LAM-2": {
       const v = dit(d, T, 2, 126, 138), p: V3 = [P_LAMPE[0] - 0.95, Y, P_LAMPE[2] + 0.35], e: V3 = [P_LAMPE[0] + 0.72, Y, P_LAMPE[2] + 0.3], main = k01(T, k.moussaillon - 0.2, k.moussaillon + 0.25), non = s === "LAM-2" ? 0 : 1;
       const E = pers(T, "petit", e, F("grand", "doux", s === "LAM-2" ? "sourire" : "o"), { ry: PI + 0.32, tete: [0.42, -0.24 + (s === "LAM-2" ? 0.12 * Math.max(0, Math.sin((T - a0) * 6)) * (T < a0 + 1.05 ? 1 : 0) : 0), 0], bg: [-0.15, 0.08, -0.3], bd: [-0.15, 0.08, -0.3], touche: ["pere"] });
@@ -159,24 +161,24 @@ function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
       const mm = surBanc(T, B.M, 0, ECH.mere, 2, { bg: [-0.75, 0.05, -0.7], bd: [-0.75, 0.05, -0.7] }), arr = k01(T, t0 + dur + 0.5, t0 + dur + 0.9);
       const pe = pers(T, "petit", e, FACE.rit, { bg: mixM(G.victoire(), bras, air ? 1 : 0.4), bd: mixM(G.victoire(), bras, air ? 1 : 0.4), plie: 0.24 * pr + 0.2 * re, ouv: 2, etat: { enLair: air }, tete: [0.1 * Math.sin(T * 5), -0.1, 0] });
       if (air) pe.pose.jg = [-0.7 * Math.sin(w * PI), 0.1, 0.9 * Math.sin(w * PI)], pe.pose.jd = [-0.4 * Math.sin(w * PI), 0.1, 1.1 * Math.sin(w * PI)];
-      return [air ? perso("petit", e, PI, { ...pe.pose, pg: undefined, pd: undefined }, FACE.rit, { ouv: 2, etat: { enLair: true, touche: ["mere"] } }) : { ...pe, etat: { touche: ["mere"] } },
-        { ...perso("mere", mm.p, mm.ry, { ...mm.pose, tete: regarde(mm.p, mm.ry, ECH.mere, [e[0], e[1] + 1, e[2]], 0.8), bg: mixM(mm.pose.bg, ouverts(), fen(T, t0, t0 + 0.3, t0 + dur, t0 + dur + 0.5)) }, FACE.sourit, { posture: "assis" }), etat: { touche: ["petit"] } },
+      return [air ? perso("petit", e, PI, { ...pe.pose, pg: undefined, pd: undefined }, FACE.rit, { ouv: 2, etat: { enLair: true, touche: ["mere"] } }) : { ...pe, etat: { touche: ["mere"], glisse: w >= 1 } },
+        { ...perso("mere", mm.p, mm.ry, { ...mm.pose, tete: regarde(mm.p, mm.ry, ECH.mere, [e[0], e[1] + 1, e[2]], 0.8), bd: mixM(mm.pose.bd, ouverts(), fen(T, t0, t0 + 0.3, t0 + dur, t0 + dur + 0.5)) }, FACE.sourit, { posture: "assis" }), etat: { touche: ["petit"] } },
         pers(T, "pere", pp, FACE.sourit, { ry: cap(B.M), g: dans(B.M, poignees(1.4, { rentre: 1 }).g), d: dans(B.M, poignees(1.4, { rentre: 1 }).d), torse: 0.06, tete: [0.1 * Math.sin(T), 0.0 + 0.04 * arr, 0] })];
     }
     case "DIM-2": case "DIM-3": case "DIM-4": {
       const chante = s === "DIM-4" ? 0.6 : 1, on = 0.5 + 0.5 * Math.sin(T * 4.6), mm = surBanc(T, B.M, 0, ECH.mere, 2), pe = surBanc(T, B.M, 1.4, ECH.petit, 4), q = pousse(T, B.M, B.ph, ep), w = k01(T, a0 + 0.35, a0 + 0.7), oreilles = s === "DIM-3" ? 1 : s === "DIM-2" ? w : 0;
       const balaye = s === "DIM-4" ? 0.5 * Math.sin((T - a0) * 2.0 - 0.6) : 0.1 * Math.sin(T);
-      return [perso("mere", mm.p, mm.ry, { ...mm.pose, torse: -0.06 + 0.08 * Math.sin(T * 2.3), tete: [0.16 * Math.sin(T * 2.3), -0.3 * chante - 0.08 * on, 0.14 * Math.sin(T * 2.3)], bg: [-1.35 - 0.35 * on, 0.75 + 0.15 * on, -0.35], bd: [-0.95, -0.42, -1.65] }, F("ferme", "haut", "o"), { posture: "assis", ouv: bavarde(T, a0 - 0.2, a0 + 9, 3) ? 2 : 1, etat: { touche: ["petit", "pere"] } }),
-        perso("petit", pe.p, pe.ry, { ...pe.pose, bg: mixM(pe.pose.bg, G.oreille(), oreilles), bd: mixM(pe.pose.bd, G.oreille(), oreilles), torse: 0.08 + 0.05 * Math.sin(T * 6) * oreilles, tete: [0.12 * Math.sin(T * 5), 0.05, 0] }, oreilles > 0.4 ? F("plisse", "haut", "rire") : FACE.sourit, { posture: "assis", ouv: oreilles > 0.4 ? 1 : 0, etat: { touche: ["mere"] } }),
-        perso("pere", q.p, q.ry, { ...q.pose, tete: [balaye, -0.02, 0] }, F("normal", "doux", "sourire", [borne(balaye * 1.6, -0.8, 0.8), 0]), { etat: { touche: ["mere"] }, plus: cou(0.6) })];
+      return [perso("mere", mm.p, mm.ry, { ...mm.pose, torse: -0.06 + 0.08 * Math.sin(T * 2.3), tete: [0.16 * Math.sin(T * 2.3), -0.3 * chante - 0.08 * on, 0.14 * Math.sin(T * 2.3)], bg: [-1.35 - 0.35 * on, 0.75 + 0.15 * on, -0.35], bd: [-0.95, -0.42, -1.65] }, F("ferme", "haut", "o"), { posture: "assis", ouv: bavarde(T, a0 - 0.2, a0 + 9, 3) ? 2 : 1, etat: { touche: ["petit", "pere"], glisse: true } }),
+        perso("petit", pe.p, pe.ry, { ...pe.pose, bg: mixM(pe.pose.bg, G.oreille(), oreilles), bd: mixM(pe.pose.bd, G.oreille(), oreilles), torse: 0.08 + 0.05 * Math.sin(T * 6) * oreilles, tete: [0.12 * Math.sin(T * 5), 0.05, 0] }, oreilles > 0.4 ? F("plisse", "haut", "rire") : FACE.sourit, { posture: "assis", ouv: oreilles > 0.4 ? 1 : 0, etat: { touche: ["mere"], glisse: true } }),
+        perso("pere", q.p, q.ry, { ...q.pose, tete: [balaye, -0.02, 0] }, F("normal", "doux", "sourire", [borne(balaye * 1.6, -0.8, 0.8), 0]), { etat: { touche: ["mere"], glisse: true }, plus: cou(0.6) })];
     }
     case "DIM-5": {
-      const t = fen(T, k.tourne - 0.12, k.tourne + 0.42, k.existe - 0.1, k.existe + 0.34), h = fen(T, k.tourne + 0.3, k.tourne + 0.72, k.pas + 0.1, k.pas + 0.5), yaw = 1.2 * t;
+      const t = fen(T, k.tourne - 0.12, k.tourne + 0.42, k.existe - 0.1, k.existe + 0.34), h = fen(T, k.tourne + 0.24, k.tourne + 1.1, k.pas + 0.1, k.pas + 0.9), yaw = 1.2 * t;
       return RANG.map((p, i) => {
-        const g = i * 1.9, ry = i === 2 ? PI + 0.34 * t : PI, bal = 0.03 * Math.sin(T * 1.2 + g);
-        if (i === 1) { const cible: V3 = [RANG[2][0] - 0.42, p[1] + 2.36, p[2] - 0.05 + 0.25 * t]; return pers(T, "pere", p, F("normal", "plat", "ferme"), { bg: [-0.1, 0.1, -0.2], d: cible, kd: h, tete: [0.03, 0, 0], roulis: bal, touche: ["marin2"], plus: (L, sq) => echarpeCou(L, sq, T, 0.3) }); }
-        const ech = 0.98 + 0.05 * (i % 3), pose = tenue(T, p, ry, ech, g, { bg: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], bd: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], g: i === 3 ? [RANG[2][0] + 0.44, p[1] + 2.36, p[2] - 0.05 - 0.22 * t] : undefined, kg: h, tete: i === 2 ? [yaw, 0, 0.05 * t] : [0.03 * Math.sin(T + g), 0, 0], roulis: bal });
-        return marin(`marin${i}`, i, p, ry, pose, i === 2 ? (t > 0.4 ? F("grand", "haut", "o", [0.6, 0]) : h > 0.4 ? F("grand", "inquiet", "pince") : FACE.calme) : FACE.calme, { ech, figurant: false, etat: { touche: i === 2 ? ["pere", "marin3"] : ["marin2"] } });
+        const g = i * 1.9, ry = i === 2 ? PI + 0.16 * t : PI, bal = 0.03 * Math.sin(T * 1.2 + g);
+        if (i === 1) { const cible: V3 = [RANG[2][0] - 0.46, p[1] + 2.36, p[2] - 0.05 + 0.25 * t]; return pers(T, "pere", p, F("normal", "plat", "ferme"), { bg: [-0.1, 0.1, -0.2], bd: [-0.1, 0.06, -0.2], d: cible, kd: h, tete: [0.03, 0, 0], roulis: bal, touche: ["marin2", "marin0"], plus: (L, sq) => echarpeCou(L, sq, T, 0.3) }); }
+        const ech = 0.98 + 0.05 * (i % 3), pose = tenue(T, p, ry, ech, g, { bg: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], bd: i === 0 ? G.croise() : [-0.1, 0.1, -0.2], g: i === 3 ? [RANG[2][0] + 0.46, p[1] + 2.36, p[2] - 0.05 - 0.22 * t] : undefined, kg: h, tete: i === 2 ? [yaw, 0, 0.05 * t] : [0.03 * Math.sin(T + g), 0, 0], roulis: bal });
+        return marin(`marin${i}`, i, p, ry, pose, i === 2 ? (t > 0.4 ? F("grand", "haut", "o", [0.6, 0]) : h > 0.4 ? F("grand", "inquiet", "pince") : FACE.calme) : FACE.calme, { ech, figurant: false, etat: { touche: ["pere", "marin2", "marin3", "marin4"].filter((n) => n !== `marin${i}`) } });
       });
     }
     case "DEM-1": case "DEM-2": case "DEM-3": case "DEM-4": case "DEM-5": case "FIN-1": return auBoutDuPonton(d, T, s);
@@ -186,14 +188,14 @@ function chapitre2(d: Donnees, T: number, s: Seg): ActeurM[] {
 /** Papa et le petit, assis au bout du ponton, les cannes à pêche dans l'eau. Il parle sans quitter les vagues des yeux ; une seconde, son regard glisse vers son fils, et revient. */
 function auBoutDuPonton(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), a0 = deb(d, s), v = dit(d, T, 2, 199, 216), glisse = fen(T, k.important - 0.12, k.important + 0.28, k.important + 1.05, k.important + 1.4), pouce = s === "DEM-2" ? fen(T, a0 + 0.25, a0 + 0.6, a0 + 9, a0 + 10) : 0, leve = s === "DEM-1" ? k01(T, a0 + 0.2, a0 + 0.6) : 1;
-  const mP: V3 = [BOUT_PAPA[0] + 0.62, Y + 0.95, ZB - 0.42], mE: V3 = [BOUT_PETIT[0] + 0.22, Y + 0.6, ZB - 0.2], gP = ECH.pere, gE = ECH.petit, souri = s === "DEM-3" ? k01(T, a0 - 0.1, a0 + 0.45) : s === "DEM-1" || s === "DEM-2" ? 0 : 1;
-  let qp = auBout(T, "pere", BOUT_PAPA, 1, { bg: [-0.7, 0.1, -0.6] }); qp = saisir(BOUT_PAPA, PI, gP, { ...qp, tete: [mel(0.05 * Math.sin(T * 0.9), -0.72, glisse), mel(0.0, 0.26, glisse) - 0.05 * souri, 0], torse: 0.02 }, { d: mP });
+  const mP: V3 = [BOUT_PAPA[0] - 0.74, Y + 0.72, ZB - 0.44], mE: V3 = [BOUT_PETIT[0] + 0.42, Y + 0.42, ZB - 0.2], gP = ECH.pere, gE = ECH.petit, souri = s === "DEM-3" ? k01(T, a0 - 0.1, a0 + 0.45) : s === "DEM-1" || s === "DEM-2" ? 0 : 1;
+  let qp = auBout(T, "pere", BOUT_PAPA, 1, { bd: [-0.7, 0.06, -0.62] }); qp = saisir(BOUT_PAPA, PI, gP, { ...qp, tete: [mel(0.05 * Math.sin(T * 0.9), -0.72, glisse), mel(0.0, 0.26, glisse) - 0.05 * souri, 0], torse: 0.02 }, { g: mP });
   let qe = auBout(T, "petit", BOUT_PETIT, 3); const cinq = s === "FIN-1" ? k01(T, a0 + 0.1, a0 + 0.45) : 0, haus = s === "FIN-1" ? fen(T, a0 + 0.9, a0 + 1.15, a0 + 5, a0 + 6) : 0;
   qe = { ...qe, tete: s === "FIN-1" ? [mel(0.45, 0.05, cinq), mel(-0.2, 0, cinq), 0.12 * haus] : [mel(0.1, 0.62, leve) + (s === "DEM-2" ? 0.0 : 0), mel(0, -0.3, leve), 0] };
   qe = saisir(BOUT_PETIT, PI, gE, qe, { d: mE }); qe = { ...qe, bg: mixM(mixM(qe.bg, [-2.7, 0.35, -1.6], pouce), [-2.0, 0.35, -0.9], cinq) };
   const fp: Face = glisse > 0.5 ? F("normal", "doux", "sourire", [-0.75, 0.25]) : v ? F("normal", "doux", "sourire") : souri > 0.45 ? F("joie", "doux", "sourire") : F("normal", "plat", "doux");
-  return [perso("pere", BOUT_PAPA, PI, qp, fp, { posture: "assis", ouv: v, plus: (L, sq) => { echarpeCou(L, sq, T, 0.35); const m = pt(paume(sq, "d"), [0, 0, 0.02]); canne(L, m, [m[0] - 0.5, m[1] + 1.5, m[2] - 2.1], [m[0] - 0.7, 0.08, m[2] - 3.4], T); } }),
-    perso("petit", BOUT_PETIT, PI, qe, s === "FIN-1" ? F("grand", "haut", haus > 0.4 ? "pince" : "doux") : s === "DEM-1" || s === "DEM-2" ? F("grand", "haut", "o") : F("grand", "doux", "doux", [0.3, -0.2]), { posture: "assis", ouv: s === "DEM-1" ? bavarde(T, a0 + 0.5, a0 + 9, 1) : 0, plus: (L, sq) => { const m = pt(paume(sq, "d"), [0, 0, 0.01]); canne(L, m, [m[0] + 0.42, m[1] + 0.9, m[2] - 1.3], [m[0] + 0.6, 0.08, m[2] - 2.1], T + 2); } })];
+  return [perso("pere", BOUT_PAPA, PI, qp, fp, { posture: "assis", ouv: v, etat: { touche: ["petit"] }, plus: (L, sq) => { echarpeCou(L, sq, T, 0.35); const m = pt(paume(sq, "g"), [0, 0, 0.02]); canne(L, m, [m[0] - 1.25, m[1] + 1.25, m[2] - 1.7], [m[0] - 1.5, 0.08, m[2] - 2.3], T); } }),
+    perso("petit", BOUT_PETIT, PI, qe, s === "FIN-1" ? F("grand", "haut", haus > 0.4 ? "pince" : "doux") : s === "DEM-1" || s === "DEM-2" ? F("grand", "haut", "o") : F("grand", "doux", "doux", [0.3, -0.2]), { posture: "assis", etat: { touche: ["pere"] }, ouv: s === "DEM-1" ? bavarde(T, a0 + 0.5, a0 + 9, 1) : 0, plus: (L, sq) => { const m = pt(paume(sq, "d"), [0, 0, 0.01]); canne(L, m, [m[0] + 0.95, m[1] + 0.8, m[2] - 1.0], [m[0] + 1.15, 0.08, m[2] - 1.5], T + 2); } })];
 }
 
 // ------------------------------------------------------------------ À sa fenêtre
@@ -206,14 +208,14 @@ function fenetre(d: Donnees, T: number, o: OF): ActeurM {
   const s = H.seg(d, T), p: V3 = [PF[0] + o.x, PF[1] - 0.3 * lisse(o.z / 0.7), PF[2] + o.z], e = ECH.petit, pr = o.prend ?? 1, on = lampePetit(d, T), pose0: V3 = [LAMPE_POSEE[0], LAMPE_POSEE[1] + 0.05, LAMPE_POSEE[2]], haut: V3 = o.main ?? [PF[0] + 0.3, FEN.y0 + 0.62, ZV + 0.32];
   const b = o.dessine === undefined ? null : doigt(o.dessine), cible: V3 = b ? [FEN.x - FEN.l / 2 + b[0] * FEN.l, FEN.y0 + (1 - b[1]) * FEN.h, ZV + 0.1] : [mel(pose0[0], haut[0], o.leve), mel(pose0[1], haut[1], o.leve), mel(pose0[2], haut[2], o.leve)];
   let q: Pose = { ...debout(T, 3), torse: o.torse ?? 0.18, bg: o.bg ?? [-0.9, 0.05, -0.9], bd: [-0.3, 0.1, -0.5], tete: o.tete ?? [0.06 * Math.sin(T * 1.1), -0.12, 0], y: 0 };
-  q = respire(q, T, 2, 0.1); if (!o.bg && o.z < 0.05) q = saisir(p, PI, e, q, { g: [PF[0] - 0.36, FEN.y0 + 0.12, ZV + 0.4] }); q = saisir(p, PI, e, q, { d: cible }, pr * (o.z > 0.2 ? 0 : 1));
+  q = respire(q, T, 2, 0.1); const pres = 1 - k01(o.z, 0.0, 0.42); if (!o.bg) q = saisir(p, PI, e, q, { g: [PF[0] - 0.36, FEN.y0 + 0.12, ZV + 0.4] }, pres); q = saisir(p, PI, e, q, { d: cible }, pr * pres);
   const tient = b === null && pr > 0.9;
   return perso("petit", p, PI, plante(p, PI, e, q), o.face, { etat: { glisse: true, saisit: ["appui", "rebord"], enLair: o.z > 0.02 }, plus: (L, sq) => { if (tient && s !== "SOI-1") lampePoche(L, paume(sq, "d", [0, 0, 0.02], [0, 0, 0]), on); else if (tient && o.z < 0.02) lampePoche(L, paume(sq, "d", [0, 0, 0.02]), 0); if (on > 0.05) for (const c of [-1, 1]) sp(L, [c * 0.165 + 0.04, 0.485, 0.41], [0.05, 0.055, 0.012], LAMPE, "lum", undefined, sq.tete, 1.5 * on); } });
 }
 /** La lampe est-elle encore sur la tablette ? */
 export const lampeSurTablette = (d: Donnees, T: number, s: Seg): boolean => { const k = K(d); return s === "TEM-4" || (s === "SOI-1" && T < deb(d, s) + 1.15) || (s === "SOI-5" && T < k.fenetre + 0.06) || (s === "TEM-6" && T < k.lampe - 0.42); };
 /** Combien de bateaux il a comptés sur la buée (un par un, au rythme de la phrase). */
-export const comptes = (d: Donnees, T: number, s: Seg): number => (s === "TEM-4" ? 0.2 + 4.8 * borne((T - deb(d, s)) / 2.0) : s.startsWith("TEM") ? 5 : 0);
+export const comptes = (d: Donnees, T: number, s: Seg): number => (s === "TEM-4" ? 2.02 + 2.98 * borne((T - deb(d, s)) / 2.05) : s.startsWith("TEM") ? 5 : 0);
 
 // ------------------------------------------------------------------ La tempête
 function tempete(d: Donnees, T: number, s: Seg): ActeurM[] {
@@ -229,7 +231,7 @@ function tempete(d: Donnees, T: number, s: Seg): ActeurM[] {
     case "TEM-7": case "TEM-8": { const r = k01(T, (s === "TEM-7" ? k.rien1 : k.rien2) - 0.05, (s === "TEM-7" ? k.rien1 : k.rien2) + 0.3); return [fenetre(d, T, { x: 0, z: 0, leve: 1 - 0.25 * r, face: F("grand", "inquiet", "ferme"), tete: [0.05, -0.05 + 0.14 * r, 0], torse: 0.24, main: [PF[0] + 0.22, FEN.y0 + 0.66, ZV + 0.28] })]; }
     case "TEM-9": { const f = k01(T, a0, a0 + 1.6), hoche = 0.1 * Math.max(0, Math.sin(u * 3.4 - 1)); return [fenetre(d, T, { x: 0, z: 0, leve: 1 - 0.3 * f, face: f > 0.62 ? F("bas", "triste", "ferme") : F("normal", "inquiet", "ferme"), tete: [0.1 * Math.sin(u * 2), 0.02 + 0.2 * f + hoche, 0.12 * f], torse: 0.24 })]; }
     case "TEM-10": {
-      const p: V3 = [COFFRE[0], YC, COFFRE[2]], e = ECH.petit, f = k01(T, k.eteigne + 0.1, k.eteigne + 0.8), c: V3 = [p[0] - 0.06, YC + mel(0.98, 0.84, f), p[2] - 0.5]; let q = assisSur(T, COFFRE[3], e, 2);
+      const p: V3 = [COFFRE[0], YC, COFFRE[2]], e = ECH.petit, f = k01(T, k.eteigne + 0.1, k.eteigne + 0.8), c: V3 = [p[0] - 0.06, YC + mel(0.7, 0.58, f), p[2] - 0.44]; let q = assisSur(T, COFFRE[3], e, 2);
       q = respire({ ...q, torse: 0.1 + 0.08 * f, tete: [0.03 * Math.sin(T * 1.3), 0.3 + 0.12 * f, 0.02] }, T, 1, 0.12); q = saisir(p, PI, e, q, { d: [c[0] - 0.02, c[1], c[2] + 0.12], g: [c[0] + 0.0, c[1] + 0.02, c[2] - 0.05] });
       return [perso("petit", p, PI, q, f > 0.45 ? F("bas", "triste", "triste", [0, 0.2]) : F("grand", "inquiet", "ferme", [0, 0.35]), { posture: "assis", plus: (L, sq) => lampePoche(L, paume(sq, "d", [0, 0, 0.02], [-0.5, 0, 0]), lampePetit(d, T)) })];
     }
