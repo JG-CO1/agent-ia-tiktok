@@ -1,7 +1,7 @@
 # « Le cimetière des cloches », l'histoire complète (longue de hit L2) : régie
 
 Version longue du Short `cimetiere-cloches` (monde `conte/cimetiere/`). Récit `histoires/recits/longue-cimetiere.json` : **ne le modifie jamais**. Environ 8 min, 1920×1080, 30 i/s, rendu cinéma, sous-titres mot par mot en bas.
-**La voix n'est pas encore enregistrée** : le minutage est ESTIMÉ (`"estime": true`). Aucune seconde écrite en dur : tout se cale sur `t(d, scène, mot)`.
+**La voix est enregistrée** (25 décembre 2026, 485 s) : `minutage.json` est le vrai. Aucune seconde écrite en dur : tout se cale sur `t(d, scène, mot)`.
 
 Un seul monde `video/histoire/blocs/conte/longuecimetiere/`, coupé en 5 lieux, même organisation que `docs/longue-mer-regie.md` (socle écrit par un premier agent avec le lieu `colline`, puis un agent par lieu ; mêmes lectures, mêmes contrats, remplace `longuemer` par `longuecimetiere` et `longue-mer` par `longue-cimetiere` ; l'univers du hit à relire est `conte/cimetiere/{monde,persos,toile,poses}`).
 Bruitages : `src/audio/synth-longuecimetiere-<lieu>.ts` → `video/public/sfx/longuecimetiere-<lieu>/`.

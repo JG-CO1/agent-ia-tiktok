@@ -1,7 +1,7 @@
 # « Bakoutoubo », l'histoire complète (longue de hit L3, humour) : régie
 
 Version longue du Short `humour-bakoutoubo-son` (monde `conte/bakoutoubo/`). Récit `histoires/recits/longue-bakoutoubo.json` : **ne le modifie jamais**. Environ 9 min 30, 1920×1080, 30 i/s, rendu cinéma, sous-titres mot par mot en bas.
-**La voix n'est pas encore enregistrée** : minutage ESTIMÉ. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)`.
+**La voix est enregistrée** (25 décembre 2026, 565 s) : `minutage.json` est le vrai. Aucune seconde écrite en dur, tout se cale sur `t(d, scène, mot)`.
 Un seul monde `video/histoire/blocs/conte/longuebakoutoubo/`, coupé en 5 lieux, même organisation et mêmes contrats que `docs/longue-mer-regie.md` (remplace `longuemer` par `longuebakoutoubo`, `longue-mer` par `longue-bakoutoubo`). Univers du hit à relire : `conte/bakoutoubo/{monde,persos,toile,objets}`. Bruitages `longuebakoutoubo-<lieu>`.
 
 ## Ce que le spectateur du hit doit reconnaître
