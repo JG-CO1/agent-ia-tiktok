@@ -102,16 +102,16 @@ export const poignee = (c: Couloir): V3 => [c.dx + 0.24, Y_POIGNEE, c.zp + 0.3];
 /** Où papa se plante pour « partir ». */
 export const placePapa = (c: Couloir): V3 => [c.dx + 0.24 - 0.92, 0, c.zp + 0.98];
 /** Le retour de mur où Salomé fond (image 0) et où, à la fin, attendent papa et tonton. */
-export const RETOUR = { x1: 0.35, ep: 1.6 }, SAL1: V3 = [-0.95, 0, 0.42], PAPA12: V3 = [-0.95, 0, 0.44], TONTON12: V3 = [0.6, 0, 0.42], THERMO: V3 = [-0.95, 3.72, 0.03];
+export const RETOUR = { x1: 0.35, ep: 1.6 }, SAL1: V3 = [-0.95, 0, 0.42], PAPA12: V3 = [-0.95, 0, 0.44], TONTON12: V3 = [0.76, 0, 0.42], THERMO: V3 = [-0.95, 3.72, 0.03];
 /** Le salon */
 export const FAUTEUIL: V3 = [0, 0, -0.62], H_FAUT = 0.46, PAPA3: V3 = [0, 0, -0.38], PAPA3D: V3 = [0, 0, 0.02], CANAPE: V3 = [2.75, 0, -1.35];
 /** La voiture (elle regarde la caméra, un peu tournée pour montrer la vitre du passager) et l'allée. `vp` : du repère de la voiture au monde. */
-export const VOIT: V3 = [0.45, 0, 0], RV = 0.42, H_SIEGE = 0.5, PLANCHER = 0.42, REHAUSSE = 1.7;
+export const VOIT: V3 = [0.45, 0, 0], RV = 0.42, H_SIEGE = 0.5, PLANCHER = 0.42, REHAUSSE = 0.3;
 /** profondeur de la console de l'école */ export const CONSOLE_Z = -0.95;
 export const VM = tr(null, VOIT, [0, RV, 0]);
 export const vp = (p: V3): V3 => pt(VM, p);
-export const SAL9: V3 = vp([-0.8, PLANCHER, -0.1]), PAPA9: V3 = vp([0.8, PLANCHER, -0.12]), TONTON9: V3 = vp([-2.42, 0, 0.42]), VITRE9: V3 = [-1.62, 2.0, 0.28];
-export const J_TONTON = (d: Donnees): Trajet => trajet([[-3.3, -6.4], [-3.0, -3.0], [TONTON9[0], TONTON9[2]]], E(d).c("s9p2") - 0.7, 2.6, { ryFin: 0.3, arrivee: E(d).tape - 0.42 });
+export const SAL9: V3 = vp([-0.8, PLANCHER, -0.1]), PAPA9: V3 = vp([0.8, PLANCHER, -0.12]), TONTON9: V3 = vp([-2.66, 0, 0.5]), VITRE9: V3 = [-1.62, 2.0, 0.28];
+export const J_TONTON = (d: Donnees): Trajet => trajet([[-3.9, -6.2], [-3.7, -2.8], [-3.0, -0.2], [TONTON9[0], TONTON9[2]]], E(d).c("s9p2") - 0.7, 2.6, { ryFin: 0.3, arrivee: E(d).tape - 0.42 });
 /** Elle file jouer, raquette à la main. */
 export const J_JOUE = (d: Donnees): Trajet => trajet([[0.55, 0.9], [1.25, 4.0], [1.5, 8.6]], E(d).c("s11p2") + 0.72, 3.3, {});
 

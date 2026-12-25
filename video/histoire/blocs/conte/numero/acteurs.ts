@@ -24,6 +24,8 @@ const tel = (o: V3 = [-0.02, 0.02, 0.1], r: V3 = [-0.75, 0, 0]): O["plus"] => (L
 // ------------------------------------------------------------------ À LA table (six ans, neuf ans, treize ans, et maintenant)
 /** Regarder la table sans cacher son visage : l'œil descend, la tête à peine. */
 const leve = (r: [number, number, number]): [number, number, number] => [0.78 * r[0], Math.min(0.2, 0.42 * r[1]), r[2]];
+/** Une main qui va droit de `a` à `b` (le mélange des rotations la ferait passer devant la bouche). */
+const glisse3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 /** Mains au repos, à table : côté (−1 Inès, +1 Zoé) ; celle du fond est posée sur LA table, celle de devant sur la cuisse (jamais près du visage). */
 const BORD = (c: 1 | -1, av: 1 | -1, age: Age): V3 => { const { x, h, ei: e } = AGES[age]; return av > 0 ? [c * (x - 0.27 * e), h + 0.47 * e, -0.35 + 0.44 * e] : [c * 0.5, TB.h + 0.1, -0.62]; };
 /** Zoé à table ; `u` = secondes depuis le début du geste (négatif : pas encore ; très grand : fini). */
@@ -184,7 +186,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     // ---- 8. TOUTE SEULE, AU FOND
     case "midi": case "fond": {
       const k = fen(T, e.poseFeutre - 0.55, e.poseFeutre - 0.1, e.poseFeutre + 0.12, e.poseFeutre + 0.5);
-      return [inesTable(T, 13, F("bas", "triste", "triste"), { reg: [-0.4, 1.0, 0.4], kr: mel(0.75, 0.9, k), torse: 0.1 + 0.08 * k, d: [-0.58, 1.09 + 0.12 * (1 - k01(T, e.poseFeutre - 0.2, e.poseFeutre)), 0.24], kd: k }), ...eleves(T, 0, 0.84), dame(d, T)];
+      return [inesTable(T, 13, F("bas", "triste", "triste"), { reg: [-0.4, 1.0, 0.4], kr: 0.75, torse: mel(0.1, -0.02, k), d: glisse3(BORD(-1, 1, 13), [-0.4, 0.99 + 0.02 * (1 - k01(T, e.poseFeutre - 0.2, e.poseFeutre)), 0.3], k) }), ...eleves(T, 0, 0.84), dame(d, T)];
     }
     // ---- 9. UN PLATEAU
     case "plateau": { // Zoé n'est pas encore là : on ne voit que ses mains et ses manches (effets.ts), par le bord droit

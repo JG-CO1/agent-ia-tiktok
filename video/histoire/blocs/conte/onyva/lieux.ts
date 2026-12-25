@@ -4,7 +4,7 @@ import { PI, alea, tr, type M4, type V3 } from "../fleurs/poses";
 import { banc, bx, cadre, canape, chaise, commode, cy, etagere, fenetre, lampadaire, lampadaireSalon, liste, maison, nuance, pancarte, plante, pq, radiateur, repere, sol, sp, suspension, table, tapis, tasse, touffes, tube, type Fam, type ListeO } from "./outils";
 import { CONSOLE_Z, COULOIRS, FAUTEUIL, H_FAUT, H_PORTE, H_SIEGE, L_PORTE, PLAF, PLANCHER, RETOUR, REHAUSSE, THERMO, VM, Y_POIGNEE, type Couloir } from "./histoire";
 import { BONNETS, CREME, MANTEAUX } from "./styles";
-import { texArret, texCadran, texEtapes, texJours, texPapier, texSigne, texSourire, texTableau, texToise, texVille } from "./toile";
+import { texThermo, texArret, texCadran, texEtapes, texJours, texPapier, texSigne, texSourire, texTableau, texToise, texVille } from "./toile";
 
 export const PAP = "#5A64BC", MOTIF = "#7078D0", SOUB = "#3A4192", PORTE_C = "#EA4F38", PARQ = "#D9984F", TAPIS = "#E4583F", TAPIS2 = "#FFE9C4", PLAFC = "#F4ECE0";
 const N = false as const;
@@ -83,7 +83,7 @@ const cadreCote = (L: ListeO, x: number, z: number, s: number, i: number) => cad
 
 // ------------------------------------------------------------------ Les lieux
 /** Le thermomètre du mur (la plaque ; le tube et ses éclats sont dans effets). */
-const thermo = (L: ListeO) => { bx(L, [THERMO[0], THERMO[1], THERMO[2] + 0.02], [0.98, 1.72, 0.08], "#B8452A", "bois", undefined, null, undefined, N); };
+const thermo = (L: ListeO) => { bx(L, [THERMO[0], THERMO[1], THERMO[2] + 0.02], [0.98, 1.72, 0.08], "#B8452A", "bois", undefined, null, undefined, N); pq(L, [THERMO[0], THERMO[1], THERMO[2] + 0.078], [0.9, 1.64], texThermo(), { alpha: true }); };
 /** Horloge murale (les aiguilles sont dans effets). */
 export const HORL: V3 = [-2.05, 3.7, 0.05];
 function entree(L: ListeO): void {
@@ -157,25 +157,26 @@ function seuil(L: ListeO): void {
 const fondSeuil = (L: ListeO) => { const C = COULOIRS.seuil; pan(L, [C.x1, 0, C.z1], PI, C.x1 - C.x0); };
 
 // ------------------------------------------------------------------ L'allée, la voiture
-export const TOIT = 2.86, CEINTURE = 1.42;
+export const TOIT = 3.06, CEINTURE = 1.42;
 function voiture(L: ListeO): void {
   const c = "#2FB3A6", c2 = nuance(c, 0.82), M = VM, n = "voiture", G = (p: V3, s: V3, k: string, f: Fam = "tole", r?: V3) => B0(L, p, s, k, f, M, r);
   bx(L, [0, 0.36, -0.2], [3.3, 0.16, 5.4], "#2A2E3A", "tole", undefined, M, undefined, N); for (const s of [-1, 1]) { bx(L, [s * 1.62, 0.86, -0.7], [0.18, 1.1, 3.5], c, "tole", undefined, M, undefined, n); G([s * 1.72, 0.86, 0.28], [0.03, 0.78, 1.5], nuance(c, 1.1)); G([s * 1.75, 1.2, -0.3], [0.06, 0.08, 0.32], "#E8ECF2", "metal"); bx(L, [s * 1.62, 0.8, 2.1], [0.18, 0.9, 2.0], c, "tole", undefined, M, undefined, n); G([s * 1.62, CEINTURE + 0.02, -0.7], [0.24, 0.07, 3.5], "#E8ECF2", "metal"); }
   // capot, calandre, phares, pare-chocs, plaque sans numéro
   bx(L, [0, 1.12, 2.1], [3.1, 0.24, 1.95], c, "tole", [0.07, 0, 0], M, undefined, n); G([0, 1.26, 2.05], [0.5, 0.05, 1.8], "#FFF6E4", "tole", [0.07, 0, 0]); bx(L, [0, 0.72, 3.02], [3.36, 0.74, 0.16], c2, "tole", undefined, M, undefined, n); G([0, 0.78, 3.11], [1.5, 0.36, 0.06], "#23283A", "metal"); for (let i = 0; i < 4; i++) G([0, 0.66 + i * 0.09, 3.15], [1.44, 0.03, 0.04], "#D8DEE8", "metal"); for (const s of [-1, 1]) { cy(L, [s * 1.18, 0.84, 3.12], [0.52, 0.12, 0.52], "#E8ECF2", "metal", [PI / 2, 0, 0], M, undefined, N); cy(L, [s * 1.18, 0.84, 3.19], [0.42, 0.04, 0.42], "#FFF2C0", "lum", [PI / 2, 0, 0], M, 1.6, N); } G([0, 0.36, 3.16], [3.5, 0.22, 0.24], "#D8DEE8", "metal"); G([0, 0.38, 3.3], [0.86, 0.2, 0.03], "#FFFFFF", "lisse"); sp(L, [-0.12, 0.38, 3.32], [0.1, 0.1, 0.02], "#E8443A", "lisse", undefined, M); G([0.06, 0.38, 3.32], [0.16, 0.05, 0.02], "#3A4252", "lisse");
   // montants, toit (ouvert au-dessus de la passagère), pare-brise suggéré par son cadre
-  for (const s of [-1, 1]) { bx(L, [s * 1.52, 2.1, 0.95], [0.13, 1.5, 0.14], c2, "tole", [-0.25, 0, 0], M, undefined, N); bx(L, [s * 1.54, 2.12, -0.72], [0.13, 1.42, 0.2], c2, "tole", undefined, M, undefined, N); bx(L, [s * 1.52, 2.12, -2.2], [0.14, 1.42, 0.2], c2, "tole", [0.14, 0, 0], M, undefined, N); G([s * 1.5, TOIT - 0.02, -0.65], [0.2, 0.14, 2.9], c); }
+  for (const s of [-1, 1]) { bx(L, [s * 1.52, 2.2, 0.93], [0.13, 1.7, 0.14], c2, "tole", [-0.25, 0, 0], M, undefined, N); bx(L, [s * 1.54, 2.22, -0.72], [0.13, 1.62, 0.2], c2, "tole", undefined, M, undefined, N); bx(L, [s * 1.52, 2.22, -2.2], [0.14, 1.62, 0.2], c2, "tole", [0.14, 0, 0], M, undefined, N); G([s * 1.5, TOIT - 0.02, -0.65], [0.2, 0.14, 2.9], c); }
   bx(L, [0.78, TOIT + 0.04, -0.7], [1.6, 0.12, 2.9], c, "tole", undefined, M, undefined, "toit"); bx(L, [-0.76, TOIT + 0.04, -1.6], [1.56, 0.12, 1.1], c, "tole", undefined, M, undefined, "toit"); G([-0.76, TOIT + 0.04, 0.62], [1.56, 0.12, 0.28], c); G([-0.76, TOIT + 0.13, -1.5], [1.2, 0.05, 1.0], "#2A3450", "lisse"); G([0, CEINTURE - 0.02, 1.16], [3.1, 0.12, 0.3], "#2A3040", "cuir"); G([0, 1.3, 0.98], [3.0, 0.3, 0.3], "#3A3240", "cuir");
   bx(L, [0, 1.1, -2.45], [3.2, 1.3, 0.2], c, "tole", undefined, M, undefined, n); G([0, 2.1, -2.42], [2.9, 0.9, 0.05], "#BFD8E8", "verre");
   // sièges, rehausseur, volant, plancher
   bx(L, [0, PLANCHER - 0.05, -0.2], [3.1, 0.1, 3.0], "#3A3240", "laine", undefined, M, undefined, "plancher"); for (const s of [-1, 1]) { bx(L, [s * 0.8, PLANCHER + H_SIEGE / 2 - 0.02, -0.42], [1.2, H_SIEGE - 0.06, 1.0], "#C8844A", "cuir", undefined, M, undefined, "~siege"); bx(L, [s * 0.8, PLANCHER + H_SIEGE + 0.62, -0.98], [1.2, 1.4, 0.24], "#C8844A", "cuir", [-0.1, 0, 0], M, undefined, "~dossier"); for (const y of [0.4, 0.75]) G([s * 0.8, PLANCHER + H_SIEGE + y, -0.85], [1.0, 0.04, 0.05], "#A86A36", "cuir"); }
+  bx(L, [-0.8, PLANCHER + H_SIEGE - 0.05 + REHAUSSE / 2, -0.36], [0.98, REHAUSSE, 0.86], "#F2C23A", "laine", undefined, M, undefined, "~rehausseur"); G([-0.8, PLANCHER + H_SIEGE - 0.05 + REHAUSSE / 2, 0.08], [0.98, 0.06, 0.04], "#E8504A", "laine");
   cy(L, [0.8, 1.62, 0.72], [0.78, 0.07, 0.78], "#2A2430", "cuir", [1.15, 0, 0], M, undefined, N); cy(L, [0.8, 1.63, 0.73], [0.6, 0.075, 0.6], "#C8844A", "cuir", [1.15, 0, 0], M, undefined, N); tube(L, ...([[0.8, 1.6, 0.76], [0.8, 1.35, 1.05]].map((q) => { const v = M.elements; return [v[0] * q[0] + v[4] * q[1] + v[8] * q[2] + v[12], q[1], v[2] * q[0] + v[6] * q[1] + v[10] * q[2] + v[14]] as V3; }) as [V3, V3]), 0.12, "#2A2430", "metal");
   for (const s of [-1, 1]) for (const z of [1.9, -1.7]) { cy(L, [s * 1.62, 0.44, z], [0.88, 0.32, 0.88], "#23252E", "cuir", [0, 0, PI / 2], M, undefined, N); cy(L, [s * 1.8, 0.44, z], [0.46, 0.03, 0.46], "#E8ECF2", "metal", [0, 0, PI / 2], M, undefined, N); G([s * 1.64, 0.92, z], [0.3, 0.12, 1.12], c2); }
   for (const s of [-1, 1]) { G([s * 1.86, 1.58, 0.92], [0.34, 0.26, 0.12], c); G([s * 1.86, 1.58, 0.86], [0.28, 0.2, 0.02], "#BFD8E8", "metal"); }
 }
 function allee(L: ListeO): void {
   sol(L, 0, 2, 12, 22, "#8A8494", "pave"); sol(L, -14, 0, 16, 34, "#6FA05A", "herbe", -0.04); sol(L, 14, 0, 16, 34, "#6FA05A", "herbe", -0.04); maison(L, repere([-0.6, 0, -6.6]), { l: 9.4, h: 6.9, p: 5, c: "#F2D49A", toit: "#B84A3A", volets: "#3A6AB8", porte: PORTE_C, lum: () => 0.9, etages: 2 });
-  for (const x of [-7.4, 7.6]) maison(L, repere([x * 1.35, 0, -8.6]), { l: 6.2, h: 4.6, p: 4, c: x < 0 ? "#C8B0D8" : "#8AC0E0", toit: "#6A4A5A", volets: "#E8504A", lum: () => 0.7, etages: 1 }); for (const [x, z] of [[-4.6, -4.6], [4.7, -4.4], [5.6, -1.5], [-5.6, -1.2]]) bx(L, [x, 0.5, z], [1.6, 1.0, 1.0], "#4E9A4A", "herbe", undefined, null, undefined, "~haie"); lampadaire(L, [-3.9, 0, -2.4], 0.4, 1, 5.0); voiture(L); touffes(L, -6.8, 2, 2, 8, 30, 0, "#5E9A46"); chaussures(L, [-3.0, 0, 3.4], 0.6, 1, 0); cartable(L, [-1.7, 0, 4.3], 0.3, "#8A5AC8"); for (let i = 0; i < 16; i++) B0(L, [-3.4 + 7 * alea(i * 3), 0.015, 2.6 + 4.4 * alea(i * 7)], [0.24, 0.02, 0.16], ["#E8A83A", "#D8693A", "#F2C85A"][i % 3], "papier", null, [0, i, 0]); for (let i = 0; i < 6; i++) B0(L, [-0.2 + 0.5 * i, 0.012, 5.2], [0.3, 0.02, 0.3], "#F4ECE0", "beton");
+  for (const x of [-7.4, 7.6]) maison(L, repere([x * 1.35, 0, -8.6]), { l: 6.2, h: 4.6, p: 4, c: x < 0 ? "#C8B0D8" : "#8AC0E0", toit: "#6A4A5A", volets: "#E8504A", lum: () => 0.7, etages: 1 }); for (const [x, z] of [[-4.6, -4.6], [4.7, -4.4], [5.6, -1.5], [-5.6, -1.2]]) bx(L, [x, 0.5, z], [1.6, 1.0, 1.0], "#4E9A4A", "herbe", undefined, null, undefined, "~haie"); lampadaire(L, [-5.2, 0, -3.0], 0.4, 1, 5.0); voiture(L); touffes(L, -6.8, 2, 2, 8, 30, 0, "#5E9A46"); chaussures(L, [-3.0, 0, 3.4], 0.6, 1, 0); cartable(L, [-1.7, 0, 4.3], 0.3, "#8A5AC8"); for (let i = 0; i < 16; i++) B0(L, [-3.4 + 7 * alea(i * 3), 0.015, 2.6 + 4.4 * alea(i * 7)], [0.24, 0.02, 0.16], ["#E8A83A", "#D8693A", "#F2C85A"][i % 3], "papier", null, [0, i, 0]); for (let i = 0; i < 6; i++) B0(L, [-0.2 + 0.5 * i, 0.012, 5.2], [0.3, 0.02, 0.3], "#F4ECE0", "beton");
   // les restes qu'on emporte toujours : une boîte et un sac de courges sur le capot
   B0(L, [0.9, 1.4, 1.9], [0.66, 0.24, 0.46], "#F2F6FA", "lisse", VM); B0(L, [0.9, 1.54, 1.9], [0.7, 0.06, 0.5], "#E8443A", "lisse", VM);
 }
