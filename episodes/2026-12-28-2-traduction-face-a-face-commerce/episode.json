@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "id": "2026-12-28-2-traduction-face-a-face-commerce",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-28T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée à tester : la traduction en face à face de Claude pour un commerçant qui reçoit des étrangers",
+  "angle": "Résultat d'abord : Claude fait l'interprète sur un seul téléphone. Idée à tester, aucun revenu promis. Limites : bêta payante, erreurs possibles.",
+  "accroche": "Ton client ne parle pas français ? Claude fait l'interprète.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "titre": "Claude can now translate conversations out loud",
+      "type": "officielle",
+      "date_publication": "2026-12-17",
+      "consultee_le": "2026-12-25T13:17:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://support.claude.com/en/articles/19080023-use-live-translation",
+      "titre": "Use live translation",
+      "type": "documentation",
+      "consultee_le": "2026-12-25T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Claude peut traduire à voix haute entre toi et quelqu'un qui parle une autre langue",
+      "source": "s1",
+      "citation": "Claude can now translate out loud between you and someone who speaks another language.",
+      "statut": "verifiee",
+      "note": "Traduction à voix haute prouvée"
+    },
+    {
+      "id": "a2",
+      "texte": "Deux personnes partagent un seul téléphone",
+      "source": "s1",
+      "citation": "you and someone who speaks another language can share one phone",
+      "statut": "verifiee",
+      "note": "Un téléphone partagé"
+    },
+    {
+      "id": "a3",
+      "texte": "On vérifie les deux langues",
+      "source": "s2",
+      "citation": "Check the two languages on the card that appears.",
+      "statut": "verifiee",
+      "note": "s2 : vérifier les deux langues"
+    },
+    {
+      "id": "a8",
+      "texte": "On demande à Claude de traduire",
+      "source": "s2",
+      "citation": "Ask Claude to translate.",
+      "statut": "verifiee",
+      "note": "s2 : Ask Claude to translate"
+    },
+    {
+      "id": "a4",
+      "texte": "La conversation est enregistrée en texte dans tes discussions, il faut prévenir l'autre personne",
+      "source": "s2",
+      "citation": "Let the other person know that AI is translating and that the conversation will be saved as text in your chats.",
+      "statut": "verifiee",
+      "note": "Texte conservé, personne à prévenir"
+    },
+    {
+      "id": "a5",
+      "texte": "La bêta est sur les offres Pro, Max et Ultra, sur iPhone et Android, dans 50 langues",
+      "source": "s1",
+      "citation": "Live translation is in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages.",
+      "statut": "verifiee",
+      "note": "Bêta, offres, iPhone Android, 50 langues"
+    },
+    {
+      "id": "a6",
+      "texte": "Claude peut se tromper en traduisant",
+      "source": "s2",
+      "citation": "Claude can make mistakes when it translates.",
+      "statut": "verifiee",
+      "note": "Erreurs possibles"
+    },
+    {
+      "id": "a7",
+      "texte": "Ne pas s'y fier pour le médical, le juridique ou les urgences",
+      "source": "s2",
+      "citation": "Don't rely on live translation for medical, legal, or emergency situations.",
+      "statut": "verifiee",
+      "note": "s2 : ne pas s'y fier"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton client ne parle pas français ? Claude fait l'*interprète*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Toi",
+        "points": [
+          "Tu parles français"
+        ]
+      },
+      "droite": {
+        "nom": "Ton client",
+        "points": [
+          "Il entend sa langue"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Un *téléphone* : demande-lui de traduire, vérifie les langues, et Claude traduit à voix haute.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Un téléphone",
+          "detail": "Partagé à deux",
+          "icone": "Plug",
+          "sur_mot": "téléphone"
+        },
+        {
+          "titre": "Les langues",
+          "detail": "À vérifier",
+          "icone": "Search",
+          "sur_mot": "langues"
+        },
+        {
+          "titre": "Il traduit",
+          "detail": "À voix haute",
+          "icone": "Sparkles",
+          "sur_mot": "haute"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU CRIES EN FRANÇAIS, T'ES SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "transition": "flash",
+      "type": "titre",
+      "titre": "Plus fort ?",
+      "icone": "Zap"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Idée à tester : montre ça à un commerçant. Préviens l'autre : la conversation reste en *texte*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Idée à tester : un commerçant",
+          "icone": "Lightbulb",
+          "sur_mot": "commerçant"
+        },
+        {
+          "texte": "Préviens : texte conservé",
+          "icone": "ShieldCheck",
+          "sur_mot": "texte"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Bêta iPhone et Android, offres Pro, Max, Ultra. Il peut se *tromper* : pas pour le médical, le juridique ou une urgence. Quel commerce ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Bêta · iPhone, Android · Pro, Max, Ultra · 50 langues",
+          "etat": "neutre",
+          "sur_mot": "Pro"
+        },
+        {
+          "texte": "Peut se tromper",
+          "etat": "neutre",
+          "sur_mot": "tromper"
+        },
+        {
+          "texte": "Pas de médical, juridique, urgence",
+          "etat": "non",
+          "sur_mot": "médical"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude fait l'interprète face à face : idée à tester",
+    "description_youtube": "Claude peut traduire à voix haute entre deux personnes qui partagent un téléphone. Idée à tester : le montrer à un commerçant qui reçoit des étrangers. Bêta sur iPhone et Android, offres Pro, Max et Ultra, dans les 50 langues du mode vocal. Il peut se tromper : ne pas s'y fier pour le médical, le juridique ou une urgence.",
+    "description_tiktok": "Claude peut traduire à voix haute sur un seul téléphone (bêta iPhone et Android, Pro, Max, Ultra). Une idée à tester chez un commerçant : lequel ?",
+    "hashtags": [
+      "#claude",
+      "#traduction",
+      "#commerce"
+    ],
+    "tags_youtube": [
+      "claude traduction",
+      "traducteur ia",
+      "claude ia",
+      "commerçant"
+    ],
+    "commentaire_epingle": "Chez quel commerçant tu testerais ça ?"
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-25T13:17:14.052Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-25T13:18:28.961Z",
+      "etape": "verifier",
+      "message": "2 problème(s)"
+    },
+    {
+      "date": "2026-12-25T13:18:40.199Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:09.188Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:53.246Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Traduction à voix haute prouvée"
+    },
+    {
+      "date": "2026-12-25T13:20:53.546Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Un téléphone partagé"
+    },
+    {
+      "date": "2026-12-25T13:20:53.847Z",
+      "etape": "verificateur",
+      "message": "a3 OK : s2 : vérifier les deux langues"
+    },
+    {
+      "date": "2026-12-25T13:20:54.146Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Texte conservé, personne à prévenir"
+    },
+    {
+      "date": "2026-12-25T13:20:54.447Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Bêta, offres, iPhone Android, 50 langues"
+    },
+    {
+      "date": "2026-12-25T13:20:54.745Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Erreurs possibles"
+    },
+    {
+      "date": "2026-12-25T13:20:55.045Z",
+      "etape": "verificateur",
+      "message": "a7 OK : s2 : ne pas s'y fier"
+    },
+    {
+      "date": "2026-12-25T13:20:55.348Z",
+      "etape": "verificateur",
+      "message": "a8 OK : s2 : Ask Claude to translate"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "id": "2026-12-28-1-widget-ecran-accueil-claude",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-28T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Demander à Claude un widget pour son écran d'accueil (bêta iPhone, iPad, Android)",
+  "angle": "Résultat d'abord : on demande un widget, Claude le fabrique. Limites dites : bêta Pro, Max, Ultra, versions minimales, limites d'usage.",
+  "accroche": "Demande un widget à Claude, il le fabrique.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "titre": "Ask Claude for a Home Screen widget",
+      "type": "officielle",
+      "date_publication": "2026-12-14",
+      "consultee_le": "2026-12-25T13:17:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios",
+      "titre": "Make your own Home Screen widgets with Claude for iOS",
+      "type": "documentation",
+      "consultee_le": "2026-12-25T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On peut demander à Claude dans une conversation de fabriquer un widget pour l'écran d'accueil",
+      "source": "s1",
+      "citation": "You can now ask Claude in a chat to make a widget for your Home Screen.",
+      "statut": "verifiee",
+      "note": "Demande de widget dans une conversation"
+    },
+    {
+      "id": "a2",
+      "texte": "On peut par exemple demander un widget de suivi d'eau",
+      "source": "s2",
+      "citation": "Make me a water tracker widget.",
+      "statut": "verifiee",
+      "note": "Exemple suivi d'eau littéral"
+    },
+    {
+      "id": "a3",
+      "texte": "Un widget qui utilise une appli connectée attend que l'on autorise",
+      "source": "s2",
+      "citation": "A widget that uses a connected app (a connector), your location, Claude, or an outside website waits until you tap \"Allow\" in the Claude app.",
+      "statut": "verifiee",
+      "note": "s2 : autorisation Allow"
+    },
+    {
+      "id": "a4",
+      "texte": "Créer ou modifier un widget compte dans les limites d'utilisation de l'offre",
+      "source": "s2",
+      "citation": "Making or changing a widget counts toward your plan's usage limits.",
+      "statut": "verifiee",
+      "note": "s2 : compte dans les limites"
+    },
+    {
+      "id": "a5",
+      "texte": "Les widgets sont en bêta sur iOS 26.4 et Android 12 ou plus récents, pour Pro, Max et Ultra",
+      "source": "s1",
+      "citation": "Widgets are in beta in the Claude app for iPhone and iPad on iOS 26.4 and later, and Android 12 and later, for Pro, Max, and Ultra plans.",
+      "statut": "verifiee",
+      "note": "s1 : bêta, iOS 26.4+, Android 12+, Pro Max Ultra"
+    },
+    {
+      "id": "a6",
+      "texte": "La bêta est réservée aux offres Pro, Max et Ultra",
+      "source": "s1",
+      "citation": "in beta on Pro, Max, and Ultra plans.",
+      "statut": "verifiee",
+      "note": "Bêta Pro, Max, Ultra"
+    },
+    {
+      "id": "a7",
+      "texte": "On peut ensuite ajouter le widget à son écran d'accueil",
+      "source": "s2",
+      "citation": "You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad.",
+      "statut": "verifiee",
+      "note": "s2 : ajout à l'écran d'accueil"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Demande un *widget* à Claude, il le fabrique.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ta phrase",
+        "points": [
+          "Un suivi d'eau"
+        ]
+      },
+      "droite": {
+        "nom": "Ton écran",
+        "points": [
+          "Le widget"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Par exemple, demande-lui dans une conversation un widget pour suivre *l'eau* que tu bois. Ensuite, ajoute-le à ton écran d'accueil.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Demande",
+          "detail": "Dans une conversation",
+          "icone": "Sparkles",
+          "sur_mot": "conversation"
+        },
+        {
+          "titre": "Ton widget",
+          "detail": "Suivi d'eau",
+          "icone": "Puzzle",
+          "sur_mot": "eau"
+        },
+        {
+          "titre": "Ajoute-le",
+          "detail": "Sur l'écran d'accueil",
+          "icone": "Rocket",
+          "sur_mot": "écran"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU OUVRES TROIS APPLIS POUR UNE SEULE INFO, FRÉROT ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "FRÉROT"
+        }
+      ],
+      "transition": "flash",
+      "type": "titre",
+      "titre": "Trois applis ?",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Le widget peut lire une appli *connectée*, après ton accord. Le créer compte dans tes limites d'utilisation.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Appli connectée, avec ton accord",
+          "icone": "ShieldCheck",
+          "sur_mot": "accord"
+        },
+        {
+          "texte": "Compte dans tes limites",
+          "etat": "neutre",
+          "sur_mot": "limites"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "C'est en *bêta* sur Pro, Max et Ultra, dès iOS 26.4 ou Android 12. Tu mettrais quoi sur ton écran ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Pro, Max et Ultra",
+          "etat": "neutre",
+          "sur_mot": "Pro"
+        },
+        {
+          "texte": "iOS 26.4+ ou Android 12+",
+          "etat": "neutre",
+          "sur_mot": "Android"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Demande un widget à Claude pour ton écran d'accueil",
+    "description_youtube": "Dans l'appli Claude, tu peux demander un widget pour ton écran d'accueil : par exemple un suivi d'eau. Les widgets sont en bêta sur les offres Pro, Max et Ultra, à partir d'iOS 26.4 ou Android 12.",
+    "description_tiktok": "Tu demandes un widget à Claude, il le fabrique (bêta Pro, Max, Ultra). Tu mettrais quoi sur ton écran d'accueil ?",
+    "hashtags": [
+      "#claude",
+      "#widget",
+      "#productivite"
+    ],
+    "tags_youtube": [
+      "claude widget",
+      "widget écran d'accueil",
+      "claude ia",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Quel widget tu demanderais en premier ?"
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-25T13:17:13.695Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-25T13:18:28.314Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-25T13:18:39.317Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:08.564Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:51.007Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Demande de widget dans une conversation"
+    },
+    {
+      "date": "2026-12-25T13:20:51.312Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Exemple suivi d'eau littéral"
+    },
+    {
+      "date": "2026-12-25T13:20:51.606Z",
+      "etape": "verificateur",
+      "message": "a3 OK : s2 : autorisation Allow"
+    },
+    {
+      "date": "2026-12-25T13:20:51.910Z",
+      "etape": "verificateur",
+      "message": "a4 OK : s2 : compte dans les limites"
+    },
+    {
+      "date": "2026-12-25T13:20:52.212Z",
+      "etape": "verificateur",
+      "message": "a5 OK : s1 : bêta, iOS 26.4+, Android 12+, Pro Max Ultra"
+    },
+    {
+      "date": "2026-12-25T13:20:52.511Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Bêta Pro, Max, Ultra"
+    },
+    {
+      "date": "2026-12-25T13:20:52.804Z",
+      "etape": "verificateur",
+      "message": "a7 OK : s2 : ajout à l'écran d'accueil"
+    }
+  ]
+}

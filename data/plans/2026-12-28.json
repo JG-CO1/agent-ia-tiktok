@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Demande un widget à Claude, il le met sur ton écran d'accueil",
+      "angle": "Résultat d'abord : on décrit un widget, Claude le fabrique. Limites : bêta Pro/Max/Ultra, iOS 26.4+ / Android 12+.",
+      "sources": ["https://claude.com/changelog/home-screen-widgets-from-claude", "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 3.5, "utilite": 4, "viralite": 4.5, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Grand public, visuel, jamais traité. Entrée du 14/12, complétée le 21/12."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Traduction face à face pour un commerce (idée à tester)",
+      "angle": "Claude traduit à voix haute entre deux personnes sur un seul téléphone ; idée : le montrer à un commerçant. Aucun revenu promis.",
+      "sources": ["https://claude.com/changelog/claude-translates-face-to-face-conversations", "https://support.claude.com/en/articles/19080023-use-live-translation"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 4, "utilite": 4.5, "viralite": 4.5, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Sources officielles, résultat audible et visible, jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "Quick write : tu parles, Claude écrit dans tes autres applis",
+      "angle": "Dictée dans les applis de l'ordinateur, offre gratuite comprise (bêta en déploiement).",
+      "sources": ["https://claude.com/changelog/dictate-with-quick-write"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 4, "utilite": 5, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Gratuit, grand public. Aucune actu grand public datée de 3 jours au plus : 2e découverte au créneau du soir."
+    }
+  ],
+  "reserve": [
+    {"format": "business", "titre_de_travail": "Mode vocal : demander un tableau ou une présentation pendant qu'on parle", "sources": ["https://claude.com/changelog/request-work-in-voice-mode"], "pourquoi": "Officiel, 11/12, jamais traité."}
+  ]
+}

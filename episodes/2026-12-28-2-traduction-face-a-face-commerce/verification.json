@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-25T13:20:08.882Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "http": 200,
+      "url_finale": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "via": "http",
+      "octets": 7674,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://support.claude.com/en/articles/19080023-use-live-translation",
+      "http": 200,
+      "url_finale": "https://support.claude.com/en/articles/19080023-use-live-translation",
+      "via": "http",
+      "octets": 3701,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a8",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

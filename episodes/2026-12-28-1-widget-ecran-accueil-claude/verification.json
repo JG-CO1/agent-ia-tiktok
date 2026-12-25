@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-25T13:20:08.192Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "http": 200,
+      "url_finale": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "via": "http",
+      "octets": 8625,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios",
+      "http": 200,
+      "url_finale": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios",
+      "via": "http",
+      "octets": 13610,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

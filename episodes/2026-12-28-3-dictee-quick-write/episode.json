@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "id": "2026-12-28-3-dictee-quick-write",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-28T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Quick write : dicter avec Claude dans les autres applis de l'ordinateur (bêta)",
+  "angle": "Résultat d'abord : on parle, le texte s'écrit au curseur. Offre gratuite comprise, déploiement en cours.",
+  "accroche": "Tu parles, Claude écrit dans tes autres applis.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/dictate-with-quick-write",
+      "titre": "Dictate with quick write",
+      "type": "officielle",
+      "date_publication": "2026-12-17",
+      "consultee_le": "2026-12-25T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Avec Claude Desktop (macOS, Windows, Linux X11) on peut dicter dans les autres applis",
+      "source": "s1",
+      "citation": "In Claude Desktop for macOS, Windows, and Linux (X11), you can now dictate with Claude into other apps on your computer.",
+      "statut": "verifiee",
+      "note": "Systèmes exacts"
+    },
+    {
+      "id": "a2",
+      "texte": "On active « Dictate anywhere » dans les réglages de l'application",
+      "source": "s1",
+      "citation": "in Claude Desktop go to Settings > Desktop app and, under Quick write, turn on Dictate anywhere.",
+      "statut": "verifiee",
+      "note": "Option Dictate anywhere"
+    },
+    {
+      "id": "a3",
+      "texte": "On maintient la touche Commande droite sur Mac ou Contrôle droit sur Windows et Linux",
+      "source": "s1",
+      "citation": "Then hold Right Command on macOS, or Right Ctrl on Windows and Linux,",
+      "statut": "verifiee",
+      "note": "Touches exactes"
+    },
+    {
+      "id": "a4",
+      "texte": "Le texte est tapé à l'emplacement du curseur",
+      "source": "s1",
+      "citation": "The text is typed where your cursor is",
+      "statut": "verifiee",
+      "note": "Texte au curseur"
+    },
+    {
+      "id": "a5",
+      "texte": "Le nettoyage est activé par défaut : on peut se corriger en parlant",
+      "source": "s1",
+      "citation": "Quick write cleans up what you say by default, so you can correct yourself as you talk",
+      "statut": "verifiee",
+      "note": "Nettoyage par défaut"
+    },
+    {
+      "id": "a6",
+      "texte": "Déploiement en cours, en bêta, sur les offres gratuite, Pro, Max et Ultra",
+      "source": "s1",
+      "citation": "Quick write is rolling out in beta on Free, Pro, Max, and Ultra plans.",
+      "statut": "verifiee",
+      "note": "Déploiement bêta, offre gratuite comprise"
+    },
+    {
+      "id": "a7",
+      "texte": "Sur un ordinateur géré par une politique Claude, un administrateur doit d'abord l'activer",
+      "source": "s1",
+      "citation": "On a computer with a Claude device policy, quick write stays off until an admin turns it on.",
+      "statut": "verifiee",
+      "note": "Politique Claude : admin requis"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu parles, Claude *écrit* dans tes autres applis.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ta voix",
+        "points": [
+          "Tu parles"
+        ]
+      },
+      "droite": {
+        "nom": "Ton appli",
+        "points": [
+          "Le texte s'écrit"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Dans Claude sur ordinateur, active la dictée dans les réglages. Maintiens Commande droite sur Mac, Contrôle droit sur Windows, et parle : ça s'écrit au *curseur*.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Active",
+          "detail": "Dictate anywhere",
+          "icone": "Wrench",
+          "sur_mot": "réglages"
+        },
+        {
+          "titre": "Maintiens",
+          "detail": "Cmd droite / Ctrl droit",
+          "icone": "Terminal",
+          "sur_mot": "Maintiens"
+        },
+        {
+          "titre": "Parle",
+          "detail": "Texte au curseur",
+          "icone": "Sparkles",
+          "sur_mot": "curseur"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU TAPES TES MAILS AVEC DEUX DOIGTS, PUTAIN ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DOIGTS"
+        }
+      ],
+      "transition": "flash",
+      "type": "titre",
+      "titre": "Deux doigts ?",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Tu peux même te *corriger* en parlant : le nettoyage du texte est activé par défaut.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Corrige-toi en parlant",
+          "icone": "Wrench",
+          "sur_mot": "corriger"
+        },
+        {
+          "texte": "Nettoyage activé par défaut",
+          "icone": "Sparkles",
+          "sur_mot": "nettoyage"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "La bêta arrive peu à peu, même sur l'offre *gratuite*. Tu dicterais quoi en premier ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Bêta en cours de déploiement",
+          "etat": "neutre",
+          "sur_mot": "peu"
+        },
+        {
+          "texte": "Offre gratuite comprise",
+          "etat": "ok",
+          "sur_mot": "gratuite"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Tu parles, Claude écrit dans tes autres applis",
+    "description_youtube": "Avec quick write, dans Claude Desktop sur macOS, Windows ou Linux (X11), tu dictes et le texte s'écrit là où est ton curseur. Bêta en cours de déploiement, offres gratuite, Pro, Max et Ultra. Sur un ordinateur géré par une politique Claude, un administrateur doit d'abord l'activer.",
+    "description_tiktok": "Dicte dans tes applis avec Claude sur ordinateur (bêta en cours de déploiement, offre gratuite comprise). Tu dicterais quoi en premier ?",
+    "hashtags": [
+      "#claude",
+      "#dictee",
+      "#productivite"
+    ],
+    "tags_youtube": [
+      "claude quick write",
+      "dictée ia",
+      "claude desktop",
+      "dictée vocale"
+    ],
+    "commentaire_epingle": "Quel texte tu dicterais en premier ?"
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-25T13:17:14.402Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-25T13:18:29.372Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:09.790Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-25T13:20:55.682Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Systèmes exacts"
+    },
+    {
+      "date": "2026-12-25T13:20:55.978Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Option Dictate anywhere"
+    },
+    {
+      "date": "2026-12-25T13:20:56.275Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Touches exactes"
+    },
+    {
+      "date": "2026-12-25T13:20:56.576Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Texte au curseur"
+    },
+    {
+      "date": "2026-12-25T13:20:56.876Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Nettoyage par défaut"
+    },
+    {
+      "date": "2026-12-25T13:20:57.176Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Déploiement bêta, offre gratuite comprise"
+    },
+    {
+      "date": "2026-12-25T13:20:57.475Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Politique Claude : admin requis"
+    }
+  ]
+}

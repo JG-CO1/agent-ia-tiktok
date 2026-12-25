@@ -1,0 +1,356 @@
+# https://claude.com/changelog/claude-translates-face-to-face-conversations
+# consulté le 2026-12-25T13:20:08.882Z via http
+
+ Claude can now translate conversations out loud | Claude by Anthropic 
+ Skip to main content Product 
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Platform 
+ Claude Tag 
+ Specialized
+ Claude Security 
+ Claude Science 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Import to Claude 
+ Download apps 
+ Login (opens in new tab) 
+ Developers 
+ Build with
+ Claude Code 
+ Claude Platform 
+ Claude Ship 
+ Code Review 
+ Managed Agents 
+ For developers
+ Changelog 
+ Claude Academy 
+ Community 
+ Cookbooks 
+ Developer blog 
+ Platform Docs 
+ Developer docs 
+ Console 
+ Enterprise 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Claude Platform 
+ Claude Ship 
+ Use Cases
+ AI Agents 
+ Coding 
+ Commerce 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ More for enterprises
+ Claude Partner Network 
+ Startup program 
+ Browse marketplace 
+ Customers 
+ Contact sales 
+ Resources 
+ Insights
+ Resources 
+ Articles 
+ Webinars 
+ Changelog 
+ Customer stories 
+ Marketplace 
+ Anthropic news 
+ Learn
+ Claude Academy 
+ Courses 
+ Tutorials 
+ Use cases 
+ Connect
+ Events 
+ Community 
+ Pricing 
+ Overview 
+ API 
+ Login Contact sales Try Claude 
+ Changelog / 
+ Claude can now translate conversations out loud 
+ Explore here 
+ Ask questions about this page 
+ Copy as markdown 
+ Beta Dec 17, 2026 
+ Claude can now translate conversations out loud
+ With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you.
+ Product Claude 
+ Feature Voice 
+ Account type Individual 
+ Related links Blog 
+ Help Center 
+ Share Copy link 
+ Claude can now translate out loud between you and someone who speaks another language. Live translation is in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages.
+ To use live translation, update the Claude app on your phone, start a chat, and ask Claude something like “Help me talk with someone who speaks French.” Let the other person know Claude is translating, and double-check anything important, since it can make mistakes.
+ Earlier updates
+ Dec 17, 2026 
+ Dec 17, 2026 Usage and estimated spend views are now available in Claude for Government 
+ Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
+ Beta Claude 
+ Dec 17, 2026 More voice and dictation languages 
+ Voice mode and dictation now work in more languages, in beta on all plans.
+ Beta Voice Claude +3 
+ Dec 16, 2026 
+ Dec 16, 2026 Sign in to plugins with your Claude account 
+ Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
+ Beta Plugins Claude +3 
+ Dec 16, 2026 OpenTelemetry for the Claude Platform is generally available 
+ OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
+ Generally available Claude Platform Claude Managed Agents +1 
+ Dec 16, 2026 Connect multiple Google accounts 
+ You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat.
+ Beta Claude Individual 
+ Dec 16, 2026 Rust SDK for the Claude API is now available 
+ The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
+ Beta Claude Platform Engineering +1 
+ Dec 16, 2026 Claude for PowerPoint now builds slides in parallel 
+ Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
+ Generally available Claude Claude for Microsoft 365 +3 
+ Dec 16, 2026 Security center now covers Claude for Microsoft 365 
+ Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
+ Admin controls Security and compliance Claude +3 
+ View more 
+ All updates 
+ © 2026 Anthropic PBC
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Tag 
+ Claude Science 
+ Claude Security 
+ Claude Ship 
+ Code Review 
+ Download app 
+ Pricing 
+ Log in 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ Small business 
+ Programs
+ Campus 
+ Frontier Academy 
+ Scientists 
+ Startups 
+ Developers
+ Developer docs 
+ Developer blog 
+ Community 
+ Console 
+ Engineering at Anthropic 
+ Platform
+ Overview 
+ Marketplace 
+ Claude on AWS 
+ Google Cloud 
+ Microsoft Foundry 
+ Managed Agents 
+ Resources
+ Overview 
+ Articles 
+ Webinars 
+ Changelog 
+ Claude partner network 
+ Claude Academy 
+ Customer stories 
+ Events 
+ Powered by Claude 
+ Service partners 
+ Help and security
+ Availability 
+ Check files 
+ Regional compliance 
+ Report abuse 
+ Security and compliance 
+ Status 
+ Support center 
+ Company
+ Anthropic 
+ Careers 
+ Policy 
+ Research 
+ Anthropic news 
+ Policy on the AI Exponential 
+ Responsible Scaling Policy 
+ Transparency 
+ Terms and policies
+ Privacy choices 
+ Privacy policy 
+ Responsible disclosure policy 
+ Terms of service: Commercial 
+ Terms of service: Consumer 
+ Terms of Service: US K-12 
+ Data Processing Agreement: US K-12 
+ Usage Policy 
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Tag 
+ Claude Science 
+ Claude Security 
+ Claude Ship 
+ Code Review 
+ Download app 
+ Pricing 
+ Log in 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ Small business 
+ Programs
+ Campus 
+ Frontier Academy 
+ Scientists 
+ Startups 
+ Developers
+ Developer docs 
+ Developer blog 
+ Community 
+ Console 
+ Engineering at Anthropic 
+ Platform
+ Overview 
+ Marketplace 
+ Claude on AWS 
+ Google Cloud 
+ Microsoft Foundry 
+ Managed Agents 
+ Resources
+ Overview 
+ Articles 
+ Webinars 
+ Changelog 
+ Claude partner network 
+ Claude Academy 
+ Customer stories 
+ Events 
+ Powered by Claude 
+ Service partners 
+ Help and security
+ Availability 
+ Check files 
+ Regional compliance 
+ Report abuse 
+ Security and compliance 
+ Status 
+ Support center 
+ Company
+ Anthropic 
+ Careers 
+ Policy 
+ Research 
+ Anthropic news 
+ Policy on the AI Exponential 
+ Responsible Scaling Policy 
+ Transparency 
+ Terms and policies
+ Privacy choices 
+ Privacy policy 
+ Responsible disclosure policy 
+ Terms of service: Commercial 
+ Terms of service: Consumer 
+ Terms of Service: US K-12 
+ Data Processing Agreement: US K-12 
+ Usage Policy 
+ © 2026 Anthropic PBC
+ Add to Preferred Sources 
+ English 
+ English 
+ 日本語 
+ Deutsch 
+ Français 
+ 한국어 
+ Italiano 
+ Español 
+ 

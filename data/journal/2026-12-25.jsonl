@@ -13,7 +13,138 @@
 {"date":"2026-12-25T12:36:27.503Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/bilan-ville-a.md"}
 {"date":"2026-12-25T12:36:28.009Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/mot-allergie-a.md"}
 {"date":"2026-12-25T12:36:28.503Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/temps-pause-a.md"}
-{"date":"2026-12-25T13:15:00.816Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
-{"date":"2026-12-25T13:15:54.116Z","niveau":"warn","etape":"publication","message":"2026-12-25-2-small-business-factures-service : YouTube : encore private (programmée 2026-12-25T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhX3KDxzZ6n/"}
-{"date":"2026-12-25T13:15:54.130Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-12-25T13:15:54.780Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-25T13:15:23.980Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
+{"date":"2026-12-25T13:15:36.265Z","niveau":"ok","etape":"veille","message":"release notes plateforme : 7 sujet(s)"}
+{"date":"2026-12-25T13:15:36.356Z","niveau":"ok","etape":"veille","message":"actualités Anthropic : 9 sujet(s)"}
+{"date":"2026-12-25T13:15:36.434Z","niveau":"ok","etape":"veille","message":"blog engineering Anthropic : 0 sujet(s)"}
+{"date":"2026-12-25T13:15:36.662Z","niveau":"ok","etape":"veille","message":"changelog Claude Code : 10 sujet(s)"}
+{"date":"2026-12-25T13:15:55.185Z","niveau":"ok","etape":"veille","message":"GitHub : 98 sujet(s)"}
+{"date":"2026-12-25T13:15:55.985Z","niveau":"ok","etape":"veille","message":"Hacker News : 21 sujet(s)"}
+{"date":"2026-12-25T13:15:55.992Z","niveau":"ok","etape":"veille","message":"145 candidat(s), 3 nouveau(x) dans le backlog (421 à traiter)"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"couverture  9 emploi(s), dernier : 2026-12-24 — couverture (ne se lance pas)"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"lunettes    9 emploi(s), dernier : 2026-12-25 — lunettes de lecture (ne se lance pas)"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"livre       9 emploi(s), dernier : 2026-12-25 — petit livre"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"fleur       9 emploi(s), dernier : 2026-12-25 — fleur"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"the        10 emploi(s), dernier : 2026-12-26 — tasse de thé"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"chocolat   10 emploi(s), dernier : 2026-12-26 — tasse de chocolat chaud"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"doudou     10 emploi(s), dernier : 2026-12-26 — doudou"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"peluche    10 emploi(s), dernier : 2026-12-27 — petite peluche"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"coussin    10 emploi(s), dernier : 2026-12-27 — petit coussin"}
+{"date":"2026-12-25T13:15:56.311Z","niveau":"info","etape":"accessoires","message":"plaid      10 emploi(s), dernier : 2026-12-27 — plaid (ne se lance pas)"}
+{"date":"2026-12-25T13:15:56.312Z","niveau":"ok","etape":"accessoires","message":"À privilégier (les moins employés) : couverture, lunettes, livre"}
+{"date":"2026-12-25T13:17:13.695Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-28-1-widget-ecran-accueil-claude/episode.json (decouverte, publication 2026-12-28T09:00:00+01:00)"}
+{"date":"2026-12-25T13:17:14.053Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-28-2-traduction-face-a-face-commerce/episode.json (business, publication 2026-12-28T13:00:00+01:00)"}
+{"date":"2026-12-25T13:17:14.402Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-28-3-dictee-quick-write/episode.json (actu, publication 2026-12-28T19:00:00+01:00)"}
+{"date":"2026-12-25T13:18:19.767Z","niveau":"ok","etape":"validation","message":"2026-12-28-1-widget-ecran-accueil-claude valide (85 mots de narration)"}
+{"date":"2026-12-25T13:18:20.098Z","niveau":"warn","etape":"validation","message":"Durée estimée 35 s, limite (24–32 s)"}
+{"date":"2026-12-25T13:18:20.098Z","niveau":"ok","etape":"validation","message":"2026-12-28-2-traduction-face-a-face-commerce valide (96 mots de narration)"}
+{"date":"2026-12-25T13:18:20.421Z","niveau":"ok","etape":"validation","message":"2026-12-28-3-dictee-quick-write valide (81 mots de narration)"}
+{"date":"2026-12-25T13:18:27.608Z","niveau":"ok","etape":"validation","message":"2026-12-28-2-traduction-face-a-face-commerce valide (81 mots de narration)"}
+{"date":"2026-12-25T13:18:28.088Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/home-screen-widgets-from-claude"}
+{"date":"2026-12-25T13:18:28.312Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « On peut demander à Claude dans une conversation de fabriquer »"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut par exemple demander un widget de suivi d'eau »"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"erreur","etape":"verifier","message":"a3 citation approchante — « Un widget qui utilise une appli connectée attend que l'on au »"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Créer ou modifier un widget compte dans les limites d'utilis »"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les widgets sont en bêta sur iOS 26.4 et Android 12 ou plus  »"}
+{"date":"2026-12-25T13:18:28.313Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « La bêta est réservée aux offres Pro, Max et Ultra »"}
+{"date":"2026-12-25T13:18:28.314Z","niveau":"erreur","etape":"verifier","message":"1 problème(s) à corriger"}
+{"date":"2026-12-25T13:18:28.726Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/claude-translates-face-to-face-conversations"}
+{"date":"2026-12-25T13:18:28.959Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/19080023-use-live-translation"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude peut traduire à voix haute entre toi et quelqu'un qui »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Deux personnes partagent un seul téléphone »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"erreur","etape":"verifier","message":"a3 citation approchante — « On demande à Claude de traduire puis on vérifie les deux lan »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"erreur","etape":"verifier","message":"a4 citation approchante — « La conversation est enregistrée en texte dans tes discussion »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La bêta est sur les offres Pro, Max et Ultra, sur iPhone et  »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Claude peut se tromper en traduisant »"}
+{"date":"2026-12-25T13:18:28.960Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « À ne pas utiliser seul pour le médical, le juridique ou les  »"}
+{"date":"2026-12-25T13:18:28.961Z","niveau":"erreur","etape":"verifier","message":"2 problème(s) à corriger"}
+{"date":"2026-12-25T13:18:29.371Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/dictate-with-quick-write"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Avec Claude Desktop (macOS, Windows, Linux X11) on peut dict »"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On active « Dictate anywhere » dans les réglages de l'applic »"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « On maintient la touche Commande droite sur Mac ou Contrôle d »"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le texte est tapé à l'emplacement du curseur »"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le nettoyage est activé par défaut : on peut se corriger en  »"}
+{"date":"2026-12-25T13:18:29.372Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Déploiement en cours, en bêta, sur les offres gratuite, Pro, »"}
+{"date":"2026-12-25T13:18:29.373Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:18:39.027Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/home-screen-widgets-from-claude"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « On peut demander à Claude dans une conversation de fabriquer »"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut par exemple demander un widget de suivi d'eau »"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un widget qui utilise une appli connectée attend que l'on au »"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Créer ou modifier un widget compte dans les limites d'utilis »"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les widgets sont en bêta sur iOS 26.4 et Android 12 ou plus  »"}
+{"date":"2026-12-25T13:18:39.316Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « La bêta est réservée aux offres Pro, Max et Ultra »"}
+{"date":"2026-12-25T13:18:39.317Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:18:39.956Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/claude-translates-face-to-face-conversations"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/19080023-use-live-translation"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude peut traduire à voix haute entre toi et quelqu'un qui »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Deux personnes partagent un seul téléphone »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « On demande à Claude de traduire puis on vérifie les deux lan »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « La conversation est enregistrée en texte dans tes discussion »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La bêta est sur les offres Pro, Max et Ultra, sur iPhone et  »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Claude peut se tromper en traduisant »"}
+{"date":"2026-12-25T13:18:40.198Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « À ne pas utiliser seul pour le médical, le juridique ou les  »"}
+{"date":"2026-12-25T13:18:40.199Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:20:07.842Z","niveau":"ok","etape":"validation","message":"2026-12-28-2-traduction-face-a-face-commerce valide (83 mots de narration)"}
+{"date":"2026-12-25T13:20:08.295Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/home-screen-widgets-from-claude"}
+{"date":"2026-12-25T13:20:08.563Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « On peut demander à Claude dans une conversation de fabriquer »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut par exemple demander un widget de suivi d'eau »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un widget qui utilise une appli connectée attend que l'on au »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Créer ou modifier un widget compte dans les limites d'utilis »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les widgets sont en bêta sur iOS 26.4 et Android 12 ou plus  »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « La bêta est réservée aux offres Pro, Max et Ultra »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « On peut ensuite ajouter le widget à son écran d'accueil »"}
+{"date":"2026-12-25T13:20:08.564Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:20:08.965Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/claude-translates-face-to-face-conversations"}
+{"date":"2026-12-25T13:20:09.187Z","niveau":"ok","etape":"verifier","message":"s2 200 https://support.claude.com/en/articles/19080023-use-live-translation"}
+{"date":"2026-12-25T13:20:09.187Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude peut traduire à voix haute entre toi et quelqu'un qui »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Deux personnes partagent un seul téléphone »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « On vérifie les deux langues »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « On demande à Claude de traduire »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « La conversation est enregistrée en texte dans tes discussion »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La bêta est sur les offres Pro, Max et Ultra, sur iPhone et  »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Claude peut se tromper en traduisant »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Ne pas s'y fier pour le médical, le juridique ou les urgence »"}
+{"date":"2026-12-25T13:20:09.188Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:20:09.789Z","niveau":"ok","etape":"verifier","message":"s1 200 https://claude.com/changelog/dictate-with-quick-write"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Avec Claude Desktop (macOS, Windows, Linux X11) on peut dict »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On active « Dictate anywhere » dans les réglages de l'applic »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « On maintient la touche Commande droite sur Mac ou Contrôle d »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le texte est tapé à l'emplacement du curseur »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le nettoyage est activé par défaut : on peut se corriger en  »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Déploiement en cours, en bêta, sur les offres gratuite, Pro, »"}
+{"date":"2026-12-25T13:20:09.790Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Sur un ordinateur géré par une politique Claude, un administ »"}
+{"date":"2026-12-25T13:20:09.791Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-25T13:20:51.007Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a1 -> ok"}
+{"date":"2026-12-25T13:20:51.312Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a2 -> ok"}
+{"date":"2026-12-25T13:20:51.606Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a3 -> ok"}
+{"date":"2026-12-25T13:20:51.910Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a4 -> ok"}
+{"date":"2026-12-25T13:20:52.213Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a5 -> ok"}
+{"date":"2026-12-25T13:20:52.511Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a6 -> ok"}
+{"date":"2026-12-25T13:20:52.805Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-1-widget-ecran-accueil-claude a7 -> ok"}
+{"date":"2026-12-25T13:20:53.247Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a1 -> ok"}
+{"date":"2026-12-25T13:20:53.547Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a2 -> ok"}
+{"date":"2026-12-25T13:20:53.847Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a3 -> ok"}
+{"date":"2026-12-25T13:20:54.147Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a4 -> ok"}
+{"date":"2026-12-25T13:20:54.447Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a5 -> ok"}
+{"date":"2026-12-25T13:20:54.745Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a6 -> ok"}
+{"date":"2026-12-25T13:20:55.045Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a7 -> ok"}
+{"date":"2026-12-25T13:20:55.349Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-2-traduction-face-a-face-commerce a8 -> ok"}
+{"date":"2026-12-25T13:20:55.682Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a1 -> ok"}
+{"date":"2026-12-25T13:20:55.979Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a2 -> ok"}
+{"date":"2026-12-25T13:20:56.275Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a3 -> ok"}
+{"date":"2026-12-25T13:20:56.577Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a4 -> ok"}
+{"date":"2026-12-25T13:20:56.877Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a5 -> ok"}
+{"date":"2026-12-25T13:20:57.177Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a6 -> ok"}
+{"date":"2026-12-25T13:20:57.476Z","niveau":"ok","etape":"verificateur","message":"2026-12-28-3-dictee-quick-write a7 -> ok"}
+{"date":"2026-12-25T13:20:59.240Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 173 caractères"}
+{"date":"2026-12-25T13:20:59.385Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 121008. You have 0 credits remaining, while 76 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"a3f902aa5900878922726246398b6703\"}}"}
+{"date":"2026-12-25T13:20:59.710Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 153 caractères"}
+{"date":"2026-12-25T13:20:59.836Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 121008. You have 0 credits remaining, while 67 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4ee2e26291996d10215ab4af79aebe21\"}}"}
+{"date":"2026-12-25T13:21:00.157Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 208 caractères"}
+{"date":"2026-12-25T13:21:00.294Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 121008. You have 0 credits remaining, while 92 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"06f73b745a7ce96cc8152a08321c04ed\"}}"}
+{"date":"2026-12-25T13:21:06.654Z","niveau":"ok","etape":"validation","message":"2026-12-28-1-widget-ecran-accueil-claude valide (85 mots de narration)"}
+{"date":"2026-12-25T13:21:06.958Z","niveau":"ok","etape":"validation","message":"2026-12-28-2-traduction-face-a-face-commerce valide (83 mots de narration)"}
+{"date":"2026-12-25T13:21:07.261Z","niveau":"ok","etape":"validation","message":"2026-12-28-3-dictee-quick-write valide (84 mots de narration)"}
