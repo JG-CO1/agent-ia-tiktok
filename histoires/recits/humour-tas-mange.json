@@ -14,7 +14,7 @@
   "publication": {
     "titre": "Dans ma ville, quand cette mamie te pose une question… tu t'envoles 👵🎈",
     "bio": [
-      "Dans ma ville, y'a une question qui te fait décoller. Réponds oui, réponds non, c'est pareil."
+      "Dans ma ville, y'a une question qui te fait décoller.", "Réponds oui, réponds non, c'est pareil."
     ],
     "question": "Et toi, ta mamie, elle te dit quoi à chaque fois ?",
     "rappel": "Abonne-toi, y'a de la place à table.",
@@ -47,7 +47,7 @@
   ],
   "twist": "La phrase que disent toutes les mamies est une arme : « T'as mangé ? ». Le facteur dit non, quatorze assiettes tombent du ciel, il gonfle et s'envole ; le boulanger dit oui, « T'as mangé… que ça ? », il s'envole aussi. Tout le quartier flotte. On se cache quand on entend ses chaussons. Hier soir elle est entrée chez Léo ; sous la table, son ventre le trahit. En s'envolant il voit la table d'en haut : deux assiettes, celle de la mamie est vide. « Et toi, mamie… t'as mangé ? » Personne ne lui avait jamais demandé. Le quartier redescend. Le dimanche, tout le monde mange chez elle ; mais elle a une nouvelle question : « Et les amours ? ». Gonfler est doux et drôle, comme un ballon : aucune moquerie sur le corps.",
   "cloture": "",
-  "queue": 2.6,
+  "queue": 2.5,
   "mots_jaunes": [
     "mangé",
     "envoles",
@@ -98,7 +98,7 @@
     }
   },
   "appel_abonne": false,
-  "acceleration": 1.0,
+  "acceleration": 1.06,
   "scenes": [
     {
       "titre": "La question",
@@ -134,7 +134,7 @@
         {
           "qui": "leo",
           "texte": "…tu t'envoles.",
-          "pause_avant": 1.55
+          "pause_avant": 1.5
         }
       ]
     },
@@ -166,7 +166,7 @@
         {
           "qui": "leo",
           "texte": "Tu vois le ciel ? C'est mon quartier.",
-          "pause_avant": 1.35
+          "pause_avant": 1.3
         }
       ]
     },
@@ -177,7 +177,7 @@
         {
           "qui": "leo",
           "texte": "Alors quand on entend ses chaussons, on se cache.",
-          "pause_avant": 1.6
+          "pause_avant": 1.3
         }
       ]
     },
@@ -188,7 +188,7 @@
         {
           "qui": "mamie",
           "texte": "T'as mangé ?",
-          "pause_avant": 7.4
+          "pause_avant": 6.75
         }
       ]
     },
@@ -199,12 +199,12 @@
         {
           "qui": "leo",
           "texte": "Hier soir, elle est entrée chez moi.",
-          "pause_avant": 1.9
+          "pause_avant": 1.75
         },
         {
           "qui": "leo",
           "texte": "Le frigo ? Elle l'ouvre toujours en premier.",
-          "pause_avant": 0.7
+          "pause_avant": 0.6
         },
         {
           "qui": "leo",
@@ -220,7 +220,7 @@
         {
           "qui": "leo",
           "texte": "Sauf que moi… j'avais pas mangé.",
-          "pause_avant": 1.5
+          "pause_avant": 1.4
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "qui": "mamie_bas",
           "texte": "T'as mangé ?",
-          "pause_avant": 7.0
+          "pause_avant": 6.5
         }
       ]
     },
@@ -242,12 +242,12 @@
         {
           "qui": "leo_doux",
           "texte": "Et là, j'ai vu la table. Y'avait deux assiettes.",
-          "pause_avant": 2.7
+          "pause_avant": 2.5
         },
         {
           "qui": "leo_doux",
           "texte": "La sienne était vide.",
-          "pause_avant": 0.7
+          "pause_avant": 0.6
         }
       ]
     },
@@ -269,7 +269,7 @@
         {
           "qui": "leo_doux",
           "texte": "Personne lui avait jamais demandé.",
-          "pause_avant": 2.5
+          "pause_avant": 2.3
         }
       ]
     },
@@ -280,7 +280,7 @@
         {
           "qui": "leo",
           "texte": "Depuis, le dimanche, on mange tous chez elle.",
-          "pause_avant": 2.3
+          "pause_avant": 2.1
         },
         {
           "qui": "leo",
