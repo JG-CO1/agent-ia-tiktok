@@ -34,6 +34,7 @@ export function eclair(d: Donnees, T: number): { n: number; Tj: number } {
 /** Phase jouée à l'instant T (déjà passé par `eclair`). */
 export function phase(d: Donnees, T: number): Phase {
   const p = passage(d, T); if (p === "ouverture") return T >= K(d).ouv.cZero ? "zero" : "ouv";
+  if (p === "quatre" && film(d) && T >= cut(d, 1, 362) - 1e-4) return "pleure"; // la coupe : il est déjà devant la table
   return (["poing", "doree", "pates", "manteau", "quatre", "pleure", "photo", "mere", "toi"] as string[]).includes(p) ? (p as Phase) : "pates";
 }
 /** Bouches : [scène, premier mot, dernier mot] de chaque réplique dite à l'image. */
