@@ -36,6 +36,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 25 | Lot 51 (règle n°36 « Laisse, je vais le faire », le marché où l'on vend ses défauts, grondé par le moi de demain) | textes, accroches et régie faits, trois décors en cours (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | 26 | Lot 52 (règle n°37 « marcher dans les pas d'un autre » et retour de la mer, la salle d'arcade qui se paie en souvenirs, le pouce qui démissionne) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
 | 27 | Lot 53 (règle n°38 « jeter une vieille clé », le parking où les voitures vendues refont leur dernier voyage, les expressions qui arrivent en vrai) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | **voix faites et transcrites le 25 décembre 2026** |
+| 28 | **Lot 54, scripts du chef du 26 décembre** (la maternité où chaque bébé naît avec une lumière, le cinéma où il est interdit de rire plus de 3 secondes ; pas de script B, le compteur ne bouge pas) | textes reçus, écrits en entier plus bas ; à fabriquer après les lots 51 à 53 et avant tout autre lot ; prévu pour le 11 janvier 2027 | voix à faire, crédits suffisants |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | **rendu** (24 décembre 2026), contrôles réels sans alerte grave | `output/test-reel/` ; à regarder par Gabriel, pas à publier |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
@@ -54,6 +55,40 @@ Script : `docs/NIVEAU-99-FILM.md` ; mise en scène : `docs/niveau99-regie.md`. P
 | 5 | Short n°4 (chapitre 4, sans la fin du film), 85 s | `output/video_S_niveau99_ep4` | **fini et contrôlé le 26 décembre 2026**, avec et sans musique ; attend l'accord de Gabriel, pas publié |
 
 Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au film et à ses Shorts).
+
+## Scripts du chef du 26 décembre 2026 (demandés par Gabriel) : lot 54
+
+**Place dans l'ordre** : après le film « Niveau 99 » et les lots 51 à 53, avant tout lot pas encore commencé. Prévu pour le 11 janvier 2027. **Aucun script B** : le compteur de règles ne bouge pas (il sera à 38 après le lot 53, la prochaine règle sera la n°39).
+
+**Voix** : pas encore faites. Solde lu le 26 décembre à 7 h 13 (UTC) : 17 736 crédits, pour environ 1 100 nécessaires aux deux voix : pas d'attente. Un seul passage chacune. Si le solde manquait au moment de les faire, les deux scripts attendraient la recharge, sans rien dépenser.
+
+**Textes gardés mot pour mot.** Les hashtags sont ceux du chef ; aucun élément de Roblox dans les images. À la livraison : deux versions sonores, musique coupée avant la chute, personnages entiers, comme pour tous les Shorts.
+
+### A — Dans cette maternité, chaque bébé naît avec une lumière… et la mienne ne s’est jamais éteinte
+
+- **Tendance d’origine** : https://www.tiktok.com/@cityofmoussa/video/7722112895709973793 (mécanisme « né avec une chose, la mienne est différente » ; ni le texte, ni la porte, ni le personnage ne sont repris).
+- **Accroches** : (1) « À la naissance, on reçoit une lumière dans la main… et la mienne ne s’est jamais éteinte. » (2) « Ici, ta lumière brille quand quelqu’un pense à toi… la mienne brille jour et nuit. » (3) « Toutes les lumières de la ville clignotent. La mienne, jamais. Cette nuit, j’ai compris pourquoi. »
+- **Voix (212 mots)** :
+
+> À la naissance, dans cette maternité, chaque bébé reçoit une petite lumière dans la main. Elle brille quand quelqu’un pense à lui. Et la mienne ne s’est jamais éteinte. À l’école, les autres regardent leur main. Leur lumière s’éteint pendant la récré, pendant les cours, dès que tout le monde est occupé. Alors ils me demandent : « T’es trop populaire, ou quoi ? » Moi, je rigole. Je n’ai aucune réponse. La nuit, c’est encore plus bizarre. À trois heures du matin, tout le quartier dort, toutes les lumières sont éteintes… sauf la mienne. Elle éclaire mon plafond, elle me réchauffe la paume, comme si quelqu’un me serrait la main très fort. Je me suis dit : il y a forcément quelqu’un qui pense à moi, là, maintenant. Mais qui ? Alors cette nuit, je l’ai suivie. Ma lumière tirait ma main, comme une laisse. Dans les rues vides, jusqu’à la maternité. Dans le couloir, une infirmière berçait un bébé qui pleurait. C’était ma mère. Elle travaille de nuit depuis ma naissance. Elle m’a vu, elle a souri, et elle m’a dit : « Je pense à toi à chaque bébé que je berce. À chaque minute. » Ma lumière a brillé si fort que tout le couloir est devenu doré. Dis-moi en commentaire : qui pense à toi, même quand tu dors ?
+
+- **Plans** : (1) maternité de nuit, infirmière en blocs qui tend un bébé : la lumière jaillit de sa main, caméra qui recule, larges plans ; (2) cour de récré : enfants en blocs qui fixent leur main, lumières qui s’éteignent une à une, la mienne reste allumée ; (3) couloir de l’école : les copains se moquent, mon bras levé éclaire leurs visages ; (4) chambre à 3 h : la ville dort par la fenêtre, ma lumière sur le plafond, ma main qui se referme ; (5) rues vides : ma main tirée en avant par la lumière, caméra qui suit de loin, personnage entier ; (6) couloir de la maternité : l’infirmière (ma mère) berce un bébé, elle se retourne et sourit ; (7) couloir tout doré, ma mère et moi face à face, la question s’écrit à l’écran ; (8) plan large de la ville vue d’en haut, toutes les lumières allumées.
+- **Son** : « son original - Moussa City » (TikTok, lien ci-dessus), son du créateur, type incertain, non écouté : on ne le reprend pas ; bruitage original à la place, un tintement de verre doux à 0:03 (la lumière s’allume) et à 1:08 (couloir doré). Jamais de battements de cœur.
+- **Bio** : Une lumière qui ne s’éteint jamais, ça veut dire quoi ? Dis-moi qui pense à toi 👇
+- **Hashtags** : #roblox #robloxfr #histoireroblox #inthistown #maman
+
+### C — Dans ce cinéma, il est interdit de rire plus de 3 secondes… et moi, je ris 10 secondes 😂
+
+- **Tendance d’origine** : https://www.instagram.com/reel/DhXrRaDhdvQ/ (mécanisme « règle chronométrée, sanction absurde, mais je suis né avec » ; ni le dragon, ni le style, ni le texte ne sont repris).
+- **Accroches** : (1) « Dans ce cinéma, rire plus de trois secondes est interdit : ton fauteuil te catapulte. » (2) « Moi, je suis né avec un rire de dix secondes… et ce soir, je vais voir une comédie. » (3) « Un monsieur a ri trois secondes et demie. Il a fini dans le pop-corn. »
+- **Voix (220 mots)** :
+
+> Dans ce cinéma, il est interdit de rire plus de trois secondes. C’est écrit sur la porte, en gros, avec un petit chronomètre. Trois secondes, pas une de plus. Après, ton fauteuil se plie en deux et te catapulte au plafond. Hier, un monsieur a ri trois secondes et demie : pouf, il a atterri dans le pop-corn. Et moi, je suis né avec un rire qui dure dix secondes. Dix ! Ma mère a gardé l’enregistrement de ma naissance : la sage-femme est sortie de la salle en pleurant de rire. Alors ce soir, je me prépare. Casque de vélo, genouillères, trois coussins, ceinture serrée. L’ouvreuse me regarde, elle sort son chronomètre. Le film commence. Une comédie. Évidemment. Première blague : je tiens. Deuxième blague : je me mords la main. Troisième blague : un pigeon tombe dans une soupe. Là, c’est fini. Un, deux, trois… mon fauteuil se plie en deux, et je décolle ! Mais mon rire est tellement fort que je traverse le plafond, je retombe sur l’écran et je reste collé dedans. Toute la salle se tait. Et sur l’écran géant, c’est moi qui continue à rire pendant dix secondes entières. Le directeur a mis mon fou rire dans la bande-annonce. Et toi, tu tiens combien de secondes avant de craquer ? Dis-le en commentaire.
+
+- **Plans** : (1) devant la porte du cinéma, l’affiche « Interdit de rire plus de 3 secondes » avec un chronomètre, la caméra recule vers l’entrée ; (2) salle pleine, un monsieur rit, le fauteuil se plie et l’envoie dans le pop-corn ; (3) moi bébé en blocs, la sage-femme qui sort en se tenant les côtes ; (4) moi qui m’équipe (casque, genouillères, coussins), l’ouvreuse avec son chronomètre ; (5) la salle, l’écran affiche la comédie, mes mains qui se mordent ; (6) le pigeon dans la soupe sur l’écran, mon rire qui démarre, le fauteuil se plie ; (7) je traverse le plafond et je reste collé à l’écran, salle muette en plan large ; (8) l’écran géant : moi en train de rire, le directeur colle l’image dans la bande-annonce.
+- **Son** : aucune voix de mème française vérifiée à ce jour (« Audio d’origine » de @koa.lala23 = son du créateur, non repris) ; la chute (plan 7) est dite par le personnage avec sa propre voix ; bruitages originaux : gong de chronomètre à 0:05, ressort du fauteuil à 0:50. Aucun téléchargement.
+- **Bio** : Rire plus de 3 secondes ? Interdit. Toi, tu tiens combien ? 😂
+- **Hashtags** : #roblox #robloxfr #humour #inthistown #histoireroblox
 
 ## Son : consignes permanentes de Gabriel (26 décembre 2026, 0 h 16 et 0 h 22)
 
