@@ -12,4 +12,6 @@ const L = [MAISON, BORNE, RUE, BAKO, ETAGES, SOMMET];
 export const LIEUX_IDS_NIVEAU99 = ["maison", "borne", "rue", "bako", "etages", "sommet"];
 export const PLANS_FILM = trier(...L.map((x) => x.FILM));
 export const PLANS_EP1 = trier(...L.map((x) => x.EP1));
-declarerPlans("film", PLANS_FILM); declarerPlans("ep1", PLANS_EP1); // les coupes, pour les raccords de `doux.ts`
+/** Version 2 (docs/NIVEAU-99-COMBATS.md) : les combats rouverts. */
+export const PLANS_V2 = trier(...L.map((x) => (x as { V2?: typeof x.FILM }).V2 ?? x.FILM));
+declarerPlans("v2", PLANS_V2); declarerPlans("film", PLANS_FILM); declarerPlans("ep1", PLANS_EP1); // les coupes, pour les raccords de `doux.ts`

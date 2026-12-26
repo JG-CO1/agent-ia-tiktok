@@ -103,10 +103,10 @@ export function anneau(L: ListeO, p: V3, n: V3, u: number, o: { r?: number; d?: 
 
 // ------------------------------------------------------------------ La matière
 /** Une étoile de fissures dans le plan (x, y) de `M` : noires, un trait de lumière au fond. `k` 0..1 = jusqu'où elle a couru. */
-export function etoile(L: ListeO, M: M4, r: number, k: number, g: number, o: { n?: number; e?: number; lum?: number } = {}): void {
+export function etoile(L: ListeO, M: M4, r: number, k: number, g: number, o: { n?: number; e?: number; lum?: number; /** là où il y a de la pierre (monde) : rien ne se fend dans le vide */ dans?: (p: V3) => boolean } = {}): void {
   if (k <= 0.01) return; const n = o.n ?? 9;
   for (let i = 0; i < n; i++) { let a = ((i + 0.6 * (alea(g + i * 3) - 0.5)) / n) * 2 * PI, x = 0, y = 0, s = 0; const R = r * (0.6 + 0.5 * alea(g + i * 7)), pas = R / 6;
-    for (let j = 0; j < 6; j++) { if (s / R > k) break; const b = a + 0.9 * (alea(g + i * 11 + j * 5) - 0.5), l = pas * (0.8 + 0.4 * alea(g + i + j * 9)), x1 = x + l * Math.cos(b), y1 = y + l * Math.sin(b), e = (o.e ?? 0.1) * (1 - 0.13 * j) * Math.min(1, (k - s / R) * 5 + 0.2), m: V3 = [(x + x1) / 2, (y + y1) / 2, 0.012];
+    for (let j = 0; j < 6; j++) { if (s / R > k) break; const b = a + 0.9 * (alea(g + i * 11 + j * 5) - 0.5), l = pas * (0.8 + 0.4 * alea(g + i + j * 9)), x1 = x + l * Math.cos(b), y1 = y + l * Math.sin(b), e = (o.e ?? 0.1) * (1 - 0.13 * j) * Math.min(1, (k - s / R) * 5 + 0.2), m: V3 = [(x + x1) / 2, (y + y1) / 2, 0.012]; if (o.dans && !(o.dans(pt(M, [x1, y1, 0])) && o.dans(pt(M, m)))) break;
       bx(L, m, [l * 1.08, e, 0.02], "#39445F", "sans", [0, 0, b], M, undefined, false); if (o.lum) bx(L, [m[0], m[1], 0.026], [l, e * 0.34, 0.012], "#DDEBFF", "lum", [0, 0, b], M, PALIER(o.lum), false);
       if (j > 1 && j % 2 === 0) { const f = b + (alea(g + i * 5 + j) > 0.5 ? 0.8 : -0.8), l2 = l * 0.9; bx(L, [x1 + (l2 / 2) * Math.cos(f), y1 + (l2 / 2) * Math.sin(f), 0.012], [l2, e * 0.6, 0.02], "#39445F", "sans", [0, 0, f], M, undefined, false); }
       x = x1; y = y1; s += l; a = b; } }

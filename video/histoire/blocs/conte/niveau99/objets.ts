@@ -86,13 +86,13 @@ export const chiffresDe = (L: object): ChiffreVu[] => RELEVE.get(L) ?? [];
  * Le niveau de quelqu'un : ivoire lumineux, halo bleu clair, au-dessus de la tête (ou à un point du monde), tourné vers la caméra ; il grandit un peu quand la caméra
  * est loin. `roule` = compteur ; `clignote` = instant où il meurt ; `k` 0..1 = présence ; `taille` = hauteur (u) ; `fixe` = ne grandit pas ; `dx`/`dy` = décalage (u).
  */
-export function chiffre(L: ListeO, a: ActeurM | V3, valeur: number, T: number, cam: Cam3, o: { clignote?: number; roule?: Roule | Roule[]; k?: number; taille?: number; dx?: number; dy?: number; fixe?: boolean; halo?: number; id?: string } = {}): V3 {
+export function chiffre(L: ListeO, a: ActeurM | V3, valeur: number, T: number, cam: Cam3, o: { clignote?: number; roule?: Roule | Roule[]; k?: number; taille?: number; dx?: number; dy?: number; fixe?: boolean; halo?: number; id?: string; /** penché (rad), pour un choc */ pen?: number } = {}): V3 {
   const A = Array.isArray(a) ? null : a, e = A?.ech ?? 1, b: V3 = A ? pt(A.sq.tete, [0, 0.4, 0]) : (a as V3), x = valeurA(T, valeur, o.roule), c = clignotement(T, o.clignote);
   let t = o.taille ?? 0.4 + 0.3 * e;
   const dist = Math.hypot(cam.pos[0] - b[0], cam.pos[1] - b[1], cam.pos[2] - b[2]); if (!o.fixe) t = borne(0.105 * dist * Math.tan((cam.fov * PI) / 360), t, 1.6 * t);
   const k = borne(o.k ?? 1) * c.vu, p: V3 = [b[0] + (o.dx ?? 0), b[1] + (A ? 0.9 * e + (REHAUSSE.get(A) ?? 0) : 0) + 0.56 * t + (o.dy ?? 0) + 0.035 * Math.sin(T * 1.5 + b[0]), b[2]];
   if (k < 0.02) return p;
-  const M = tr(null, p, versCam(p, cam.pos), t * (0.6 + 0.4 * k), "YXZ"), larg = nombre(L, M, x, c.lum * k);
+  const vc = versCam(p, cam.pos), M = tr(null, p, [vc[0], vc[1], o.pen ?? 0], t * (0.6 + 0.4 * k), "YXZ"), larg = nombre(L, M, x, c.lum * k);
   pq(L, [0, 0, -0.34], [larg + 1.7, 2.3], texLueur(BLEU), { M, additif: true, alpha: true, brut: Math.round(20 * (o.halo ?? 0.62) * c.lum * k) / 20 });
   (RELEVE.get(L) ?? RELEVE.set(L, []).get(L)!).push({ id: o.id ?? A?.id ?? "point", p, h: t * 1.12, l: (larg + 0.02) * t, valeur: Math.round(x) });
   return p;

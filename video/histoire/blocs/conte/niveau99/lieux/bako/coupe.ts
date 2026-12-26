@@ -2,7 +2,7 @@
  * Lieu « bako » : la table des plans du film et les instants des gestes. PUR. Tout passe par des REPÈRES nommés (`b…`, écrits par `scripts/serie/temps_niveau99.py`) : quand le Short n°2 aura
  * son récit, il suffira de leur donner leur place dans son texte, et les mêmes gestes se rejoueront. Seule la caméra change.
  */
-import { dit, f, horloge, ici, r, video, type Donnees, type Repere } from "../../temps";
+import { dit, f, horloge, ici, r, v2, video, type Donnees, type Repere } from "../../temps";
 
 /** [morceau, repère ou passage] : un morceau = un état du jeu (jeu.ts), et un plan du film. */
 export const COUPE = [
@@ -37,7 +37,7 @@ function instants(d: Donnees) {
     frere: m("bdansmatete"), entendu: m("bentendu"), regarde: m("bregarde"), perdu: m("bperdu"), finVoix: bout(d, "bperdu"),
     bosses: m("bbosses"), cogne: m("bcogne"), tout: m("btout"), fichait: m("bfichait"), compris: m("bcompris2"), donne: m("bdonne"), premiere: m("bpremiere"), chuteMot: m("bchute1"),
     tomber: m("btomber"), couru: m("bcouru"), bord: m("bbord"), fissure: m("bfissure2"), vasy: m("bvasy"), fort: m("bfort"), finFort: bout(d, "bfort"), /** Bako charge */ charge: m("btapeplus"),
-    tape: m("btape2"), ouvre: m("bouvert") - 0.24, yeux: m("byeux"), lachait: m("bjaivu"), comprenait: m("bcomprenait"), laisser: m("blaisser"), attrape: m("battrape"), main: m("bmain"),
+    /** version 2 : il retombe après « Il a tapé », dans le silence */ tape: m("btape2") + (v2(d) ? 0.7 : 0), ouvre: m("bouvert") - 0.24, yeux: m("byeux"), lachait: m("bjaivu"), comprenait: m("bcomprenait"), laisser: m("blaisser"), attrape: m("battrape"), main: m("bmain"),
     pourquoi: m("bpourquoi"), jsaispas: m("bjsaispas"), quelquun: m("bquelquun"), appris: m("bappris"), finAppris: bout(d, "bappris"),
     assis: m("bassis"), mains: m("bsesmains"), tremblent: m("btremblent"), peur: m("bpeur"), finPeur: bout(d, "bpeur"), tusais: m("btusais"), toi: m("btoi"), petit: m("bpetit"), finPetit: bout(d, "bpetit"),
     venger: m("bvenger"), qui: m("bqui"), frere2: m("bsonpetit"), fin: m("bfrere"), finFrere: bout(d, "bfrere"),

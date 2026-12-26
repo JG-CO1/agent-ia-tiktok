@@ -6,6 +6,7 @@ import { N, coup, m3, vue, type Donnees, type EtatA } from "../../commun";
 import { K, place, type Instants, type Seg } from "./coupe";
 import { jeu } from "./jeu";
 import { brume } from "./lieu";
+import { DUEL } from "./duel-plans";
 
 type C = { c: CtxGen; d: Donnees; T: number; p: number; /** p lissé */ q: number; k: Instants };
 const pl = (id: Seg, titre: string, f: (x: C) => EtatA, o: { nom?: string; ou?: [number, number] } = {}): PlanLong => {
@@ -53,3 +54,6 @@ export const FILM: PlanLong[] = [
   pl("PEU-7", "« Son petit frère » : deux silhouettes, la tour au-dessus", ({ p }) => { const u = 1 - (1 - p) ** 1.7; return vue(vise(m3([10, 1.2, 4], [45, 1, 20], u), m3([1.0, 2.1, -0.2], [-5, 17.5, -3], u ** 1.3), mel(42, 63, u), 0.5, 0.5), [1.4, 1.5, 0], { flou: 0 }); }),
 ];
 export const EP1: PlanLong[] = [];
+/** Version 2 : le combat rouvert (duel-plans.ts) remplace les coups dans le vent ; le reste du chapitre ne bouge pas. */
+const REFAITS = ["TOU-2", "TOU-3", "TOU-4", "COU-1", "COU-2", "COU-3", "COU-4", "COM-7", "CHU-1"].map((x) => `BK-${x}`);
+export const V2: PlanLong[] = [...FILM.filter((x) => !REFAITS.includes(x.id)), ...DUEL];

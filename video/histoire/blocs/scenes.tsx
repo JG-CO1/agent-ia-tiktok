@@ -470,6 +470,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   onyva: { ...ONYVA, sons: sonsOnyva, preparer: preparerAtelier },
   wifi: { ...WIFI, sons: sonsWifi, preparer: preparerAtelier },
   niveau99: { ...NIVEAU99, sons: sonsNiveau99, preparer: preparerNiveau99 },
+  niveau99v2: { ...NIVEAU99, sons: sonsNiveau99, preparer: preparerNiveau99 },
   avis: { ...AVIS, sons: sonsAvis, preparer: preparerAtelier },
   demain: { ...DEMAIN, sons: sonsDemain, preparer: preparerAtelier },
   armoire: { ...ARMOIRE, sons: sonsArmoire, preparer: preparerAtelier },

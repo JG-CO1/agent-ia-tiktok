@@ -3,7 +3,7 @@ import { poussiere } from "../../../atelier/decors";
 import { bx, cy, liste, sp, type ListeO } from "../../../atelier/dessin";
 import { personnage, type ActeurM } from "../../../atelier/persos";
 import { PI, alea, borne, k01, lisse, mel, tr, type M4, type V3 } from "../../../fleurs/poses";
-import { bille, eclat, lueur, onde, perso, F, type Cam3, type Donnees } from "../../commun";
+import { bille, eclat, lueur, onde, perso, F, v2, type Cam3, type Donnees } from "../../commun";
 import { K, deb } from "./coupe";
 import { ARCHE, CORNICHE, PIERRE, PILIER, SOMBRE, Z_MUR } from "./decor";
 import { LANTERNE, NINO0, TABOURET, jeu, lent } from "./jeu";
@@ -48,8 +48,8 @@ function souffle(L: ListeO, u: number, g: number, T: number, /** cailloux derri�
   for (let i = 0; i < 5; i++) bouffee(L, [-2.2 - i * 1.7, 0, -0.6 + 0.9 * Math.sin(i * 2)], u - 0.08 - 0.09 * i, { n: 9, r: 1.0, dir: [-1.6, 0.15, 0], duree: 1.35, g: g + i * 40, e: 0.42 });
 }
 /** Elio en souvenir : la même silhouette, faite de lumière bleue (cheveux plus sombres, visage lisible) ; elle se dessine des pieds à la tête (`k` 0..1). */
-function fantome(L: ListeO, a: ActeurM, T: number, k: number): void {
-  if (k < 0.03) return; const G = liste(); personnage(G, { ...a, plus: undefined, style: { ...a.style, peau: "#E2F3FF" } }, T); const haut = a.p[1] + 3.1 * k;
+export function fantome(L: ListeO, a: ActeurM, T: number, k: number, /** garde la tenue (version 2) */ garde = false): void {
+  if (k < 0.03) return; const G = liste(); personnage(G, { ...a, plus: a.id === "elio-souvenir" && garde ? a.plus : undefined, style: { ...a.style, peau: "#E2F3FF" } }, T); const haut = a.p[1] + 3.1 * k;
   const bleu = (c: string): string => { const n = parseInt(c.slice(1), 16), v = (0.3 * ((n >> 16) & 255) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255, m = (x: number, y: number) => Math.round(mel(x, y, borne((v - 0.08) * 1.35))).toString(16).padStart(2, "0"); return `#${m(38, 226)}${m(92, 243)}${m(190, 255)}`; };
   const pose = <X extends { m: M4; c: string }>(de: X[], vers: X[]): void => { for (const x of de) if (x.m.elements[13] <= haut) vers.push({ ...x, c: bleu(x.c), k: "lum", lum: 0.96, nom: false }); };
   pose(G.b, L.b); pose(G.c, L.c); pose(G.s, L.s); for (const q of G.p) if (q.m.elements[13] <= haut) L.p.push({ ...q, brut: 0.96 }); // le visage aussi est de lumière
@@ -59,12 +59,12 @@ function cailloux(L: ListeO, p: V3, T: number, t0: number, n: number, g: number)
 
 /** Tout ce qui bouge et qui compte pour la physique. */
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
-  const L = liste(); if (ou === "pied") return L; const D = dalles(d, T); L.b.push(...D.b); L.c.push(...D.c); linteau(L, d, T); lanterne(L, d, T); tabouret(L, d, T); return L;
+  const L = liste(); if (ou === "pied" || ou === "choc") return L; const D = dalles(d, T); L.b.push(...D.b); L.c.push(...D.c); linteau(L, d, T); lanterne(L, d, T); tabouret(L, d, T); return L;
 }
 /** Ce qui se voit sans peser : vent, poussière, souvenirs. */
 export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, poing: V3 | null): void {
   const k = K(d), a = deb(d, "COU-1"); poussiere(L, T, { c: [-2, 3.4, 0], s: [17, 6, 11] }, 70, "#F4F6FF", 0.95);
-  if (T > a - 0.5 && T < deb(d, "COM-1")) {
+  if (T > a - 0.5 && T < deb(d, "COM-1") && !v2(d)) {
     const u = lent(d, T), u1 = u - lent(d, k.coup1 + 0.04), u2 = u - lent(d, k.bouffee + 0.12), p: V3 = [-1.8, 3.0, 0.75]; souffle(L, u1, 3, T); souffle(L, u2, 500, T, true);
     onde(L, p, -PI / 2, u1, 0, { r: 2.7, duree: 0.6 }); onde(L, p, -PI / 2, u2, 0, { r: 2.7, duree: 0.6 });
     bouffee(L, [-9.6, 0, NINO0[2]], T - k.mur, { n: 20, r: 1.7, dir: [0.7, 0.1, 0], duree: 1.3, g: 700, e: 0.46 }); pierres(L, [-10.2, 1.6, NINO0[2]], T - k.mur, { n: 8, v: 1.6, dir: [1, 0, 0], e: 0.14, g: 60 });
@@ -80,13 +80,13 @@ export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, poing: V3 | nul
   const c4 = deb(d, "COM-4"); if (T > c4 && T < c4 + 4) cailloux(L, [-2.6, -0.1, 5.65], T, c4 + 0.45, 7, 30);
   const c6 = deb(d, "COM-6"); if (T > c6 && T < c6 + 3) cailloux(L, [5.6, -0.5, 0.2], T, c6 + 0.3, 6, 70);
   // le coup qui ouvre le sol
-  if (T > k.charge && T < k.tape) for (let i = 0; i < 5; i++) { const t0 = k.charge + 0.1 + i * 0.3; bouffee(L, [-2.2 + i * 1.05, 0, 0.3 * (i % 2 ? 1 : -1)], T - t0, { n: 7, r: 0.8, duree: 0.7, g: 800 + i * 9, e: 0.26, plat: true }); }
+  if (T > k.charge && T < k.tape && !v2(d)) for (let i = 0; i < 5; i++) { const t0 = k.charge + 0.1 + i * 0.3; bouffee(L, [-2.2 + i * 1.05, 0, 0.3 * (i % 2 ? 1 : -1)], T - t0, { n: 7, r: 0.8, duree: 0.7, g: 800 + i * 9, e: 0.26, plat: true }); }
   if (T > k.tape - 0.02 && T < k.fin) {
     const u = T - k.tape; onde(L, [ETOILE[0], 0.05, ETOILE[2]], 0, T, k.tape, { r: 6.4, duree: 0.7, sol: true }); eclat(L, [ETOILE[0], 0.2, 0], T, k.tape, { cam, force: 1.6, n: 14, duree: 0.6 }); bouffee(L, [ETOILE[0], 0, 0], u, { n: 30, r: 3.4, duree: 1.6, g: 1000, e: 0.52, plat: true }); pierres(L, [ETOILE[0], 0.1, 0], u, { n: 26, v: 5, dir: [0, 2.4, 0], e: 0.22, g: 400 });
     const o = T - k.ouvre; if (o > 0) for (let i = 0; i < 10; i++) { const a = i * 0.68, q = 1.2 + 3.4 * alea(i * 9); bouffee(L, [ETOILE[0] + q * Math.cos(a) * 0.7, -0.5, q * Math.sin(a)], o - 0.09 * i, { n: 8, r: 1.3, duree: 1.7, g: 1200 + i * 30, e: 0.5, dir: [0, -1.6, 0] }); }
     const lb = T - lache(d); if (lb > 0) bouffee(L, [2.2, -1.2, 0], lb, { n: 22, r: 1.8, duree: 1.5, g: 1700, e: 0.5, dir: [0, -1.5, 0] });
   }
-  if (T > k.tape && T < k.tape + 1.2) for (let i = 0; i < 6; i++) bouffee(L, [4.0 - 4.4 * lisse(i / 5), 0, 2.1 - 0.1 * i], T - k.tape + 0.2 - 0.12 * i, { n: 6, r: 0.6, duree: 0.7, g: 1900 + i * 8, e: 0.24, plat: true }); // la traînée de la glissade
+  if (T > k.tape && T < k.tape + 1.2 && !v2(d)) for (let i = 0; i < 6; i++) bouffee(L, [4.0 - 4.4 * lisse(i / 5), 0, 2.1 - 0.1 * i], T - k.tape + 0.2 - 0.12 * i, { n: 6, r: 0.6, duree: 0.7, g: 1900 + i * 8, e: 0.24, plat: true }); // la traînée de la glissade
   const a4 = deb(d, "CHU-4"), a7 = deb(d, "PEU-1"); if (T > a4 && T < a7) { cailloux(L, [1.7, -0.3, -0.5], T, a4 + 0.2, 5, 140); cailloux(L, [1.7, -0.2, -0.4], T, k.attrape - 0.3, 9, 180); for (let i = 0; i < 6; i++) bouffee(L, [0.9 - 0.05 * i, 0, -0.55 + 0.25 * (i % 2 ? 1 : -1)], T - k.attrape - 0.05 - 0.22 * i, { n: 5, r: 0.5, duree: 0.8, g: 2000 + i * 7, e: 0.17, plat: true, dir: [0.4, 0, 0] }); }
   // « quelqu'un m'a appris » : derrière Nino, le même geste, en grand et en bleu
   if (T > k.quelquun - 0.3 && T < a7) { const f = k01(T, k.quelquun - 0.2, k.quelquun + 0.35), n = jeu(d, T).nino, E = perso("elio", [n.p[0] - 1.25, 0.01, n.p[2] - 0.15], n.ry, { ...n.pose, tete: [0.25, 0.15, 0], y: (n.pose.y ?? 0) * 0.9 }, F("joie", "doux", "doux"), { id: "elio-souvenir" }); fantome(L, E, T, f); lueur(L, [n.p[0] - 1.2, 1.5, n.p[2] - 0.4], cam.pos, 2.4, 0.5 * f); }

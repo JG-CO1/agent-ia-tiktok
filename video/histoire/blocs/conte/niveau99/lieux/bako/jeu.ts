@@ -6,11 +6,12 @@ import type { ActeurM } from "../../../atelier/persos";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixP, pt, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { flechit, mainDe, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
 import { corpsDe, semelle } from "../../../physique/corps";
-import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
+import { ECH, F, FACE, perso, v2, type Donnees, type Face } from "../../commun";
 import { doux } from "../../doux";
 import { H, K, deb, fin, parle, type Seg } from "./coupe";
 import { ARCHE, BORD, MARCHES, PILIER, R_PIL, X_MUR, Z_MUR, yMarche } from "./decor";
 import { RADEAU, haut, lache } from "./sol";
+import { duel } from "./duel";
 
 export const EB = ECH.bako, EN = ECH.nino;
 const EST = PI / 2, OUEST = -PI / 2;
@@ -33,7 +34,7 @@ export const TABOURET: V3 = [-4.7, 0, -3.5];
 const PB = [[ARCHE.x, -10.4], [ARCHE.x, -4.4], [0.3, -0.4]] as P2[];
 /** Ses traversées : entrée ; les trois bosses ; vers le bord ; la charge. */
 const jEntree = (d: Donnees) => { const k = K(d); return trajet(PB, k.linteau - 2.35 / 3 - 0.16, 3, { ry0: 0, ryFin: -1.35 }); };
-const jLanterne = (d: Donnees) => trajet([[5.0, -3.9], [2.2, -2.3], [0.7, 0.4]], K(d).bosses - 1.36, 2.4, { ryFin: -0.3 });
+const jLanterne = (d: Donnees) => trajet([v2(d) ? [-0.8, -1.2] : [5.0, -3.9], [2.2, -2.3], [0.7, 0.4]], K(d).bosses - 1.36, 2.4, { ryFin: -0.3 });
 const CHARGE0: P2 = [-2.8, -0.6];
 const jCharge = (d: Donnees) => trajet([CHARGE0, [0.2, -0.1], [RADEAU[0], RADEAU[2]]], K(d).charge - 0.1, 3, { arrivee: K(d).tape - 0.16, ry0: EST, ryFin: EST });
 
@@ -134,7 +135,7 @@ function corpsBako(d: Donnees, T: number, s: Seg): Corps | null {
   return { p, ry: ry0, pose, face, ouv: parle(d, T, "btusais", "bfinvenger") || parle(d, T, "bsonpetit", "bfrere"), posture: "assis", etat: { saisit: ["sol"], enLair: tombe > 0.02 } };
 }
 const mb = (a: Mb, b: Mb, k: number): Mb => [mel(a[0], b[0], borne(k)), mel(a[1] ?? 0, b[1] ?? 0, borne(k)), mel(a[2] ?? 0, b[2] ?? 0, borne(k))];
-const jBosses = (d: Donnees) => { const k = K(d); return trajet([[-3.0, -5.0], [-4.1, -3.4], [-5.55, -1.2], [-4.6, 2.2]], k.cogne - 0.9, 2.1, { ryFin: 0.35 }); };
+const jBosses = (d: Donnees) => { const k = K(d); return trajet([[-3.0, -5.0], [-4.1, -3.4], [-5.55, -1.2], v2(d) ? [-5.9, 2.4] : [-4.6, 2.2]], k.cogne - 0.9, 2.1, { ryFin: 0.35 }); };
 /** Chute de Bako après que le radeau a lâché. */
 function yChute(d: Donnees, T: number): number { const l = lache(d), u = T - l; return haut(RADEAU[0], RADEAU[2], d, l - 1 / 60) - 0.7 * u - 4.4 * u * u; }
 
@@ -219,6 +220,7 @@ export type Joueurs = { nino: ActeurM; bako: ActeurM | null };
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
 export function jeu(d: Donnees, T: number): Joueurs {
   const c = CACHE.get(d); if (c && c.T === T) return c.j;
+  const q = v2(d) ? duel(d, T) : null; if (q) { CACHE.set(d, { T, j: q }); return q; } // version 2 : les coups (duel.ts)
   const s = H.seg(d, T) as Seg, a = doux(d, T, "bako-nino", (t) => corpsNino(d, t, H.seg(d, t) as Seg), ECH.nino)!, b = doux(d, T, "bako-bako", (t) => corpsBako(d, t, H.seg(d, t) as Seg), ECH.bako), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture });
   const j: Joueurs = { nino: perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: 9 }), bako: b && perso("bako", b.p, b.ry, b.pose, b.face, { ...f(b), n: 20 }) };
   CACHE.set(d, { T, j }); return j;
