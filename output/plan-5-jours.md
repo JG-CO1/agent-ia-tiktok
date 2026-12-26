@@ -47,9 +47,9 @@ Script : `docs/NIVEAU-99-FILM.md` ; mise en scène : `docs/niveau99-regie.md`. P
 
 | Ordre | Quoi | Dossier | Statut |
 |---|---|---|---|
-| 1 | Le film complet, 16:9, 9 min 29, 4 chapitres (et 4 parties coupées) | `output/video_LONGUE_niveau99` | voix faite et transcrite ; socle prêt, les six décors en construction en même temps depuis le 26 décembre, 0 h 27 ; rendu ensuite, chapitre par chapitre |
-| 2 | Short n°1 (épisode 1), 88 s | `output/video_S_niveau99_ep1` | voix faite et transcrite ; mêmes décors ; après le film |
-| 3 | Shorts n°2, 3 et 4, tirés du film | `output/video_S_niveau99_ep2` à `ep4` | après le film, mêmes décors, mêmes voix |
+| 1 | Le film complet, 16:9, 9 min 29, 4 chapitres (et 4 parties coupées) | `output/video_LONGUE_niveau99` | **fini et contrôlé le 26 décembre 2026** (`controles.md`) ; attend l'accord de Gabriel, pas publié |
+| 2 | Short n°1 (épisode 1), 88 s | `output/video_S_niveau99_ep1` | voix, décors et cadrages prêts ; rendu juste après le film |
+| 3 | Shorts n°2, 3 et 4, tirés du film (83, 87 et 85 s) | `output/video_S_niveau99_ep2` à `ep4` | coupés dans la voix et les scènes du film, cadrages verticaux refaits ; rendus après le n°1 |
 
 Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au film et à ses Shorts).
 

@@ -31,10 +31,10 @@ Mesures faites sur les fichiers livrés, puis relecture à l'œil. **Rien n'est 
 ## Les 4 parties (16:9)
 | Fichier | Durée | Images | Niveau | Crête |
 |---|---|---|---|---|
-| `partie_1.mp4` | 3 min 48 | 6 862 | −15,9 LUFS | −4,6 dBFS |
-| `partie_2.mp4` | 1 min 28 | 2 634 | −16,0 LUFS | −4,8 dBFS |
-| `partie_3.mp4` | 1 min 33 | 2 788 | −15,9 LUFS | −4,8 dBFS |
-| `partie_4.mp4` | 2 min 39 | 4 775 | −16,3 LUFS | −4,4 dBFS |
+| `partie_1.mp4` | 3 min 48 | 6 861 | −15,9 LUFS | −4,6 dBFS |
+| `partie_2.mp4` | 1 min 28 | 2 635 | −16,0 LUFS | −4,8 dBFS |
+| `partie_3.mp4` | 1 min 33 | 2 787 | −15,9 LUFS | −4,8 dBFS |
+| `partie_4.mp4` | 2 min 39 | 4 776 | −16,3 LUFS | −4,4 dBFS |
 
 Chaque partie commence et finit sur son plan : première et dernière image regardées.
 

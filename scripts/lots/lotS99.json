@@ -135,5 +135,18 @@
     "pourquoi": "l'action est déjà partie à la première image, le compte à rebours donne une raison de rester"
    }
   }
+ },
+ "remarques": {
+  "niveau99-ep1": {
+   "corrections": [
+    "La musique revenait trop tard : 30 secondes sans musique. Elle revient maintenant quand le 99 se baisse et pleure. Seul le son a été refait, l'image est la même.",
+    "Miniature b : texte raccourci en « IL A SONNÉ », cadrage recentré sur la porte."
+   ],
+   "limites": [
+    "Le 99 est immense et le cadre est vertical : il déborde un peu à droite pendant 0,6 s (3,4 s) et 1,4 s (45,5 s). C'est voulu, on doit sentir qu'il ne rentre pas dans la pièce.",
+    "Au plan de 54,3 s, Nino est coupé sur le bord gauche pendant 1,5 s : la caméra est dans son dos, face au 99.",
+    "Trois à-coups d'image à 5,5, 6,0 et 6,5 s : ce sont les coups d'Elio, voulus."
+   ]
+  }
  }
 }

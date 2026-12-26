@@ -1,5 +1,5 @@
 /**
- * Bande son des SHORTS de « Niveau 99 » : les bruitages de chaque lieu + la musique de marque (« melancolique », 0,40), coupée NET au premier « Toc », de retour au passage `premier`,
+ * Bande son des SHORTS de « Niveau 99 » : les bruitages de chaque lieu + la musique de marque (« melancolique », 0,40), coupée NET au premier « Toc », de retour quand le 99 se baisse et pleure (21 s de silence, pas plus),
  * puis coupée 0,8 s juste avant la chute (`CHUTE`) ; un épisode sans chute nommée prend sa dernière phrase (règle du studio, ../marque.ts).
  * Les Shorts 2 à 4 (extraits.ts) reprennent les bruitages du film aux mêmes images, morceau par morceau ; une musique continue par-dessus, coupée juste avant la réplique qui frappe.
  * (Le film, lui, prend les bruitages lieu par lieu avec `scripts/longue/sons.ts` ; sa musique est posée au mixage.)
@@ -46,9 +46,9 @@ function sonsExtrait(m: Minutage, d: Donnees): Son[] {
 }
 export function sonsNiveau99(rec: RecitBlocs, m: Minutage, plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
   if (extrait(data as Donnees)) return sonsExtrait(m, data as Donnees);
-  const d = data as Donnees, c = chef(m, d), fin = d.fin, toc = r(d, "toc1"), retour = bornes(d, "premier")[0], base = courbeMarque(fin);
+  const d = data as Donnees, c = chef(m, d), fin = d.fin, toc = r(d, "toc1"), retour = tempsMot(rec, m, 8, 0) /* « Et là, il m'a vu » */, base = courbeMarque(fin);
   musiqueMarque(c, "melancolique", (x) => {
-    if (x >= toc - 0.03 && x < retour) return 0; // silence net pendant les quatre secondes et les larmes
+    if (x >= toc - 0.03 && x < retour) return 0; // silence net du premier « Toc » à la fin des quatre secondes ; la musique revient quand le 99 se baisse
     return (x < 1.2 ? Math.max(0.55, base(x)) : base(x)) * (x >= retour ? Math.min(1, (x - retour) / 1.6) : 1);
   }, { duck: 0.5, chute: CHUTE[video(d)]?.(d) });
   return valides([...c.sons, ...Object.entries(LIEUX).flatMap(([l, f]) => { const ici = plans.filter((p) => (p.def as PlanLong).lieu === l); return ici.length ? f(rec, m, ici, data) : []; })]); // un lieu absent de cet épisode ne sonne pas
