@@ -3,7 +3,7 @@
 # usage : scripts/longue/retoucher.sh <id> <liste d'images> <dossier de travail>   (4 calculs à la fois ; RENDER_PARALLELE ; SANS_COLLER=1 : ne pas recoller)
 set -euo pipefail; cd "$(dirname "$0")/../.."; R=$PWD ID=$1 L=$2 D=$3 P=${RENDER_PARALLELE:-4}; mkdir -p "$D/im"
 renice -n -8 -p $$ > /dev/null 2>&1 || true; bash scripts/priorite-rendu.sh $$ &
-exec 9>/tmp/rendu.lock; flock 9; bash scripts/figer-code.sh "$D/code"; export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
+exec 9>"${RENDER_VERROU:-/tmp/rendu.lock}"; flock 9; bash scripts/figer-code.sh "$D/code"; export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 python3 - "$L" "$D" "$P" <<'PY'
 import sys
 L=sorted(int(x) for x in open(sys.argv[1]) if x.strip()); R=[]

@@ -9,6 +9,7 @@ import { P_LEVE, coupA } from "../ponton/jeu";
 import { foule, fouleLoin } from "../promenade/jeu";
 import { cornet } from "../promenade/objets";
 import { P_HAUT, cles, pers, qui } from "../rochers/jeu";
+import { avecBarbe, barbeBlanche } from "../../barbe";
 import { M_ASSISE, Y_AS } from "../rochers/decor";
 import { H, K, deb, fin, type Seg } from "./coupe";
 import { CH, PO, VER, yVersant } from "./decor";
@@ -113,13 +114,6 @@ function regardeVille(d: Donnees, T: number, s: Seg): ActeurM {
 
 // ------------------------------------------------------------------ L'homme à la lampe
 const SOLC = CABANE[1] + 0.08;
-/** « La barbe toute blanche » : le visage peint n'a qu'une ombre ; la barbe est posée dessus, en laine, la bouche libre. `k` 0..1 : elle pousse. */
-export function barbeBlanche(L: ListeO, tete: M4, k = 1, c = "#F6F3EC"): void {
-  if (k < 0.34) return; const B = (p: V3, s: V3) => bx(L, p, s, c, "laine", undefined, tete, undefined, false), h = mel(0.08, 0.27, k);
-  B([0, 0.075 - h / 2, 0.3], [0.84, h, 0.34]); B([0, 0.06 - h, 0.34], [0.5 * k, 0.12, 0.24]); // le menton, et la pointe
-  for (const s of [-1, 1]) { B([s * 0.355, 0.17 * k, 0.4], [0.13, 0.34 * k, 0.09]); B([s * 0.43, 0.2 * k, 0.2], [0.07, 0.42 * k, 0.42]); if (k > 0.6) B([s * 0.115, 0.248, 0.43], [0.2, 0.055, 0.07]); }
-}
-const avecBarbe = (A: ActeurM[]): ActeurM[] => A.map((a) => (a.id === "pere7" ? { ...a, plus: (L, sq, t) => { a.plus?.(L, sq, t); barbeBlanche(L, (sq as Sq).tete); } } : a));
 /** À la fenêtre, la lampe pend devant ses doigts, du côté de celui qui regarde. */
 export const DECALE = (s: Seg): V3 => (s === "HAU-1" ? [0.24, 0.0, 0.02] : s === "FEN-1" ? [-0.08, 0.02, -0.2] : s === "HOM-1" ? [-0.06, 0.04, -0.42] : s === "LAM-1" ? [0.16, 0.06, -0.3] : NUL);
 /** Papa, assis derrière la fenêtre. `x` : le long du mur. */

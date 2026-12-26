@@ -3,6 +3,7 @@ import { bx, cy, tube, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type M4, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, jambeVers, mixP, plante, regarde, respire, saisir, squelette, suit, trajet } from "../../../physique/mouvement";
 import { CREME, ECH, F, FACE, FACE_MER, ROUGE_ECHARPE, Y_PROM, echarpeCou, echarpePliee, echarpeTenue, habitant, lampePoche, lampeTempete, ou as corps, paume, perso, sol, tasse3, troisCoups, ySable, type ActeurM, type Face, type Nom, type Passant, type Style } from "../../commun";
+import { avecBarbe } from "../../barbe";
 import { bavarde, dit, type Donnees } from "../../temps";
 import { H, K, deb, type Seg } from "./coupe";
 import { ENTREE, G_BONNET, G_DOS, G_SOIR, M_ASSISE, M_DEBOUT, PANIER, PLACE_ELLE, PLACE_LUI, Y_AS, solRocher } from "./decor";
@@ -338,5 +339,5 @@ function calcule(d: Donnees, T: number, s: Seg): ActeurM[] {
   }
 }
 let dernier: { d: Donnees; T: number; A: ActeurM[] } | null = null;
-export function jeu(d: Donnees, T: number): ActeurM[] { if (dernier && dernier.d === d && dernier.T === T) return dernier.A; const A = calcule(d, T, H.seg(d, T) as Seg); dernier = { d, T, A }; return A; }
+export function jeu(d: Donnees, T: number): ActeurM[] { if (dernier && dernier.d === d && dernier.T === T) return dernier.A; const A = avecBarbe(calcule(d, T, H.seg(d, T) as Seg)); dernier = { d, T, A }; return A; }
 void FACE;
