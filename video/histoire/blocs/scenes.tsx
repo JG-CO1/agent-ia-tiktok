@@ -334,6 +334,7 @@ import { sonsSoustitres } from "./conte/soustitres/sons";
 import { MARCHE } from "./conte/marche/Decor";
 import { sonsMarche } from "./conte/marche/sons";
 import { PASSER } from "./conte/passer/Decor";
+import { sonsPasser } from "./conte/passer/sons";
 import { FLOUE } from "./conte/floue/Decor";
 import { sonsFloue } from "./conte/floue/sons";
 import { CAVA } from "./conte/cava/Decor";
@@ -495,6 +496,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   hoquet: { ...HOQUET, sons: sonsHoquet, preparer: preparerAtelier },
   soustitres: { ...SOUSTITRES, sons: sonsSoustitres, preparer: preparerAtelier },
   marche: { ...MARCHE, sons: sonsMarche, preparer: preparerAtelier },
+  passer: { ...PASSER, sons: sonsPasser, preparer: preparerAtelier },
   floue: { ...FLOUE, sons: sonsFloue, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
