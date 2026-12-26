@@ -48,6 +48,18 @@ export function lireReponseEL(status: number, texte: string): ReponseEL {
   return { status, texte, permission: status === 401 ? permissionManquante(texte) : null, refus: panne ? null : cleRefusee(status, texte), panne };
 }
 
+/** Une journée de 3 vidéos lit environ 1 500 caractères (mesuré du 14 au 28/12/2026 : 1 386 à 1 556). */
+const CREDITS_MIN = 1600;
+
+/** Ligne « Offre » : en erreur si le quota de voix ne couvre pas une journée (exportée pour les tests). */
+export function ligneOffre(j: { tier?: string; character_count?: number; character_limit?: number }): LigneAcces {
+  const usage = `« ${j.tier ?? "?"} », ${j.character_count ?? "?"} / ${j.character_limit ?? "?"} crédits utilisés ce mois`;
+  if (j.character_count == null || j.character_limit == null) return { service: "Offre", etat: "ok", detail: usage };
+  const reste = Math.max(0, j.character_limit - j.character_count);
+  if (reste >= CREDITS_MIN) return { service: "Offre", etat: "ok", detail: usage };
+  return { service: "Offre", etat: "erreur", detail: `quota de voix insuffisant : ${reste} crédit(s) restant(s), il en faut environ ${CREDITS_MIN} par journée (${usage})` };
+}
+
 /**
  * Contrôle ElevenLabs. Seuls la clé, la permission de synthèse et la voix choisie sont indispensables. Une panne
  * passagère d'ElevenLabs (constaté le 18/11/2026 : liste des voix en 502, compte et abonnement sans réponse alors que
@@ -96,8 +108,7 @@ async function elevenlabs(): Promise<LigneAcces[]> {
       : { service: "Permissions", etat: "ok", detail: `${facultatives.length ? `utiles présentes ; facultatives absentes : ${facultatives.join(", ")}` : "toutes présentes"}${nonVerifiable}` },
   );
   if (abonnement.status === 200) {
-    const j = JSON.parse(abonnement.texte) as { tier?: string; character_count?: number; character_limit?: number };
-    lignes.push({ service: "Offre", etat: "ok", detail: `« ${j.tier ?? "?"} », ${j.character_count ?? "?"} / ${j.character_limit ?? "?"} crédits utilisés ce mois` });
+    lignes.push(ligneOffre(JSON.parse(abonnement.texte)));
   } else if (abonnement.panne) {
     lignes.push({ service: "Offre", etat: "ok", detail: `non lisible pour l'instant (${abonnement.panne})` });
   }

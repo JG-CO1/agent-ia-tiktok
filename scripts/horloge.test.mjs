@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { actionRevue, dateAProduire, heuresDesCreneaux, instant, jourEtHeure, passages, planRelais, plusJours, revueAFaire } from "./horloge.mjs";
+import { actionRevue, dateAProduire, heuresDesCreneaux, instant, journeeATerminer, jourEtHeure, passages, planRelais, plusJours, revueAFaire } from "./horloge.mjs";
 
 const tz = "Europe/Paris";
 const config = {
@@ -205,4 +205,27 @@ test("revue : la commande n'écrit rien quand la journée ne demande rien, et re
   } finally {
     rmSync(racine, { recursive: true, force: true });
   }
+});
+
+// ───────────────────────────── Journée à terminer ─────────────────────────────
+
+test("à terminer : épisodes écrits mais aucune vidéo prête (quota de voix vide), même si le bilan existe", () => {
+  // constaté le 25/12/2026 : ElevenLabs à 0 crédit, bilan écrit, les passages suivants s'arrêtaient sans rien reprendre
+  const racine = depotTemporaire({
+    "2026-12-28-1-a": { statut: "redige" },
+    "2026-12-28-2-b": { statut: "verifie" },
+    "2026-12-28-3-c": { statut: "voix" },
+  });
+  mkdirSync(join(racine, "data/plans"), { recursive: true });
+  writeFileSync(join(racine, "data/plans/2026-12-28-bilan.md"), "bilan");
+  assert.equal(journeeATerminer("2026-12-28", racine), true);
+});
+
+test("à terminer : non dès qu'une vidéo est prête, si tout est rejeté, ou si la journée est vide", () => {
+  const racine = depotTemporaire({
+    "2026-12-29-1-a": { statut: "qc_ok" }, // mieux vaut 2 vidéos parfaites que 3 moyennes : le choix de l'agent tient
+    "2026-12-29-2-b": { statut: "rendu" },
+    "2026-12-30-1-a": { statut: "rejete" },
+  });
+  for (const d of ["2026-12-29", "2026-12-30", "2026-12-31"]) assert.equal(journeeATerminer(d, racine), false, d);
 });

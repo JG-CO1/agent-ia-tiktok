@@ -79,7 +79,9 @@ jobs:
               qc_ok|en_revue|approuve|programme|publie) ok=$((ok + 1)) ;;
             esac
           done
-          if [ "$ok" -ge 3 ] || [ -f "data/plans/${DATE_PROD}-bilan.md" ]; then
+          # Bilan écrit mais aucune vidéo prête (ex. quota de voix vide le 25/12/2026) : la journée est reprise.
+          reprendre=$(node scripts/horloge.mjs a-terminer "$DATE_PROD")
+          if [ "$ok" -ge 3 ] || { [ -f "data/plans/${DATE_PROD}-bilan.md" ] && [ "$reprendre" != "oui" ]; }; then
             echo "fait=oui" >> "$GITHUB_OUTPUT"
             # Vidéos prêtes mais jamais envoyées en revue (ex. envoi YouTube en échec) ou, en mode autonome, envoyées
             # mais restées « en_revue » (approbation automatique en échec, ex. erreur 503 de YouTube le 7/12/2026) :
@@ -107,13 +109,17 @@ jobs:
           {
             echo "### La voix ElevenLabs n'est pas prête : la production n'a pas été lancée"
             echo ""
-            grep -E "ElevenLabs|Permissions|Voix" acces.txt | sed -E 's/│/|/g; s/^[^|]*\|[^|]*\|/|/' || true
+            grep -E "ElevenLabs|Permissions|Offre|Voix" acces.txt | sed -E 's/│/|/g; s/^[^|]*\|[^|]*\|/|/' || true
             echo ""
             if grep -q "API key ID used as API key" acces.txt; then
               echo "**Cause :** le secret \`ELEVENLABS_API_KEY\` contient l'**identifiant** de la clé, pas la clé."
               echo "**À faire :** ElevenLabs → *Developers → API Keys → Create key* ; dans la fenêtre qui s'ouvre, bouton **Copier**"
               echo "(la valeur commence par \`sk_\` et n'est montrée qu'une fois). Puis GitHub → *Settings → Secrets and variables"
               echo "→ Actions* → \`ELEVENLABS_API_KEY\` → *Update secret* → coller → relancer la production."
+            elif grep -q "quota de voix insuffisant" acces.txt; then
+              echo "**Cause :** le quota ElevenLabs est vide ou presque : aucune voix possible, l'agent n'a pas été lancé."
+              echo "**À faire (propriétaire) :** recharger des crédits sur ElevenLabs, ou attendre le renouvellement. La production"
+              echo "reprend ensuite toute seule au passage suivant."
             elif grep -q "injoignable" acces.txt; then
               echo "**Cause :** ElevenLabs ne répond pas (panne de leur côté, après 3 essais). Les déclenchements de rattrapage"
               echo "(18 h 40, 2 h 10) réessaieront ; sinon relancer la *Production quotidienne* à la main un peu plus tard."

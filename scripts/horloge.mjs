@@ -9,6 +9,8 @@
  *   node scripts/horloge.mjs revue AAAA-MM-JJ
  *       -> une ligne « action identifiant » par vidéo de cette journée à envoyer en revue (`envoyer`) ou, en mode
  *          autonome, restée en revue après une approbation automatique en échec (`approuver`).
+ *   node scripts/horloge.mjs a-terminer AAAA-MM-JJ
+ *       -> « oui » si la journée est commencée mais sans aucune vidéo prête (à reprendre malgré son bilan), sinon « non ».
  *
  * Pour les tests, la variable MAINTENANT (date ISO) remplace l'heure réelle.
  */
@@ -76,6 +78,24 @@ export function journeeVide(date, racine = ".") {
   if (existsSync(`${racine}/data/plans/${date}-bilan.md`)) return false;
   if (!existsSync(`${racine}/episodes`)) return true;
   return !readdirSync(`${racine}/episodes`).some((d) => d.startsWith(`${date}-`) && existsSync(`${racine}/episodes/${d}/episode.json`));
+}
+
+/** Épisode commencé mais pas fini / prêt ou plus loin (mêmes statuts que « Vérifier la production » du workflow). */
+const PAS_FINI = ["brouillon", "redige", "verifie", "voix", "rendu"];
+const PRET = ["qc_ok", "en_revue", "approuve", "programme", "publie"];
+
+/**
+ * Journée commencée dont AUCUNE vidéo n'est prête : à reprendre, même si un bilan existe. Dès qu'une vidéo est prête,
+ * le choix de l'agent tient (mieux vaut 2 vidéos parfaites que 3 moyennes).
+ * Constaté le 25/12/2026 : quota ElevenLabs vide, 3 épisodes écrits et un bilan ; les passages suivants s'arrêtaient
+ * aussitôt, la journée n'aurait jamais été finie une fois le quota rechargé (même cause que la journée perdue du 17/12).
+ */
+export function journeeATerminer(date, racine = ".") {
+  if (!existsSync(`${racine}/episodes`)) return false;
+  const statuts = readdirSync(`${racine}/episodes`)
+    .filter((d) => d.startsWith(`${date}-`))
+    .map((d) => lireJson(`${racine}/episodes/${d}/episode.json`)?.statut);
+  return statuts.some((s) => PAS_FINI.includes(s)) && !statuts.some((s) => PRET.includes(s));
 }
 
 // ───────────────────────────── Envoi en revue (Production) ─────────────────────────────
@@ -180,7 +200,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [commande, argument] = process.argv.slice(2);
   if (commande === "date-production") {
     console.log(
-      dateAProduire({ maintenant, fuseau: config.fuseau ?? "Europe/Paris", avance: config.avance_production_jours ?? 1, estVide: (d) => journeeVide(d) }),
+      dateAProduire({ maintenant, fuseau: config.fuseau ?? "Europe/Paris", avance: config.avance_production_jours ?? 1, estVide: (d) => journeeVide(d) || journeeATerminer(d) }),
     );
   } else if (commande === "relais") {
     const dernier = argument ? new Date(argument).getTime() : NaN;
@@ -191,10 +211,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`publier=${oui(plan.publier)}`);
     console.log(`produire=${oui(plan.produire)}`);
     console.log(`prochain=${plan.prochain}`);
+  } else if (commande === "a-terminer" && /^\d{4}-\d{2}-\d{2}$/.test(argument ?? "")) {
+    console.log(journeeATerminer(argument) ? "oui" : "non");
   } else if (commande === "revue" && /^\d{4}-\d{2}-\d{2}$/.test(argument ?? "")) {
     for (const { id, action } of revueAFaire(argument, config.publication?.mode)) console.log(`${action} ${id}`);
   } else {
-    console.error("Usage : node scripts/horloge.mjs date-production | relais [date ISO du dernier passage] | revue AAAA-MM-JJ");
+    console.error("Usage : node scripts/horloge.mjs date-production | relais [date ISO du dernier passage] | revue AAAA-MM-JJ | a-terminer AAAA-MM-JJ");
     process.exit(2);
   }
 }

@@ -1,7 +1,7 @@
 /** Contrôle ElevenLabs : une panne passagère ne doit jamais passer pour une clé refusée (et inversement). */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lireReponseEL } from "./acces";
+import { ligneOffre, lireReponseEL } from "./acces";
 import { messageErreur } from "./log";
 
 test("5xx et 429 : panne passagère, la clé n'est pas mise en cause", () => {
@@ -40,4 +40,13 @@ test("messageErreur : cause réseau et délai dépassé lisibles", () => {
   delai.name = "TimeoutError";
   assert.equal(messageErreur(delai), "délai dépassé");
   assert.equal(messageErreur("texte"), "texte");
+});
+
+test("offre : quota de voix trop bas pour une journée, la production ne doit pas démarrer", () => {
+  // constaté le 25/12/2026 : 0 crédit restant, l'agent écrivait quand même 3 épisodes sans pouvoir les finir
+  const vide = ligneOffre({ tier: "creator", character_count: 121008, character_limit: 121008 });
+  assert.equal(vide.etat, "erreur");
+  assert.match(vide.detail, /quota de voix insuffisant : 0 crédit/);
+  assert.equal(ligneOffre({ tier: "creator", character_count: 158816, character_limit: 176008 }).etat, "ok");
+  assert.equal(ligneOffre({ tier: "creator" }).etat, "ok"); // chiffres absents : on ne bloque pas sur une inconnue
 });
