@@ -36,6 +36,9 @@ export function instantsE(d: Donnees): { coups: Array<[number, number]>; debut: 
   const o = o0(d), c = PLANS.flatMap(([, , l]) => l.map(([x]) => x)); return { coups: c.map((x, i) => [o + x, i / (c.length - 1)]), debut: o + 3.73, bande: o + 7.61, chute: o + 9.0, pluie: [o + 6.65, o + 7.61], quatre: o + 12.42, tombe: o + 12.62, carton: o + CARTON[0], fin: o + FIN };
 }
 
+/** Pour scripts/longue/instants.ts (la musique de la montée). */
+export const D4 = instantsE;
+
 // ------------------------------------------------------------------ Le mur
 const H_R = 0.62, RANGS = 9, W: V3 = [0.05, 1.08, Z_FACE];
 type Bloc = { x: number; y: number; l: number; g: number; c: string; reste: boolean };

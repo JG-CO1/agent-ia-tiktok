@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Film « Niveau 99 » v2 : musique.wav = les cinq thèmes de combat déjà composés + la musique de marque dans les scènes calmes (musique-marque.py --sortie …/musique-marque.wav),
-+ deux reprises du thème du boss : l'ouverture (coupée net sur « Et moi, j'suis niveau zéro ») et les premières notes sur la Borne « 100 ». Rien n'est composé ici.
-  python3 scripts/longue/assembler_musique_n99.py
+Film « Niveau 99 » v2 : musique.wav = les cinq thèmes de combat + la musique des scènes calmes composée pour le film (musique_film.py : elle porte aussi l'ouverture et le « 100 »). Rien n'est composé ici.
+  python3 scripts/longue/assembler_musique_n99.py [--marque]
+--marque : l'ancien réglage, musique de marque dans les scènes calmes (musique-marque.py --sortie …/musique-marque.wav) + deux reprises du thème du boss, l'ouverture
+(coupée net sur « Et moi, j'suis niveau zéro ») et les premières notes sur la Borne « 100 ».
 """
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -21,7 +23,8 @@ def lire(nom):  # les pistes sont gardées en FLAC (sans perte) pour la place ; 
 
 
 x = np.zeros((N, 2), np.float32)
-for nom in ("marque", "frere", "bako", "rafale", "silence", "cendre"):
+MARQUE = "--marque" in sys.argv
+for nom in ("marque" if MARQUE else "film", "frere", "bako", "rafale", "silence", "cendre"):
     b = lire(nom)
     x[:len(b)] += b / np.float32(32768)
     if nom == "cendre":
@@ -37,9 +40,9 @@ def reprise(de, a, t0, gain, entree=0.02, sortie=0.03):
 
 
 # ouverture : les 17,9 s qui précèdent le silence du « Trois. », pour finir net avec le thème, juste avant « Et moi, j'suis niveau zéro » (17,98 s)
-reprise(562.03, 579.96, 0.0, 0.9, entree=0.05)
+if MARQUE: reprise(562.03, 579.96, 0.0, 0.9, entree=0.05)
 # la Borne affiche « 100 » : le premier coup du thème, puis le noir
-reprise(545.6, 547.6, 748.6, 1.0, sortie=0.9)
+if MARQUE: reprise(545.6, 547.6, 748.6, 1.0, sortie=0.9)
 crete = float(np.abs(x).max())
 assert crete < 1, crete
 w = wave.open(D + "musique.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
