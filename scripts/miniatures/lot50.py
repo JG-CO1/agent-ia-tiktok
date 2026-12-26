@@ -1,6 +1,6 @@
 """
 Miniatures du lot 50 : deux variantes 1080×1920 par vidéo, règles v2 (voir regles_v2.py).
-Images brutes : `scripts/sous-verrou.sh miniature <id> …`. Usage : `python3 scripts/miniatures/lot50.py [fournil|gant] [1|2]`.
+Images brutes : `scripts/sous-verrou.sh miniature <id> …`. Usage : `python3 scripts/miniatures/lot50.py [fournil|gant|avis] [1|2]`.
 """
 import json
 import os
@@ -29,7 +29,12 @@ def gant(q=(1, 2)):
     if 2 in q: faire("regle-gant", 2, "C'EST LE SIEN", ["C'EST", "LE SIEN"], 400, 150, BLANC)
 
 
-TOUT = {"fournil": fournil, "gant": gant}
+def avis(q=(1, 2)):
+    if 1 in q: faire("humour-avis", 1, "MA MÈRE M'A NOTÉE", ["MA MÈRE", "M'A NOTÉE"], 400, 140, BLANC)
+    if 2 in q: faire("humour-avis", 2, "IL EST MIEUX NOTÉ", ["IL EST", "MIEUX NOTÉ"], 400, 140, JAUNE)
+
+
+TOUT = {"fournil": fournil, "gant": gant, "avis": avis}
 if __name__ == "__main__":
     noms = [a for a in sys.argv[1:] if a in TOUT] or list(TOUT)
     q = tuple(int(a) for a in sys.argv[1:] if a in ("1", "2")) or (1, 2)

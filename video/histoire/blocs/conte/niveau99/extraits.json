@@ -11,7 +11,8 @@
     {"s": 3, "a": 94, "b": 148, "apres": 0.5},
     {"s": 3, "a": 158, "b": 169, "apres": 0.95},
     {"s": 3, "a": 170, "b": 226, "apres": 0.4}] },
-  "niveau99-ep4": { "accroche": ["4 SECONDES"], "elan": {"d": 1.05, "a": 0.12, "f": 1.35}, "coupes": {"e4-QUA-1": [2]}, "chute": [3, 98], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
+  "niveau99-ep4": { "duck": 0.62,
+  "accroche": ["4 SECONDES"], "elan": {"d": 1.05, "a": 0.12, "f": 1.35}, "coupes": {"e4-QUA-1": [2]}, "chute": [3, 98], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
     {"s": 1, "a": 314, "b": 338, "apres": 0.5},
     {"s": 1, "a": 362, "b": 390, "apres": 0.6},
     {"s": 3, "a": 182, "b": 226, "apres": "suite"},

@@ -170,6 +170,19 @@
     "À 27,1 s, les pieds du gardien 40 touchent le bas du cadre pendant 1,5 s : la caméra est près de lui, devant son miroir.",
     "À 61,9 s, gros plan voulu sur la photo : Nino est coupé par le bord."
    ]
+  },
+  "niveau99-ep4": {
+   "corrections": [
+    "Ouverture : la caméra fonce dans la pièce dès la première image, et une coupe de plus à 1,1 s.",
+    "De 1,1 à 1,9 s, le bandeau « 4 SECONDES » cachait la moitié du chiffre 99 : le plan est recadré, le 99 est entier sous le bandeau.",
+    "Musique un peu plus basse sous la voix."
+   ],
+   "limites": [
+    "De 6,6 à 8,6 s, plan serré voulu sur la bille qui sort d'Elio : ses pieds et le chiffre 99 dépassent du cadre.",
+    "De 11,8 à 22,2 s, le 99 se couche pour regarder sous la table : il est plus grand que le cadre vertical, et Nino touche le bord par moments.",
+    "À 51,8 s, le 99 est coupé à gauche pendant 2,6 s : on est face à Nino.",
+    "À 63,9 s, gros plan voulu sur la bille fêlée (1,4 s)."
+   ]
   }
  }
 }

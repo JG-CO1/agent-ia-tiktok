@@ -21,7 +21,7 @@ import VUES from "./verticaux.json";
 
 /** L'élan de la première image : la caméra part de plus loin (`d` × la distance), de côté (`a` radians), d'un champ plus large (`f` ×), et fonce jusqu'au cadrage prévu en `s` secondes. */
 type Elan = { d?: number; a?: number; f?: number; h?: number; s?: number };
-type Def = { accroche: string[]; elan?: Elan; coupes?: Record<string, number[]>; chute: [number, number]; fin: { vitesse: number; queue: number }; morceaux: Array<{ s: number; a: number; b: number }> };
+type Def = { accroche: string[]; duck?: number; elan?: Elan; coupes?: Record<string, number[]>; chute: [number, number]; fin: { vitesse: number; queue: number }; morceaux: Array<{ s: number; a: number; b: number }> };
 export const EXTRAITS = Object.fromEntries(Object.entries(DEFS).filter(([k]) => k !== "_")) as unknown as Record<string, Def>;
 export const ACCROCHES: Record<string, string[]> = Object.fromEntries(Object.entries(EXTRAITS).map(([k, v]) => [k, v.accroche]));
 
