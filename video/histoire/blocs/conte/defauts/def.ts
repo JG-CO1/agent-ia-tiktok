@@ -36,6 +36,6 @@ export function lumiere(d: Donnees, T: number, q: string): Eclairage {
 }
 export const DEF: DefMonde<Donnees> = {
   acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile: (d, T, ou) => mobile(d, T, ou as Lieu), lumiere, sujets,
-  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.1; return effets(d, T, cam, ou); },
-  accroche: ["IL PREND", "QUOI ?!"], jaune: [1], yAccroche: 0.1,
+  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.155; return effets(d, T, cam, ou); },
+  accroche: ["IL PREND", "QUOI ?!"], jaune: [1], yAccroche: 0.155,
 };
