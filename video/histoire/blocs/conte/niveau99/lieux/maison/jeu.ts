@@ -43,11 +43,11 @@ export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
   if (ph === "pleure") {
     const q = k.pleure;
     if (T >= q.leve) { // il se relève, recule, se cogne au linteau, sort à reculons, et s'éloigne dans la rue sans quitter l'enfant des yeux
-      const deb = k01(T, q.leve, q.leve + 0.75), v = 3.1 / Math.max(0.6, q.dehors - q.part - 0.1);
-      if (T < q.part) { const H = GENOUX, ry = mel(RY_GENOUX, 1.0, deb); let pose = auSol(H, ry, G, mixP(solPose(d, T), plante(H, ry, G, { ...raide(T), torse: 0.22 }), deb)); pose = saisir(H, ry, G, pose, { g: poingContre(H, ry), d: poingContre(H, ry, 0.1) }, deb); pose.tete = vise(H, ry, G, pose, TETE_N, 0.8); return { p: H, ry, pose, face: FACE.pleure, ouv: 0, dehors: false }; }
-      const R = trajet([[-0.4, -18], [0, -8.6], [0, -5.8], [1.2, -3.9], [GENOUX[0], GENOUX[2]]], 0, v * 2.35, { ry0: 0, ryFin: 1.0 }), tc = R.t1 - tempsA(R, -5.12), u = T - q.part, STOP = 0.42, tb = q.part + R.t1 + STOP, Tb = R.t1 - (u < tc ? u : u < tc + STOP + 0.05 ? tc + (0.05 * (u - tc)) / (STOP + 0.05) : u - STOP);
+      const deb = k01(T, q.leve, q.leve + 0.75);
+      if (T < q.part) { const H = m3(GENOUX, RELEVE, deb), ry = mel(RY_GENOUX, 1.0, deb); let pose = auSol(H, ry, G, mixP(solPose(d, T), plante(H, ry, G, { ...raide(T), torse: 0.22 }), deb)); pose = saisir(H, ry, G, pose, { g: poingContre(H, ry) }, deb); pose.bd = mixM(pose.bd, [-0.45, -0.08, -2.15], deb); pose.tete = vise(H, ry, G, pose, TETE_N, 0.8); return { p: H, ry, pose, face: FACE.pleure, ouv: 0, dehors: false }; }
+      const { R, tc } = sortie(d), u = T - q.part, tb = q.part + R.t1 + STOP, Tb = R.t1 - (u < tc ? u : u < tc + STOP + 0.05 ? tc + (0.05 * (u - tc)) / (STOP + 0.05) : u - STOP);
       if (T < tb) {
-        const z = suit(R, Tb, G).p[2], cogne = q.part + tc, choc = Math.exp(-Math.max(0, T - cogne) / 0.16) * (T >= cogne ? 1 : 0), f = 0.12 + 0.88 * k01(T, cogne + 0.06, cogne + 0.42) * k01(z, -8.4, -7.6), q0 = plie(raide(T), f), m = suit(R, Tb, G, (_x, z2) => 0.05 * Math.max(0, -8 - z2), { haut: { torse: (q0.torse ?? 0) + 0.16 * choc, tete: [0, (q0.tete?.[1] ?? 0) + 0.35 * choc, 0], bg: mixM(q0.bg, [-0.9, -0.2, -1.6], 0.8), bd: mixM(q0.bd, [-0.7, -0.25, -1.9], 0.85) } });
+        const z = suit(R, Tb, G).p[2], cogne = q.part + tc, choc = Math.exp(-Math.max(0, T - cogne) / 0.16) * (T >= cogne ? 1 : 0), f = 0.12 + 0.88 * k01(T, cogne + 0.06, cogne + 0.42) * k01(z, -8.4, -7.6), q0 = plie(raide(T), f), m = suit(R, Tb, G, (_x, z2) => 0.05 * Math.max(0, -8 - z2), { haut: { torse: (q0.torse ?? 0) + 0.16 * choc, tete: [0, (q0.tete?.[1] ?? 0) + 0.35 * choc, 0], bg: mixM(q0.bg, [-0.9, -0.2, -1.6], 0.8), bd: [-0.45, -0.08, -2.15] } });
         return { p: m.p, ry: m.ry, pose: m.pose, face: FACE.pleure, ouv: 0, dehors: z < -6.4 };
       }
       const A: V3 = [-0.4, 0.5, -18]; return { p: A, ry: 0, pose: plante(A, 0, G, { ...raide(T), torse: 0.2, bg: [-0.9, -0.2, -1.6], bd: [-0.7, -0.25, -1.9] }), face: FACE.pleure, ouv: 0, dehors: true };
@@ -57,6 +57,14 @@ export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
   }
   return null;
 }
+/** Son départ à reculons (trajet joué à l'envers), et l'instant (après `part`) où sa tête touche le linteau. */
+const STOP = 0.42, sorties = new WeakMap<Donnees, { R: ReturnType<typeof trajet>; tc: number }>();
+function sortie(d: Donnees): { R: ReturnType<typeof trajet>; tc: number } {
+  const m = sorties.get(d); if (m) return m; const q = K(d).pleure, v = 3.1 / Math.max(0.6, q.dehors - q.part - 0.1), R = trajet([[-0.4, -18], [0, -8.6], [0, -5.8], [1.45, -4.0], [RELEVE[0], RELEVE[2]]], 0, v * 2.35, { ry0: 0, ryFin: 1.0 }), x = { R, tc: R.t1 - tempsA(R, -5.12) }; sorties.set(d, x); return x;
+}
+export const cogneA = (d: Donnees): number => K(d).pleure.part + sortie(d).tc;
+/** Il se relève un peu plus loin d'Elio, pour ne pas le frôler. */
+const RELEVE: V3 = [1.2, 0, -2.86];
 /** Instant du trajet où il passe à l'abscisse z (il recule : le trajet est joué à l'envers). */
 function tempsA(R: ReturnType<typeof trajet>, z: number): number { let a = 0, b = R.t1; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (suit(R, m, 1).p[2] < z) a = m; else b = m; } return a; }
 const poingContre = (p: V3, ry: number, c = 0.55): V3 => [p[0] + 1.1 * Math.sin(ry) + c * Math.cos(ry), c > 0 ? 2.35 : 2.55, p[2] + 1.1 * Math.cos(ry) - c * Math.sin(ry)];
@@ -100,7 +108,7 @@ export function elio(d: Donnees, T: number, ph: Phase): ActeurM | null {
     const j1 = trajet([[P0[0], P0[2]], [1.62, -0.05], [PRES[0], PRES[2]]], o.vers - 0.05 - (k.F ? 0.35 : 0.3), 2.6, { ry0: r, ryFin: 1.39 });
     if (T < o.va) { const m = suit(j1, T, E), ar = k01(T, o.pousse - 0.45, o.pousse - 0.05), q = saisir(m.p, m.ry, E, { ...m.pose, torse: (m.pose.torse ?? 0) + 0.2 * ar }, { d: mainEpaule(d, T, ph) }, ar); q.tete = vise(m.p, m.ry, E, q, T < o.vers ? [4.6, 2.4, -9] : ninoTete(d, T, ph), 0.9); return D(m.p, m.ry, q, T < o.vers + 0.1 ? F("grand", "inquiet", "ferme", [0.3, 0]) : F("normal", "inquiet", "ferme"), { etat: { touche: ["nino"] } }); }
     // « Et tu sors pas. » : penché vers lui, le doigt vers le sol ; puis il se redresse et regarde la porte
-    const ry = cap(PRES, TETE_N), dr = k01(T, o.va + 1.05, o.va + 1.5); let q = plante(PRES, ry, E, { ...debout(T, 1), torse: 0.2 * (1 - dr) + 0.03 }); q = saisir(PRES, ry, E, q, { d: [TETE_N[0] - 0.42, 1.35 + 0.06 * Math.sin(T * 9), TETE_N[2] - 0.62] }, 1 - dr); q.tete = vise(PRES, ry, E, q, m3(TETE_N, [0.4, 2.6, -8], dr), 0.95); return D(PRES, ry, q, dr > 0.3 ? FACE.decide : F("normal", "inquiet", "doux"), { etat: { touche: ["nino"] } });
+    const P8: V3 = [2.2, 0, -1.3], ry = cap(P8, TETE_N), dr = k01(T, o.va + 0.95, o.va + 1.4); let q = plante(P8, ry, E, { ...debout(T, 1), torse: 0.2 * (1 - dr) + 0.03 }); q = saisir(P8, ry, E, q, { d: [TETE_N[0] - 0.42, 1.35 + 0.06 * Math.sin(T * 9), TETE_N[2] - 0.62] }, 1 - dr); q.tete = vise(P8, ry, E, q, m3(TETE_N, [0.4, 2.6, -8], dr), 0.95); return D(P8, ry, q, dr > 0.3 ? FACE.decide : F("normal", "inquiet", "doux"), { etat: { touche: ["nino"] } });
   }
   if (ph === "manteau") { const o = k.manteau, ref = k01(T, o.refuse - 0.2, o.refuse + 0.15), pd = m3([0, 0, 0], [0.12, 0, -0.16], ref), p: V3 = [ELIO_0[0] + pd[0], 0, ELIO_0[2] + pd[2]], j = trajet([[ELIO_0[0], ELIO_0[2]], [ELIO_0[0] + 0.22, ELIO_0[2] - 0.3]], o.refuse - 0.25, 1.2, { ry0: RY_E0, ryFin: RY_E0 }), m = suit(j, T, E); void p; const h = geant(d, T, ph)!, q = mixP(m.pose, plante(m.p, m.ry, E, garde(T), 0.28), T < o.refuse - 0.3 ? 1 : 0); q.tete = vise(m.p, m.ry, E, q, [h.p[0], Math.min(4.2, 3.0 + 0.3 * (h.p[2] + 7)), h.p[2]], 0.9); return D(m.p, m.ry, q, ref > 0.3 ? FACE.decide : F("normal", "inquiet", "ferme", [0, -0.3])); }
   if (ph === "quatre" || ph === "pleure" || ph === "photo" || ph === "mere") {
@@ -189,7 +197,7 @@ export function mere(d: Donnees, T: number, ph: Phase): ActeurM | null {
 export type Gens = { liste: ActeurM[]; nino?: ActeurM; elio?: ActeurM; n99?: ActeurM; mere?: ActeurM; h: Geant | null };
 export function gens(d: Donnees, T: number, ph: Phase = phase(d, T), saut = false): Gens {
   const h = geant(d, T, ph), q = K(d).quatre, meche = 0.5 * Math.exp(-Math.max(0, T - q.frappe - 0.1) / 0.5) * (T > q.frappe + 0.1 ? 1 : 0) * Math.sin((T - q.frappe) * 11);
-  const g = h ? perso("n99", h.p, h.ry, h.pose, h.face, { ouv: h.ouv, posture: ph === "pleure" && T > K(d).pleure.baisse + 0.35 && T < K(d).pleure.leve + 0.5 ? "genoux" : "debout", etat: saut ? { apparait: true, glisse: true } : ph === "pleure" ? { touche: ["elio"] } : {}, plus: (L, sq) => { for (let i = 0; i < 3; i++) bx(L, [-0.16 + 0.12 * i, 0.84 - 0.03 * i, 0.47], [0.1, 0.3, 0.05], i % 2 ? "#D8D6D2" : "#C4C2BE", "mat", [0.1 + 0.5 * Math.abs(meche), 0, -0.25 + meche * (0.6 + 0.2 * i)], sq.tete, undefined, false); } }) : undefined;
+  const g = h ? perso("n99", h.p, h.ry, h.pose, h.face, { ouv: h.ouv, posture: ph === "pleure" && T > K(d).pleure.baisse + 0.35 && T < K(d).pleure.part ? "genoux" : "debout", etat: saut ? { apparait: true, glisse: true } : ph === "pleure" ? { touche: ["elio"] } : {}, plus: (L, sq) => { for (let i = 0; i < 3; i++) bx(L, [-0.16 + 0.12 * i, 0.84 - 0.03 * i, 0.47], [0.1, 0.3, 0.05], i % 2 ? "#D8D6D2" : "#C4C2BE", "mat", [0.1 + 0.5 * Math.abs(meche), 0, -0.25 + meche * (0.6 + 0.2 * i)], sq.tete, undefined, false); } }) : undefined;
   const e = ph === "toi" ? null : elio(d, T, ph), n = saut ? null : nino(d, T, ph), m = mere(d, T, ph); // dans les éclairs de l'ouverture, on ne sait pas encore que Nino est là
   if (saut) for (const a of [e, n]) if (a) a.etat = { ...a.etat, apparait: true, glisse: true }; // quatre images coupées net dans le même plan : le pas lui-même est contrôlé dans « quatre »
   return { liste: [e, n, g, m].filter((x): x is ActeurM => !!x), nino: n ?? undefined, elio: e ?? undefined, n99: g, mere: m ?? undefined, h };

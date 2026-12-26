@@ -3,7 +3,8 @@ Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique 
   python3 scripts/longue/mixage.py [id]  → histoires/sorties/<id>/mixage.wav (stéréo 44,1 kHz) + mixage.m4a (AAC 192 kb/s)
 - sons.json : liste de {src,t,volume,duree?,boucle?,enveloppe?} en secondes globales (écrite par scripts/longue/sons.ts).
 - la musique est baissée de 3 dB quand la voix parle (lissage 0,35 s), et davantage là où la voix est douce : toujours au moins MARGE dB sous elle
-  (musique à 0,40 depuis le 26/12/2026, voix toujours bien compréhensible) ; les bruitages de 3 dB ; la voix n'est jamais touchée.
+  (musique à 0,40 depuis le 26/12/2026, voix toujours bien compréhensible) ; les bruitages de 3 dB,
+  et davantage sur les mots qu'ils couvriraient (MARGE_S) ; la voix n'est jamais touchée.
 - normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
   Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
@@ -89,7 +90,21 @@ for s in sons:
 if manquants:
     print("sons introuvables :", sorted(set(manquants)))
 
+# un bruitage fort sur un mot s'efface juste assez : dans la bande de la parole, il reste à MARGE_S dB sous la voix (10 dB de baisse en plus au maximum)
+MARGE_S = 5.0
+def bande(x):
+    r_ = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "highpass=250,highpass=250,lowpass=4500,lowpass=4500", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(r_, np.float32)
+qv, qb = liss(par(bande(voix) ** 2), 0.2), liss(par(bande(bus * duck_s) ** 2), 0.2)
+trop = np.where(qv > 2.5e-4, np.clip(MARGE_S - 10 * np.log10((qv + 1e-9) / (qb + 1e-9)), 0, 10), 0)
+trop = np.array([trop[max(0, i - 4):i + 5].max() for i in range(len(trop))])  # tenu 80 ms de chaque côté, puis adouci : pas de pompage audible
+duck_s = duck_s * 10 ** (-np.interp(np.arange(N), (np.arange(f_) + 0.5) * h, liss(trop, 0.16)) / 20)
+print(f"bruitages baissés sur la voix : {100 * float((trop > 0.5).mean()):.1f} % du temps, {float(trop.max()):.1f} dB au plus")
+
 mix = voix + musique * duck_m + bus * duck_s
+_crete = float(np.abs(mix).max())
+if _crete > 0.98:  # jamais d'écrêtage avant la normalisation
+    mix = mix * (0.98 / _crete)
 _v = (act > 0.5) & (musique != 0)
 _db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[_v] ** 2)) + 1e-9)
 print(f"niveaux RMS pendant la voix : voix {_db(voix):.1f} dBFS, musique {_db(musique * duck_m):.1f}, bruitages {_db(bus * duck_s):.1f}")

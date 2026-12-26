@@ -8,6 +8,7 @@ import type { PlanGen } from "../../../../types";
 import { chef, lire, valides, type Pt } from "../../../numbers";
 import { bornes, type Donnees } from "../../commun";
 import { K } from "./coupe";
+import { cogneA } from "./jeu";
 import DUREES from "./durees.json";
 import { REVERBERES } from "./geo";
 
@@ -39,7 +40,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
     const o = k.pates, n = REVERBERES.length; amb("amb-repas", [[A - 0.05, 0], [A + 0.25, 0.6], [o.toc[0] - 0.03, 0.56], [o.toc[0] + 0.1, 0.14], [o.eteint + 1.3, 0.12], [Z, 0.05]]); amb("amb-gris", [[o.toc[0], 0], [o.toc[0] + 0.6, 0.35], [Z - 0.1, 0.5], [Z + 0.1, 0]]);
     S("fourchette", A + 0.15, 0.42); S("fourchette", A + 1.35, 0.36); o.toc.forEach((t, i) => S("toc", t - 0.01, 0.62, { duck: 0.5, duree: i < 2 ? undefined : 1.5 })); S("tinte", o.toc[0] + 0.05, 0.26); S("tinte", o.toc[2] + 0.04, 0.3); S("fourchette", o.toc[0] + 0.12, 0.2);
     for (let i = 0; i < n; i++) S("reverbere", o.eteint - 0.25 + (1.55 * (52 + REVERBERES[n - 1 - i][2])) / 40, 0.2 + 0.05 * i, { duck: 0.3 }); S("eteint", o.eteint + 1.3, 0.34, { duck: 0.25 });
-    S("chaise", o.leve - 0.3, 0.5); S("tissu", o.leve + 0.1, 0.3); if (Number.isFinite(o.vers)) pas("pas-e", 3, o.vers - 0.35, 0.27, 0.36); S("tissu", o.pousse, 0.36); S("pas-1", o.cache - 0.1, 0.36); S("tissu-2", o.cache + 0.05, 0.4); pas("pas-e", 6, o.va + 0.1, 0.26, 0.42);
+    S("chaise", o.leve - 0.65, 0.5); S("tissu", o.leve + 0.1, 0.3); if (Number.isFinite(o.vers)) pas("pas-e", 3, o.vers - 0.35, 0.27, 0.36); S("tissu", o.pousse, 0.36); S("pas-1", o.cache - 0.1, 0.36); S("tissu-2", o.cache + 0.05, 0.4); S("chaise", o.cache - 0.12, 0.36); S("tissu", o.va + 0.95, 0.3);
   }
   // ------------------------------------------------------------------ Le manteau
   if (passage(...bornes(d, "manteau"))) {
@@ -54,9 +55,9 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   }
   // ------------------------------------------------------------------ Il pleure
   if (passage(...bornes(d, "pleure"))) {
-    const o = k.pleure; S("tissu-2", o.baisse - 0.05, 0.4); S("lourd-1", o.baisse + 0.35, 0.5, { duck: 0.28 }); S("genoux", o.baisse + 1.05, 0.58, { duck: 0.22 }); S("tissu-2", o.sol - 0.7, 0.32); S("tissu-2", o.tend, 0.34); S("tremble", o.stop, 0.42); S("tremble", o.stop + 1.9, F ? 0.34 : 0); if (F) S("tremble", o.rouvert + 0.8, 0.46);
+    const o = k.pleure; S("tissu-2", o.baisse - 0.05, 0.4); S("genoux", o.baisse + 1.05, 0.58, { duck: 0.22 }); S("tissu-2", o.sol - 0.7, 0.32); S("tissu-2", o.tend, 0.34); S("tremble", o.stop, 0.42); S("tremble", o.stop + 1.9, F ? 0.34 : 0); if (F) S("tremble", o.rouvert + 0.8, 0.46);
     S("coeur", o.ferme + 0.4, 0.42); S("coeur", o.ferme + 1.6, 0.42); S("larme", o.larme, 0.5, { duck: 0.3 }); S("tissu-2", o.quoi - 0.2, 0.34); S("tissu", o.joue - 0.2, 0.36); S("larme", o.regarde + 0.5, 0.3); S("grince", o.leve + 0.1, 0.36); S("tissu-2", o.leve, 0.4);
-    pas("lourd", 3, o.part + 0.15, 0.55, 0.5); S("linteau", o.part + 0.55 * (o.dehors - o.part), 0.58, { duck: 0.22 }); amb("amb-nuit", [[o.dehors - 0.4, 0], [o.dehors + 0.4, 0.42], [Z - 0.5, 0.42], [Z + 0.1, 0]]); pas("lourd", 5, o.dehors + 0.4, 0.66, 0.26); S("coeur", o.moi, 0.4); S("coeur", o.moi + 1.4, 0.34);
+    pas("lourd", 3, o.part + 0.15, 0.55, 0.5); S("linteau", cogneA(d) - 0.02, 0.58, { duck: 0.22 }); amb("amb-nuit", [[o.dehors - 0.4, 0], [o.dehors + 0.4, 0.42], [Z - 0.5, 0.42], [Z + 0.1, 0]]); pas("lourd", 5, o.dehors + 0.4, 0.66, 0.26); S("coeur", o.moi, 0.4); S("coeur", o.moi + 1.4, 0.34);
   }
   // ------------------------------------------------------------------ La photo
   if (passage(...bornes(d, "photo"))) {

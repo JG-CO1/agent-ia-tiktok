@@ -22,7 +22,8 @@ const SOIR: Eclairage = { ...HEURE.soir, hemi: ["#D6D8F8", "#A08C90", 1.12], sol
 function lumiere(d: Donnees, T: number): Eclairage {
   const s = H.seg(d, T) as Seg; if (ouDe(d, T) === "soir") return SOIR; const b = s.startsWith("AUB") ? AUBE : des(s, "LOU-1") ? AVANT : des(s, "TOU-1") ? RUE : NUIT;
   if (!des(s, "BIL-1") || s === "FRA-7" || s === "FRA-8" || s === "AUB-3") return s === "POR-1" ? { ...b, lampes: [{ p: [18.4, 4.6, 1.6], c: "#E6ECFF", i: 6, dd: 9 }] } : b;
-  const p = billeDoree(d, T); return { ...b, lampes: [{ p: [p[0], p[1] + 0.5, p[2] + 0.35] as V3, c: "#FFE0A0", i: s === "BIL-7" ? 4 : 2.4, dd: 6.5 }] };
+  const p = billeDoree(d, T); if (s.startsWith("LOU") || s === "LIT-1") return { ...b, lampes: [{ p: [p[0] + 0.35, p[1] - 0.05, p[2] + 1.0] as V3, c: "#FFE0A0", i: 1.5, dd: 6 }] }; // tout près d'un visage : la lampe recule
+  return { ...b, lampes: [{ p: [p[0], p[1] + 0.5, p[2] + 0.35] as V3, c: "#FFE0A0", i: s === "BIL-7" ? 4 : 2.4, dd: 6.5 }] };
 }
 /** La couleur de l'air au loin : [teinte, début, fin] ; reprise par les plans. */
 export const brume = (d: Donnees, T: number): [string, number, number] => { const s = H.seg(d, T) as Seg; return ouDe(d, T) === "soir" ? ["#B9C6E4", 30, 200] : s.startsWith("AUB") ? ["#F6D9D6", 60, 330] : des(s, "LOU-1") ? ["#DCCFE4", 60, 320] : ["#B9C6EA", 55, 300]; };
