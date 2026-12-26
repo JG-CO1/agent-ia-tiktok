@@ -29,3 +29,10 @@ https://www.instagram.com/reel/DhVeYEDz_YB/ (compte whattif.__). S'en inspirer, 
 - Si le modèle du monteur limite la qualité, Gabriel accepte d'en changer (à lui proposer d'abord : coût sur sa limite).
 - Fin de Short : le renvoi vers la version complète / la chaîne ne tombe pas d'un coup. L'amener dans l'histoire (phrase liée à ce qui vient de se passer), avec une petite transition.
 - Début de CHAQUE Short d'une série : rappel court (3-5 s) de l'objectif de la série et d'où on en est (« Dans cette ville, … »). Le spectateur ne doit jamais être perdu en arrivant.
+
+## Retour de Gabriel, 26 déc. 23 h 41
+- Pas d'incohérences « bullshit » (ex. un personnage qui a « oublié comment on tombe », une mère qui « oublie son fils » et s'accroupit) : chaque réaction doit être crédible.
+- On doit VOIR le héros s'entraîner et s'améliorer, étape par étape.
+- Idées : « le nom, le prénom » c'est pas mal ; « 100 jours » c'est pas mal ; le gant cassé NON.
+- Idée à intégrer : plus ton ombre est petite, plus tu es fort. Le grand méchant final, très badass, n'a AUCUNE ombre et ne parle presque jamais (2-3 mots de temps en temps, ou en mourant).
+- Demande : construire tout ça cette nuit (nuit du 26 au 27), Gabriel regarde demain.
