@@ -21,7 +21,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     soleil: { dir: p === "ettoi" || p === "dehaut" || p === "assvide" ? [0.6, 0.8, 0.35] : p === "yeux" ? [-0.7, 0.6, 0.4] : dessous ? [0.25, 0.5, 0.9] : [0.3, 0.75, 0.75], c: chaud ? "#FFE2C0" : "#B4C6FF", i: chaud ? 0.95 : dessous ? 1.15 : 0.9, ombre: 0.5 },
     appoint: chaud ? ["#FFE4C8", 0.24] : ["#CFDAFF", dessous ? 0.3 : 0.2],
     lampes: [
-      { p: [TAB.p[0], 3.75, TAB.p[2]], c: "#FFC478", i: 17 * chaud, dd: 9 }, { p: [PORTE_X + 0.2, 2.6, CUI.z0 - 0.9], c: "#A8C4FF", i: 14 * porte, dd: 9 }, { p: p === "dedans" ? [FRIGO[0] - 0.1, 2.0, FRIGO[2] - 0.35] : [FRIGO[0] - 0.2, 2.6, FRIGO[2] + 0.9], c: "#FFF4DC", i: (p === "dedans" ? 16 : 9) * fr, dd: 7 },
+      { p: [TAB.p[0], 3.75, TAB.p[2]], c: "#FFC478", i: 17 * chaud, dd: 9 }, { p: [PORTE_X + 1.35, 3.3, CUI.z0 - 1.5], c: "#A8C4FF", i: 17 * porte, dd: 9 }, { p: p === "dedans" ? [FRIGO[0] - 0.1, 2.0, FRIGO[2] - 0.35] : [FRIGO[0] - 0.2, 2.6, FRIGO[2] + 0.9], c: "#FFF4DC", i: (p === "dedans" ? 16 : 9) * fr, dd: 7 },
       { p: [0.12, 0.95, -2.5], c: "#FFD8A0", i: 5 * nap, dd: 5 }, { p: [-3.4, 2.4, 3.6], c: "#7A94F0", i: 6, dd: 8 }, p === "demitour" ? { p: [0.7, 0.4, -0.5], c: "#A8BCFF", i: 2.1, dd: 5 } : { p: [0.4, 0.5, -2.7], c: "#9AB4FF", i: dessous ? 5 : 0, dd: 5 },
     ],
   };

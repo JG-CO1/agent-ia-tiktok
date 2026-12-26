@@ -17,7 +17,7 @@ type Recit = {
   twist?: string;
   publication: { titre: string; bio: string[]; question: string; rappel: string; hashtags: string[] };
 };
-type Conf = { n: string; dossier: string; fichier: string; lettre: "A" | "B" | "C"; debutTitre: string; rappel: string; motsMin: number; appel?: string };
+type Conf = { n: string; dossier: string; fichier: string; lettre: "A" | "B" | "C"; debutTitre: string; rappel: string; motsMin: number; appel?: string; /** « silences » : la recette du 26 décembre (son répété, 110 à 140 mots, vrais silences sans musique), docs/SHORT-MAMIE-TAS-MANGE.md */ recette?: "silences" };
 type Lot = { lot: number; regle: number; videos: Record<string, Conf> };
 const id = process.argv[2];
 const LOT = fs.readdirSync(path.resolve("scripts/lots")).filter((f) => /^lot\d+\.json$/.test(f))
@@ -53,7 +53,8 @@ if (!/[?…]\s*(»\s*)?$/.test(pub.question)) throw new Error("La BIO doit conte
 if (pub.rappel !== conf.rappel) throw new Error(`Phrase de rappel attendue : « ${conf.rappel} »`);
 // La règle en vigueur porte sur la durée (60 à 90 s) ; le nombre de mots n'est qu'un garde-fou (texte vide ou débit intenable). `motsMin` des lots : ancien cahier des charges.
 if (min.duree < 60 || min.duree > 90) throw new Error(`Durée hors 60–90 s (${min.duree.toFixed(1)} s)`);
-if (mots < min.duree * 1.6 || mots > min.duree * 4) throw new Error(`Débit anormal : ${mots} mots en ${min.duree.toFixed(1)} s`);
+const silences = conf.recette === "silences"; // peu de mots exprès : le garde-fou porte alors sur la fourchette demandée
+if (silences ? mots < 110 || mots > 140 : mots < min.duree * 1.6 || mots > min.duree * 4) throw new Error(`Débit anormal : ${mots} mots en ${min.duree.toFixed(1)} s`);
 const dern = recit.scenes[recit.scenes.length - 1].texte;
 if (!dern.trim().endsWith(recit.cloture)) throw new Error("La dernière phrase doit être la question finale");
 const regles = fs.readFileSync(path.resolve("histoires/compteur-regles.txt"), "utf8").trim();
@@ -76,7 +77,9 @@ if (conf.appel) {
 }
 
 const hab = (recit as unknown as { habillage?: { accroche: { haut: string; regle: string }; lieu: { nom: string; sous_titre: string }; mots_geants: string[] } }).habillage;
-const textST = humour
+const textST = silences
+  ? "SOUS-TITRES : incrustés, énormes, UN SEUL MOT à la fois, blanc à contour noir épais, le mot important en jaune, calés mot à mot sur les voix ; à 70 % de la hauteur, les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt."
+  : humour
   ? `SOUS-TITRES : incrustés, énormes, 1 à 3 mots à la fois, jaunes à contour noir épais, calés mot à mot sur les voix ; mots-clés en rouge et mots géants (${(hab?.mots_geants ?? []).map((m) => `« ${m} »`).join(", ")}) ; centrés à 70 % de la hauteur, les 20 % du bas restent libres pour l'interface TikTok / Shorts. HABILLAGE : bandeau d'accroche « ${hab?.accroche.haut} ${hab?.accroche.regle} », pastille de lieu « ${hab?.lieu.nom} — ${hab?.lieu.sous_titre} ». Fichier séparé : sous_titres.srt.`
   : "SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 70 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.";
 fs.mkdirSync(out, { recursive: true });

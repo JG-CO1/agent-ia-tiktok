@@ -10,7 +10,8 @@
    "lettre": "C",
    "debutTitre": "Dans ma ville",
    "rappel": "Abonne-toi, y'a de la place à table.",
-   "motsMin": 120,
+   "motsMin": 110,
+   "recette": "silences",
    "ouvertures": {
     "gardee": 1,
     "idees": [

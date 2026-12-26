@@ -1,0 +1,810 @@
+{
+  "id": "humour-tas-mange",
+  "mots": [
+    {
+      "index": 1,
+      "texte": "DANS",
+      "debut": 0.106,
+      "fin": 0.332,
+      "cloture": false
+    },
+    {
+      "index": 2,
+      "texte": "MA",
+      "debut": 0.332,
+      "fin": 0.559,
+      "cloture": false
+    },
+    {
+      "index": 3,
+      "texte": "VILLE",
+      "debut": 0.559,
+      "fin": 0.974,
+      "cloture": false
+    },
+    {
+      "index": 4,
+      "texte": "QUAND",
+      "debut": 0.974,
+      "fin": 1.162,
+      "cloture": false
+    },
+    {
+      "index": 5,
+      "texte": "CETTE",
+      "debut": 1.162,
+      "fin": 1.389,
+      "cloture": false
+    },
+    {
+      "index": 6,
+      "texte": "MAMIE",
+      "debut": 1.389,
+      "fin": 1.615,
+      "cloture": false
+    },
+    {
+      "index": 7,
+      "texte": "TE",
+      "debut": 1.615,
+      "fin": 1.842,
+      "cloture": false
+    },
+    {
+      "index": 8,
+      "texte": "POSE",
+      "debut": 1.842,
+      "fin": 1.993,
+      "cloture": false
+    },
+    {
+      "index": 9,
+      "texte": "UNE",
+      "debut": 1.993,
+      "fin": 2.295,
+      "cloture": false
+    },
+    {
+      "index": 10,
+      "texte": "QUESTION",
+      "debut": 2.295,
+      "fin": 3.228,
+      "cloture": false
+    },
+    {
+      "index": 11,
+      "texte": "T'AS",
+      "debut": 3.228,
+      "fin": 3.417,
+      "cloture": false
+    },
+    {
+      "index": 12,
+      "texte": "MANGÉ ?",
+      "debut": 3.417,
+      "fin": 4.61,
+      "cloture": false
+    },
+    {
+      "index": 13,
+      "texte": "EUH",
+      "debut": 4.917,
+      "fin": 6.049,
+      "cloture": false
+    },
+    {
+      "index": 14,
+      "texte": "NON",
+      "debut": 6.049,
+      "fin": 6.978,
+      "cloture": false
+    },
+    {
+      "index": 15,
+      "texte": "…TU",
+      "debut": 7.917,
+      "fin": 8.106,
+      "cloture": false
+    },
+    {
+      "index": 16,
+      "texte": "T'ENVOLES",
+      "debut": 8.106,
+      "fin": 9.374,
+      "cloture": false
+    },
+    {
+      "index": 17,
+      "texte": "ET",
+      "debut": 9.634,
+      "fin": 9.936,
+      "cloture": false
+    },
+    {
+      "index": 18,
+      "texte": "Y'A",
+      "debut": 9.936,
+      "fin": 10.2,
+      "cloture": false
+    },
+    {
+      "index": 19,
+      "texte": "PAS",
+      "debut": 10.2,
+      "fin": 10.276,
+      "cloture": false
+    },
+    {
+      "index": 20,
+      "texte": "DE",
+      "debut": 10.276,
+      "fin": 10.351,
+      "cloture": false
+    },
+    {
+      "index": 21,
+      "texte": "BONNE",
+      "debut": 10.351,
+      "fin": 10.54,
+      "cloture": false
+    },
+    {
+      "index": 22,
+      "texte": "RÉPONSE",
+      "debut": 10.54,
+      "fin": 11.427,
+      "cloture": false
+    },
+    {
+      "index": 23,
+      "texte": "SI",
+      "debut": 11.427,
+      "fin": 11.653,
+      "cloture": false
+    },
+    {
+      "index": 24,
+      "texte": "SI",
+      "debut": 11.653,
+      "fin": 12.181,
+      "cloture": false
+    },
+    {
+      "index": 25,
+      "texte": "J'AI",
+      "debut": 12.181,
+      "fin": 12.408,
+      "cloture": false
+    },
+    {
+      "index": 26,
+      "texte": "MANGÉ !",
+      "debut": 12.408,
+      "fin": 13.361,
+      "cloture": false
+    },
+    {
+      "index": 27,
+      "texte": "T'AS",
+      "debut": 13.361,
+      "fin": 13.625,
+      "cloture": false
+    },
+    {
+      "index": 28,
+      "texte": "MANGÉ",
+      "debut": 13.625,
+      "fin": 14.681,
+      "cloture": false
+    },
+    {
+      "index": 29,
+      "texte": "QUE",
+      "debut": 14.681,
+      "fin": 14.87,
+      "cloture": false
+    },
+    {
+      "index": 30,
+      "texte": "ÇA ?",
+      "debut": 14.87,
+      "fin": 15.723,
+      "cloture": false
+    },
+    {
+      "index": 31,
+      "texte": "TU",
+      "debut": 16.549,
+      "fin": 16.738,
+      "cloture": false
+    },
+    {
+      "index": 32,
+      "texte": "VOIS",
+      "debut": 16.738,
+      "fin": 16.851,
+      "cloture": false
+    },
+    {
+      "index": 33,
+      "texte": "LE",
+      "debut": 16.851,
+      "fin": 17.002,
+      "cloture": false
+    },
+    {
+      "index": 34,
+      "texte": "CIEL ?",
+      "debut": 17.002,
+      "fin": 17.656,
+      "cloture": false
+    },
+    {
+      "index": 35,
+      "texte": "C'EST",
+      "debut": 17.656,
+      "fin": 17.832,
+      "cloture": false
+    },
+    {
+      "index": 36,
+      "texte": "MON",
+      "debut": 17.832,
+      "fin": 17.945,
+      "cloture": false
+    },
+    {
+      "index": 37,
+      "texte": "QUARTIER",
+      "debut": 17.945,
+      "fin": 18.912,
+      "cloture": false
+    },
+    {
+      "index": 38,
+      "texte": "ALORS",
+      "debut": 19.738,
+      "fin": 20.191,
+      "cloture": false
+    },
+    {
+      "index": 39,
+      "texte": "QUAND",
+      "debut": 20.191,
+      "fin": 20.379,
+      "cloture": false
+    },
+    {
+      "index": 40,
+      "texte": "ON",
+      "debut": 20.379,
+      "fin": 20.493,
+      "cloture": false
+    },
+    {
+      "index": 41,
+      "texte": "ENTEND",
+      "debut": 20.493,
+      "fin": 20.795,
+      "cloture": false
+    },
+    {
+      "index": 42,
+      "texte": "SES",
+      "debut": 20.795,
+      "fin": 20.908,
+      "cloture": false
+    },
+    {
+      "index": 43,
+      "texte": "CHAUSSONS",
+      "debut": 20.908,
+      "fin": 21.436,
+      "cloture": false
+    },
+    {
+      "index": 44,
+      "texte": "ON",
+      "debut": 21.436,
+      "fin": 21.549,
+      "cloture": false
+    },
+    {
+      "index": 45,
+      "texte": "SE",
+      "debut": 21.549,
+      "fin": 21.7,
+      "cloture": false
+    },
+    {
+      "index": 46,
+      "texte": "CACHE",
+      "debut": 21.7,
+      "fin": 22.628,
+      "cloture": false
+    },
+    {
+      "index": 47,
+      "texte": "T'AS",
+      "debut": 28.521,
+      "fin": 28.71,
+      "cloture": false
+    },
+    {
+      "index": 48,
+      "texte": "MANGÉ ?",
+      "debut": 28.71,
+      "fin": 29.902,
+      "cloture": false
+    },
+    {
+      "index": 49,
+      "texte": "HIER",
+      "debut": 31.153,
+      "fin": 31.455,
+      "cloture": false
+    },
+    {
+      "index": 50,
+      "texte": "SOIR",
+      "debut": 31.455,
+      "fin": 32.059,
+      "cloture": false
+    },
+    {
+      "index": 51,
+      "texte": "ELLE",
+      "debut": 32.059,
+      "fin": 32.172,
+      "cloture": false
+    },
+    {
+      "index": 52,
+      "texte": "EST",
+      "debut": 32.172,
+      "fin": 32.285,
+      "cloture": false
+    },
+    {
+      "index": 53,
+      "texte": "ENTRÉE",
+      "debut": 32.285,
+      "fin": 32.587,
+      "cloture": false
+    },
+    {
+      "index": 54,
+      "texte": "CHEZ",
+      "debut": 32.587,
+      "fin": 32.7,
+      "cloture": false
+    },
+    {
+      "index": 55,
+      "texte": "MOI",
+      "debut": 32.7,
+      "fin": 33.44,
+      "cloture": false
+    },
+    {
+      "index": 56,
+      "texte": "LE",
+      "debut": 33.719,
+      "fin": 33.908,
+      "cloture": false
+    },
+    {
+      "index": 57,
+      "texte": "FRIGO ?",
+      "debut": 33.908,
+      "fin": 34.675,
+      "cloture": false
+    },
+    {
+      "index": 58,
+      "texte": "ELLE",
+      "debut": 34.675,
+      "fin": 34.801,
+      "cloture": false
+    },
+    {
+      "index": 59,
+      "texte": "L'OUVRE",
+      "debut": 34.801,
+      "fin": 35.191,
+      "cloture": false
+    },
+    {
+      "index": 60,
+      "texte": "TOUJOURS",
+      "debut": 35.191,
+      "fin": 35.53,
+      "cloture": false
+    },
+    {
+      "index": 61,
+      "texte": "EN",
+      "debut": 35.53,
+      "fin": 35.681,
+      "cloture": false
+    },
+    {
+      "index": 62,
+      "texte": "PREMIER",
+      "debut": 35.681,
+      "fin": 36.61,
+      "cloture": false
+    },
+    {
+      "index": 63,
+      "texte": "ALORS",
+      "debut": 36.7,
+      "fin": 37.379,
+      "cloture": false
+    },
+    {
+      "index": 64,
+      "texte": "SOUS",
+      "debut": 37.379,
+      "fin": 37.53,
+      "cloture": false
+    },
+    {
+      "index": 65,
+      "texte": "LA",
+      "debut": 37.53,
+      "fin": 37.757,
+      "cloture": false
+    },
+    {
+      "index": 66,
+      "texte": "TABLE",
+      "debut": 37.757,
+      "fin": 38.61,
+      "cloture": false
+    },
+    {
+      "index": 67,
+      "texte": "SAUF",
+      "debut": 39.455,
+      "fin": 39.757,
+      "cloture": false
+    },
+    {
+      "index": 68,
+      "texte": "QUE",
+      "debut": 39.757,
+      "fin": 39.908,
+      "cloture": false
+    },
+    {
+      "index": 69,
+      "texte": "MOI",
+      "debut": 39.908,
+      "fin": 40.738,
+      "cloture": false
+    },
+    {
+      "index": 70,
+      "texte": "J'AVAIS",
+      "debut": 40.738,
+      "fin": 41.115,
+      "cloture": false
+    },
+    {
+      "index": 71,
+      "texte": "PAS",
+      "debut": 41.115,
+      "fin": 41.266,
+      "cloture": false
+    },
+    {
+      "index": 72,
+      "texte": "MANGÉ",
+      "debut": 41.266,
+      "fin": 42.27,
+      "cloture": false
+    },
+    {
+      "index": 73,
+      "texte": "T'AS",
+      "debut": 47.927,
+      "fin": 48.115,
+      "cloture": false
+    },
+    {
+      "index": 74,
+      "texte": "MANGÉ ?",
+      "debut": 48.115,
+      "fin": 49.308,
+      "cloture": false
+    },
+    {
+      "index": 75,
+      "texte": "ET",
+      "debut": 51.266,
+      "fin": 51.53,
+      "cloture": false
+    },
+    {
+      "index": 76,
+      "texte": "LÀ",
+      "debut": 51.53,
+      "fin": 51.945,
+      "cloture": false
+    },
+    {
+      "index": 77,
+      "texte": "J'AI",
+      "debut": 51.945,
+      "fin": 52.172,
+      "cloture": false
+    },
+    {
+      "index": 78,
+      "texte": "VU",
+      "debut": 52.172,
+      "fin": 52.285,
+      "cloture": false
+    },
+    {
+      "index": 79,
+      "texte": "LA",
+      "debut": 52.285,
+      "fin": 52.398,
+      "cloture": false
+    },
+    {
+      "index": 80,
+      "texte": "TABLE",
+      "debut": 52.398,
+      "fin": 53.078,
+      "cloture": false
+    },
+    {
+      "index": 81,
+      "texte": "Y'AVAIT",
+      "debut": 53.078,
+      "fin": 53.493,
+      "cloture": false
+    },
+    {
+      "index": 82,
+      "texte": "DEUX",
+      "debut": 53.493,
+      "fin": 53.681,
+      "cloture": false
+    },
+    {
+      "index": 83,
+      "texte": "ASSIETTES",
+      "debut": 53.681,
+      "fin": 54.761,
+      "cloture": false
+    },
+    {
+      "index": 84,
+      "texte": "LA",
+      "debut": 54.851,
+      "fin": 55.078,
+      "cloture": false
+    },
+    {
+      "index": 85,
+      "texte": "SIENNE",
+      "debut": 55.078,
+      "fin": 55.53,
+      "cloture": false
+    },
+    {
+      "index": 86,
+      "texte": "ÉTAIT",
+      "debut": 55.53,
+      "fin": 55.908,
+      "cloture": false
+    },
+    {
+      "index": 87,
+      "texte": "VIDE",
+      "debut": 55.908,
+      "fin": 56.761,
+      "cloture": false
+    },
+    {
+      "index": 88,
+      "texte": "ET",
+      "debut": 57.7,
+      "fin": 57.964,
+      "cloture": false
+    },
+    {
+      "index": 89,
+      "texte": "TOI",
+      "debut": 57.964,
+      "fin": 58.304,
+      "cloture": false
+    },
+    {
+      "index": 90,
+      "texte": "MAMIE",
+      "debut": 58.304,
+      "fin": 59.021,
+      "cloture": false
+    },
+    {
+      "index": 91,
+      "texte": "T'AS",
+      "debut": 59.021,
+      "fin": 59.172,
+      "cloture": false
+    },
+    {
+      "index": 92,
+      "texte": "MANGÉ ?",
+      "debut": 59.172,
+      "fin": 60.062,
+      "cloture": false
+    },
+    {
+      "index": 93,
+      "texte": "PERSONNE",
+      "debut": 61.832,
+      "fin": 62.235,
+      "cloture": false
+    },
+    {
+      "index": 94,
+      "texte": "LUI",
+      "debut": 62.235,
+      "fin": 62.361,
+      "cloture": false
+    },
+    {
+      "index": 95,
+      "texte": "AVAIT",
+      "debut": 62.361,
+      "fin": 62.662,
+      "cloture": false
+    },
+    {
+      "index": 96,
+      "texte": "JAMAIS",
+      "debut": 62.662,
+      "fin": 62.964,
+      "cloture": false
+    },
+    {
+      "index": 97,
+      "texte": "DEMANDÉ",
+      "debut": 62.964,
+      "fin": 63.968,
+      "cloture": false
+    },
+    {
+      "index": 98,
+      "texte": "DEPUIS",
+      "debut": 65.474,
+      "fin": 66.115,
+      "cloture": false
+    },
+    {
+      "index": 99,
+      "texte": "LE",
+      "debut": 66.115,
+      "fin": 66.228,
+      "cloture": false
+    },
+    {
+      "index": 100,
+      "texte": "DIMANCHE",
+      "debut": 66.228,
+      "fin": 66.795,
+      "cloture": false
+    },
+    {
+      "index": 101,
+      "texte": "ON",
+      "debut": 66.795,
+      "fin": 66.908,
+      "cloture": false
+    },
+    {
+      "index": 102,
+      "texte": "MANGE",
+      "debut": 66.908,
+      "fin": 67.184,
+      "cloture": false
+    },
+    {
+      "index": 103,
+      "texte": "TOUS",
+      "debut": 67.184,
+      "fin": 67.361,
+      "cloture": false
+    },
+    {
+      "index": 104,
+      "texte": "CHEZ",
+      "debut": 67.361,
+      "fin": 67.587,
+      "cloture": false
+    },
+    {
+      "index": 105,
+      "texte": "ELLE",
+      "debut": 67.587,
+      "fin": 68.295,
+      "cloture": false
+    },
+    {
+      "index": 106,
+      "texte": "MAIS",
+      "debut": 68.295,
+      "fin": 68.596,
+      "cloture": false
+    },
+    {
+      "index": 107,
+      "texte": "ELLE",
+      "debut": 68.596,
+      "fin": 68.747,
+      "cloture": false
+    },
+    {
+      "index": 108,
+      "texte": "A",
+      "debut": 68.747,
+      "fin": 68.823,
+      "cloture": false
+    },
+    {
+      "index": 109,
+      "texte": "TROUVÉ",
+      "debut": 68.823,
+      "fin": 69.125,
+      "cloture": false
+    },
+    {
+      "index": 110,
+      "texte": "UNE",
+      "debut": 69.125,
+      "fin": 69.226,
+      "cloture": false
+    },
+    {
+      "index": 111,
+      "texte": "NOUVELLE",
+      "debut": 69.226,
+      "fin": 69.502,
+      "cloture": false
+    },
+    {
+      "index": 112,
+      "texte": "QUESTION",
+      "debut": 69.502,
+      "fin": 70.581,
+      "cloture": false
+    },
+    {
+      "index": 113,
+      "texte": "ET",
+      "debut": 70.955,
+      "fin": 71.181,
+      "cloture": false
+    },
+    {
+      "index": 114,
+      "texte": "LES",
+      "debut": 71.181,
+      "fin": 71.332,
+      "cloture": false
+    },
+    {
+      "index": 115,
+      "texte": "AMOURS ?",
+      "debut": 71.332,
+      "fin": 72.336,
+      "cloture": false
+    }
+  ]
+}

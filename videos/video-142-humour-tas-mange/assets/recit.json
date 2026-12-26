@@ -1,0 +1,304 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "tasmange",
+  "episode": "humour-tas-mange",
+  "id": "humour-tas-mange",
+  "titre": "DANS MA VILLE, QUAND CETTE MAMIE TE POSE UNE QUESTION… TU T'ENVOLES 👵🎈",
+  "publication": {
+    "titre": "Dans ma ville, quand cette mamie te pose une question… tu t'envoles 👵🎈",
+    "bio": [
+      "Dans ma ville, y'a une question qui te fait décoller.", "Réponds oui, réponds non, c'est pareil."
+    ],
+    "question": "Et toi, ta mamie, elle te dit quoi à chaque fois ?",
+    "rappel": "Abonne-toi, y'a de la place à table.",
+    "hashtags": [
+      "#Shorts",
+      "#dansmaville",
+      "#mamie",
+      "#humour",
+      "#roblox",
+      "#pourtoi"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Dans ma ville, quand cette mamie te pose une question…",
+      "gardee": true
+    },
+    {
+      "texte": "T'as mangé ? Surtout, réponds pas."
+    },
+    {
+      "texte": "Mon facteur vole. À cause d'une question."
+    },
+    {
+      "texte": "Chez nous, une mamie, ça fait décoller."
+    },
+    {
+      "texte": "Si t'entends ses chaussons, cache-toi."
+    }
+  ],
+  "twist": "La phrase que disent toutes les mamies est une arme : « T'as mangé ? ». Le facteur dit non, quatorze assiettes tombent du ciel, il gonfle et s'envole ; le boulanger dit oui, « T'as mangé… que ça ? », il s'envole aussi. Tout le quartier flotte. On se cache quand on entend ses chaussons. Hier soir elle est entrée chez Léo ; sous la table, son ventre le trahit. En s'envolant il voit la table d'en haut : deux assiettes, celle de la mamie est vide. « Et toi, mamie… t'as mangé ? » Personne ne lui avait jamais demandé. Le quartier redescend. Le dimanche, tout le monde mange chez elle ; mais elle a une nouvelle question : « Et les amours ? ». Gonfler est doux et drôle, comme un ballon : aucune moquerie sur le corps.",
+  "cloture": "",
+  "queue": 2.5,
+  "mots_jaunes": [
+    "mangé",
+    "envoles",
+    "ciel",
+    "chaussons",
+    "vide",
+    "amours",
+    "deux",
+    "Personne"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "leo": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.06,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "leo_doux": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 0.98,
+      "stabilite": 0.5,
+      "style": 0.42
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 0.94,
+      "stabilite": 0.42,
+      "style": 0.55
+    },
+    "mamie_bas": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 0.94,
+      "stabilite": 0.42,
+      "style": 0.551
+    },
+    "facteur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "boulanger": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.62
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.06,
+  "scenes": [
+    {
+      "titre": "La question",
+      "texte": "Dans ma ville, quand cette mamie te pose une question…",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Dans ma ville, quand cette mamie te pose une question…",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "T'as mangé ?",
+      "texte": "T'as mangé ? Euh… non.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "T'as mangé ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "facteur",
+          "texte": "Euh… non.",
+          "pause_avant": 0.75
+        }
+      ]
+    },
+    {
+      "titre": "Il s'envole",
+      "texte": "…tu t'envoles.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "…tu t'envoles.",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Pas de bonne réponse",
+      "texte": "Et y'a pas de bonne réponse. Si si, j'ai mangé ! T'as mangé… que ça ?",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Et y'a pas de bonne réponse.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "boulanger",
+          "texte": "Si si, j'ai mangé !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "mamie",
+          "texte": "T'as mangé… que ça ?",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le ciel",
+      "texte": "Tu vois le ciel ? C'est mon quartier.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Tu vois le ciel ? C'est mon quartier.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "Les chaussons",
+      "texte": "Alors quand on entend ses chaussons, on se cache.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Alors quand on entend ses chaussons, on se cache.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "Le lampadaire",
+      "texte": "T'as mangé ?",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "T'as mangé ?",
+          "pause_avant": 6.75
+        }
+      ]
+    },
+    {
+      "titre": "Hier soir",
+      "texte": "Hier soir, elle est entrée chez moi. Le frigo ? Elle l'ouvre toujours en premier. Alors, sous la table.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Hier soir, elle est entrée chez moi.",
+          "pause_avant": 1.75
+        },
+        {
+          "qui": "leo",
+          "texte": "Le frigo ? Elle l'ouvre toujours en premier.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "leo",
+          "texte": "Alors, sous la table.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pas mangé",
+      "texte": "Sauf que moi… j'avais pas mangé.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Sauf que moi… j'avais pas mangé.",
+          "pause_avant": 1.4
+        }
+      ]
+    },
+    {
+      "titre": "Sous la nappe",
+      "texte": "T'as mangé ?",
+      "repliques": [
+        {
+          "qui": "mamie_bas",
+          "texte": "T'as mangé ?",
+          "pause_avant": 6.5
+        }
+      ]
+    },
+    {
+      "titre": "Deux assiettes",
+      "texte": "Et là, j'ai vu la table. Y'avait deux assiettes. La sienne était vide.",
+      "repliques": [
+        {
+          "qui": "leo_doux",
+          "texte": "Et là, j'ai vu la table. Y'avait deux assiettes.",
+          "pause_avant": 2.5
+        },
+        {
+          "qui": "leo_doux",
+          "texte": "La sienne était vide.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Et toi, mamie ?",
+      "texte": "Et toi, mamie… t'as mangé ?",
+      "repliques": [
+        {
+          "qui": "leo_doux",
+          "texte": "Et toi, mamie… t'as mangé ?",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Personne",
+      "texte": "Personne lui avait jamais demandé.",
+      "repliques": [
+        {
+          "qui": "leo_doux",
+          "texte": "Personne lui avait jamais demandé.",
+          "pause_avant": 2.3
+        }
+      ]
+    },
+    {
+      "titre": "Le dimanche",
+      "texte": "Depuis, le dimanche, on mange tous chez elle. Mais elle a trouvé une nouvelle question.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Depuis, le dimanche, on mange tous chez elle.",
+          "pause_avant": 2.1
+        },
+        {
+          "qui": "leo",
+          "texte": "Mais elle a trouvé une nouvelle question.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Et les amours ?",
+      "texte": "Et les amours ?",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Et les amours ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

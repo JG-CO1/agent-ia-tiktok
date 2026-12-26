@@ -1,0 +1,71 @@
+Dans ma ville, quand cette mamie te pose une question… tu t'envoles 👵🎈
+
+Durée : 74.5 s · Dialogues (6 voix) : 115 mots · 1080×1920, 30 i/s
+
+DIALOGUES — TEXTE INTÉGRAL
+
+Dans ma ville, quand cette mamie te pose une question… T'as mangé ? Euh… non. …tu t'envoles. Et y'a pas de bonne réponse. Si si, j'ai mangé ! T'as mangé… que ça ? Tu vois le ciel ? C'est mon quartier. Alors quand on entend ses chaussons, on se cache. T'as mangé ? Hier soir, elle est entrée chez moi. Le frigo ? Elle l'ouvre toujours en premier. Alors, sous la table. Sauf que moi… j'avais pas mangé. T'as mangé ? Et là, j'ai vu la table. Y'avait deux assiettes. La sienne était vide. Et toi, mamie… t'as mangé ? Personne lui avait jamais demandé. Depuis, le dimanche, on mange tous chez elle. Mais elle a trouvé une nouvelle question. Et les amours ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — La question (0:00.0 → 0:03.2, 3.2 s, 10 mots)
+  [0:00.1] LEO : Dans ma ville, quand cette mamie te pose une question…
+
+Scène 2 — T'as mangé ? (0:03.2 → 0:07.9, 4.7 s, 4 mots)
+  [0:03.2] MAMIE : T'as mangé ?
+  [0:04.9] FACTEUR : Euh… non.
+
+Scène 3 — Il s'envole (0:07.9 → 0:09.6, 1.7 s, 2 mots)
+  [0:07.9] LEO : …tu t'envoles.
+
+Scène 4 — Pas de bonne réponse (0:09.6 → 0:16.5, 6.9 s, 14 mots)
+  [0:09.6] LEO : Et y'a pas de bonne réponse.
+  [0:11.4] BOULANGER : Si si, j'ai mangé !
+  [0:13.4] MAMIE : T'as mangé… que ça ?
+
+Scène 5 — Le ciel (0:16.5 → 0:19.7, 3.2 s, 7 mots)
+  [0:16.5] LEO : Tu vois le ciel ? C'est mon quartier.
+
+Scène 6 — Les chaussons (0:19.7 → 0:28.5, 8.8 s, 9 mots)
+  [0:19.7] LEO : Alors quand on entend ses chaussons, on se cache.
+
+Scène 7 — Le lampadaire (0:28.5 → 0:31.2, 2.6 s, 2 mots)
+  [0:28.5] MAMIE : T'as mangé ?
+
+Scène 8 — Hier soir (0:31.2 → 0:39.5, 8.3 s, 18 mots)
+  [0:31.2] LEO : Hier soir, elle est entrée chez moi.
+  [0:33.7] LEO : Le frigo ? Elle l'ouvre toujours en premier.
+  [0:36.7] LEO : Alors, sous la table.
+
+Scène 9 — Pas mangé (0:39.5 → 0:47.9, 8.5 s, 6 mots)
+  [0:39.5] LEO : Sauf que moi… j'avais pas mangé.
+
+Scène 10 — Sous la nappe (0:47.9 → 0:51.3, 3.3 s, 2 mots)
+  [0:47.9] MAMIE_BAS : T'as mangé ?
+
+Scène 11 — Deux assiettes (0:51.3 → 0:57.7, 6.4 s, 13 mots)
+  [0:51.3] LEO_DOUX : Et là, j'ai vu la table. Y'avait deux assiettes.
+  [0:54.9] LEO_DOUX : La sienne était vide.
+
+Scène 12 — Et toi, mamie ? (0:57.7 → 1:01.8, 4.1 s, 5 mots)
+  [0:57.7] LEO_DOUX : Et toi, mamie… t'as mangé ?
+
+Scène 13 — Personne (1:01.8 → 1:05.5, 3.6 s, 5 mots)
+  [1:01.8] LEO_DOUX : Personne lui avait jamais demandé.
+
+Scène 14 — Le dimanche (1:05.5 → 1:11.0, 5.5 s, 15 mots)
+  [1:05.5] LEO : Depuis, le dimanche, on mange tous chez elle.
+  [1:08.3] LEO : Mais elle a trouvé une nouvelle question.
+
+Scène 15 — Et les amours ? (1:11.0 → 1:12.4, 1.5 s, 3 mots)
+  [1:11.0] MAMIE : Et les amours ?
+
+CHUTE
+
+La phrase que disent toutes les mamies est une arme : « T'as mangé ? ». Le facteur dit non, quatorze assiettes tombent du ciel, il gonfle et s'envole ; le boulanger dit oui, « T'as mangé… que ça ? », il s'envole aussi. Tout le quartier flotte. On se cache quand on entend ses chaussons. Hier soir elle est entrée chez Léo ; sous la table, son ventre le trahit. En s'envolant il voit la table d'en haut : deux assiettes, celle de la mamie est vide. « Et toi, mamie… t'as mangé ? » Personne ne lui avait jamais demandé. Le quartier redescend. Le dimanche, tout le monde mange chez elle ; mais elle a une nouvelle question : « Et les amours ? ». Gonfler est doux et drôle, comme un ballon : aucune moquerie sur le corps.
+
+QUESTION FINALE
+
+
+
+SOUS-TITRES : incrustés, énormes, UN SEUL MOT à la fois, blanc à contour noir épais, le mot important en jaune, calés mot à mot sur les voix ; à 70 % de la hauteur, les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.
