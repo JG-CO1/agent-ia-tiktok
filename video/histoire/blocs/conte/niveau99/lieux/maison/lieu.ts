@@ -15,7 +15,10 @@ import { texChrono } from "./toile";
 
 const texReflet = () => texture("n99m-reflet", 200, 240, (c) => { c.clearRect(0, 0, 200, 240); bonhomme(c, 100, 230, 196, { peau: "#FFF04A", poil: "#FFF04A", haut: "#FFF04A", bas: "#FFF04A", ombre: "#FFF04A" }); });
 let memo: { d: Donnees; T: number; ph: Phase; G: Gens } | null = null;
+/** Miniatures : scène POSÉE hors du film (T ≥ POSE). C'est l'entrée du 99 (T − POSE secondes après le début de « manteau »), Elio et sa chaise en moins : le petit sous la table, le géant dans la porte. */
+export const POSE = 600;
 function etat(d: Donnees, T0: number): { T: number; ph: Phase; G: Gens; n: number } {
+  if (T0 >= POSE) { const T = K(d).manteau.a + T0 - POSE, G = gens(d, T, "manteau", false); return { T, ph: "manteau", G: { ...G, elio: undefined, liste: G.liste.filter((x) => x !== G.elio) }, n: -1 }; }
   const e = eclair(d, T0), T = e.Tj, ph = e.n >= 0 ? "quatre" : phase(d, T0); if (memo && memo.d === d && memo.T === T && memo.ph === ph) return { T, ph, G: memo.G, n: e.n };
   const G = gens(d, T, ph, e.n >= 0); memo = { d, T, ph, G }; return { T, ph, G, n: e.n };
 }
@@ -73,7 +76,7 @@ const melC = (a: string, b: string, k: number): string => `#${[1, 3, 5].map((i) 
 export const LIEU: LieuAtelier = {
   id: "maison",
   acteurs: (d, T) => etat(d, T).G.liste,
-  ou: (d, T) => murA(d, T),
+  ou: (d, T) => (T >= POSE ? "base" : murA(d, T)),
   fixe: (ou) => decor(ou === "base" ? "" : ou),
   mobile: (d, T0) => { const { T, ph, G } = etat(d, T0); return mobile(d, T, ph, G); },
   effets: (d, T, cam) => effets(d, T, cam),

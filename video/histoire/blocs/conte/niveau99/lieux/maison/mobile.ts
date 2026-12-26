@@ -59,9 +59,10 @@ function vol(o: Obj, i: number, T: number, frappe: number, tombe: number): { p: 
   const dt = T - t0, leger = o.id.startsWith("feuille") || o.id.startsWith("serviette"), g = leger ? 2.6 : 17, ch = Math.max(0.1, q.p[1] - o.sol[1]), tc = Math.sqrt((2 * ch) / g), k = Math.min(1, dt / tc), reb = dt > tc && !leger ? 0.22 * Math.max(0, Math.sin((PI * (dt - tc)) / 0.26)) * (dt < tc + 0.26 ? 1 : 0) : 0, bal = leger ? 0.25 * Math.sin(dt * 4 + i) * (1 - k) : 0;
   return { p: [mel(q.p[0], o.sol[0], k) + bal, Math.max(o.sol[1], q.p[1] - (g / 2) * dt * dt) + reb, mel(q.p[2], o.sol[2], k)], r: [mel(q.r[0], o.rs[0], lisse(k)), mel(q.r[1], o.rs[1], lisse(k)), mel(q.r[2], o.rs[2], lisse(k))], pose: dt > tc + 0.3 };
 }
-function table(L: ListeO, d: Donnees, T: number, ph: Phase): void {
+function table(L: ListeO, d: Donnees, T: number, ph: Phase, seul: boolean): void {
   const k = K(d), q = k.quatre, o = k.pates, vole = ph === "quatre" ? T : ph === "pleure" ? 1e6 : -1;
   OBJETS.forEach((x, i) => {
+    if (seul && x.id === "chaiseE") return;
     let w = vole < 0 ? { p: x.p, r: x.r, pose: true } : vole > 1e5 ? { p: x.sol, r: x.rs, pose: true } : vol(x, i, T, q.frappe, q.bouge - (k.F ? 0.5 : 0.35));
     if (ph === "poing" || ph === "doree" || ph === "photo" || ph === "mere" || ph === "toi") { if (/bol|verre|serv/.test(x.id)) return; if (x.id === "chaiseE") w = { ...w, p: CH_ELIO.p }; }
     if (x.id === "chaiseN" && ph !== "quatre" && ph !== "pleure" && ph !== "manteau" && !(ph === "pates" && T >= o.cache)) w = { p: [CH_NINO.p[0] - 0.1 * Math.sin(CH_NINO.ry), 0, CH_NINO.p[2] - 0.1 * Math.cos(CH_NINO.ry)], r: [0, CH_NINO.ry, 0], pose: true };
@@ -79,7 +80,7 @@ function fourchettes(L: ListeO, d: Donnees, T: number, G: Gens): void {
 export function mobile(d: Donnees, T: number, ph: Phase, G: Gens): ListeO {
   const L = liste(), l = PORTE.x1 - PORTE.x0 - 0.12, h = PORTE.h - 0.08, D = tr(null, [PORTE.x0 + 0.06, 0, -5.98], [0, angleP(d, T, ph), 0]), c = "#5D7FA0";
   bx(L, [l / 2, h / 2, 0], [l - 0.03, h - 0.04, 0.14], c, "bois", undefined, D, undefined, "battant"); for (const s of [-1, 1]) { for (const x of [0.28, 0.72]) for (const [y, q] of [[0.26, 0.36], [0.7, 0.42]]) bx(L, [l * x, h * y, s * 0.08], [l * 0.36, h * q, 0.04], nuance(c, 1.16), "bois", undefined, D, undefined, false); bx(L, [l - 0.2, h * 0.46, s * 0.1], [0.1, 0.44, 0.03], "#C2CBD3", "metal", undefined, D, undefined, false); tube(L, ...(([a, b]: V3[]): [V3, V3] => [a, b])([[l - 0.2, h * 0.47, s * 0.18], [l - 0.44, h * 0.47, s * 0.18]].map((v) => { const e = D.elements; return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13], e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14]] as V3; })), 0.06, "#C2CBD3", "metal"); }
-  suspension(L, balance(d, T, ph), eclairage(d, T, ph).on); table(L, d, T, ph); if (ph === "pates") fourchettes(L, d, T, G);
+  suspension(L, balance(d, T, ph), eclairage(d, T, ph).on); table(L, d, T, ph, ph === "manteau" && !G.elio /* la scène posée des miniatures */); if (ph === "pates") fourchettes(L, d, T, G);
   const f = photoA(d, T, ph); photo(L, [0, 0, 0], 0, { M: tr(null, f.p, [f.rx, f.ry, 0], undefined, "YXZ"), noms: f.noms, s: 1.05 });
   if (ph === "mere") { const o = K(d).mere, a: V3 = [MERE[0] - 0.62, 1.55, MERE[2] - 0.1], t = T - o.lache, tc = Math.sqrt((2 * 1.5) / 14), M = (p: V3, r: V3) => tr(null, p, r); if (t < tc) { cy(L, [0, 0.1, 0], [0.5, 0.2, 0.5], "#8FB4DC", "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); cy(L, [0, 0.19, 0], [0.6, 0.05, 0.6], BLANC, "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); } else eclats(L, T, o.lache + tc, [a[0] - 0.12, 0.08, a[2]], { n: 26, v: 2.4, dir: [0, 0.7, 0], c: ["#8FB4DC", "#F4F3EC", "#6F98C6"], k: "lisse", e: 0.2 }); }
   return L;
