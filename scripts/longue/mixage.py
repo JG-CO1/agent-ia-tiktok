@@ -8,7 +8,7 @@ Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique 
 - normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
   Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
-import re, json, subprocess, sys
+import re, json, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
@@ -29,6 +29,13 @@ FIN = M["duree"]
 N = int((FIN + 0.5) * SR)
 
 def lire(chemin, mono=True):
+    if str(chemin).endswith(".wav"):  # nos bruitages sont déjà en mono 16 bits à 44,1 kHz : lecture directe (des centaines de lancements de ffmpeg en moins), même résultat
+        try:
+            with wave.open(str(chemin), "rb") as w:
+                if (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, SR):
+                    return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+        except (wave.Error, EOFError):
+            pass
     brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(chemin), "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(brut, np.float32).copy()
 
