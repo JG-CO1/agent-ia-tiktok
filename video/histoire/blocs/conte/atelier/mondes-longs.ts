@@ -20,6 +20,8 @@ import { PLANS as PLANS_BOLT } from "../bolt/plans";
 import { Monde as MondeBolt, ciel as cielBolt } from "../bolt/Decor";
 import { PLANS as PLANS_LONGUEMER } from "../longuemer/plans";
 import { Monde as MondeLonguemer, ciel as cielLonguemer } from "../longuemer/Decor";
+import { PLANS as PLANS_LONGUECIMETIERE } from "../longuecimetiere/plans";
+import { Monde as MondeLonguecimetiere, ciel as cielLonguecimetiere } from "../longuecimetiere/Decor";
 import { PLANS_FILM as PLANS_NIVEAU99 } from "../niveau99/plans";
 import { Monde as MondeNiveau99, ciel as cielNiveau99 } from "../niveau99/Decor";
 import { preparer as preparerNiveau99 } from "../niveau99/mise";
@@ -35,5 +37,6 @@ export const MONDES_LONGS: Record<string, MondeLong> = {
   mozart: monde(PLANS_MOZART, MondeMozart, cielMozart),
   bolt: monde(PLANS_BOLT, MondeBolt, cielBolt),
   longuemer: monde(PLANS_LONGUEMER, MondeLonguemer, cielLonguemer),
+  longuecimetiere: monde(PLANS_LONGUECIMETIERE, MondeLonguecimetiere, cielLonguecimetiere),
   niveau99: { ...monde(PLANS_NIVEAU99, MondeNiveau99, cielNiveau99), preparer: preparerNiveau99 },
 };
