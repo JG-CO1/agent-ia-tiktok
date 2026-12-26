@@ -23,7 +23,7 @@ export const extrait = (d: Donnees): Extrait | undefined => (d as { extrait?: Ex
 /** Préparation du récit : celle de l'atelier, plus l'identifiant de la vidéo (et le film, pour un extrait). */
 export function preparer(rec: RecitBlocs, m: Minutage): Donnees {
   const q = rec as unknown as { episode?: string; id?: string }, x = (m as { extrait?: { table: Morceau[]; film: { recit: RecitBlocs; minutage: Minutage } } }).extrait;
-  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id, ...(x ? { extrait: { table: x.table, film: preparer(x.film.recit, x.film.minutage), recit: x.film.recit, minutage: x.film.minutage } } : {}) } as Donnees;
+  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id, ...(x ? { extrait: { table: x.table, film: { ...preparer(x.film.recit, x.film.minutage), vertical: true } as Donnees, recit: x.film.recit, minutage: x.film.minutage } } : {}) } as Donnees;
 }
 /** Quelle vidéo : le film (et ses extraits) ou le Short n°1. */
 export function video(d: Donnees): Video {

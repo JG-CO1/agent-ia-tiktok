@@ -141,8 +141,9 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
 export const C_TOUR: V3 = [0.4, 1.75, 0.7];
 /** Angle de la caméra autour de la Borne : un seul mouvement, du début à la fin du passage. */
 export const angleTour = (d: Donnees, T: number, p: "neuf" | "encore"): number => { const q = K(d)[p], u = borne((T - q.a) / (q.fin - q.a)); return p === "neuf" ? mel(-1.0, 0.72, 0.5 * u + 0.5 * u * u * (3 - 2 * u)) : mel(-1.0, 0.72, 0.6 * u + 0.4 * u * u * (3 - 2 * u)); };
+/** Dans un Short, le plan change à « À chaque » : la maman est refermée juste avant la coupe (dans le film, la caméra ne coupe pas). */
 const VISIONS = (d: Donnees): Array<[number, number, number, (T: number, c: V3) => (V: ListeO) => void]> => { const n = K(d).neuf, th = (a: number, b: number) => angleTour(d, (a + b) / 2, "neuf"); return [
-  [n.velo, n.mamie - 0.08, th(n.velo, n.mamie), (T) => visionVelo(T)], [n.mamie + 0.02, n.maman - 0.08, th(n.mamie, n.maman), (T, c) => visionCuisine(T, c)], [n.maman + 0.02, n.chaque - 0.05, th(n.maman, n.chaque), (T) => visionMaman(T, 1 - k01(T, n.endort - 0.35, n.endort + 0.25))]]; };
+  [n.velo, n.mamie - 0.08, th(n.velo, n.mamie), (T) => visionVelo(T)], [n.mamie + 0.02, n.maman - 0.08, th(n.mamie, n.maman), (T, c) => visionCuisine(T, c)], [n.maman + 0.02, n.chaque - ((d as { vertical?: boolean }).vertical ? 0.27 : 0.05), th(n.maman, n.chaque), (T) => visionMaman(T, 1 - k01(T, n.endort - 0.35, n.endort + 0.25))]]; };
 
 // ------------------------------------------------------------------ La fin : la place vide, la Borne s'allume toute seule
 /** Ce que le cadran cherche, puis ce qu'il trouve. */

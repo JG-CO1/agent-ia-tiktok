@@ -1,17 +1,17 @@
 {
-  "_": "Shorts 2 à 4 : morceaux du film. s = scène du film, a et b = premier et dernier mot (indices dans la scène), apres = silence gardé après le dernier mot (s ; \"suite\" = jusqu'à la coupe du mot suivant du film). fin = la phrase « Le film entier est sur ma chaîne. » : l'action du film continue au ralenti (vitesse). chute = [morceau, mot] : la réplique qui frappe, la musique se tait juste avant.",
-  "niveau99-ep2": { "accroche": ["1 CONTRE 20"], "chute": [3, 161], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
+  "_": "Shorts 2 à 4 : morceaux du film. s = scène du film, a et b = premier et dernier mot (indices dans la scène), apres = silence gardé après le dernier mot (s ; \"suite\" = jusqu'à la coupe du mot suivant du film). fin = la phrase « Le film entier est sur ma chaîne. » : l'action du film continue au ralenti (vitesse). chute = [morceau, mot] : la réplique qui frappe, la musique se tait juste avant. elan = la caméra fonce vers l'action dès la première image. coupes = un plan du film recoupé dans le Short (à ce mot du morceau, vue « -2 » dans verticaux.json).",
+  "niveau99-ep2": { "accroche": ["1 CONTRE 20"], "elan": {"d": 1.7, "a": 0.45, "h": 0.5}, "coupes": {"e2-borne-neuf-a": [5]}, "chute": [3, 161], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
     {"s": 2, "a": 0, "b": 11, "apres": 0.42},
     {"s": 1, "a": 410, "b": 425, "apres": 0.45},
     {"s": 1, "a": 450, "b": 474, "apres": 0.5},
     {"s": 2, "a": 12, "b": 177, "apres": 0.36}] },
-  "niveau99-ep3": { "accroche": ["ELLE L'A", "RECONNU"], "chute": [4, 53], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
+  "niveau99-ep3": { "accroche": ["ELLE L'A", "RECONNU"], "elan": {"d": 1.5, "a": 0.22, "h": 0.3}, "chute": [4, 53], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
     {"s": 3, "a": 0, "b": 82, "apres": 0.45},
     {"s": 3, "a": 83, "b": 86, "apres": 0.34},
     {"s": 3, "a": 94, "b": 148, "apres": 0.5},
     {"s": 3, "a": 158, "b": 169, "apres": 0.95},
     {"s": 3, "a": 170, "b": 226, "apres": 0.4}] },
-  "niveau99-ep4": { "accroche": ["4 SECONDES"], "chute": [3, 98], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
+  "niveau99-ep4": { "accroche": ["4 SECONDES"], "elan": {"d": 1.05, "a": 0.12, "f": 1.35}, "coupes": {"e4-QUA-1": [2]}, "chute": [3, 98], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
     {"s": 1, "a": 314, "b": 338, "apres": 0.5},
     {"s": 1, "a": 362, "b": 390, "apres": 0.6},
     {"s": 3, "a": 182, "b": 226, "apres": "suite"},

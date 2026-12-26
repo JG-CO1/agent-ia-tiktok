@@ -28,7 +28,7 @@ const LIEUX = { maison, borne, rue, bako, etages, sommet };
 /** Bruitages d'un extrait : ceux du film, reportés à leur place. Un son bref est gardé s'il commence dans le morceau ; une ambiance est coupée aux bords (fondu de 0,12 s) et tenue, plus basse, pendant la phrase de fin. */
 function sonsExtrait(m: Minutage, d: Donnees): Son[] {
   const x = extrait(d)!, id = (d as { id?: string }).id ?? "", E = EXTRAITS[id], c = chef(m, d), plansF = decouper(x.recit, x.minutage, PLANS_FILM), out: Son[] = [];
-  musiqueMarque(c, "melancolique", (q) => { const b = courbeMarque(d.fin)(q); return q < 1.2 ? Math.max(0.55, b) : b; }, { duck: 0.5, chute: tempsMot({} as RecitBlocs, m, E.chute[0], E.chute[1]) });
+  musiqueMarque(c, "melancolique", (q) => { const b = courbeMarque(d.fin)(q); return q < 1.2 ? Math.max(0.55, b) : b; }, { duck: 0.6, chute: tempsMot({} as RecitBlocs, m, E.chute[0], E.chute[1]) });
   const F = valides(Object.entries(LIEUX).flatMap(([l, f]) => f(x.recit, x.minutage, plansF.filter((p) => p.def.lieu === l), x.film)));
   x.table.forEach((q, i) => {
     const t1 = x.table[i + 1]?.t0 ?? d.fin, lent = q.v !== 1, f1 = lent ? q.f0 + 0.001 : q.f0 + t1 - q.t0;

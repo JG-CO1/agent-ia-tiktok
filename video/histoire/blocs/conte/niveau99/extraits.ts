@@ -19,7 +19,9 @@ import { PLANS_FILM } from "./plans";
 import { extrait, type Donnees } from "./temps";
 import VUES from "./verticaux.json";
 
-type Def = { accroche: string[]; chute: [number, number]; fin: { vitesse: number; queue: number }; morceaux: Array<{ s: number; a: number; b: number }> };
+/** L'élan de la première image : la caméra part de plus loin (`d` × la distance), de côté (`a` radians), d'un champ plus large (`f` ×), et fonce jusqu'au cadrage prévu en `s` secondes. */
+type Elan = { d?: number; a?: number; f?: number; h?: number; s?: number };
+type Def = { accroche: string[]; elan?: Elan; coupes?: Record<string, number[]>; chute: [number, number]; fin: { vitesse: number; queue: number }; morceaux: Array<{ s: number; a: number; b: number }> };
 export const EXTRAITS = Object.fromEntries(Object.entries(DEFS).filter(([k]) => k !== "_")) as unknown as Record<string, Def>;
 export const ACCROCHES: Record<string, string[]> = Object.fromEntries(Object.entries(EXTRAITS).map(([k, v]) => [k, v.accroche]));
 
@@ -67,17 +69,24 @@ export function camera(film: Donnees, cle: string, vue: Vue | undefined, cam: Ca
   const P = [...(vue.suit ? suivis() : fixes()), ...(vue.pts ?? [])];
   return P.length ? tient(P, entreR({ m: MV, ...vue.r }, vue.vers ?? { z: (vue.r.z ?? 1) * 0.94 }, k), 9 / 16) : cam;
 }
+function elan(cam: Cam, e: Elan | undefined, T: number): Cam {
+  const u = T / (e?.s ?? 0.75); if (!e || u >= 1) return cam;
+  const q = (1 - u) ** 2.4, v = [0, 1, 2].map((i) => cam.pos[i] - cam.look[i]), r = 1 + ((e.d ?? 1) - 1) * q, b = (e.a ?? 0) * q, c = Math.cos(b), s = Math.sin(b);
+  return { ...cam, pos: [cam.look[0] + r * (v[0] * c + v[2] * s), Math.max(0.35, cam.look[1] + r * v[1] + (e.h ?? 0) * q), cam.look[2] + r * (v[2] * c - v[0] * s)], ...(cam.fov ? { fov: cam.fov * (1 + ((e.f ?? 1) - 1) * q) } : {}) } as Cam;
+}
 const SHORT: Record<string, string> = { "niveau99-ep2": "e2", "niveau99-ep3": "e3", "niveau99-ep4": "e4" };
 function plansDe(id: string, E: Def): PlanLong[] {
   const L: PlanLong[] = [];
   E.morceaux.forEach((m, k) => {
     const avant = PLANS_FILM.filter((p) => p.scene < m.s || (p.scene === m.s && p.mot <= m.a)).pop(), dans = PLANS_FILM.filter((p) => p.scene === m.s && p.mot > m.a && p.mot <= m.b);
-    for (const [i, p] of [...(avant ? [avant] : []), ...dans].entries()) {
-      const nom = `${SHORT[id]}-${p.id}`, dernier = k === E.morceaux.length - 1 && i === dans.length; // le dernier plan reste pendant la phrase de fin
-      L.push({ ...p, continu: undefined, id: nom, scene: k, mot: i === 0 ? 0 : p.mot - m.a, etat: (c: CtxGen) => {
+    // un plan du film peut être recoupé dans le Short (`coupes` : au n-ième mot du morceau, même action, autre caméra, nom suivi de « -2 »)
+    const vues = [...(avant ? [avant] : []), ...dans].flatMap((p, i) => [{ p, i, bis: "", mot: i === 0 ? 0 : p.mot - m.a }, ...(E.coupes?.[`${SHORT[id]}-${p.id}`] ?? []).map((mot, j) => ({ p, i, bis: `-${j + 2}`, mot }))]);
+    for (const { p, i, bis, mot } of vues) {
+      const nom = `${SHORT[id]}-${p.id}${bis}`, dernier = k === E.morceaux.length - 1 && i === dans.length; // le dernier plan reste pendant la phrase de fin
+      L.push({ ...p, continu: undefined, id: nom, scene: k, mot, etat: (c: CtxGen) => {
         const d = c.data as Donnees, x = extrait(d)!, pf = planFilm(d, p.id)!, T = tFilm(d, c.T), a = pf.debut, n = Math.max(0.2, pf.fin - a);
         const e = p.etat({ p: Math.min(1, Math.max(0, (T - a) / n)), t: T - a, d: n, T, frame: Math.round(T * 30), mot: (w: number) => tempsMot(x.recit, x.minutage, p.scene, w) - a, data: x.film } as CtxGen), s = ("cam" in e ? e : { cam: e }) as EtatA;
-        const cam = camera(x.film, nom, V[id]?.[nom], s.cam as Cam, dernier ? 1 - (1 - c.p) * (1 - c.p) : lisse(c.p), tFilm(d, c.T - c.t), tFilm(d, c.T - c.t + c.d - 0.04), T), o = s.cam as Cam;
+        const cam = elan(camera(x.film, nom, V[id]?.[nom], s.cam as Cam, dernier ? 1 - (1 - c.p) * (1 - c.p) : lisse(c.p), tFilm(d, c.T - c.t), tFilm(d, c.T - c.t + c.d - 0.04), T), k === 0 && mot === 0 ? E.elan : undefined, c.T), o = s.cam as Cam;
         const net = s.cine?.focus as number | undefined, g = Math.hypot(...([0, 1, 2].map((i2) => o.look[i2] - o.pos[i2]) as V3)) || 1, F = [0, 1, 2].map((i2) => o.pos[i2] + ((o.look[i2] - o.pos[i2]) / g) * (net ?? g)) as V3; // le point net reste au même endroit du décor
         return { ...s, cam, ...(net === undefined ? {} : { cine: { ...s.cine, focus: Math.hypot(...([0, 1, 2].map((i2) => F[i2] - cam.pos[i2]) as V3)) } }), texte: k === 0 && c.T < 2.6 ? k01(c.T, -0.2, 0.05) * (1 - k01(c.T, 1.9, 2.1)) : 0 } as EtatA;
       } } as PlanLong);
