@@ -21,6 +21,7 @@ Bruitages : `src/audio/synth-longuecimetiere-<lieu>.ts` → `video/public/sfx/lo
 
 ## Le signe de l'image
 Une cloche qui sonne envoie une onde dorée très fine dans l'air (comme dans le Short). Deux cloches qui se répondent : deux ondes qui se croisent. Quand elles se taisent, les ondes se posent au sol comme de la neige.
+**La météo de l'enterrement (décision du 26 décembre 2026)** : l'ouverture montre la TROISIÈME fois, sous un ciel gris orage ; au chapitre 3, le ciel se ferme donc à chaque refus : première fois, grand beau temps ; deuxième, soleil bas et nuages qui arrivent ; troisième, exactement le gris orage de l'ouverture (même fosse, même cadre). Le soir retombe ensuite.
 Lumière : ouverture gris orage ; chapitre 1, fin d'après-midi dorée ; chapitre 2, cuisine jaune citron ; chapitre 3, grand beau temps presque injuste, puis soir ; chapitre 4, nuit bleue et brume ; chapitre 5, lanterne contre nuit ; chapitre 6, aube rose, puis hiver blanc.
 
 ## Répartition et direction (scène = indice de `mots.ts`)
@@ -44,7 +45,7 @@ Lumière : ouverture gris orage ; chapitre 1, fin d'après-midi dorée ; chapitr
 
 ### `enterrement` : chapitre 3 (scène 3, mots 0 à 97 et 176 à 203) ; l'aube (scène 6, mots 0 à 39) (≈ 26 plans)
 - Le grand beau temps, tout le village, des parapluies fermés. Le cercueil fermé descend, les cordes glissent, les fleurs. La cloche frémit avant de sonner : tout le monde la regarde.
-- **SPECTACULAIRE : les trois fois** : même cadre, le soleil qui descend entre chaque ; il creuse, elle se referme, de plus en plus vite ; la troisième, la terre rend aussi la pelle. Monsieur Armand rit presque, puis il voit le visage du fils.
+- **SPECTACULAIRE : les trois fois** : même cadre, le soleil qui descend et les nuages qui se referment entre chaque (voir la météo plus haut) ; il creuse, elle se referme, de plus en plus vite ; la troisième, la terre rend aussi la pelle. Monsieur Armand rit presque, puis il voit le visage du fils.
 - Le soir : la file qui redescend avec les lanternes, et lui, assis par terre, à côté du cercueil, comme sur le bord d'un lit.
 - L'aube (chapitre 6) : rose et or ; la terre se referme toute seule, brin par brin, comme on borde quelqu'un ; une fleur pousse au milieu. La dame du banc au premier plan, qui regarde.
 

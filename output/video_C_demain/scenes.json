@@ -1,0 +1,507 @@
+{
+ "titre": "Le MOI de demain est entré dans ma cuisine… et il est furieux 😡",
+ "duree_s": 68.14,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 145,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Par moi",
+   "debut_s": 0,
+   "fin_s": 2.76,
+   "texte": "Je me fais gronder. Par le moi de demain.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Je me fais gronder. Par le moi de demain.",
+     "debut_s": 0.11,
+     "fin_s": 2.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.34,
+     "image": "la porte jaune s'ouvre d'un coup de pied : un autre Théo, une tour d'assiettes"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.34,
+     "duree_s": 1.35,
+     "image": "nez à nez : même mèche, même grimace, au même instant"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "C'est moi",
+   "debut_s": 2.76,
+   "fin_s": 8.34,
+   "texte": "« Je ferai ça demain, je ferai ça demain »… Mais demain, c'est MOI ! Ah.",
+   "repliques": [
+    {
+     "qui": "demain",
+     "texte": "« Je ferai ça demain, je ferai ça demain »… Mais demain, c'est MOI !",
+     "debut_s": 2.76,
+     "fin_s": 7.11
+    },
+    {
+     "qui": "theo",
+     "texte": "Ah.",
+     "debut_s": 7.27,
+     "fin_s": 8.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 2.7,
+     "duree_s": 1.22,
+     "image": "« Je ferai ça demain, je ferai ça… »"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 3.91,
+     "duree_s": 1.45,
+     "image": "l'assiette glisse, il la rattrape et la repose"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 5.36,
+     "duree_s": 1.85,
+     "image": "« Mais demain, c'est MOI ! »"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 7.21,
+     "duree_s": 1.07,
+     "image": "« Ah. »"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le yaourt",
+   "debut_s": 8.34,
+   "fin_s": 16.85,
+   "texte": "Bon. C'est vrai que je lui laisse des trucs. La vaisselle. L'exposé. Le yaourt. Quel yaourt ?! Derrière le radiateur.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Bon. C'est vrai que je lui laisse des trucs. La vaisselle. L'exposé. Le yaourt.",
+     "debut_s": 8.34,
+     "fin_s": 13.76
+    },
+    {
+     "qui": "demain",
+     "texte": "Quel yaourt ?!",
+     "debut_s": 13.73,
+     "fin_s": 15.04
+    },
+    {
+     "qui": "theo",
+     "texte": "Derrière le radiateur.",
+     "debut_s": 15.1,
+     "fin_s": 16.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 8.28,
+     "duree_s": 2.29,
+     "image": "« C'est vrai que je lui laisse des trucs. »"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 10.56,
+     "duree_s": 0.91,
+     "image": "la vaisselle"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 11.48,
+     "duree_s": 1.07,
+     "image": "l'exposé : vide"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 12.54,
+     "duree_s": 1.12,
+     "image": "le yaourt"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 13.67,
+     "duree_s": 1.37,
+     "image": "« Quel yaourt ?! »"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 15.04,
+     "duree_s": 1.75,
+     "image": "derrière le radiateur, quelque chose bouge"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Après-demain",
+   "debut_s": 16.85,
+   "fin_s": 24.34,
+   "texte": "Et là, la porte s'est rouverte. C'est qui qui a dit : « après-demain, au pire » ? C'est lui ! C'est lui !",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et là, la porte s'est rouverte.",
+     "debut_s": 16.85,
+     "fin_s": 19
+    },
+    {
+     "qui": "apres",
+     "texte": "C'est qui qui a dit : « après-demain, au pire » ?",
+     "debut_s": 19.06,
+     "fin_s": 22.28
+    },
+    {
+     "qui": "theo",
+     "texte": "C'est lui !",
+     "debut_s": 22.24,
+     "fin_s": 23.32
+    },
+    {
+     "qui": "demain",
+     "texte": "C'est lui !",
+     "debut_s": 23.1,
+     "fin_s": 24.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 16.79,
+     "duree_s": 2.21,
+     "image": "la porte s'est rouverte : après-demain, en pyjama"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19,
+     "duree_s": 3.18,
+     "image": "« C'est qui qui a dit : après-demain, au pire ? »"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 22.18,
+     "duree_s": 2.1,
+     "image": "« C'est lui ! — C'est lui ! »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le plâtre",
+   "debut_s": 24.34,
+   "fin_s": 31.31,
+   "texte": "Mercredi. Jeudi. Vendredi avait un plâtre. Jeudi. Le skate. Évite.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Mercredi. Jeudi. Vendredi avait un plâtre.",
+     "debut_s": 24.34,
+     "fin_s": 28.16
+    },
+    {
+     "qui": "vendredi",
+     "texte": "Jeudi. Le skate. Évite.",
+     "debut_s": 28.32,
+     "fin_s": 31.15
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 24.28,
+     "duree_s": 3.98,
+     "image": "mercredi claque, jeudi passe en skate, vendredi a un plâtre"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 28.26,
+     "duree_s": 2.99,
+     "image": "« Jeudi. Le skate. Évite. »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Samedi",
+   "debut_s": 31.31,
+   "fin_s": 33.46,
+   "texte": "Samedi avait une pancarte.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Samedi avait une pancarte.",
+     "debut_s": 31.31,
+     "fin_s": 33.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 31.25,
+     "duree_s": 2.15,
+     "image": "la pancarte entre la première, et cogne"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "On a voté",
+   "debut_s": 33.46,
+   "fin_s": 37.35,
+   "texte": "Alors on a voté. C'est la faute à qui ? HIER !",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Alors on a voté. C'est la faute à qui ?",
+     "debut_s": 33.46,
+     "fin_s": 36.07
+    },
+    {
+     "qui": "demain",
+     "texte": "HIER !",
+     "debut_s": 36.03,
+     "fin_s": 37.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 33.4,
+     "duree_s": 2.57,
+     "image": "réunion très sérieuse, une louche pour maillet"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 35.97,
+     "duree_s": 1.31,
+     "image": "« HIER ! » : sept index vers le dessous de la table"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Hier",
+   "debut_s": 37.35,
+   "fin_s": 42.58,
+   "texte": "Hier, il dormait sous la table. Du chocolat partout. Classique.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Hier, il dormait sous la table. Du chocolat partout.",
+     "debut_s": 37.35,
+     "fin_s": 40.94
+    },
+    {
+     "qui": "vendredi",
+     "texte": "Classique.",
+     "debut_s": 41.1,
+     "fin_s": 42.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 37.29,
+     "duree_s": 1.87,
+     "image": "sous la nappe, hier dort"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 39.15,
+     "duree_s": 1.89,
+     "image": "un œil, un carré, et il le referme"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 41.04,
+     "duree_s": 1.49,
+     "image": "« Classique. »"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Parfait",
+   "debut_s": 42.58,
+   "fin_s": 48.64,
+   "texte": "Et ma grande sœur est entrée. Sept ? Parfait. Un par pièce.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et ma grande sœur est entrée.",
+     "debut_s": 42.58,
+     "fin_s": 44.43
+    },
+    {
+     "qui": "soeur",
+     "texte": "Sept ?",
+     "debut_s": 44.85,
+     "fin_s": 45.86
+    },
+    {
+     "qui": "soeur",
+     "texte": "Parfait. Un par pièce.",
+     "debut_s": 46.47,
+     "fin_s": 48.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 42.52,
+     "duree_s": 2.27,
+     "image": "ma grande sœur est entrée"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 44.79,
+     "duree_s": 1.62,
+     "image": "« Sept ? »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 46.41,
+     "duree_s": 2.17,
+     "image": "« Parfait. Un par pièce. »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Douze minutes",
+   "debut_s": 48.64,
+   "fin_s": 55.73,
+   "texte": "Douze minutes. Tout brillait. Pour la première fois, j'ai rien laissé à demain. Merci, frérot.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Douze minutes. Tout brillait. Pour la première fois, j'ai rien laissé à demain.",
+     "debut_s": 48.64,
+     "fin_s": 53.61
+    },
+    {
+     "qui": "demain",
+     "texte": "Merci, frérot.",
+     "debut_s": 53.77,
+     "fin_s": 55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 48.58,
+     "duree_s": 3.43,
+     "image": "douze minutes : tout vole, tout s'empile, tout se fige"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 52.01,
+     "duree_s": 1.7,
+     "image": "« j'ai rien laissé à demain »"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 53.71,
+     "duree_s": 1.96,
+     "image": "« Merci, frérot. »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Soixante-dix ans",
+   "debut_s": 55.73,
+   "fin_s": 64.17,
+   "texte": "Et la porte s'est rouverte. Moi. Soixante-dix ans. Dis-moi que t'as rendu l'exposé. J'le fais demain.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et la porte s'est rouverte. Moi. Soixante-dix ans.",
+     "debut_s": 55.73,
+     "fin_s": 59.4
+    },
+    {
+     "qui": "vieux",
+     "texte": "Dis-moi que t'as rendu l'exposé.",
+     "debut_s": 59.73,
+     "fin_s": 61.8
+    },
+    {
+     "qui": "theo",
+     "texte": "J'le fais demain.",
+     "debut_s": 62.34,
+     "fin_s": 63.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 55.67,
+     "duree_s": 1.75,
+     "image": "la porte s'est rouverte ; l'ampoule grésille"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 57.42,
+     "duree_s": 2.25,
+     "image": "« Moi. Soixante-dix ans. »"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 59.67,
+     "duree_s": 2.61,
+     "image": "« Dis-moi que t'as rendu l'exposé. »"
+    },
+    {
+     "id": "s11p4",
+     "debut_s": 62.28,
+     "duree_s": 1.83,
+     "image": "« J'le fais demain. » : l'ampoule saute"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 64.17,
+   "fin_s": 67.1,
+   "texte": "Et toi, qu'est-ce que t'as laissé au toi de demain ?",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et toi, qu'est-ce que t'as laissé au toi de demain ?",
+     "debut_s": 64.17,
+     "fin_s": 66.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 64.11,
+     "duree_s": 4,
+     "image": "et toi, qu'est-ce que t'as laissé au toi de demain ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qu'est-ce que t'as laissé au toi de demain ?"
+}

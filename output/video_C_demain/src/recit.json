@@ -1,0 +1,313 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "demain",
+  "episode": "humour-demain",
+  "id": "humour-demain",
+  "titre": "LE MOI DE DEMAIN EST ENTRÉ DANS MA CUISINE… ET IL EST FURIEUX 😡",
+  "publication": {
+    "titre": "Le MOI de demain est entré dans ma cuisine… et il est furieux 😡",
+    "bio": [
+      "J'ai dit « je ferai ça demain ». Demain est venu se plaindre.",
+      "On était sept dans ma cuisine. Que des moi."
+    ],
+    "question": "Et toi, qu'est-ce que tu as laissé au toi de demain ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Devoirs",
+      "#Famille",
+      "#Flemme",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Je me fais gronder. Par le moi de demain.",
+      "gardee": true
+    },
+    {
+      "texte": "On est sept dans ma cuisine. Que des moi."
+    },
+    {
+      "texte": "Demain, c'est quelqu'un. Et il en a marre."
+    },
+    {
+      "texte": "Le moi de vendredi a un plâtre. Je suis inquiet."
+    },
+    {
+      "texte": "Moi, à soixante-dix ans, je me demande encore l'exposé."
+    }
+  ],
+  "twist": "Théo (13 ans, héros) dit toujours « je ferai ça demain ». Un soir, le Théo de demain entre dans la cuisine, furieux : « Mais demain, c'est MOI ! » Il a trouvé la vaisselle, l'exposé, et le yaourt derrière le radiateur. Puis celui d'après-demain arrive (« C'est qui qui a dit : après-demain, au pire ? »), puis toute la semaine ; Vendredi a un plâtre (« Jeudi. Le skate. Évite. »), Samedi une pancarte. On vote : à qui la faute ? « HIER ! » Hier dort sous la table, du chocolat partout. La grande sœur entre. « Sept ? Parfait. Un par pièce. » En douze minutes, tout est propre, et pour la première fois Théo ne laisse rien à demain. Puis la porte se rouvre : lui, à soixante-dix ans. « Dis-moi que t'as rendu l'exposé. — Je le fais demain. » Aucune autorité, aucune moquerie envers un groupe ; tous les personnages sauf la sœur sont Théo.",
+  "cloture": "Et toi, qu'est-ce que t'as laissé au toi de demain ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "demain",
+    "Sept",
+    "exposé",
+    "Vendredi",
+    "Parfait",
+    "yaourt",
+    "Hier"
+  ],
+  "mots_rouges": [
+    "MOI",
+    "furieux",
+    "HIER",
+    "plâtre",
+    "vaisselle",
+    "Évite"
+  ],
+  "voix_persos": {
+    "theo": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.1,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "demain": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.12,
+      "stabilite": 0.26,
+      "style": 0.72
+    },
+    "apres": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.02,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "vendredi": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.98,
+      "stabilite": 0.5,
+      "style": 0.42
+    },
+    "soeur": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.58
+    },
+    "vieux": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Par moi",
+      "texte": "Je me fais gronder. Par le moi de demain.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Je me fais gronder. Par le moi de demain.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "C'est moi",
+      "texte": "« Je ferai ça demain, je ferai ça demain »… Mais demain, c'est MOI ! Ah.",
+      "repliques": [
+        {
+          "qui": "demain",
+          "texte": "« Je ferai ça demain, je ferai ça demain »… Mais demain, c'est MOI !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "theo",
+          "texte": "Ah.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le yaourt",
+      "texte": "Bon. C'est vrai que je lui laisse des trucs. La vaisselle. L'exposé. Le yaourt. Quel yaourt ?! Derrière le radiateur.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Bon. C'est vrai que je lui laisse des trucs. La vaisselle. L'exposé. Le yaourt.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "demain",
+          "texte": "Quel yaourt ?!",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "theo",
+          "texte": "Derrière le radiateur.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Après-demain",
+      "texte": "Et là, la porte s'est rouverte. C'est qui qui a dit : « après-demain, au pire » ? C'est lui ! C'est lui !",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et là, la porte s'est rouverte.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "apres",
+          "texte": "C'est qui qui a dit : « après-demain, au pire » ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "theo",
+          "texte": "C'est lui !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "demain",
+          "texte": "C'est lui !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le plâtre",
+      "texte": "Mercredi. Jeudi. Vendredi avait un plâtre. Jeudi. Le skate. Évite.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Mercredi. Jeudi. Vendredi avait un plâtre.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "vendredi",
+          "texte": "Jeudi. Le skate. Évite.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Samedi",
+      "texte": "Samedi avait une pancarte.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Samedi avait une pancarte.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "On a voté",
+      "texte": "Alors on a voté. C'est la faute à qui ? HIER !",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Alors on a voté. C'est la faute à qui ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "demain",
+          "texte": "HIER !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Hier",
+      "texte": "Hier, il dormait sous la table. Du chocolat partout. Classique.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Hier, il dormait sous la table. Du chocolat partout.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "vendredi",
+          "texte": "Classique.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Parfait",
+      "texte": "Et ma grande sœur est entrée. Sept ? Parfait. Un par pièce.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et ma grande sœur est entrée.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "soeur",
+          "texte": "Sept ?",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "soeur",
+          "texte": "Parfait. Un par pièce.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Douze minutes",
+      "texte": "Douze minutes. Tout brillait. Pour la première fois, j'ai rien laissé à demain. Merci, frérot.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Douze minutes. Tout brillait. Pour la première fois, j'ai rien laissé à demain.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "demain",
+          "texte": "Merci, frérot.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Soixante-dix ans",
+      "texte": "Et la porte s'est rouverte. Moi. Soixante-dix ans. Dis-moi que t'as rendu l'exposé. J'le fais demain.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et la porte s'est rouverte. Moi. Soixante-dix ans.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "vieux",
+          "texte": "Dis-moi que t'as rendu l'exposé.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "theo",
+          "texte": "J'le fais demain.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, qu'est-ce que t'as laissé au toi de demain ?",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et toi, qu'est-ce que t'as laissé au toi de demain ?",
+          "pause_avant": 0.8
+        }
+      ]
+    }
+  ]
+}
