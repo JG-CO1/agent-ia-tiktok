@@ -2,10 +2,10 @@
  * Fumée noire, flammes, braises et lueur de chaleur d'Ecto. Vrais effets animés (particules déterministes) :
  * chaque particule est une fonction analytique de (image, numéro d'émission), sans état entre les images.
  * Quantité de fumée et intensité des flammes dépendent de la colère (src/core/colere.ts).
- * Deux calques : `back` (derrière Ecto : lueur, grosse fumée, flammes) et `front` (devant : volutes fines et braises).
+ * Deux calques : `back` (derrière les textes et Ecto : lueur, grosse fumée, flammes) et `front` (devant : volutes fines et braises).
  */
 import React, { useLayoutEffect, useRef } from "react";
-import { fumeeAt, flammesAt, rageAt, type RageKey } from "../../src/core/colere";
+import { fumeeAt, flammesAt, opaciteDevant, rageAt, type RageKey } from "../../src/core/colere";
 import { modelToScreen, type ResolvedGhost } from "../ghost/performance";
 
 const W = 1080;
@@ -188,7 +188,7 @@ export const Fury: React.FC<{ rage: RageKey[]; g: ResolvedGhost; frame: number; 
         const x = o.x + curl + em.wind * age * (0.7 + 0.5 * hash(n + 2.2)) * (unit / 270);
         const y = o.y - rise;
         const size = unit * (0.26 + 0.85 * Math.pow(u, 0.6)) * (0.8 + 0.5 * hash(n + 6.6)) * (inFront ? 0.55 : 1);
-        const alpha = clamp(Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.8 * (0.55 + 0.45 * dens) * (inFront ? 0.5 : 0.85));
+        const alpha = clamp(Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.8 * (0.55 + 0.45 * dens) * (inFront ? 0.5 * opaciteDevant(y - size * 0.5) : 0.85));
         ctx.globalAlpha = alpha;
         ctx.drawImage(S.smoke, x - size, y - size, size * 2, size * 2);
         // reflets de flammes sur le bas de la volute

@@ -1,7 +1,7 @@
 /** Composition principale : assemble fond, scènes, Ecto, sous-titres, habillage et audio à partir d'une Timeline. */
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import type { Timeline, TimelineScene } from "../src/core/timeline";
+import { OUVERTURE_AVANCE, ouvreSurTableau, type Timeline, type TimelineScene } from "../src/core/timeline";
 import { Background } from "./components/Background";
 import { Captions } from "./components/Captions";
 import { FormatBadge, ProgressBar, SourceBadge } from "./components/Chrome";
@@ -89,7 +89,8 @@ const SceneSlot: React.FC<{ sc: TimelineScene; next?: TimelineScene; tl: Timelin
   const start = sc.index === 0 ? 0 : pull ? pull.from : sc.from - IN;
   const end = next ? next.from : tl.durationInFrames;
   if (frame < start || frame >= end) return null;
-  const f = frame - sc.from;
+  // Ouverture sur un tableau sans révélation calée sur la voix (chiffre, citation…) : entrée déjà faite à la 1re image
+  const f = frame - sc.from + (ouvreSurTableau(sc) && sc.reveals.length === 0 ? OUVERTURE_AVANCE : 0);
   const kind = pull ? "coupe" : sc.scene.transition ?? "glisse";
   const tIn = sc.index === 0 || kind === "coupe" ? 1 : clamp01((frame - start) / IN);
   const nextKind = nextPull ? "fondu" : next?.scene.transition ?? "glisse";
@@ -153,6 +154,12 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
           <Background accent={accent} />
         </div>
       )}
+      {/* Grosse fumée et flammes : derrière les textes et les tableaux, qui restent lisibles pendant la colère */}
+      {!tl.debug?.includes("sans-fantome") && (
+        <div style={{ ...fill, transform: layerTransform(cam, 1.12) }}>
+          <Fury rage={tl.fx.rage} g={g} frame={frame} layer="back" seed={tl.seed} />
+        </div>
+      )}
       <div style={{ ...fill, transform: layerTransform(cam, 1) }}>
         {tl.scenes.map((sc, i) => (
           <SceneSlot key={sc.id} sc={sc} next={tl.scenes[i + 1]} tl={tl} accent={accent} />
@@ -164,7 +171,6 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
       </div>
       {!tl.debug?.includes("sans-fantome") && (
         <div style={{ ...fill, transform: layerTransform(cam, 1.12) }}>
-          <Fury rage={tl.fx.rage} g={g} frame={frame} layer="back" seed={tl.seed} />
           <GhostLayer perf={perf} />
           <Fury rage={tl.fx.rage} g={g} frame={frame} layer="front" seed={tl.seed} />
           <Sweat pulls={tl.pulls} frame={frame} head={{ x: g.x, y: g.y }} unit={hs.unit} />

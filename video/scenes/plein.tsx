@@ -109,10 +109,12 @@ export const Titre: React.FC<SceneProps<"titre">> = ({ sc, f, fps, accent }) => 
   const s = sc.scene;
   const size = fitSize(s.titre, [[20, 110], [34, 92], [50, 80]], 70);
   const pi = enter(f, fps, 0, 200, 14);
+  // Titre sur deux lignes pendant la colère : sans l'icône il remonte, sinon la tête d'Ecto (gros plan) cache des lettres
+  const serre = s.titre.length > 20 && (s.fantome?.colere === "furie" || s.fantome?.colere === "enerve");
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 260, height: 480, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      {s.icone && (
-        <div style={{ marginBottom: 30, transform: `scale(${pi}) rotate(${(1 - pi) * -30}deg)`, padding: 26, borderRadius: 36, background: `${accent}1F`, border: `2px solid ${accent}66` }}>
+    <div style={{ position: "absolute", left: 60, right: 60, top: serre ? 355 : 320, height: 420, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", textAlign: "center" }}>
+      {s.icone && !serre && (
+        <div style={{ marginBottom: 14, transform: `scale(${pi}) rotate(${(1 - pi) * -30}deg)`, padding: 20, borderRadius: 36, background: `${accent}1F`, border: `2px solid ${accent}66` }}>
           <Icon name={s.icone} size={86} color={accent} />
         </div>
       )}

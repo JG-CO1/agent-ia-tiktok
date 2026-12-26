@@ -292,3 +292,9 @@ export function tonsDesScenes(scenes: readonly SceneColere[]): Ton[] {
   }
   return out;
 }
+
+/** Bas de la zone des titres pleine page (px), et hauteur à partir de laquelle la fumée de devant retrouve toute sa densité. */
+const TITRE_BAS = 760;
+const DEVANT_PLEIN = 940;
+/** Opacité (0..1) des volutes qui passent devant Ecto, selon leur hauteur à l'écran : nulles sur les titres. */
+export const opaciteDevant = (y: number) => Math.min(1, Math.max(0, (y - TITRE_BAS) / (DEVANT_PLEIN - TITRE_BAS)));

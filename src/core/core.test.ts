@@ -339,3 +339,57 @@ test("lancer impossible : sans accessoire tenu ou avec un accessoire non lançab
   const tl = buildTimeline(faux, estimatedVoice(faux), { channel: { nom: "N", handle: "H", promesse: "P" }, voiceSrc: "", assetsBase: "x" });
   assert.equal(tl.fx.lancers.length, 1, "seul le lancer du doudou (scène 8) subsiste");
 });
+
+// ---------- Lisibilité : résultat visible d'emblée, fumée jamais devant les titres (demande du propriétaire, 2026-12-26) ----------
+import { opaciteDevant } from "./colere";
+import { resolveGhost } from "../../video/ghost/performance";
+
+/** Épisode dont la 1re scène est un tableau (ligne du 8/12 : le résultat d'abord). */
+function ouvertureTableau() {
+  const ep = EpisodeSchema.parse(structuredClone(demo));
+  const { id, voix, sources } = ep.scenes[0];
+  ep.scenes[0] = { id, voix, sources, type: "comparaison", gauche: { nom: "Ta phrase", points: ["Un suivi d'eau"] }, droite: { nom: "Ton écran", points: ["Le widget"] } } as Episode["scenes"][number];
+  return buildTimeline(ep, estimatedVoice(ep), { channel: { nom: "t", handle: "t", promesse: "t" }, voiceSrc: "", assetsBase: "x" });
+}
+
+test("ouverture en tableau : Ecto ne fonce pas vers la caméra et il est à sa place dès la 1re image", () => {
+  const tl = ouvertureTableau();
+  const fin = tl.scenes[1].from;
+  assert.ok(!tl.beats.some((b) => b.anchor === "camera" && b.frame < fin), "pas de plongée devant le résultat");
+  const premier = tl.beats.find((b) => b.anchor);
+  assert.equal(premier?.frame, 0);
+  assert.match(String(premier?.anchor), /^bas/);
+  const g = resolveGhost({ beats: tl.beats, envelope: tl.envelope, seed: tl.seed, fx: tl.fx }, 0, tl.fps);
+  assert.ok(g.y >= 1480, `Ecto part du bas, pas du centre (y=${g.y})`);
+});
+
+test("ouverture en tableau : les deux colonnes sont déjà affichées à la 1re image, sans son avant le début", () => {
+  const tl = ouvertureTableau();
+  assert.equal(tl.scenes[0].reveals.length, 2);
+  for (const r of tl.scenes[0].reveals) assert.ok(r <= -20, `révélation à ${r}`);
+  for (const c of tl.sfx) assert.ok(c.frame >= 0);
+});
+
+test("ouverture en tableau : la caméra garde le tableau entier dans le cadre", () => {
+  const tl = ouvertureTableau();
+  const plan = buildCameraPlan(tl);
+  assert.equal(plan.segments[0].kind, "zoom-lent");
+  for (let f = 0; f < plan.segments[0].to; f++) {
+    const c = cameraAt(plan, f);
+    assert.ok(540 + c.tx - (540 - 64) * c.scale >= 0, `bord gauche coupé @${f}`);
+    assert.ok(540 + c.tx + (540 - 64) * c.scale <= 1080, `bord droit coupé @${f}`);
+  }
+});
+
+test("ouverture plein écran (accroche) : la plongée vers la caméra est conservée", () => {
+  const tl = demoTl();
+  assert.equal(tl.scenes[0].type, "accroche");
+  assert.ok(tl.beats.some((b) => b.anchor === "camera" && b.frame < tl.scenes[1].from));
+});
+
+test("fumée devant Ecto : elle s'efface avant d'atteindre la zone des titres", () => {
+  assert.equal(opaciteDevant(740), 0);
+  assert.equal(opaciteDevant(400), 0);
+  assert.equal(opaciteDevant(1000), 1);
+  assert.ok(opaciteDevant(850) > 0 && opaciteDevant(850) < 1);
+});

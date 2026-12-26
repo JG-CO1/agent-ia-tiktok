@@ -9,7 +9,7 @@
  *  - amplitudes bornées (zoom ≤ 1,22, translation ≤ 96 px, roulis ≤ 1,3°) pour ne pas fatiguer les yeux ;
  *  - le zoom reste toujours ≥ 1 : aucun bord vide n'apparaît.
  */
-import type { Timeline, TimelineScene } from "../../src/core/timeline";
+import { ouvreSurTableau, type Timeline, type TimelineScene } from "../../src/core/timeline";
 import { STRUGGLE_JERKS } from "../../src/core/pull";
 import { LANCER, lancerAt, rageAt, tremblement, type Lancer, type RageKey } from "../../src/core/colere";
 
@@ -80,6 +80,8 @@ function hash(n: number) {
 
 /** Mouvement préféré selon le rôle narratif de la scène. */
 function preferred(sc: TimelineScene): MoveKind[] {
+  // Ouverture sur un tableau : cadrage plein qui se resserre à peine, jamais de travelling (il coupait le bord du tableau)
+  if (ouvreSurTableau(sc)) return ["zoom-lent"];
   switch (sc.type) {
     case "accroche":
       return ["zoom-lent"];

@@ -128,7 +128,7 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
 - Positions supplémentaires d'Ecto : `gros-plan` (il se rapproche de la caméra, scènes pleines : accroche, titre, cta)
   et `recule` (il laisse la place au visuel). Sans consigne, le moteur varie lui-même sa position et le relance
   à mi-scène : ne surcharge pas `fantome` quand ce n'est pas utile.
-- **Mise en scène automatique (rien à écrire)** : Ecto fonce vers la caméra sur le premier mot mis en valeur de la scène 1 ; chaque tableau (repo, étapes, liste, citation, chiffre, capture, code, terminal) est
+- **Mise en scène automatique (rien à écrire)** : si la scène 1 est un tableau (comparaison, chiffre…), il est affiché en entier dès la 1re image et Ecto reste en bas ; si c'est une `accroche`, Ecto fonce vers la caméra sur le premier mot mis en valeur ; chaque tableau (repo, étapes, liste, citation, chiffre, capture, code, terminal) est
   hissé à la corde par Ecto depuis un côté, tantôt fluide, tantôt d'un coup sec, tantôt en galérant (sueur) ;
   un seul bruitage quand le tableau est en place ; son visage change tout seul environ toutes les 2 secondes.
 - **Plongées vers la caméra** : sur 1 ou 2 phrases vraiment percutantes (hors scène 1), ajoute un temps fort

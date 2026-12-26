@@ -28,6 +28,11 @@ import { planPulls, PULL_LEAD, PULLER_ANCHOR, type Pull } from "./pull";
 export const FPS = 30;
 /** Durée (images) d'un « Ecto attrape la caméra » avant retour à sa position (voir video/camera/camera.ts). */
 const GRAB_LEN = 30;
+/** 1re scène en tableau : son animation d'entrée est déjà faite à la 1re image (le résultat se voit tout de suite). */
+export const OUVERTURE_AVANCE = 30;
+const PLEINE_PAGE = new Set<Scene["type"]>(["accroche", "titre", "cta"]);
+/** Vrai pour une 1re scène qui montre un tableau (ligne éditoriale du 2026-12-08 : le résultat d'abord). */
+export const ouvreSurTableau = (sc: { index: number; type: Scene["type"] }) => sc.index === 0 && !PLEINE_PAGE.has(sc.type);
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 /** Avance de l'image sur la voix au début d'une scène (s). */
@@ -380,6 +385,8 @@ export function buildTimeline(
     const reveals: number[] = [];
     const span = Math.max(12, Math.round(duration * 0.62));
     items.forEach((it, k) => {
+      // Comparaison en ouverture : les deux colonnes sont là dès la 1re image
+      if (i === 0 && scene.type === "comparaison") return void reveals.push(-OUVERTURE_AVANCE);
       let f = Math.round(8 + (k * span) / Math.max(1, items.length));
       if (it.sur_mot) {
         const wi = findWord(tokens, i, it.sur_mot);
@@ -536,7 +543,8 @@ export function buildTimeline(
   // 1) Le hook : dès « scroller » (à défaut, le premier mot d'emphase), Ecto fonce vers l'objectif.
   const hookWords = words.filter((w) => w.scene === 0);
   const hookWord = hookWords.find((w) => /scroll/i.test(w.text)) ?? hookWords.find((w) => w.emphasis) ?? hookWords[0];
-  if (hookWord && !beats.some((b) => b.anchor === "camera" && b.frame < scenes[Math.min(1, scenes.length - 1)].from)) {
+  //    Sauf si la vidéo s'ouvre sur un tableau : il cacherait le résultat (constaté sur les vidéos du 12 au 28/12/2026).
+  if (hookWord && !ouvreSurTableau(scenes[0]) && !beats.some((b) => b.anchor === "camera" && b.frame < scenes[Math.min(1, scenes.length - 1)].from)) {
     beats.push({ frame: Math.max(0, hookWord.from - 4), anchor: "camera", gesture: "attrape", expression: "determine", look: "camera" });
   }
   // 2) Retour à la position de la scène après chaque plongée (sauf si une autre consigne arrive entre-temps)
@@ -582,7 +590,7 @@ export function buildTimeline(
       const t = sc.scene.transition ?? "glisse";
       if (t !== "coupe") sfx.push({ frame: Math.max(0, sc.from - 3), son: t === "flash" ? "impact" : "whoosh", volume: 0.3 });
     }
-    if (sc.type === "chiffre") sfx.push({ frame: sc.from + 40, son: "ding", volume: 0.3 });
+    if (sc.type === "chiffre") sfx.push({ frame: sc.from + 40 - (ouvreSurTableau(sc) ? OUVERTURE_AVANCE : 0), son: "ding", volume: 0.3 });
     if (sc.type === "cta") sfx.push({ frame: sc.from + 10, son: "ding", volume: 0.26 });
     const revealSound: Son | null =
       sc.type === "terminal" ? "clic" : sc.type === "etapes" || sc.type === "liste" || sc.type === "repo" ? "pop" : null;

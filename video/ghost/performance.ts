@@ -454,7 +454,10 @@ export function resolveGhost(perf: Performance, frame: number, fps: number): Res
   let look: Look | undefined;
   for (const b of beats) {
     if (b.frame > frame) break;
-    if (b.anchor && b.anchor !== anchor) {
+    if (b.anchor && b.frame <= 0) {
+      // place de départ : il y est déjà à la 1re image (pas de trajet depuis le centre)
+      prevAnchor = anchor = b.anchor;
+    } else if (b.anchor && b.anchor !== anchor) {
       prevAnchor = anchor;
       anchor = b.anchor;
       anchorFrame = b.frame;
