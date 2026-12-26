@@ -1025,10 +1025,7 @@
    },
    "main": true
   },
-  "e4-QUA-4": {
-   "film": 1.35,
-   "main": true
-  },
+  "e4-QUA-4": {"film": 1.78, "g": {"l": -0.085}, "main": true},
   "e4-QUA-5": {
    "qui": [
     "n99",
@@ -1087,10 +1084,7 @@
    },
    "main": true
   },
-  "e4-PLE-6": {
-   "film": 1.35,
-   "main": true
-  },
+  "e4-PLE-6": {"film": 1.45, "g": {"t": -0.09}, "main": true},
   "e4-SM-POR-2": {
    "film": 1.35,
    "g": {
