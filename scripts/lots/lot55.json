@@ -1,0 +1,40 @@
+{
+ "lot": 55,
+ "regle": 37,
+ "transcrit": true,
+ "videos": {
+  "humour-tas-mange": {
+   "n": "142",
+   "dossier": "video_C_tas_mange",
+   "fichier": "VIDEO_C_TAS_MANGE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville",
+   "rappel": "Abonne-toi, y'a de la place à table.",
+   "motsMin": 120,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une rue vide au soleil de fin d'après-midi ; au milieu, une mamie minuscule en chaussons, un petit panier au bras, qui nous regarde sans bouger ; devant nous, un facteur deux fois plus grand qu'elle, figé, une goutte sur le front",
+      "mouvement": "rien ne bouge, sauf la goutte qui coule et les lettres qui tremblent dans sa main ; puis les chaussons glissent d'un pas vers nous",
+      "son": "frot, frot : les pantoufles, puis un oiseau qui se tait",
+      "bandeau": "POURQUOI IL A PEUR D'ELLE ?"
+     },
+     {
+      "image": "le ciel : trente voisins ronds comme des ballons flottent au-dessus des toits, attachés aux cheminées par une ficelle",
+      "mouvement": "l'un d'eux arrose ses fleurs d'en haut, la goutte tombe jusqu'à nous",
+      "son": "vent, cordes qui grincent, arrosoir",
+      "bandeau": "C'EST MON QUARTIER"
+     },
+     {
+      "image": "le visage souriant de la mamie, tout près, qui remplit l'écran",
+      "mouvement": "elle penche la tête, ses lunettes brillent, elle ouvre la bouche",
+      "son": "une respiration, puis le gong",
+      "bandeau": "NE RÉPONDS PAS"
+     }
+    ],
+    "pourquoi": "la recette demande le danger à l'image dès la première seconde, immobile, face à nous : un grand facteur terrorisé par une toute petite mamie pose la question tout seul (de quoi a-t-il peur ?). Le ciel de voisins est l'image la plus folle, mais elle donne la réponse trop tôt : elle garde sa surprise à 14 secondes. Le gros plan de la mamie est gardé pour la question, à 3 secondes, où il fait le premier choc."
+   }
+  }
+ }
+}

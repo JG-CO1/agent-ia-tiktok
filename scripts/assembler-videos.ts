@@ -149,6 +149,7 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "niveau99-ep4": { n: "139", slug: "niveau99-ep4", dossier: "niveau99" },
   "maternite-lumiere": { n: "140", slug: "maternite-lumiere", dossier: "maternite" },
   "humour-cinema-rire": { n: "141", slug: "humour-cinema-rire", dossier: "cinerire" },
+  "humour-tas-mange": { n: "142", slug: "humour-tas-mange", dossier: "tasmange" },
   "regle-pull": { n: "89", slug: "regle-pull", dossier: "pull" },
 };
 const id = process.argv[2];
