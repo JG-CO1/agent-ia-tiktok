@@ -72,7 +72,7 @@ L += ["", "RETOURNEMENT", "", R.get("twist", ""), "", "TEXTE FINAL À L'ÉCRAN",
 (OUT / "publication.txt").write_text("\n".join([
     "NE PAS PUBLIER : Gabriel regarde d'abord.", "",
     f"TITRE ({len(P['titre'])}/100 caractères) : {P['titre']}", "", "BIO (à placer sous la vidéo) :", bio, "",
-    "FICHIERS :", f"- YouTube : {V['fichier']} (avec notre musique)",
+    "FICHIERS :", f"- YouTube : {V['fichier']} (avec la musique)",
     f"- TikTok et Instagram : {SANS} (voix, bruitages et ambiances ; la musique s'ajoute depuis la bibliothèque de l'application)", "",
     "MINIATURES : miniature.jpg, miniature_b.jpg", ""]))
 

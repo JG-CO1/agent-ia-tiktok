@@ -1,7 +1,7 @@
 # « Le Dernier Prénom » : scénario, combats coup par coup, tenues, sons
 
 Écrit le 26 décembre 2026 à partir de `docs/MINI-SERIE-LE-DERNIER-PRENOM.md` et de `docs/REGLES-SCENARIO-COMBATS.md` (branche main).
-**Rien n'est publié avant que Gabriel ait vu le film.** État : scénario écrit, aucune voix enregistrée, aucune image rendue.
+**Rien n'est publié avant que Gabriel ait vu le film. La fabrication ne démarre pas sans son accord** (26 décembre au soir). État : scénario écrit, aucune voix enregistrée, aucune image rendue.
 
 ## 1. Le format
 
@@ -102,7 +102,7 @@ Coups nommés, affichés une seule fois chacun sur l'image figée :
 | 0:36 | La vapeur se coupe en deux. Carton **IRIS « LAME »**, accroupie sur l'antenne. « C'est mon toit. » | Souffle, note tenue |
 | 0:40 | **Échange 1.** Elle est partout. Le linge tombe en bandes, l'antenne glisse en deux morceaux. Deux coups encaissés, deux braises | Sifflements |
 | 0:48 | **FIL DE PLUIE.** La pluie s'arrête, se fend, retombe. Il perd le M, le rattrape au bord du vide, cinq braises | Silence, puis toute la pluie d'un coup |
-| 0:56 | **Échange 2.** Corps à corps, genou, coude, tête. Il la touche enfin : elle traverse le panneau publicitaire. Elle revient deux fois plus vite. Sept braises | Thème de combat plein |
+| 0:56 | **Échange 2.** Corps à corps, genou, coude, tête. Il la touche enfin : elle traverse le panneau publicitaire. Elle revient deux fois plus vite. Sept braises | La funk, à fond |
 | 1:05 | **COUP DE BRAISE** contre **tranchant**, au même instant, grand ralenti. **Page manga CRAC.** Le toit cède. Ils passent trois étages, une cuisine, une chambre, un garage | Basse, trois planchers |
 | 1:14 | Tous les deux à terre, dans la poussière. Ils se relèvent en même temps. Aucun ne sourit | Respirations |
 | 1:18 | Sa veste est déchirée : **une médaille blanche et or**. Maël recule. « T'es avec eux ? » | Coupure de la musique |
@@ -124,9 +124,9 @@ Coups nommés, affichés une seule fois chacun sur l'image figée :
 | 0:31 | **BRAISE FENDUE.** Elle ouvre la doudoune de haut en bas, il frappe dedans. Ralenti. **Tous les sons avalés ressortent d'un coup. Page manga BOUM** | Le plus gros son de la série |
 | 0:38 | Ils sortent en titubant. La nuit devient blanche. Carton **LES JUMEAUX MIDI**. À deux voix : « Il est midi. » | Bourdon de projecteurs |
 | 0:42 | **PLEIN SOLEIL.** Deux poings, deux côtés, un seul instant. Maël perd deux lettres, il en reste une. Il les ramasse en rampant sous les coups | Cymbale inversée |
-| 0:50 | **Un contre un.** Maël prend celui de gauche, elle prend celui de droite : **son frère**. Il frappe pour de vrai, sans hésiter. Elle encaisse, elle répond, elle ne parle pas | Thème de combat, violons |
+| 0:50 | **Un contre un.** Maël prend celui de gauche, elle prend celui de droite : **son frère**. Il frappe pour de vrai, sans hésiter. Elle encaisse, elle répond, elle ne parle pas | La funk |
 | 1:00 | Les Jumeaux échangent leurs adversaires en plein vol. Maël et Iris font pareil un temps plus tôt : les Jumeaux se percutent. Ça ne suffit pas, ils se relèvent | Choc métallique |
-| 1:06 | Dernier assaut à quatre, douze coups en trois secondes. Les projecteurs éclatent un par un. La nuit revient | Montée à 129 battements par minute |
+| 1:06 | Dernier assaut à quatre, douze coups en trois secondes. Les projecteurs éclatent un par un. La nuit revient | Montée, la funk à fond |
 | 1:12 | Les deux Jumeaux tombent à genoux. Iris a la médaille de son frère dans la main. Elle ne la rend pas. « Pour rendre un prénom, faut donner le tien. » | Pluie |
 | 1:18 | Retour chez Mamie. Le tablier s'ouvre : **une médaille brouillée**. La petite grise porte la main à son cœur. « Mamie… c'est toi qui l'as ? » | Coupure de la musique |
 | 1:24 | Le visage de Mamie. Noir. Texte : **ELLE PROTÈGE QUI ?** puis l'abonnement | Un *ting* |
@@ -141,13 +141,13 @@ Coups nommés, affichés une seule fois chacun sur l'image figée :
 |---|---|---|
 | 0:00 | Éclair. Mamie et Minuit échangent huit coups en deux secondes. Elle traverse le cadran. Le bol se casse. **Première fois qu'elle le renverse** | Tonnerre, verre, faïence |
 | 0:04 | Ses lettres tombent. Il reprend la médaille brouillée. « J'voulais pas que tu paies. » | Thème triste, trois notes |
-| 0:09 | **23:57, phase 1.** Maël et Iris attaquent ensemble. Minuit se sert des forces volées : le son se coupe, puis deux Minuit en miroir | Thème du boss |
+| 0:09 | **23:57, phase 1.** Maël et Iris attaquent ensemble. Minuit se sert des forces volées : le son se coupe, puis deux Minuit en miroir | La funk entre |
 | 0:18 | Il renvoie FIL DE PLUIE à Iris. Elle prend le coup à la place de Maël et tombe par le trou du cadran. **Elle se rattrape à une aiguille**, hors combat | Câble, vent |
 | 0:23 | **23:58, phase 2.** Il ouvre le manteau. Des centaines de prénoms de néon en sortent et lui font un corps de vingt mètres | Chœur grave, basse |
 | 0:28 | Maël court sur les lettres géantes, elles s'effondrent sous lui. Il est écrasé contre les engrenages, trois fois. Cinq braises | Engrenages, trois impacts |
 | 0:37 | Minuit referme le poing sur la médaille de la petite. **Elle se brise. Les quatre lettres tombent en cendre** | Tout se coupe |
 | 0:41 | Très gros plan sur les yeux de Maël. La sixième, la septième braise. **Et une huitième, sur sa peau** | Le cœur, puis plus rien |
-| 0:44 | **23:59, phase 3.** Il ne parle pas. Il avance. Il prend les coups de face et il continue d'avancer | Thème du boss retourné, 129 battements par minute |
+| 0:44 | **23:59, phase 3.** Il ne parle pas. Il avance. Il prend les coups de face et il continue d'avancer | La funk, à fond |
 | 0:50 | **LES DOUZE COUPS, rendus.** 1… 2… 3… les mêmes chiffres énormes, la même cloche qu'à l'épisode 1. Chaque frappe arrache un rang de médailles. Les prénoms s'envolent et retombent en pluie de néon sur la ville | Une cloche par coup |
 | 1:01 | Dans la rue, des gens gris lèvent la tête et reprennent leurs couleurs. Le frère d'Iris aussi | Voix de foule |
 | 1:04 | Au onzième, son **Ë** lui revient. Le **douzième** à minuit pile, grand ralenti. **Page manga BOUM.** Le cadran éclate | La cloche de minuit |
@@ -201,14 +201,14 @@ Une seule prise par voix. Les noms, les chiffres, les jours et les bruits s'écr
 
 ## 10. La musique et les sons
 
-Compositions originales du studio, 0 crédit tant que les droits de la musique payante ne sont pas vérifiés. Tempo commun de 129 battements par minute, basses très présentes, montées sur les moments forts.
+**Combats : la funk « Impacto Mandalão », choisie et fournie par Gabriel** (176 battements par minute ; la basse entre sur le premier vrai coup, se coupe aux silences, passe étouffée sous une voix : `scripts/longue/musique_funk.py`). Le MP3 ne va jamais seul dans le dépôt, qui est public. Tout le reste : compositions originales du studio, 0 crédit, basses très présentes, montées sur les moments forts.
 
 | Thème | Où |
 |---|---|
 | Rue des Néons : basse lourde, pluie, une note de néon | Arrivées |
-| Minuit, thème du boss : cloche, chœur grave, basse saturée ; se retourne contre lui à l'épisode 4 | Épisodes 1 et 4 |
+| Minuit, thème du boss : cloche et chœur grave, avant et entre ses combats ; pendant les coups, la funk | Épisodes 1 et 4 |
 | Tonnerre : percussions, mains, bol qui tinte | Entraînement |
-| Lame : cordes rapides, aigus coupés net | Iris |
+| Lame : cordes rapides, aigus coupés net | Iris, avant le duel |
 | Braise : le thème de Maël ; quatre notes, une par lettre ; il en manque une jusqu'au onzième coup | Partout, complet seulement à la fin |
 | Sans prénom : piano seul | Moments tristes |
 
