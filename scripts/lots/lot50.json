@@ -113,6 +113,21 @@
     "À 37,5-39,7 s, gros plan voulu sur le petit pain moche : les deux personnages sont coupés par le bord.",
     "Dans la chambre (57 à 61 s), les onze soirs s'enchaînent en fondus : la fille apparaît en double un court instant, c'est voulu."
    ]
+  },
+  "regle-gant": {
+   "corrections": [
+    "À 49,6 s, au changement de plan, les lunettes de papi revenaient d'un coup sur son nez et le gant disparaissait de sa main : la pose continue maintenant jusqu'à ce que la cuisine soit éteinte (111 images refaites, le reste de l'image et le son sont inchangés)."
+   ],
+   "limites": [
+    "À 50 s, la cuisine s'éteint avant que la foire s'allume : l'image est presque noire pendant deux images, c'est l'effet voulu."
+   ]
+  },
+  "humour-avis": {
+   "corrections": [],
+   "limites": [
+    "À 3,2 s, le plan part de la photo de la chambre puis recule : Maya et sa mère sont coupées par les bords pendant une seconde, puis entières.",
+    "De 46,5 à 50,6 s, la musique s'arrête exprès pendant que la cuisine s'éteint et que les cinq étoiles s'allument."
+   ]
   }
  }
 }

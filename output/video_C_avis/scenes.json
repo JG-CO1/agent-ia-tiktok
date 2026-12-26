@@ -1,0 +1,512 @@
+{
+ "titre": "Ma famille me met des NOTES… ma mère m'a donné 2 étoiles 😂",
+ "duree_s": 71.68,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 160,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Deux étoiles",
+   "debut_s": 0,
+   "fin_s": 3.21,
+   "texte": "Ma mère m'a mis deux étoiles. Sur cinq.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Ma mère m'a mis deux étoiles. Sur cinq.",
+     "debut_s": 0.11,
+     "fin_s": 3.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 0.96,
+     "image": "un panneau de cinq étoiles tombe du plafond et s'accroche ; trois étoiles s'éteignent"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 0.96,
+     "duree_s": 1.1,
+     "image": "sa mère, d'un doigt très sérieux"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 2.07,
+     "duree_s": 1.09,
+     "image": "« Sur cinq. »"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Non conforme",
+   "debut_s": 3.21,
+   "fin_s": 6.97,
+   "texte": "Chambre non conforme à la photo. Quelle photo ?!",
+   "repliques": [
+    {
+     "qui": "mere",
+     "texte": "Chambre non conforme à la photo.",
+     "debut_s": 3.21,
+     "fin_s": 5.44
+    },
+    {
+     "qui": "maya",
+     "texte": "Quelle photo ?!",
+     "debut_s": 5.55,
+     "fin_s": 6.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.15,
+     "duree_s": 2.33,
+     "image": "« Chambre non conforme à la photo. » : la photo, puis la chambre"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.49,
+     "duree_s": 1.42,
+     "image": "« Quelle photo ?! » : un pull tombe du lustre"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le dessert",
+   "debut_s": 6.97,
+   "fin_s": 12.53,
+   "texte": "Dans ma ville, tout le monde note tout le monde. En dessous de trois étoiles… pas d'dessert.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Dans ma ville, tout le monde note tout le monde. En dessous de trois étoiles… pas d'dessert.",
+     "debut_s": 6.97,
+     "fin_s": 12.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 6.91,
+     "duree_s": 2.74,
+     "image": "dans ma ville, tout le monde a sa note"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 9.65,
+     "duree_s": 2.82,
+     "image": "en dessous de trois étoiles : pas d'dessert"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Tiède",
+   "debut_s": 12.53,
+   "fin_s": 16.35,
+   "texte": "Bonjour reçu à huit heures. Tiède. Tiède ?!",
+   "repliques": [
+    {
+     "qui": "pere",
+     "texte": "Bonjour reçu à huit heures. Tiède.",
+     "debut_s": 12.53,
+     "fin_s": 15.21
+    },
+    {
+     "qui": "maya",
+     "texte": "Tiède ?!",
+     "debut_s": 15.08,
+     "fin_s": 16.24
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 12.47,
+     "duree_s": 2.55,
+     "image": "« Bonjour reçu à huit heures. Tiède. »"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 15.02,
+     "duree_s": 1.27,
+     "image": "« Tiède ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le chien",
+   "debut_s": 16.35,
+   "fin_s": 25.56,
+   "texte": "Même le chien m'a notée. Une étoile. Croquettes : trois minutes de retard. Il sait même pas écrire ! Il a fait une vidéo.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Même le chien m'a notée. Une étoile. Croquettes : trois minutes de retard.",
+     "debut_s": 16.35,
+     "fin_s": 21.54
+    },
+    {
+     "qui": "maya",
+     "texte": "Il sait même pas écrire !",
+     "debut_s": 21.6,
+     "fin_s": 23.68
+    },
+    {
+     "qui": "mere",
+     "texte": "Il a fait une vidéo.",
+     "debut_s": 23.83,
+     "fin_s": 25.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 16.29,
+     "duree_s": 2.74,
+     "image": "même le chien l'a notée : une étoile"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 19.03,
+     "duree_s": 2.51,
+     "image": "« Croquettes : trois minutes de retard »"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 21.54,
+     "duree_s": 2.23,
+     "image": "« Il sait même pas écrire ! »"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 23.77,
+     "duree_s": 1.72,
+     "image": "« Il a fait une vidéo. »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "J'ai tout donné",
+   "debut_s": 25.56,
+   "fin_s": 32.17,
+   "texte": "Alors j'ai tout donné. La vaisselle. Le sourire. J'ai tenu la porte à un escargot.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Alors j'ai tout donné. La vaisselle. Le sourire. J'ai tenu la porte à un escargot.",
+     "debut_s": 25.56,
+     "fin_s": 31.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 25.5,
+     "duree_s": 2.06,
+     "image": "« Alors j'ai tout donné. »"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 27.55,
+     "duree_s": 0.99,
+     "image": "la vaisselle"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 28.54,
+     "duree_s": 1.14,
+     "image": "le sourire"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 29.69,
+     "duree_s": 2.42,
+     "image": "elle tient la porte à un escargot"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "L'escargot",
+   "debut_s": 32.17,
+   "fin_s": 33.69,
+   "texte": "Dix-huit minutes.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Dix-huit minutes.",
+     "debut_s": 32.17,
+     "fin_s": 33.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 32.11,
+     "duree_s": 1.52,
+     "image": "dix-huit minutes : la nuit tombe, la minuterie s'éteint, il fait demi-tour"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Atchoum",
+   "debut_s": 33.69,
+   "fin_s": 40.07,
+   "texte": "Deux virgule neuf ! Allez, allez, allez… Atchoum ! On n'a pas été prévenus.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Deux virgule neuf ! Allez, allez, allez… Atchoum !",
+     "debut_s": 33.69,
+     "fin_s": 37.82
+    },
+    {
+     "qui": "pere",
+     "texte": "On n'a pas été prévenus.",
+     "debut_s": 38.15,
+     "fin_s": 39.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 33.63,
+     "duree_s": 1.37,
+     "image": "« Deux virgule neuf ! »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 35,
+     "duree_s": 1.71,
+     "image": "« Allez, allez, allez… » : un brin de laine"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 36.71,
+     "duree_s": 1.37,
+     "image": "« ATCHOUM ! »"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 38.09,
+     "duree_s": 1.92,
+     "image": "« On n'a pas été prévenus. »"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le grille-pain",
+   "debut_s": 40.07,
+   "fin_s": 46.45,
+   "texte": "MAIS J'SUIS PAS UN GRILLE-PAIN ! Ah non. Lui, il a quatre virgule huit.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "MAIS J'SUIS PAS UN GRILLE-PAIN !",
+     "debut_s": 40.07,
+     "fin_s": 41.84
+    },
+    {
+     "qui": "mamie",
+     "texte": "Ah non. Lui, il a quatre virgule huit.",
+     "debut_s": 42.36,
+     "fin_s": 45.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 40.01,
+     "duree_s": 2.29,
+     "image": "« MAIS J'SUIS PAS UN GRILLE-PAIN ! »"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 42.3,
+     "duree_s": 1.07,
+     "image": "« Ah non. » : mamie ne lève pas les yeux"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 43.36,
+     "duree_s": 3.03,
+     "image": "« Lui, il a quatre virgule huit. »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Cinq étoiles",
+   "debut_s": 46.45,
+   "fin_s": 54.13,
+   "texte": "Et là… cinq étoiles. Mon p'tit frère. Elle me laisse gagner à la console. Elle croit que je l'vois pas.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et là… cinq étoiles. Mon p'tit frère.",
+     "debut_s": 46.45,
+     "fin_s": 49.9
+    },
+    {
+     "qui": "frere",
+     "texte": "Elle me laisse gagner à la console. Elle croit que je l'vois pas.",
+     "debut_s": 50.15,
+     "fin_s": 53.59
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 46.39,
+     "duree_s": 4.27,
+     "image": "la cuisine s'éteint, cinq étoiles s'allument, montent, et la cuisine devient un ciel"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 50.66,
+     "duree_s": 1.33,
+     "image": "elle le laisse gagner à la console"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 51.99,
+     "duree_s": 2.08,
+     "image": "« Elle croit que je l'vois pas. »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Les téléphones",
+   "debut_s": 54.13,
+   "fin_s": 58.89,
+   "texte": "Plus personne a parlé. Ma mère a changé son avis. Mon père aussi.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Plus personne a parlé. Ma mère a changé son avis. Mon père aussi.",
+     "debut_s": 54.13,
+     "fin_s": 58.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 54.07,
+     "duree_s": 1.6,
+     "image": "plus personne a parlé"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 55.67,
+     "duree_s": 1.75,
+     "image": "sa mère a changé son avis"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 57.42,
+     "duree_s": 1.41,
+     "image": "son père aussi ; et le chien : une étoile et demie"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Merci",
+   "debut_s": 58.89,
+   "fin_s": 67.25,
+   "texte": "C'est trop mignon. Merci, frérot. De rien. C'est sponsorisé. Par qui ?! Par tes frites.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "C'est trop mignon. Merci, frérot.",
+     "debut_s": 58.89,
+     "fin_s": 61.65
+    },
+    {
+     "qui": "frere",
+     "texte": "De rien. C'est sponsorisé.",
+     "debut_s": 61.8,
+     "fin_s": 63.95
+    },
+    {
+     "qui": "maya",
+     "texte": "Par qui ?!",
+     "debut_s": 63.99,
+     "fin_s": 65.15
+    },
+    {
+     "qui": "frere",
+     "texte": "Par tes frites.",
+     "debut_s": 65.31,
+     "fin_s": 66.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 58.83,
+     "duree_s": 2.91,
+     "image": "« C'est trop mignon. Merci, frérot. »"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 61.74,
+     "duree_s": 2.19,
+     "image": "« De rien. C'est sponsorisé. »"
+    },
+    {
+     "id": "s12p3",
+     "debut_s": 63.93,
+     "duree_s": 1.31,
+     "image": "« Par qui ?! »"
+    },
+    {
+     "id": "s12p4",
+     "debut_s": 65.25,
+     "duree_s": 1.94,
+     "image": "« Par tes frites. »"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 67.25,
+   "fin_s": 70.65,
+   "texte": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et toi, ta famille, elle te mettrait combien d'étoiles ?",
+     "debut_s": 67.25,
+     "fin_s": 70.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 67.19,
+     "duree_s": 4.46,
+     "image": "et toi, ta famille, elle te mettrait combien d'étoiles ? le grille-pain se vexe"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ta famille, elle te mettrait combien d'étoiles ?"
+}
