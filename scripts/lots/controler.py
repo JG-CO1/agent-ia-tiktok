@@ -54,6 +54,10 @@ def mesurer_musique():
 run_b = lambda *a: subprocess.run(a, capture_output=True).stdout
 R["musique"] = mesurer_musique()
 SM = F.replace(".mp4", "_SANS_MUSIQUE.mp4")
+PISTE = f"histoires/sorties/{id_}/audio-sans-musique.m4a"
+# Absente ou plus vieille que la vidéo ou que sa piste : on la refait ici (image copiée), pour contrôler en une seule fois les deux fichiers livrés.
+if os.path.exists(PISTE) and (not os.path.exists(SM) or os.path.getmtime(SM) < max(os.path.getmtime(F), os.path.getmtime(PISTE))):
+    subprocess.run(["python3", "scripts/lots/version-sans-musique.py", F, PISTE], check=True)
 if os.path.exists(SM):
     md5 = lambda f: run("ffmpeg", "-v", "error", "-i", f, "-map", "0:v:0", "-c", "copy", "-f", "md5", "-").stdout.strip()
     z = run("ffmpeg", "-hide_banner", "-nostats", "-i", SM, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-").stderr; z = z[z.rfind("Summary:"):]
