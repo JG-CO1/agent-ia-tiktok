@@ -135,5 +135,46 @@
     "pourquoi": "le plus grand décor de la série dès la première image ; le compte des quatre secondes donne la raison de rester"
    }
   }
+ },
+ "remarques": {
+  "niveau99-ep1-v2": {
+   "corrections": [
+    "Trois images parasites aux changements de plan remplacées (3,1, 17,8 et 46,5 s).",
+    "Image allégée pour passer sous la limite de 100 Mo de GitHub, ressemblance mesurée de 98 % avec l'original."
+   ],
+   "limites": [
+    "Les coups sont filmés serré : Elio ou Cendre est coupé par un bord dans 14 plans sur 54, de 0,6 à 2,5 s chacun.",
+    "Le contrôle de physique signale 13 alertes graves, toutes dans le combat (Elio et Cendre au corps à corps, déplacements d'Elio) : ce sont les déplacements éclair et les coups au contact, voulus. Les 44 images d'impact du film ont été regardées avant, pendant et après."
+   ]
+  },
+  "niveau99-ep2-v2": {
+   "corrections": [
+    "Quatre images parasites aux changements de plan remplacées (5,0, 13,4 et 18,4 s)."
+   ],
+   "limites": [
+    "C'est le Short le plus serré : 36 plans sur 58 montrent les personnages entiers (62 %, l'objectif est 67 %). Ce sont les gros plans du combat contre Bako, voulus.",
+    "Le dernier plan est un gros plan de 6,4 s : Nino retient Bako par la main.",
+    "Le contrôle de physique signale 21 alertes graves, toutes dans le combat (chocs contre Bako, vols de Nino dans les piliers) : ce sont les déplacements éclair et les coups au contact, voulus. Les 44 images d'impact du film ont été regardées avant, pendant et après."
+   ]
+  },
+  "niveau99-ep3-v2": {
+   "corrections": [
+    "Deux images parasites aux changements de plan remplacées (15,2 et 68,0 s)."
+   ],
+   "limites": [
+    "Vers 1,6 s et 32 s, une forte lumière blanche couvre l'image un instant : c'est l'onde de choc de Madame Silence.",
+    "Le contrôle de physique signale 25 alertes graves, toutes dans le combat (les trois chutes de Nino, qui s'enfonce dans le mur et les gravats) : ce sont les déplacements éclair et les coups au contact, voulus. Les 44 images d'impact du film ont été regardées avant, pendant et après."
+   ]
+  },
+  "niveau99-ep4-v2": {
+   "corrections": [
+    "Deux images parasites aux changements de plan remplacées (30,5 et 58,4 s).",
+    "Quand le poing s'arrête, la musique de marque revenait par erreur dans le silence. Elle est retirée : le silence est total, comme dans le film."
+   ],
+   "limites": [
+    "À 20,5 s, Cendre est coupé en haut et à gauche pendant 2,8 s : on doit sentir qu'il est immense.",
+    "Le contrôle de physique signale 22 alertes graves, toutes dans le combat (échanges en plein ciel, à travers le toit et les nuages) : ce sont les déplacements éclair et les coups au contact, voulus. Les 44 images d'impact du film ont été regardées avant, pendant et après."
+   ]
+  }
  }
 }

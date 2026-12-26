@@ -99,7 +99,7 @@ K = [f"# Contrôles de « {P['titre']} »", "", "Mesures faites sur le MP4 livr�
      f"- Décodage complet : {len(C['erreurs'])} erreur",
      f"- Images noires : {len(C['noir'])} ; images figées : {len(C['fige'])} ; silences de plus de 1,2 s : {', '.join(C['silence']) or 'aucun'}",
      f"- Niveau sonore : {C['loudness']['I']} LUFS, crête {C['loudness']['crete']} dBFS",
-     f"- Voix et mixage : décalages mesurés {', '.join(str(q['decalage_ms']) + ' ms' for q in C['synchro'])}",
+     f"- Voix et mixage : décalages mesurés {', '.join(str(q['decalage_ms']) + ' ms' if q['corr'] > 0.1 else f"pas de voix à {q['t']} s" for q in C['synchro'])}",
      f"- Plans : {C['plans']} ; coupes retrouvées dans l'image : {C['coupes_vues']}",
      f"- Physique 3D : {C['physique'].strip()}",
      f"- Cadrage : {json.dumps({k: C['cadrage'][k] for k in ('entiers', 'coupes', 'gros_plans', 'graves', 'moyennes')}, ensure_ascii=False)}",

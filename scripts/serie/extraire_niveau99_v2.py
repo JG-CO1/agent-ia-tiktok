@@ -92,7 +92,7 @@ for ID in sys.argv[2:] or [k for k in X if k != "_"]:
     while i < total:
         if not fen[i]: i += 1; continue
         j = i
-        while j < total and any(fen[j:j + 45]): j += 1
+        while j < total and any(fen[j:j + E.get("silence_max", 45)]): j += 1
         plages.append([round(i / 30, 3), round(j / 30, 3)]); i = j
     tc = next(((q["t0"] + E["chute"] - q["f0"]) for q, r in zip(table, table[1:]) if q["f0"] <= E["chute"] < q["f0"] + r["t0"] - q["t0"]), None)
     v = np.concatenate(voix); os.makedirs(f"histoires/sorties/{ID}", exist_ok=True)
