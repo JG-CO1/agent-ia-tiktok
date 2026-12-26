@@ -7,6 +7,7 @@ import { PI, alea, borne, debout, fen, k01, lisse, mel, mixP, pt, type Mb, type 
 import { flechit, mainDe, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
 import { corpsDe, semelle } from "../../../physique/corps";
 import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
+import { doux } from "../../doux";
 import { H, K, deb, fin, parle, type Seg } from "./coupe";
 import { ARCHE, BORD, MARCHES, PILIER, R_PIL, X_MUR, Z_MUR, yMarche } from "./decor";
 import { RADEAU, haut, lache } from "./sol";
@@ -218,7 +219,7 @@ export type Joueurs = { nino: ActeurM; bako: ActeurM | null };
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
 export function jeu(d: Donnees, T: number): Joueurs {
   const c = CACHE.get(d); if (c && c.T === T) return c.j;
-  const s = H.seg(d, T) as Seg, a = corpsNino(d, T, s), b = corpsBako(d, T, s), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture });
+  const s = H.seg(d, T) as Seg, a = doux(d, T, "bako-nino", (t) => corpsNino(d, t, H.seg(d, t) as Seg), ECH.nino)!, b = doux(d, T, "bako-bako", (t) => corpsBako(d, t, H.seg(d, t) as Seg), ECH.bako), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture });
   const j: Joueurs = { nino: perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: 9 }), bako: b && perso("bako", b.p, b.ry, b.pose, b.face, { ...f(b), n: 20 }) };
   CACHE.set(d, { T, j }); return j;
 }

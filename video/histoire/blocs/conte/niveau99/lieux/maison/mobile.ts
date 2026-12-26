@@ -2,12 +2,12 @@
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 import { eclats, nuance, repere } from "../../../atelier/decors";
 import { PI, alea, k01, lisse, mel, tr, type M4, type V3 } from "../../../fleurs/poses";
-import { apres, lueur, m3, ou, photo, type Cam3, type Donnees } from "../../commun";
+import { apres, bille, lueur, m3, nombre, ou, photo, type ActeurM, type Cam3, type Donnees } from "../../commun";
 import { texAnneau } from "../../toile";
 import { K, type Phase } from "./coupe";
 import { VITRES, ampoule, chaise } from "./decor";
-import { CH_ELIO, CH_NINO, HAUT, PORTE, REVERBERES, TABLE } from "./geo";
-import { MERE, photoA, surTable, type Gens } from "./jeu";
+import { CH_ELIO, CH_NINO, HAUT, PORTE, REVERBERES, TABLE, TOUR } from "./geo";
+import { MERE, billeToi, photoA, surTable, type Gens } from "./jeu";
 
 const NUIT: Phase[] = ["ouv", "zero", "manteau", "quatre", "pleure"];
 /** Angle du battant (rad, vers l'intérieur). */
@@ -83,7 +83,13 @@ export function mobile(d: Donnees, T: number, ph: Phase, G: Gens): ListeO {
   suspension(L, balance(d, T, ph), eclairage(d, T, ph).on); table(L, d, T, ph, ph === "manteau" && !G.elio /* la scène posée des miniatures */); if (ph === "pates") fourchettes(L, d, T, G);
   const f = photoA(d, T, ph); photo(L, [0, 0, 0], 0, { M: tr(null, f.p, [f.rx, f.ry, 0], undefined, "YXZ"), noms: f.noms, s: 1.05 });
   if (ph === "mere") { const o = K(d).mere, a: V3 = [MERE[0] - 0.62, 1.55, MERE[2] - 0.1], t = T - o.lache, tc = Math.sqrt((2 * 1.5) / 14), M = (p: V3, r: V3) => tr(null, p, r); if (t < tc) { cy(L, [0, 0.1, 0], [0.5, 0.2, 0.5], "#8FB4DC", "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); cy(L, [0, 0.19, 0], [0.6, 0.05, 0.6], BLANC, "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); } else eclats(L, T, o.lache + tc, [a[0] - 0.12, 0.08, a[2]], { n: 26, v: 2.4, dir: [0, 0.7, 0], c: ["#8FB4DC", "#F4F3EC", "#6F98C6"], k: "lisse", e: 0.2 }); }
+  if (ph === "toi" && G.nino) toi(L, d, T, G.nino);
   return L;
+}
+/** Short, dernière scène : le « 20 » de la tour s'allume derrière la fenêtre, et la bille « SAUVEGARDE » dans sa paume, tournée vers nous (la caméra y reste de face). */
+function toi(L: ListeO, d: Donnees, T: number, n: ActeurM): void {
+  const face: V3 = [-15.2, 1.5, 3.2], v = k01(T, K(d).toi.vingt, K(d).toi.vingt + 0.12) * (T > K(d).toi.vingt + 0.2 && T < K(d).toi.vingt + 0.3 ? 0.45 : 1); if (v > 0.02) { nombre(L, tr(null, [TOUR[0], TOUR[1] + 16.5, TOUR[2] + 12.4], undefined, 5.6), 20, v, false); lueur(L, [TOUR[0], TOUR[1] + 16.5, TOUR[2] + 13.5], face, 13, 0.6 * v); }
+  const b = billeToi(d, T, n); if (b.k > 0.02) bille(L, b.p, { T, cam: { pos: face, look: b.p, fov: 40 }, k: b.k, taille: (0.36 + 0.02 * Math.sin(PI * T)) * b.k + 0.001, etiquette: b.k > 0.5 ? "SAUVEGARDE" : undefined });
 }
 export const casse = eclats;
 

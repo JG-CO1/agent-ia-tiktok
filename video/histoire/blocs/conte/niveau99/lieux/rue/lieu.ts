@@ -4,6 +4,7 @@ import { fondre, liste, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { borne, k01, mel, pt, type V3 } from "../../../fleurs/poses";
 import { HEURE, NIVEAU, NIVEAUX, bille, billes, bornes, chiffre, cielOublies, eclat, film, ou, passage, r, tourLoin, type ActeurM, type Cam3, type Donnees, type LieuAtelier, type SqP } from "../../commun";
+import { douxListe } from "../../doux";
 import { K_JOUR } from "./couleur";
 import { FACADES, REVERBERES, H_REV, cour, facadesFixes, lessive, maFacade, rue, voiture } from "./decor";
 import { TOUR } from "./geo";
@@ -12,7 +13,9 @@ import { NIV_DUO, NIV_ENFANT, NIV_FOULE, T_RETOUR, T_TEND, coupe, depuis, echang
 import { ballon } from "./objets";
 
 const auMatin = (d: Donnees, T: number): boolean => T >= coupe(d, "matins");
-export function jeu(d: Donnees, T: number): ActeurM[] {
+/** Tout le monde, sans à-coup. */
+export const jeu = (d: Donnees, T: number): ActeurM[] => douxListe(d, T, "rue", (t) => joue(d, t));
+function joue(d: Donnees, T: number): ActeurM[] {
   switch (passage(d, T)) {
     case "ville": return ville(d, T);
     case "boulanger": return boulanger(d, T);

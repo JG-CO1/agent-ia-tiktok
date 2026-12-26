@@ -67,6 +67,6 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   // ------------------------------------------------------------------ Le matin de la mère
   if (passage(...bornes(d, "mere"))) { const o = k.mere; amb("amb-matin", [[A - 0.1, 0], [A + 0.25, 0.6], [Z - 0.35, 0.5], [Z + 0.1, 0]]); pas("pas", 14, A + 0.1, 0.36, 0.36); S("tissu", o.lache - 0.1, 0.3); S("bol", o.lache + 0.45, 0.58, { duck: 0.25 }); S("tissu-2", o.ouvre, 0.34); }
   // ------------------------------------------------------------------ « Abonne-toi, t'es ma sauvegarde » (Short n°1)
-  if (passage(...bornes(d, "toi"))) { amb("amb-chambre", [[A - 0.1, 0], [A + 0.2, 0.45], [Z - 0.4, 0.45], [Z, 0]]); S("tissu", A + 0.1, 0.28); S("ouvre-main", A + 0.3, 0.46, { duck: 0.3 }); }
+  if (passage(...bornes(d, "toi"))) { amb("amb-chambre", [[A - 0.1, 0], [A + 0.2, 0.45], [Z - 0.4, 0.45], [Z, 0]]); const o = k.toi; S("tissu-2", A + 0.2, 0.22); S("tissu", o.ecris - 0.15, 0.32); S("ouvre-main", o.sauvegarde - 0.04, 0.46, { duck: 0.3 }); }
   return valides(c.sons);
 }

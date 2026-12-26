@@ -8,6 +8,7 @@ import { bx, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, jambeVers, melAngle, mixP, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
 import { ECH, F, FACE, STYLES, gris, habitant, m3, ou, perso, poings, taille, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
+import { doux, douxListe } from "../../doux";
 import { H, K, deb, des, fin, parle, type Seg } from "./coupe";
 import { BERCEAU, H_LIT, LIT, PORTE } from "./decor";
 
@@ -176,10 +177,13 @@ const AUBE_RY = (d: Donnees, T: number): number => { const s = H.seg(d, T); retu
 
 // ------------------------------------------------------------------ La bille dorée
 /** Où est la bille dorée (centre). Dans le poing du grand, dans sa main ouverte, puis dans les mains de Nino. */
+/** Le grand, sans à-coup : lui et ce qu'il tient. */
+const le99 = (d: Donnees, T: number): Corps => doux(d, T, "sommet-99", (t) => { const s = H.seg(d, t) as Seg; return des(s, "POR-3") && !s.startsWith("AUB") && !SOIR(s) ? corps99(d, t, s) : null; }, 1)!;
+const SOIR = (s: Seg): boolean => s === "LIT-2" || s === "LIT-3" || s === "LIT-4" || s === "LIT-5";
 export function billeDoree(d: Donnees, T: number): V3 {
   const k = K(d), s = H.seg(d, T) as Seg;
-  if (!des(s, "LIT-1")) { const c = corps99(d, T, s), sq = squelette(c.p, c.ry, c.pose, c.ech), h = pt(MAIN99(s) === "g" ? sq.coudeG : sq.coudeD, [0, -0.47, 0]), e = c.ech, haut = mel(0.12, 0.3, (e - 1) / 0.75); return [h[0] + 0.2 * e * Math.sin(c.ry), h[1] + haut + 0.14, h[2] + 0.2 * e * Math.cos(c.ry)]; }
-  if (s === "LIT-1") { const c = corps99(d, T, s), h = pt(squelette(c.p, c.ry, c.pose, c.ech).coudeD, [0, -0.47, 0]), A: V3 = [h[0] + 0.18, h[1] + 0.26, h[2] + 0.1], B: V3 = [-0.12, 1.2, 0.5], C: V3 = [-0.04, 1.14, 0.62]; return T < k.rendu - 0.1 ? A : m3(m3([-0.55, 1.37, 0.43], B, k01(T, k.rendu + 0.15, k.rendu + 0.75)), C, k01(T, k.bille2 + 0.1, k.bille2 + 0.8)).map((x, i) => mel(A[i], x, k01(T, k.rendu - 0.1, k.rendu + 0.3))) as V3; }
+  if (!des(s, "LIT-1")) { const c = le99(d, T) ?? corps99(d, T, s), sq = squelette(c.p, c.ry, c.pose, c.ech), h = pt(MAIN99(s) === "g" ? sq.coudeG : sq.coudeD, [0, -0.47, 0]), e = c.ech, haut = mel(0.12, 0.3, (e - 1) / 0.75); return [h[0] + 0.2 * e * Math.sin(c.ry), h[1] + haut + 0.14, h[2] + 0.2 * e * Math.cos(c.ry)]; }
+  if (s === "LIT-1") { const c = le99(d, T) ?? corps99(d, T, s), h = pt(squelette(c.p, c.ry, c.pose, c.ech).coudeD, [0, -0.47, 0]), A: V3 = [h[0] + 0.18, h[1] + 0.26, h[2] + 0.1], B: V3 = [-0.12, 1.2, 0.5], C: V3 = [-0.04, 1.14, 0.62]; return T < k.rendu - 0.1 ? A : m3(m3([-0.55, 1.37, 0.43], B, k01(T, k.rendu + 0.15, k.rendu + 0.75)), C, k01(T, k.bille2 + 0.1, k.bille2 + 0.8)).map((x, i) => mel(A[i], x, k01(T, k.rendu - 0.1, k.rendu + 0.3))) as V3; }
   const ry = AUBE_RY(d, T), D: V3 = [Math.sin(ry), 0, Math.cos(ry)], se = s === "AUB-1" ? 0 : s === "AUB-2" ? k01(T, k.garde + 0.2, k.garde2 + 0.2) : 1, r0 = mel(0.62, 0.46, se), y = mel(1.08, 1.12, se); return [AUBE[0] + D[0] * r0, y, AUBE[2] + D[2] * r0];
 }
 
@@ -236,15 +240,17 @@ const mE = (a: V3, b: V3, k: number): V3 => { const q = m3(a, b, k); q[1] += 0.1
 
 // ------------------------------------------------------------------ Tous
 export type Joueurs = { nino: ActeurM | null; grand: ActeurM | null; gens: Quelquun[]; soir: { elio: ActeurM; bebe: ActeurM } | null };
+/** Toute la rue, sans à-coup. */
+function laRue(d: Donnees, T: number): Quelquun[] { const G = gens(d, T), L = douxListe(d, T, "sommet-gens", (t) => (t === T ? G : gens(d, t)).map((q) => q.a)); return G.map((q, i) => ({ ...q, a: L[i] })); }
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
 export function jeu(d: Donnees, T: number): Joueurs {
   const c = CACHE.get(d); if (c && c.T === T) return c.j; const s = H.seg(d, T) as Seg; let j: Joueurs;
-  if (s === "LIT-2" || s === "LIT-3" || s === "LIT-4" || s === "LIT-5") j = { nino: null, grand: null, gens: [], soir: soirActeurs(d, T) };
+  if (SOIR(s)) j = { nino: null, grand: null, gens: [], soir: soirActeurs(d, T) };
   else {
-    const a = corpsNino(d, T, s), v = vNino(d, T), m = manche(d, T) * (v > 60 ? 1 : 0); let nino = perso("nino", a.p, a.ry, a.pose, a.face, { n: v, ouv: a.ouv ?? 0, etat: a.etat, posture: a.posture });
+    const a = doux(d, T, "sommet-nino", (t) => { const q = H.seg(d, t) as Seg; return SOIR(q) ? null : corpsNino(d, t, q); }, EN)!, v = vNino(d, T), m = manche(d, T) * (v > 60 ? 1 : 0); let nino = perso("nino", a.p, a.ry, a.pose, a.face, { n: v, ouv: a.ouv ?? 0, etat: a.etat, posture: a.posture });
     nino = ajoute(nino, (L, sq) => { teinter(L, sq, "d", "#FFE617", m, "#FFF6B0"); if (a.ouverte) doigts(L, nino, "g", a.ouverte); }); let grand: ActeurM | null = null;
-    if (des(s, "POR-3") && !s.startsWith("AUB")) { const b = corps99(d, T, s), w = vert(d, T); grand = perso("n99", b.p, b.ry, b.pose, b.face, { n: n99(d, T), ouv: b.ouv ?? 0, etat: b.etat, posture: b.posture, etiquette: b.etiquette ?? 0 }); const g0 = grand; grand = ajoute(g0, (L, sq) => { teinter(L, sq, "g", gris(STYLES.n99.haut, 0.15), w); if (b.ouverte) doigts(L, g0, MAIN99(s), b.ouverte); }); }
-    j = { nino: s === "POR-3" || s === "POR-4" ? null : nino, grand, gens: gens(d, T), soir: null };
+    if (des(s, "POR-3") && !s.startsWith("AUB")) { const b = le99(d, T), w = vert(d, T); grand = perso("n99", b.p, b.ry, b.pose, b.face, { n: n99(d, T), ouv: b.ouv ?? 0, etat: b.etat, posture: b.posture, etiquette: b.etiquette ?? 0 }); const g0 = grand; grand = ajoute(g0, (L, sq) => { teinter(L, sq, "g", gris(STYLES.n99.haut, 0.15), w); if (b.ouverte) doigts(L, g0, MAIN99(s), b.ouverte); }); }
+    j = { nino: s === "POR-3" || s === "POR-4" ? null : nino, grand, gens: laRue(d, T), soir: null };
   }
   CACHE.set(d, { T, j }); return j;
 }

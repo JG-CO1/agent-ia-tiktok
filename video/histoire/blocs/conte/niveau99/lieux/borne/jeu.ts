@@ -6,6 +6,7 @@ import { G, PI, alea, borne, debout, k01, lisse, mel, mixM, pt, sursaut, type Mb
 import { bond, flechit, melAngle, mixP, plante, regarde, respire, saisir, suit, trajet } from "../../../physique/mouvement";
 import { F, FACE, NIVEAUX, dit, film, habitant, m3, ou, paume, perso, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
 import type { Dedans } from "../../toile";
+import { douxListe } from "../../doux";
 import { K, pas } from "./coupe";
 import { BANC, CADRAN, EMPREINTE, MARCHE, sol } from "./decor";
 
@@ -213,7 +214,9 @@ function ninoTour(d: Donnees, T: number): ActeurM {
   void g; return perso("nino", P_NINO, RY, respire({ ...pose, tete }, T), f, { n: enc ? niv + 10 : niv }); // la couleur le quitte un peu plus vite que le chiffre ne monte
 }
 
-export function jeu(d: Donnees, T: number): ActeurM[] {
+/** Tout le monde, sans à-coup. */
+export const jeu = (d: Donnees, T: number): ActeurM[] => douxListe(d, T, "borne", (t) => joue(d, t));
+function joue(d: Donnees, T: number): ActeurM[] {
   switch (pas(d, T)) {
     case "regle": return [dame(d, T), ...autour(T)];
     case "premier": return [ninoPremier(d, T), ...autour(T, [7, 2])];

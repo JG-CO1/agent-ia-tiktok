@@ -16,16 +16,16 @@ const air = (e: EtatA, c = "#DDE7F0", a = 26, b = 330): EtatA => ({ ...e, brouil
 
 export const EP1: PlanLong[] = [
   PE("rue", "v-rue-four", "Le boulanger, il porte son four sur le dos : il descend la rue, le four fume, son 30 au-dessus", "boulanger", (c) => {
-    const b = de(c, "boulanger"), k = lisse(c.p), q = lisse((c.p - 0.45) / 0.55), s = plus(b.p, [-0.75 * q, 2.05, mel(-0.35, 0.3, q)]);
-    return air(vue(viser(plus(b.p, m([5.9, 2.5, 4.9], [7.3, 2.3, 4.0], k)), s, 44, 0.48, 0.47), s, { flou: 0.2 }));
+    const b = de(c, "boulanger"), k = lisse(c.p), q = lisse((c.p - 0.3) / 0.5), s = plus(b.p, [0.8 * q, 2.05, mel(-0.35, 0, q)]); // Nino, qui l'attend, reste hors champ : il apparaît entier au plan suivant
+    return air(vue(viser(plus(b.p, m([5.9, 2.5, 4.9], [5.2, 2.5, 5.4], k)), s, 48, 0.48, 0.47), s, { flou: 0.2 }));
   }),
   PE("rue", "v-rue-pain", "Mais il sait plus pourquoi il aimait le pain : il sent sa miche, il la croque, rien ; Nino, lui, sent", "saitplus", (c) => {
     const k = lisse(c.p), s: V3 = plus(m(ou(de(c, "boulanger"), "pieds"), ou(de(c, "nino"), "pieds"), 0.5), [0, 1.95, 0]);
     return air(vue(viser(plus(s, m([1.5, 1.0, 9.8], [0.7, 0.7, 8.9], k)), s, 40, 0.5, 0.45), s, { flou: 0.3 }));
   }),
   PE("rue", "v-rue-zero", "Moi, j'suis niveau zéro. J'arrive pas à oublier : Nino, seul jaune, les forts passent, pâles", "vide", (c) => {
-    const k = lisse(c.p), s: V3 = plus(P_VIDE, [0, mel(1.72, 2.0, k), 0]);
-    return air(vue(viser(plus(P_VIDE, m([0.55, 1.9, 6.7], [-0.05, 3.3, 9.2], k)), s, 42, 0.5, mel(0.46, 0.5, k)), s, { flou: 0.28 }));
+    const k = lisse(c.p), s: V3 = plus(P_VIDE, [0, mel(1.9, 1.99, k), 0]); // de plus loin, champ plus serré : les quatre niveaux des forts tiennent, aucun derrière un autre
+    return air(vue(viser(plus(P_VIDE, m([0.07, 2.33, 10.67], [0.05, 1.92, 12], k)), s, 35.2, 0.46, mel(0.56, 0.5, k)), s, { flou: 0.28 }));
   }),
 ];
 // ================================================================= Le film (16:9)

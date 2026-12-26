@@ -23,10 +23,10 @@ export type Style = {
   acc?: Acc[]; semelle?: string; /** dos plus large, ventre… */ carrure?: number;
 };
 /** Acteur dessiné : celui du contrôle physique + son apparence. `sq` est calculé par `acteur()`. */
-export type ActeurM = Acteur & { pose: Pose; style: Style; face: Face; /** ouverture de la bouche 0..2 */ ouv?: number; /** figurant : jamais grave, caché s'il bouche l'objectif */ figurant?: boolean; /** dessin en plus (objet tenu) dans le repère des mains */ plus?: (L: ListeO, sq: ReturnType<typeof squelette>, T: number) => void };
+export type ActeurM = Acteur & { pose: Pose; /** corps penché d'un bloc (rad), déjà compté dans `sq` */ rx?: number; style: Style; face: Face; /** ouverture de la bouche 0..2 */ ouv?: number; /** figurant : jamais grave, caché s'il bouche l'objectif */ figurant?: boolean; /** dessin en plus (objet tenu) dans le repère des mains */ plus?: (L: ListeO, sq: ReturnType<typeof squelette>, T: number) => void };
 export function acteur(id: string, p: V3, ry: number, ech: number, pose: Pose, style: Style, face: Face, o: Partial<ActeurM> & { rx?: number } = {}): ActeurM {
   const { rx, ...r } = o;
-  return { id, p, ry, ech, pose, style, face, sq: squelette(p, ry, pose, ech, rx ?? 0), ...r, etat: { ...(r.etat ?? {}), fond: r.figurant ?? r.etat?.fond } };
+  return { id, p, ry, ech, pose, style, face, sq: squelette(p, ry, pose, ech, rx ?? 0), ...(rx ? { rx } : {}), ...r, etat: { ...(r.etat ?? {}), fond: r.figurant ?? r.etat?.fond } };
 }
 
 const ombre = (c: string, k = 0.78): string => {

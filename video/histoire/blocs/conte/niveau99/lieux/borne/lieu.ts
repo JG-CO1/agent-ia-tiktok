@@ -7,6 +7,7 @@ import { liste, pq, sp, type ListeO } from "../../../atelier/dessin";
 import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { PI, alea, borne, k01, lisse, mel, tr, type V3 } from "../../../fleurs/poses";
 import { HEURE, bille, billes, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type ActeurM, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
+import { coupes } from "../../doux";
 import { K, ouDe, pas, type Ou } from "./coupe";
 import { CADRAN, EMPREINTE, FEUX, TABLEAU, Z_FAC, feuBorne, mur, place, sousLaPluie } from "./decor";
 import { H_DAME, P_MUR, banc, billeDonnee, billeNino, billesTour, dons, jeu, niveaux, placeChien, qui, trajetBille, type Souvenir } from "./jeu";
@@ -63,7 +64,10 @@ const PASSANTS: Array<[number, number, number, number]> = [[-8.6, 7.2, 0.9, 1], 
 function monde(L: ListeO, d: Donnees, T: number, cam: Cam3, soir: boolean): void {
   tourLoin(L, TOUR, { a20: soir ? 0.5 : 0.25, a40: soir ? 0.5 : 0.25, a60: soir ? 0.5 : 0.25, haut: 1, ech: 0.62, ry: -0.18, cam: cam.pos, T });
   cielOublies(L, T, { centre: [0, 6, -40], rayon: 90, k: soir ? 0.55 : 0.28, n: 160 });
-  const G: Passant[] = PASSANTS.map(([x, z, ry, i], k) => { const v = (T * 0.55 + k * 3.1) % 9, a = ry + 0.6; return { p: [x + Math.sin(a) * (v - 4.5) * 0.5, 0, z + Math.cos(a) * (v - 4.5) * 0.5], ry: a, i, phase: T * 4.4 + k, bras: k % 2 ? "bas" : "baisse" } as Passant; });
+  // un passant ne revient au début de son trajet qu’à une coupe, jamais sous nos yeux
+  let n0 = 0; for (const c of coupes(d)) if (c <= Math.floor(T * 30 + 1e-4)) n0 = c;
+  const T0 = n0 / 30;
+  const G: Passant[] = PASSANTS.map(([x, z, ry, i], k) => { const v = T * 0.55 + k * 3.1 - 9 * Math.floor((T0 * 0.55 + k * 3.1) / 9), a = ry + 0.6; return { p: [x + Math.sin(a) * (v - 4.5) * 0.5, 0, z + Math.cos(a) * (v - 4.5) * 0.5], ry: a, i, phase: T * 4.4 + k, bras: k % 2 ? "bas" : "baisse" } as Passant; });
   passants(L, G.filter((g) => Math.hypot(g.p[0] - cam.pos[0], g.p[2] - cam.pos[2]) > 4), T);
   feuilles(L, T, { c: [0, 3.5, -6.5], s: [22, 7, 9] }, 14, ["#A8BE8A", "#8AA878", "#C6CE9A"], 0.55); poussiere(L, T, { c: [0, 3, 1], s: [14, 6, 10] }, 40, soir ? "#FFE4D6" : "#FFFFFF", 0.8);
   for (let i = 0; i < 4; i++) { const a = T * 0.35 + i * 1.7, p: V3 = [-3 + 7 * Math.sin(a + i), 12.5 + 1.2 * Math.sin(a * 1.7), -20 + 5 * Math.cos(a)], w = Math.sin(T * 9 + i * 2) * 0.5; for (const s of [-1, 1]) L.b.push({ m: tr(tr(null, p, [0, -a, s * w], 1, "YXZ"), [s * 0.28, 0, 0], undefined, [0.56, 0.04, 0.2]), c: "#5A6478", k: "sans", nom: false }); }

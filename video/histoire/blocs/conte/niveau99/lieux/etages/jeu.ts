@@ -7,6 +7,7 @@ import { liste } from "../../../atelier/dessin";
 import { PI, alea, borne, fen, k01, lisse, mel, mixP, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { jambeVers, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
 import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
+import { doux } from "../../doux";
 import { H, K, deb, fin, parle, sonne, type Seg } from "./coupe";
 import { ESC, VIS, Z_G, surVis, yEsc, yVis } from "./decor";
 
@@ -90,7 +91,7 @@ const main40 = (T: number): V3 => pres(0.08, -0.12, 2.02 + 0.012 * Math.sin(T * 
 
 /** Le reflet : un second acteur, de l'autre côté de la vitre, qui fait tout à l'envers. */
 export function reflet(d: Donnees, T: number): ActeurM | null {
-  const s = H.seg(d, T) as Seg; if (!s.startsWith("QUA-") || miroir(d, T).pose < 0.98) return null; const c = corps40(d, T, s)!, q = c.pose, t = q.tete ?? [0, 0, 0];
+  const s = H.seg(d, T) as Seg; if (!s.startsWith("QUA-") || miroir(d, T).pose < 0.98) return null; const c = la40(d, T)!, q = c.pose, t = q.tete ?? [0, 0, 0];
   const e = (c.p[0] - MI[0]) * N4[0] + (c.p[2] - MI[2]) * N4[2], p: V3 = [c.p[0] - 2 * e * N4[0], c.p[1], c.p[2] - 2 * e * N4[2]], f: V3 = [Math.sin(c.ry), 0, Math.cos(c.ry)], g = 2 * (f[0] * N4[0] + f[2] * N4[2]);
   const pose: Pose = { ...q, roulis: -(q.roulis ?? 0), tete: [-t[0], t[1], -(t[2] ?? 0)], bg: q.bd, bd: q.bg, jg: q.jd, jd: q.jg, pg: q.pd, pd: q.pg };
   return perso("g40", p, Math.atan2(f[0] - g * N4[0], f[2] - g * N4[2]), pose, c.face, { id: "reflet", n: 40, ouv: c.ouv ?? 0 });
@@ -266,9 +267,11 @@ function telephone(a: ActeurM, tremble: number, sans: boolean): ActeurM {
   } };
 }
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
+/** Elle, sans à-coup (la vraie et son reflet). */
+function la40(d: Donnees, T: number): Corps | null { return doux(d, T, "etages-40", (t) => corps40(d, t, H.seg(d, t) as Seg), ECH.g40); }
 export function jeu(d: Donnees, T: number): Joueurs {
   const c = CACHE.get(d); if (c && c.T === T) return c.j;
-  const s = H.seg(d, T) as Seg, a = corpsNino(d, T, s), b = corps40(d, T, s), g = corps60(d, T, s), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture, plus: q.plus });
+  const s = H.seg(d, T) as Seg, a = doux(d, T, "etages-nino", (t) => corpsNino(d, t, H.seg(d, t) as Seg), ECH.nino)!, b = la40(d, T), g = doux(d, T, "etages-60", (t) => corps60(d, t, H.seg(d, t) as Seg), ECH.g60), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture, plus: q.plus });
   const j: Joueurs = { nino: perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: a.n ?? 41 }), g40: b && perso("g40", b.p, b.ry, b.pose, b.face, { ...f(b), n: 40 }), g60: g && telephone(perso("g60", g.p, g.ry, g.pose, g.face, { ...f(g), n: 60 }), decroche(d, T) ? 0 : sonne(d, T), decroche(d, T)) };
   CACHE.set(d, { T, j }); return j;
 }

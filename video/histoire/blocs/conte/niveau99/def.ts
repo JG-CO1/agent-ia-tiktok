@@ -11,6 +11,7 @@ import { LIEU as ETAGES } from "./lieux/etages/lieu";
 import { LIEU as MAISON, POSE } from "./lieux/maison/lieu";
 import { LIEU as RUE } from "./lieux/rue/lieu";
 import { LIEU as SOMMET } from "./lieux/sommet/lieu";
+import "./plans"; // déclare les coupes : les raccords (`doux.ts`) en ont besoin
 
 const LIEUX: LieuAtelier[] = [MAISON, BORNE, RUE, BAKO, ETAGES, SOMMET];
 const A = { film: assembler(LIEUX, TEMPS.film).DEF, ep1: assembler(LIEUX, TEMPS.ep1).DEF };
