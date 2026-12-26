@@ -35,7 +35,7 @@ Le film passe d'environ 9 min 30 à **12 à 13 minutes**. Les moments d'émotion
 7. **Charge** : avant le plus gros coup de chaque combat, un à deux secondes où l'air est aspiré, les cailloux montent, la lumière blanc-bleu court dans le bras, les billes s'allument dans la poitrine. Puis **un silence total d'une demi-seconde**, puis l'impact.
 8. **Rafales** : 8 à 20 coups en 2 ou 3 secondes, plans de 0,3 à 0,8 s, puis un plan large qui respire. On doit toujours comprendre qui frappe et où il est : même côté de l'écran, pas de bouillie.
 9. **La force se voit au chiffre** : il tremble, il s'incline, il traîne derrière le corps dans les envols.
-10. **Le son fait la moitié du coup** : basse courte et profonde, claquement sec, pierre qui casse, souffle coupé. Un thème de combat original du studio, tambours et basse, plus rapide, à 0,40 aussi, coupé net avant la chute.
+10. **Le son fait la moitié du coup** : basse courte et profonde, claquement sec, pierre qui casse, souffle coupé. La musique de chaque combat : voir « La musique » plus bas.
 
 Pendant les combats seulement, les règles de cadrage changent : gros plans et personnages coupés par le bord autorisés, plans de 0,3 à 1,5 s, et la caméra peut bouger beaucoup.
 
@@ -143,6 +143,33 @@ Chaque nom dit ce que le personnage a perdu, ou ce qui le rend fort.
   - après 5:47, « Troisième étage. Niveau 60. » NINO : « Madame Silence. »
 - Dans les bios et les titres des parties et des Shorts, on peut utiliser ces noms. Le titre du film ne change pas.
 - **Pour les prochaines mini-séries aussi** : les personnages principaux ont un nom stylé, inventé, facile à dire et à retenir.
+
+### La musique (demande de Gabriel, 26 décembre, 12 h 29 : « on joue sur les pistes musicales »)
+Une musique par émotion, plus une seule boucle du début à la fin. Combat : épique. Moment cool : cool. Moment triste : triste. **Dernier boss : « une musique stylée de malade ».** Tout est original ; volume 0,40 sous la voix, et **0,70 à 0,80 dans les trous sans voix des combats**, sans saturer (crête à -3 dBFS au maximum).
+
+| Moment | Musique |
+|---|---|
+| Ouverture, 0:00 | le thème du boss, trois secondes, coupé net sur « Et moi, j'suis niveau zéro » |
+| La ville, la Borne, le boulanger, la voisine | **cool** : rythme tranquille, basse ronde, petite mélodie rétro, curieuse |
+| Le poing du soir, la bille dorée | **le motif du poing** : quatre notes douces, seules |
+| Toc. Toc. Toc. | plus rien |
+| Elio Tonnerre contre Cendre | **épique, version frère** : ça monte d'un coup, héroïque ; coupée net sur « Le mec a pas bougé » ; silence jusqu'à la fin des quatre secondes |
+| Elio s'éteint, Cendre pleure | **triste** : piano seul, très peu de notes |
+| La promesse, l'entraînement | **montée** : tambours qui s'ajoutent à chaque coup dans le mur, jusqu'au « quatre » |
+| Bako Sans-Peur | **épique lourd** : gros tambours, lent et puissant ; la musique se suspend quand Nino lui tient la main |
+| Rafale | **épique rapide** : percussions nerveuses, tempo doublé ; coupée net devant le miroir |
+| Madame Silence | **épique tendu** : cordes ; la sonnerie du téléphone joue avec la musique, puis reste seule |
+| « Il s'appelle comment, celui que tu venges ? » | plus rien |
+| **Nino contre Cendre** | **le thème du boss**, voir dessous |
+| La bille dorée, « C'était moi » | **triste**, le motif du poing au piano |
+| Toute la rue donne une bille | triste qui devient lumineux, un instrument de plus à chaque bille |
+| Le petit lit, le poing tendu vers nous | le motif du poing, puis le silence |
+| La Borne affiche « 100 » | les deux premières notes du thème du boss, et noir |
+
+**Le thème du boss** (45 à 50 s, calé sur les coups) : ça commence presque vide, une basse grave et un souffle quand Cendre se lève ; les tambours entrent au premier coup de Nino ; tout explose quand ils passent au-dessus des nuages : grosse basse, tambours, cordes rapides, voix de chœur sans paroles, guitare saturée ou synthé rétro. **La mélodie est le motif du poing, les mêmes quatre notes, joué à fond** : on ne le remarque pas la première fois, on frissonne la deuxième. Au « Une. Deux. Trois. », la musique monte note par note, puis coupe. Silence total quand le poing s'arrête.
+
+Transitions : couper sur un coup ou sur un mot, jamais de fondu mou au milieu d'un combat.
+**Pour l'instant**, faire l'essai contre Bako avec une musique originale du studio (0 crédit). Ne générer aucune musique payante avant que Gabriel ait dit oui à la dépense. Pour les versions TikTok et Instagram des Shorts : toujours une version sans musique.
 
 ## 7. Les Shorts
 Refaits avec les nouveaux combats, 60 à 90 s chacun :
