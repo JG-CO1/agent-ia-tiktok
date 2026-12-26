@@ -2,6 +2,7 @@
  * Collecte la liste des bruitages (SFX, ambiances) de tous les lieux de la vidéo longue → histoires/sorties/<id>/sons.json.
  *   npx tsx scripts/longue/sons.ts longue-dimanche
  */
+import "../physique/faux-dom"; // en premier : le sons.ts d'un lieu peut relire son décor (où retombent les objets), qui crée des toiles
 import fs from "node:fs";
 import path from "node:path";
 import { decouper, tempsMot } from "../../video/histoire/blocs/decoupage";
