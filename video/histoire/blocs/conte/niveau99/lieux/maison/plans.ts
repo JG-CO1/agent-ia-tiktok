@@ -47,7 +47,7 @@ export const FILM: PlanM[] = [
     P.push([MAIN_G[0] - 0.7, MAIN_G[1] - 0.6, MAIN_G[2]], [MAIN_G[0] + 0.7, MAIN_G[1] + 0.75, MAIN_G[2]], ...points(h.n99!, "tete", true)); return vue(tient(P, { az: 0.3, el: -0.1, fov: 36, m: [0.2, 0.2, 0.08, 0.12] }), MAIN_G, { ...NUIT, flou: 0.4 });
   }),
   pl("OUV-6", "Et moi, zéro : Nino de face sous la table, le 99 immense derrière ; puis la caméra file vers la silhouette dans la porte, où tombe le titre", [0, 32], ({ cadre, G, T, d, b }) => {
-    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.1, z + 0.58), u = k01(T, z + 0.5, b), B = libre([-0.1, 1.75, 5.0], [-0.1, 1.75, 4.5], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
+    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.1, z + 0.58), u = k01(T, z + 0.5, b), B = libre([-0.1, 1.75, 5.5], [-0.1, 1.75, 5.1], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
     return vue({ pos: m3(A.pos, B.pos, k), look: m3(A.look, B.look, k), fov: mel(A.fov, B.fov, k) }, k < 0.5 ? tete(h.nino) : tete(h.n99), { ...NUIT, flou: mel(0.12, 0.03, k) });
   }),
 
