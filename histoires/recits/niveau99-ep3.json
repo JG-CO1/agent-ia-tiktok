@@ -1,0 +1,259 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99",
+  "episode": "niveau99-ep3",
+  "id": "niveau99-ep3",
+  "titre": "CE MATIN, UNE FEMME A PLEURÉ EN ME VOYANT… (NIVEAU 99, ÉPISODE 3)",
+  "publication": {
+    "titre": "Ce matin, une femme a pleuré en me voyant… (Niveau 99, épisode 3)",
+    "bio": [
+      "J'suis niveau 41, et j'compte plus ce que j'donne.",
+      "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+    ],
+    "question": "Toi, tu sais qui est le grand sur la photo ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ce matin, une femme a pleuré en me voyant.",
+      "gardee": true
+    },
+    {
+      "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+    },
+    {
+      "texte": "J'suis niveau 41. J'compte plus ce que j'donne."
+    },
+    {
+      "texte": "Il paraît que c'est ma mère."
+    },
+    {
+      "texte": "Il s'appelle comment, celui que tu venges ?"
+    }
+  ],
+  "twist": "Nino monte et oublie : il ne reconnaît plus sa mère. Au deuxième étage, le 40 a donné tous les visages : un miroir l'arrête. Au troisième, la 60 a oublié l'enfant qui l'appelle, mais son corps s'en souvient. Elle demande à Nino le nom de celui qu'il venge : il ne sait plus. En haut, le 99 au manteau gris lui tend le poing et dit la phrase de son frère : « T'es prêt, Minus ? »",
+  "cloture": "Toi, tu sais qui est le grand sur la photo ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "41",
+    "40",
+    "60",
+    "97",
+    "Minus",
+    "photo",
+    "visages",
+    "poings"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 3,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "Ce matin, une femme a pleuré en me voyant. Il paraît que c'est ma mère. J'suis niveau 41. J'compte plus ce que j'donne. J'pose la main, et ça sort. Plus un. Plus un. Plus un. Deuxième étage. Niveau 40. Il frappe tout ce qui bouge. Lui, il a donné les visages. Tous. Alors j'ai décroché un miroir, et j'l'ai mis devant lui. Il s'est arrêté. Il a demandé au mec dans le miroir : T'es qui, toi ? Il attend encore la réponse.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Ce matin, une femme a pleuré en me voyant."
+        },
+        {
+          "qui": "nino",
+          "texte": "Il paraît que c'est ma mère."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'suis niveau 41. J'compte plus ce que j'donne. J'pose la main, et ça sort. Plus un. Plus un. Plus un."
+        },
+        {
+          "qui": "nino",
+          "texte": "Deuxième étage. Niveau 40. Il frappe tout ce qui bouge. Lui, il a donné les visages. Tous. Alors j'ai décroché un miroir, et j'l'ai mis devant lui. Il s'est arrêté. Il a demandé au mec dans le miroir :"
+        },
+        {
+          "qui": "g40",
+          "texte": "T'es qui, toi ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Il attend encore la réponse."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Troisième étage. Niveau 60.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Troisième étage. Niveau 60."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais. C'est qui ? Quelqu'un qui se trompe de numéro. Alors j'ai décroché. Maman ? Tu rentres quand ? Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais."
+        },
+        {
+          "qui": "ninod",
+          "texte": "C'est qui ?"
+        },
+        {
+          "qui": "g60",
+          "texte": "Quelqu'un qui se trompe de numéro."
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'ai décroché."
+        },
+        {
+          "qui": "enfant",
+          "texte": "Maman ? Tu rentres quand ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 4",
+      "texte": "Et toi, petit ? Il s'appelle comment, celui que tu venges ?",
+      "repliques": [
+        {
+          "qui": "g60",
+          "texte": "Et toi, petit ? Il s'appelle comment, celui que tu venges ?"
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 5",
+      "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand. Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte. Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien. T'es prêt, Minus ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+        },
+        {
+          "qui": "nino",
+          "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte."
+        },
+        {
+          "qui": "nino",
+          "texte": "Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien."
+        },
+        {
+          "qui": "n99",
+          "texte": "T'es prêt, Minus ?"
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}

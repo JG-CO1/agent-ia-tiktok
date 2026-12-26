@@ -16,10 +16,14 @@ const REPS: Record<Video, Reps> = { film: REPERES_FILM, ep1: REPERES_EP1 };
 export const TEMPS = { film: TEMPS_FILM, ep1: TEMPS_EP1 } as const;
 const H = { film: horloge(TEMPS_FILM.map(([n, , s, k]) => [n, s, k] as const)), ep1: horloge(TEMPS_EP1.map(([n, , s, k]) => [n, s, k] as const)) };
 
-/** Préparation du récit : celle de l'atelier, plus l'identifiant de la vidéo. */
+/** Un Short tiré du film (n° 2 à 4) : la table des morceaux ([instant du Short, instant du film, vitesse]) et le film lui-même, pour rejouer exactement les mêmes gestes (extraits.ts). */
+export type Morceau = { t0: number; f0: number; v: number };
+export type Extrait = { table: Morceau[]; film: Donnees; recit: RecitBlocs; minutage: Minutage };
+export const extrait = (d: Donnees): Extrait | undefined => (d as { extrait?: Extrait }).extrait;
+/** Préparation du récit : celle de l'atelier, plus l'identifiant de la vidéo (et le film, pour un extrait). */
 export function preparer(rec: RecitBlocs, m: Minutage): Donnees {
-  const q = rec as unknown as { episode?: string; id?: string };
-  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id } as Donnees;
+  const q = rec as unknown as { episode?: string; id?: string }, x = (m as { extrait?: { table: Morceau[]; film: { recit: RecitBlocs; minutage: Minutage } } }).extrait;
+  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id, ...(x ? { extrait: { table: x.table, film: preparer(x.film.recit, x.film.minutage), recit: x.film.recit, minutage: x.film.minutage } } : {}) } as Donnees;
 }
 /** Quelle vidéo : le film (et ses extraits) ou le Short n°1. */
 export function video(d: Donnees): Video {

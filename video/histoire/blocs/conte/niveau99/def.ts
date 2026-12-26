@@ -5,6 +5,7 @@
 import { assembler, type LieuAtelier } from "../atelier/longue";
 import type { DefMonde } from "../atelier/Scene";
 import { TEMPS, miniature, video, type Donnees } from "./commun";
+import { ACCROCHES, brancher, duFilm, tFilm } from "./extraits";
 import { LIEU as BAKO } from "./lieux/bako/lieu";
 import { LIEU as BORNE } from "./lieux/borne/lieu";
 import { LIEU as ETAGES } from "./lieux/etages/lieu";
@@ -18,13 +19,26 @@ const A = { film: assembler(LIEUX, TEMPS.film).DEF, ep1: assembler(LIEUX, TEMPS.
 const de = (d: Donnees) => A[video(d)], im = (T: number): number => Math.round(T * 30) / 30;
 /** T ≥ POSE : hors du film, la scène posée des miniatures (toujours dans la maison). */
 const pose = (T: number) => T >= POSE;
-export const DEF: DefMonde<Donnees> = {
-  lieu: (d, T) => (pose(T) ? "maison/base" : de(d).lieu(d, im(T))),
-  acteurs: (d, T) => (pose(T) ? MAISON : de(d)).acteurs(d, im(T)),
+/** Le monde du film, à l'instant du film. Un Short tiré du film (extraits.ts) n'a rien à lui : il lit le même monde, aux mêmes images. */
+const MONDE: DefMonde<Donnees> = {
+  lieu: (d, T) => (pose(T) ? "maison/base" : de(d).lieu(d, T)),
+  acteurs: (d, T) => (pose(T) ? MAISON : de(d)).acteurs(d, T),
   fixe: (ou, d) => de(d).fixe(ou, d),
-  mobile: (d, T, ou) => (pose(T) ? MAISON : de(d)).mobile!(d, im(T), pose(T) ? "base" : ou),
-  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.125; return (pose(T) ? MAISON : de(d)).effets!(d, im(T), cam, pose(T) ? "base" : ou); },
-  lumiere: (d, T, ou) => (pose(T) ? MAISON : de(d)).lumiere(d, im(T), pose(T) ? "base" : ou),
-  prises: (d: Donnees, T: number) => { if (pose(T)) return []; const id = de(d).lieu(d, im(T)).split("/")[0], l = LIEUX.find((x) => x.id === id) as LieuAtelier & { prises?: (d: Donnees, T: number) => never[] }; return l.prises?.(d, im(T)) ?? []; },
+  mobile: (d, T, ou) => (pose(T) ? MAISON : de(d)).mobile!(d, T, pose(T) ? "base" : ou),
+  effets: (d, T, cam, ou) => (pose(T) ? MAISON : de(d)).effets!(d, T, cam, pose(T) ? "base" : ou),
+  lumiere: (d, T, ou) => (pose(T) ? MAISON : de(d)).lumiere(d, T, pose(T) ? "base" : ou),
+  prises: (d: Donnees, T: number) => { if (pose(T)) return []; const id = de(d).lieu(d, T).split("/")[0], l = LIEUX.find((x) => x.id === id) as LieuAtelier & { prises?: (d: Donnees, T: number) => never[] }; return l.prises?.(d, T) ?? []; },
+} as DefMonde<Donnees>;
+brancher((d, T) => MONDE.acteurs(d, T) as never);
+/** Ce que lisent le rendu, les croquis et les contrôles : instant arrondi à l'image, puis reporté dans le film pour un extrait. */
+const q = (d: Donnees, T: number): number => (pose(T) ? im(T) : tFilm(d, im(T)));
+export const DEF: DefMonde<Donnees> = {
+  lieu: (d, T) => MONDE.lieu(duFilm(d), q(d, T)),
+  acteurs: (d, T) => MONDE.acteurs(duFilm(d), q(d, T)),
+  fixe: (ou, d) => MONDE.fixe(ou, duFilm(d)),
+  mobile: (d, T, ou) => MONDE.mobile!(duFilm(d), q(d, T), ou),
+  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.125; DEF.accroche = ACCROCHES[(d as { id?: string }).id ?? ""] ?? ["61 CONTRE 99"]; return MONDE.effets!(duFilm(d), q(d, T), cam, ou); },
+  lumiere: (d, T, ou) => MONDE.lumiere(duFilm(d), q(d, T), ou),
+  prises: (d: Donnees, T: number) => (MONDE as unknown as { prises: (d: Donnees, T: number) => never[] }).prises(duFilm(d), q(d, T)),
   accroche: ["61 CONTRE 99"], jaune: [], yAccroche: 0.125,
 } as DefMonde<Donnees>;

@@ -1,0 +1,240 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99",
+  "episode": "niveau99-ep2",
+  "id": "niveau99-ep2",
+  "titre": "POUR LE VENGER, J'AI DONNÉ LA VOIX DE MA MÈRE… (NIVEAU 99, ÉPISODE 2)",
+  "publication": {
+    "titre": "Pour le venger, j'ai donné la voix de ma mère… (Niveau 99, épisode 2)",
+    "bio": [
+      "Premier étage de la tour : Bako, niveau 20, il a jamais perdu, et il a plus peur de rien.",
+      "Moi, j'suis niveau 9. Mais mon frère m'avait dit : regarde ce qu'il a perdu."
+    ],
+    "question": "Toi, tu l'aurais rattrapé ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Pour battre un niveau 20, j'ai donné la voix de ma mère.",
+      "gardee": true
+    },
+    {
+      "texte": "Le mec, il savait plus qu'on pouvait tomber."
+    },
+    {
+      "texte": "9 ? Ils m'envoient un 9 ?"
+    },
+    {
+      "texte": "Il a tapé. J'ai volé contre le mur."
+    },
+    {
+      "texte": "En trois jours, j'suis monté à 9."
+    }
+  ],
+  "twist": "Pour monter les étages de la tour, Nino donne un souvenir par niveau, jusqu'à la voix de sa mère. Au premier étage, Bako, niveau 20, le bat à chaque coup. Nino se souvient du conseil de son frère : regarde ce qu'il a perdu. Bako a donné sa première chute : il ne sait plus qu'on peut tomber. Nino l'attire au bord ; le sol s'ouvre ; et au lieu de le laisser, il lui attrape la main.",
+  "cloture": "Toi, tu l'aurais rattrapé ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "9",
+    "20",
+    "99",
+    "souvenir",
+    "perdu",
+    "tomber",
+    "chute"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 2,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "Pour battre un niveau 20, j'ai donné la voix de ma mère.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Pour battre un niveau 20, j'ai donné la voix de ma mère."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Il a tué mon frère en quatre secondes. Et moi, il a pas pu me toucher.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Il a tué mon frère en quatre secondes. Et moi, il a pas pu me toucher."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Il vit dans la tour. Y'a trois gardiens. 20. 40. 60. Oublie, petit. Oublier. C'est marrant, comme conseil. Ici, c'est comme ça qu'on devient fort.",
+      "repliques": [
+        {
+          "qui": "voisine",
+          "texte": "Il vit dans la tour. Y'a trois gardiens. 20. 40. 60. Oublie, petit."
+        },
+        {
+          "qui": "nino",
+          "texte": "Oublier. C'est marrant, comme conseil. Ici, c'est comme ça qu'on devient fort."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 4",
+      "texte": "En trois jours, j'suis monté à 9. J'ai donné mon premier vélo. L'odeur de chez ma grand-mère. La voix de maman, quand elle m'endort. À chaque fois, j'me disais : celui-là, j'en ai pas besoin. C'est comme ça que ça commence. La tour, elle touche les nuages. Premier étage. Bako, niveau 20. Il a jamais perdu. 9 ? Ils m'envoient un 9 ? Il a tapé. J'ai volé contre le mur. J'me suis relevé. Il a retapé. Et là, dans ma tête, j'ai entendu mon frère. Regarde ce qu'il a perdu. Il avait des bosses partout. Il se cognait dans tout, et il s'en fichait. Et j'ai compris. Il avait donné sa première chute. Le mec, il savait plus qu'on pouvait tomber. Alors j'ai couru jusqu'au bord. Là où le sol est fissuré. Vas-y ! Tape plus fort ! Il a tapé. Le sol s'est ouvert sous lui. Et dans ses yeux, j'ai vu qu'il comprenait pas. J'aurais pu le laisser. J'lui ai attrapé la main.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "En trois jours, j'suis monté à 9. J'ai donné mon premier vélo. L'odeur de chez ma grand-mère. La voix de maman, quand elle m'endort. À chaque fois, j'me disais : celui-là, j'en ai pas besoin."
+        },
+        {
+          "qui": "nino",
+          "texte": "C'est comme ça que ça commence."
+        },
+        {
+          "qui": "nino",
+          "texte": "La tour, elle touche les nuages. Premier étage. Bako, niveau 20. Il a jamais perdu."
+        },
+        {
+          "qui": "bako",
+          "texte": "9 ? Ils m'envoient un 9 ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tapé. J'ai volé contre le mur. J'me suis relevé. Il a retapé. Et là, dans ma tête, j'ai entendu mon frère."
+        },
+        {
+          "qui": "elio",
+          "texte": "Regarde ce qu'il a perdu."
+        },
+        {
+          "qui": "nino",
+          "texte": "Il avait des bosses partout. Il se cognait dans tout, et il s'en fichait. Et j'ai compris. Il avait donné sa première chute. Le mec, il savait plus qu'on pouvait tomber. Alors j'ai couru jusqu'au bord. Là où le sol est fissuré."
+        },
+        {
+          "qui": "ninod",
+          "texte": "Vas-y ! Tape plus fort !"
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a tapé. Le sol s'est ouvert sous lui. Et dans ses yeux, j'ai vu qu'il comprenait pas."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'aurais pu le laisser."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'lui ai attrapé la main."
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}

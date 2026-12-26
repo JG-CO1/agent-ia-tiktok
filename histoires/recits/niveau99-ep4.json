@@ -1,0 +1,248 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99",
+  "episode": "niveau99-ep4",
+  "id": "niveau99-ep4",
+  "titre": "J'AVAIS 97 NIVEAUX DANS LES BRAS. ET J'AI PAS PU FRAPPER… (NIVEAU 99, ÉPISODE 4)",
+  "publication": {
+    "titre": "J'avais 97 niveaux dans les bras. Et j'ai pas pu frapper… (Niveau 99, épisode 4)",
+    "bio": [
+      "97 face à 99. Un seul coup, et c'est fini.",
+      "Mais dans sa main, y'a tout ce qu'il reste de mon frère."
+    ],
+    "question": "Toi, tu aurais frappé ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Une seconde. Mon frère frappe.",
+      "gardee": true
+    },
+    {
+      "texte": "J'avais 97 niveaux dans les bras."
+    },
+    {
+      "texte": "Le dernier souvenir de mon frère, c'était moi."
+    },
+    {
+      "texte": "Il savait pas ce que c'était, une larme."
+    },
+    {
+      "texte": "T'es prêt, Minus ? Et ma bouche, elle a répondu toute seule."
+    }
+  ],
+  "twist": "Le 99 a pris à Elio son dernier souvenir en quatre secondes, puis il a pleuré devant Nino sans savoir pourquoi. Arrivé en haut à 97, Nino voit le 99 lui tendre le poing et dire la phrase de son frère. Dans sa main, la bille dorée d'Elio : son dernier souvenir, celui qui le tenait debout, c'était Nino. S'il frappe, la bille casse, et de son frère il ne reste plus rien nulle part.",
+  "cloture": "Toi, tu aurais frappé ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "97",
+    "99",
+    "Minus",
+    "dorée",
+    "souvenir",
+    "poings",
+    "bille"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 4,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "Une seconde. Mon frère frappe. Deux. Le mec a pas bougé. Trois. La bille dorée sort d'Elio, toute seule. Quatre. Il referme sa main dessus.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Une seconde. Mon frère frappe."
+        },
+        {
+          "qui": "nino",
+          "texte": "Deux. Le mec a pas bougé."
+        },
+        {
+          "qui": "nino",
+          "texte": "Trois. La bille dorée sort d'Elio, toute seule."
+        },
+        {
+          "qui": "nino",
+          "texte": "Quatre. Il referme sa main dessus."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi. J'ai fermé les yeux. Rien. J'ai rouvert. Sa main tremblait. Et il pleurait.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi. J'ai fermé les yeux."
+        },
+        {
+          "qui": "nino",
+          "texte": "Rien."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai rouvert. Sa main tremblait. Et il pleurait."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte. Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien. T'es prêt, Minus ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte."
+        },
+        {
+          "qui": "nino",
+          "texte": "Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. J'ai serré les poings. Et lui… il m'a tendu le sien."
+        },
+        {
+          "qui": "n99",
+          "texte": "T'es prêt, Minus ?"
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 4",
+      "texte": "Et ma bouche, elle a répondu toute seule. Né prêt. Il a ouvert sa main. Dedans, y'avait une bille dorée. Elle brillait comme si elle respirait. Depuis que j'l'ai prise, j'entends cette phrase. Tous les soirs. Et j'vois un petit, en jaune. J'sais pas qui c'est. Mais j'ai peur qu'il lui arrive un truc. C'était moi. Le dernier souvenir de mon frère, celui qui le tenait debout… c'était moi. C'est pour ça que l'autre avait pas pu me toucher. J'avais 97 niveaux dans les bras. Un seul coup, et c'était fini. Mais si je frappe, la bille casse. Et mon frère, y'en a plus nulle part.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et ma bouche, elle a répondu toute seule."
+        },
+        {
+          "qui": "ninod",
+          "texte": "Né prêt."
+        },
+        {
+          "qui": "nino",
+          "texte": "Il a ouvert sa main. Dedans, y'avait une bille dorée. Elle brillait comme si elle respirait."
+        },
+        {
+          "qui": "n99",
+          "texte": "Depuis que j'l'ai prise, j'entends cette phrase. Tous les soirs. Et j'vois un petit, en jaune. J'sais pas qui c'est. Mais j'ai peur qu'il lui arrive un truc."
+        },
+        {
+          "qui": "nino",
+          "texte": "C'était moi."
+        },
+        {
+          "qui": "nino",
+          "texte": "Le dernier souvenir de mon frère, celui qui le tenait debout… c'était moi. C'est pour ça que l'autre avait pas pu me toucher."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'avais 97 niveaux dans les bras. Un seul coup, et c'était fini. Mais si je frappe, la bille casse. Et mon frère, y'en a plus nulle part."
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}
