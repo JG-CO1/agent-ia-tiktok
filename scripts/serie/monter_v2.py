@@ -29,6 +29,8 @@ TROUS = [
  ("bk-charge", 2, "Tape plus fort !", 1, 3.0, []),
  ("bk-etoile", 2, "Il a tapé.", 2, 2.4, []),
  ("rafale", 3, "Niveau 40.", 1, 1.6, [("rafale", 0.25)]),
+ # le combat contre le 40 : dix croisements, puis Nino s'immobilise
+ ("r40-duel", 3, "Il frappe tout ce qui bouge.", 1, 14.5, []),
  ("silence", 3, "Niveau 60.", 1, 2.1, [("silence", 0.25)]),
  # le combat contre la 60 : les trois phrases sont entre la deuxième et la troisième chute
  ("s60-chutes", 3, "Elle m'a mis par terre trois fois.", 1, 20.0, [("reste", 9.6), ("promis", 11.6), ("aqui", 13.7)]),

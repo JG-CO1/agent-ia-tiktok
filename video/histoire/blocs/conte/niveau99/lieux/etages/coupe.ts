@@ -2,7 +2,7 @@
  * Lieu « etages » : la table des plans du film et les instants des gestes. PUR. Tout passe par des REPÈRES nommés (`e…`, écrits par `scripts/serie/temps_niveau99.py`) : quand un Short aura
  * son récit, il suffira de leur donner leur place dans son texte, et les mêmes gestes se rejoueront. Seule la caméra change.
  */
-import { dit, f, horloge, ici, r, video, type Donnees, type Repere } from "../../temps";
+import { dit, f, horloge, ici, r, v2, video, type Donnees, type Repere } from "../../temps";
 
 /** [morceau, repère ou passage, décalage en mots] : un morceau = un état du jeu (jeu.ts), et un plan du film. */
 export const COUPE = [
@@ -44,6 +44,6 @@ export type Instants = ReturnType<typeof instants>;
 const MEMO = new WeakMap<object, Instants>();
 export function K(d: Donnees): Instants { let k = MEMO.get(d); if (!k) MEMO.set(d, (k = instants(d))); return k; }
 /** Les sonneries : deux « dring » par seconde et demie, du premier « Il sonne » jusqu'à ce que Nino décroche ; muettes pendant les répliques n'est pas utile : elle, elle n'entend plus. */
-export function sonneries(d: Donnees): number[] { const k = K(d), S: number[] = []; for (let t = k.sonne - 0.05; t < k.leve - 0.35; t += 1.62) S.push(t); return S; }
+export function sonneries(d: Donnees): number[] { const k = K(d), S: number[] = []; if (v2(d)) for (let i = 13; i > 0; i--) S.push(k.sonne - 0.05 - 1.62 * i); for (let t = k.sonne - 0.05; t < k.leve - 0.35; t += 1.62) S.push(t); return S; }
 /** Force de la sonnerie à T (0..1) : le téléphone tremble, son cadran s'allume. */
 export function sonne(d: Donnees, T: number): number { let k = 0; for (const t of sonneries(d)) { const u = T - t; if (u >= 0 && u < 0.95) k = Math.max(k, u < 0.4 ? 1 : u < 0.5 ? 0.15 : u < 0.9 ? 1 : 0.2); } return k; }

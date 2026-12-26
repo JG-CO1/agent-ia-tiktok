@@ -7,6 +7,9 @@ import { billes, lueur, photo, type Cam3, type Donnees } from "../../commun";
 import { H, K, deb, fin, sonneries, type Seg } from "./coupe";
 import { FEN, VERRE, Z_G, Z_P } from "./decor";
 import { coupRideau, coups40, combineA, decroche, LEVEE, PHOTO, jeu, lache, miroir, mouche, pietine40, reflet } from "./jeu";
+import { v2 } from "../../temps";
+import { enDuel4 } from "./duel40";
+import { affaisse } from "./duel60";
 import { RATIO_APPELS, texAppels, texEclatVitre, texReflet } from "./toile";
 
 /** Bouffée de poussière pâle qui s'ouvre et fond. */
@@ -30,9 +33,9 @@ function rideau(L: ListeO, d: Donnees, T: number): void {
 }
 /** La mouche : trois points noirs, deux ailes floues, et sa trace en pointillé. */
 function mouchePt(L: ListeO, d: Donnees, T: number): void {
-  const p = mouche(d, T); if (!p) return; const s = H.seg(d, T) as Seg, a = deb(d, s), av = mouche(d, Math.max(a, T - 0.03)) ?? p, ry = Math.atan2(p[0] - av[0], p[2] - av[2]), M = tr(null, p, [0, ry, 0], s === "QUA-7" ? 1.1 : 1.35), f = s === "QUA-7" && T > K(d).attend + 1.0 ? 0.1 : 0.5 + 0.5 * Math.sin(T * 90);
+  const p = mouche(d, T); if (!p) return; const s = H.seg(d, T) as Seg, a = enDuel4(d, T) ? 0 : deb(d, s), av = mouche(d, Math.max(a, T - 0.03)) ?? p, ry = Math.atan2(p[0] - av[0], p[2] - av[2]), M = tr(null, p, [0, ry, 0], s === "QUA-7" ? 1.1 : 1.35), f = s === "QUA-7" && T > K(d).attend + 1.0 ? 0.1 : 0.5 + 0.5 * Math.sin(T * 90);
   sp(L, [0, 0, 0], [0.13, 0.12, 0.19], "#23272F", "lisse", undefined, M); sp(L, [0, 0.01, 0.11], [0.1, 0.1, 0.09], "#3A2F38", "lisse", undefined, M); for (const q of [-1, 1]) bx(L, [q * 0.1, 0.07, -0.03], [0.17, 0.012, 0.09], "#EAF1FA", "verre", [0, q * 0.5, q * (0.2 + 0.9 * f)], M, undefined, false);
-  if (s !== "QUA-7" || T < K(d).attend + 0.95) for (let i = 1; i < 12; i++) { const t = T - 0.045 * i; if (t < a) break; const z = mouche(d, t); if (z && i % 2) sp(L, z, [0.045, 0.045, 0.045], "#3C4656", "sans", undefined, null); }
+  if (s !== "QUA-7" || T < K(d).attend + 0.95) for (let i = 1; i < 12; i++) { const t = T - 0.045 * i; if (t < a) break; const z = mouche(d, t); if (z && i % 2 && Math.hypot(z[0] - p[0], z[1] - p[1], z[2] - p[2]) > 0.06) sp(L, z, [0.045, 0.045, 0.045], "#3C4656", "sans", undefined, null); }
 }
 /** Le miroir sur pied : un cadre de bois pâle, une vitre, deux jambes qui se déplient quand on le pose. */
 function miroirBois(L: ListeO, d: Donnees, T: number): void {
@@ -57,6 +60,7 @@ function vitre(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
 /** Le petit rond de buée de sa main, et la lumière qui entre par la fenêtre. */
 function vieGalerie(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
   const s = H.seg(d, T) as Seg, j = jeu(d, T); poussiere(L, T, { c: [0, 3.4, -1.5], s: [18, 6, 7] }, 60, "#F6F8FF", 0.95); rai(L, [5.6, 6.6, Z_G], [2.6, 0.2, 0.6], 1.3, cam.pos, 0.16); mouchePt(L, d, T); vitre(L, d, T, cam);
+  if (enDuel4(d, T)) return;
   if (j.g40) { const g = j.g40; if (s === "QUA-1" || s === "QUA-2") coups40(d).forEach((t, i) => { const b = pt(g.sq.torse, [i % 2 ? 0.5 : -0.5, 0.85, 1.3]); vent(L, b, g.ry, T - t, 9, 1.4); }); }
   if (s === "QUA-4") [0.35, 1.05, 1.75].forEach((t, i) => { if (j.g40) vent(L, pt(j.g40.sq.torse, [i % 2 ? 0.5 : -0.5, 0.85, 1.3]), j.g40.ry, T - deb(d, s) - t); });
   if (s === "QUA-2") for (const t of pietine40(d)) if (j.g40) bouffee(L, pt(tr(null, j.g40.p, [0, j.g40.ry, 0]), [-0.25, 0, 0.5]), T - t, { n: 11, r: 1.1, duree: 0.7, g: 40 });
@@ -74,14 +78,14 @@ function combine(L: ListeO, d: Donnees, T: number): void {
   const a = pt(g.sq.torse, [0.24, 0.32, 0.46]), b = pt(M, [-0.3, 0, 0]); cable(L, a, b, 0.22 + 0.16 * leve * (1 - coeur) + 0.03 * Math.sin(T * 2.1), 0.035, "#D8D0BC", 10);
 }
 function viePalier(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
-  const s = H.seg(d, T) as Seg, k = K(d), g = jeu(d, T).g60, n = jeu(d, T).nino; poussiere(L, T, { c: [0, 3, -1], s: [15, 6, 7] }, 50, "#FFF1E2", 0.9); for (const x of [2.05, -4.35]) lueur(L, [x, 4.95, Z_P + 0.6], cam.pos, 1.7, 0.42 + 0.03 * Math.sin(T * 3 + x), "#FFD9B8");
-  lueur(L, [11.0, 6.0, Z_P + 0.5], cam.pos, 4.4, 0.4 + 0.05 * Math.sin(T * 1.2), "#E4DCFF"); if (!g) return; combine(L, d, T);
+  const s = H.seg(d, T) as Seg, k = K(d), g = jeu(d, T).g60, n = jeu(d, T).nino; poussiere(L, T, { c: [0, 3, -1], s: [15, 6, 7] }, 50, "#FFF1E2", 0.9); const dy = affaisse(d, T); for (const x of [2.05, -4.35]) lueur(L, [x, 4.95 + dy, Z_P + 0.6], cam.pos, 1.7, 0.42 + 0.03 * Math.sin(T * 3 + x), "#FFD9B8");
+  lueur(L, [11.0, 6.0 + dy, Z_P + 0.5], cam.pos, 4.4, 0.4 + 0.05 * Math.sin(T * 1.2), "#E4DCFF"); if (!g) return; combine(L, d, T);
   // la sonnerie : des arcs qui s'ouvrent de part et d'autre du téléphone
-  const tel = pt(g.sq.torse, [0, 0.46, 0.5]); for (const t of sonneries(d)) { const u = T - t; if (u < 0 || u > 1.1 || decroche(d, T)) continue; for (const w of [0, 0.5]) { const v = (u - w) / 0.5; if (v <= 0 || v >= 1) continue; for (const q of [-1, 1]) for (let i = 0; i < 3; i++) { const R = 0.5 + 0.24 * i + 0.18 * v, M = tr(null, tel, [0, Math.atan2(cam.pos[0] - tel[0], cam.pos[2] - tel[2]), 0]); for (let z = -2; z <= 2; z++) { const a = z * 0.17; bx(L, [q * R * Math.cos(a), R * Math.sin(a), 0.1], [0.05, R * 0.17, 0.02], "#FFF4DC", "lum", [0, 0, q * a], M, 0.2 + 1.0 * Math.sin(PI * v), false); } } } }
+  const tel = pt(g.sq.torse, v2(d) ? [-0.47, -0.16, 0.56] : [0, 0.46, 0.5]); for (const t of sonneries(d)) { const u = T - t; if (u < 0 || u > 1.1 || decroche(d, T)) continue; for (const w of [0, 0.5]) { const v = (u - w) / 0.5; if (v <= 0 || v >= 1) continue; for (const q of [-1, 1]) for (let i = 0; i < 3; i++) { const R = 0.5 + 0.24 * i + 0.18 * v, M = tr(null, tel, [0, Math.atan2(cam.pos[0] - tel[0], cam.pos[2] - tel[2]), 0]); for (let z = -2; z <= 2; z++) { const a = z * 0.17; bx(L, [q * R * Math.cos(a), R * Math.sin(a), 0.1], [0.05, R * 0.17, 0.02], "#FFF4DC", "lum", [0, 0, q * a], M, 0.2 + 1.0 * Math.sin(PI * v), false); } } } }
   // la petite voix : une lueur pêche qui bat au bout du fil
   if (decroche(d, T)) { const c = combineA(d, T, s, g.sq), v = s === "SOI-9" ? k01(T, k.maman - 0.5, k.maman) : s === "SOI-10" || s === "SOI-11" ? 1 : s === "SOI-12" ? 0.8 : 0.35; lueur(L, [c[0], c[1], c[2] + 0.05], cam.pos, 0.95 + 0.2 * Math.abs(Math.sin(T * 5.2)), v * (0.45 + 0.35 * Math.abs(Math.sin(T * 5.2) * Math.sin(T * 2.3))), "#FFC9A8"); }
   // Nino qui part en glissade, et ses genoux à elle sur le tapis
-  if (s === "SOI-1" || s === "SOI-2" || s === "SOI-3") { const t0 = [k.q60 + 0.12, k.par + 0.24, k.trois + 0.26][s === "SOI-1" ? 0 : s === "SOI-2" ? 1 : 2]; for (let i = 0; i < 4; i++) bouffee(L, [n.p[0] + (n.p[0] > 0 ? -1 : 1) * (0.2 + 0.3 * i), 0, n.p[2] + 0.1], T - t0 - 0.42 + 0.03 * i, { n: 9, r: 0.8, duree: 0.8, g: i * 31, e: 0.26 }); vent(L, pt(g.sq.torse, [s === "SOI-2" ? 0.6 : -0.6, 0.18, 0.9]), n.p[0] > 0 ? 1.2 : -1.2, T - t0, 6, 1.0); }
+  if (!v2(d) && (s === "SOI-1" || s === "SOI-2" || s === "SOI-3")) { const t0 = [k.q60 + 0.12, k.par + 0.24, k.trois + 0.26][s === "SOI-1" ? 0 : s === "SOI-2" ? 1 : 2]; for (let i = 0; i < 4; i++) bouffee(L, [n.p[0] + (n.p[0] > 0 ? -1 : 1) * (0.2 + 0.3 * i), 0, n.p[2] + 0.1], T - t0 - 0.42 + 0.03 * i, { n: 9, r: 0.8, duree: 0.8, g: i * 31, e: 0.26 }); vent(L, pt(g.sq.torse, [s === "SOI-2" ? 0.6 : -0.6, 0.18, 0.9]), n.p[0] > 0 ? 1.2 : -1.2, T - t0, 6, 1.0); }
   if (s === "SOI-11") bouffee(L, [0, 0, -0.6], T - k.genoux - 0.06, { n: 16, r: 1.4, duree: 0.9, g: 300, e: 0.28 });
 }
 
@@ -105,7 +109,7 @@ export function dehors(L: ListeO, T: number, ou: string): void { if (ou === "gal
 
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(); if (ou === "galerie") { rideau(L, d, T); miroirBois(L, d, T); }
-  if (ou === "palier") cadre(L, [-6.2, 5.3, Z_P + 0.08], 0, [1.9, 1.9 * RATIO_APPELS], texAppels(appels(d, T)), "#6A5546", 0);
+  if (ou === "palier") cadre(L, [-6.2, 5.3 + affaisse(d, T), Z_P + 0.08], 0, [1.9, 1.9 * RATIO_APPELS], texAppels(appels(d, T)), "#6A5546", 0);
   return L;
 }
 export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, ou: string): void { dehors(L, T, ou); if (ou === "galerie") vieGalerie(L, d, T, cam); else if (ou === "palier") viePalier(L, d, T, cam); else vieVis(L, d, T, cam); }

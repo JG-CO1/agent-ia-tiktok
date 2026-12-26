@@ -10,6 +10,9 @@ import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
 import { doux } from "../../doux";
 import { H, K, deb, fin, parle, sonne, type Seg } from "./coupe";
 import { ESC, VIS, Z_G, surVis, yEsc, yVis } from "./decor";
+import { D4, duel40, enDuel4, mouche4 } from "./duel40";
+import { duel60, rampe60 } from "./duel60";
+import { v2 } from "../../temps";
 
 export const EN = ECH.nino, E4 = ECH.g40, E6 = ECH.g60;
 const EST = PI / 2;
@@ -41,6 +44,7 @@ export const coups40 = (d: Donnees): number[] => { const a = deb(d, "QUA-1"), k 
 export const pietine40 = (d: Donnees): number[] => { const k = K(d); return [k.bouge + 0.16, k.bouge + 0.47]; };
 /** La mouche : un petit point têtu, toujours un peu plus vite que lui ; à la fin, elle se pose sur son épaule. */
 export function mouche(d: Donnees, T: number, s = H.seg(d, T) as Seg): V3 | null {
+  if (enDuel4(d, T)) return mouche4(d, T);
   const k = K(d), w = T * 4.4;
   if (s === "QUA-1") return [0.95 + 1.6 * Math.sin(w), 3.2 + 0.6 * Math.sin(w * 1.7), -2.7 + 2.2 * Math.abs(Math.sin(w))];
   if (s === "QUA-2") { const u = k01(T, k.frappe + 0.1, k.frappe + 0.6); return [mel(7.0, 8.0, u) + 0.2 * Math.sin(w * 2), 3.5 + 1.2 * u + 0.3 * Math.sin(w * 1.7), -4.1 + 1.2 * u]; }
@@ -78,9 +82,9 @@ function corps40(d: Donnees, T: number, s: Seg): Corps | null {
   }
   const col = pres(s === "QUA-5" ? 1.35 : 1.05, -0.9), ry = FACE_MIROIR;
   if (s === "QUA-5") { // le poing s'arrête à dix centimètres ; l'autre aussi
-    const va = k01(T, a, k.arrete2 - 0.12), bas = k01(T, k.arrete2 + 0.35, k.demande + 0.25), tr1 = fen(T, k.demande + 0.2, k.demande + 0.6, k.miroir2 - 0.55, k.miroir2 - 0.15), tr2 = k01(T, k.miroir2 - 0.45, k.miroir2 + 0.1);
+    const va = v2(d) ? k01(T, a + 0.14, k.arrete) ** 2 : k01(T, a, k.arrete2 - 0.12), bas = k01(T, k.arrete2 + 0.35, k.demande + 0.25), tr1 = fen(T, k.demande + 0.2, k.demande + 0.6, k.miroir2 - 0.55, k.miroir2 - 0.15), tr2 = k01(T, k.miroir2 - 0.45, k.miroir2 + 0.1);
     let q: Pose = { ...b0, y: -0.12 * (1 - bas), torse: 0.05 + 0.12 * va * (1 - bas) + 0.07 * tr2, bg: mb(mb([0.55, 0.28, -1.95], [-1.4, 0.12, -0.78], va), b0.bg, bas), bd: mb(GARDE.bd, b0.bd, bas), tete: [0, 0.02 + 0.05 * tr2, 0.26 * tr1 - 0.24 * tr2] };
-    q = plante(col, ry, E4, q, 0.32); return { p: col, ry, pose: q, face: T < k.arrete2 ? F("grand", "colere", "force") : bas < 0.8 ? FACE.etonne : F("normal", "inquiet", "ferme"), etat: { saisit: ["miroir"], glisse: true } };
+    q = plante(col, ry, E4, q, 0.32); return { p: col, ry, pose: q, face: T < (v2(d) ? k.arrete : k.arrete2) ? F("grand", "colere", "force") : bas < 0.8 ? FACE.etonne : F("normal", "inquiet", "ferme"), etat: { saisit: ["miroir"], glisse: true } };
   }
   // la paume contre la vitre ; il attend
   const mi = s === "QUA-6" ? k01(T, k.tesqui - 0.02, k.tesqui + 0.42) : 1, dodo = s === "QUA-7" ? 0.1 * Math.sin((T - a) * 0.9) : 0; let q = plante(col, ry, E4, { ...b0, torse: 0.1, tete: [0.06 + dodo, 0.03 + 0.02 * Math.sin(T * 1.7), -0.24 + 0.32 * k01(T, k.finToi - 0.1, k.finToi + 0.5) + dodo * 0.5] }, 0.3);
@@ -91,16 +95,16 @@ const main40 = (T: number): V3 => pres(0.08, -0.12, 2.02 + 0.012 * Math.sin(T * 
 
 /** Le reflet : un second acteur, de l'autre côté de la vitre, qui fait tout à l'envers. */
 export function reflet(d: Donnees, T: number): ActeurM | null {
-  const s = H.seg(d, T) as Seg; if (!s.startsWith("QUA-") || miroir(d, T).pose < 0.98) return null; const c = la40(d, T)!, q = c.pose, t = q.tete ?? [0, 0, 0];
+  const s = H.seg(d, T) as Seg; if (!s.startsWith("QUA-") || miroir(d, T).pose < 0.98 || enDuel4(d, T)) return null; const c = la40(d, T)!, q = c.pose, t = q.tete ?? [0, 0, 0];
   const e = (c.p[0] - MI[0]) * N4[0] + (c.p[2] - MI[2]) * N4[2], p: V3 = [c.p[0] - 2 * e * N4[0], c.p[1], c.p[2] - 2 * e * N4[2]], f: V3 = [Math.sin(c.ry), 0, Math.cos(c.ry)], g = 2 * (f[0] * N4[0] + f[2] * N4[2]);
   const pose: Pose = { ...q, roulis: -(q.roulis ?? 0), tete: [-t[0], t[1], -(t[2] ?? 0)], bg: q.bd, bd: q.bg, jg: q.jd, jd: q.jg, pg: q.pd, pd: q.pg };
-  return perso("g40", p, Math.atan2(f[0] - g * N4[0], f[2] - g * N4[2]), pose, c.face, { id: "reflet", n: 40, ouv: c.ouv ?? 0 });
+  return perso("g40", p, Math.atan2(f[0] - g * N4[0], f[2] - g * N4[2]), pose, c.face, { id: "reflet", n: 40, ouv: c.ouv ?? 0, habit: habit40(d, T) });
 }
 
 // ------------------------------------------------------------------ Le miroir
 /** Où est le miroir (pied du cadre, lacet, roulis) ; `pose` = il tient tout seul sur sa béquille. */
 export function miroir(d: Donnees, T: number): { p: V3; ry: number; rz: number; pose: number } {
-  const s = H.seg(d, T) as Seg; if (s === "QUA-1" || s === "QUA-2" || s === "QUA-3") return { p: [-2.6, 0.1, Z_G + 0.16], ry: 0, rz: 0, pose: 0 };
+  const s = H.seg(d, T) as Seg; if (s === "QUA-1" || s === "QUA-2" || s === "QUA-3" || (v2(d) && T < D4(d).prise)) return { p: [-2.6, 0.1, Z_G + 0.16], ry: 0, rz: 0, pose: 0 };
   if (s !== "QUA-4") return { p: [MI[0], 0, MI[2]], ry: RYM, rz: 0, pose: 1 };
   const k = K(d), q = suit(jPorte(d), T, EN), po = k01(T, k.devant - 0.12, k.devant + 0.04), dec = k01(T, deb(d, s) - 0.1, k.decroche + 0.2), ry = melAngle(melAngle(0, q.ry, k01(T, k.decroche, k.miroir)), RYM, k01(T, k.mis - 0.3, k.devant)), av = 0.66;
   const y = 0.1 + 0.3 * dec + 0.05 * Math.abs(Math.sin((T - k.decroche) * 8)) * (1 - po); return { p: [q.p[0] + Math.sin(ry) * av, y * (1 - po), q.p[2] + Math.cos(ry) * av], ry, rz: 0.05 * Math.sin((T - k.decroche) * 5.2) * (1 - po), pose: po };
@@ -268,10 +272,12 @@ function telephone(a: ActeurM, tremble: number, sans: boolean): ActeurM {
 }
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
 /** Elle, sans à-coup (la vraie et son reflet). */
+/** Version 2 : le masque. Il le relève lui-même devant la vitre, juste avant « T'es qui, toi ? ». */
+const habit40 = (d: Donnees, T: number): { masque: number; vent: V3 } => { const k = K(d), u = v2(d) ? T - k.arrete - 0.02 : -1, w = u > 0 ? Math.exp(-u / 0.4) : 0; return { masque: 1 - k01(T, k.miroir2 + 0.12, k.miroir2 + 0.55), vent: [-1.9 * w + 0.05, 0.3 * w, -1.9 * w + 0.1] }; };
 function la40(d: Donnees, T: number): Corps | null { return doux(d, T, "etages-40", (t) => corps40(d, t, H.seg(d, t) as Seg), ECH.g40); }
 export function jeu(d: Donnees, T: number): Joueurs {
-  const c = CACHE.get(d); if (c && c.T === T) return c.j;
+  const c = CACHE.get(d); if (c && c.T === T) return c.j; const D60 = duel60(d, T), D40 = duel40(d, T); if (D60) { const j: Joueurs = { nino: D60.nino, g40: null, g60: D60.g60 }; CACHE.set(d, { T, j }); return j; }
   const s = H.seg(d, T) as Seg, a = doux(d, T, "etages-nino", (t) => corpsNino(d, t, H.seg(d, t) as Seg), ECH.nino)!, b = la40(d, T), g = doux(d, T, "etages-60", (t) => corps60(d, t, H.seg(d, t) as Seg), ECH.g60), f = (q: Corps) => ({ ouv: q.ouv ?? 0, rx: q.rx, etat: q.etat, posture: q.posture, plus: q.plus });
-  const j: Joueurs = { nino: perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: a.n ?? 41 }), g40: b && perso("g40", b.p, b.ry, b.pose, b.face, { ...f(b), n: 40 }), g60: g && telephone(perso("g60", g.p, g.ry, g.pose, g.face, { ...f(g), n: 60 }), decroche(d, T) ? 0 : sonne(d, T), decroche(d, T)) };
+  const j: Joueurs = { nino: D40?.nino ?? rampe60(d, T) ?? perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: a.n ?? 41 }), g40: D40?.g40 ?? (b && perso("g40", b.p, b.ry, b.pose, b.face, { ...f(b), n: 40, habit: habit40(d, T) })), g60: g && telephone(perso("g60", g.p, g.ry, g.pose, g.face, { ...f(g), n: 60 }), decroche(d, T) ? 0 : sonne(d, T), decroche(d, T)) };
   CACHE.set(d, { T, j }); return j;
 }

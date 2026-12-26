@@ -14,7 +14,7 @@ import type { squelette } from "../physique/mouvement";
 import { BARRES, IVOIRE } from "./objets";
 
 type Sq = ReturnType<typeof squelette>;
-export type Habit = { vent?: V3; charge?: number; sol?: number; masque?: number; tenue?: 0 | 9 | 41 | 97; gants?: boolean };
+export type Habit = { vent?: V3; charge?: number; sol?: number; masque?: number; /** la capuche de Nino (41) : 1 = relevée, 0 = arrachée par le vent */ capuche?: number; tenue?: 0 | 9 | 41 | 97; gants?: boolean };
 export type Teinte = (c: string, h: number) => string;
 type H = { vent: V3; charge: number; sol: number; e: number };
 type Tenue = (L: ListeO, sq: Sq, T: number, g: Teinte, o: Habit & { n: number }) => void;
@@ -151,6 +151,11 @@ const nino: Tenue = (L, sq, T, g, o) => {
   } else if (q === 41) { // presque à sa taille, bas déchiré, capuche relevée
     manteau(L, sq, T, h, { c, a: 1.1, l: 1.08, ligne: fi, brode: g("#EAF0FA", 0.5), col: 0.3, lambeaux: 3, m: 6 }); ceinture(L, sq, T, h, g("#DCE5F4", 0.4), 1.04, 0.2, 1.2);
     for (const k of [sq.coudeG, sq.coudeD]) bandes(L, k, 0.03, -0.35, 0.43, 0.44, 5, b, h.charge); mitaines(L, sq, g("#25304E", 0.5)); bottes(L, sq, g("#39435A", 0.1), 0.24, g("#55648C", 0.1), 1);
+    if ((o.capuche ?? 1) < 0.5) { // le vent du coup l'a jetée en arrière : elle pend dans le dos, et ses cheveux se couchent
+      bx(L, [0, 1.02, -0.36], [0.76, 0.34, 0.34], nuance(jaune, 0.94), "tissu", [0.35, 0, 0], sq.torse, undefined, false); bx(L, [0, 0.78, -0.42], [0.6, 0.36, 0.16], nuance(jaune, 0.86), "tissu", [0.12, 0, 0], sq.torse, undefined, false);
+      const poil = g("#4A2C1A", 1); for (let i = 0; i < 15; i++) { const x = -0.36 + 0.18 * (i % 5), r = Math.floor(i / 5); pan(L, sq.tete, [x, 0.92 + 0.03 * (r === 1 ? 1 : 0), 0.34 - 0.32 * r], [0.2 * x, 1, 0.3 - 0.3 * r], T, h, { l: 0.36 + 0.14 * alea(i * 5), w: 0.2, w1: 0.09, ep: 0.09, m: 3, c: i % 3 ? poil : nuance(poil, 1.25), k: "mat", ph: i * 0.9, ouvre: 1.5 - 0.25 * r, prise: 1.7 }); }
+      return;
+    }
     const H1 = sq.tete, j = nuance(jaune, 0.96), C = (p: V3, s: V3, r?: V3, k = j) => bx(L, p, s, k, "tissu", r, H1, undefined, false); // la capuche
     C([0, 0.98, -0.06], [1.02, 0.12, 1.0]); C([0, 0.45, -0.53], [1.02, 1.1, 0.12]); C([0, 1.02, -0.32], [0.8, 0.2, 0.5], [-0.25, 0, 0], nuance(jaune, 0.88)); for (const s of [-1, 1]) { C([s * 0.51, 0.45, -0.1], [0.1, 1.06, 0.92]); C([s * 0.49, 0.42, 0.4], [0.13, 1.0, 0.1], undefined, nuance(jaune, 1.1)); } C([0, 0.97, 0.45], [1.06, 0.15, 0.1], [0.12, 0, 0], nuance(jaune, 1.1)); C([0, -0.02, 0.36], [0.92, 0.14, 0.16], undefined, nuance(jaune, 0.88));
   } else { // gris, et il flotte tout seul : on dirait le 99

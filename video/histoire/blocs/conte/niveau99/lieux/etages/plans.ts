@@ -5,6 +5,8 @@ import { lisse, mel, pt, type V3 } from "../../../fleurs/poses";
 import { N, coup, m3, vue, type Donnees, type EtatA } from "../../commun";
 import { K, place, type Instants, type Seg } from "./coupe";
 import { LEVEE, REPOND, jeu, pres } from "./jeu";
+import { DUEL40 } from "./duel40-plans";
+import { DUEL60 } from "./duel60-plans";
 import { brume } from "./lieu";
 
 type C = { c: CtxGen; d: Donnees; T: number; p: number; /** p lissé */ q: number; k: Instants };
@@ -46,4 +48,7 @@ export const FILM: PlanLong[] = [
   pl("GRA-2", "« Y avait que deux silhouettes : moi, et le grand »", ({ q, d, T }) => { const n = jeu(d, T).nino, f: V3 = pt(n.sq.torse, LEVEE); return V(pt(n.sq.torse, m3([-1.62, 1.7, -2.1], [-1.2, 1.68, -1.25], q) as V3), pt(n.sq.torse, [LEVEE[0] + 0.12, LEVEE[1] - 0.06, LEVEE[2]]), mel(41, 34, q), f, 0.1); }),
   pl("GRA-3", "Il monte ; il n'a presque plus de couleur", ({ q, d, T }) => { const n = jeu(d, T).nino; return V([mel(-1.6, -0.2, q), n.p[1] + mel(1.9, 1.1, q), 2.6], [n.p[0] * 0.9, n.p[1] + 1.45, n.p[2]], 46, n.p, 0.1); }),
 ];
+/** Version 2 : le combat contre Rafale remplace la mouche et le rideau ; celui contre Madame Silence remplace les trois chutes. */
+const REFAITS = ["ET-QUA-1", "ET-QUA-2", "ET-QUA-3", "ET-QUA-4", "ET-SOI-1", "ET-SOI-2", "ET-SOI-3", "ET-SOI-4", "ET-SOI-5"];
+export const V2: PlanLong[] = [...FILM.filter((p) => !REFAITS.includes(p.id)), ...DUEL40, ...DUEL60];
 export const EP1: PlanLong[] = [];
