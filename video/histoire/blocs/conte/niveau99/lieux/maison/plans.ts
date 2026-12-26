@@ -12,6 +12,7 @@ import { K, eclair, phase, type Instants } from "./coupe";
 import { ELIO_1, LIT, POING } from "./geo";
 import { MAIN_BILLE, MAIN_G, billeToi, gens, photoA, surTable, type Gens } from "./jeu";
 import { CH_ELIO } from "./geo";
+import { DUEL } from "./duel-plans";
 
 /** Plan de la maison ; `mur` = le mur effacé derrière la caméra. */
 type PlanM = PlanLong & { mur?: string };
@@ -185,5 +186,8 @@ export const EP1: PlanM[] = [
   pv("v-TOI-4", "… ma sauvegarde : la bille s'allume dans sa paume ; il nous regarde, puis le silence", [12, 14], ({ d, G, T, b, q }) => { const n = G(b).nino!, B = billeToi(d, b, n).p, P: V3[] = [...points(n, "tete"), [B[0], B[1] + 0.2, B[2]], [B[0] - 0.42, B[1] - 0.66, B[2]], [B[0] + 0.42, B[1] - 0.66, B[2]]]; return vue(tient(P, { az: mel(0.06, -0.02, q), el: 0.04, fov: 44, m: [0.05, 0.05, 0.12, 0.37], z: mel(1.06, 0.95, q) }, 9 / 16), tete(G(T).nino), { ...SOIR, flou: 0.35 }); }),
 ];
 void k01;
+/** Version 2 : « quatre secondes » rouvert (duel-plans.ts) ; « Trois… Quatre… » et la suite ne bougent pas. */
+const REFAITS = ["QUA-1", "QUA-2"];
+export const V2: PlanLong[] = [...(FILM as PlanLong[]).filter((x) => !REFAITS.includes(x.id)), ...DUEL];
 /** Le mur effacé à l'instant T (« base » : aucun). */
 export function murA(d: Donnees, T: number): string { let m = "base"; for (const x of (film(d) ? FILM : EP1) as PlanM[]) { if (T < cut(d, x.scene, x.mot) - 1e-6) break; m = x.mur ?? "base"; } return m; }

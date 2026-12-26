@@ -38,3 +38,8 @@ export const texChrono = (s: number): CanvasTexture => texture(`n99m-chrono|${s}
   c.fillStyle = "rgba(255,255,255,0.35)"; c.beginPath(); c.moveTo(100, 100); c.arc(100, 100, 50, -Math.PI / 2, -Math.PI / 2 + (s * Math.PI) / 2); c.fill(); c.lineCap = "round"; c.beginPath(); c.moveTo(100, 100); c.lineTo(100 + 44 * Math.sin((s * Math.PI) / 2), 100 - 44 * Math.cos((s * Math.PI) / 2)); c.stroke();
   ecrire(c, `0:0${s}`, 325, 106, 270, 128, "#FFFFFF", undefined, POLICE);
 });
+/** Version 2 : le même, au centième (« 01.42 »). `n` = centièmes. */
+export const texChrono100 = (n: number): CanvasTexture => texture(`n99m-chrono100|${n}`, 512, 200, (c) => {
+  const s = n / 100, a = s * 2 * Math.PI; c.clearRect(0, 0, 512, 200); c.fillStyle = "rgba(14,20,34,0.78)"; rr(c, 6, 6, 500, 188, 94); c.fill(); c.strokeStyle = "#FFFFFF"; c.lineWidth = 9; c.beginPath(); c.arc(100, 100, 58, 0, 7); c.stroke(); c.fillStyle = "#FFFFFF"; c.fillRect(90, 20, 20, 16);
+  c.lineCap = "round"; c.beginPath(); c.moveTo(100, 100); c.lineTo(100 + 46 * Math.sin(a), 100 - 46 * Math.cos(a)); c.stroke(); ecrire(c, `0${Math.floor(s)}.${String(n % 100).padStart(2, "0")}`, 325, 106, 290, 118, "#FFFFFF", undefined, POLICE);
+});

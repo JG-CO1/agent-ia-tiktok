@@ -15,6 +15,9 @@ TROUS = [
  ("promesse", 1, "il a pas pu me toucher.", 1, 9.0, [("promesse", 0.35)]),
  ("cendre", 1, "Ils ont regardé leurs pieds.", 1, 4.6, [("cendre", 0.35)]),
  ("non", 1, "Oublie, petit.", 1, 1.5, [("non", 0.45)]),
+ # « quatre secondes » : le combat du frère. Le premier trou, c'est la première seconde (tout ce qu'il a) ; le second, la poussière qui tombe, puis il recommence
+ ("qt-frappe", 1, "Mon frère frappe.", 1, 21.5, []),
+ ("qt-bouge", 1, "Le mec a pas bougé.", 1, 10.5, []),
  ("entrainement", 2, "j'en ai pas besoin.", 1, 16.0, [("entrainement", 1.6)]),
  # le combat contre Bako
  ("bk-carton", 2, "Bako, niveau 20.", 1, 1.1, []),

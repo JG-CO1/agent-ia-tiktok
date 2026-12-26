@@ -10,14 +10,17 @@ import { bornes, type Donnees } from "../../commun";
 import { K } from "./coupe";
 import { cogneA } from "./jeu";
 import DUREES from "./durees.json";
+import { DUREES_COMBAT, remplace, sonsDuel, srcCombat } from "./duel-sons";
+import { D as DU } from "./duel";
+import { v2 } from "../../temps";
 import { REVERBERES } from "./geo";
 
 type Nom = keyof typeof DUREES;
 const src = (n: Nom) => `sfx/niveau99-maison/${n}.wav`;
 export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
-  const d = data as Donnees, c = chef(m, d), k = K(d), F = k.F;
+  const d = data as Donnees, c = chef(m, d), k = K(d), F = k.F, duo = v2(d);
   let A = 0, Z = 0; const passage = (a: number, z: number): boolean => { A = a; Z = z; return Number.isFinite(a) && Number.isFinite(z) && z > a; };
-  const S = (n: Nom, t: number, vol: number, o: { duck?: number; duree?: number; fade?: number } = {}): void => { if (!Number.isFinite(t) || t < A - 0.05 || t > Z - 0.08) return; const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], Z + 0.25 - t); if (dur < 0.08) return; c.hit(src(n), Math.max(0, t), Math.min(vol, 0.62), { duck: o.duck ?? 0.35, duree: dur, fade: Math.max(o.fade ?? 0, dur < DUREES[n] - 0.02 ? Math.min(0.35, dur * 0.4) : 0) }); };
+  const S = (n: Nom, t: number, vol: number, o: { duck?: number; duree?: number; fade?: number } = {}): void => { if (!Number.isFinite(t) || t < A - 0.05 || t > Z - 0.08 || (duo && remplace(d, t))) return; const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], Z + 0.25 - t); if (dur < 0.08) return; c.hit(src(n), Math.max(0, t), Math.min(vol, 0.62), { duck: o.duck ?? 0.35, duree: dur, fade: Math.max(o.fade ?? 0, dur < DUREES[n] - 0.02 ? Math.min(0.35, dur * 0.4) : 0) }); };
   const amb = (n: Nom, pts: Pt[]): void => { if (pts.every((p) => Number.isFinite(p[0]))) c.piste(src(n), 0.5, 0.4, (t) => (t < pts[0][0] || t > pts[pts.length - 1][0] ? 0 : lire(pts, t)), { periode: 8, t0: Math.max(0, pts[0][0]), t1: pts[pts.length - 1][0] }); };
   const pas = (g: "pas" | "pas-e" | "lourd", n: number, t0: number, dt: number, v: number): void => { for (let i = 0; i < n; i++) S(`${g === "pas" ? "pas-" : g === "pas-e" ? "pas-e" : "lourd-"}${1 + (i % 2)}` as Nom, t0 + i * dt, v, { duck: g === "lourd" ? 0.28 : 0.35 }); };
 
@@ -49,7 +52,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   }
   // ------------------------------------------------------------------ Quatre secondes
   if (passage(...bornes(d, "quatre"))) {
-    const o = k.quatre; pas("pas-e", 4, o.frappe - 0.95, 0.2, 0.44); S("arme", o.frappe - 0.45, 0.5); S("frappe", o.frappe - 0.01, 0.62, { duck: 0.2 }); S("retient", o.frappe + 0.55, 0.5, { duck: 0.25 }); amb("amb-lent", [[o.frappe + 0.3, 0], [o.frappe + 0.7, 0.6], [o.sort, 0.5], [o.referme, 0.5], [o.referme + 0.12, 0]]);
+    const o = k.quatre; pas("pas-e", 4, o.frappe - 0.95, 0.2, 0.44); S("arme", o.frappe - 0.45, 0.5); S("frappe", o.frappe - 0.01, 0.62, { duck: 0.2 }); S("retient", o.frappe + 0.55, 0.5, { duck: 0.25 }); if (duo) { const u = DU(d); sonsDuel(d, (n, t, v, q = {}) => { const D0 = DUREES_COMBAT[n], dur = Math.min(q.duree ?? D0, D0); if (dur >= 0.06) c.hit(srcCombat(n), Math.max(0, t), v, { duck: q.duck ?? 0.35, duree: dur, fade: Math.max(q.fade ?? 0, dur < D0 - 0.02 ? Math.min(0.35, dur * 0.4) : 0) }); }); amb("amb-lent", [[u.deux, 0], [u.bouge, 0.35], [u.encore, 0.4], [o.sort, 0.5], [o.referme, 0.5], [o.referme + 0.12, 0]]); } else amb("amb-lent", [[o.frappe + 0.3, 0], [o.frappe + 0.7, 0.6], [o.sort, 0.5], [o.referme, 0.5], [o.referme + 0.12, 0]]);
     S("retombe", o.bouge - (F ? 0.2 : 0.05), 0.56, { duck: 0.25 }); S("grince", o.bouge + 0.4, 0.26); S("sort", o.sort - 0.15, 0.58, { duck: 0.28 }); S("tissu-2", o.trois + 0.1, 0.28); S("prise", o.referme - 0.02, 0.62, { duck: 0.15 });
     amb("amb-gris", [[o.referme, 0], [o.referme + 0.5, 0.46], [Z + 0.05, 0.5], [k.pleure.fin - 1.2, 0.5], [k.pleure.fin + 0.1, 0]]); for (let i = 0; i < 3; i++) S("clig", o.clig + 0.3 * i, 0.44 - 0.08 * i, { duck: 0.3 }); S("eteint", o.mort - 0.1, 0.52, { duck: 0.22 });
   }

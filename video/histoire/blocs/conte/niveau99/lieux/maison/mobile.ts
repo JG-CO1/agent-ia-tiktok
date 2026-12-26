@@ -7,7 +7,9 @@ import { texAnneau } from "../../toile";
 import { K, type Phase } from "./coupe";
 import { VITRES, ampoule, chaise } from "./decor";
 import { CH_ELIO, CH_NINO, HAUT, PORTE, REVERBERES, TABLE, TOUR } from "./geo";
+import { D as DU, U as DUU, glisse } from "./duel";
 import { MERE, billeToi, photoA, surTable, type Gens } from "./jeu";
+import { v2 } from "../../temps";
 
 const NUIT: Phase[] = ["ouv", "zero", "manteau", "quatre", "pleure"];
 /** Angle du battant (rad, vers l'intérieur). */
@@ -17,7 +19,7 @@ export function angleP(d: Donnees, T: number, ph: Phase): number {
 }
 /** Balancement de la lampe. */
 export function balance(d: Donnees, T: number, ph: Phase): number {
-  const q = K(d).quatre; if (ph === "ouv") return 0.52 * Math.exp(-T / 3.2) * Math.cos(T * 3.4 - 0.5); if (ph === "quatre" && T > q.frappe) return -0.6 * Math.exp(-(T - q.frappe) / 3.4) * Math.sin((T - q.frappe) * 3.4); if (ph === "pates") { const t = K(d).pates.toc[2]; return 0.012 * Math.sin(T * 1.4) + (T > t ? 0.05 * Math.exp(-(T - t) / 1.5) * Math.sin((T - t) * 3.4) : 0); } return 0.014 * Math.sin(T * 1.4);
+  const q = K(d).quatre; if (ph === "quatre" && v2(d)) { const t = DU(d), u = DUU(d, T); let a = 0.014 * Math.sin(T * 1.4); for (const [x, f] of [[t.pousse, 0.12], [t.h1, 0.4], [t.coude, 0.35], [t.genou, 0.3], [t.pied, 0.5], [t.grand, 0.75]]) if (u > x) a -= f * Math.exp(-(u - x) / 2.4) * Math.sin((u - x) * 3.4); return Math.max(-0.95, Math.min(0.95, a)); } if (ph === "ouv") return 0.52 * Math.exp(-T / 3.2) * Math.cos(T * 3.4 - 0.5); if (ph === "quatre" && T > q.frappe) return -0.6 * Math.exp(-(T - q.frappe) / 3.4) * Math.sin((T - q.frappe) * 3.4); if (ph === "pates") { const t = K(d).pates.toc[2]; return 0.012 * Math.sin(T * 1.4) + (T > t ? 0.05 * Math.exp(-(T - t) / 1.5) * Math.sin((T - t) * 3.4) : 0); } return 0.014 * Math.sin(T * 1.4);
 }
 /** Lumière de la lampe (0..1), et part de gris (0..1) : quand la bille est prise, la pièce n'a plus de couleur. */
 export function eclairage(d: Donnees, T: number, ph: Phase): { on: number; gris: number } {
@@ -60,10 +62,10 @@ function vol(o: Obj, i: number, T: number, frappe: number, tombe: number): { p: 
   return { p: [mel(q.p[0], o.sol[0], k) + bal, Math.max(o.sol[1], q.p[1] - (g / 2) * dt * dt) + reb, mel(q.p[2], o.sol[2], k)], r: [mel(q.r[0], o.rs[0], lisse(k)), mel(q.r[1], o.rs[1], lisse(k)), mel(q.r[2], o.rs[2], lisse(k))], pose: dt > tc + 0.3 };
 }
 function table(L: ListeO, d: Donnees, T: number, ph: Phase, seul: boolean): void {
-  const k = K(d), q = k.quatre, o = k.pates, vole = ph === "quatre" ? T : ph === "pleure" ? 1e6 : -1;
+  const k = K(d), q = k.quatre, o = k.pates, deux = v2(d) && ph === "quatre", t0 = deux ? DU(d).pousse : q.frappe, g = glisse(d, T), vole = ph === "quatre" ? T : ph === "pleure" ? 1e6 : -1;
   OBJETS.forEach((x, i) => {
     if (seul && x.id === "chaiseE") return;
-    let w = vole < 0 ? { p: x.p, r: x.r, pose: true } : vole > 1e5 ? { p: x.sol, r: x.rs, pose: true } : vol(x, i, T, q.frappe, q.bouge - (k.F ? 0.5 : 0.35));
+    let w = vole < 0 ? { p: x.p, r: x.r, pose: true } : vole > 1e5 ? { p: x.sol, r: x.rs, pose: true } : vol(x, i, T, t0, q.bouge - (k.F ? 0.5 : 0.35)); if (deux && w.pose && T < t0 + 0.1 && !/livre|feuille/.test(x.id)) w = { ...w, p: [w.p[0] + g[0], w.p[1], w.p[2] + g[2]] };
     if (ph === "poing" || ph === "doree" || ph === "photo" || ph === "mere" || ph === "toi") { if (/bol|verre|serv/.test(x.id)) return; if (x.id === "chaiseE") w = { ...w, p: CH_ELIO.p }; }
     if (x.id === "chaiseN" && ph !== "quatre" && ph !== "pleure" && ph !== "manteau" && !(ph === "pates" && T >= o.cache)) w = { p: [CH_NINO.p[0] - 0.1 * Math.sin(CH_NINO.ry), 0, CH_NINO.p[2] - 0.1 * Math.cos(CH_NINO.ry)], r: [0, CH_NINO.ry, 0], pose: true };
     if (ph === "pates" && x.id === "chaiseE") { const u = 0.5 * k01(T, o.leve - 0.65, o.leve - 0.15) + 0.4 * k01(T, o.leve + 0.2, o.leve + 0.6); w = { ...w, p: [CH_ELIO.p[0] - u * Math.sin(CH_ELIO.ry), 0, CH_ELIO.p[2] - u * Math.cos(CH_ELIO.ry)] }; }
@@ -77,9 +79,9 @@ function fourchettes(L: ListeO, d: Donnees, T: number, G: Gens): void {
   const o = K(d).pates, w = T < o.fige ? T * 6.5 : o.fige * 6.5 + 6.5 * 0.75 * (1 - Math.exp(-(T - o.fige) / 0.75));
   for (const [a, fin] of [[G.elio, o.leve], [G.nino, o.pousse]] as const) { if (!a || T > fin) continue; const h = ou(a, "mainD"), v: V3 = [Math.sin(a.ry), 0, Math.cos(a.ry)], b: V3 = [h[0] + 0.1 * v[0], h[1] - 0.24, h[2] + 0.1 * v[2]]; tube(L, [h[0] - 0.04 * v[0], h[1] + 0.12, h[2] - 0.04 * v[2]], b, 0.03, "#AEB9C2", "metal"); const M = tr(null, b, [0, w, 0]); sp(L, [0, -0.02, 0], [0.19, 0.17, 0.19], "#F3E8CC", "mat", undefined, M); for (let i = 0; i < 5; i++) bx(L, [0.075 * Math.cos(i * 1.26), -0.1 - 0.025 * (i % 3), 0.075 * Math.sin(i * 1.26)], [0.03, 0.16 + 0.05 * (i % 2), 0.03], i % 2 ? "#EFE0BC" : "#F8F0DA", "mat", [0.3 * Math.sin(i * 1.26), 0, 0.3 * Math.cos(i * 1.26)], M, undefined, false); }
 }
-export function mobile(d: Donnees, T: number, ph: Phase, G: Gens): ListeO {
+export function mobile(d: Donnees, T: number, ph: Phase, G: Gens, sansPorte = false): ListeO {
   const L = liste(), l = PORTE.x1 - PORTE.x0 - 0.12, h = PORTE.h - 0.08, D = tr(null, [PORTE.x0 + 0.06, 0, -5.98], [0, angleP(d, T, ph), 0]), c = "#5D7FA0";
-  bx(L, [l / 2, h / 2, 0], [l - 0.03, h - 0.04, 0.14], c, "bois", undefined, D, undefined, "battant"); for (const s of [-1, 1]) { for (const x of [0.28, 0.72]) for (const [y, q] of [[0.26, 0.36], [0.7, 0.42]]) bx(L, [l * x, h * y, s * 0.08], [l * 0.36, h * q, 0.04], nuance(c, 1.16), "bois", undefined, D, undefined, false); bx(L, [l - 0.2, h * 0.46, s * 0.1], [0.1, 0.44, 0.03], "#C2CBD3", "metal", undefined, D, undefined, false); tube(L, ...(([a, b]: V3[]): [V3, V3] => [a, b])([[l - 0.2, h * 0.47, s * 0.18], [l - 0.44, h * 0.47, s * 0.18]].map((v) => { const e = D.elements; return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13], e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14]] as V3; })), 0.06, "#C2CBD3", "metal"); }
+  if (!sansPorte) bx(L, [l / 2, h / 2, 0], [l - 0.03, h - 0.04, 0.14], c, "bois", undefined, D, undefined, "battant"); if (!sansPorte) for (const s of [-1, 1]) { for (const x of [0.28, 0.72]) for (const [y, q] of [[0.26, 0.36], [0.7, 0.42]]) bx(L, [l * x, h * y, s * 0.08], [l * 0.36, h * q, 0.04], nuance(c, 1.16), "bois", undefined, D, undefined, false); bx(L, [l - 0.2, h * 0.46, s * 0.1], [0.1, 0.44, 0.03], "#C2CBD3", "metal", undefined, D, undefined, false); tube(L, ...(([a, b]: V3[]): [V3, V3] => [a, b])([[l - 0.2, h * 0.47, s * 0.18], [l - 0.44, h * 0.47, s * 0.18]].map((v) => { const e = D.elements; return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13], e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14]] as V3; })), 0.06, "#C2CBD3", "metal"); }
   suspension(L, balance(d, T, ph), eclairage(d, T, ph).on); table(L, d, T, ph, ph === "manteau" && !G.elio /* la scène posée des miniatures */); if (ph === "pates") fourchettes(L, d, T, G);
   const f = photoA(d, T, ph); photo(L, [0, 0, 0], 0, { M: tr(null, f.p, [f.rx, f.ry, 0], undefined, "YXZ"), noms: f.noms, s: 1.05 });
   if (ph === "mere") { const o = K(d).mere, a: V3 = [MERE[0] - 0.62, 1.55, MERE[2] - 0.1], t = T - o.lache, tc = Math.sqrt((2 * 1.5) / 14), M = (p: V3, r: V3) => tr(null, p, r); if (t < tc) { cy(L, [0, 0.1, 0], [0.5, 0.2, 0.5], "#8FB4DC", "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); cy(L, [0, 0.19, 0], [0.6, 0.05, 0.6], BLANC, "lisse", undefined, M([a[0] - 0.2 * Math.max(0, t), a[1] - 7 * Math.max(0, t) ** 2, a[2]], [1.6 * Math.max(0, t), 0, 0.8 * Math.max(0, t)]), undefined, false); } else eclats(L, T, o.lache + tc, [a[0] - 0.12, 0.08, a[2]], { n: 26, v: 2.4, dir: [0, 0.7, 0], c: ["#8FB4DC", "#F4F3EC", "#6F98C6"], k: "lisse", e: 0.2 }); }

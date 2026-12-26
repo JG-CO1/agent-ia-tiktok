@@ -10,6 +10,8 @@ export const SALON = { x0: -8, x1: 8, z0: -6, z1: 9 } as const;
 export const CHAMBRE = { x0: -21.6, x1: -8, z0: -6, z1: 5 } as const;
 /** Porte d'entrée : trop basse pour lui. */
 export const PORTE = { x0: -1.65, x1: 1.65, h: 4.4 } as const;
+/** Version 2 : ce que les coups d'Elio ouvrent autour de la porte (le cadre, lui, reste debout). */
+export const BRECHE = { x0: -2.9, x1: 3.0, h: 5.9 } as const;
 /** Fenêtre du salon et fenêtre de la chambre (mur z = −6). */
 export const FEN = { x0: 3.2, x1: 6.8, y0: 1.3, y1: 4.3 } as const, FENC = { x0: -17.8, x1: -13.8, y0: 1.15, y1: 4.75 } as const;
 /** Passage entre la chambre et le salon (mur x = −8). */

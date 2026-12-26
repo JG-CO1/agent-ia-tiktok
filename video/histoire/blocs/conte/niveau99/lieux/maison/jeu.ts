@@ -5,11 +5,12 @@
 import { PI, borne, debout, fen, k01, lisse, mel, mixM, pt, type M4, type Pose, type V3 } from "../../../fleurs/poses";
 import { bx, sp } from "../../../atelier/dessin";
 import { assisSur, bond, flechit, mixP, plante, respire, saisir, suit, trajet, type Marche } from "../../../physique/mouvement";
-import { F, FACE, apres, dit, m3, ou, perso, photo, tenu, type ActeurM, type Donnees, type Face } from "../../commun";
+import { F, FACE, apres, dit, m3, ou, perso, photo, plus3, tenu, type ActeurM, type Donnees, type Face } from "../../commun";
 import { K, bouche, phase, type Phase } from "./coupe";
 import { CACHE, CACHE_B, CH_ELIO, CH_NINO, COFFRE, DEDANS, ELIO_0, ELIO_1, GENOUX, LIT, MAIN_ARRET, PHOTO, POING, POING_BILLE, PRES, RY_GENOUX, RY_U, SEUIL, TABLE, U } from "./geo";
 import { accroupi, auSol, cap, garde, leverSur, plie, raide, vise } from "./poses";
 import { douxListe } from "../../doux";
+import { D as D2, POIGNET, duel, enDuel, glisse, tientPoignet } from "./duel";
 import { assise } from "./mesures";
 
 export const E = 1.02, N = 0.72, G = 1.75, FEM = 0.98;
@@ -38,7 +39,7 @@ export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
   }
   if (ph === "quatre") {
     const q = k.quatre, prend = tenu(T, q.trois + 0.1, q.referme + 6, 0.9), P = DEDANS, ry = RY_IN1; let pose = plante(P, ry, G, { ...raide(T), torse: 0.05 - 0.025 * fen(T, q.frappe, q.frappe + 0.08, q.frappe + 0.2, q.frappe + 0.7) });
-    pose = saisir(P, ry, G, pose, { g: MAIN_G }, prend); pose.tete = vise(P, ry, G, pose, T < q.sort ? [ELIO_1[0], 1.9, ELIO_1[2]] : T < q.debout + 0.3 ? MAIN_G : TETE_N, 0.85 * k01(T, q.un, q.un + 0.6));
+    pose = saisir(P, ry, G, pose, { g: MAIN_G }, prend); pose.tete = vise(P, ry, G, pose, T < q.sort ? [ELIO_1[0], 1.9, ELIO_1[2]] : T < q.debout + 0.3 ? MAIN_G : TETE_N, 0.85 * k01(T, q.un, q.un + 0.6)); const tp = tientPoignet(d, T); if (tp > 0) pose = { ...saisir(P, ry, G, pose, { d: plus3(POIGNET, [0.02, -0.1, 0]) }, tp), tete: pose.tete };
     return { p: P, ry, pose, face: T > q.sort && T < q.debout ? F("normal", "plat", "ferme", [0, 0.3]) : FACE.vide, ouv: 0, dehors: false };
   }
   if (ph === "pleure") {
@@ -213,9 +214,10 @@ export function mere(d: Donnees, T: number, ph: Phase): ActeurM | null {
 export type Gens = { liste: ActeurM[]; nino?: ActeurM; elio?: ActeurM; n99?: ActeurM; mere?: ActeurM; h: Geant | null };
 /** Qui est là, sans à-coup (`saut` : les éclairs de l'ouverture, coupés net exprès). */
 export function gens(d: Donnees, T: number, ph: Phase = phase(d, T), saut = false): Gens {
-  const G = monde(d, T, ph, saut); return saut ? G : range(douxListe(d, T, "maison", (t) => (t === T ? G : monde(d, t, phase(d, t), false)).liste), G.h);
+  const G = monde(d, T, ph, saut); return saut || (ph === "quatre" && enDuel(d, T)) ? G : range(douxListe(d, T, "maison", (t) => (t === T ? G : monde(d, t, phase(d, t), false)).liste), G.h);
 }
 function monde(d: Donnees, T: number, ph: Phase, saut: boolean): Gens {
+  if (!saut && ph === "quatre" && enDuel(d, T)) { const D = duel(d, T)!, g = glisse(d, T), c = cache(T, false, 0.12), n = perso("nino", plus3(c.p, g), c.ry, { ...c.pose, tete: vise(plus3(c.p, g), c.ry, N, c.pose, [0.05, 3.6, -3.2], 0.75, 0, [0.9, 1.35]) }, T > D2(d).charge ? F("grand", "haut", "o") : FACE.peur, { posture: "genoux", etat: { glisse: true } }); return { ...range([D.elio, n, D.n99].filter((x): x is ActeurM => !!x), null), h: null }; }
   const h = geant(d, T, ph), q = K(d).quatre, meche = 0.5 * Math.exp(-Math.max(0, T - q.frappe - 0.1) / 0.5) * (T > q.frappe + 0.1 ? 1 : 0) * Math.sin((T - q.frappe) * 11);
   const g = h ? perso("n99", h.p, h.ry, h.pose, h.face, { ouv: h.ouv, posture: ph === "pleure" && T > K(d).pleure.baisse + 0.35 && T < K(d).pleure.part ? "genoux" : "debout", etat: saut ? { apparait: true, glisse: true } : ph === "pleure" ? { touche: ["elio"] } : {}, plus: (L, sq) => { for (let i = 0; i < 3; i++) bx(L, [-0.16 + 0.12 * i, 0.84 - 0.03 * i, 0.47], [0.1, 0.3, 0.05], i % 2 ? "#D8D6D2" : "#C4C2BE", "mat", [0.1 + 0.5 * Math.abs(meche), 0, -0.25 + meche * (0.6 + 0.2 * i)], sq.tete, undefined, false); } }) : undefined;
   const e = ph === "toi" ? null : elio(d, T, ph), n = saut ? null : nino(d, T, ph), m = mere(d, T, ph); // dans les éclairs de l'ouverture, on ne sait pas encore que Nino est là
