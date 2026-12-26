@@ -18,3 +18,6 @@ video/public/histoires/
 .venv-piper/
 models/
 __pycache__/
+
+# pistes de combat des Shorts « Niveau 99 » v2 : refaites par scripts/serie/extraire_niveau99_v2.py
+video/public/musique/niveau99-ep*-v2.wav
