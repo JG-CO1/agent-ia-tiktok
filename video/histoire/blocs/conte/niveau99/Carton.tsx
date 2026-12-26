@@ -13,7 +13,7 @@ export const Carton: React.FC<{ c: CartonVu; largeur: number; hauteur: number }>
   );
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", fontFamily: POLICE, fontWeight: 900, fontStyle: "italic" }}>
-      <div style={{ position: "absolute", left: "-10%", right: "-10%", top: v ? "17%" : "19%", height: mots.length * t * 0.98 + t * 0.62, background: `linear-gradient(${s > 0 ? 90 : 270}deg, rgba(11,22,56,0) 30%, rgba(11,22,56,0.82) 62%, rgba(20,44,110,0.9) 100%)`, transform: `skewY(-5deg) translateX(${s * (1 - bande) * 120}%)` }} />
+      <div style={{ position: "absolute", left: "-10%", right: "-10%", top: v ? "17%" : "19%", height: mots.length * t * 0.98 + t * 1.3, background: `linear-gradient(${s > 0 ? 90 : 270}deg, rgba(11,22,56,0) 30%, rgba(11,22,56,0.9) 60%, rgba(20,44,110,0.96) 100%)`, transform: `skewY(-5deg) translateX(${s * (1 - bande) * 120}%)` }} />
       <div style={{ position: "absolute", [s > 0 ? "right" : "left"]: v ? "5%" : "4.5%", top: v ? "18.5%" : "21%", textAlign: s > 0 ? "right" : "left", fontSize: t, lineHeight: 0.98, letterSpacing: -t * 0.03, transform: `rotate(-5deg) scale(${g})`, transformOrigin: s > 0 ? "100% 50%" : "0% 50%" }}>
         {mots.map((m, i) => ligne(m, i, i ? b : a))}
         <div style={{ marginTop: t * 0.1, fontSize: t * 0.36, letterSpacing: t * 0.03, color: "#CFE4FF", WebkitTextStroke: `${Math.round(t * 0.04)}px #0B1638`, paintOrder: "stroke fill", opacity: n, transform: `translateX(${s * (1 - n) * 160}px)` }}>{c.niveau}{c.sous ? <span style={{ opacity: 0.75 }}> · {c.sous}</span> : null}</div>

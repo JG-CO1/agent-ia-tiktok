@@ -1,0 +1,259 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "lionceau",
+  "episode": "humour-lionceau",
+  "id": "humour-lionceau",
+  "titre": "DANS MA VILLE, QUAND CE GARDIEN DE ZOO TE POSE UNE QUESTION… DIS NON 🦁",
+  "publication": {
+    "titre": "Dans ma ville, quand ce gardien de zoo te pose une question… dis NON 🦁",
+    "bio": [
+      "Il est gentil, il est poli, et il te demande juste un truc.",
+      "Surtout, dis non."
+    ],
+    "question": "Et toi, tu l'aurais laissé faire ?",
+    "rappel": "Abonne-toi, et tiens bien tes cheveux.",
+    "hashtags": [
+      "#Shorts",
+      "#lionceau",
+      "#dansmaville",
+      "#humour",
+      "#roblox",
+      "#pourtoi"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Dans ma ville, quand ce gardien de zoo te pose une question… dis non.",
+      "gardee": true
+    },
+    {
+      "texte": "Petit rugissement ? Surtout, dis non."
+    },
+    {
+      "texte": "Regarde les cheveux des gens. C'est lui."
+    },
+    {
+      "texte": "Il est gentil, il est poli. Cours."
+    },
+    {
+      "texte": "J'avais tenu onze ans. Jusqu'à la photo de classe."
+    }
+  ],
+  "twist": "Gaston, le gardien du zoo, est gentil, timide et très poli. Il demande juste : « Petit rugissement ? ». Son bébé lion, sur l'épaule, se bouche déjà les oreilles. Le facteur dit oui : onde de choc, toute la rue s'envole, ses cheveux restent à l'horizontale, et ça ne revient jamais en place. On se cache quand on entend ses bottes. Léo a tenu onze ans ; la veille de la photo de classe, il s'enferme dans l'armoire, casque sur la tête. Gaston est déjà dedans. Deux larmes, Léo cède : « Un tout petit. » Miaou. « C'est tout ? » Puis le toit se soulève. Le lendemain, toute la classe est coiffée pareil, grand sourire ; et le photographe a le malheur de demander d'où vient cette coiffure. Le rugissement est fabriqué par nous ; aucune vraie personne n'est montrée, nommée ni imitée.",
+  "cloture": "",
+  "queue": 1.75,
+  "mots_jaunes": [
+    "gardien",
+    "zoo",
+    "non",
+    "rugissement",
+    "cheveux",
+    "jamais",
+    "cache",
+    "photo",
+    "petit"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "leo": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.06,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "leo_doux": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.0,
+      "stabilite": 0.46,
+      "style": 0.46
+    },
+    "leo_bas": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.55
+    },
+    "gaston": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.92,
+      "stabilite": 0.5,
+      "style": 0.45,
+      "meme_prise": true
+    },
+    "facteur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "photographe": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.04,
+      "stabilite": 0.36,
+      "style": 0.58
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.06,
+  "scenes": [
+    {
+      "titre": "Le gardien du zoo",
+      "texte": "Dans ma ville, quand ce gardien de zoo te pose une question… dis non.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Dans ma ville, quand ce gardien de zoo te pose une question… dis non.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Petit rugissement ?",
+      "texte": "Petit rugissement ? Oh, il est trop gentil ! Vas-y !",
+      "repliques": [
+        {
+          "qui": "gaston",
+          "texte": "Petit rugissement ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "facteur",
+          "texte": "Oh, il est trop gentil ! Vas-y !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Les cheveux",
+      "texte": "Regarde les cheveux des gens. C'est lui. Et ça revient jamais en place.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Regarde les cheveux des gens.",
+          "pause_avant": 5.1
+        },
+        {
+          "qui": "leo",
+          "texte": "C'est lui.",
+          "pause_avant": 0.75
+        },
+        {
+          "qui": "leo",
+          "texte": "Et ça revient jamais en place.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Les bottes",
+      "texte": "Alors quand on entend ses bottes, on se cache.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Alors quand on entend ses bottes, on se cache.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Hors champ",
+      "texte": "Petit rugissement ?",
+      "repliques": [
+        {
+          "qui": "gaston",
+          "texte": "Petit rugissement ?",
+          "pause_avant": 7.3
+        }
+      ]
+    },
+    {
+      "titre": "La photo de classe",
+      "texte": "Moi, j'avais tenu onze ans. Et demain, c'est la photo de classe.",
+      "repliques": [
+        {
+          "qui": "leo_doux",
+          "texte": "Moi, j'avais tenu onze ans.",
+          "pause_avant": 4.4
+        },
+        {
+          "qui": "leo_doux",
+          "texte": "Et demain, c'est la photo de classe.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dans l'armoire",
+      "texte": "Petit rugissement ? Non. Non non non.",
+      "repliques": [
+        {
+          "qui": "gaston",
+          "texte": "Petit rugissement ?",
+          "pause_avant": 3.7,
+          "gain": -6
+        },
+        {
+          "qui": "leo_bas",
+          "texte": "Non. Non non non.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Un tout petit",
+      "texte": "…Bon. Un tout petit.",
+      "repliques": [
+        {
+          "qui": "leo_bas",
+          "texte": "…Bon. Un tout petit.",
+          "pause_avant": 3.0
+        }
+      ]
+    },
+    {
+      "titre": "C'est tout ?",
+      "texte": "C'est tout ?",
+      "repliques": [
+        {
+          "qui": "leo_bas",
+          "texte": "C'est tout ?",
+          "pause_avant": 4.5
+        }
+      ]
+    },
+    {
+      "titre": "La belle photo",
+      "texte": "On n'a jamais eu une aussi belle photo.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "On n'a jamais eu une aussi belle photo.",
+          "pause_avant": 6.0
+        }
+      ]
+    },
+    {
+      "titre": "La coiffure",
+      "texte": "C'est quoi, cette coiffure ? Petit rugissement ?",
+      "repliques": [
+        {
+          "qui": "photographe",
+          "texte": "C'est quoi, cette coiffure ?",
+          "pause_avant": 1.7
+        },
+        {
+          "qui": "gaston",
+          "texte": "Petit rugissement ?",
+          "pause_avant": 0.45
+        }
+      ]
+    }
+  ]
+}

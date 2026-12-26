@@ -1,0 +1,58 @@
+Dans ma ville, quand ce gardien de zoo te pose une question… dis NON 🦁
+
+Durée : 69.4 s · Dialogues (6 voix) : 84 mots · 1080×1920, 30 i/s
+
+DIALOGUES — TEXTE INTÉGRAL
+
+Dans ma ville, quand ce gardien de zoo te pose une question… dis non. Petit rugissement ? Oh, il est trop gentil ! Vas-y ! Regarde les cheveux des gens. C'est lui. Et ça revient jamais en place. Alors quand on entend ses bottes, on se cache. Petit rugissement ? Moi, j'avais tenu onze ans. Et demain, c'est la photo de classe. Petit rugissement ? Non. Non non non. …Bon. Un tout petit. C'est tout ? On n'a jamais eu une aussi belle photo. C'est quoi, cette coiffure ? Petit rugissement ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — Le gardien du zoo (0:00.0 → 0:04.5, 4.5 s, 14 mots)
+  [0:00.1] LEO : Dans ma ville, quand ce gardien de zoo te pose une question… dis non.
+
+Scène 2 — Petit rugissement ? (0:04.5 → 0:13.4, 8.9 s, 8 mots)
+  [0:04.5] GASTON : Petit rugissement ?
+  [0:06.0] FACTEUR : Oh, il est trop gentil ! Vas-y !
+
+Scène 3 — Les cheveux (0:13.4 → 0:19.6, 6.3 s, 13 mots)
+  [0:13.4] LEO : Regarde les cheveux des gens.
+  [0:15.6] LEO : C'est lui.
+  [0:17.0] LEO : Et ça revient jamais en place.
+
+Scène 4 — Les bottes (0:19.6 → 0:29.1, 9.4 s, 9 mots)
+  [0:19.6] LEO : Alors quand on entend ses bottes, on se cache.
+
+Scène 5 — Hors champ (0:29.1 → 0:34.4, 5.4 s, 2 mots)
+  [0:29.1] GASTON : Petit rugissement ?
+
+Scène 6 — La photo de classe (0:34.4 → 0:42.1, 7.7 s, 12 mots)
+  [0:34.4] LEO_DOUX : Moi, j'avais tenu onze ans.
+  [0:36.7] LEO_DOUX : Et demain, c'est la photo de classe.
+
+Scène 7 — Dans l'armoire (0:42.1 → 0:48.3, 6.2 s, 6 mots)
+  [0:42.1] GASTON : Petit rugissement ?
+  [0:44.1] LEO_BAS : Non. Non non non.
+
+Scène 8 — Un tout petit (0:48.3 → 0:54.5, 6.2 s, 4 mots)
+  [0:48.3] LEO_BAS : …Bon. Un tout petit.
+
+Scène 9 — C'est tout ? (0:54.5 → 1:00.8, 6.3 s, 2 mots)
+  [0:54.5] LEO_BAS : C'est tout ?
+
+Scène 10 — La belle photo (1:00.8 → 1:04.5, 3.7 s, 8 mots)
+  [1:00.8] LEO : On n'a jamais eu une aussi belle photo.
+
+Scène 11 — La coiffure (1:04.5 → 1:08.1, 3.6 s, 6 mots)
+  [1:04.5] PHOTOGRAPHE : C'est quoi, cette coiffure ?
+  [1:06.4] GASTON : Petit rugissement ?
+
+CHUTE
+
+Gaston, le gardien du zoo, est gentil, timide et très poli. Il demande juste : « Petit rugissement ? ». Son bébé lion, sur l'épaule, se bouche déjà les oreilles. Le facteur dit oui : onde de choc, toute la rue s'envole, ses cheveux restent à l'horizontale, et ça ne revient jamais en place. On se cache quand on entend ses bottes. Léo a tenu onze ans ; la veille de la photo de classe, il s'enferme dans l'armoire, casque sur la tête. Gaston est déjà dedans. Deux larmes, Léo cède : « Un tout petit. » Miaou. « C'est tout ? » Puis le toit se soulève. Le lendemain, toute la classe est coiffée pareil, grand sourire ; et le photographe a le malheur de demander d'où vient cette coiffure. Le rugissement est fabriqué par nous ; aucune vraie personne n'est montrée, nommée ni imitée.
+
+QUESTION FINALE
+
+
+
+SOUS-TITRES : incrustés, énormes, UN SEUL MOT à la fois, blanc à contour noir épais, le mot important en jaune, calés mot à mot sur les voix ; à 70 % de la hauteur, les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.

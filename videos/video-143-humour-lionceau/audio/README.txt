@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (leo, leo_doux, leo_bas, gaston, facteur, photographe ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : lionceau/armoire, lionceau/boing, lionceau/casque, lionceau/couic-1, lionceau/couic-2, lionceau/flash, lionceau/gorge, lionceau/inspire, lionceau/inspire-fin, lionceau/inspire-long, lionceau/larme, lionceau/lune, lionceau/miaou, lionceau/passe-1, lionceau/passe-2, lionceau/passe-3, lionceau/peigne, lionceau/rideau, lionceau/rugit-1, lionceau/rugit-2, lionceau/rugit-3, lionceau/ting, lionceau/tissu, lionceau/toit, lionceau/velo, lionceau/vibreur, lionceau/yeux

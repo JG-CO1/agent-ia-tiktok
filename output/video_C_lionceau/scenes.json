@@ -1,0 +1,478 @@
+{
+ "titre": "Dans ma ville, quand ce gardien de zoo te pose une question… dis NON 🦁",
+ "duree_s": 69.42,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 84,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le gardien du zoo",
+   "debut_s": 0,
+   "fin_s": 4.52,
+   "texte": "Dans ma ville, quand ce gardien de zoo te pose une question… dis non.",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Dans ma ville, quand ce gardien de zoo te pose une question… dis non.",
+     "debut_s": 0.11,
+     "fin_s": 4.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "seuil",
+     "debut_s": 0,
+     "duree_s": 1.21,
+     "image": "Gaston au milieu de la rue, grand sourire timide, bébé lion sur l'épaule ; derrière, tous les passants figés, les cheveux plaqués en arrière"
+    },
+    {
+     "id": "epaule",
+     "debut_s": 1.21,
+     "duree_s": 0.88,
+     "image": "le bébé lion, tout calme, sur son épaule, tourne la tête vers nous"
+    },
+    {
+     "id": "gens",
+     "debut_s": 2.09,
+     "duree_s": 1.43,
+     "image": "les passants, figés, les cheveux à l'horizontale"
+    },
+    {
+     "id": "disnon",
+     "debut_s": 3.52,
+     "duree_s": 0.83,
+     "image": "il fait un pas vers nous, il ouvre la bouche ; le bébé lion se bouche déjà les oreilles"
+    },
+    {
+     "id": "question",
+     "debut_s": 4.36,
+     "duree_s": 1.59,
+     "image": "« Petit rugissement ? » il penche la tête, tout poli"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Petit rugissement ?",
+   "debut_s": 4.52,
+   "fin_s": 13.39,
+   "texte": "Petit rugissement ? Oh, il est trop gentil ! Vas-y !",
+   "repliques": [
+    {
+     "qui": "gaston",
+     "texte": "Petit rugissement ?",
+     "debut_s": 4.52,
+     "fin_s": 6.04
+    },
+    {
+     "qui": "facteur",
+     "texte": "Oh, il est trop gentil ! Vas-y !",
+     "debut_s": 6.01,
+     "fin_s": 8.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "facteur",
+     "debut_s": 5.95,
+     "duree_s": 2.7,
+     "image": "« Oh, il est trop gentil ! Vas-y ! »"
+    },
+    {
+     "id": "signal",
+     "debut_s": 8.65,
+     "duree_s": 0.7,
+     "image": "le bébé lion se bouche les oreilles : c'est le signal"
+    },
+    {
+     "id": "cri1",
+     "debut_s": 9.35,
+     "duree_s": 2.22,
+     "image": "il inspire… silence… RRRAAAAH ! la casquette, les lettres, le vélo, tout part ; le facteur reste debout, les cheveux à l'horizontale"
+    },
+    {
+     "id": "gueule",
+     "debut_s": 11.57,
+     "duree_s": 0.62,
+     "image": "en plein cri : la bouche grande ouverte, la barbe qui part en arrière, le bébé lion les oreilles bouchées"
+    },
+    {
+     "id": "apres",
+     "debut_s": 12.19,
+     "duree_s": 1.14,
+     "image": "silence. Le facteur, debout, les cheveux à l'horizontale. Gaston se racle la gorge"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Les cheveux",
+   "debut_s": 13.39,
+   "fin_s": 19.64,
+   "texte": "Regarde les cheveux des gens. C'est lui. Et ça revient jamais en place.",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Regarde les cheveux des gens.",
+     "debut_s": 13.39,
+     "fin_s": 15.14
+    },
+    {
+     "qui": "leo",
+     "texte": "C'est lui.",
+     "debut_s": 15.61,
+     "fin_s": 16.53
+    },
+    {
+     "qui": "leo",
+     "texte": "Et ça revient jamais en place.",
+     "debut_s": 16.96,
+     "fin_s": 19.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "boulanger",
+     "debut_s": 13.33,
+     "duree_s": 0.97,
+     "image": "la moustache du boulanger, passée derrière ses oreilles"
+    },
+    {
+     "id": "chien",
+     "debut_s": 14.3,
+     "duree_s": 0.51,
+     "image": "le chien, tout le poil et la langue en arrière"
+    },
+    {
+     "id": "arbre",
+     "debut_s": 14.81,
+     "duree_s": 0.74,
+     "image": "l'arbre, coiffé d'un seul côté"
+    },
+    {
+     "id": "clocher",
+     "debut_s": 15.55,
+     "duree_s": 1.36,
+     "image": "« C'est lui. » : le clocher, tout penché"
+    },
+    {
+     "id": "chauve",
+     "debut_s": 16.9,
+     "duree_s": 0.75,
+     "image": "un chauve : ce sont ses sourcils qui sont partis en arrière"
+    },
+    {
+     "id": "peigne",
+     "debut_s": 17.66,
+     "duree_s": 1.92,
+     "image": "le facteur essaie de se recoiffer : la mèche descend… et repart d'un coup"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Les bottes",
+   "debut_s": 19.64,
+   "fin_s": 29.07,
+   "texte": "Alors quand on entend ses bottes, on se cache.",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Alors quand on entend ses bottes, on se cache.",
+     "debut_s": 19.64,
+     "fin_s": 22.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "bottes",
+     "debut_s": 19.58,
+     "duree_s": 1.75,
+     "image": "ses bottes jaunes : couic, couic"
+    },
+    {
+     "id": "course",
+     "debut_s": 21.33,
+     "duree_s": 1.21,
+     "image": "« on se cache ! » tout le monde court"
+    },
+    {
+     "id": "vide",
+     "debut_s": 22.55,
+     "duree_s": 1.6,
+     "image": "plus personne. Le silence. Au bout de la rue : couic, couic"
+    },
+    {
+     "id": "monsieur",
+     "debut_s": 24.15,
+     "duree_s": 2,
+     "image": "un monsieur derrière un arbre sans feuilles : il dépasse des deux côtés"
+    },
+    {
+     "id": "tel",
+     "debut_s": 26.15,
+     "duree_s": 1.4,
+     "image": "son téléphone vibre"
+    },
+    {
+     "id": "arret",
+     "debut_s": 27.55,
+     "duree_s": 1.37,
+     "image": "les bottes jaunes s'arrêtent, juste à côté de lui"
+    },
+    {
+     "id": "tourne",
+     "debut_s": 28.91,
+     "duree_s": 1.51,
+     "image": "hors champ : « Petit rugissement ? » il tourne la tête, tout doucement"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Hors champ",
+   "debut_s": 29.07,
+   "fin_s": 34.43,
+   "texte": "Petit rugissement ?",
+   "repliques": [
+    {
+     "qui": "gaston",
+     "texte": "Petit rugissement ?",
+     "debut_s": 29.07,
+     "fin_s": 30.6
+    }
+   ],
+   "plans": [
+    {
+     "id": "passe",
+     "debut_s": 30.42,
+     "duree_s": 3.95,
+     "image": "une façade tranquille… on voit passer un chapeau, une chaussure, puis le monsieur"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La photo de classe",
+   "debut_s": 34.43,
+   "fin_s": 42.09,
+   "texte": "Moi, j'avais tenu onze ans. Et demain, c'est la photo de classe.",
+   "repliques": [
+    {
+     "qui": "leo_doux",
+     "texte": "Moi, j'avais tenu onze ans.",
+     "debut_s": 34.43,
+     "fin_s": 36.56
+    },
+    {
+     "qui": "leo_doux",
+     "texte": "Et demain, c'est la photo de classe.",
+     "debut_s": 36.71,
+     "fin_s": 38.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "miroir",
+     "debut_s": 34.37,
+     "duree_s": 2.28,
+     "image": "la nuit, chez Léo : il se coiffe devant le miroir"
+    },
+    {
+     "id": "raie",
+     "debut_s": 36.65,
+     "duree_s": 1.5,
+     "image": "une raie parfaite, tracée à la règle"
+    },
+    {
+     "id": "casque",
+     "debut_s": 38.15,
+     "duree_s": 1.65,
+     "image": "il met un casque"
+    },
+    {
+     "id": "armoire",
+     "debut_s": 39.8,
+     "duree_s": 1.33,
+     "image": "il s'enferme dans l'armoire"
+    },
+    {
+     "id": "dedans",
+     "debut_s": 41.13,
+     "duree_s": 2.86,
+     "image": "enfin tranquille… deux petits yeux brillent entre les manteaux : « Petit rugissement ? »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Dans l'armoire",
+   "debut_s": 42.09,
+   "fin_s": 48.32,
+   "texte": "Petit rugissement ? Non. Non non non.",
+   "repliques": [
+    {
+     "qui": "gaston",
+     "texte": "Petit rugissement ?",
+     "debut_s": 42.09,
+     "fin_s": 43.62
+    },
+    {
+     "qui": "leo_bas",
+     "texte": "Non. Non non non.",
+     "debut_s": 44.05,
+     "fin_s": 45.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "non",
+     "debut_s": 43.99,
+     "duree_s": 1.84,
+     "image": "« Non. Non non non. »"
+    },
+    {
+     "id": "larme",
+     "debut_s": 45.84,
+     "duree_s": 2.42,
+     "image": "Gaston baisse la tête, le bébé lion aussi ; une larme énorme chacun"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Un tout petit",
+   "debut_s": 48.32,
+   "fin_s": 54.53,
+   "texte": "…Bon. Un tout petit.",
+   "repliques": [
+    {
+     "qui": "leo_bas",
+     "texte": "…Bon. Un tout petit.",
+     "debut_s": 48.32,
+     "fin_s": 50.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "bon",
+     "debut_s": 48.26,
+     "duree_s": 2.22,
+     "image": "« …Bon. Un tout petit. »"
+    },
+    {
+     "id": "inspire",
+     "debut_s": 50.48,
+     "duree_s": 2.6,
+     "image": "il inspire, longtemps : tout l'air de l'armoire part vers lui"
+    },
+    {
+     "id": "miaou",
+     "debut_s": 53.08,
+     "duree_s": 1.39,
+     "image": "« Miaou. »"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "C'est tout ?",
+   "debut_s": 54.53,
+   "fin_s": 60.79,
+   "texte": "C'est tout ?",
+   "repliques": [
+    {
+     "qui": "leo_bas",
+     "texte": "C'est tout ?",
+     "debut_s": 54.53,
+     "fin_s": 55.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "cesttout",
+     "debut_s": 54.47,
+     "duree_s": 1.4,
+     "image": "« C'est tout ? »"
+    },
+    {
+     "id": "maison",
+     "debut_s": 55.87,
+     "duree_s": 4.81,
+     "image": "la maison vue de dehors, tranquille… RRRAAAAH ! le toit se soulève, la maison penche, la lune bouge"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "La belle photo",
+   "debut_s": 60.79,
+   "fin_s": 64.51,
+   "texte": "On n'a jamais eu une aussi belle photo.",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "On n'a jamais eu une aussi belle photo.",
+     "debut_s": 60.79,
+     "fin_s": 63.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "photo",
+     "debut_s": 60.68,
+     "duree_s": 3.77,
+     "image": "la photo de classe : trente élèves et la maîtresse, tous les cheveux à l'horizontale, grand sourire"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La coiffure",
+   "debut_s": 64.51,
+   "fin_s": 68.15,
+   "texte": "C'est quoi, cette coiffure ? Petit rugissement ?",
+   "repliques": [
+    {
+     "qui": "photographe",
+     "texte": "C'est quoi, cette coiffure ?",
+     "debut_s": 64.51,
+     "fin_s": 66.18
+    },
+    {
+     "qui": "gaston",
+     "texte": "Petit rugissement ?",
+     "debut_s": 66.37,
+     "fin_s": 67.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "photographe",
+     "debut_s": 64.45,
+     "duree_s": 1.66,
+     "image": "le photographe, coiffure parfaite : « C'est quoi, cette coiffure ? »"
+    },
+    {
+     "id": "rideau",
+     "debut_s": 66.11,
+     "duree_s": 1.58,
+     "image": "Gaston sort de derrière le rideau : « Petit rugissement ? »"
+    },
+    {
+     "id": "fin",
+     "debut_s": 67.68,
+     "duree_s": 1.72,
+     "image": "le bébé lion se bouche les oreilles, Gaston inspire… coupe"
+    }
+   ]
+  }
+ ],
+ "question_finale": ""
+}

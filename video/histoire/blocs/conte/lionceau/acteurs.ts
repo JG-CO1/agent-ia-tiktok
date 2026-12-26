@@ -108,7 +108,7 @@ function armoire({ T, e, p, d }: C): ActeurM[] {
 }
 // ------------------------------------------------------------------ La photo de classe : trente élèves et la maîtresse
 const COTE: V3 = [1, 0.1, -0.06];
-export const PLACE = (r: number, c: number): V3 => [(c - (RANGS.c - 1) / 2) * RANGS.dx + (r % 2 ? 0.16 : -0.16) + 0.1, r * RANGS.dy, -r * RANGS.dz];
+export const PLACE = (r: number, c: number): V3 => [(c - (RANGS.c - 1) / 2) * RANGS.dx + (r % 2 ? 0.16 : -0.16) + 0.1, r * RANGS.dy, -r * RANGS.dz + (c % 2 ? -0.18 : 0.18)]; // en quinconce : les bras voisins ne se rentrent pas dedans
 function photo({ T, e }: C): ActeurM[] {
   const A: ActeurM[] = [], fl = Math.abs(T - e.flash - 0.05) < 0.08;
   for (let r = 0; r < RANGS.n; r++) for (let c = 0; c < RANGS.c; c++) {
@@ -116,7 +116,7 @@ function photo({ T, e }: C): ActeurM[] {
     if (leo) A.push(acteur("leo", P, 0, ech, sta(T, P, 0, ech, { ...h, bg: [-0.1, 0.1, -0.15], bd: [-0.1, 0.1, -0.15] }), leoTete, fl ? F("ferme", "doux", "rire") : F("joie", "haut", "rire"), { plus: (L, sq, t) => { leoPlus(L, sq as Sq); rafale(L, sq as Sq, S_LEO, 1, t, { dir: COTE, long: 1.15, vent: 0.5 }); } }));
     else A.push(decoiffe(`e${i}`, i + 40, P, 0, ech, sta(T, P, 0, ech, h, i), f, { figurant: true, dir: COTE, long: 1.05 }));
   }
-  const M: V3 = [-2.72, 0, -0.1]; A.push(acteur("maitresse", M, 0.12, 1.0, sta(T, M, 0.12, 1.0, { bg: [-0.35, -0.05, -0.9], bd: [-0.35, -0.05, -0.9] }), nu(S_MAIT), fl ? F("ferme", "doux", "rire") : F("joie", "haut", "rire"), { plus: (L, sq, t) => rafale(L, sq as Sq, S_MAIT, 1, t, { dir: COTE, long: 1.7, vent: 0.5 }) })); return A;
+  const M: V3 = [-2.86, 0, -0.2]; A.push(acteur("maitresse", M, 0.12, 1.0, sta(T, M, 0.12, 1.0, { bg: [-0.12, 0, -0.1], bd: [-0.12, 0, -0.1] }), nu(S_MAIT), fl ? F("ferme", "doux", "rire") : F("joie", "haut", "rire"), { plus: (L, sq, t) => rafale(L, sq as Sq, S_MAIT, 1, t, { dir: COTE, long: 1.7, vent: 0.5 }) })); return A;
 }
 function studio({ T, e, p, d }: C): ActeurM[] {
   const v = lisse(k01(T, e.ouvre + 0.45, e.ouvre + 0.8)), fin = p === "fin", A: ActeurM[] = [], ry = mel(0.1, 0.42, v), pp = sta(T, PH, ry, 1.02, { torse: fin ? -0.06 : 0.03, tete: [mel(0, 0.45, v), 0, p === "photographe" ? 0.12 * Math.sin(T * 4) : 0], bg: p === "photographe" ? [-1.25, 0.25, -0.8] : [-0.3, 0.1, -0.5], bd: [-0.9, 0.2, -0.7] });
