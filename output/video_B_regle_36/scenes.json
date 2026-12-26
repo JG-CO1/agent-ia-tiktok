@@ -1,0 +1,501 @@
+{
+ "titre": "Dans ma ville, il est interdit de dire « Laisse, je vais le faire »… Règle n°36",
+ "duree_s": 72.21,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 183,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Elles s'effacent",
+   "debut_s": 0,
+   "fin_s": 3.2,
+   "texte": "Les mains de ma grand-mère sont en train de s'effacer.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Les mains de ma grand-mère sont en train de s'effacer.",
+     "debut_s": 0.11,
+     "fin_s": 3.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "tasse",
+     "debut_s": 0,
+     "duree_s": 1.19,
+     "image": "La tasse traverse la cuisine, portée par rien"
+    },
+    {
+     "id": "cuillere",
+     "debut_s": 1.19,
+     "duree_s": 0.61,
+     "image": "La cuillère tourne toute seule"
+    },
+    {
+     "id": "compte",
+     "debut_s": 1.8,
+     "duree_s": 1.34,
+     "image": "(suite) Gabin compte ses doigts"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°36",
+   "debut_s": 3.2,
+   "fin_s": 11.15,
+   "texte": "C'est la règle n°36, dans ma ville. Interdit de dire : laisse, je vais le faire. Chaque fois qu'on te le dit, tes mains s'effacent un peu.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "C'est la règle n°36, dans ma ville. Interdit de dire : laisse, je vais le faire. Chaque fois qu'on te le dit, tes mains s'effacent un peu.",
+     "debut_s": 3.2,
+     "fin_s": 10.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 3.14,
+     "duree_s": 2.51,
+     "image": "Règle n°36"
+    },
+    {
+     "id": "laisse1",
+     "debut_s": 5.66,
+     "duree_s": 2.59,
+     "image": "Laisse, je vais le faire"
+    },
+    {
+     "id": "laisse2",
+     "debut_s": 8.25,
+     "duree_s": 1.22,
+     "image": "Laisse. Laisse."
+    },
+    {
+     "id": "tesmains",
+     "debut_s": 9.47,
+     "duree_s": 1.62,
+     "image": "Tes mains s'effacent un peu"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Deux doigts",
+   "debut_s": 11.15,
+   "fin_s": 15.43,
+   "texte": "Mon voisin a six ans. On lui fait tout. Il lui reste deux doigts.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Mon voisin a six ans. On lui fait tout. Il lui reste deux doigts.",
+     "debut_s": 11.15,
+     "fin_s": 15.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "petit",
+     "debut_s": 11.09,
+     "duree_s": 1.49,
+     "image": "Il a six ans : on lui met son bonnet"
+    },
+    {
+     "id": "faittout",
+     "debut_s": 12.57,
+     "duree_s": 1.1,
+     "image": "On lui ouvre sa compote, on lui porte son cartable"
+    },
+    {
+     "id": "deuxdoigts",
+     "debut_s": 13.68,
+     "duree_s": 1.7,
+     "image": "Il lui reste deux doigts"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Tout faire",
+   "debut_s": 15.43,
+   "fin_s": 20.86,
+   "texte": "Ma mamie, elle savait tout faire. Le pain. Les rideaux. Réparer un vélo.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Ma mamie, elle savait tout faire. Le pain. Les rideaux. Réparer un vélo.",
+     "debut_s": 15.43,
+     "fin_s": 20.7
+    }
+   ],
+   "plans": [
+    {
+     "id": "savait",
+     "debut_s": 15.37,
+     "duree_s": 2.1,
+     "image": "Elle savait tout faire"
+    },
+    {
+     "id": "pain",
+     "debut_s": 17.47,
+     "duree_s": 0.88,
+     "image": "Le pain"
+    },
+    {
+     "id": "rideaux",
+     "debut_s": 18.34,
+     "duree_s": 0.99,
+     "image": "Les rideaux"
+    },
+    {
+     "id": "velo0",
+     "debut_s": 19.33,
+     "duree_s": 1.47,
+     "image": "Réparer un vélo"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Gentils",
+   "debut_s": 20.86,
+   "fin_s": 28.99,
+   "texte": "Et puis, elle a eu quatre-vingts ans. Alors, tout le monde a été gentil. Laisse, mamie, je vais le faire. Laisse, laisse.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Et puis, elle a eu quatre-vingts ans. Alors, tout le monde a été gentil.",
+     "debut_s": 20.86,
+     "fin_s": 25.14
+    },
+    {
+     "qui": "tante",
+     "texte": "Laisse, mamie, je vais le faire.",
+     "debut_s": 25.2,
+     "fin_s": 27.2
+    },
+    {
+     "qui": "voisin",
+     "texte": "Laisse, laisse.",
+     "debut_s": 27.07,
+     "fin_s": 28.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "ans80",
+     "debut_s": 20.8,
+     "duree_s": 2.13,
+     "image": "Quatre-vingts ans"
+    },
+    {
+     "id": "gentil",
+     "debut_s": 22.93,
+     "duree_s": 2.21,
+     "image": "Tout le monde a été gentil"
+    },
+    {
+     "id": "tante",
+     "debut_s": 25.14,
+     "duree_s": 1.87,
+     "image": "Laisse, mamie, je vais le faire"
+    },
+    {
+     "id": "voisin",
+     "debut_s": 27.01,
+     "duree_s": 1.92,
+     "image": "Laisse : la boîte à outils, tout en haut"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "On l'aidait",
+   "debut_s": 28.99,
+   "fin_s": 35.34,
+   "texte": "Les courses. La vaisselle. Les boutons de son manteau. On l'aidait. On l'effaçait.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Les courses. La vaisselle. Les boutons de son manteau. On l'aidait. On l'effaçait.",
+     "debut_s": 28.99,
+     "fin_s": 34.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "courses",
+     "debut_s": 28.93,
+     "duree_s": 1.14,
+     "image": "Les courses"
+    },
+    {
+     "id": "vaisselle",
+     "debut_s": 30.08,
+     "duree_s": 1.07,
+     "image": "La vaisselle"
+    },
+    {
+     "id": "boutons",
+     "debut_s": 31.14,
+     "duree_s": 1.52,
+     "image": "Les boutons de son manteau"
+    },
+    {
+     "id": "aidait",
+     "debut_s": 32.67,
+     "duree_s": 0.91,
+     "image": "On l'aidait"
+    },
+    {
+     "id": "effacait",
+     "debut_s": 33.58,
+     "duree_s": 1.7,
+     "image": "On l'effaçait"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Dimanche",
+   "debut_s": 35.34,
+   "fin_s": 38.97,
+   "texte": "Dimanche, elle m'a pris la main. J'ai rien senti.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Dimanche, elle m'a pris la main. J'ai rien senti.",
+     "debut_s": 35.34,
+     "fin_s": 38.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "dimanche",
+     "debut_s": 35.28,
+     "duree_s": 2.29,
+     "image": "Dimanche, elle m'a pris la main"
+    },
+    {
+     "id": "rien",
+     "debut_s": 37.56,
+     "duree_s": 1.35,
+     "image": "J'ai rien senti"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pardon",
+   "debut_s": 38.97,
+   "fin_s": 44.29,
+   "texte": "J'ai dit pardon. Ça marche pas. J'ai dit merci. Ça marche pas non plus.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "J'ai dit pardon. Ça marche pas. J'ai dit merci. Ça marche pas non plus.",
+     "debut_s": 38.97,
+     "fin_s": 43.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "pardon",
+     "debut_s": 38.91,
+     "duree_s": 2.44,
+     "image": "J'ai dit pardon : ça marche pas"
+    },
+    {
+     "id": "merci",
+     "debut_s": 41.35,
+     "duree_s": 2.88,
+     "image": "Merci : ça marche pas non plus"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le vélo",
+   "debut_s": 44.29,
+   "fin_s": 51.47,
+   "texte": "Alors, j'ai posé mon vélo cassé sur la table. Mamie… j'y arrive pas. Tu me montres ?",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Alors, j'ai posé mon vélo cassé sur la table.",
+     "debut_s": 44.29,
+     "fin_s": 47.28
+    },
+    {
+     "qui": "gabin",
+     "texte": "Mamie… j'y arrive pas. Tu me montres ?",
+     "debut_s": 47.53,
+     "fin_s": 50.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "velo",
+     "debut_s": 44.23,
+     "duree_s": 3.24,
+     "image": "Le vélo sur la table"
+    },
+    {
+     "id": "jypas",
+     "debut_s": 47.47,
+     "duree_s": 2.21,
+     "image": "Mamie, j'y arrive pas"
+    },
+    {
+     "id": "montres",
+     "debut_s": 49.68,
+     "duree_s": 1.73,
+     "image": "Tu me montres ? Ses yeux se lèvent"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Un doigt",
+   "debut_s": 51.47,
+   "fin_s": 56.63,
+   "texte": "Un doigt est revenu. Plein de cambouis. Puis deux. Puis dix.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Un doigt est revenu. Plein de cambouis. Puis deux. Puis dix.",
+     "debut_s": 51.47,
+     "fin_s": 56.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "undoigt",
+     "debut_s": 51.41,
+     "duree_s": 1.52,
+     "image": "Un doigt est revenu"
+    },
+    {
+     "id": "cambouis",
+     "debut_s": 52.93,
+     "duree_s": 1.18,
+     "image": "Plein de cambouis"
+    },
+    {
+     "id": "deux",
+     "debut_s": 54.11,
+     "duree_s": 0.91,
+     "image": "Puis deux"
+    },
+    {
+     "id": "dix",
+     "debut_s": 55.03,
+     "duree_s": 1.54,
+     "image": "Puis dix : la cuisine reprend ses couleurs"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Pas comme ça",
+   "debut_s": 56.63,
+   "fin_s": 60.06,
+   "texte": "Tiens-moi ça. Non. Pas comme ça.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Tiens-moi ça. Non. Pas comme ça.",
+     "debut_s": 56.63,
+     "fin_s": 59.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "tiens",
+     "debut_s": 56.57,
+     "duree_s": 1.14,
+     "image": "Tiens-moi ça"
+    },
+    {
+     "id": "non",
+     "debut_s": 57.71,
+     "duree_s": 2.29,
+     "image": "Non ! Pas comme ça"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Toute la rue",
+   "debut_s": 60.06,
+   "fin_s": 64.35,
+   "texte": "Le lendemain, bizarrement, toute la rue avait un truc cassé.",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Le lendemain, bizarrement, toute la rue avait un truc cassé.",
+     "debut_s": 60.06,
+     "fin_s": 63.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "lendemain",
+     "debut_s": 60,
+     "duree_s": 1.87,
+     "image": "Le lendemain, bizarrement"
+    },
+    {
+     "id": "rue",
+     "debut_s": 61.87,
+     "duree_s": 2.42,
+     "image": "Toute la rue avait un truc cassé"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 64.35,
+   "fin_s": 71.17,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°37. Et toi, à qui tu pourrais dire : tu me montres ?",
+   "repliques": [
+    {
+     "qui": "gabin",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°37. Et toi, à qui tu pourrais dire : tu me montres ?",
+     "debut_s": 64.35,
+     "fin_s": 70.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 64.29,
+     "duree_s": 1.75,
+     "image": "Elle visse le bouton d'un quart de tour"
+    },
+    {
+     "id": "demain",
+     "debut_s": 66.04,
+     "duree_s": 2.17,
+     "image": "Demain, règle n°37"
+    },
+    {
+     "id": "question",
+     "debut_s": 68.21,
+     "duree_s": 3.96,
+     "image": "Et toi, à qui tu pourrais dire : tu me montres ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, à qui tu pourrais dire : tu me montres ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°37."
+}
