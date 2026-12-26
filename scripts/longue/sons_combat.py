@@ -91,10 +91,56 @@ def onde(D=.95): t = temps(D); b = balaye(D, 211, lambda x: 190 + 900 * np.exp(-
 def toux(): b = zero(.75); ajoute(b, souffle(221, .24, (620, 1250, 2500)), 0, 1); ajoute(b, souffle(223, .3, (560, 1150, 2400)), .31, .8); return b
 def chute(): b = zero(.8); ajoute(b, basse(.35, 125, 62, .03, .09), 0, 1); ajoute(b, claque(231, .1, 350, 2600, .02), 0, .7); ajoute(b, debris(.6, 10, 232), .03, .5); return salle(b, .22, 1.1, 2400, .4)
 
+# ---------------------------------------------------------------- Le grand combat, au-dessus des nuages
+def vent(D=16.0):
+    """Le vent d'en haut : un souffle large qui respire. Se boucle (la fin rejoint le début)."""
+    F = 2.0; t = temps(D + F); n = len(t); b = filtre(blanc(n, 301), 90, 420) * (.6 + .4 * np.sin(TAU * t / 5.3)) * 1.5; ajoute(b, balaye(D + F, 302, lambda x: 640 + 260 * np.sin(TAU * x / 7.1) + 120 * np.sin(TAU * x / 2.9), .45) * (.55 + .45 * np.sin(TAU * t / 3.7 + 1)), 0, .55)
+    m = int(round(D * SR)); f = int(round(F * SR)); u = np.linspace(0, 1, f); q = b[:m].copy(); q[:f] = b[:f] * np.sqrt(u) + b[m:m + f] * np.sqrt(1 - u); return q
+def nuage(g, D=2.4):
+    """Un nuage crevé : une basse molle et large, puis l'air qui s'écarte."""
+    b = zero(D); ajoute(b, basse(1.6, 120, 34, .07, .42, 1.8), 0, 1.3); ajoute(b, claque(g, .2, 160, 1100, .05), 0, .8); t = temps(D); ajoute(b, balaye(D, g + 1, lambda x: 1500 * np.exp(-x / .35) + 190, .8) * att(t, .02) * expo(t, .62), 0, .95); return salle(b, .36, 2.4, 1900, 1.2)
+def perce():
+    """Il traverse la mer de nuages : le grondement qui monte, puis l'air libre."""
+    D = 1.9; b = zero(D); ajoute(b, nuage(311)[: int(D * SR)], 0, 1); ajoute(b, fuse(313, 1.1, 420, 2400), 0, .8); return b
+def vitres(D=1.1):
+    """Toute une rue de vitres qui tremblent, et l'écho sourd d'un choc très loin là-haut."""
+    r = np.random.default_rng(321); b = zero(D); t = temps(D)
+    for i in range(46): u = r.random() ** 1.4; ajoute(b, partiels(1500 + 1700 * r.random(), .08, FER, .012), .1 + (D - .25) * u, (1 - .8 * u) * (.2 + .3 * r.random()))
+    ajoute(b, sat(osc(D, lambda t: 44 + 22 * np.exp(-t / .12)) * att(t, .02) * expo(t, .34) * 1.5, 1.7), 0, 1.2); ajoute(b, filtre(blanc(len(t), 323), 60, 260) * att(t, .03) * expo(t, .3), 0, 1.6); return salle(b, .4, 2.0, 1800, .7)
+def bille(i):
+    """« Une. Deux. Trois. » : une bille s'allume, une note du motif du poing à chaque fois, plus haute."""
+    f = (293.66, 349.23, 440.0)[i]; D = 1.5; t = temps(D); b = zero(D)
+    for m, a, k in ((1, 1, .5), (2, .5, .34), (3.01, .28, .2), (5.4, .14, .08)): ajoute(b, osc(D, f * m) * expo(t, k) * att(t, .003), 0, a * .5)
+    ajoute(b, claque(331 + i, .04, 3000, 9000, .006), 0, .25); ajoute(b, basse(.7, 100 + 12 * i, 48, .05, .2), 0, .8); return salle(b, .4, 2.4, 5200, .8)
+def ciel(D=3.3):
+    """Tout le ciel aspiré dans un poing : ça monte, ça monte, et c'est coupé net."""
+    t = temps(D); u = t / D; b = balaye(D, 341, lambda x: 130 * 18 ** (x / D), .65) * u ** 1.6; ajoute(b, osc(D, lambda t: 27 + 40 * (t / D) ** 1.8) * u ** 1.2, 0, .95); ajoute(b, filtre(blanc(len(t), 342), 70, 520) * u ** 1.3 * (.7 + .3 * np.sin(TAU * np.cumsum(3 + 13 * u ** 2) / SR)), 0, 1.5)
+    for i, m in enumerate((1, 1.189, 1.4983, 2, 2.9966, 4)): ajoute(b, osc(D, lambda t, m=m, i=i: 146.83 * m * (1 + .003 * np.sin(TAU * (4 + i) * t))) * u ** (2.2 + .25 * i), 0, .11)
+    return b * np.minimum(1, (D - t) / .008)
+def plongeon(D=1.5):
+    """Il n'y a plus de son : seulement son cœur, deux fois, très loin."""
+    b = zero(D)
+    for a, v in ((.28, .8), (.46, .5), (1.02, 1.0), (1.2, .6)): ajoute(b, basse(.28, 74, 42, .03, .07, 1.4), a, v)
+    return b
+def fend(D=5.2):
+    """L'onde passe autour de lui, et coupe la mer de nuages en deux jusqu'à l'horizon : le plus grand son du film, sans pierre ni métal."""
+    b = zero(D); ajoute(b, basse(3.4, 150, 27, .1, .95, 2.4), 0, 1.7); ajoute(b, basse(.9, 170, 52, .035, .2), 0, .8); ajoute(b, claque(351, .22, 500, 7600, .035), 0, .9); ajoute(b, claque(352, .5, 120, 900, .13), .004, 1.2)
+    t = temps(D - .1); ajoute(b, balaye(D - .1, 353, lambda x: 3000 * np.exp(-x / .55) + 150, .85) * att(t, .006) * expo(t, 1.25), .01, 1.15); ajoute(b, filtre(blanc(len(t), 354), 40, 300) * lisse(t / .5) * expo(t, 1.7), .05, 2.4); return salle(b, .45, 3.4, 1700, 2.0)
+def tourelle():
+    """Une tourelle entière qui casse, qui gronde, qui bascule."""
+    b = zero(4.4); ajoute(b, mur_geant(), 0, 1); ajoute(b, tour(), .35, .9); ajoute(b, casse(3.2, 361, 44, 44), .5, .7); t = temps(3.6); ajoute(b, osc(3.6, lambda t: 40 - 3 * t + 3 * np.sin(9 * t)) * lisse(t / .8) * (1 - t / 3.6) ** .7, .6, .7); return b
+def pierre(i): b = zero(.5); ajoute(b, claque(371 + i, .08, 500, 3600, .014), 0, .8); ajoute(b, basse(.3, 120, 66, .02, .07), 0, .8); ajoute(b, debris(.35, 7, 375 + i, 700, 2800), .02, .5); return b
+def tremble(D=1.4):
+    """Une main immense qui s'arrête, et qui tremble : l'étoffe, l'air, presque rien."""
+    t = temps(D); r = np.random.default_rng(381); g = np.interp(t, np.arange(0, D + .06, .045), .3 + .7 * r.random(int(D / .045) + 3)[: len(np.arange(0, D + .06, .045))]); return filtre(blanc(len(t), 382), 500, 2600) * g * cloche(t, D) * .8 + osc(D, 52) * cloche(t, D) * .3 * g
+
 SONS = dict(coup_geant_1=lambda: coup_geant(11), coup_geant_2=lambda: coup_geant(24), coup_1=lambda: coup(33), coup_2=lambda: coup(37), ventre=ventre, rafale_1=lambda: rafale(0), rafale_2=lambda: rafale(1), rafale_3=lambda: rafale(2), rafale_4=lambda: rafale(3),
     pilier_1=lambda: pilier(51), pilier_2=lambda: pilier(56), mur_geant=mur_geant, fuse_1=lambda: fuse(1, .62, 2600, 520), fuse_2=lambda: fuse(2, .85, 700, 1900), aspire=aspire, racle=racle, tourne=tourne, saisi=saisi, corde=corde, madrier=madrier, bonk=bonk, pas_geant_1=lambda: pas_geant(151),
-    pas_geant_2=lambda: pas_geant(156), charge=charge, saute=saute, etoile=etoile, craquelure=craquelure, tour=tour, carton=carton, gants=gants, onde=onde, toux=toux, chute=chute, souffle=lambda: souffle(3))
-if __name__ == "__main__":
-    D = {}
-    for nom, f in SONS.items(): n = nom.replace("_", "-"); D[n] = round(ecrit(f"video/public/sfx/niveau99-combat/{n}.wav", f()), 4)
-    Path("video/histoire/blocs/conte/niveau99/combat-durees.json").write_text(json.dumps(D, indent=1) + "\n"); print(len(D), "bruitages de combat")
+    pas_geant_2=lambda: pas_geant(156), charge=charge, saute=saute, etoile=etoile, craquelure=craquelure, tour=tour, carton=carton, gants=gants, onde=onde, toux=toux, chute=chute, souffle=lambda: souffle(3),
+    vent=vent, nuage_1=lambda: nuage(303), nuage_2=lambda: nuage(307), perce=perce, vitres=vitres, bille_1=lambda: bille(0), bille_2=lambda: bille(1), bille_3=lambda: bille(2), ciel=ciel, plongeon=plongeon, fend=fend, tourelle=tourelle, pierre_1=lambda: pierre(0), pierre_2=lambda: pierre(1), tremble=tremble)
+if __name__ == "__main__":  # … sons_combat.py nuage vent : seulement ces sons-là
+    J = Path("video/histoire/blocs/conte/niveau99/combat-durees.json"); D = json.loads(J.read_text()) if J.exists() else {}
+    for nom, f in SONS.items():
+        if sys.argv[1:] and not any(nom.startswith(a) for a in sys.argv[1:]): continue
+        n = nom.replace("_", "-"); D[n] = round(ecrit(f"video/public/sfx/niveau99-combat/{n}.wav", f()), 4)
+    J.write_text(json.dumps(D, indent=1) + "\n"); print(len(D), "bruitages de combat")

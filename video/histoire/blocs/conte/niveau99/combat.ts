@@ -10,8 +10,8 @@ import * as THREE from "three";
 import { bx, cy, liste, sp, type Fam, type ListeO } from "../atelier/dessin";
 import { nuance } from "../atelier/decors";
 import { acteur, personnage, type ActeurM, type Face } from "../atelier/persos";
-import { PI, alea, borne, lisse, mel, pt, tr, type M4, type Pose, type V3 } from "../fleurs/poses";
-import { jambeVers, melAngle, mixP, saisir, squelette } from "../physique/mouvement";
+import { HANCHE, PI, alea, borne, lisse, mel, pt, tr, type M4, type Pose, type V3 } from "../fleurs/poses";
+import { jambeVers, mainDe, melAngle, mixP, saisir, squelette } from "../physique/mouvement";
 
 // ------------------------------------------------------------------ Petits calculs
 export const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
@@ -56,6 +56,23 @@ export function joue(T: number, C: ReadonlyArray<Cle>, ech: number): Etat2 {
 export function sprint(s: number, ech: number, o: { torse?: number; bras?: number } = {}): Pose {
   const f = (s / ech) * 2.15, a = Math.sin(f), b = Math.cos(f), j = (x: number, y: number): [number, number, number] => [-0.28 - 1.15 * x, 0.02, 0.35 + 1.15 * Math.max(0, y)];
   return { y: -0.12 + 0.06 * Math.abs(b), torse: o.torse ?? 0.72, tete: [0, -0.5, 0], jg: j(a, b), jd: j(-a, -b), bg: [mel(-0.4 * a, 1.25 + 0.12 * a, o.bras ?? 1), 0.22, -0.18], bd: [mel(0.4 * a, 1.25 - 0.12 * a, o.bras ?? 1), 0.22, -0.18] };
+}
+
+// ------------------------------------------------------------------ En l'air : le corps n'a plus de sol
+/** Une clé en vol : `p` = le bassin, en monde ; `h` = de ses pieds vers sa tête ; `f` = là où il regarde. */
+export type Air = { t: number; p: V3; h: V3; f: V3; q: Pose; e?: Elan; /** sommet de l'arc ajouté en arrivant à cette clé */ arc?: V3; /** cibles des mains, en monde */ mains?: { g?: V3; d?: V3 } };
+const rot = (h: V3, f: V3): M4 => { const Y = nor(h), X = nor(cro(Y, f)), Z = cro(X, Y); return new THREE.Matrix4().set(X[0], Y[0], Z[0], 0, X[1], Y[1], Z[1], 0, X[2], Y[2], Z[2], 0, 0, 0, 0, 1); };
+/** Place un corps (posé à l'origine, tourné de 0) : son bassin en `p`. */
+export const placeAir = (p: V3, h: V3, f: V3, pose: Pose, ech: number): M4 => tr(null, p).multiply(rot(h, f)).multiply(tr(null, [0, -(HANCHE + (pose.y ?? 0)) * ech, 0]));
+/** Où mettre le bassin pour que le poing (ou le pied) touche exactement `cible`. */
+export function depuis(cible: V3, h: V3, f: V3, pose: Pose, ech: number, quoi: "mainG" | "mainD" | "piedG" | "piedD"): V3 {
+  const s = squelette([0, 0, 0], 0, pose, ech), m = quoi === "mainG" ? pt(mainDe(s, "g"), [0, -0.1, 0]) : quoi === "mainD" ? pt(mainDe(s, "d"), [0, -0.1, 0]) : pt(quoi === "piedG" ? s.piedG : s.piedD, [0, -0.05, 0.05]), M = placeAir([0, 0, 0], h, f, pose, ech); return sub(cible, pt(M, m));
+}
+export function vole(T: number, C: ReadonlyArray<Air>, ech: number): { M: M4; pose: Pose; p: V3 } {
+  let i = 0; while (i < C.length - 1 && T >= C[i + 1].t) i++; const a = C[i], b = C[Math.min(i + 1, C.length - 1)], u = a === b ? 0 : borne((T - a.t) / Math.max(1e-4, b.t - a.t)), k = a === b ? 0 : elan(u, b.e);
+  const p = add(entre(a.p, b.p, k), b.arc ?? [0, 0, 0], a === b ? 0 : 4 * k * (1 - k)), h = nor(entre(nor(a.h), nor(b.h), k)), f = nor(entre(nor(a.f), nor(b.f), k)); let pose = mixP(a.q, b.q, k); const M = placeAir(p, h, f, pose, ech);
+  const I = M.clone().invert(); for (const c of ["g", "d"] as const) { const x = a.mains?.[c], y = b.mains?.[c]; if (!x && !y) continue; pose = saisir([0, 0, 0], 0, ech, pose, { [c]: pt(I, entre((x ?? y)!, (y ?? x)!, k)) }, mel(x ? 1 : 0, y ? 1 : 0, k)); }
+  return { M, pose, p };
 }
 
 // ------------------------------------------------------------------ Tout le corps d'un bloc

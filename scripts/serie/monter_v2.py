@@ -27,6 +27,12 @@ TROUS = [
  ("bk-etoile", 2, "Il a tapé.", 2, 2.4, []),
  ("rafale", 3, "Niveau 40.", 1, 1.6, [("rafale", 0.25)]),
  ("silence", 3, "Niveau 60.", 1, 2.1, [("silence", 0.25)]),
+ # le combat contre la 60 : les trois phrases sont entre la deuxième et la troisième chute
+ ("s60-chutes", 3, "Elle m'a mis par terre trois fois.", 1, 20.0, [("reste", 9.6), ("promis", 11.6), ("aqui", 13.7)]),
+ # le grand combat, au-dessus des nuages
+ ("cd-qui", 3, "Il s'est approché.", 1, 5.8, [("tubats", 1.1), ("saisplus", 3.05)]),
+ ("cd-ciel", 3, "J'ai serré les poings.", 1, 40.0, [("compte", 30.7)]),
+ ("donnee", 4, "C'était moi, dans dix ans.", 1, 4.2, [("donnee", 0.45)]),
 ]
 MOTS = M["mots"]
 def bout(sc, phrase, n):

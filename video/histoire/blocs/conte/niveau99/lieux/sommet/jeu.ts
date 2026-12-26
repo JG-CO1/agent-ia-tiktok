@@ -7,14 +7,16 @@
 import { bx, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, jambeVers, melAngle, mixP, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
-import { ECH, F, FACE, STYLES, gris, habitant, m3, ou, perso, poings, taille, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
+import { ECH, F, FACE, STYLES, dit, gris, habitant, m3, ou, perso, poings, taille, v2, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
 import { doux, douxListe } from "../../doux";
 import { H, K, deb, des, fin, parle, type Seg } from "./coupe";
 import { BERCEAU, H_LIT, LIT, PORTE } from "./decor";
+import { duel } from "./duel";
+import { P99, PN, Q, RY99, RYN } from "./points";
 
 export const EN = ECH.nino, E99 = ECH.n99;
 /** Où les poings se touchent ; où se tient chacun. */
-export const Q: V3 = [-0.03, 1.56, -0.08], P99: V3 = [-1.5, 0, -0.45], RY99 = PI / 2 - 0.72, PN: V3 = [0.76, 0, 0.0], RYN = -PI / 2 + 0.8;
+export { P99, PN, Q, RY99, RYN };
 const P0 = (o: Partial<Pose> = {}): Pose => ({ bg: [0.02, 0.08, -0.08], bd: [0.02, 0.08, -0.08], jg: [0], jd: [0], tete: [0, 0, 0], ...o });
 type Tete = [number, number, number];
 const t3 = (a: Tete, b: Tete, k: number): Tete => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
@@ -61,7 +63,7 @@ export function talons(p: V3, ry: number, e: number, base: Pose, k: number): Pos
 // ------------------------------------------------------------------ Le grand
 type Corps = { p: V3; ry: number; pose: Pose; face: Face; ouv?: 0 | 1 | 2; etat?: ActeurM["etat"]; posture?: ActeurM["posture"]; ech: number; ouverte?: number; etiquette?: number };
 const PS: V3 = [LIT[0] + 0.5, 0, LIT[2] + 0.35], PD: V3 = [LIT[0] + 1.62, 0, LIT[2] + 0.35];
-const jVient = (d: Donnees) => { const k = K(d); return trajet([[PD[0], PD[2]], [-3.8, -1.7], [P99[0], P99[2]]] as P2[], k.approche - 0.12, 2, { arrivee: k.etlui - 0.1, ry0: PI / 2, ryFin: RY99 }); };
+const jVient = (d: Donnees) => { const k = K(d); return trajet([[PD[0], PD[2]], [-3.8, -1.7], [P99[0], P99[2]]] as P2[], k.approche - 0.12, 2, { arrivee: v2(d) ? k.approche + 2.2 : k.etlui - 0.1, ry0: PI / 2, ryFin: RY99 }); };
 /** Debout, penché sur le petit, le poing tendu. */
 const salue = (T: number, k: number): Pose => respire(P0({ y: -0.13 * k, torse: 0.06 + 0.4 * k, tete: [0, 0.18 - 0.1 * k, 0], bd: [0.1 + 0.18 * k, 0.12, -0.25] }), T, 1);
 const HAND: V3 = [-0.72, 1.66, 0.6], HANDG: V3 = [-0.42, 1.5, -0.2];
@@ -69,7 +71,7 @@ function corps99(d: Donnees, T: number, s: Seg): Corps {
   const k = K(d), n = n99(d, T), e = taille(n), tN: V3 = [PN[0], 1.75, PN[2]], V = FACE.vide, nez = (p: V3, ry: number, e1: number, c: V3, f = 1): Tete => { const t = regarde(p, ry, e1, c, f) as Tete; return des(s, "POR-7") ? biais(t) : t; };
   if (!des(s, "POR-7")) {
     const lv = k01(T, k.leve - 0.12, k.leve + 1.0), h = H_LIT + 0.14;
-    if (T > k.approche - 0.15) { const q = suit(jVient(d), T, E99, () => 0, { amp: 0.55 }); return { p: q.p, ry: q.ry, ech: e, pose: { ...q.pose, torse: (q.pose.torse ?? 0) + 0.1, tete: nez(q.p, q.ry, E99, tN, 0.85) }, face: V }; }
+    if (T > k.approche - 0.15) { const q = suit(jVient(d), T, E99, () => 0, { amp: 0.55 }); return { p: q.p, ry: q.ry, ech: e, pose: { ...q.pose, torse: (q.pose.torse ?? 0) + 0.1, tete: nez(q.p, q.ry, E99, tN, 0.85) }, face: V, ouv: v2(d) ? dit(d, T, 5, 80, 85) : 0 }; }
     const p = m3(PS, PD, lv), as = assisSur(T, h, E99), y = mel(as.y ?? 0, -0.02, lv) + 0.05 * Math.sin(PI * lv), leveT = k01(T, k.manteau + 0.35, k.manteau + 1.2), pose: Pose = { ...as, y, torse: mel(0.34 - 0.12 * leveT, 0.06, lv) + 0.3 * Math.sin(PI * lv), tete: t3([0.04 * Math.sin(T * 0.8), 0.42, 0], nez(p, PI / 2, E99, [6, 1.6, 0.2], 1), leveT), bg: mixM([-0.72, 0.08, -0.62], [0.05, 0.1, -0.15], lv), bd: mixM([-0.72, 0.08, -0.62], [0.05, 0.1, -0.15], lv) };
     const sq = squelette(p, PI / 2, pose, E99), pied = (c: 1 | -1): V3 => [PD[0] - 0.02, 0, PD[2] - c * 0.26 * E99]; pose.jg = jambeVers(sq, "g", pied(1)); pose.jd = jambeVers(sq, "d", pied(-1)); pose.pg = 0; pose.pd = 0;
     return { p, ry: PI / 2, ech: e, pose, face: V, posture: lv < 0.25 ? "assis" : "debout", etat: { saisit: ["matelas", "couette", "drap", "lit"], glisse: true } };
@@ -113,6 +115,9 @@ function corps99(d: Donnees, T: number, s: Seg): Corps {
 
 // ------------------------------------------------------------------ Nino
 export const PALIER: V3 = [17.3, 0, 0.7], PN4: V3 = [0.3, 0, 0.12], AUBE: V3 = [8.75, 0, -7.35];
+/** La pose du 99 qui tend son poing, au moment de « T'es prêt, Minus ? » : la même dans le ciel et dans la chambre. */
+const POSE99 = new WeakMap<object, Pose>();
+export function pose99(d: Donnees): Pose { let q = POSE99.get(d); if (!q) POSE99.set(d, (q = corps99(d, K(d).pret + 0.7, "POR-8").pose)); return q; }
 const jPalier = (d: Donnees) => { const a = deb(d, "POR-1"); return trajet([[21.3, 1.9], [PALIER[0], PALIER[2]]], a - 0.55, 2.0, { ryFin: 0.12 }); };
 const jEntre = (d: Donnees) => { const k = K(d); return trajet([[15.5, -0.3], [11.4, -0.1]], k.pousse + 0.42, 2.0, { ry0: -PI / 2, ryFin: -PI / 2 + 0.25 }); };
 /** Où est la porte (0 fermée … 1 grande ouverte). */
@@ -127,7 +132,7 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
   if (s === "POR-2" || s === "POR-3" || s === "POR-4") { const j = jEntre(d), q = suit(j, T, EN, () => 0, { amp: 0.7 }), a = fen(T, k.pousse - 0.3, k.pousse, k.pousse + 0.75, k.pousse + 1.2); return { p: q.p, ry: q.ry, ech, pose: { ...q.pose, torse: (q.pose.torse ?? 0) + 0.14 * a, bg: mixM(q.pose.bg, [-1.5, 0.05, -0.12], a), bd: mixM(q.pose.bd, [-1.5, 0.05, -0.12], a), tete: nez(q.p, q.ry, [-6, 3, -2], 0.6) }, face: F("normal", "plat", "ferme"), etat: { saisit: ["porte"] } }; }
   if (s === "POR-5" || s === "POR-6" || s === "POR-7" || s === "POR-8" || s === "REP-1" || s === "REP-2") {
     const h = s === "POR-5" ? mel(2.6, 5.0, k01(T, k.leve, k.leve + 1)) : s === "POR-6" ? 4.6 : 4.0, c: V3 = s === "POR-5" ? [mel(PD[0], -3.6, k01(T, k.approche, k.serre)), h, -2] : t99, serre = k01(T, k.serre - 0.1, k.serre + 0.45) * (1 - 0.7 * k01(T, k.pret, k.pret + 0.8)), tr0 = 0.02 * Math.sin(T * 47) * serre, rec = 0.2 * k01(T, k.serre - 0.1, k.serre + 0.4) * (1 - k01(T, k.repondu, k.ne - 0.2)), p: V3 = [PN[0] + rec, 0, PN[2]];
-    let pose = plante(p, RYN, EN, { ...b0, y: -0.05 * serre, torse: -0.03 - 0.05 * serre, bg: mixM(b0.bg, [0.28 + tr0, 0.34, -0.75], serre), bd: mixM(b0.bd, [0.28 - tr0, 0.34, -0.75], serre), tete: nez(p, RYN, c, 1) }, 0.26), face: Face = s === "POR-8" ? F("normal", "inquiet", "ferme") : serre > 0.5 ? FACE.decide : F("normal", "plat", "ferme"), ouv: 0 | 1 | 2 = 0;
+    let pose = plante(p, RYN, EN, { ...b0, y: -0.05 * serre, torse: -0.03 - 0.05 * serre, bg: mixM(b0.bg, [0.28 + tr0, 0.34, -0.75], serre), bd: mixM(b0.bd, [0.28 - tr0, 0.34, -0.75], serre), tete: nez(p, RYN, c, 1) }, 0.26), face: Face = s === "POR-8" ? F("normal", "inquiet", "ferme") : serre > 0.5 ? FACE.decide : F("normal", "plat", "ferme"), ouv: 0 | 1 | 2 = v2(d) && s === "POR-5" ? dit(d, T, 5, 86, 90) : 0;
     if (s === "REP-1" || s === "REP-2") { // sa bouche, son bras : ils répondent tout seuls
       const kp = 0.8 * k01(T, k.repondu - 0.7, k.ne - 0.35) + 0.2 * k01(T, k.ne - 0.06, k.ne + 0.1), sec = fen(T, k.ne + 0.08, k.ne + 0.14, k.ne + 0.16, k.ne + 0.4); pose = poings({ point: [Q[0] + 0.03 * sec, Q[1], Q[2]], axe: PI / 2, petit: { p, ry: RYN, ech: EN, pose }, kp, mp: "d" }).petit!;
       const r2 = k01(T, k.repondu - 0.2, k.repondu + 0.3) * (1 - k01(T, k.ne - 0.4, k.ne - 0.05)); pose.tete = t3(nez(p, RYN, t99, 1), [-0.3, 0.34, 0], r2); face = r2 > 0.4 ? F("grand", "haut", "ferme") : F("normal", "inquiet", "ferme"); ouv = parle(d, T, "sne", "souvre"); if (T > k.ne + 0.9) { face = F("grand", "haut", "ferme"); pose.tete = t3(pose.tete as Tete, [-0.25, 0.4, 0], k01(T, k.ne + 0.9, k.ne + 1.4)); }
@@ -245,6 +250,7 @@ function laRue(d: Donnees, T: number): Quelquun[] { const G = gens(d, T), L = do
 const CACHE = new WeakMap<object, { T: number; j: Joueurs }>();
 export function jeu(d: Donnees, T: number): Joueurs {
   const c = CACHE.get(d); if (c && c.T === T) return c.j; const s = H.seg(d, T) as Seg; let j: Joueurs;
+  const q = v2(d) ? duel(d, T) : null; if (q) { j = { nino: q.nino, grand: q.grand, gens: [], soir: null }; CACHE.set(d, { T, j }); return j; } // version 2 : le grand combat (duel.ts)
   if (SOIR(s)) j = { nino: null, grand: null, gens: [], soir: soirActeurs(d, T) };
   else {
     const a = doux(d, T, "sommet-nino", (t) => { const q = H.seg(d, t) as Seg; return SOIR(q) ? null : corpsNino(d, t, q); }, EN)!, v = vNino(d, T), m = manche(d, T) * (v > 60 ? 1 : 0); let nino = perso("nino", a.p, a.ry, a.pose, a.face, { n: v, ouv: a.ouv ?? 0, etat: a.etat, posture: a.posture });

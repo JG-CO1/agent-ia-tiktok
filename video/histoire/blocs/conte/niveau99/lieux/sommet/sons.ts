@@ -6,8 +6,9 @@ import type { Minutage, PlanMinute, RecitBlocs } from "../../../../decoupage";
 import type { Son } from "../../../../minuit/sons";
 import type { PlanGen } from "../../../../types";
 import { chef, lire, valides, type Pt } from "../../../numbers";
-import { video, type Donnees } from "../../commun";
+import { v2, video, type Donnees } from "../../commun";
 import { H, K, deb } from "./coupe";
+import { DUREES_COMBAT, remplace, silence, sonsDuel, srcCombat } from "./duel-sons";
 import DUREES from "./durees.json";
 
 type Nom = keyof typeof DUREES;
@@ -15,13 +16,15 @@ const src = (n: Nom) => `sfx/niveau99-sommet/${n}.wav`;
 
 export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
   const d = data as Donnees; if (video(d) !== "film") return []; // le Short n°1 ne monte pas jusqu'ici
-  const c = chef(m, d), k = K(d), a = (s: Parameters<typeof deb>[1]) => deb(d, s), A = a("POR-1"), Z = H.bornes(d, "AUB-4")[1];
+  const c = chef(m, d), k = K(d), duo = v2(d), a = (s: Parameters<typeof deb>[1]) => deb(d, s), A = a("POR-1"), Z = H.bornes(d, "AUB-4")[1];
   const S = (n: Nom, t: number, vol: number, o: { duck?: number; duree?: number; fade?: number } = {}) => {
-    if (t < A - 0.05 || t > Z - 0.1) return; const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], Z + 0.25 - t); if (dur < 0.08) return; // rien ne déborde sur le lieu suivant
+    if (t < A - 0.05 || t > Z - 0.1 || (duo && remplace(d, t))) return; const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], Z + 0.25 - t); if (dur < 0.08) return; // rien ne déborde sur le lieu suivant
     c.hit(src(n), t, Math.min(vol, 0.62), { duck: o.duck ?? 0.35, duree: dur, fade: Math.max(o.fade ?? 0, dur < DUREES[n] - 0.02 ? Math.min(0.35, dur * 0.4) : 0) });
   };
-  const amb = (n: Nom, pts: Pt[]) => c.piste(src(n), 0.5, 0.4, (t) => (t < pts[0][0] || t > pts[pts.length - 1][0] ? 0 : lire(pts, t)), { periode: 8, t0: pts[0][0], t1: pts[pts.length - 1][0] });
+  const muet = (t: number) => duo && (remplace(d, t) || (t > silence(d)[0] && t < silence(d)[1])); // le combat a son propre vent, et un vrai silence
+  const amb = (n: Nom, pts: Pt[]) => c.piste(src(n), 0.5, 0.4, (t) => (muet(t) || t < pts[0][0] || t > pts[pts.length - 1][0] ? 0 : lire(pts, t)), { periode: 8, t0: pts[0][0], t1: pts[pts.length - 1][0] });
   const pas = (n: number, t0: number, dt: number, v: number, g: "pas" | "lourd" = "pas") => { for (let i = 0; i < n; i++) S(`${g}-${1 + (i % 2)}` as Nom, t0 + i * dt, v, { duck: g === "lourd" ? 0.28 : 0.35 }); };
+  if (duo) sonsDuel(d, (n, t, vol, o = {}) => { const dur = Math.min(o.duree ?? DUREES_COMBAT[n], DUREES_COMBAT[n]); if (dur > 0.05) c.hit(srcCombat(n), t, vol, { duck: o.duck ?? 0.35, duree: dur, fade: o.fade ?? 0 }); });
   // ------------------------------------------------------------------ Les ambiances
   amb("amb-palier", [[A - 0.1, 0], [A + 0.25, 0.5], [k.pousse, 0.44], [k.porte + 0.4, 0]]);
   amb("amb-chambre", [[k.pousse + 0.1, 0], [k.porte + 0.3, 0.5], [k.pret - 0.3, 0.42], [k.ne - 0.1, 0.3], [k.ouvre, 0.42], [k.javais, 0.4], [k.coup, 0.3], [k.fini - 0.05, 0.22], [k.fini + 0.1, 0], [k.fini + 0.9, 0], [k.frere, 0.4], [k.derriere, 0.42], [k.ouverte + 0.3, 0.24], [k.n60, 0]]);

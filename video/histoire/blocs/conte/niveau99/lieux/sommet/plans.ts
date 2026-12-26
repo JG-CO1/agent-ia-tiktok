@@ -5,6 +5,7 @@ import { PI, lisse, mel, pt, type V3 } from "../../../fleurs/poses";
 import { N, coup, m3, poings, vue, type Donnees, type EtatA } from "../../commun";
 import { K, place, type Instants, type Seg } from "./coupe";
 import { Q, Q_SOIR, billeDoree, jeu } from "./jeu";
+import { DUEL } from "./duel-plans";
 import { brume } from "./lieu";
 
 type C = { c: CtxGen; d: Donnees; T: number; p: number; /** p lissé */ q: number; k: Instants };
@@ -80,4 +81,7 @@ export const FILM: PlanLong[] = [
   pl("AUB-3", "Il reviendra pas", ({ q }) => g(q, [3.6, 1.7, 4.2], [4.2, 1.8, 2.6], [8.4, 3.5, -8], [8.4, 3.4, -8], 49, [8.7, 1.6, -8], { flou: 0 })),
   pl("AUB-4", "Ça, j'étais pas prêt", ({ q }) => g(q, [6.6, 1.7, -2.6], [7.0, 1.75, -3.2], [8.6, 1.85, -7.4], [8.65, 1.85, -7.4], 40, [8.75, 1.9, -7.3], { flou: 0.2 })),
 ];
+/** Version 2 : le grand combat remplace le plan où il tend son poing (il le tend dans le ciel) ; « Nino serre les poings » s'arrête quand le combat commence. */
+const REFAITS = ["SM-POR-7"];
+export const V2: PlanLong[] = [...FILM.filter((x) => !REFAITS.includes(x.id)), ...DUEL];
 export const EP1: PlanLong[] = [];

@@ -39,6 +39,8 @@ export function mobile(d: Donnees, T: number, ouLieu: string): ListeO {
 const arc = (a: V3, b: V3, u: number, h: number): V3 => { const p = m3(a, b, u); p[1] += h * 4 * u * (1 - u); return p; };
 
 /** Ce qui se voit sans peser. */
+/** La mer de nuages au pied de la tour, les souvenirs dans le ciel, la poussière (sans personne). */
+export function fond(L: ListeO, d: Donnees, T: number): void { void d; nuagesBas(L, T, { y: -6, trou: 23, rayon: 190, n: 150, centre: [0, 0, 0], c: "#DCE4F6" }); cielOublies(L, T, { n: 150, rayon: 120, bas: 22, haut: 80, k: 0.8 }); poussiere(L, T, { c: [0, 3.6, -1], s: [22, 7, 12] }, 80, "#F4F6FF", 0.95); }
 export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, ouLieu: string): void {
   const k = K(d), s = H.seg(d, T) as Seg, j = jeu(d, T);
   if (ouLieu === "soir") { poussiere(L, T, { c: [0, 2.4, 1], s: [7, 4, 5] }, 30, "#FFF0DC", 0.8); if (j.soir) { eclat(L, Q_SOIR, T, k.contre + 0.05, { cam, doree: true, n: 12, force: 0.5, duree: 1.4 }); lueur(L, Q_SOIR, cam.pos, 0.9, 0.55 * k01(T, k.contre, k.contre + 0.5), DORE); } void BERCEAU; return; }

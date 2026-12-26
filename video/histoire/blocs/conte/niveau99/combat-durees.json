@@ -32,5 +32,20 @@
  "onde": 0.95,
  "toux": 0.75,
  "chute": 1.2,
- "souffle": 0.26
+ "souffle": 0.26,
+ "vent": 16.0,
+ "nuage-1": 3.6,
+ "nuage-2": 3.6,
+ "perce": 1.9,
+ "vitres": 1.8,
+ "bille-1": 2.3,
+ "bille-2": 2.3,
+ "bille-3": 2.3,
+ "ciel": 3.3,
+ "plongeon": 1.5,
+ "fend": 7.2,
+ "tourelle": 4.4,
+ "pierre-1": 0.5,
+ "pierre-2": 0.5,
+ "tremble": 1.4
 }
