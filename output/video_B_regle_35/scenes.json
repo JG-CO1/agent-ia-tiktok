@@ -1,0 +1,506 @@
+{
+ "titre": "Dans ma ville, il est interdit de laisser un gant tout seul… Règle n°35",
+ "duree_s": 87.64,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 220,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Un gant vide",
+   "debut_s": 0,
+   "fin_s": 2.9,
+   "texte": "Un gant vide vient de me prendre la main.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Un gant vide vient de me prendre la main.",
+     "debut_s": 0.11,
+     "fin_s": 2.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "saut",
+     "debut_s": 0,
+     "duree_s": 1.04,
+     "image": "Le gant saute de la grille et l'arrache"
+    },
+    {
+     "id": "dedans",
+     "debut_s": 1.04,
+     "duree_s": 0.99,
+     "image": "Elle regarde dedans : personne"
+    },
+    {
+     "id": "tire",
+     "debut_s": 2.03,
+     "duree_s": 0.81,
+     "image": "Il la tire de plus belle"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°35",
+   "debut_s": 2.9,
+   "fin_s": 11.1,
+   "texte": "C'est la règle n°35, dans ma ville. Interdit de laisser un gant tout seul. Si tu en trouves un, tu le ramènes. Et c'est lui qui te guide.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "C'est la règle n°35, dans ma ville. Interdit de laisser un gant tout seul. Si tu en trouves un, tu le ramènes. Et c'est lui qui te guide.",
+     "debut_s": 2.9,
+     "fin_s": 10.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 2.84,
+     "duree_s": 2.59,
+     "image": "Règle n°35"
+    },
+    {
+     "id": "interdit",
+     "debut_s": 5.43,
+     "duree_s": 2.02,
+     "image": "Tout seul sur sa pointe"
+    },
+    {
+     "id": "guide",
+     "debut_s": 7.45,
+     "duree_s": 3.59,
+     "image": "C'est lui qui te guide"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le rouge",
+   "debut_s": 11.1,
+   "fin_s": 18.36,
+   "texte": "Celui-là, il était rouge. Tout petit. Accroché à la grille du parc. J'ai glissé un doigt dedans. Il a tiré.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Celui-là, il était rouge. Tout petit. Accroché à la grille du parc. J'ai glissé un doigt dedans. Il a tiré.",
+     "debut_s": 11.1,
+     "fin_s": 18.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "rouge",
+     "debut_s": 11.04,
+     "duree_s": 2.74,
+     "image": "Nez à nez"
+    },
+    {
+     "id": "grille",
+     "debut_s": 13.78,
+     "duree_s": 1.83,
+     "image": "Accroché à la grille du parc"
+    },
+    {
+     "id": "doigt",
+     "debut_s": 15.61,
+     "duree_s": 2.69,
+     "image": "Un doigt dedans, et il tire"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Toute la ville",
+   "debut_s": 18.36,
+   "fin_s": 24.77,
+   "texte": "D'habitude, ils vont pas loin. Une poche. Un porte-manteau. Lui, il a traversé toute la ville.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "D'habitude, ils vont pas loin. Une poche. Un porte-manteau. Lui, il a traversé toute la ville.",
+     "debut_s": 18.36,
+     "fin_s": 24.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "poche",
+     "debut_s": 18.3,
+     "duree_s": 2.74,
+     "image": "Une poche"
+    },
+    {
+     "id": "manteau",
+     "debut_s": 21.04,
+     "duree_s": 1.14,
+     "image": "Un porte-manteau"
+    },
+    {
+     "id": "ville",
+     "debut_s": 22.18,
+     "duree_s": 2.53,
+     "image": "Toute la ville"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Il cherchait",
+   "debut_s": 24.77,
+   "fin_s": 32.3,
+   "texte": "La vieille école. Le pont. La place de la foire. Il s'arrêtait. Il cherchait. Il repartait.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "La vieille école. Le pont. La place de la foire. Il s'arrêtait. Il cherchait. Il repartait.",
+     "debut_s": 24.77,
+     "fin_s": 31.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "ecole",
+     "debut_s": 24.71,
+     "duree_s": 1.37,
+     "image": "La vieille école"
+    },
+    {
+     "id": "pont",
+     "debut_s": 26.09,
+     "duree_s": 0.88,
+     "image": "Le pont"
+    },
+    {
+     "id": "foire0",
+     "debut_s": 26.96,
+     "duree_s": 3.77,
+     "image": "La place de la foire : il tremble"
+    },
+    {
+     "id": "repart",
+     "debut_s": 30.73,
+     "duree_s": 1.5,
+     "image": "Il repart plus vite"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Chez moi",
+   "debut_s": 32.3,
+   "fin_s": 37.29,
+   "texte": "Et il m'a ramenée… chez moi. Dans la cuisine. Devant mon papi.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Et il m'a ramenée… chez moi. Dans la cuisine. Devant mon papi.",
+     "debut_s": 32.3,
+     "fin_s": 37.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "portail",
+     "debut_s": 32.24,
+     "duree_s": 2.44,
+     "image": "Chez moi"
+    },
+    {
+     "id": "cuisine",
+     "debut_s": 34.68,
+     "duree_s": 2.55,
+     "image": "Devant papi"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Jamais la main",
+   "debut_s": 37.29,
+   "fin_s": 42.37,
+   "texte": "Mon papi, il donne jamais la main. À personne. Même pas pour traverser.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Mon papi, il donne jamais la main. À personne. Même pas pour traverser.",
+     "debut_s": 37.29,
+     "fin_s": 42.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "piscine",
+     "debut_s": 37.23,
+     "duree_s": 2.21,
+     "image": "À la piscine, un bâton"
+    },
+    {
+     "id": "photo",
+     "debut_s": 39.44,
+     "duree_s": 1.03,
+     "image": "Sur la photo, à personne"
+    },
+    {
+     "id": "pieton",
+     "debut_s": 40.47,
+     "duree_s": 1.85,
+     "image": "Même pas pour traverser"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Trop grande",
+   "debut_s": 42.37,
+   "fin_s": 48.36,
+   "texte": "Le gant est monté sur la table. Et il s'est glissé dans sa main. Bien trop grande.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Le gant est monté sur la table. Et il s'est glissé dans sa main. Bien trop grande.",
+     "debut_s": 42.37,
+     "fin_s": 47.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "table",
+     "debut_s": 42.31,
+     "duree_s": 2.06,
+     "image": "Il trotte sur la toile cirée"
+    },
+    {
+     "id": "glisse",
+     "debut_s": 44.37,
+     "duree_s": 1.9,
+     "image": "Dans sa main"
+    },
+    {
+     "id": "trop",
+     "debut_s": 46.28,
+     "duree_s": 3.28,
+     "image": "Bien trop grande"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Une seconde",
+   "debut_s": 48.36,
+   "fin_s": 54.03,
+   "texte": "J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde.",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde.",
+     "debut_s": 48.36,
+     "fin_s": 53.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "foire",
+     "debut_s": 49.55,
+     "duree_s": 3.09,
+     "image": "La foire se rallume autour de la table"
+    },
+    {
+     "id": "seconde",
+     "debut_s": 52.64,
+     "duree_s": 1.33,
+     "image": "Une seconde"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Trois heures",
+   "debut_s": 54.03,
+   "fin_s": 61.42,
+   "texte": "Et tu l'as retrouvé ? Trois heures après. Lui, il a oublié. Moi, non.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Et tu l'as retrouvé ?",
+     "debut_s": 54.03,
+     "fin_s": 55.57
+    },
+    {
+     "qui": "papi",
+     "texte": "Trois heures après. Lui, il a oublié.",
+     "debut_s": 55.82,
+     "fin_s": 59.19
+    },
+    {
+     "qui": "papi",
+     "texte": "Moi, non.",
+     "debut_s": 59.54,
+     "fin_s": 61.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "retrouve",
+     "debut_s": 53.97,
+     "duree_s": 1.79,
+     "image": "Et tu l'as retrouvé ?"
+    },
+    {
+     "id": "heures",
+     "debut_s": 55.76,
+     "duree_s": 3.71,
+     "image": "Derrière les gaufres, du sucre partout"
+    },
+    {
+     "id": "moinon",
+     "debut_s": 59.48,
+     "duree_s": 1.89,
+     "image": "Moi, non"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Personne",
+   "debut_s": 61.42,
+   "fin_s": 66.93,
+   "texte": "Alors, je tiens plus personne. Comme ça… je lâche personne.",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "Alors, je tiens plus personne. Comme ça… je lâche personne.",
+     "debut_s": 61.42,
+     "fin_s": 66.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "personne",
+     "debut_s": 61.36,
+     "duree_s": 2.36,
+     "image": "Ses deux mains à plat"
+    },
+    {
+     "id": "lache",
+     "debut_s": 63.72,
+     "duree_s": 3.14,
+     "image": "Je lâche personne"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La main",
+   "debut_s": 66.93,
+   "fin_s": 73.61,
+   "texte": "Un gant, ça cherche pas l'autre gant. Ça cherche la main. Alors, j'ai pris la sienne.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Un gant, ça cherche pas l'autre gant. Ça cherche la main.",
+     "debut_s": 66.93,
+     "fin_s": 70.37
+    },
+    {
+     "qui": "ines",
+     "texte": "Alors, j'ai pris la sienne.",
+     "debut_s": 70.89,
+     "fin_s": 72.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "autre",
+     "debut_s": 66.87,
+     "duree_s": 2.17,
+     "image": "Pas l'autre gant"
+    },
+    {
+     "id": "cherche",
+     "debut_s": 69.04,
+     "duree_s": 1.79,
+     "image": "Ça cherche la main"
+    },
+    {
+     "id": "lamain",
+     "debut_s": 70.83,
+     "duree_s": 2.72,
+     "image": "Elle a pris la sienne"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "On a traversé",
+   "debut_s": 73.61,
+   "fin_s": 79.42,
+   "texte": "Ce soir-là, on a traversé la rue. Tous les deux. Et derrière nous, toute la ville.",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Ce soir-là, on a traversé la rue. Tous les deux. Et derrière nous, toute la ville.",
+     "debut_s": 73.61,
+     "fin_s": 78.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "soir",
+     "debut_s": 73.55,
+     "duree_s": 3.16,
+     "image": "On a traversé la rue"
+    },
+    {
+     "id": "chaine",
+     "debut_s": 76.71,
+     "duree_s": 2.65,
+     "image": "Toute la ville"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Et toi",
+   "debut_s": 79.42,
+   "fin_s": 86.63,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°36. Et toi, c'est quelle main que tu lâcheras jamais ?",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°36. Et toi, c'est quelle main que tu lâcheras jamais ?",
+     "debut_s": 79.42,
+     "fin_s": 86.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 79.36,
+     "duree_s": 1.98,
+     "image": "La moufle fait signe"
+    },
+    {
+     "id": "demain",
+     "debut_s": 81.34,
+     "duree_s": 2.44,
+     "image": "Règle n°36"
+    },
+    {
+     "id": "question",
+     "debut_s": 83.78,
+     "duree_s": 3.85,
+     "image": "Quelle main tu lâcheras jamais ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quelle main que tu lâcheras jamais ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°36."
+}

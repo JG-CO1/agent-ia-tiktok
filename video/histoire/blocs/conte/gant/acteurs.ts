@@ -184,7 +184,7 @@ function scene(d: Donnees, T: number): ActeurM[] {
     // ---------------- la cuisine
     case "table": { const u1 = k01(T, e.monte, e.arrive); return [papiAssis(d, T, F(T < t(d, 7, 4) ? "normal" : "grand", "haut", "ferme", [-0.5 + 0.2 * u1, -0.5]), { lun: true, tete: [mel(-0.5, -0.36, u1), 0.24, 0] }), inesTable(d, T, F("grand", "haut", "doux", [mel(0.6, 0.2, u1), -0.4]), { ou: 2, tete: [mel(0.6, 0.12, u1), 0.24, 0], torse: 0.08, ...MAINS2 })]; }
     case "glisse": { const kd = k01(T, c - 0.25, c + 0.42), en = k01(T, e.coiffe - 0.25, e.coiffe + 0.1), ens = k01(T, e.essaie - 0.3, e.essaie), w = [0.1, 0.1, 0.1, 0.1].map((x, i) => (i > 1 ? x * (1 - ens) : x + 0.12 * en * (0.5 + 0.5 * Math.sin(T * 7 + i)))); return [papiAssis(d, T, F("grand", "haut", "ferme", [-0.4, -0.6]), { lun: true, droite: "paume", kd, flot: -0.02, fl: w, tete: [-0.36, 0.34, 0], torse: 0.05 }), inesTable(d, T, F("grand", "haut", en > 0.5 ? "sourire" : "pince", [0.2, -0.5]), { ou: 2, tete: [0.16, 0.3, 0.05 * Math.sin(T * 3)], torse: 0.12, ...MAINS2 })]; }
-    case "trop": { const kl = borne((T - (e.lunettes - 0.15)) / 1.25), ap = kl > 0.4; return [papiAssis(d, T, F(ap ? "bas" : "normal", ap ? "triste" : "inquiet", parle(d, T, "papi") ? "doux" : "ferme", [-0.3, -0.5], ["rides"]), { lun: true, gauche: "lunettes", kg: kl, droite: "paume", flot: -0.02, fl: ENFILE, tete: [mel(-0.3, -0.1, k01(T, e.lunettes, e.lunettes + 0.6)), mel(0.32, 0.12, k01(T, t(d, 8, 0) - 0.3, t(d, 8, 0) + 0.2)), 0] })]; }
+    case "trop": return papiTrop(d, T);
     case "foire": case "seconde": return foire(d, T);
     case "retrouve": return [papiAssis(d, T, F("bas", "triste", "doux", [-0.2, -0.4], ["rides"]), { droite: "paume", flot: -0.02, fl: ENFILE, tete: [mel(0.08, -0.45, k01(T, e.q("retrouve", 0.5), e.q("retrouve", 0.75))), 0.2, 0] }), inesTable(d, T, F("grand", "inquiet", "doux", [0.4, 0.2]), { ou: 2, tete: [mel(0.35, 0.62, k01(T, e.c("retrouve"), t(d, 9, 3))), -0.12, 0.05], torse: 0.1, ...MAINS2 })];
     case "heures": case "moinon": return derriere(d, T);
@@ -209,8 +209,11 @@ const PORTX = (tug: number): number => 1.4 + 0.1 * tug;
 // ------------------------------------------------------------------ La foire d'autrefois
 /** Où sont les mains des deux garçons au milieu de la foire (pour le gant qui reste dans l'air). */
 export const M_FOIRE: V3 = [0.2, 1.0, 3.32];
+/** Papi et le gant trop petit : la même pose du mot « trop » jusqu'à ce que la cuisine soit éteinte (sinon lunettes et gant sautent au changement de plan). */
+function papiTrop(d: Donnees, T: number): ActeurM[] { const e = E(d), kl = borne((T - (e.lunettes - 0.15)) / 1.25), ap = kl > 0.4; return [papiAssis(d, T, F(ap ? "bas" : "normal", ap ? "triste" : "inquiet", parle(d, T, "papi") ? "doux" : "ferme", [-0.3, -0.5], ["rides"]), { lun: true, gauche: "lunettes", kg: kl, droite: "paume", flot: -0.02, fl: ENFILE, tete: [mel(-0.3, -0.1, k01(T, e.lunettes, e.lunettes + 0.6)), mel(0.32, 0.12, k01(T, t(d, 8, 0) - 0.3, t(d, 8, 0) + 0.2)), 0] })]; }
 function foire(d: Donnees, T: number): ActeurM[] {
-  const e = E(d), vieux = papiAssis(d, T, F(T < e.fige ? "grand" : "bas", "triste", "doux", [-0.2, -0.3], ["rides"]), { droite: "paume", fl: 0.12, tete: [-0.12, 0.16, 0] }); if (T < e.bascule) return [vieux];
+  if (T < E(d).bascule) return papiTrop(d, T);
+  const e = E(d), vieux = papiAssis(d, T, F(T < e.fige ? "grand" : "bas", "triste", "doux", [-0.2, -0.3], ["rides"]), { droite: "paume", fl: 0.12, tete: [-0.12, 0.16, 0] });
   const Q = tempsFoire(d, T), s = -0.95 * (1 - k01(Q, e.bascule - 0.45, e.pousse - 0.3)), ec = k01(Q, e.pousse, e.fige + 0.5), saute = choc(Q, e.pousse, 1.4, 0.5), gp: V3 = [GR[0] - 0.26 * ec, 0, GR[2] + s], pp: V3 = [PF[0] + 0.72 * ec, 0, PF[2] - 0.05 * ec + s], marcheQ = (s < -0.02 ? 1 : 0) * Math.sin(Q * 13);
   const lache = Q > e.lache, m: V3 = [mel((gp[0] + pp[0]) / 2 + 0.05, 0.14, 0), 0.98, GR[2] + 0.26 + s], ry = mel(0.0, 0.05, k01(Q, e.pousse - 0.3, e.pousse)), rg = mel(ry, 0.55, ec), rp = mel(ry, -0.5, ec), kl = k01(Q, e.lache - 0.02, e.lache + 0.22);
   const jam = (p: V3, r: number, x: number): Pose => ({ ...debout(Q, x), jg: [-0.45 * marcheQ, 0, 0.35 * Math.max(0, marcheQ)], jd: [0.45 * marcheQ, 0, 0.35 * Math.max(0, -marcheQ)], pg: 0, pd: 0, y: -0.03 * Math.abs(marcheQ) });

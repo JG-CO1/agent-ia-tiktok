@@ -1,0 +1,259 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "gant",
+  "episode": "regle-gant",
+  "id": "regle-gant",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE LAISSER UN GANT TOUT SEUL… RÈGLE N°35",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de laisser un gant tout seul… Règle n°35",
+    "bio": [
+      "Un gant vide m'a pris la main et m'a traînée dans toute la ville.",
+      "Il s'est arrêté chez moi. Devant mon papi, qui donne jamais la main."
+    ],
+    "question": "Et toi, c'est quelle main que tu lâcheras jamais ?",
+    "rappel": "Règle n°36 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle35",
+      "#InThisTown",
+      "#Papi",
+      "#Famille",
+      "#Hiver"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Un gant vide vient de me prendre la main.",
+      "gardee": true
+    },
+    {
+      "texte": "Ce gant n'a personne dedans. Et il me tire."
+    },
+    {
+      "texte": "Dans ma ville, les gants perdus rentrent à pied."
+    },
+    {
+      "texte": "Il est tout petit. Sa main, elle, a soixante-dix ans."
+    },
+    {
+      "texte": "Un gant m'a ramenée chez moi. C'était pas pour moi."
+    }
+  ],
+  "twist": "Inès (11 ans, narratrice) : dans sa ville, il est interdit de laisser un gant tout seul. Si on en trouve un, on le ramène, et c'est lui qui guide. Celui-là est rouge, tout petit, accroché à la grille du parc : elle glisse un doigt dedans, il tire. Il traverse toute la ville : la vieille école, le pont, la place de la foire ; il s'arrête, il cherche, il repart. Et il la ramène chez elle, dans la cuisine, devant son papi. Papi ne donne jamais la main, à personne, même pas pour traverser. Le gant monte sur la table et se glisse dans sa main, bien trop grande. « J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde. » On l'a retrouvé trois heures après, il a oublié ; lui, non. « Alors je tiens plus personne. Comme ça, je lâche personne. » Un gant, ça cherche pas l'autre gant : ça cherche la main. Inès prend la sienne. Ce soir-là, toute la ville traverse main dans la main. Personne n'est mort : le petit frère va très bien, il téléphone tous les dimanches.",
+  "cloture": "Et toi, c'est quelle main que tu lâcheras jamais ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "gant",
+    "main",
+    "rouge",
+    "Papi",
+    "frère",
+    "foire",
+    "ville"
+  ],
+  "mots_rouges": [
+    "vide",
+    "Interdit",
+    "seul",
+    "jamais",
+    "lâché"
+  ],
+  "voix_persos": {
+    "ines": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.56
+    },
+    "papi": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°35": "numéro-trente-cinq",
+    "n°36": "numéro-trente-six"
+  },
+  "scenes": [
+    {
+      "titre": "Un gant vide",
+      "texte": "Un gant vide vient de me prendre la main.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Un gant vide vient de me prendre la main.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°35",
+      "texte": "C'est la règle n°35, dans ma ville. Interdit de laisser un gant tout seul. Si tu en trouves un, tu le ramènes. Et c'est lui qui te guide.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "C'est la règle n°35, dans ma ville. Interdit de laisser un gant tout seul. Si tu en trouves un, tu le ramènes. Et c'est lui qui te guide.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le rouge",
+      "texte": "Celui-là, il était rouge. Tout petit. Accroché à la grille du parc. J'ai glissé un doigt dedans. Il a tiré.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Celui-là, il était rouge. Tout petit. Accroché à la grille du parc. J'ai glissé un doigt dedans. Il a tiré.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "D'habitude, ils vont pas loin. Une poche. Un porte-manteau. Lui, il a traversé toute la ville.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "D'habitude, ils vont pas loin. Une poche. Un porte-manteau. Lui, il a traversé toute la ville.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il cherchait",
+      "texte": "La vieille école. Le pont. La place de la foire. Il s'arrêtait. Il cherchait. Il repartait.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "La vieille école. Le pont. La place de la foire. Il s'arrêtait. Il cherchait. Il repartait.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Chez moi",
+      "texte": "Et il m'a ramenée… chez moi. Dans la cuisine. Devant mon papi.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Et il m'a ramenée… chez moi. Dans la cuisine. Devant mon papi.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Jamais la main",
+      "texte": "Mon papi, il donne jamais la main. À personne. Même pas pour traverser.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Mon papi, il donne jamais la main. À personne. Même pas pour traverser.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Trop grande",
+      "texte": "Le gant est monté sur la table. Et il s'est glissé dans sa main. Bien trop grande.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Le gant est monté sur la table. Et il s'est glissé dans sa main. Bien trop grande.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Une seconde",
+      "texte": "J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde.",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "J'avais sept ans. À la foire, j'ai lâché la main de mon petit frère. Une seconde.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Trois heures",
+      "texte": "Et tu l'as retrouvé ? Trois heures après. Lui, il a oublié. Moi, non.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Et tu l'as retrouvé ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "papi",
+          "texte": "Trois heures après. Lui, il a oublié.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "papi",
+          "texte": "Moi, non.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Personne",
+      "texte": "Alors, je tiens plus personne. Comme ça… je lâche personne.",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "Alors, je tiens plus personne. Comme ça… je lâche personne.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La main",
+      "texte": "Un gant, ça cherche pas l'autre gant. Ça cherche la main. Alors, j'ai pris la sienne.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Un gant, ça cherche pas l'autre gant. Ça cherche la main.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "ines",
+          "texte": "Alors, j'ai pris la sienne.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "On a traversé",
+      "texte": "Ce soir-là, on a traversé la rue. Tous les deux. Et derrière nous, toute la ville.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Ce soir-là, on a traversé la rue. Tous les deux. Et derrière nous, toute la ville.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°36. Et toi, c'est quelle main que tu lâcheras jamais ?",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°36. Et toi, c'est quelle main que tu lâcheras jamais ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

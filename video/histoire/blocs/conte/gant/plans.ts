@@ -48,7 +48,7 @@ export const PLANS_GANT: PlanGen[] = [
   P("glisse", "Dans sa main", 7, 7, (c) => { const k = lisse(c.p); return v([mel(-1.3, -0.8, k), mel(3.1, 3.0, k), mel(6.6, 6.0, k)], [-0.14, 1.5, -0.6], 46, 0.5, 0.5, { ...CUIS, flou: 0.22 }); }),
   P("trop", "Bien trop grande", 7, 14, (c) => { const k = lisse(c.p); return v([mel(1.3, 0.8, k), mel(2.1, 2.15, k), mel(5.8, 5.2, k)], [0.42, 1.62, -0.7], 46, 0.5, 0.52, CUIS); }),
   // ------ L'EFFET
-  P("foire", "La foire se rallume autour de la table", 8, 3, (c) => { const e = E(N(c)); if (c.T < e.bascule) return v([0.72, 2.15, 5.3], [0.4, 1.62, -0.7], 46, 0.5, 0.52, CUIS); const k = k01(c.T, e.bascule, e.pousse + 0.3); return v([mel(0.6, 0.12, k), mel(1.45, 1.6, k), mel(8.2, 11.2, k)], [mel(0.22, 0.16, k), mel(2.0, 2.3, k), 0.6], 46, 0.5, mel(0.46, 0.485, k), { ...FOIRE, flou: 0.12, focus: mel(6.4, 8.2, k) }); }),
+  P("foire", "La foire se rallume autour de la table", 8, 3, (c) => { const e = E(N(c)); if (c.T < e.bascule) return v([0.8, 2.15, 5.2], [0.42, 1.62, -0.7], 46, 0.5, 0.52, CUIS); /* même cadre que la fin de « trop » : pas de saut */ const k = k01(c.T, e.bascule, e.pousse + 0.3); return v([mel(0.6, 0.12, k), mel(1.45, 1.6, k), mel(8.2, 11.2, k)], [mel(0.22, 0.16, k), mel(2.0, 2.3, k), 0.6], 46, 0.5, mel(0.46, 0.485, k), { ...FOIRE, flou: 0.12, focus: mel(6.4, 8.2, k) }); }),
   P("seconde", "Une seconde", 8, 14, (c) => { const k = lisse(c.p); return v([mel(0.55, 0.3, k), mel(0.52, 0.46, k), mel(11.0, 10.4, k)], [0.1, 1.42, 3.1], 45, 0.5, 0.6, { ...FOIRE, flou: 0.3, sat: 1.12, vig: 0.24 }); }),
   // ------ trois heures
   P("retrouve", "Et tu l'as retrouvé ?", 9, 0, (c) => { const k = lisse(c.p); return v([mel(2.0, 1.6, k), 2.3, mel(6.8, 6.5, k)], [-0.06, 1.6, -0.7], 46, 0.5, 0.51, CUIS); }),
