@@ -1,0 +1,250 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "arcade",
+  "episode": "arcade-souvenir",
+  "id": "arcade-souvenir",
+  "titre": "DANS CETTE SALLE D'ARCADE, UNE PARTIE COÛTE UN SOUVENIR… J'AI PAYÉ AVEC LE MAUVAIS 🕹️",
+  "publication": {
+    "titre": "Dans cette salle d'arcade, une partie coûte un SOUVENIR… j'ai payé avec le mauvais 🕹️",
+    "bio": [
+      "J'ai payé une partie avec un souvenir. Lequel ? Je ne sais plus.",
+      "Un garçon a crié mon prénom. Je lui ai demandé qui il était."
+    ],
+    "question": "Et toi, quel souvenir tu ne donnerais jamais ?",
+    "rappel": "Règle n°38 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#MeilleurAmi",
+      "#Souvenirs",
+      "#Amitie",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai payé avec un souvenir. Lequel ? Je sais plus.",
+      "gardee": true
+    },
+    {
+      "texte": "Un garçon a crié mon nom. C'est qui, lui ?"
+    },
+    {
+      "texte": "Cette machine a mangé mon meilleur ami."
+    },
+    {
+      "texte": "J'ai battu le record. J'ai perdu quelqu'un."
+    },
+    {
+      "texte": "En bas de chez moi, une partie coûte un souvenir."
+    }
+  ],
+  "twist": "Côme (12 ans, narrateur) joue dans une salle d'arcade où une partie coûte un souvenir : on pose la main sur la vitre, la machine avale. Au début, des petits : un mardi, un contrôle de maths, le goût des brocolis. Il joue bien, il approche du record. L'écran demande « UN PLUS GROS ? » ; il appuie sur OUI. Record battu, lumières partout. À côté de lui, un garçon crie son nom. « On se connaît ? » Le garçon, Naël, regarde l'écran : dessus, deux petits dans une cabane. Il a compris avant lui. « C'est pas grave. Bouge pas. » Il s'assoit, pose sa main, joue très mal pendant une heure. Et tout revient à Côme : la cabane, les genoux écorchés, six ans, tous les jours, eux deux. « Naël ! » Naël se retourne, sourit poliment : « On se connaît ? » Pour lui rendre ses souvenirs, il a payé avec les siens. Alors Côme tend la main : « Salut. Moi, c'est Côme. T'aimes les cabanes ? » Aucune mise d'argent, aucun jeu existant ; oublier n'est jamais une maladie ici.",
+  "cloture": "Et toi, quel souvenir tu donnerais jamais ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "souvenir",
+    "record",
+    "Naël",
+    "cabane",
+    "Salut",
+    "revenu",
+    "siens"
+  ],
+  "mots_rouges": [
+    "avale",
+    "perdu",
+    "connaît",
+    "payé",
+    "plus",
+    "gros"
+  ],
+  "voix_persos": {
+    "come": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "nael": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.02,
+      "stabilite": 0.38,
+      "style": 0.58
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Lequel ?",
+      "texte": "J'ai payé avec un souvenir. Lequel ? Je sais plus.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "J'ai payé avec un souvenir. Lequel ? Je sais plus.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "La salle",
+      "texte": "En bas de chez moi, y'a une salle d'arcade. Elle prend pas les pièces. Tu poses ta main, et elle avale un souvenir.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "En bas de chez moi, y'a une salle d'arcade. Elle prend pas les pièces. Tu poses ta main, et elle avale un souvenir.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Des petits",
+      "texte": "Au début, j'en donnais des petits. Un mardi. Un contrôle de maths. Le goût des brocolis. Bon débarras.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Au début, j'en donnais des petits. Un mardi. Un contrôle de maths. Le goût des brocolis. Bon débarras.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le record",
+      "texte": "Et je jouais bien. J'étais tout près du record. Alors l'écran a demandé : un plus gros ?",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Et je jouais bien. J'étais tout près du record. Alors l'écran a demandé : un plus gros ?",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Oui",
+      "texte": "J'ai appuyé sur oui.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "J'ai appuyé sur oui.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Battu",
+      "texte": "Record battu ! Des lumières partout ! Et à côté de moi, un garçon a crié mon nom. On se connaît ?",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Record battu ! Des lumières partout ! Et à côté de moi, un garçon a crié mon nom.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "come",
+          "texte": "On se connaît ?",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La cabane",
+      "texte": "Il a pas ri. Il a regardé l'écran. Dessus, y'avait deux petits, dans une cabane. Il a compris avant moi.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Il a pas ri. Il a regardé l'écran. Dessus, y'avait deux petits, dans une cabane. Il a compris avant moi.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Bouge pas",
+      "texte": "C'est pas grave. Bouge pas. Il s'est assis. Il a posé sa main. Il a joué une heure. Il était nul.",
+      "repliques": [
+        {
+          "qui": "nael",
+          "texte": "C'est pas grave. Bouge pas.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "come",
+          "texte": "Il s'est assis. Il a posé sa main. Il a joué une heure. Il était nul.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tout revient",
+      "texte": "Et d'un coup, tout est revenu. La cabane. Les genoux écorchés. Six ans, tous les jours, lui et moi. Naël !",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Et d'un coup, tout est revenu. La cabane. Les genoux écorchés. Six ans, tous les jours, lui et moi.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "come",
+          "texte": "Naël !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Poliment",
+      "texte": "Il s'est retourné. Il a souri. Poliment. On se connaît ?",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Il s'est retourné. Il a souri. Poliment.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "nael",
+          "texte": "On se connaît ?",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Les siens",
+      "texte": "Pour me rendre mes souvenirs, il avait payé avec les siens.",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Pour me rendre mes souvenirs, il avait payé avec les siens.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Salut",
+      "texte": "Alors j'ai tendu la main. Salut. Moi, c'est Côme. T'aimes les cabanes ?",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Alors j'ai tendu la main. Salut. Moi, c'est Côme. T'aimes les cabanes ?",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, quel souvenir tu donnerais jamais ?",
+      "repliques": [
+        {
+          "qui": "come",
+          "texte": "Et toi, quel souvenir tu donnerais jamais ?",
+          "pause_avant": 1.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+ "titre": "Dans cette salle d'arcade, une partie coûte un SOUVENIR… j'ai payé avec le mauvais 🕹️",
+ "duree_s": 75.88,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 190,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Lequel ?",
+   "debut_s": 0,
+   "fin_s": 3.97,
+   "texte": "J'ai payé avec un souvenir. Lequel ? Je sais plus.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "J'ai payé avec un souvenir. Lequel ? Je sais plus.",
+     "debut_s": 0.11,
+     "fin_s": 3.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "gomme",
+     "debut_s": 0,
+     "duree_s": 0.89,
+     "image": "un bout d'anniversaire s'étire entre sa main et la borne comme un chewing-gum, claque, disparaît"
+    },
+    {
+     "id": "mache",
+     "debut_s": 0.89,
+     "duree_s": 0.99,
+     "image": "la borne mâche ; ses lampes montent et descendent"
+    },
+    {
+     "id": "cherche",
+     "debut_s": 1.88,
+     "duree_s": 2.03,
+     "image": "il se gratte la tête : quel souvenir ? il ne trouve pas"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La salle",
+   "debut_s": 3.97,
+   "fin_s": 10.46,
+   "texte": "En bas de chez moi, y'a une salle d'arcade. Elle prend pas les pièces. Tu poses ta main, et elle avale un souvenir.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "En bas de chez moi, y'a une salle d'arcade. Elle prend pas les pièces. Tu poses ta main, et elle avale un souvenir.",
+     "debut_s": 3.97,
+     "fin_s": 10.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "escalier",
+     "debut_s": 3.91,
+     "duree_s": 2.32,
+     "image": "l'escalier qui descend, l'enseigne ; du jour en haut, des néons en bas"
+    },
+    {
+     "id": "non",
+     "debut_s": 6.23,
+     "duree_s": 1.41,
+     "image": "elle ne veut pas de pièces : la borne fait non, puis lui montre la vitre"
+    },
+    {
+     "id": "trois",
+     "debut_s": 7.64,
+     "duree_s": 2.76,
+     "image": "trois mains sur trois vitres, trois petites lumières qui partent"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Des petits",
+   "debut_s": 10.46,
+   "fin_s": 17.75,
+   "texte": "Au début, j'en donnais des petits. Un mardi. Un contrôle de maths. Le goût des brocolis. Bon débarras.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Au début, j'en donnais des petits. Un mardi. Un contrôle de maths. Le goût des brocolis. Bon débarras.",
+     "debut_s": 10.46,
+     "fin_s": 17.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "petits",
+     "debut_s": 10.4,
+     "duree_s": 2.21,
+     "image": "au début : une petite boule pâle quitte sa main"
+    },
+    {
+     "id": "mardi",
+     "debut_s": 12.61,
+     "duree_s": 0.91,
+     "image": "un mardi : un parapluie, un arrêt de bus"
+    },
+    {
+     "id": "maths",
+     "debut_s": 13.52,
+     "duree_s": 1.3,
+     "image": "un contrôle de maths : quatre sur vingt"
+    },
+    {
+     "id": "brocoli",
+     "debut_s": 14.82,
+     "duree_s": 1.52,
+     "image": "le goût des brocolis"
+    },
+    {
+     "id": "debarras",
+     "debut_s": 16.34,
+     "duree_s": 1.34,
+     "image": "bon débarras : il lui dit au revoir, elle rote un peu de lumière"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le record",
+   "debut_s": 17.75,
+   "fin_s": 23.38,
+   "texte": "Et je jouais bien. J'étais tout près du record. Alors l'écran a demandé : un plus gros ?",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Et je jouais bien. J'étais tout près du record. Alors l'écran a demandé : un plus gros ?",
+     "debut_s": 17.75,
+     "fin_s": 22.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "joue",
+     "debut_s": 17.69,
+     "duree_s": 1.22,
+     "image": "le record est là, tout près ; à la borne d'à côté, un garçon joue"
+    },
+    {
+     "id": "score",
+     "debut_s": 18.91,
+     "duree_s": 1.6,
+     "image": "le score grimpe, plus que quelques points"
+    },
+    {
+     "id": "demande",
+     "debut_s": 20.51,
+     "duree_s": 2.82,
+     "image": "tout s'arrête ; elle se penche : « UN PLUS GROS ? »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Oui",
+   "debut_s": 23.38,
+   "fin_s": 25.29,
+   "texte": "J'ai appuyé sur oui.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "J'ai appuyé sur oui.",
+     "debut_s": 23.38,
+     "fin_s": 25.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "doigt",
+     "debut_s": 23.32,
+     "duree_s": 0.76,
+     "image": "le doigt hésite entre NON et OUI, et appuie"
+    },
+    {
+     "id": "oui",
+     "debut_s": 24.09,
+     "duree_s": 1.14,
+     "image": "une boule dorée, énorme, éclaire tout le plafond ; il ne la regarde pas, il regarde le score"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Battu",
+   "debut_s": 25.29,
+   "fin_s": 33.06,
+   "texte": "Record battu ! Des lumières partout ! Et à côté de moi, un garçon a crié mon nom. On se connaît ?",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Record battu ! Des lumières partout ! Et à côté de moi, un garçon a crié mon nom.",
+     "debut_s": 25.29,
+     "fin_s": 31.02
+    },
+    {
+     "qui": "come",
+     "texte": "On se connaît ?",
+     "debut_s": 31.37,
+     "fin_s": 32.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "battu",
+     "debut_s": 25.23,
+     "duree_s": 1.47,
+     "image": "record battu : il saute"
+    },
+    {
+     "id": "lumieres",
+     "debut_s": 26.7,
+     "duree_s": 1.47,
+     "image": "des lumières partout, des confettis"
+    },
+    {
+     "id": "crie",
+     "debut_s": 28.17,
+     "duree_s": 3.13,
+     "image": "le garçon d'à côté accourt, lui prend l'épaule, crie son nom"
+    },
+    {
+     "id": "inconnu",
+     "debut_s": 31.31,
+     "duree_s": 1.7,
+     "image": "tout le son tombe : « On se connaît ? »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La cabane",
+   "debut_s": 33.06,
+   "fin_s": 40.58,
+   "texte": "Il a pas ri. Il a regardé l'écran. Dessus, y'avait deux petits, dans une cabane. Il a compris avant moi.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Il a pas ri. Il a regardé l'écran. Dessus, y'avait deux petits, dans une cabane. Il a compris avant moi.",
+     "debut_s": 33.06,
+     "fin_s": 40.24
+    }
+   ],
+   "plans": [
+    {
+     "id": "pasri",
+     "debut_s": 33,
+     "duree_s": 1.37,
+     "image": "le visage du garçon : le sourire tombe"
+    },
+    {
+     "id": "regarde",
+     "debut_s": 34.37,
+     "duree_s": 1.14,
+     "image": "il regarde l'écran : deux petits, un seau sur la tête, une cabane"
+    },
+    {
+     "id": "pixels",
+     "debut_s": 35.51,
+     "duree_s": 3.05,
+     "image": "pixel après pixel, la cabane file dans la fente"
+    },
+    {
+     "id": "compris",
+     "debut_s": 38.56,
+     "duree_s": 1.96,
+     "image": "il regarde Côme : il a compris avant lui"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Bouge pas",
+   "debut_s": 40.58,
+   "fin_s": 48.2,
+   "texte": "C'est pas grave. Bouge pas. Il s'est assis. Il a posé sa main. Il a joué une heure. Il était nul.",
+   "repliques": [
+    {
+     "qui": "nael",
+     "texte": "C'est pas grave. Bouge pas.",
+     "debut_s": 40.58,
+     "fin_s": 42.35
+    },
+    {
+     "qui": "come",
+     "texte": "Il s'est assis. Il a posé sa main. Il a joué une heure. Il était nul.",
+     "debut_s": 42.58,
+     "fin_s": 47.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "bouge",
+     "debut_s": 40.52,
+     "duree_s": 2,
+     "image": "« C'est pas grave. Bouge pas. »"
+    },
+    {
+     "id": "assis",
+     "debut_s": 42.52,
+     "duree_s": 2.51,
+     "image": "il s'assoit devant la borne, remonte sa manche, pose la main"
+    },
+    {
+     "id": "h1",
+     "debut_s": 45.04,
+     "duree_s": 1.41,
+     "image": "une heure, image 1 : une boule dorée de plus, un sourire de moins"
+    },
+    {
+     "id": "h3",
+     "debut_s": 46.45,
+     "duree_s": 1.7,
+     "image": "une heure, image 3 : une boule dorée de plus, un sourire de moins"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Tout revient",
+   "debut_s": 48.2,
+   "fin_s": 57.1,
+   "texte": "Et d'un coup, tout est revenu. La cabane. Les genoux écorchés. Six ans, tous les jours, lui et moi. Naël !",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Et d'un coup, tout est revenu. La cabane. Les genoux écorchés. Six ans, tous les jours, lui et moi.",
+     "debut_s": 48.2,
+     "fin_s": 55.46
+    },
+    {
+     "qui": "come",
+     "texte": "Naël !",
+     "debut_s": 55.52,
+     "fin_s": 56.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "tousse",
+     "debut_s": 48.14,
+     "duree_s": 0.99,
+     "image": "la borne cale, tousse…"
+    },
+    {
+     "id": "effet",
+     "debut_s": 49.13,
+     "duree_s": 3.7,
+     "image": "…et rend tout : des centaines de lucioles dorées tournent autour de lui, le plafond les double"
+    },
+    {
+     "id": "poitrine",
+     "debut_s": 52.83,
+     "duree_s": 2.63,
+     "image": "elles entrent dans sa poitrine, une par une"
+    },
+    {
+     "id": "nael",
+     "debut_s": 55.46,
+     "duree_s": 1.58,
+     "image": "« Naël ! »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Poliment",
+   "debut_s": 57.1,
+   "fin_s": 62.62,
+   "texte": "Il s'est retourné. Il a souri. Poliment. On se connaît ?",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Il s'est retourné. Il a souri. Poliment.",
+     "debut_s": 57.1,
+     "fin_s": 60.39
+    },
+    {
+     "qui": "nael",
+     "texte": "On se connaît ?",
+     "debut_s": 60.83,
+     "fin_s": 61.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "retourne",
+     "debut_s": 57.04,
+     "duree_s": 3.73,
+     "image": "il se retourne, il sourit : un gentil sourire d'inconnu ; derrière lui, l'écran s'éteint"
+    },
+    {
+     "id": "connait",
+     "debut_s": 60.77,
+     "duree_s": 1.79,
+     "image": "« On se connaît ? »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Les siens",
+   "debut_s": 62.62,
+   "fin_s": 66.77,
+   "texte": "Pour me rendre mes souvenirs, il avait payé avec les siens.",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Pour me rendre mes souvenirs, il avait payé avec les siens.",
+     "debut_s": 62.62,
+     "fin_s": 66.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "paye",
+     "debut_s": 62.56,
+     "duree_s": 1.68,
+     "image": "on revoit sa main sur la vitre"
+    },
+    {
+     "id": "sien",
+     "debut_s": 64.24,
+     "duree_s": 1.1,
+     "image": "Côme regarde le pansement de l'autre…"
+    },
+    {
+     "id": "pansements",
+     "debut_s": 65.34,
+     "duree_s": 1.37,
+     "image": "…puis le sien : le même"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Salut",
+   "debut_s": 66.77,
+   "fin_s": 71.84,
+   "texte": "Alors j'ai tendu la main. Salut. Moi, c'est Côme. T'aimes les cabanes ?",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Alors j'ai tendu la main. Salut. Moi, c'est Côme. T'aimes les cabanes ?",
+     "debut_s": 66.77,
+     "fin_s": 71.21
+    }
+   ],
+   "plans": [
+    {
+     "id": "tend",
+     "debut_s": 66.71,
+     "duree_s": 3.28,
+     "image": "il s'essuie les yeux, il tend la main"
+    },
+    {
+     "id": "cabanes",
+     "debut_s": 69.99,
+     "duree_s": 1.79,
+     "image": "« T'aimes les cabanes ? » Sous la borne, une dernière petite boule s'allume"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 71.84,
+   "fin_s": 74.86,
+   "texte": "Et toi, quel souvenir tu donnerais jamais ?",
+   "repliques": [
+    {
+     "qui": "come",
+     "texte": "Et toi, quel souvenir tu donnerais jamais ?",
+     "debut_s": 71.84,
+     "fin_s": 74.6
+    }
+   ],
+   "plans": [
+    {
+     "id": "jardin",
+     "debut_s": 71.78,
+     "duree_s": 4.07,
+     "image": "le jardin, soleil bas : eux deux, un seau sur la tête, une planche de travers"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, quel souvenir tu donnerais jamais ?"
+}

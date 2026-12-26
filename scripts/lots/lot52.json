@@ -103,5 +103,16 @@
     "pourquoi": "un pouce qui rend son badge, c'est drôle avant même la première phrase, et on veut savoir comment elle va tenir son téléphone."
    }
   }
+ },
+ "remarques": {
+  "arcade-souvenir": {
+   "corrections": [],
+   "limites": [
+    "À 45,0 s, l'image saute d'un coup de « il a posé sa main » à « PERDU » dans le même cadre : c'est une ellipse voulue (l'horloge tourne pendant l'heure où il perd exprès).",
+    "À 23,3 s et à 33,0 s, un personnage est coupé sur le bord droit pendant moins d'une seconde.",
+    "Le plafond de la salle est un miroir : l'enseigne du mur s'y reflète, donc à l'envers. C'est voulu ; l'entrée et le mur du fond la montrent à l'endroit.",
+    "La musique est coupée avant les moments forts et avant la dernière réplique ; sous la voix, elle est 10,4 dB plus bas."
+   ]
+  }
  }
 }
