@@ -1,0 +1,453 @@
+{
+ "titre": "Dans ma ville, il est interdit de marcher dans les pas d'un autre… Règle n°37",
+ "duree_s": 78.48,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 207,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La mer refuse",
+   "debut_s": 0,
+   "fin_s": 3.36,
+   "texte": "La mer refuse d'effacer les pas de mon frère.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "La mer refuse d'effacer les pas de mon frère.",
+     "debut_s": 0.11,
+     "fin_s": 3.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "vague",
+     "debut_s": 0,
+     "duree_s": 1.31,
+     "image": "au ras du sable : la vague fonce sur nous et se fend autour d'une empreinte géante, puis d'une autre"
+    },
+    {
+     "id": "pieds",
+     "debut_s": 1.31,
+     "duree_s": 0.88,
+     "image": "deux pieds nus d'enfant s'arrêtent pile devant la première trace"
+    },
+    {
+     "id": "haut",
+     "debut_s": 2.18,
+     "duree_s": 1.11,
+     "image": "de haut : le chemin de pas coupe la mer en deux, elle est toute petite devant"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°37",
+   "debut_s": 3.36,
+   "fin_s": 11.91,
+   "texte": "C'est la règle n°37, dans ma ville. Interdit de marcher dans les pas d'un autre. Si tu poses ton pied dedans, tu sens tout ce qu'il a senti.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "C'est la règle n°37, dans ma ville. Interdit de marcher dans les pas d'un autre. Si tu poses ton pied dedans, tu sens tout ce qu'il a senti.",
+     "debut_s": 3.36,
+     "fin_s": 11.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 3.3,
+     "duree_s": 2.67,
+     "image": "le panneau de la règle n°37, elle nous l'explique ; derrière, chacun saute entre les traces"
+    },
+    {
+     "id": "marelle",
+     "debut_s": 5.96,
+     "duree_s": 2.36,
+     "image": "les gens zigzaguent comme à la marelle, bras écartés, entre les pas des autres"
+    },
+    {
+     "id": "orteil",
+     "debut_s": 8.32,
+     "duree_s": 3.52,
+     "image": "il pose un orteil dans la trace d'une dame : il éclate en sanglots ; il le retire : plus rien"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le facteur",
+   "debut_s": 11.91,
+   "fin_s": 16.04,
+   "texte": "Le facteur a marché dans les pas d'un chat. Il est encore sur le toit.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Le facteur a marché dans les pas d'un chat. Il est encore sur le toit.",
+     "debut_s": 11.91,
+     "fin_s": 15.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "chat",
+     "debut_s": 11.85,
+     "duree_s": 2.4,
+     "image": "le facteur à quatre pattes, le nez dans les traces d'un chat ; le chat le regarde faire"
+    },
+    {
+     "id": "toit",
+     "debut_s": 14.25,
+     "duree_s": 1.73,
+     "image": "il est encore sur le toit, à quatre pattes sur le faîte ; le chat nous regarde"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Quarante-sept",
+   "debut_s": 16.04,
+   "fin_s": 23.58,
+   "texte": "Mon frère, il fait du quarante-sept. Tous les matins, il m'emmenait à l'école, par la plage. Et tous les matins, on était en retard.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Mon frère, il fait du quarante-sept. Tous les matins, il m'emmenait à l'école, par la plage. Et tous les matins, on était en retard.",
+     "debut_s": 16.04,
+     "fin_s": 23.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "frere",
+     "debut_s": 15.98,
+     "duree_s": 2.1,
+     "image": "Ruben, immense, montre sa semelle : 47 ; elle, sept ans, la mesure à deux mains"
+    },
+    {
+     "id": "matins",
+     "debut_s": 18.08,
+     "duree_s": 3.05,
+     "image": "tous les matins, la plage : lui à petits pas, elle qui trotte devant"
+    },
+    {
+     "id": "retard",
+     "debut_s": 21.12,
+     "duree_s": 2.4,
+     "image": "l'école est encore loin, la cloche sonne ; elle marche à reculons devant lui en agitant les bras"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Avance",
+   "debut_s": 23.58,
+   "fin_s": 27.76,
+   "texte": "Je lui criais : avance ! Je croyais qu'il était lent.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Je lui criais : avance ! Je croyais qu'il était lent.",
+     "debut_s": 23.58,
+     "fin_s": 27.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "avance",
+     "debut_s": 23.52,
+     "duree_s": 2.08,
+     "image": "elle tire sa manche à deux mains, de tout son poids ; il se laisse tirer en souriant"
+    },
+    {
+     "id": "lent",
+     "debut_s": 25.61,
+     "duree_s": 2.09,
+     "image": "je croyais qu'il était lent : elle soupire, il la regarde"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Septembre",
+   "debut_s": 27.76,
+   "fin_s": 33.68,
+   "texte": "En septembre, il est parti travailler. Loin. Ses pas, eux, ils sont restés.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "En septembre, il est parti travailler. Loin. Ses pas, eux, ils sont restés.",
+     "debut_s": 27.76,
+     "fin_s": 33.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "quai",
+     "debut_s": 27.7,
+     "duree_s": 3.12,
+     "image": "septembre : sa main contre la vitre, le bus l'emmène"
+    },
+    {
+     "id": "restes",
+     "debut_s": 30.82,
+     "duree_s": 2.8,
+     "image": "la plage vide : la mer contourne toujours ses pas ; elle, au bout, toute seule"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le premier",
+   "debut_s": 33.68,
+   "fin_s": 38.63,
+   "texte": "Hier, j'ai enlevé mes chaussures. Et j'ai posé mon pied dans le premier.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Hier, j'ai enlevé mes chaussures. Et j'ai posé mon pied dans le premier.",
+     "debut_s": 33.68,
+     "fin_s": 38.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "chaussures",
+     "debut_s": 33.62,
+     "duree_s": 2.25,
+     "image": "elle pose ses deux bottes vertes, bien droites, devant la première trace"
+    },
+    {
+     "id": "premier",
+     "debut_s": 35.87,
+     "duree_s": 2.7,
+     "image": "son pied descend dans l'empreinte, dix fois trop grande"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Sommeil",
+   "debut_s": 38.63,
+   "fin_s": 43.47,
+   "texte": "D'abord, j'ai eu sommeil. Il travaillait la nuit. Il me l'a jamais dit.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "D'abord, j'ai eu sommeil. Il travaillait la nuit. Il me l'a jamais dit.",
+     "debut_s": 38.63,
+     "fin_s": 43.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "sommeil",
+     "debut_s": 38.57,
+     "duree_s": 1.83,
+     "image": "la nuit lui tombe dessus en plein jour : elle bâille, la main sur la joue ; la plage tangue"
+    },
+    {
+     "id": "entrepot",
+     "debut_s": 40.4,
+     "duree_s": 1.37,
+     "image": "ce qu'il avait vécu : cinq heures du matin, les néons, le chariot, les yeux qui se ferment"
+    },
+    {
+     "id": "jamais",
+     "debut_s": 41.77,
+     "duree_s": 1.64,
+     "image": "le jour revient ; elle reste là, la main qui retombe"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Minuscules",
+   "debut_s": 43.47,
+   "fin_s": 49.28,
+   "texte": "Et puis j'ai vu un truc bizarre. Des pieds énormes. Et des pas minuscules.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Et puis j'ai vu un truc bizarre. Des pieds énormes. Et des pas minuscules.",
+     "debut_s": 43.47,
+     "fin_s": 48.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "truc",
+     "debut_s": 43.41,
+     "duree_s": 1.98,
+     "image": "elle se penche : quelque chose cloche dans ces traces"
+    },
+    {
+     "id": "enormes",
+     "debut_s": 45.39,
+     "duree_s": 1.56,
+     "image": "de côté : son petit pied tient dix fois dans l'empreinte"
+    },
+    {
+     "id": "minuscules",
+     "debut_s": 46.95,
+     "duree_s": 2.27,
+     "image": "la trace suivante est presque collée, et l'autre, et l'autre"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "À côté",
+   "debut_s": 49.28,
+   "fin_s": 55.3,
+   "texte": "Il traînait pas. Il faisait des petits pas. Pour marcher à côté de moi. Pas devant.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Il traînait pas. Il faisait des petits pas. Pour marcher à côté de moi. Pas devant.",
+     "debut_s": 49.28,
+     "fin_s": 54.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "traine",
+     "debut_s": 49.22,
+     "duree_s": 1.94,
+     "image": "elle se redresse : elle a compris"
+    },
+    {
+     "id": "effet",
+     "debut_s": 51.16,
+     "duree_s": 4.08,
+     "image": "la mer se retire ; à côté des grands pas, les tout petits s'allument un par un jusqu'à l'école, et ils marchent côte à côte, en lumière"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le dernier",
+   "debut_s": 55.3,
+   "fin_s": 62.17,
+   "texte": "Le dernier, devant l'école, il était très profond. Il restait là. Jusqu'à ce que la porte se ferme.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Le dernier, devant l'école, il était très profond. Il restait là. Jusqu'à ce que la porte se ferme.",
+     "debut_s": 55.3,
+     "fin_s": 61.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "dernier",
+     "debut_s": 55.24,
+     "duree_s": 3.24,
+     "image": "devant la porte bleue : deux traces très profondes, pleines de pluie, où la porte se reflète"
+    },
+    {
+     "id": "restait",
+     "debut_s": 58.48,
+     "duree_s": 1.14,
+     "image": "le souvenir : il restait là, sous la pluie, dans ces deux traces"
+    },
+    {
+     "id": "ferme",
+     "debut_s": 59.62,
+     "duree_s": 2.5,
+     "image": "la petite file au vestiaire sans rien voir ; dehors, il attend que la porte se ferme"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Trop vite",
+   "debut_s": 62.17,
+   "fin_s": 70.48,
+   "texte": "Ce matin, sur la plage, j'ai entendu : Eh ! Tu marches trop vite ! Alors, j'ai fait des petits pas.",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Ce matin, sur la plage, j'ai entendu :",
+     "debut_s": 62.17,
+     "fin_s": 64.93
+    },
+    {
+     "qui": "frere",
+     "texte": "Eh ! Tu marches trop vite !",
+     "debut_s": 65.09,
+     "fin_s": 67.01
+    },
+    {
+     "qui": "lison",
+     "texte": "Alors, j'ai fait des petits pas.",
+     "debut_s": 67.72,
+     "fin_s": 69.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "matin",
+     "debut_s": 62.11,
+     "duree_s": 3.47,
+     "image": "le lendemain, cartable au dos, elle marche à grands pas ; très loin derrière, une immense silhouette"
+    },
+    {
+     "id": "souriant",
+     "debut_s": 65.59,
+     "duree_s": 2.07,
+     "image": "dans son dos à elle ; lui, de face, un sac de voyage à la main, qui sourit"
+    },
+    {
+     "id": "petitspas",
+     "debut_s": 67.66,
+     "duree_s": 2.76,
+     "image": "elle l'attend ; ils repartent, et c'est elle qui raccourcit ses pas"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 70.48,
+   "fin_s": 77.46,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°38. Et toi, qui a déjà ralenti pour toi ?",
+   "repliques": [
+    {
+     "qui": "lison",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°38. Et toi, qui a déjà ralenti pour toi ?",
+     "debut_s": 70.48,
+     "fin_s": 77.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 70.42,
+     "duree_s": 1.98,
+     "image": "le bouton dessiné dans le sable : une vague arrive et en fait le tour"
+    },
+    {
+     "id": "demain",
+     "debut_s": 72.4,
+     "duree_s": 2.29,
+     "image": "sur le toit, le chat tapote le panneau de la règle n°38 ; le facteur est toujours là"
+    },
+    {
+     "id": "question",
+     "debut_s": 74.69,
+     "duree_s": 3.77,
+     "image": "côte à côte, la mer s'ouvre ; derrière eux, quatre traces toutes neuves"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui a déjà ralenti pour toi ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°38."
+}

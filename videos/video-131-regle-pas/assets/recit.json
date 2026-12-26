@@ -1,0 +1,244 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "pas",
+  "episode": "regle-pas",
+  "id": "regle-pas",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE MARCHER DANS LES PAS D'UN AUTRE… RÈGLE N°37",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de marcher dans les pas d'un autre… Règle n°37",
+    "bio": [
+      "La mer refuse d'effacer les pas de mon frère.",
+      "Alors j'ai enlevé mes chaussures, et j'ai marché dedans."
+    ],
+    "question": "Et toi, qui a déjà ralenti pour toi ?",
+    "rappel": "Règle n°38 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle37",
+      "#InThisTown",
+      "#GrandFrere",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "La mer refuse d'effacer les pas de mon frère.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon frère est parti. Pas ses pas."
+    },
+    {
+      "texte": "Le facteur a marché dans les pas d'un chat."
+    },
+    {
+      "texte": "J'ai mis mon pied dans le sien. Interdit."
+    },
+    {
+      "texte": "Des pieds énormes. Et des pas minuscules. Pourquoi ?"
+    }
+  ],
+  "twist": "Lison (12 ans, narratrice) : dans sa ville, la mer contourne les traces de pas, et il est interdit de marcher dans les pas d'un autre, parce qu'on sent tout ce qu'il a senti. Le facteur a marché dans ceux d'un chat : il est encore sur le toit. Son grand frère Ruben, immense, du quarante-sept, l'emmenait à l'école par la plage. Tous les matins, ils étaient en retard, et elle râlait : « Avance ! » En septembre, il est parti travailler loin ; ses pas sont restés. Hier, elle a posé son pied nu dans le premier. D'abord, elle a eu sommeil : il travaillait la nuit, il l'avait jamais dit. Puis elle a vu quelque chose de bizarre : des pieds énormes, et des pas minuscules. Il traînait pas : il faisait des petits pas pour marcher à côté d'elle, pas devant. Le dernier, devant l'école, est très profond : il restait là jusqu'à ce que la porte se ferme. Ce matin, elle marchait vite ; une voix derrière elle : « Eh ! Tu marches trop vite ! » Alors elle a fait des petits pas. Le frère revient pour les vacances ; il n'a jamais été en danger.",
+  "cloture": "Et toi, qui a déjà ralenti pour toi ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "mer",
+    "pas",
+    "frère",
+    "petits",
+    "côté",
+    "profond",
+    "ville"
+  ],
+  "mots_rouges": [
+    "Interdit",
+    "refuse",
+    "énormes",
+    "retard",
+    "sommeil",
+    "minuscules"
+  ],
+  "voix_persos": {
+    "lison": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.58
+    },
+    "frere": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.38,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°37": "numéro-trente-sept",
+    "n°38": "numéro-trente-huit"
+  },
+  "scenes": [
+    {
+      "titre": "La mer refuse",
+      "texte": "La mer refuse d'effacer les pas de mon frère.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "La mer refuse d'effacer les pas de mon frère.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°37",
+      "texte": "C'est la règle n°37, dans ma ville. Interdit de marcher dans les pas d'un autre. Si tu poses ton pied dedans, tu sens tout ce qu'il a senti.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "C'est la règle n°37, dans ma ville. Interdit de marcher dans les pas d'un autre. Si tu poses ton pied dedans, tu sens tout ce qu'il a senti.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le facteur",
+      "texte": "Le facteur a marché dans les pas d'un chat. Il est encore sur le toit.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Le facteur a marché dans les pas d'un chat. Il est encore sur le toit.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Quarante-sept",
+      "texte": "Mon frère, il fait du quarante-sept. Tous les matins, il m'emmenait à l'école, par la plage. Et tous les matins, on était en retard.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Mon frère, il fait du quarante-sept. Tous les matins, il m'emmenait à l'école, par la plage. Et tous les matins, on était en retard.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Avance",
+      "texte": "Je lui criais : avance ! Je croyais qu'il était lent.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Je lui criais : avance ! Je croyais qu'il était lent.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Septembre",
+      "texte": "En septembre, il est parti travailler. Loin. Ses pas, eux, ils sont restés.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "En septembre, il est parti travailler. Loin. Ses pas, eux, ils sont restés.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le premier",
+      "texte": "Hier, j'ai enlevé mes chaussures. Et j'ai posé mon pied dans le premier.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Hier, j'ai enlevé mes chaussures. Et j'ai posé mon pied dans le premier.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Sommeil",
+      "texte": "D'abord, j'ai eu sommeil. Il travaillait la nuit. Il me l'a jamais dit.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "D'abord, j'ai eu sommeil. Il travaillait la nuit. Il me l'a jamais dit.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Minuscules",
+      "texte": "Et puis j'ai vu un truc bizarre. Des pieds énormes. Et des pas minuscules.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Et puis j'ai vu un truc bizarre. Des pieds énormes. Et des pas minuscules.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "À côté",
+      "texte": "Il traînait pas. Il faisait des petits pas. Pour marcher à côté de moi. Pas devant.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Il traînait pas. Il faisait des petits pas. Pour marcher à côté de moi. Pas devant.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le dernier",
+      "texte": "Le dernier, devant l'école, il était très profond. Il restait là. Jusqu'à ce que la porte se ferme.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Le dernier, devant l'école, il était très profond. Il restait là. Jusqu'à ce que la porte se ferme.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Trop vite",
+      "texte": "Ce matin, sur la plage, j'ai entendu : Eh ! Tu marches trop vite ! Alors, j'ai fait des petits pas.",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Ce matin, sur la plage, j'ai entendu :",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "frere",
+          "texte": "Eh ! Tu marches trop vite !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "lison",
+          "texte": "Alors, j'ai fait des petits pas.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°38. Et toi, qui a déjà ralenti pour toi ?",
+      "repliques": [
+        {
+          "qui": "lison",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°38. Et toi, qui a déjà ralenti pour toi ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}
