@@ -654,3 +654,7 @@
 {"date":"2026-12-26T17:15:34.605Z","niveau":"warn","etape":"publication","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 : YouTube : encore private (programmée 2026-12-26T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dha3ZOquG21/"}
 {"date":"2026-12-26T17:15:34.613Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-26T17:15:35.032Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-26T18:00:51.877Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-26T18:00:54.854Z","niveau":"ok","etape":"publication","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 : "}
+{"date":"2026-12-26T18:00:54.867Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-26T18:00:55.568Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

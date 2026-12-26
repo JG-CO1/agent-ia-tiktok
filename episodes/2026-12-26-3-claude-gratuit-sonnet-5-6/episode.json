@@ -190,7 +190,7 @@
     ],
     "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 139,
@@ -200,9 +200,9 @@
     "youtube": {
       "id": "jvRek9wYH3k",
       "url": "https://youtube.com/shorts/jvRek9wYH3k",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-26T17:15:00Z",
-      "verifie_le": "2026-12-23T17:35:53.491Z"
+      "verifie_le": "2026-12-26T18:00:52.983Z"
     },
     "instagram": {
       "conteneur": "18184414804415126",
@@ -302,6 +302,11 @@
       "date": "2026-12-26T17:15:33.818Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-26T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dha3ZOquG21/"
+    },
+    {
+      "date": "2026-12-26T18:00:52.983Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
