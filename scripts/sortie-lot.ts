@@ -49,7 +49,7 @@ if ([...pub.titre].length > 100) throw new Error(`Titre trop long (${[...pub.tit
 if (!pub.titre.startsWith(conf.debutTitre)) throw new Error(`Le titre doit commencer par « ${conf.debutTitre} »`);
 if (pub.hashtags.length !== 6 || pub.hashtags[0] !== "#Shorts" || new Set(pub.hashtags).size !== 6) throw new Error("#Shorts puis exactement 5 hashtags distincts");
 if (pub.bio.length !== 2) throw new Error("Il faut 2 phrases d'accroche");
-if (!/[?…]\s*$/.test(pub.question)) throw new Error("La BIO doit contenir une question");
+if (!/[?…]\s*(»\s*)?$/.test(pub.question)) throw new Error("La BIO doit contenir une question");
 if (pub.rappel !== conf.rappel) throw new Error(`Phrase de rappel attendue : « ${conf.rappel} »`);
 // La règle en vigueur porte sur la durée (60 à 90 s) ; le nombre de mots n'est qu'un garde-fou (texte vide ou débit intenable). `motsMin` des lots : ancien cahier des charges.
 if (min.duree < 60 || min.duree > 90) throw new Error(`Durée hors 60–90 s (${min.duree.toFixed(1)} s)`);
