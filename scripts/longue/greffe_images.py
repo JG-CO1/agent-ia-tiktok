@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Remplace des images isolées (image-flash, objet qui passe devant l'objectif) dans une vidéo déjà encodée : seul le groupe d'images touché est refait, le reste de l'image et le son sont copiés.
   python3 scripts/longue/greffe_images.py <video.mp4> <liste concat des sources> <4981=4980,9794=9796,…> [--debut N] -- <options x264 de l'encodage d'origine>
-4981=4980 : l'image 4981 du FILM est remplacée par l'image 4980. --debut : première image du film contenue dans la vidéo (parties). Les sources sont les rendus d'origine, dans l'ordre du film.
+4981=4980 : l'image 4981 du FILM est remplacée par l'image 4980. --debut : première image du film contenue dans la vidéo (parties). Les sources sont les rendus d'origine, dans l'ordre du film ; « - » = la vidéo elle-même (Short déjà en haute qualité).
 Encodage d'origine en deux passes : l'en-tête porte une quantification de départ (pic_init_qp, ex. 39) que l'on retrouve avec « -crf 39 -qmax 25 » (qmax fixe la vraie qualité). En une passe : reprendre les mêmes options.
 Refuse de coller si l'en-tête H.264, le nombre d'images ou le décodage ne sont pas exactement bons ; la vidéo n'est remplacée qu'à la fin."""
 import re, subprocess, sys, tempfile, shutil
 from pathlib import Path
 arg = sys.argv[1:]; i = arg.index("--"); OPT = arg[i + 1:]; arg = arg[:i]
 V, LISTE = arg[0], arg[1]; REMP = dict(map(int, x.split("=")) for x in arg[2].split(",")); DEB = int(arg[arg.index("--debut") + 1]) if "--debut" in arg else 0
-W, H = 1920, 1080; T = W * H * 3 // 2
 def dit(*c): return subprocess.run(c, capture_output=True, text=True, stdin=subprocess.DEVNULL, check=True).stdout
 def compte(f): return int(dit("ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f).strip(" ,\n"))
 def entete(f): return dit("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=extradata_hash", "-show_data_hash", "md5", "-of", "csv=p=0", f).strip(" ,\n")
+W, H = map(int, dit("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", V).strip(" ,\n").split(",")); T = W * H * 3 // 2
 SRC, n = [], 0
-for f in re.findall(r"file '([^']+)'", Path(LISTE).read_text()): k = compte(f); SRC.append((n, n + k, f)); n += k
+for f in [V] if LISTE == "-" else re.findall(r"file '([^']+)'", Path(LISTE).read_text()): k = compte(f); SRC.append((n, n + k, f)); n += k
 total = compte(V)
 cles = sorted({round(float(l.split(",")[0]) * 30) for l in dit("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", V).split() if ",K" in l} | {total})
 def images(a, z):  # images a à z (exclue) du film, brutes, dans les couleurs du rendu
