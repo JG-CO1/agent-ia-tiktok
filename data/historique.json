@@ -2885,6 +2885,27 @@
         "permalien": "https://www.instagram.com/reel/DhYSlcnpSdC/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-26-1-just-add-z-image-personnage-3d",
+      "date": "2026-12-26T09:00:00+01:00",
+      "titre": "Ton image devient un personnage 3D animé avec Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Just Add Z : un plugin Claude Code qui transforme des images en personnage 3D animé",
+      "sources": [
+        "https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md"
+      ],
+      "youtube": {
+        "id": "lLSfOsICakQ",
+        "url": "https://youtube.com/shorts/lLSfOsICakQ",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18122616599102916",
+        "permalien": "https://www.instagram.com/reel/DhZyvK2JSuS/",
+        "statut": "publie"
+      }
     }
   ]
 }
