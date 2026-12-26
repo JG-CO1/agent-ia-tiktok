@@ -217,7 +217,7 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi mériterait une section en 3D ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 138,
@@ -227,9 +227,9 @@
     "youtube": {
       "id": "V9Ek3LSGxE8",
       "url": "https://youtube.com/shorts/V9Ek3LSGxE8",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-26T13:15:00Z",
-      "verifie_le": "2026-12-23T17:35:07.263Z"
+      "verifie_le": "2026-12-26T14:00:57.148Z"
     },
     "instagram": {
       "conteneur": "18184362961415126",
@@ -344,6 +344,11 @@
       "date": "2026-12-26T13:15:40.062Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-26T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dhab7iuhac4/"
+    },
+    {
+      "date": "2026-12-26T14:00:57.148Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
