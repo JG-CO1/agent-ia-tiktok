@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Film « Niveau 99 » v2 : musique.wav = les cinq thèmes de combat + la musique des scènes calmes composée pour le film (musique_film.py : elle porte aussi l'ouverture et le « 100 »). Rien n'est composé ici.
-  python3 scripts/longue/assembler_musique_n99.py [--marque]
+  python3 scripts/longue/assembler_musique_n99.py [--marque | --funk]
+--funk : le réglage livré depuis le 26 décembre 2026 au soir : la funk choisie par Gabriel (musique_funk.py) sur les combats et sur l'ouverture, qui est un combat ; les scènes calmes et le « 100 » ne changent pas.
 --marque : l'ancien réglage, musique de marque dans les scènes calmes (musique-marque.py --sortie …/musique-marque.wav) + deux reprises du thème du boss, l'ouverture
 (coupée net sur « Et moi, j'suis niveau zéro ») et les premières notes sur la Borne « 100 ».
 """
@@ -24,8 +25,10 @@ def lire(nom):  # les pistes sont gardées en FLAC (sans perte) pour la place ; 
 
 x = np.zeros((N, 2), np.float32)
 MARQUE = "--marque" in sys.argv
-for nom in ("marque" if MARQUE else "film", "frere", "bako", "rafale", "silence", "cendre"):
+FUNK = "--funk" in sys.argv
+for nom in ("marque" if MARQUE else "film", *(["funk-ouverture"] if FUNK else []), *(("funk-" if FUNK else "") + n for n in ("frere", "bako", "rafale", "silence", "cendre"))):
     b = lire(nom)
+    if FUNK and nom == "film": b = b.copy(); b[:int(17.95 * SR)] = 0  # l'ouverture est un combat : la funk remplace le thème du boss
     x[:len(b)] += b / np.float32(32768)
     if nom == "cendre":
         boss = b / np.float32(32768)

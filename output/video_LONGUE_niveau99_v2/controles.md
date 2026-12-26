@@ -10,9 +10,12 @@ Mesures faites sur les fichiers livrés, puis relecture à l'œil. **Rien n'est 
 
 ## Son
 - Voix ElevenLabs : 601 caractères ajoutés en un seul passage (1 000 crédits au maximum). Aucune autre voix refaite.
-- Musique : toutes originales, fabriquées par le studio, 0 crédit : une par combat, un thème de boss, une musique calme pour les scènes sans combat. Aucune musique payante : les conditions d'usage sur YouTube n'ont pas pu être vérifiées (site non accessible d'ici).
-- Niveau moyen −16,0 LUFS, crête −3,7 dBFS (−3 au maximum). 1 673 bruitages placés.
-- Voix et image : 0 ms de décalage sur 5 points de mesure. Pendant la voix, la musique est 10,8 dB en dessous et les bruitages 14 dB en dessous.
+- Musique des combats (changée le 26 décembre au soir, à la demande de Gabriel) : la funk « Impacto Mandalão », créée et fournie par Gabriel, 176 battements par minute, sur l'ouverture et les cinq combats. La basse entre sur le premier vrai coup de chaque combat ; elle s'arrête aux silences voulus (l'instant avant le grand coup, le poing qui s'arrête).
+- Sous une voix, la funk passe étouffée et plus basse, puis se rouvre dès que la voix s'arrête.
+- Scènes calmes, main attrapée (Bako), poing tendu (Cendre) et « 100 » de la fin : musique originale du studio, inchangée. Hors des combats, le nouveau son a été comparé à l'ancien sur 99 passages : aucun changement audible (0,1 dB d'écart médian).
+- L'image n'a pas été touchée : piste vidéo copiée, identique à l'octet près (empreinte comparée sur les cinq fichiers). Le MP3 de la funk n'est pas dans le dépôt.
+- Niveau moyen −16,4 LUFS, crête −3,1 dBFS (−3 au maximum). 1 673 bruitages placés.
+- Voix et image : 0 ms de décalage sur 5 points de mesure. Pendant la voix, la musique est 10,9 dB en dessous et les bruitages 14 dB en dessous.
 
 ## Image
 - 405 plans, 404 coupes retrouvées sur 404 ; plan le plus long : 7,5 s (le regard caméra de la fin, voulu).
@@ -33,14 +36,14 @@ Mesures faites sur les fichiers livrés, puis relecture à l'œil. **Rien n'est 
 ## Les 4 parties (16:9)
 | Fichier | Durée | Images | Niveau | Crête |
 |---|---|---|---|---|
-| `partie_1.mp4` | 4 min 43 | 8 483 | −16,0 LUFS | −4,6 dBFS |
-| `partie_2.mp4` | 2 min 11 | 3 944 | −16,0 LUFS | −3,8 dBFS |
-| `partie_3.mp4` | 2 min 05 | 3 753 | −15,9 LUFS | −4,6 dBFS |
-| `partie_4.mp4` | 3 min 35 | 6 455 | −16,2 LUFS | −4,3 dBFS |
+| `partie_1.mp4` | 4 min 43 | 8 483 | −16,5 LUFS | −5,3 dBFS |
+| `partie_2.mp4` | 2 min 11 | 3 944 | −16,2 LUFS | −5,3 dBFS |
+| `partie_3.mp4` | 2 min 05 | 3 753 | −16,3 LUFS | −5,6 dBFS |
+| `partie_4.mp4` | 3 min 35 | 6 455 | −16,7 LUFS | −3,8 dBFS |
 
 Chaque partie commence et finit sur son plan : premières et dernières images regardées. Les quatre parties relues en entier : aucune erreur.
 
 ## Livrables
 - Titre, bio, chapitres horodatés, titre et bio des 4 parties : `publication.txt` ; `script.txt`, `storyboard.md`, `sous_titres.srt`.
 - Miniatures ouvertes et vérifiées : `miniature.jpg` (le grand combat dans les nuages) et `miniature_b.jpg` (1280×720), `miniature_verticale.jpg` et `miniature_verticale_b.jpg` (1080×1920).
-- Les cinq essais de combat (`essai_combat_*.mp4`) et `planche_tenues.jpg`.
+- Les cinq essais de combat (`essai_combat_*.mp4`, avec l'ancienne musique) et `planche_tenues.jpg`.
