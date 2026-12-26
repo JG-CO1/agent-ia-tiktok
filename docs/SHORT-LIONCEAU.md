@@ -25,6 +25,14 @@ Même recette que `docs/SHORT-MAMIE-TAS-MANGE.md` (partie 1). On prend le gag du
 - **Gaston, le gardien du zoo** : la trentaine, petit et rond, énorme barbe orange tout autour du visage comme une crinière, uniforme vert olive, casquette, short, bottes en caoutchouc jaunes, yeux grands ouverts et doux. Très poli, très timide. Son bébé lion, sur son épaule, est plus calme que lui et se bouche les oreilles à chaque fois : c'est le signal que tout le monde redoute.
 - **Léo** : le même que dans « T'as mangé ? » (cheveux bruns, sweat orange).
 - **« Petit rugissement ? »** : voix d'homme douce, très polie, toujours la même prise. **Le rugissement** : son original, fabriqué par nous, court (1 à 1,5 s), drôle et reconnaissable : un petit « raaah » d'homme timide qui devient énorme. Pas un vrai lion de documentaire. C'est lui qu'on doit avoir envie de refaire.
+- **Le cri de Gaston, à créer avec ElevenLabs** (Gabriel, 14 h 22 : « crée la voix »). C'est le son le plus important du Short, il doit faire rire tout seul :
+  - avant : la question toute douce, puis une grande inspiration, puis **0,8 s de silence complet** ;
+  - le cri : une vraie voix humaine, pas un fauve ni un effet de film. Attaque d'un coup, à pleine gorge, « RRRAAAAH », 1,2 à 1,8 s, la voix qui se casse un peu à la fin, sincère et ridicule ;
+  - après : 0,5 s de silence, puis Gaston, tout doux : un petit raclement de gorge ;
+  - faire 4 à 6 essais avec la voix de Gaston ou en bruitage, écouter la forme (attaque, durée, niveau), garder le meilleur, le doubler d'une basse courte pour l'onde de choc ;
+  - une version par cran : cheveux (courte), vêtements (plus forte), maison (la plus longue, avec écho) ;
+  - création originale : ne donner aucun nom de personne, aucun extrait ni lien comme modèle, et ne pas chercher à ressembler à la vraie personne du mème.
+  - Budget : 500 crédits au maximum pour le cri, en plus des 250 de voix, sur le solde existant.
 - À chaque rugissement, un cran de plus : cheveux, vêtements, maison.
 - Deux versions sonores, avec et sans musique. Aucune musique pendant les silences.
 - Voix : 250 crédits au maximum.
