@@ -1,6 +1,7 @@
 # Short « T'as mangé ? », et la recette du son répété
 
 Demande de Gabriel, 26 décembre 2026, 12 h 50 : « Analyse, je veux pareil », à propos de https://www.tiktok.com/@kimosthenic/video/7723301381129391393 (216 600 vues, 26 800 j'aime, 5 038 partages en 17 heures ; 69 s).
+**Priorité n°1, demande de Gabriel du 26 décembre, 12 h 57 : ce Short passe AVANT l'essai du combat contre Bako et avant tout le reste.** Le rendre dès que possible, puis reprendre l'essai.
 On reprend la **mécanique**, rien d'autre : ni son personnage (une vraie personne connue), ni son texte, ni ses gags, ni son son.
 
 ## 1. La recette (relevée image par image)
