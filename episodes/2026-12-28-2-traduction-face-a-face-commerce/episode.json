@@ -236,7 +236,7 @@
     ],
     "commentaire_epingle": "Chez quel commerçant tu testerais ça ?"
   },
-  "statut": "redige",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -298,6 +298,26 @@
       "date": "2026-12-25T13:20:55.348Z",
       "etape": "verificateur",
       "message": "a8 OK : s2 : Ask Claude to translate"
+    },
+    {
+      "date": "2026-12-26T08:15:02.375Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-26T08:15:36.648Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.6 s"
+    },
+    {
+      "date": "2026-12-26T08:27:47.778Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.5 s) en 314 s"
+    },
+    {
+      "date": "2026-12-26T08:33:40.739Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

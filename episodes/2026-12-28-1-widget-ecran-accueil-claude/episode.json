@@ -228,7 +228,7 @@
     ],
     "commentaire_epingle": "Quel widget tu demanderais en premier ?"
   },
-  "statut": "redige",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -285,6 +285,26 @@
       "date": "2026-12-25T13:20:52.804Z",
       "etape": "verificateur",
       "message": "a7 OK : s2 : ajout à l'écran d'accueil"
+    },
+    {
+      "date": "2026-12-26T08:15:00.607Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-26T08:15:19.523Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.9 s"
+    },
+    {
+      "date": "2026-12-26T08:22:19.860Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.8 s) en 342 s"
+    },
+    {
+      "date": "2026-12-26T08:28:02.139Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

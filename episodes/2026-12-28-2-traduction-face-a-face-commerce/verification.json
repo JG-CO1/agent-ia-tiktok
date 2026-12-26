@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25T13:20:08.882Z",
+  "date": "2026-12-26T08:15:01.494Z",
   "ok": true,
   "sources": [
     {
@@ -8,7 +8,7 @@
       "http": 200,
       "url_finale": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
       "via": "http",
-      "octets": 7674,
+      "octets": 8406,
       "ok": true
     },
     {
@@ -25,42 +25,42 @@
     {
       "id": "a1",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a2",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a3",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a8",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a4",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a5",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a6",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     },
     {
       "id": "a7",
       "citation": "trouvee",
-      "statut": "citation_ok"
+      "statut": "verifiee"
     }
   ],
   "repos": [],

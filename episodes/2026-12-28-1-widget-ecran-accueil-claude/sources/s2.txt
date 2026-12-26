@@ -1,5 +1,5 @@
 # https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
-# consulté le 2026-12-25T13:20:08.192Z via http
+# consulté le 2026-12-26T08:14:59.864Z via http
 
  Make your own Home Screen widgets with Claude for iOS | Claude Help Center Skip to main content 
  API docs Release notes How to get support English Français Deutsch Bahasa Indonesia Italiano 日本語 한국어 Português Pусский 简体中文 Español 繁體中文 English 

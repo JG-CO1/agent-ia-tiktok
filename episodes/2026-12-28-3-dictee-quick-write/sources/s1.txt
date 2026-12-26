@@ -1,5 +1,5 @@
 # https://claude.com/changelog/dictate-with-quick-write
-# consulté le 2026-12-25T13:20:09.496Z via http
+# consulté le 2026-12-26T08:15:58.860Z via http
 
  Dictate with quick write | Claude by Anthropic 
  Skip to main content Product 

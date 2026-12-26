@@ -56,6 +56,7 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 - Production du 27/12 (faite le 24/12) : le vérificateur refuse « étudie la vidéo » quand le README limite l'étude à une minute, et une citation tronquée qui ne contient pas le mot prouvé ; pour un skill, dire « installe ce skill » avant « colle un lien ». Liste : `etat` accepte seulement ok, non ou neutre. La fumée de la colère rend le titre de scène presque illisible. Sujets neufs : claude-copy-style, Claude Design (visuels pour un commerce), messages entre projets Claude (bêta).
 
 - Production du 28/12 (faite le 25/12) : quota ElevenLabs de nouveau à 0, 3 épisodes vérifiés restés à l'étape `voix` (comme le 17/12) : à surveiller avant qu'il soit vide. Le vérificateur refuse une citation arrêtée avant le mot qui prouve (« until you tap » sans « Allow », « counts toward your plan » sans « usage limits », « Don't rely » perdu) et exige les plateformes à l'oral (« iPhone et Android »).
+- Reprise du 28/12 (26/12) : quota ElevenLabs revenu, 3 épisodes publiables. 79 mots ont donné 23,6 s (sous le minimum de 24 s) : viser ≥ 82 mots. La plongée d'Ecto sur la 1re scène `comparaison` cache en partie le résultat écrit (widget, dictée).
 
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
