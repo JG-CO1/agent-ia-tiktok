@@ -1,0 +1,201 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99v2",
+  "episode": "niveau99-ep4-v2",
+  "id": "niveau99-ep4-v2",
+  "titre": "97 CONTRE 99, AU-DESSUS DES NUAGES… ET MON POING S'EST ARRÊTÉ (NIVEAU 99, ÉPISODE 4)",
+  "publication": {
+    "titre": "97 contre 99, au-dessus des nuages… et mon poing s'est arrêté (Niveau 99, épisode 4)",
+    "bio": [
+      "Il a tué mon frère en quatre secondes. Moi, j'suis niveau 97, et j'sais plus pour qui j'me bats.",
+      "Une. Deux. Trois."
+    ],
+    "question": "Toi, tu frapperais ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "(l'action seule : le plus grand trou dans la mer de nuages, puis vingt coups en deux secondes)",
+      "gardee": true
+    },
+    {
+      "texte": "Il a tué mon frère en quatre secondes."
+    },
+    {
+      "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là."
+    },
+    {
+      "texte": "Tu te bats pour qui ?"
+    },
+    {
+      "texte": "J'sais plus. Mais j'ai promis."
+    }
+  ],
+  "twist": "Tout en haut, Nino, niveau 97, retrouve Cendre, le 99 qui a éteint son frère. Ils traversent le toit, percent la mer de nuages, et chaque choc y ouvre un trou. Nino compte : une, deux, trois. Il plonge, et son poing s'arrête à un doigt : en face, Cendre ne se protège pas, il lui tend le sien.",
+  "cloture": "Toi, tu frapperais ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "97",
+    "99",
+    "quatre",
+    "poings",
+    "promis",
+    "trois"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99-v2",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 4,
+    "version": 2,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "",
+      "repliques": []
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Il a tué mon frère en quatre secondes.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Il a tué mon frère en quatre secondes."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte. Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché. Tu te bats pour qui ? J'sais plus. Mais j'ai promis. J'ai serré les poings. Une. Deux. Trois.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Niveau 97. Il me restait trois billes, et j'savais même plus pourquoi j'étais là. J'ai poussé la dernière porte."
+        },
+        {
+          "qui": "nino",
+          "texte": "Le manteau gris. L'écharpe rouge. Il s'est levé. Il s'est approché."
+        },
+        {
+          "qui": "n99",
+          "texte": "Tu te bats pour qui ?"
+        },
+        {
+          "qui": "ninod",
+          "texte": "J'sais plus. Mais j'ai promis."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'ai serré les poings."
+        },
+        {
+          "qui": "ninod",
+          "texte": "Une. Deux. Trois."
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}
