@@ -1,0 +1,41 @@
+{
+ "lot": 56,
+ "regle": 37,
+ "transcrit": true,
+ "videos": {
+  "humour-lionceau": {
+   "n": "143",
+   "dossier": "video_C_lionceau",
+   "fichier": "VIDEO_C_LIONCEAU.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville",
+   "rappel": "Abonne-toi, et tiens bien tes cheveux.",
+   "motsMin": 80,
+   "recette": "silences",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "au milieu d'une rue au soleil, un petit gardien de zoo tout rond, barbe orange comme une crinière, bottes jaunes, sourire timide, un bébé lion sur l'épaule ; derrière lui, tous les passants sont figés, les cheveux plaqués en arrière",
+      "mouvement": "il se balance un peu, la queue du bébé lion bat, la caméra avance vers lui ; personne d'autre ne bouge",
+      "son": "couic : une botte en caoutchouc, puis la voix",
+      "bandeau": "POURQUOI ILS SONT COIFFÉS COMME ÇA ?"
+     },
+     {
+      "image": "un bébé lion en gros plan, qui nous regarde, puis se bouche les oreilles avec les deux pattes",
+      "mouvement": "les pattes se plaquent d'un coup, il ferme les yeux ; derrière lui quelqu'un inspire",
+      "son": "une énorme inspiration, puis plus rien",
+      "bandeau": "IL SAIT CE QUI ARRIVE"
+     },
+     {
+      "image": "une façade tranquille ; un chapeau passe, puis une chaussure, puis un monsieur, à l'horizontale",
+      "mouvement": "tout traverse l'image de gauche à droite",
+      "son": "silence, puis un cri au loin",
+      "bandeau": "QUI A CRIÉ ?"
+     }
+    ],
+    "pourquoi": "la première image pose la question toute seule : pourquoi un homme aussi gentil est-il entouré de gens coiffés à l'horizontale ? On voit le danger et la douceur ensemble. Le bébé lion qui se bouche les oreilles devient le signal du premier cri, à 8 secondes, et le monsieur qui passe garde sa surprise pour le deuxième, à 33 secondes."
+   }
+  }
+ }
+}

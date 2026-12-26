@@ -150,6 +150,7 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "maternite-lumiere": { n: "140", slug: "maternite-lumiere", dossier: "maternite" },
   "humour-cinema-rire": { n: "141", slug: "humour-cinema-rire", dossier: "cinerire" },
   "humour-tas-mange": { n: "142", slug: "humour-tas-mange", dossier: "tasmange" },
+  "humour-lionceau": { n: "143", slug: "humour-lionceau", dossier: "lionceau" },
   "regle-pull": { n: "89", slug: "regle-pull", dossier: "pull" },
 };
 const id = process.argv[2];

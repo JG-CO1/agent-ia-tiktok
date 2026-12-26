@@ -124,6 +124,6 @@ Pour toutes les vidéos pas encore livrées (à partir du lot 50 et du film) : m
 
 ## Priorités du 26 décembre 2026 (ordres de Gabriel, 12 h 20, 12 h 50 et 12 h 57)
 
-1. Le Short « T'as mangé ? » (`docs/SHORT-MAMIE-TAS-MANGE.md`), dans `output/video_C_tas_mange` : décors, plans, bruitages et deux miniatures prêts ; restent les voix, le rendu et les contrôles.
+1. Le Short « T'as mangé ? » (`docs/SHORT-MAMIE-TAS-MANGE.md`) : livré dans `output/video_C_tas_mange`, deux versions sonores. Le Short « Petit rugissement ? » (`docs/SHORT-LIONCEAU.md`, 26 décembre) : `output/video_C_lionceau`, deux versions sonores, deux miniatures. Aucun des deux n'est publié avant l'accord de Gabriel.
 2. « Niveau 99 » version 2 (`docs/NIVEAU-99-COMBATS.md`) : planche des tenues validée ; ensuite l'essai du combat contre Bako, les autres combats, le film entier, puis les Shorts. Rien n'est publié avant son accord.
 3. **En pause** : les lots 52 à 54 et les longues L1 à L6 (la limite hebdomadaire se réinitialise le jeudi 31 décembre à 17 h).

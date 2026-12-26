@@ -8,6 +8,7 @@ Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique 
 - normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
   Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
+import os
 import re, json, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
@@ -25,7 +26,10 @@ SR = 44100
 id_ = sys.argv[1] if len(sys.argv) > 1 else "longue-dimanche"
 D = Path("histoires/sorties") / id_
 M = json.load(open(D / "minutage.json"))
-FIN = M["duree"]
+# PLAGE=a,b (secondes du film) : ne mixer qu'un extrait (essai d'un combat) ; sorties mixage-extrait.wav / .m4a
+PLAGE = [float(x) for x in os.environ["PLAGE"].split(",")] if os.environ.get("PLAGE") else None
+NOM = "mixage-extrait" if PLAGE else "mixage"
+FIN = PLAGE[1] - PLAGE[0] - 0.5 if PLAGE else M["duree"]
 N = int((FIN + 0.5) * SR)
 
 def lire(chemin, mono=True):
@@ -40,6 +44,7 @@ def lire(chemin, mono=True):
     return np.frombuffer(brut, np.float32).copy()
 
 def cale(x, n=N):
+    if PLAGE: x = x[int(PLAGE[0] * SR):]
     out = np.zeros(n, np.float32)
     out[: min(n, len(x))] = x[:n]
     return out
@@ -67,6 +72,16 @@ duck_s = 10 ** (-3.0 * act / 20)
 # bruitages
 bus = np.zeros(N, np.float32)
 sons = json.load(open(D / "sons.json")) if (D / "sons.json").exists() else []
+if PLAGE:  # les sons déjà commencés avant l'extrait (ambiances) sont pris en route
+    rogne = []
+    for s in sons:
+        t = s["t"] - PLAGE[0]
+        if t < 0:
+            if s.get("enveloppe") is None and not s.get("boucle"): continue
+            if (s.get("duree") or 0) + t <= 0.1: continue
+            s = {**s, "duree": s["duree"] + t, "enveloppe": [[x + t, y] for x, y in s.get("enveloppe") or [[0, 1]]], "boucle": s.get("boucle")}; t = 0
+        rogne.append({**s, "t": t})
+    sons = rogne
 manquants = []
 cache = {}
 for s in sons:
@@ -116,6 +131,7 @@ _v = (act > 0.5) & (musique != 0)
 _db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[_v] ** 2)) + 1e-9)
 print(f"niveaux RMS pendant la voix : voix {_db(voix):.1f} dBFS, musique {_db(musique * duck_m):.1f}, bruitages {_db(bus * duck_s):.1f}")
 np.save(D / "mixage-brut.npy", mix[:0])  # (réservé)
+a_ = np.abs(mix); mix = np.where(a_ > 0.8, np.sign(mix) * (0.8 + 0.19 * np.tanh((a_ - 0.8) / 0.19)), mix)  # les coups du combat s'arrondissent au lieu d'être coupés net
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")
 brut_wav = D / "mixage-brut.wav"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(brut_wav)], input=pcm.tobytes(), check=True)
@@ -123,16 +139,20 @@ subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-
 # normalisation et sortie stéréo
 mesure = lambda f: subprocess.run(["ffmpeg", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 norm_wav = D / "mixage-norm.wav"
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-3.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(norm_wav)], check=True)
+if PLAGE:  # un combat garde ses écarts (vrai silence, puis le coup) : un seul gain pour tout, et un limiteur pour les crêtes
+    _r = mesure(brut_wav); _g0 = -16 - float(re.search(r"I:\s+(-?[\d.]+)", _r[_r.rfind("Summary"):]).group(1))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", f"volume={_g0:.2f}dB,alimiter=limit=0.64:attack=2:release=60:level=false,aformat=channel_layouts=stereo", "-ar", str(SR), str(norm_wav)], check=True)
+else:
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-3.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(norm_wav)], check=True)
 # loudnorm en une passe s'arrête parfois 1 à 2 dB trop bas : un gain fixe finit d'arriver à −16 LUFS, sans dépasser −3,5 dBTP
 _r = mesure(norm_wav); _r = _r[_r.rfind("Summary"):]
 _i, _p = (float(re.search(m + r"\s+(-?[\d.]+)", _r).group(1)) for m in ("I:", "Peak:"))
 _g = min(-16 - _i, -3.5 - _p)
 print(f"gain final {_g:+.1f} dB (mesuré {_i} LUFS, crête {_p} dBTP)")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(norm_wav), "-af", f"volume={_g:.2f}dB", "-ar", str(SR), str(D / "mixage.wav")], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(norm_wav), "-af", f"volume={_g:.2f}dB", "-ar", str(SR), str(D / f"{NOM}.wav")], check=True)
 norm_wav.unlink()
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(D / "mixage.wav"), "-c:a", "aac", "-b:a", "192k", str(D / "mixage.m4a")], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(D / f"{NOM}.wav"), "-c:a", "aac", "-b:a", "192k", str(D / f"{NOM}.m4a")], check=True)
 brut_wav.unlink()
-r = mesure(D / "mixage.wav")
+r = mesure(D / f"{NOM}.wav")
 print(r[r.rfind("Summary"):][:400])
 print(f"{len(sons)} sons, {len(cache)} fichiers, durée {N/SR:.1f} s")

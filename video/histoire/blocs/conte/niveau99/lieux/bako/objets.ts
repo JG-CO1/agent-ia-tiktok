@@ -1,5 +1,4 @@
 /** Lieu « bako » : ce qui bouge sans être quelqu'un (linteau, lanterne, tabouret, vent, poussière, cailloux, souvenir, fantôme bleu). PUR, fonctions de T. */
-import { poussiere } from "../../../atelier/decors";
 import { bx, cy, liste, sp, type ListeO } from "../../../atelier/dessin";
 import { personnage, type ActeurM } from "../../../atelier/persos";
 import { PI, alea, borne, k01, lisse, mel, tr, type M4, type V3 } from "../../../fleurs/poses";
@@ -9,6 +8,10 @@ import { ARCHE, CORNICHE, PIERRE, PILIER, SOMBRE, Z_MUR } from "./decor";
 import { LANTERNE, NINO0, TABOURET, jeu, lent } from "./jeu";
 import { ETOILE, dalles, lache } from "./sol";
 
+/** Poussière en l'air devant un ciel clair : le grain rapetisse au lieu de s'assombrir (la poussière d'atelier baisse sa lumière : devant ce ciel, elle ferait des points noirs). */
+function poussiereClaire(L: ListeO, T: number, z: { c: V3; s: V3 }, n: number, c: string, lum: number): void {
+  const b = (x: number) => x - Math.floor(x); for (let i = 0; i < n; i++) { const u = b(alea(i * 3) + T * 0.012 * (0.5 + alea(i))), v = b(alea(i * 5) - T * 0.02 * (0.3 + alea(i * 7))), w = b(alea(i * 11) + T * 0.009), k = Math.sin(Math.PI * u) * Math.sin(Math.PI * v), e = (0.012 + 0.016 * alea(i * 13)) * Math.min(1, 1.6 * k); if (k < 0.1) continue; bx(L, [z.c[0] + (u - 0.5) * z.s[0] + 0.1 * Math.sin(T * 0.7 + i), z.c[1] + (v - 0.5) * z.s[1], z.c[2] + (w - 0.5) * z.s[2]], [e, e, e], c, "lum", [i, i * 2, 0], null, lum, false); }
+}
 /** Bouffée de poussière : des boules pâles qui s'ouvrent, montent un peu et fondent. `dir` = où elle part ; `u` = temps à donner déjà ralenti si besoin. */
 export function bouffee(L: ListeO, p: V3, u: number, o: { n?: number; r?: number; dir?: V3; duree?: number; g?: number; c?: string; e?: number; plat?: boolean } = {}): void {
   const D = o.duree ?? 1.1, k = u / D; if (k <= 0 || k >= 1) return; const n = o.n ?? 14, R = o.r ?? 1.2, dir = o.dir ?? [0, 0, 0], x = 1 - (1 - k) ** 2.6;
@@ -63,7 +66,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 }
 /** Ce qui se voit sans peser : vent, poussière, souvenirs. */
 export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, poing: V3 | null): void {
-  const k = K(d), a = deb(d, "COU-1"); poussiere(L, T, { c: [-2, 3.4, 0], s: [17, 6, 11] }, 70, "#F4F6FF", 0.95);
+  const k = K(d), a = deb(d, "COU-1"); poussiereClaire(L, T, { c: [-2, 3.4, 0], s: [17, 6, 11] }, 70, "#FFFFFF", 1.15);
   if (T > a - 0.5 && T < deb(d, "COM-1") && !v2(d)) {
     const u = lent(d, T), u1 = u - lent(d, k.coup1 + 0.04), u2 = u - lent(d, k.bouffee + 0.12), p: V3 = [-1.8, 3.0, 0.75]; souffle(L, u1, 3, T); souffle(L, u2, 500, T, true);
     onde(L, p, -PI / 2, u1, 0, { r: 2.7, duree: 0.6 }); onde(L, p, -PI / 2, u2, 0, { r: 2.7, duree: 0.6 });

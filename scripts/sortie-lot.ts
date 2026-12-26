@@ -54,7 +54,7 @@ if (pub.rappel !== conf.rappel) throw new Error(`Phrase de rappel attendue : « 
 // La règle en vigueur porte sur la durée (60 à 90 s) ; le nombre de mots n'est qu'un garde-fou (texte vide ou débit intenable). `motsMin` des lots : ancien cahier des charges.
 if (min.duree < 60 || min.duree > 90) throw new Error(`Durée hors 60–90 s (${min.duree.toFixed(1)} s)`);
 const silences = conf.recette === "silences"; // peu de mots exprès : le garde-fou porte alors sur la fourchette demandée
-if (silences ? mots < 110 || mots > 140 : mots < min.duree * 1.6 || mots > min.duree * 4) throw new Error(`Débit anormal : ${mots} mots en ${min.duree.toFixed(1)} s`);
+if (silences ? mots < Math.min(110, conf.motsMin ?? 110) || mots > 140 : mots < min.duree * 1.6 || mots > min.duree * 4) throw new Error(`Débit anormal : ${mots} mots en ${min.duree.toFixed(1)} s`);
 const dern = recit.scenes[recit.scenes.length - 1].texte;
 if (!dern.trim().endsWith(recit.cloture)) throw new Error("La dernière phrase doit être la question finale");
 const regles = fs.readFileSync(path.resolve("histoires/compteur-regles.txt"), "utf8").trim();

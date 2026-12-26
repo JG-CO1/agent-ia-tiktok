@@ -60,7 +60,7 @@ for (const l of LIEUX_IDS) {
 }
 // données complètes (personnages de tous les lieux) comme dans la composition : certains sons (balle, pas) suivent les trajectoires des acteurs
 const prepare = preparerConte(spec, minutage, { habitants: (mt) => hist.flatMap((h) => (typeof h.habitants === "function" ? h.habitants(mt) : [])), evenements: (mt) => Object.assign({}, ...hist.map((h) => (typeof h.evenements === "function" ? h.evenements(mt) : {}))) });
-const data = { ...(atelier ? preparerAtelier(spec, minutage) : prepare), mot, ev: { ...prepare.ev, ...ev }, fin: minutage.duree } as any;
+const data = { ...(atelier ? preparerAtelier(spec, minutage) : prepare), mot, ev: { ...prepare.ev, ...ev }, fin: minutage.duree, id } as any;
 
 const sons = LIEUX_IDS.flatMap((l) => fns[l](spec, minutage, (plans as any[]).filter((p) => p.def.lieu === l), data)).filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
 fs.writeFileSync(path.resolve("histoires/sorties", id, "sons.json"), JSON.stringify(sons, null, 1));

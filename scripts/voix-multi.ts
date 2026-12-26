@@ -12,8 +12,9 @@ import { synthesize } from "../src/voice/voice";
 import { chaine } from "../src/lib/config";
 
 /** `dit` : ce que la voix prononce (mêmes jetons que `texte`, ex. « Faïve-Èm » pour « FiveM ») ; `fond` : voix superposée à la réplique précédente (chœur), sans sous-titre ni mot minuté. */
-export type Replique = { qui: string; texte: string; dit?: string; pause_avant?: number; fond?: boolean };
-export type PersoVoix = { voice_id: string; hauteur?: number; vitesse?: number; stabilite?: number; style?: number; similarite?: number };
+/** `gain` (dB) : la même prise, plus bas ou plus fort. */
+export type Replique = { qui: string; texte: string; dit?: string; pause_avant?: number; fond?: boolean; gain?: number };
+export type PersoVoix = { voice_id: string; hauteur?: number; vitesse?: number; stabilite?: number; style?: number; similarite?: number; /** la même phrase redite = la MÊME prise, jamais regénérée */ meme_prise?: boolean };
 type SceneM = { texte: string; repliques?: Replique[] };
 export type SortieMulti = {
   mots: Array<{ texte: string; debut: number; fin: number; scene: number }>;
@@ -32,6 +33,7 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
   const modele = chaine().voix.modele;
   type Clip = { fond: boolean; fichier: string; debut: number; scene: number; qui: string; mots: Array<{ texte: string; debut: number; fin: number }>; fin: number };
   const clips: Clip[] = [];
+  const prises = new Map<string, { brut: string; al: { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] } }>();
   let t = 0.15;
   let n = 0;
   let dernierDebut = 0;
@@ -49,11 +51,16 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
         const c = JSON.parse(fs.readFileSync(cache, "utf8"));
         if (c.cle === cle) al = c.al;
       }
+      const deja = prises.get(cle);
+      if (!al && p.meme_prise && deja) {
+        fs.copyFileSync(deja.brut, brut); al = deja.al; fs.writeFileSync(cache, JSON.stringify({ cle, al }));
+      }
       if (!al) {
         al = (await synthesize(parle, brut, { voiceId: p.voice_id, model: modele, timestamps: true, reglages: { stabilite: p.stabilite, similarite: p.similarite, style: p.style, vitesse: p.vitesse } })) as typeof al;
         if (!al) throw new Error(`Pas de minutage pour la réplique ${nom}`);
         fs.writeFileSync(cache, JSON.stringify({ cle, al }));
       }
+      prises.set(cle, { brut, al: al! });
       // mots (alignement caractère par caractère)
       const mots: Clip["mots"] = [];
       let cur = "", st = 0;
@@ -69,7 +76,7 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
       const fin = mots[mots.length - 1].fin + 0.12;
       const traite = path.join(dossier, `${nom}.wav`);
       const h = p.hauteur ?? 1;
-      const filtre = [`atrim=0:${fin.toFixed(3)}`, "asetpts=PTS-STARTPTS", ...(h !== 1 ? ["aresample=48000", `asetrate=${Math.round(48000 * h)}`, "aresample=48000", `atempo=${(1 / h).toFixed(4)}`] : [])].join(",");
+      const filtre = [`atrim=0:${fin.toFixed(3)}`, "asetpts=PTS-STARTPTS", ...(h !== 1 ? ["aresample=48000", `asetrate=${Math.round(48000 * h)}`, "aresample=48000", `atempo=${(1 / h).toFixed(4)}`] : []), ...(rep.gain ? [`volume=${rep.gain}dB`] : [])].join(",");
       ff(["-i", brut, "-af", filtre, "-ar", "48000", "-ac", "1", traite]);
       let debut: number;
       if (rep.fond) debut = dernierDebut + (rep.pause_avant ?? 0.04);

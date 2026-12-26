@@ -264,6 +264,8 @@ import { ARCADE } from "./conte/arcade/Decor";
 import { sonsArcade } from "./conte/arcade/sons";
 import { TASMANGE } from "./conte/tasmange/Decor";
 import { sonsTasMange } from "./conte/tasmange/sons";
+import { LIONCEAU } from "./conte/lionceau/Decor";
+import { sonsLionceau } from "./conte/lionceau/sons";
 import { VETO } from "./conte/veto/Decor";
 import { sonsVeto } from "./conte/veto/sons";
 import { ONYVA } from "./conte/onyva/Decor";
@@ -466,6 +468,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   coiffeur: { ...COIFFEUR, sons: sonsCoiffeur, preparer: preparerAtelier },
   arcade: { ...ARCADE, sons: sonsArcade, preparer: preparerAtelier },
   tasmange: { ...TASMANGE, sons: sonsTasMange, preparer: preparerAtelier },
+  lionceau: { ...LIONCEAU, sons: sonsLionceau, preparer: preparerAtelier },
   veto: { ...VETO, sons: sonsVeto, preparer: preparerAtelier },
   onyva: { ...ONYVA, sons: sonsOnyva, preparer: preparerAtelier },
   wifi: { ...WIFI, sons: sonsWifi, preparer: preparerAtelier },

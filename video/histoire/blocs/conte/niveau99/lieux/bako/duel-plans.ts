@@ -21,9 +21,9 @@ void borne; void ({} as Repere);
 
 export const DUEL: PlanLong[] = [
   // ---------------------------------------------------------------- Il entre
-  S("01", "bpanneau", -0.12, "« Premier étage » : il passe sous l'arche, le linteau n'y résiste pas", ({ q, T, t }) => V(add(m3([1.9, 1.0, 6.4], [1.2, 1.0, 5.4], q), choc(T, t.linteau, 0.22)), [-1.7, 2.65, -4], 46, { flou: 0.06 })),
+  S("01", "bpanneau", -0.12, "« Premier étage » : il passe sous l'arche, le linteau n'y résiste pas", ({ q, T, t }) => V(add(m3([2.7, 1.0, 6.2], [2.5, 1.0, 5.3], q), choc(T, t.linteau, 0.22)), [-1.5, 2.65, -4], 46, { flou: 0.06 })),
   S("02", "bbako", 1.36, "BAKO SANS-PEUR : ses gantelets cognent, l'image s'arrête", ({ T, t }) => { const g = k01(T, t.clash - 0.2, t.clash), z = Math.min(1, Math.max(0, (T - t.clash) / 0.99)); return { ...V(add(m3([0.9, 1.35, 0.7], [0.7, 1.3, 0.2], g + 0.12 * z), choc(T, t.clash, 0.2, 0.3)), [-2.1, 3.15, -4.6], 48, { flou: 0.12, sx: 0.33 }), carton: T >= t.clash && T < t.reprise ? { nom: "BAKO SANS-PEUR", niveau: "NIVEAU 20", k: T - t.clash, cote: "d" } : undefined }; }),
-  S("03", "bjamais", -0.42, "Un géant s'approche d'un moustique", ({ q, T }) => V(add(m3([-1.4, 0.6, 4.7], [-1.5, 0.7, 4.4], q), [0, 0.03 * Math.sin(T * 9), 0]), m3([-0.4, 2.4, -3], [1.3, 2.5, -1.6], q), 56, { flou: 0.08 })),
+  S("03", "bjamais", -0.42, "Un géant s'approche d'un moustique", ({ q, T }) => V(add(m3([1.9, 0.7, 5.4], [1.5, 0.75, 5.0], q), [0, 0.03 * Math.sin(T * 9), 0]), m3([-0.7, 2.35, -2], [0.75, 2.45, -1], q), 54, { flou: 0.08 })),
   S("04", "bneuf", -0.2, "« 9 ? Ils m'envoient un 9 ? »", ({ q }) => V(m3([-0.6, 1.0, 8.2], [-0.4, 1.05, 7.6], q), [0.75, 2.45, 0], 43, { flou: 0.18 })),
   S("05", "bfinenvoient", 0.5, "« Personne m'envoie. »", ({ q, d, T }) => V(m3([1.75, 1.75, 1.55], [1.35, 1.72, 1.35], q), add(tn(d, T), [0, -0.12, 0]), 34, { flou: 0.55 })),
   S("06", "bfinenvoient", 2.62, "« J'viens chercher Cendre » : il éclate de rire", ({ q }) => V(m3([-2.75, 1.0, 4.7], [-2.7, 0.95, 4.45], q), [1.1, 2.6, 0], 48, { flou: 0.12 })),
@@ -50,7 +50,7 @@ export const DUEL: PlanLong[] = [
   S("25", "breleve", 8.4, "Les deux pieds dans la mâchoire", ({ T, t }) => V(add(m3([0.3, 3.5, 6.3], [0.1, 3.6, 5.8], k01(T, t.pieds - 0.15, t.pieds + 0.25)), choc(T, t.pieds + 0.066, 0.26, 0.3)), [0.15, 3.85, 0.3], 47, { flou: 0.03 })),
   S("26", "breleve", 8.92, "L'étai casse, la poutre lui tombe sur la tête", ({ T, t, q }) => V(add(add(m3([-0.6, 1.5, 9.6], [-0.8, 1.6, 9.0], q), choc(T, t.etai, 0.12, 0.3)), choc(T, t.tete, 0.2, 0.35)), [-0.55, 3.35, -0.2], 47, { flou: 0.04 })),
   S("27", "breleve", 10.12, "La rafale", ({ T, t }) => V(add([1.3, 1.25, 4.1], [0.05 * Math.sin(T * 58), 0.05 * Math.sin(T * 67), 0]), [mel(0.3, -0.6, k01(T, t.rafale0 - 0.2, t.rafale0)), 1.75, -0.3], 47, { flou: 0.03 })),
-  S("28", "breleve", 10.72, "Vu du ventre de Bako : il hurle, il tape", ({ d, T }) => { const h = tn(d, T); return V(add(h, [-0.97 + 0.03 * Math.sin(T * 61), -0.14 + 0.03 * Math.sin(T * 73), 0.5]), add(h, [0, -0.2, 0]), 70, { flou: 0 }); }),
+  S("28", "breleve", 10.72, "De face, sous les poings : il hurle, il tape", ({ d, T, q }) => { const h = tn(d, T); return V(add(h, [-0.9 + 0.03 * Math.sin(T * 61), -0.5 + 0.03 * Math.sin(T * 73), mel(0.72, 0.62, q)]), add(h, [-0.12, -0.16, 0]), 72, { flou: 0 }); }),
   S("29", "breleve", 11.22, "Vu de loin : le géant bâille", ({ q }) => V(m3([1.6, 1.7, 10.4], [1.4, 1.7, 9.8], q), [-0.9, 2.75, -0.3], 42, { flou: 0.05 })),
   // ---------------------------------------------------------------- « Il a retapé »
   S("30", "bcoup2", -0.96, "Son ombre le couvre, il arme", ({ q, T, t }) => V(add(m3([2.0, 0.5, 1.2], [2.2, 0.45, 1.4], q), choc(T, t.coup2 - 0.72, 0.03, 0.7)), m3([-1.2, 3.0, -0.6], [-1.1, 2.55, -0.5], q), mel(58, 64, q), { flou: 0.05 })),
