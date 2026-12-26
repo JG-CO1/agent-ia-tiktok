@@ -47,8 +47,9 @@ export function decouper<T extends Repere>(recit: RecitBlocs, m: Minutage, plans
   return out;
 }
 
+/** Même tolérance que l'horloge des décors (conte/atelier/temps.ts) : une coupe qui tombe pile sur une image change la caméra ET le décor à cette image. */
 export function planCourant<T extends Repere>(plans: PlanMinute<T>[], t: number): PlanMinute<T> {
-  for (let i = plans.length - 1; i >= 0; i--) if (t >= plans[i].debut) return plans[i];
+  for (let i = plans.length - 1; i >= 0; i--) if (t >= plans[i].debut - 1e-6) return plans[i];
   return plans[0];
 }
 
