@@ -1,0 +1,266 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "defauts",
+  "episode": "marche-defauts",
+  "id": "marche-defauts",
+  "titre": "SUR CE MARCHÉ, ON VEND SES DÉFAUTS… ET QUELQU'UN A ACHETÉ LE MIEN 🧦",
+  "publication": {
+    "titre": "Sur ce marché, on vend ses DÉFAUTS… et quelqu'un a acheté le mien 🧦",
+    "bio": [
+      "J'ai vendu ma maladresse pour trois pièces. Le lendemain, j'étais parfaite.",
+      "Et plus personne me rattrapait."
+    ],
+    "question": "Et toi, ton défaut, il manquerait à qui ?",
+    "rappel": "Règle n°37 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Defauts",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai vendu mon pire défaut. Trois pièces.",
+      "gardee": true
+    },
+    {
+      "texte": "Un inconnu a acheté ma maladresse."
+    },
+    {
+      "texte": "Ce matin, ma timidité est partie avec un monsieur."
+    },
+    {
+      "texte": "Mon défaut a deux pieds gauches. Et il me manque."
+    },
+    {
+      "texte": "Depuis hier, je suis parfaite. C'est horrible."
+    }
+  ],
+  "twist": "Margot (12 ans, narratrice) renverse les verres, rate les marches, fait tomber le premier rang sur la photo de classe. Dans son village, le dimanche, il y a un marché où les gens vendent leurs défauts : une colère qui siffle, un retard, une timidité cachée derrière son étiquette. Elle vend sa maladresse, une petite chose à deux pieds gauches, pour trois pièces. Le lendemain, elle est parfaite : zéro verre cassé, zéro tache. Mais son père a toujours gardé une main derrière elle, au cas où ; et ce soir-là, sa main ne sait plus quoi faire. Elle court la racheter : trop tard. « Vendue. Un monsieur. Il a donné sa montre. » Elle rentre : cling. Son père est assis par terre, au milieu de sept assiettes cassées, la petite chose dans les bras. « Je voulais pas qu'elle parte chez des gens. » Elle la reprend, fait un pas, trébuche ; il la rattrape. Les défauts sont de petites créatures touchantes, jamais un handicap ni un trait physique ; personne n'est moqué.",
+  "cloture": "Et toi, ton défaut, il manquerait à qui ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "défaut",
+    "marché",
+    "Trois",
+    "montre",
+    "assiettes",
+    "rattrapée",
+    "main"
+  ],
+  "mots_rouges": [
+    "pire",
+    "maladresse",
+    "Vendue",
+    "Plus",
+    "Zéro"
+  ],
+  "voix_persos": {
+    "margot": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "marchand": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.55
+    },
+    "pere": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.56
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Trois pièces",
+      "texte": "J'ai vendu mon pire défaut. Trois pièces.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "J'ai vendu mon pire défaut. Trois pièces.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Deux pieds gauches",
+      "texte": "Ma maladresse. Elle a deux pieds gauches. Et elle me suivait partout.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Ma maladresse. Elle a deux pieds gauches. Et elle me suivait partout.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le marché",
+      "texte": "Le dimanche, dans mon village, les gens vendent leurs défauts. Une colère. Un retard. Une timidité, cachée derrière son étiquette.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Le dimanche, dans mon village, les gens vendent leurs défauts. Une colère. Un retard. Une timidité, cachée derrière son étiquette.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le premier rang",
+      "texte": "Moi, je renverse les verres. Je rate les marches. Sur la photo de classe, j'ai fait tomber tout le premier rang.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Moi, je renverse les verres. Je rate les marches. Sur la photo de classe, j'ai fait tomber tout le premier rang.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Pas reprise",
+      "texte": "Vous êtes sûre ? Ni repris, ni échangé. Sûre.",
+      "repliques": [
+        {
+          "qui": "marchand",
+          "texte": "Vous êtes sûre ? Ni repris, ni échangé.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "margot",
+          "texte": "Sûre.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Parfaite",
+      "texte": "Le lendemain, j'étais parfaite. Zéro verre. Zéro tache. Zéro marche ratée.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Le lendemain, j'étais parfaite. Zéro verre. Zéro tache. Zéro marche ratée.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Sa main",
+      "texte": "Mon père, lui, il a toujours gardé une main derrière moi. Au cas où. Ce soir-là… sa main, elle savait plus quoi faire.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Mon père, lui, il a toujours gardé une main derrière moi. Au cas où. Ce soir-là… sa main, elle savait plus quoi faire.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Plus personne",
+      "texte": "Plus personne me rattrapait.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Plus personne me rattrapait.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Vendue",
+      "texte": "Alors j'ai couru la racheter. Trop tard. Vendue. Un monsieur. Il a donné sa montre.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Alors j'ai couru la racheter.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "marchand",
+          "texte": "Trop tard. Vendue. Un monsieur. Il a donné sa montre.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Cling",
+      "texte": "Je suis rentrée. Dans la cuisine, ça faisait… cling.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Je suis rentrée. Dans la cuisine, ça faisait… cling.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Sept assiettes",
+      "texte": "Mon père. Assis par terre. Au milieu de sept assiettes cassées.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Mon père. Assis par terre. Au milieu de sept assiettes cassées.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Chez des gens",
+      "texte": "Je voulais pas qu'elle parte chez des gens. C'est la tienne.",
+      "repliques": [
+        {
+          "qui": "pere",
+          "texte": "Je voulais pas qu'elle parte chez des gens.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "pere",
+          "texte": "C'est la tienne.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Un pas",
+      "texte": "Je l'ai reprise. J'ai fait un pas. Il m'a rattrapée.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Je l'ai reprise. J'ai fait un pas.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "margot",
+          "texte": "Il m'a rattrapée.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, ton défaut, il manquerait à qui ?",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Et toi, ton défaut, il manquerait à qui ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

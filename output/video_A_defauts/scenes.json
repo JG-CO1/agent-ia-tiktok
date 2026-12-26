@@ -1,0 +1,529 @@
+{
+ "titre": "Sur ce marché, on vend ses DÉFAUTS… et quelqu'un a acheté le mien 🧦",
+ "duree_s": 74.28,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 170,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Trois pièces",
+   "debut_s": 0,
+   "fin_s": 3.2,
+   "texte": "J'ai vendu mon pire défaut. Trois pièces.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "J'ai vendu mon pire défaut. Trois pièces.",
+     "debut_s": 0.11,
+     "fin_s": 3.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "tire",
+     "debut_s": 0,
+     "duree_s": 1.19,
+     "image": "le marchand tire sur la petite chose accrochée à la chaussure de Margot : elle s'étire, elle lâche, trois pirouettes, le panier"
+    },
+    {
+     "id": "pieces",
+     "debut_s": 1.19,
+     "duree_s": 1.95,
+     "image": "trois pièces tombent dans la main de Margot ; la quatrième roule"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Deux pieds gauches",
+   "debut_s": 3.2,
+   "fin_s": 7.95,
+   "texte": "Ma maladresse. Elle a deux pieds gauches. Et elle me suivait partout.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Ma maladresse. Elle a deux pieds gauches. Et elle me suivait partout.",
+     "debut_s": 3.2,
+     "fin_s": 7.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "coucou",
+     "debut_s": 3.14,
+     "duree_s": 1.3,
+     "image": "elle se relève dans le panier, l'étiquette au cou, et nous salue"
+    },
+    {
+     "id": "gauches",
+     "debut_s": 4.44,
+     "duree_s": 1.49,
+     "image": "deux pieds gauches, un G sur chaque chaussure : trois pas, et par terre"
+    },
+    {
+     "id": "suivait",
+     "debut_s": 5.92,
+     "duree_s": 1.96,
+     "image": "le bout du muret : elle marche sur les lacets de Margot ; la main du père est déjà là"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le marché",
+   "debut_s": 7.95,
+   "fin_s": 16.6,
+   "texte": "Le dimanche, dans mon village, les gens vendent leurs défauts. Une colère. Un retard. Une timidité, cachée derrière son étiquette.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Le dimanche, dans mon village, les gens vendent leurs défauts. Une colère. Un retard. Une timidité, cachée derrière son étiquette.",
+     "debut_s": 7.95,
+     "fin_s": 16.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "marche",
+     "debut_s": 7.89,
+     "duree_s": 1.9,
+     "image": "le marché aux défauts : fanions, ballons, étals rayés ; ils arrivent tous les trois"
+    },
+    {
+     "id": "etals",
+     "debut_s": 9.79,
+     "duree_s": 1.6,
+     "image": "les gens vendent leurs défauts : la gourmandise, le bavardage, la paresse"
+    },
+    {
+     "id": "colere",
+     "debut_s": 11.39,
+     "duree_s": 1.07,
+     "image": "une colère : une bouilloire qui siffle et secoue ses casseroles ; un monsieur la caresse, elle ronronne"
+    },
+    {
+     "id": "retard",
+     "debut_s": 12.46,
+     "duree_s": 0.99,
+     "image": "un retard : l'escargot au réveil arrive après sa propre étiquette"
+    },
+    {
+     "id": "timidite",
+     "debut_s": 13.45,
+     "duree_s": 3.1,
+     "image": "une timidité, cachée derrière son étiquette : elle la baisse d'un doigt, nous voit, la remonte"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le premier rang",
+   "debut_s": 16.6,
+   "fin_s": 22.79,
+   "texte": "Moi, je renverse les verres. Je rate les marches. Sur la photo de classe, j'ai fait tomber tout le premier rang.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Moi, je renverse les verres. Je rate les marches. Sur la photo de classe, j'ai fait tomber tout le premier rang.",
+     "debut_s": 16.6,
+     "fin_s": 22.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "verre",
+     "debut_s": 16.54,
+     "duree_s": 1.83,
+     "image": "un verre : le bras trop long passe, l'eau part ; la main du père n'a pas bougé"
+    },
+    {
+     "id": "marches",
+     "debut_s": 18.37,
+     "duree_s": 1.22,
+     "image": "une marche ratée ; la petite chose dévale l'escalier en boule"
+    },
+    {
+     "id": "photo",
+     "debut_s": 19.59,
+     "duree_s": 3.14,
+     "image": "la photo de classe : tout le premier rang tombe comme des dominos ; l'éclair part exactement là"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Pas reprise",
+   "debut_s": 22.79,
+   "fin_s": 27.52,
+   "texte": "Vous êtes sûre ? Ni repris, ni échangé. Sûre.",
+   "repliques": [
+    {
+     "qui": "marchand",
+     "texte": "Vous êtes sûre ? Ni repris, ni échangé.",
+     "debut_s": 22.79,
+     "fin_s": 26.24
+    },
+    {
+     "qui": "margot",
+     "texte": "Sûre.",
+     "debut_s": 26.28,
+     "fin_s": 27.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "sure",
+     "debut_s": 22.73,
+     "duree_s": 1.3,
+     "image": "« Vous êtes sûre ? » : le marchand hausse un sourcil"
+    },
+    {
+     "id": "ni",
+     "debut_s": 24.03,
+     "duree_s": 2.19,
+     "image": "« Ni repris, ni échangé. » : il montre le panneau ; dans le panier, elle lève les yeux, sans comprendre"
+    },
+    {
+     "id": "part",
+     "debut_s": 26.22,
+     "duree_s": 1.24,
+     "image": "« Sûre. » : elle part sans se retourner ; la petite veut la suivre, la ficelle de l'étiquette la retient"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Parfaite",
+   "debut_s": 27.52,
+   "fin_s": 33.5,
+   "texte": "Le lendemain, j'étais parfaite. Zéro verre. Zéro tache. Zéro marche ratée.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Le lendemain, j'étais parfaite. Zéro verre. Zéro tache. Zéro marche ratée.",
+     "debut_s": 27.52,
+     "fin_s": 33.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "parfaite",
+     "debut_s": 27.46,
+     "duree_s": 2.21,
+     "image": "le lendemain : elle marche droit dans un couloir d'équerre"
+    },
+    {
+     "id": "zverre",
+     "debut_s": 29.67,
+     "duree_s": 0.95,
+     "image": "zéro verre : posé au millimètre"
+    },
+    {
+     "id": "ztache",
+     "debut_s": 30.62,
+     "duree_s": 1.1,
+     "image": "zéro tache : la goutte n'atteint jamais la nappe"
+    },
+    {
+     "id": "zmarche",
+     "debut_s": 31.72,
+     "duree_s": 1.71,
+     "image": "zéro marche ratée"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Sa main",
+   "debut_s": 33.5,
+   "fin_s": 42.11,
+   "texte": "Mon père, lui, il a toujours gardé une main derrière moi. Au cas où. Ce soir-là… sa main, elle savait plus quoi faire.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Mon père, lui, il a toujours gardé une main derrière moi. Au cas où. Ce soir-là… sa main, elle savait plus quoi faire.",
+     "debut_s": 33.5,
+     "fin_s": 41.67
+    }
+   ],
+   "plans": [
+    {
+     "id": "petite",
+     "debut_s": 33.44,
+     "duree_s": 1.26,
+     "image": "à quatre ans, sur un muret : la main de son père, ouverte derrière son dos"
+    },
+    {
+     "id": "huit",
+     "debut_s": 34.7,
+     "duree_s": 0.91,
+     "image": "à huit ans : la même main"
+    },
+    {
+     "id": "douze",
+     "debut_s": 35.61,
+     "duree_s": 1.18,
+     "image": "à douze ans : la même main"
+    },
+    {
+     "id": "cas",
+     "debut_s": 36.79,
+     "duree_s": 1.14,
+     "image": "« au cas où » : elle vacille, la main s'approche, elle se redresse"
+    },
+    {
+     "id": "soir",
+     "debut_s": 37.93,
+     "duree_s": 1.3,
+     "image": "ce soir-là : elle met la table sans une hésitation ; la main est ouverte dans le vide"
+    },
+    {
+     "id": "poche",
+     "debut_s": 39.23,
+     "duree_s": 2.82,
+     "image": "il regarde sa main, et la range dans sa poche"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Plus personne",
+   "debut_s": 42.11,
+   "fin_s": 44.28,
+   "texte": "Plus personne me rattrapait.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Plus personne me rattrapait.",
+     "debut_s": 42.11,
+     "fin_s": 44.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "personne",
+     "debut_s": 42.05,
+     "duree_s": 2.17,
+     "image": "le couloir, elle seule, toute droite, vue de loin"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Vendue",
+   "debut_s": 44.28,
+   "fin_s": 51.06,
+   "texte": "Alors j'ai couru la racheter. Trop tard. Vendue. Un monsieur. Il a donné sa montre.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Alors j'ai couru la racheter.",
+     "debut_s": 44.28,
+     "fin_s": 46.35
+    },
+    {
+     "qui": "marchand",
+     "texte": "Trop tard. Vendue. Un monsieur. Il a donné sa montre.",
+     "debut_s": 46.58,
+     "fin_s": 50.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "court",
+     "debut_s": 44.22,
+     "duree_s": 2.3,
+     "image": "elle court entre les étals qu'on replie"
+    },
+    {
+     "id": "panier",
+     "debut_s": 46.52,
+     "duree_s": 1.75,
+     "image": "« Trop tard. Vendue. » : le panier vide, l'étiquette rouge"
+    },
+    {
+     "id": "monsieur",
+     "debut_s": 48.28,
+     "duree_s": 1.45,
+     "image": "« Un monsieur. » : grand comme ça"
+    },
+    {
+     "id": "montre",
+     "debut_s": 49.72,
+     "duree_s": 1.28,
+     "image": "« sa montre. » : c'est celle de son père"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Cling",
+   "debut_s": 51.06,
+   "fin_s": 55.84,
+   "texte": "Je suis rentrée. Dans la cuisine, ça faisait… cling.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Je suis rentrée. Dans la cuisine, ça faisait… cling.",
+     "debut_s": 51.06,
+     "fin_s": 55.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "rentre",
+     "debut_s": 51,
+     "duree_s": 1.14,
+     "image": "elle rentre en courant ; tout au bout du couloir, la nuit à la fenêtre"
+    },
+    {
+     "id": "filet",
+     "debut_s": 52.14,
+     "duree_s": 1.03,
+     "image": "la porte de la cuisine : un filet de lumière"
+    },
+    {
+     "id": "cling",
+     "debut_s": 53.17,
+     "duree_s": 2.61,
+     "image": "une assiette sort en roulant, tourne sur sa tranche, se couche : cling"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Sept assiettes",
+   "debut_s": 55.84,
+   "fin_s": 60.97,
+   "texte": "Mon père. Assis par terre. Au milieu de sept assiettes cassées.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Mon père. Assis par terre. Au milieu de sept assiettes cassées.",
+     "debut_s": 55.84,
+     "fin_s": 60.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "ouvre",
+     "debut_s": 55.78,
+     "duree_s": 1.14,
+     "image": "elle pousse la porte"
+    },
+    {
+     "id": "effet",
+     "debut_s": 56.92,
+     "duree_s": 3.98,
+     "image": "tout ralentit : son père par terre au milieu des tessons suspendus ; la huitième assiette monte et lui revient dans la main, entière"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Chez des gens",
+   "debut_s": 60.97,
+   "fin_s": 64.74,
+   "texte": "Je voulais pas qu'elle parte chez des gens. C'est la tienne.",
+   "repliques": [
+    {
+     "qui": "pere",
+     "texte": "Je voulais pas qu'elle parte chez des gens.",
+     "debut_s": 60.97,
+     "fin_s": 62.81
+    },
+    {
+     "qui": "pere",
+     "texte": "C'est la tienne.",
+     "debut_s": 63.06,
+     "fin_s": 64.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "gens",
+     "debut_s": 60.91,
+     "duree_s": 2.1,
+     "image": "« Je voulais pas qu'elle parte chez des gens. » : de face, un peu honteux"
+    },
+    {
+     "id": "tienne",
+     "debut_s": 63,
+     "duree_s": 1.68,
+     "image": "« C'est la tienne. » : il la tend à deux mains"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Un pas",
+   "debut_s": 64.74,
+   "fin_s": 70.22,
+   "texte": "Je l'ai reprise. J'ai fait un pas. Il m'a rattrapée.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Je l'ai reprise. J'ai fait un pas.",
+     "debut_s": 64.74,
+     "fin_s": 67.27
+    },
+    {
+     "qui": "margot",
+     "texte": "Il m'a rattrapée.",
+     "debut_s": 68.18,
+     "fin_s": 69.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "reprise",
+     "debut_s": 64.68,
+     "duree_s": 1.3,
+     "image": "elle la serre contre elle"
+    },
+    {
+     "id": "pas",
+     "debut_s": 65.97,
+     "duree_s": 2.15,
+     "image": "un seul pas : ses deux pieds s'emmêlent ; tout s'arrête presque"
+    },
+    {
+     "id": "rattrape",
+     "debut_s": 68.12,
+     "duree_s": 2.04,
+     "image": "la main arrive exactement là où elle a toujours été"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "La question",
+   "debut_s": 70.22,
+   "fin_s": 73.24,
+   "texte": "Et toi, ton défaut, il manquerait à qui ?",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Et toi, ton défaut, il manquerait à qui ?",
+     "debut_s": 70.22,
+     "fin_s": 72.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 70.16,
+     "duree_s": 4.07,
+     "image": "le dimanche d'après, tous les trois ; elle trébuche, ils la soulèvent, et nous regardent"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ton défaut, il manquerait à qui ?"
+}
