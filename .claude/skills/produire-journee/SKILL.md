@@ -22,9 +22,12 @@ Entrée : une date AAAA-MM-JJ (par défaut : aujourd'hui + `avance_production_jo
 2. Skill `veille-claude` → `data/plans/<date>.json` (3 sujets + 1 ou 2 sujets de réserve).
 3. Pour chaque créneau 1, 2, 3 : `npm run fm -- nouveau <date> <n> <slug>`, puis skill `ecrire-episode`
    (la personnalité d'Ecto — colère, accessoire différent à chaque vidéo, lancer — est décrite dans `ecrire-episode` §2 bis ; varier les accessoires d'une vidéo à l'autre de la journée aussi)
-   jusqu'à un `qc.json` avec `"publiable": true` (revue visuelle comprise). Si un sujet échoue 3 fois,
+   jusqu'à un `qc.json` avec `"publiable": true` (revue visuelle comprise). **Tous les jours**, avant `fm valider` :
+   5 accroches candidates notées et enregistrées avec `npm run fm -- hook --episode <id> "…" ×5` (`ecrire-episode` §2 ;
+   sans elles, `valider` refuse l'épisode). Si un sujet échoue 3 fois,
    passer au sujet de réserve.
-4. Écrire `data/plans/<date>-bilan.md` : pour chaque créneau, id, statut, durée, points d'attention.
+4. Écrire `data/plans/<date>-bilan.md` : pour chaque créneau, id, statut, durée, points d'attention, et l'accroche retenue
+   avec les 4 autres (copiées de `episodes/<id>/accroches.json`).
    Ne jamais déclarer prêt un épisode dont le QC n'est pas publiable.
 5. Ne lance pas `fm revue` ni `fm publier` : le workflow le fait ensuite avec ses propres identifiants.
 

@@ -69,7 +69,9 @@ Studio Fantôme — commandes (npm run fm -- <commande>)
   Veille
     veille [--jours 7]         Collecte les sujets candidats (GitHub, changelog, Anthropic, HN)
     idees <fichier.json>       Classe ≥ 10 idées notées par critère (calcul /100 en code) → data/idees/<date>.json
-    hook "<accroche>" […]      Note des accroches /100 (clarté, curiosité, précision, enjeu, promesse) et signale les pièges
+    hook "<accroche>" […] [--episode <id>]
+                               Note des accroches /100 (clarté, curiosité, précision, enjeu, promesse) et signale les pièges ;
+                               --episode enregistre les 5 candidates (episodes/<id>/accroches.json, exigé par valider et qc)
     repo <owner/repo>          Faits vérifiés sur un dépôt GitHub (existence, licence, activité…)
     viral <sous-commande>      Viral Intelligence System histoire-roblox (fm viral aide ; docs/VIRAL.md)
 
@@ -155,7 +157,8 @@ async function main() {
       if (raw.includes("A_REMPLIR")) throw new FmError("Des champs « A_REMPLIR » restent à compléter.", "validation");
       const ep = loadEpisode(id);
       const { editorialLint } = await import("./qc/editorial");
-      const issues = editorialLint(ep);
+      const { controleAccroches, FICHIER_ACCROCHES } = await import("./qc/accroches");
+      const issues = [...editorialLint(ep), ...controleAccroches(ep, readJson(episodeFile(id, FICHIER_ACCROCHES)))];
       for (const i of issues) log(i.bloquant ? "erreur" : "warn", "validation", i.message);
       if (issues.some((i) => i.bloquant)) throw new FmError("Validation éditoriale : corrections nécessaires.", "validation");
       if (ep.statut === "brouillon") {
@@ -439,8 +442,15 @@ async function main() {
     }
     case "hook": {
       // fm hook "<accroche>" ["<autre>" …] : note chaque accroche /100 (règles lisibles) ; la vérité reste à prouver par les sources
+      // --episode <id> : enregistre aussi les candidates notées dans episodes/<id>/accroches.json (exigé par fm valider)
       const { classerHooks } = await import("./veille/scoring");
       if (!args.length) throw new FmError("Donne au moins une accroche entre guillemets.", "hook");
+      if (typeof flags.episode === "string") {
+        const { traceAccroches, FICHIER_ACCROCHES, ACCROCHES_MIN } = await import("./qc/accroches");
+        const ep = loadEpisode(flags.episode);
+        fs.writeFileSync(episodeFile(ep.id, FICHIER_ACCROCHES), JSON.stringify(traceAccroches(args), null, 2) + "\n");
+        log(args.length >= ACCROCHES_MIN ? "ok" : "warn", "hook", `${args.length} accroche(s) enregistrée(s) dans episodes/${ep.id}/${FICHIER_ACCROCHES}${args.length >= ACCROCHES_MIN ? "" : ` (${ACCROCHES_MIN} exigées par fm valider)`}`);
+      }
       for (const h of classerHooks(args)) {
         console.log(`${String(h.score).padStart(3)}/100  ${h.texte}`);
         console.log(`        ${Object.entries(h.detail).map(([k, v]) => `${k} ${v}`).join(" · ")}`);

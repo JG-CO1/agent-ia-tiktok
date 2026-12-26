@@ -20,7 +20,8 @@ Retenir les meilleures en variant les catégories de la journée.
 ## 2. Cinq hooks
 Depuis le 2026-12-08 il n'y a plus d'ouverture imposée : les 5 hooks sont **5 façons de dire le résultat en ≤ 12 mots**, avec 5 leviers différents, compréhensibles par quelqu'un qui ne code pas (voir `ecrire-episode` §2). Jamais « Arrête de scroller » ni un début déjà utilisé dans les 10 dernières vidéos.
 Aides : `viral-hooks`, `hook-anatomy`. Chaque hook doit être compris tout de suite, créer de la curiosité, annoncer une promesse précise, correspondre au contenu réel.
-`npm run fm -- hook "<hook 1>" "<hook 2>" …` classe les hooks /100 (aide au tri, pas une prédiction). Choisir le meilleur dont **chaque fait est prouvé** ; citer les 4 autres dans le bilan.
+`npm run fm -- hook --episode <id> "<hook 1>" … "<hook 5>"` classe les hooks /100 (aide au tri, pas une prédiction) et les enregistre dans `episodes/<id>/accroches.json`, que `fm valider` et `fm qc` exigent. Choisir le meilleur dont **chaque fait est prouvé** ; citer les 4 autres dans le bilan.
+**Cette étape se fait pour chaque vidéo, tous les jours**, même quand le reste du moteur (radar, 10 idées) n'est pas lancé.
 Les exemples « il construit ton business pendant que tu dors », « ce repo transforme Claude en employé » ne sont **pas des affirmations à reprendre** : seulement ce que la source prouve.
 
 ## 3. Script et démonstration d'abord

@@ -41,12 +41,17 @@ annonçait d'emblée un résultat concret et impressionnant. Donc :
 **Le bénéfice qui suit l'ouverture** est l'accroche du sujet : il doit **créer un manque** (curiosité, enjeu,
 surprise) que seule la suite de la vidéo comble, et rester **vrai et sourcé** (pas de piège à clics).
 
-**Méthode obligatoire (pour l'accroche du sujet) :**
-1. Écrire **5 accroches candidates**, chacune avec un levier différent (liste ci-dessous).
-2. Noter chacune de 1 à 5 sur : *curiosité* (on veut la suite ?), *précision* (chiffre, nom, résultat
-   concret), *enjeu personnel* (« toi », ce que tu gagnes ou risques), *vérité* (100 % soutenue par les sources).
-3. Garder la meilleure (total le plus haut, vérité = 5 obligatoire). Citer les 4 autres dans
-   le bilan de fin (ne pas ajouter de champ à `episode.json`).
+**Méthode obligatoire, tous les jours (Trend Radar ou non, mode automatique compris) — elle porte sur `accroche`,
+la 1re phrase qui dit le résultat :**
+1. Écrire **5 accroches candidates** (≤ 12 mots chacune), chacune avec un levier différent (liste ci-dessous).
+2. Les noter et les enregistrer en une commande :
+   `npm run fm -- hook --episode <id> "<accroche 1>" "<accroche 2>" "<accroche 3>" "<accroche 4>" "<accroche 5>"`
+   (écrit `episodes/<id>/accroches.json`). Juger aussi la *vérité* : chaque fait doit être sourcé.
+3. Garder la meilleure dont chaque fait est prouvé, la copier dans `accroche` (et au début de la voix de la scène 1).
+   Si ce n'est pas la mieux notée, dire pourquoi dans le bilan. Changer d'accroche plus tard = relancer `fm hook --episode`
+   avec la nouvelle parmi les 5.
+4. `fm valider` et `fm qc` **refusent** une vidéo (publiée à partir du 29/12/2026) sans ce fichier, avec moins de 5 candidates
+   distinctes, ou dont l'accroche n'est pas parmi elles. Le bilan cite l'accroche retenue et les 4 autres.
 
 **Leviers qui marchent :**
 - Erreur / risque : « Tu fais sûrement cette erreur avec Claude Code. »
@@ -163,8 +168,9 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
   la sourcer ou la retirer.
 
 ## 5 bis. Moteur Phantom (idées, hooks, packaging)
-Le sujet vient du classement `fm idees` (skill `moteur-idees`). L'accroche (1re phrase, le résultat) est choisie parmi 5 versions
-notées avec `npm run fm -- hook "…" "…"` (aide au tri) ; seul un hook dont **chaque fait est sourcé** peut être retenu.
+Le sujet vient du classement `fm idees` (skill `moteur-idees`, lundi et jeudi). L'accroche (1re phrase, le résultat) est choisie
+**chaque jour** parmi 5 versions notées et enregistrées avec `npm run fm -- hook --episode <id> "…" ×5` (voir §2) ; seul un hook
+dont **chaque fait est sourcé** peut être retenu.
 
 ## 6. Publication
 - `titre` ≤ 70 caractères, promesse claire, sans clickbait mensonger.
@@ -179,6 +185,7 @@ notées avec `npm run fm -- hook "…" "…"` (aide au tri) ; seul un hook dont 
   apprendre à un autre modèle ? ». Elle apparaît dans la fiche de revue et sur la page des légendes (aucune API ne l'épingle seule).
 
 ## 7. Production (corriger puis relancer à chaque échec)
+0. `npm run fm -- hook --episode <id> "…" "…" "…" "…" "…"` (les 5 accroches, §2 ; sans elles `valider` refuse)
 1. `npm run fm -- valider <id>`
 2. `npm run fm -- verifier <id>`, puis déléguer au sous-agent **verificateur** ; appliquer ses corrections
    (puis `verifier` à nouveau si le texte a changé).

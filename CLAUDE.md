@@ -21,6 +21,7 @@ portent le jugement éditorial. Lis `docs/ARCHITECTURE.md` pour la vue d'ensembl
 npm run fm -- veille                      # collecte des sujets -> data/veille/, data/backlog.json
 npm run fm -- repo owner/nom              # faits GitHub réels (étoiles, licence, activité, SKILL.md)
 npm run fm -- nouveau AAAA-MM-JJ <1|2|3> <slug>
+npm run fm -- hook --episode <id> "…" ×5 # 5 accroches notées -> accroches.json (exigé par valider et qc)
 npm run fm -- valider <id>                # schéma + règles éditoriales
 npm run fm -- verifier <id>               # sources archivées + citations exactes + faits GitHub
 #   -> sous-agent `verificateur` : contrôle du SENS, puis `fm verdict <id> <aN> ok|ko --note …`

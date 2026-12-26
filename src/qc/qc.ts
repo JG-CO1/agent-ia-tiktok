@@ -14,6 +14,7 @@ import { tokenizeScenes } from "../core/text";
 import { narration, type Episode } from "../schema/episode";
 import { trouverDoublon, type EntreeHistorique } from "./doublon";
 import { editorialLint } from "./editorial";
+import { controleAccroches, FICHIER_ACCROCHES } from "./accroches";
 import { spellCheck } from "./spell";
 import { ghostVersion } from "../lib/ghost";
 export { ghostVersion };
@@ -82,7 +83,7 @@ export async function runQc(ep: Episode, opts: { visuel?: "ok" | "ko"; note?: st
   const add = (nom: string, ok: boolean, bloquant: boolean, detail: string) => checks.push({ nom, ok, bloquant, detail });
 
   // 1. Règles éditoriales
-  const lint = editorialLint(ep);
+  const lint = [...editorialLint(ep), ...controleAccroches(ep, readJson(episodeFile(ep.id, FICHIER_ACCROCHES)))];
   const blocking = lint.filter((i) => i.bloquant);
   add("regles_editoriales", blocking.length === 0, true, blocking.map((i) => i.message).join(" | ") || `${lint.length} remarque(s) non bloquante(s)`);
   for (const i of lint.filter((x) => !x.bloquant)) add("remarque", false, false, i.message);
