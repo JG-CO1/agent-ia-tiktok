@@ -35,6 +35,105 @@
     ],
     "pourquoi": "on comprend sans le son : un petit nombre, un grand nombre, une porte, et un enfant caché qui regarde"
    }
+  },
+  "niveau99-ep2": {
+   "n": "137",
+   "dossier": "video_S_niveau99_ep2",
+   "fichier": "NIVEAU_99_EP2.mp4",
+   "lettre": "S",
+   "debutTitre": "Pour le venger",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "Nino, chiffre 1 au-dessus de la tête, la main posée sur la Borne de la place",
+      "mouvement": "il tourne la tête vers nous, les passants avancent derrière lui, la Borne s'allume",
+      "son": "bourdonnement de la Borne, pas sur les pavés",
+      "bandeau": "NIVEAU 1 CONTRE 20"
+     },
+     {
+      "image": "Bako, 20, explose de rire devant un enfant qui lui arrive à la taille",
+      "mouvement": "il tape dans ses mains, la poussière tombe du plafond",
+      "son": "rire, pierre qui craque",
+      "bandeau": "ILS M'ENVOIENT UN 9"
+     },
+     {
+      "image": "un géant suspendu dans le vide, tenu par une petite main",
+      "mouvement": "les blocs du sol tombent dans les nuages",
+      "son": "vent, pierres, souffle",
+      "bandeau": "LÂCHE PAS"
+     }
+    ],
+    "pourquoi": "le Short démarre sur l'enjeu : un tout petit chiffre, un grand chiffre écrit en haut, et un souvenir qu'on ne donne pas ; la chute de Bako n'est pas montrée d'avance"
+   }
+  },
+  "niveau99-ep3": {
+   "n": "138",
+   "dossier": "video_S_niveau99_ep3",
+   "fichier": "NIVEAU_99_EP3.mp4",
+   "lettre": "S",
+   "debutTitre": "Ce matin",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une femme en larmes, main tendue, qui recule d'un pas dans l'entrée",
+      "mouvement": "elle se retourne vers Nino, qui arrive sans s'arrêter",
+      "son": "souffle, vaisselle cassée, pas",
+      "bandeau": "ELLE L'A RECONNU"
+     },
+     {
+      "image": "un homme arrêté devant un miroir, poing levé",
+      "mouvement": "le reflet lève le poing en même temps que lui",
+      "son": "silence, tic-tac",
+      "bandeau": "T'ES QUI, TOI ?"
+     },
+     {
+      "image": "un téléphone qui sonne autour du cou d'une vieille dame, niveau 60",
+      "mouvement": "le combiné tremble, elle ne bouge pas",
+      "son": "sonnerie",
+      "bandeau": "DÉCROCHE"
+     }
+    ],
+    "pourquoi": "on voit une mère pleurer devant un enfant qui ne la reconnaît pas : la question se pose sans le son"
+   }
+  },
+  "niveau99-ep4": {
+   "n": "139",
+   "dossier": "video_S_niveau99_ep4",
+   "fichier": "NIVEAU_99_EP4.mp4",
+   "lettre": "S",
+   "debutTitre": "Mon frère",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "le poing d'Elio, 61, qui part vers le 99 dans l'encadrement de la porte",
+      "mouvement": "l'impact souffle les papiers, le chrono démarre à l'écran",
+      "son": "coup sourd, assiettes, tic-tac",
+      "bandeau": "4 SECONDES"
+     },
+     {
+      "image": "une bille dorée dans une main géante, un enfant de 97 en face",
+      "mouvement": "la main s'ouvre, la lumière monte sur les deux visages",
+      "son": "tintement, vent",
+      "bandeau": "FRAPPE PAS"
+     },
+     {
+      "image": "une larme qui tombe du menton d'un géant",
+      "mouvement": "elle s'écrase sur le parquet",
+      "son": "une goutte, puis plus rien",
+      "bandeau": "IL A PLEURÉ"
+     }
+    ],
+    "pourquoi": "l'action est déjà partie à la première image, le compte à rebours donne une raison de rester"
+   }
   }
  }
 }

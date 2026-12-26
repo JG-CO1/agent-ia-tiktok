@@ -22,7 +22,7 @@ PUB = {
   phrases=["Ce matin, une femme a pleuré en me voyant.", "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand.", "J'suis niveau 41. J'compte plus ce que j'donne.", "Il paraît que c'est ma mère.", "Il s'appelle comment, celui que tu venges ?"],
   jaunes=["41", "40", "60", "97", "Minus", "photo", "visages", "poings"],
   twist="Nino monte et oublie : il ne reconnaît plus sa mère. Au deuxième étage, le 40 a donné tous les visages : un miroir l'arrête. Au troisième, la 60 a oublié l'enfant qui l'appelle, mais son corps s'en souvient. Elle demande à Nino le nom de celui qu'il venge : il ne sait plus. En haut, le 99 au manteau gris lui tend le poing et dit la phrase de son frère : « T'es prêt, Minus ? »"),
- "niveau99-ep4": dict(n=4, titre="J'avais 97 niveaux dans les bras. Et j'ai pas pu frapper… (Niveau 99, épisode 4)", question="Toi, tu aurais frappé ?",
+ "niveau99-ep4": dict(n=4, titre="Mon frère a frappé un NIVEAU 99… le mec a pas bougé (Niveau 99, épisode 4)", question="Toi, tu frapperais ?",
   bio=["97 face à 99. Un seul coup, et c'est fini.", "Mais dans sa main, y'a tout ce qu'il reste de mon frère."],
   phrases=["Une seconde. Mon frère frappe.", "J'avais 97 niveaux dans les bras.", "Le dernier souvenir de mon frère, c'était moi.", "Il savait pas ce que c'était, une larme.", "T'es prêt, Minus ? Et ma bouche, elle a répondu toute seule."],
   jaunes=["97", "99", "Minus", "dorée", "souvenir", "poings", "bille"],
