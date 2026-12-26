@@ -46,7 +46,7 @@ export function sonsDefauts(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   /** Répliques dites plus bas : la musique leur laisse la place (voix 10 dB au-dessus au moins, mesuré). [premier mot, fin, niveau]. */
   const P: Array<[number, number, number]> = [[t(d, 4, 8), q("parfaite") - 0.3, 0.6], [t(d, 9, 0), t(d, 9, 7) + 0.6, 0.68], [t(d, 10, 0), t(d, 10, 10) + 0.4, 0.8], [t(d, 13, 0), t(d, 13, 8) + 0.1, 0.78]];
   const place = (x: number) => P.reduce((g, [a, b, n]) => g * (x < a - 0.4 || x > b + 0.5 ? 1 : x < a ? n + ((1 - n) * (a - x)) / 0.4 : x < b ? n : n + ((1 - n) * (x - b)) / 0.5), 1);
-  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * muet(x) * place(x), { duck: 0.6, chute: t(d, 12, 7) }); // chute : « Il m'a rattrapée. »
+  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * muet(x) * place(x), { duck: 0.7, chute: t(d, 12, 7) }); // chute : « Il m'a rattrapée. »
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => lire(pts, x), { periode: duree(n) - 0.02 });
   boucle("marche", 0.5, fenetres([[0.3, q("suivait"), 0.4], [q("marche"), q("verre"), 0.5], [q("photo"), q("sure"), 0.34], [q("sure"), q("parfaite"), 0.4], [q("question"), fin + 1, 0.44]], fin));
