@@ -20,7 +20,7 @@ import VUES1 from "./verticaux.json";
 import VUES2 from "./verticaux2.json";
 
 type Def2 = { accroche: string[] };
-type Vue2 = Vue & { choc?: boolean; k?: number; l?: number; t?: number; /** repris tel quel de la version 1 */ v1?: boolean };
+type Vue2 = Vue & { choc?: boolean; m?: number; k?: number; l?: number; t?: number; /** repris tel quel de la version 1 */ v1?: boolean };
 export const ACCROCHES_V2: Record<string, string[]> = Object.fromEntries(Object.entries(DEFS).filter(([k]) => k !== "_").map(([k, v]) => [k, (v as unknown as Def2).accroche]));
 const V2 = VUES2 as unknown as Record<string, Record<string, Vue2>>;
 /** Les plans calmes déjà cadrés à la verticale pour la version 1 : même action, même vue. */
@@ -41,7 +41,7 @@ function boite(film: Donnees, cam: CamR, T: number, qui: string[], acteurs: (q: 
   }
   return n < Math.max(1, tout * 0.12) ? undefined : { x: (x0 + x1) / 2, y: (y0 + y1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2 };
 }
-type Plan = { qui: string[]; /** les deux ne tiennent pas : on cadre l'endroit où ils se touchent */ choc?: boolean; k: number; tout: Map<number, Boite | null> };
+type Plan = { qui: string[]; /** les deux ne tiennent pas : on cadre l'endroit où ils se touchent */ choc?: boolean; k: number; /** recul de la caméra, en mètres, dans l'axe du regard */ m: number; tout: Map<number, Boite | null> };
 const MEMO = new WeakMap<object, Map<string, Plan>>(), GENS = ["nino", "elio", "n99", "bako", "g60", "g40"], SERRE = 2.3 /* on n'ouvre pas un gros plan plus que cela */;
 const champ = (b: Boite): number => Math.max(b.hx / (A * LARGE), b.hy / HAUT);
 /** L'endroit où deux corps se touchent : entre leurs bords les plus proches, en largeur ; la hauteur, celle des deux. */
@@ -51,23 +51,28 @@ const cadrer = (film: Donnees, cam: CamR, T: number, P: { qui: string[]; choc?: 
   const a = f([P.qui[0]]), b = f([P.qui[1]]); return a && b ? contact(a, b) : (a ?? b);
 };
 
+const reculer = (c: CamR, m: number): CamR => { if (!m) return c; const F = nor(sub(c.look, c.pos)); return { ...c, pos: [0, 1, 2].map((i) => (i === 1 ? Math.max(0.25, c.pos[1] - F[1] * m) : c.pos[i] - F[i] * m)) as V3 }; };
+const RECULS = [0, 0.4, 0.8, 1.2, 1.7, 2.3, 3, 4];
 type Caisse = { nom: string; film: Donnees; camF: (T: number) => CamR; Ta: number; Tb: number; vue?: Vue2 };
 function lePlan(c: Caisse): Plan {
   const m = MEMO.get(c.film) ?? new Map<string, Plan>(); MEMO.set(c.film, m); let P = m.get(c.nom); if (P) return P;
   const E = [0.04, 0.2, 0.4, 0.6, 0.8, 0.96].map((q) => c.Ta + (c.Tb - c.Ta) * q), t0 = Math.max(...E.map((T) => Math.tan((c.camF(T).fov * Math.PI) / 360))), max = Math.min(CHAMP, SERRE * t0);
-  const voir = (q: { qui: string[]; choc?: boolean }) => E.map((T) => cadrer(c.film, c.camF(T), T, q)), besoin = (q: { qui: string[]; choc?: boolean }): number => Math.max(0, ...voir(q).map((b) => (b ? champ(b) : 0)));
+  const voir = (q: { qui: string[]; choc?: boolean }, m = 0) => E.map((T) => cadrer(c.film, reculer(c.camF(T), m), T, q)), besoin = (q: { qui: string[]; choc?: boolean }, m = 0): number => Math.max(0, ...voir(q, m).map((b) => (b ? champ(b) : 0)));
   const seuls = GENS.map((g) => { const b = voir({ qui: [g] }).filter((x): x is Boite => !!x); return { g, n: b.length, a: b.reduce((s, x) => s + x.hx * x.hy, 0) / 6 }; }).filter((x) => x.n >= 3).sort((a, b) => b.a - a.a), noms = seuls.map((x) => x.g);
   const deux = seuls.length > 1 && seuls[1].a > 0.1 * seuls[0].a, un = noms[0];
   const essais: Array<{ qui: string[]; choc?: boolean }> = c.vue?.qui ? [{ qui: c.vue.qui, choc: c.vue.choc }] : [...(noms.length > 2 ? [{ qui: noms }] : []), ...(deux ? [{ qui: noms.slice(0, 2) }, { qui: noms.slice(0, 2), choc: true }] : un ? [{ qui: [un] }, { qui: [`${un}:buste`] }, { qui: [`${un}:tete`] }] : [{ qui: [] }])];
-  const q = essais.find((x) => x.choc || besoin(x) <= max) ?? essais[essais.length - 1], k = c.vue?.k ?? Math.max(q.qui.length ? 1 : 1.25, (q.choc ? max : Math.min(max, besoin(q))) / t0);
-  m.set(c.nom, (P = { ...q, k, tout: new Map() })); return P;
+  // d'abord ouvrir, ensuite reculer (à deux seulement : un gros plan reste un gros plan), enfin cadrer le contact
+  const recul = (x: { qui: string[]; choc?: boolean }): number | undefined => (c.vue?.m !== undefined ? c.vue.m : x.choc ? 0.8 : (x.qui.length > 1 ? RECULS : [0]).find((m) => besoin(x, m) <= max));
+  const q = essais.find((x) => recul(x) !== undefined) ?? essais[essais.length - 1], dm = recul(q) ?? (q.qui.length > 1 ? RECULS[RECULS.length - 1] : 0);
+  const k = c.vue?.k ?? Math.max(q.qui.length ? 1 : 1.25, (q.choc ? max : Math.min(max, besoin(q, dm))) / t0);
+  m.set(c.nom, (P = { ...q, k, m: dm, tout: new Map() })); return P;
 }
 const points = (film: Donnees, T: number, qui: string[]): V3[] => corps(film, T, qui, ACT!);
 let ACT: Parameters<typeof corps>[3] | undefined;
 export const brancherV2 = (f: Parameters<typeof corps>[3]): void => { ACT = f; };
 /** La caméra du film, tournée vers les corps et ouverte pour l'écran vertical. */
 function pivote(c: Caisse, T: number): CamR {
-  const P = lePlan(c), cam = c.camF(T), v = c.vue, lire = (n: number): Boite | null => { let b = P.tout.get(n); if (b === undefined) P.tout.set(n, (b = cadrer(c.film, c.camF(n / 30), n / 30, P) ?? null)); return b; };
+  const P = lePlan(c), cam = reculer(c.camF(T), P.m), v = c.vue, lire = (n: number): Boite | null => { let b = P.tout.get(n); if (b === undefined) P.tout.set(n, (b = cadrer(c.film, reculer(c.camF(n / 30), P.m), n / 30, P) ?? null)); return b; };
   const n0 = Math.round(T * 30), a = Math.ceil(c.Ta * 30 - 1e-4), z = Math.max(a, Math.floor(c.Tb * 30 + 1e-4)), L: Boite[] = []; for (let i = -6; i <= 6; i++) { const b = lire(Math.max(a, Math.min(z, n0 + i))); if (b) L.push(b); }
   const mx = L.length ? L.reduce((s, b) => s + b.x, 0) / L.length : 0, my = L.length ? L.reduce((s, b) => s + b.y, 0) / L.length : 0, th = Math.min(CHAMP * 1.15, Math.tan((cam.fov * Math.PI) / 360) * P.k);
   // le corps un peu au-dessus du milieu : les mots sont en bas de l'écran

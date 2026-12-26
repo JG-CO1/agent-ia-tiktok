@@ -41,7 +41,7 @@ export const DEF: DefMonde<Donnees> = {
   acteurs: (d, T) => MONDE.acteurs(duFilm(d), q(d, T)),
   fixe: (ou, d) => MONDE.fixe(ou, duFilm(d)),
   mobile: (d, T, ou) => MONDE.mobile!(duFilm(d), q(d, T), ou),
-  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.125; { const id = (d as { id?: string }).id ?? ""; DEF.accroche = ACCROCHES[id] ?? ACCROCHES_V2[id] ?? ["61 CONTRE 99"]; } return MONDE.effets!(duFilm(d), q(d, T), cam, ou); },
+  effets: (d, T, cam, ou) => { { const id = (d as { id?: string }).id ?? ""; DEF.yAccroche = miniature(cam) ? 4 : ACCROCHES_V2[id] ? 0.72 : 0.125; /* version 2 : en bas, les chiffres sont au-dessus des têtes et personne ne parle encore */ DEF.accroche = ACCROCHES[id] ?? ACCROCHES_V2[id] ?? ["61 CONTRE 99"]; } return MONDE.effets!(duFilm(d), q(d, T), cam, ou); },
   lumiere: (d, T, ou) => MONDE.lumiere(duFilm(d), q(d, T), ou),
   prises: (d: Donnees, T: number) => (MONDE as unknown as { prises: (d: Donnees, T: number) => never[] }).prises(duFilm(d), q(d, T)),
   accroche: ["61 CONTRE 99"], jaune: [], yAccroche: 0.125,

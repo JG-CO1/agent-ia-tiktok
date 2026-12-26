@@ -1,17 +1,31 @@
 {
  "niveau99-ep1-v2": {
-  "e1-QD-01": { "qui": ["elio", "n99"], "k": 1.75 },
-  "e1-QD-33": { "qui": ["elio:tete"], "l": 0.75, "k": 1.25 },
-  "e1-QD-35": { "qui": ["elio:tete"], "l": 0.75, "k": 1.25 },
-  "e1-PRO-4": { "qui": ["nino:buste"] }
+  "e1-QD-01": {"qui": ["elio", "n99"], "k": 1.75},
+  "e1-QD-33": {"qui": ["elio:tete"], "l": 0.75, "k": 1.25},
+  "e1-QD-35": {"qui": ["elio:tete"], "l": 0.75, "k": 1.25},
+  "e1-PRO-4": {"qui": ["nino:buste"]},
+  "e1-OUV-2b": {"qui": ["elio"]},
+  "e1-OUV-4": {"qui": ["elio", "n99"]},
+  "e1-QUA-4": {"qui": ["elio", "n99"]},
+  "e1-PLE-2": {"qui": ["nino", "n99"]},
+  "e1-PLE-5": {"qui": ["nino", "n99"], "choc": true, "m": 0.3},
+  "e1-PRO-1": {"qui": ["nino", "elio"]},
+  "e1-PRO-3": {"qui": ["elio", "nino"]},
+  "e1-QD-13": {"qui": ["elio", "n99"], "choc": true, "m": 0},
+  "e1-QD-03": {"qui": ["elio", "n99"], "choc": true, "m": 0},
+  "e1-QD-23": {"qui": ["elio", "n99"], "choc": true, "m": 0.6}
  },
  "niveau99-ep2-v2": {
-  "e2-BD-15": { "qui": ["nino:tete"], "l": 0.45, "k": 1.25 },
-  "e2-BK-CHU-6": { "qui": ["nino", "bako"] },
-  "e2-BK-CHU-7": { "qui": ["nino"], "k": 0.95, "l": 0.3, "t": -0.12 }
+  "e2-BD-15": {"qui": ["nino:tete"], "l": 0.45, "k": 1.25},
+  "e2-BK-CHU-6": {"qui": ["nino", "bako"]},
+  "e2-BK-CHU-7": {"qui": ["nino"], "k": 0.95, "l": 0.3, "t": -0.12}
  },
  "niveau99-ep3-v2": {
-  "e3-QE-24": { "qui": ["g60"] },
-  "e3-QE-25": { "qui": ["nino", "g60"] }
+  "e3-QE-24": {"qui": ["g60"]},
+  "e3-QE-25": {"qui": ["nino", "g60"], "choc": true, "m": 0.8},
+  "e3-QE-01": {"qui": ["nino", "g60"], "choc": true, "m": 0.3}
+ },
+ "niveau99-ep4-v2": {
+  "e4-CD-44": {"qui": ["n99"], "m": 2.5}
  }
 }

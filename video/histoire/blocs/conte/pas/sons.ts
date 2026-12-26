@@ -50,7 +50,7 @@ export function sonsPas(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>
   /** Silences : [disparue à, revenue à partir de, durée du retour]. */
   const S: Array<[number, number, number]> = [[q("jamais") - 0.05, e.fc("jamais") + 0.05, 0.8], [q("effet") - 0.5, q("effet") + 0.05, 0.5]];
   const muet = (x: number) => S.reduce((g, [a, b, r]) => g * (x < a - 0.4 ? 1 : x < a ? (a - x) / 0.4 : x < b ? 0 : x < b + r ? (x - b) / r : 1), 1);
-  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * muet(x), { duck: 0.42, chute: e.chute }); // chute : « Alors, j'ai fait des petits pas. »
+  musiqueMarque(c, "melancolique", (x) => (x < 1 ? Math.max(0.5, base(x)) : base(x)) * muet(x), { duck: 0.48, chute: e.chute }); // chute : « Alors, j'ai fait des petits pas. »
   // ---------------------------------------------------------------- Ambiances (boucles)
   const boucle = (n: string, gain: number, pts: Pt[]) => c.piste(O(n), gain, 0.45, (x) => lire(pts, x), { periode: duree(n) - 0.02 });
   boucle("mer", 0.5, fenetres([[0.4, q("regle"), 0.5], [q("restes"), q("sommeil"), 0.5], [q("sommeil"), q("entrepot"), 0.26], [q("jamais"), q("effet"), 0.46], [q("effet") + 2.6, q("dernier"), 0.12], [q("abonne"), q("demain"), 0.4], [q("question"), fin + 1, 0.46]], fin));
