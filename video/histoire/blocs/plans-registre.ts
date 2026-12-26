@@ -106,7 +106,9 @@ import { PLANS_NUMERO } from "./conte/numero/plans";
 import { PLANS_ATTENDRE } from "./conte/attendre/plans";
 import { PLANS_CAMPING } from "./conte/camping/plans";
 import { PLANS_FOURNIL } from "./conte/fournil/plans";
+import { PLANS_DEFAUTS } from "./conte/defauts/plans";
 import { PLANS_GANT } from "./conte/gant/plans";
+import { PLANS_LAISSE } from "./conte/laisse/plans";
 import { PLANS_HORLOGERIE } from "./conte/horlogerie/plans";
 import { PLANS_PROMIS } from "./conte/promis/plans";
 import { PLANS_LITS } from "./conte/lits/plans";
@@ -150,6 +152,7 @@ import { PLANS_VETO } from "./conte/veto/plans";
 import { PLANS_ONYVA } from "./conte/onyva/plans";
 import { PLANS_WIFI } from "./conte/wifi/plans";
 import { PLANS_AVIS } from "./conte/avis/plans";
+import { PLANS_DEMAIN } from "./conte/demain/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
 /** Plans d'un récit, caméra recadrée (cadrages/<id>.json, écrit par scripts/recadrer.ts : personnages entiers dans l'image). */
@@ -263,7 +266,9 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "attendre") return PLANS_ATTENDRE;
   if (nom === "camping") return PLANS_CAMPING;
   if (nom === "fournil") return PLANS_FOURNIL;
+  if (nom === "defauts") return PLANS_DEFAUTS;
   if (nom === "gant") return PLANS_GANT;
+  if (nom === "laisse") return PLANS_LAISSE;
   if (nom === "horlogerie") return PLANS_HORLOGERIE;
   if (nom === "promis") return PLANS_PROMIS;
   if (nom === "lits") return PLANS_LITS;
@@ -306,5 +311,6 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "onyva") return PLANS_ONYVA;
   if (nom === "wifi") return PLANS_WIFI;
   if (nom === "avis") return PLANS_AVIS;
+  if (nom === "demain") return PLANS_DEMAIN;
   throw new Error(`Mise en scène inconnue : « ${nom} » (connues : enchante, train, doudou, hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire, immeuble, jereviens, inventeur, rococo)`);
 }

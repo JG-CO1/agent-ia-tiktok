@@ -271,6 +271,8 @@ import { preparer as preparerNiveau99 } from "./conte/niveau99/mise";
 import { sonsNiveau99 } from "./conte/niveau99/sons";
 import { AVIS } from "./conte/avis/Decor";
 import { sonsAvis } from "./conte/avis/sons";
+import { DEMAIN } from "./conte/demain/Decor";
+import { sonsDemain } from "./conte/demain/sons";
 import { ARMOIRE } from "./conte/armoire/Decor";
 import { sonsArmoire } from "./conte/armoire/sons";
 import { CORDONNERIE } from "./conte/cordonnerie/Decor";
@@ -285,8 +287,12 @@ import { CAMPING } from "./conte/camping/Decor";
 import { sonsCamping } from "./conte/camping/sons";
 import { FOURNIL } from "./conte/fournil/Decor";
 import { sonsFournil } from "./conte/fournil/sons";
+import { DEFAUTS } from "./conte/defauts/Decor";
+import { sonsDefauts } from "./conte/defauts/sons";
 import { GANT } from "./conte/gant/Decor";
 import { sonsGant } from "./conte/gant/sons";
+import { LAISSE } from "./conte/laisse/Decor";
+import { sonsLaisse } from "./conte/laisse/sons";
 import { HORLOGERIE } from "./conte/horlogerie/Decor";
 import { sonsHorlogerie } from "./conte/horlogerie/sons";
 import { MAREE } from "./conte/maree/Decor";
@@ -457,6 +463,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   wifi: { ...WIFI, sons: sonsWifi, preparer: preparerAtelier },
   niveau99: { ...NIVEAU99, sons: sonsNiveau99, preparer: preparerNiveau99 },
   avis: { ...AVIS, sons: sonsAvis, preparer: preparerAtelier },
+  demain: { ...DEMAIN, sons: sonsDemain, preparer: preparerAtelier },
   armoire: { ...ARMOIRE, sons: sonsArmoire, preparer: preparerAtelier },
   cordonnerie: { ...CORDONNERIE, sons: sonsCordonnerie, preparer: preparerAtelier },
   vu: { ...VU, sons: sonsVu, preparer: preparerAtelier },
@@ -464,7 +471,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   attendre: { ...ATTENDRE, sons: sonsAttendre, preparer: preparerAtelier },
   camping: { ...CAMPING, sons: sonsCamping, preparer: preparerAtelier },
   fournil: { ...FOURNIL, sons: sonsFournil, preparer: preparerAtelier },
+  defauts: { ...DEFAUTS, sons: sonsDefauts, preparer: preparerAtelier },
   gant: { ...GANT, sons: sonsGant, preparer: preparerAtelier },
+  laisse: { ...LAISSE, sons: sonsLaisse, preparer: preparerAtelier },
   horlogerie: { ...HORLOGERIE, sons: sonsHorlogerie, preparer: preparerAtelier },
   maree: { ...MAREE, sons: sonsMaree, preparer: preparerAtelier },
   carton: { ...CARTON, sons: sonsCarton, preparer: preparerAtelier },

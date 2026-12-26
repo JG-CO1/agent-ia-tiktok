@@ -1,6 +1,6 @@
 """
 Miniatures du lot 51 : deux variantes 1080×1920 par vidéo, règles v2 (voir regles_v2.py).
-Images brutes : `scripts/sous-verrou.sh miniature <id> …`. Usage : `python3 scripts/miniatures/lot51.py [demain|laisse] [1|2]`.
+Images brutes : `scripts/sous-verrou.sh miniature <id> …`. Usage : `python3 scripts/miniatures/lot51.py [demain|laisse|defauts] [1|2]`.
 """
 import json
 import os
@@ -29,7 +29,12 @@ def laisse(q=(1, 2)):
     if 2 in q: faire("regle-laisse", 2, "ON L'EFFACE", ["ON", "L'EFFACE"], 460, 180, BLANC)
 
 
-TOUT = {"demain": demain, "laisse": laisse}
+def defauts(q=(1, 2)):
+    if 1 in q: faire("marche-defauts", 1, "TROIS PIÈCES ?", ["TROIS", "PIÈCES ?"], 395, 160, JAUNE)
+    if 2 in q: faire("marche-defauts", 2, "DÉFAUT À VENDRE", ["DÉFAUT À", "VENDRE"], 1365, 160, JAUNE)
+
+
+TOUT = {"demain": demain, "laisse": laisse, "defauts": defauts}
 if __name__ == "__main__":
     noms = [a for a in sys.argv[1:] if a in TOUT] or list(TOUT)
     q = tuple(int(a) for a in sys.argv[1:] if a in ("1", "2")) or (1, 2)
