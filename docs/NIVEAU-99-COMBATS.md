@@ -88,7 +88,7 @@ Le fil qui manquait : **Nino fait une promesse, « lui rendre ses quatre seconde
 3. **Après 3:52, « En trois jours, j'suis monté à 9… celui-là, j'en ai pas besoin. »** Entraînement, 15 à 20 s, montage nerveux : le même mur, la pluie, les mains bandées, la nuit, il tombe, il recommence, la fissure grandit.
    NINO : « Le jour, j'donnais. La nuit, j'frappais. Le même mur. Mille fois. Et à chaque fois, j'comptais. Une seconde. Deux. Trois. Quatre. » Au « quatre », le mur s'effondre.
 4. **Après 4:12, « 9 ? Ils m'envoient un 9 ? »**
-   NINO : « Personne m'envoie. J'viens le chercher. »
+   NINO : « Personne m'envoie. J'viens chercher Cendre. »
    Bako rigole. Puis il tape.
 5. **Entre la deuxième et la troisième chute contre la 60.** Il est au sol, il se relève en tremblant.
    LA 60 : « Reste par terre, petit. »
@@ -120,6 +120,29 @@ Dessins originaux, en blocs comme le reste. Aucune marque, aucun personnage conn
 - **Le 40, la vitesse** : manteau de cuir coupé en longues lanières qui tracent des lignes quand il bouge, masque lisse et blanc, sans visage. Il le relève lui-même devant le miroir, juste avant « T'es qui, toi ? ».
 - **La 60, la maîtresse** : grand manteau de gardienne bleu pétrole à col montant, courte cape sur une épaule, gants blancs, chignon tenu par deux longues épingles, le téléphone à la ceinture au bout de son cordon.
 - La tenue est la même dans TOUTES les scènes du personnage, souvenirs compris (dans les souvenirs d'enfance, Elio a une version simple).
+
+### Les noms (troisième demande de Gabriel, 26 décembre, 12 h 28 : « rajoute des noms un peu stylés »)
+Chaque nom dit ce que le personnage a perdu, ou ce qui le rend fort.
+
+| Personnage | Nom | Carton à l'écran |
+|---|---|---|
+| Elio, 61 | **Elio « Tonnerre »** | ELIO « TONNERRE » · NIVEAU 61 |
+| Le 99 | **Cendre** | CENDRE · NIVEAU 99 · vrai nom : oublié |
+| Bako, 20 | **Bako Sans-Peur** (il a donné sa première chute) | BAKO SANS-PEUR · NIVEAU 20 |
+| Le 40 | **Rafale** | RAFALE · NIVEAU 40 |
+| La 60 | **Madame Silence** (elle ne décroche jamais) | MADAME SILENCE · NIVEAU 60 |
+| Nino | **Nino « Zéro »** | au début : NINO « ZÉRO » · NIVEAU 0 ; devant Bako : NINO · NIVEAU 9 ; devant Cendre : « ????? » · NIVEAU 97 |
+
+- **Le carton d'entrée** : au moment où le personnage arrive pour se battre, l'image se fige 1 seconde environ dans sa pose la plus forte, le nom claque en très grandes lettres (blanc et blanc-bleu, un coup sourd, une traînée de vitesse), puis le combat repart d'un coup. Une seule fois par personnage, jamais sur un moment d'émotion, jamais par-dessus le chiffre ou le sous-titre.
+- Devant Cendre, le nom de Nino ne s'affiche plus : des points d'interrogation. Il a oublié jusqu'à son nom. Aucune explication.
+- À la fin, quand Cendre arrive à zéro et dit « Lou », un petit carton doux, sans coup : **SACHA · NIVEAU 0**. Il a retrouvé son vrai nom. Pas de voix.
+- **Phrases à ajouter pour que les noms s'entendent** (comprises dans les 1 000 crédits) :
+  - après 0:03, « Le plus fort du quartier. » NINO : « On l'appelait Tonnerre. »
+  - avant 2:58, « Il vit dans la tour. » LA VOISINE : « Lui, c'est Cendre. Là où il passe, y'a plus rien qui brille. »
+  - après 5:30, « Deuxième étage. Niveau 40. » NINO : « Rafale. »
+  - après 5:47, « Troisième étage. Niveau 60. » NINO : « Madame Silence. »
+- Dans les bios et les titres des parties et des Shorts, on peut utiliser ces noms. Le titre du film ne change pas.
+- **Pour les prochaines mini-séries aussi** : les personnages principaux ont un nom stylé, inventé, facile à dire et à retenir.
 
 ## 7. Les Shorts
 Refaits avec les nouveaux combats, 60 à 90 s chacun :
