@@ -234,8 +234,21 @@
     ],
     "commentaire_epingle": "Quel objet tu veux voir en pixel art ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 148,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/148",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "tKFCgsEHX24",
+      "url": "https://youtube.com/shorts/tKFCgsEHX24",
+      "statut": "programme",
+      "verifie_le": "2026-12-26T13:40:36.758Z",
+      "programme_pour": "2026-12-29T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-26T13:16:48.391Z",
@@ -306,6 +319,16 @@
       "date": "2026-12-26T13:24:57.528Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-26T13:40:04.159Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/148"
+    },
+    {
+      "date": "2026-12-26T13:40:36.759Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-29T09:00:00+01:00"
     }
   ]
 }

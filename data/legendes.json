@@ -237,6 +237,33 @@
       "commentaire_epingle": "Quel texte tu dicterais en premier ?"
     },
     {
+      "id": "2026-12-29-1-dotta-pixel-art-3d",
+      "titre": "Dis un objet, ce skill Claude le dessine en pixel art 3D",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-29T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Tu décris un objet, Claude le dessine en pixel art 3D avec ce skill pour Claude Code. Tu demanderais quel objet en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quel objet tu veux voir en pixel art ?"
+    },
+    {
+      "id": "2026-12-29-2-mode-vocal-presentation-commerce",
+      "titre": "Parle, Claude fabrique la présentation : idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-29T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : un commerçant dit ses offres à voix haute, Claude prépare un brouillon, vous le relisez. En bêta sur Pro, Max, Ultra et Team. Tu commencerais par quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #modevocal #apprendresurtiktok",
+      "commentaire_epingle": "Quel commerce près de chez toi en aurait besoin ?"
+    },
+    {
+      "id": "2026-12-29-3-fichiers-connecteurs-claude",
+      "titre": "Claude peut envoyer tes fichiers vers des applis compatibles",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-29T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude peut envoyer un fichier dans ton appli connectée, si le connecteur gère les fichiers (activé sur Pro, Max et Ultra). Tu l'enverrais où ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #connecteurs #apprendresurtiktok",
+      "commentaire_epingle": "Dans quelle appli tu voudrais que Claude range tes fichiers ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",

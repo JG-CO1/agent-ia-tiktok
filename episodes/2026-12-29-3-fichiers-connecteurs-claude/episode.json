@@ -203,8 +203,21 @@
     ],
     "commentaire_epingle": "Dans quelle appli tu voudrais que Claude range tes fichiers ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 150,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/150",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "aEv1wv5UhjQ",
+      "url": "https://youtube.com/shorts/aEv1wv5UhjQ",
+      "statut": "programme",
+      "verifie_le": "2026-12-26T13:42:04.684Z",
+      "programme_pour": "2026-12-29T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-26T13:18:12.175Z",
@@ -255,6 +268,16 @@
       "date": "2026-12-26T13:35:34.076Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-26T13:41:33.210Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/150"
+    },
+    {
+      "date": "2026-12-26T13:42:04.684Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-29T19:00:00+01:00"
     }
   ]
 }
