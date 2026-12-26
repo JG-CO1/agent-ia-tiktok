@@ -1,0 +1,99 @@
+{
+ "id": "ep007",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "compteur",
+   "t": "Ton cœur a un compteur. Et il tourne déjà.",
+   "apres": 0.24
+  },
+  {
+   "id": "souris",
+   "t": "Regarde la souris. Son cœur, c'est une mitraillette : [600|six cents] coups par minute.",
+   "apres": 0.24
+  },
+  {
+   "id": "elephant",
+   "t": "Et l'éléphant ? [30|Trente]. Boum. T'as le temps de faire un café. Boum.",
+   "apres": 0.24
+  },
+  {
+   "id": "duel",
+   "t": "La souris vit trois ans. L'éléphant, soixante. Pas juste, hein ?",
+   "apres": 0.24
+  },
+  {
+   "id": "attends",
+   "t": "Attends. On va compter les battements.",
+   "apres": 0.24
+  },
+  {
+   "id": "course",
+   "t": "La souris part comme une folle. Cent millions. Trois cents. Six cents !",
+   "apres": 0.24
+  },
+  {
+   "id": "lent",
+   "t": "L'éléphant, lui, il marche. Tranquille. Il est même pas essoufflé.",
+   "apres": 0.24
+  },
+  {
+   "id": "arrive",
+   "t": "Trois ans plus tard, la souris s'arrête. Son compteur : presque un milliard.",
+   "apres": 0.24
+  },
+  {
+   "id": "arrive2",
+   "t": "Soixante ans plus tard, l'éléphant s'arrête. Son compteur : presque un milliard.",
+   "apres": 0.24
+  },
+  {
+   "id": "pareil",
+   "t": "Le même chiffre ! La même vie, mais pas à la même vitesse.",
+   "apres": 0.24
+  },
+  {
+   "id": "regle",
+   "t": "Et ça marche, en gros, pour plein de mammifères. Petit et rapide, ou gros et lent.",
+   "apres": 0.24
+  },
+  {
+   "id": "moyenne",
+   "t": "C'est une moyenne, hein, pas une date de péremption.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Et toi alors ? Avec un milliard, tu devrais t'arrêter avant trente ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "triche",
+   "t": "Sauf que toi, tu triches.",
+   "apres": 0.24
+  },
+  {
+   "id": "deux",
+   "t": "Les humains dépassent les deux milliards. Le double de la règle !",
+   "apres": 0.24
+  },
+  {
+   "id": "pourquoi",
+   "t": "Pourquoi ? L'eau propre. Les médicaments. Un frigo. C'est tout bête, et ça t'offre une deuxième vie.",
+   "apres": 0.24
+  },
+  {
+   "id": "bonus",
+   "t": "Donc après trente ans, techniquement, t'es dans le bonus.",
+   "apres": 0.24
+  },
+  {
+   "id": "fin",
+   "t": "Depuis le début de la vidéo, t'as déjà utilisé environ [80|quatre-vingts] battements.",
+   "apres": 0.0
+  }
+ ]
+}

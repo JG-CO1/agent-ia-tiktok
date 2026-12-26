@@ -84,7 +84,13 @@ Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video
 - Un épisode : `python3 tools/youtube-fiche.py ep00N`, vidéo découpée dans `youtube/envoi/` (`split -b 45M -d …mp4 youtube/envoi/ep00N.mp4.` + `ep00N.jpg`), push ; puis `{"action":"publier","episodes":["ep00N"]}`, push. Résultat dans `youtube/publie.json`. Les morceaux partent tout seuls après l'envoi.
 - Commentaire épinglé : à la main dans son Chrome (l'accès ne le permet pas). Une ou deux vidéos par jour au maximum.
 
+## Monter la 3D avant la voix
+`python3 tools/voix-estime.py ep007` écrit un minutage estimé (`"estime":true`) sans fabriquer de voix. `voix-importe.py` le remplace ensuite. Ne jamais lancer un rendu final sur un minutage estimé. Longue en chantier : `episodes/longueNNN/ETAT.md`.
+Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphémère, larve, truite, nuée, cœur, chronomètre).
+
 ## Pièges déjà réglés
+- Image 0 : pas de `flash` ni de flou `zoom` fort à t=0, sinon la première image est blanche. Faire démarrer les gerbes avant 0 (`t+0.42`).
+- Yeux fermés : `Oeil` avec `cligne=1` laisse un trait blanc bizarre, dessiner une paupière à la place (voir `Ephemere`).
 - Erreur React 300 au rendu (pas visible sur les images seules) : un `use…()` placé après un `return null` ou dans un `?:`. Toujours appeler les hooks en haut du composant.
 - Rendu long : la commande s'arrête au bout de 2 h, relancer la même ligne, elle reprend. Copie de livraison d'une longue : 6 600k (363 Mo pour 7 min, limite 400 Mo sur le Mac), environ 25 min.
 - Crête du son au-dessus de -0,9 dB après encodage : refaire seulement l'audio avec `alimiter=limit=0.74:level=false`, AAC 256k, image copiée.

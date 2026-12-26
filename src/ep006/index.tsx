@@ -1,0 +1,8 @@
+import voix from "../../episodes/ep006/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {Minuteur} from "../lib/mare";
+import {lerp, entre, pic} from "../lib/plan";
+import {pA,pB,pC,pD,pE,pF,pG,pH,pI,pJ,pK,pL,pM,pN,pO,pP,pQ,pR,pS,pT} from "./actes";
+export const {Film:Film006,DUREE:D006}=film(voix as Voix,({deb})=>[[0,pA,"meurt",1.25],[deb("normale")-0.05,pB,"normale",1.55,-0.3],[deb("chrono")-0.05,pC,"chrono",1.35,-0.5],[deb("avant")-0.05,pD,"avant",1.25,-0.5],[deb("attend")-0.05,pE,"attend",1.2],[deb("ailes")-0.05,pF,"ailes",1.25,-0.4],[deb("faim")-0.05,pG,"faim",1.6,-0.7],[deb("mission")-0.05,pH,"mission",1.45,-0.5],[deb("nuage")-0.05,pI,"nuage",1.1,-0.8],[deb("foule")-0.05,pJ,"foule",1.3],[deb("poisson")-0.05,pK,"poisson",1.25],[deb("amour")-0.05,pL,"amour",1.35],[deb("pond")-0.05,pM,"pond",1,-0.5],[deb("zero")-0.05,pN,"zero",1.2,-0.4],[deb("toi")-0.05,pO,"toi",1.3,-0.6],[deb("chanson")-0.05,pP,"chanson",1.35,-0.6],[deb("calcul")-0.05,pQ,"calcul",1.35],[deb("ratee")-0.05,pR,"ratee",1.35,-0.9],[deb("petits")-0.05,pS,"petits",1.2,-0.8],[deb("boucle")-0.05,pT,"boucle",1.25]],pA,
+  (t,{deb,fin,mot})=>{const K:[number,number][]=[[mot("chrono","chrono!".slice(0,6)),300],[deb("poisson"),180],[deb("amour"),120],[deb("pond"),60],[deb("zero"),0]];if(t<K[0][0]){const o=t<deb("normale")&&t>=0?1:0;return <Minuteur s={300} o={o}/>;}let i=0;while(i+2<K.length&&t>=K[i+1][0])i++;const s=lerp(K[i][1],K[i+1][1],entre(t,K[i][0],K[i+1][0]));const der=fin("zero")+0.2,b=mot("boucle","chrono");return <Minuteur s={t>=b?300:s} o={t<der||t>=b?1:0} choc={Math.max(...K.map(k=>pic(t,k[0],0.3)),pic(t,b,0.3))}/>;});

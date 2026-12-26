@@ -1,0 +1,104 @@
+{
+ "id": "ep009",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "pari",
+   "t": "Il a parié sur la mort d'une mamie. Elle l'a enterré.",
+   "apres": 0.24
+  },
+  {
+   "id": "france",
+   "t": "France, [1965|mille neuf cent soixante-cinq]. Elle a quatre-vingt-dix ans, et un bel appart.",
+   "apres": 0.24
+  },
+  {
+   "id": "deal",
+   "t": "Un notaire lui propose un deal. Ça s'appelle un viager.",
+   "apres": 0.24
+  },
+  {
+   "id": "regle",
+   "t": "Il lui donne [2 500|deux mille cinq cents] francs par mois. Et le jour où elle meurt, l'appart est à lui.",
+   "apres": 0.24
+  },
+  {
+   "id": "affaire",
+   "t": "Quatre-vingt-dix ans ! Il se dit que c'est l'affaire du siècle.",
+   "apres": 0.24
+  },
+  {
+   "id": "signe",
+   "t": "Il signe tout de suite. Il a quarante-sept ans, il a tout son temps.",
+   "apres": 0.24
+  },
+  {
+   "id": "un",
+   "t": "Un an passe. Elle va bien.",
+   "apres": 0.24
+  },
+  {
+   "id": "cinq",
+   "t": "Dix ans. Elle va très bien.",
+   "apres": 0.24
+  },
+  {
+   "id": "vingt",
+   "t": "Vingt ans. Elle pète la forme. Lui, il commence à transpirer.",
+   "apres": 0.24
+  },
+  {
+   "id": "repos",
+   "t": "À cent dix ans, elle part en maison de retraite. Et lui ? Il paie toujours !",
+   "apres": 0.24
+  },
+  {
+   "id": "trente",
+   "t": "Trente ans. Il a payé plus de deux fois le prix de l'appart.",
+   "apres": 0.24
+  },
+  {
+   "id": "mort",
+   "t": "Et là, enfin, quelqu'un meurt.",
+   "apres": 0.24
+  },
+  {
+   "id": "lui",
+   "t": "C'est lui.",
+   "apres": 0.24
+  },
+  {
+   "id": "cles",
+   "t": "Soixante-dix-sept ans. Il aura jamais habité dedans.",
+   "apres": 0.24
+  },
+  {
+   "id": "famille",
+   "t": "Et le pire ? Sa famille a dû continuer à payer.",
+   "apres": 0.24
+  },
+  {
+   "id": "record",
+   "t": "Elle, elle s'arrête à [122|cent vingt-deux] ans et [164|cent soixante-quatre] jours. Le record du monde.",
+   "apres": 0.24
+  },
+  {
+   "id": "eiffel",
+   "t": "Quand la tour Eiffel a ouvert, elle avait quatorze ans. Quand internet est arrivé, elle était encore là.",
+   "apres": 0.24
+  },
+  {
+   "id": "phrase",
+   "t": "Son commentaire sur le deal ? Dans la vie, on fait parfois de mauvaises affaires.",
+   "apres": 0.24
+  },
+  {
+   "id": "moralite",
+   "t": "Moralité : parie jamais contre une mamie. Surtout si elle sourit.",
+   "apres": 0.0
+  }
+ ]
+}

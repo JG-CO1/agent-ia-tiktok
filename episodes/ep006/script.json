@@ -1,0 +1,109 @@
+{
+ "id": "ep006",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "meurt",
+   "t": "Dans cinq minutes, elle est morte.",
+   "apres": 0.24
+  },
+  {
+   "id": "normale",
+   "t": "Et elle est même pas malade. C'est juste ça, sa vie.",
+   "apres": 0.24
+  },
+  {
+   "id": "chrono",
+   "t": "Voici l'éphémère. Un petit insecte au bord de l'eau. Allez, chrono !",
+   "apres": 0.24
+  },
+  {
+   "id": "avant",
+   "t": "Le plus fou, c'est l'avant. Elle a passé des mois sous l'eau, cachée dans le sable.",
+   "apres": 0.24
+  },
+  {
+   "id": "attend",
+   "t": "Des mois à ramper, à grandir, à attendre ce matin.",
+   "apres": 0.24
+  },
+  {
+   "id": "ailes",
+   "t": "Et là, enfin, elle a des ailes. Premier vol !",
+   "apres": 0.24
+  },
+  {
+   "id": "faim",
+   "t": "Elle a faim ? Dommage. Presque tous les éphémères ont même pas une vraie bouche.",
+   "apres": 0.24
+  },
+  {
+   "id": "mission",
+   "t": "Pas de resto, pas de sieste, pas de série. Elle a une seule mission.",
+   "apres": 0.24
+  },
+  {
+   "id": "nuage",
+   "t": "Et elle est pas toute seule. Le ciel se remplit d'un coup, comme une tempête de neige.",
+   "apres": 0.24
+  },
+  {
+   "id": "foule",
+   "t": "Trouver un mec. En plein vol. Au milieu de tous les autres.",
+   "apres": 0.24
+  },
+  {
+   "id": "poisson",
+   "t": "Trois minutes. Un poisson saute. Raté !",
+   "apres": 0.24
+  },
+  {
+   "id": "amour",
+   "t": "Deux minutes. Ça y est, elle l'a trouvé. Rendez-vous, mariage, au revoir.",
+   "apres": 0.24
+  },
+  {
+   "id": "pond",
+   "t": "Une minute. Elle fonce pondre ses œufs dans l'eau. Vite, vite, vite !",
+   "apres": 0.24
+  },
+  {
+   "id": "zero",
+   "t": "Zéro.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Toi, pendant ce temps, t'as juste cherché quoi regarder.",
+   "apres": 0.24
+  },
+  {
+   "id": "chanson",
+   "t": "Même pas le temps de finir ta chanson préférée deux fois.",
+   "apres": 0.24
+  },
+  {
+   "id": "calcul",
+   "t": "Une vie de [80|quatre-vingts] ans, c'est plus de [8 millions|huit millions] de fois la sienne.",
+   "apres": 0.24
+  },
+  {
+   "id": "ratee",
+   "t": "Alors, elle a raté sa vie ? Même pas. Elle a tout fait. En cinq minutes.",
+   "apres": 0.24
+  },
+  {
+   "id": "petits",
+   "t": "Et ses petits sont déjà sous l'eau. Un matin, ce sera leur tour.",
+   "apres": 0.24
+  },
+  {
+   "id": "boucle",
+   "t": "Et ce matin-là, le chrono repart.",
+   "apres": 0.0
+  }
+ ]
+}

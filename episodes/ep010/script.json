@@ -1,0 +1,99 @@
+{
+ "id": "ep010",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "ne",
+   "t": "Ce requin est né avant la Révolution française.",
+   "apres": 0.24
+  },
+  {
+   "id": "nage",
+   "t": "Et des comme lui, y'en a qui nagent encore. Là, maintenant, sous la glace.",
+   "apres": 0.24
+  },
+  {
+   "id": "voici",
+   "t": "Le requin du Groenland. Cinq mètres de long. Et zéro stress.",
+   "apres": 0.24
+  },
+  {
+   "id": "bougies",
+   "t": "Comment on sait son âge ? Y'a pas de bougies sur un requin.",
+   "apres": 0.24
+  },
+  {
+   "id": "oeil",
+   "t": "Le secret est dans son œil. Le centre s'est formé avant sa naissance, et il a plus jamais bougé.",
+   "apres": 0.24
+  },
+  {
+   "id": "carbone",
+   "t": "Les chercheurs l'ont daté au carbone. Et là, silence dans le labo.",
+   "apres": 0.24
+  },
+  {
+   "id": "age",
+   "t": "[392|Trois cent quatre-vingt-douze] ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "marge",
+   "t": "À cent vingt ans près. Donc au pire du pire : [272|deux cent soixante-douze].",
+   "apres": 0.24
+  },
+  {
+   "id": "ampoule",
+   "t": "Même au pire, on rembobine. Le téléphone ? Pas inventé. Le train ? Non plus. Le requin ? Déjà là.",
+   "apres": 0.24
+  },
+  {
+   "id": "napoleon",
+   "t": "Napoléon ? Même pas né.",
+   "apres": 0.24
+  },
+  {
+   "id": "froid",
+   "t": "Son secret, c'est sûrement le froid. Dans l'eau glacée, tout tourne au ralenti.",
+   "apres": 0.24
+  },
+  {
+   "id": "grandit",
+   "t": "Il grandit d'un centimètre par an. Tes cheveux font bien mieux que lui.",
+   "apres": 0.24
+  },
+  {
+   "id": "amour",
+   "t": "Et pour avoir des bébés, il attend environ cent cinquante ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "ado",
+   "t": "Un siècle et demi d'adolescence. T'imagines les boutons ?",
+   "apres": 0.24
+  },
+  {
+   "id": "calme",
+   "t": "Pas de course, pas de stress, pas de réunion. Il avance moins vite que toi quand tu marches.",
+   "apres": 0.24
+  },
+  {
+   "id": "filet",
+   "t": "Et tu sais ce qui l'arrête ? Pas un monstre. Un filet de pêche.",
+   "apres": 0.24
+  },
+  {
+   "id": "siecles",
+   "t": "Des siècles à éviter tout le monde. Et une minute pour tout perdre.",
+   "apres": 0.24
+  },
+  {
+   "id": "poli",
+   "t": "Donc si t'en croises un, sois poli. Il a connu un monde sans toi, sans moteur, et sans bruit.",
+   "apres": 0.0
+  }
+ ]
+}

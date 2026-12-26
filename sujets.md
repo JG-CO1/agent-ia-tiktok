@@ -8,7 +8,7 @@ Changer de monde 3D à chaque fois. Remplacer un sujet si la source n'est pas so
 - [ ] Le plus haut bâtiment du monde, année par année · ville la nuit, vue d'hélicoptère
 - [x] Du sprinteur à la fusée · piste de course sans fin
 - [ ] Les pays qui se vident et ceux qui explosent · îles qui coulent ou qui montent
-- [ ] Combien de temps vit chaque animal · couloir de sabliers géants
+- [ ] EN COURS (longue002, ep006 à ep012) · Combien de temps vit chaque être · sept mondes, voir episodes/longue002/ETAT.md
 - [ ] Les nations championnes du monde de foot · stade, colonnes de coupes génériques
 - [ ] La taille des planètes et des étoiles · billes posées sur une table, zoom arrière
 - [ ] Les villes les plus peuplées depuis 1900 · globe avec des pics de lumière

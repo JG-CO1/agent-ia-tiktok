@@ -1,0 +1,54 @@
+{
+ "id": "liens002",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "sept",
+   "t": "Sept vies. La première dure cinq minutes. La dernière, elle finit jamais.",
+   "apres": 0.24
+  },
+  {
+   "id": "place",
+   "t": "Et toi, t'es quelque part au milieu. On va voir si t'as de la chance.",
+   "apres": 0.24
+  },
+  {
+   "id": "v2",
+   "t": "Vie numéro deux. Trois ans contre soixante. Et le même compteur.",
+   "apres": 0.24
+  },
+  {
+   "id": "v3",
+   "t": "Vie numéro trois. Il dort sur ton canapé, et il vieillit sans te le dire.",
+   "apres": 0.24
+  },
+  {
+   "id": "v4",
+   "t": "Vie numéro quatre. La plus longue vie humaine. Et le pire pari du siècle.",
+   "apres": 0.24
+  },
+  {
+   "id": "v5",
+   "t": "Vie numéro cinq. Là, on quitte les humains. Et on descend dans le froid.",
+   "apres": 0.24
+  },
+  {
+   "id": "v6",
+   "t": "Vie numéro six. Il a rien demandé à personne, pendant quarante-neuf siècles.",
+   "apres": 0.24
+  },
+  {
+   "id": "v7",
+   "t": "Dernière vie. Celle qui a pas de fin.",
+   "apres": 0.24
+  },
+  {
+   "id": "bilan",
+   "t": "Cinq minutes, ou l'éternité. La bonne question, c'est peut-être pas combien. C'est ce que t'en fais.",
+   "apres": 0.0
+  }
+ ]
+}

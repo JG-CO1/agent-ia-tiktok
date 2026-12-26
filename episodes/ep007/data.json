@@ -1,0 +1,35 @@
+{
+ "statut": "recherche commencée le 26 déc. 2026 ; tout ce qui n'est pas « ok » doit être confirmé AVANT la voix",
+ "faits": [
+  [
+   "environ 1 milliard de battements par vie chez les mammifères ; humains un peu plus de 2 milliards ; eau propre, médecine, conservation des aliments",
+   "",
+   "https://www.discovery.com/nature/almost-every-mammal-gets-about-1-billion-heartbeats",
+   "2e source à lire"
+  ],
+  [
+   "souris 600 coups/min, 3 ans",
+   "600 x 525 600 x 3 = 0,95 milliard",
+   null,
+   "À VÉRIFIER"
+  ],
+  [
+   "éléphant 30 coups/min, 60 ans",
+   "30 x 525 600 x 60 = 0,95 milliard",
+   null,
+   "À VÉRIFIER"
+  ],
+  [
+   "1 milliard à 70 coups/min",
+   "27 ans",
+   "calcul",
+   "ok (rythme de 70 à sourcer)"
+  ],
+  [
+   "80 battements pendant la vidéo",
+   "durée réelle x 75/60 : à recalculer avec la vraie voix",
+   "calcul",
+   "À VÉRIFIER"
+  ]
+ ]
+}

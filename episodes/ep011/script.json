@@ -1,0 +1,99 @@
+{
+ "id": "ep011",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "coupe",
+   "t": "Cet arbre avait [4 900|quatre mille neuf cents] ans. Un étudiant l'a coupé.",
+   "apres": 0.24
+  },
+  {
+   "id": "droit",
+   "t": "Et il avait l'autorisation.",
+   "apres": 0.24
+  },
+  {
+   "id": "rembobine",
+   "t": "On rembobine. Loin. Très loin.",
+   "apres": 0.24
+  },
+  {
+   "id": "pousse",
+   "t": "L'arbre sort de terre. La grande pyramide d'Égypte existe pas encore.",
+   "apres": 0.24
+  },
+  {
+   "id": "mammouth",
+   "t": "Et sur une île, y'a encore des mammouths !",
+   "apres": 0.24
+  },
+  {
+   "id": "montagne",
+   "t": "Lui, il pousse en montagne. Du vent, des cailloux, presque pas d'eau. L'enfer.",
+   "apres": 0.24
+  },
+  {
+   "id": "lent",
+   "t": "Et c'est ça, son super-pouvoir. Il pousse tellement lentement que son bois devient hyper dur.",
+   "apres": 0.24
+  },
+  {
+   "id": "pyramide",
+   "t": "La grande pyramide arrive. Lui, il a déjà plus de trois cents ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "age",
+   "t": "Et pendant que des empires entiers se croient éternels, lui, il prend un anneau de plus.",
+   "apres": 0.24
+  },
+  {
+   "id": "rome",
+   "t": "Rome naît. Rome tombe. Il bouge pas.",
+   "apres": 0.24
+  },
+  {
+   "id": "avions",
+   "t": "Les châteaux, les rois, les avions. Il bouge pas.",
+   "apres": 0.24
+  },
+  {
+   "id": "etudiant",
+   "t": "Et en [1964|mille neuf cent soixante-quatre], un étudiant arrive. Il veut lire le climat dans les anneaux du bois.",
+   "apres": 0.24
+  },
+  {
+   "id": "anneau",
+   "t": "Un anneau, en gros, c'est une année.",
+   "apres": 0.24
+  },
+  {
+   "id": "compte",
+   "t": "On coupe. On compte. [4 862|Quatre mille huit cent soixante-deux] anneaux.",
+   "apres": 0.24
+  },
+  {
+   "id": "silence",
+   "t": "Et là, gros silence. Tu connais ce moment où t'as fait une bêtise ?",
+   "apres": 0.24
+  },
+  {
+   "id": "record",
+   "t": "Il venait d'abattre le plus vieil arbre jamais daté à l'époque.",
+   "apres": 0.24
+  },
+  {
+   "id": "secret",
+   "t": "Aujourd'hui, un autre arbre de plus de [4 800|quatre mille huit cents] ans tient encore debout. Son adresse est secrète.",
+   "apres": 0.24
+  },
+  {
+   "id": "touche",
+   "t": "Donc si tu croises un vieux pin tout tordu dans la montagne, touche à rien.",
+   "apres": 0.0
+  }
+ ]
+}

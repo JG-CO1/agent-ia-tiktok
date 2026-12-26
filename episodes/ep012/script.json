@@ -1,0 +1,104 @@
+{
+ "id": "ep012",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "bouton",
+   "t": "Elle, elle a trouvé le bouton recommencer.",
+   "apres": 0.24
+  },
+  {
+   "id": "bebe",
+   "t": "Tu la blesses ? Elle meurt pas. Elle redevient un bébé.",
+   "apres": 0.24
+  },
+  {
+   "id": "taille",
+   "t": "C'est une méduse. Quatre millimètres et demi. Plus petite que ton ongle.",
+   "apres": 0.24
+  },
+  {
+   "id": "normal",
+   "t": "D'habitude, une vie, c'est simple. Bébé, adulte, fin.",
+   "apres": 0.24
+  },
+  {
+   "id": "demi",
+   "t": "Elle, quand ça tourne mal, elle fait demi-tour.",
+   "apres": 0.24
+  },
+  {
+   "id": "fond",
+   "t": "Elle rentre ses tentacules, elle se colle au fond, et elle repart en arrière.",
+   "apres": 0.24
+  },
+  {
+   "id": "papillon",
+   "t": "C'est comme si un papillon redevenait une chenille. Tranquille.",
+   "apres": 0.24
+  },
+  {
+   "id": "neuve",
+   "t": "Et de là, elle repousse. Toute neuve. Avec exactement le même ADN.",
+   "apres": 0.24
+  },
+  {
+   "id": "encore",
+   "t": "Et en théorie, elle peut refaire le coup encore, et encore, et encore.",
+   "apres": 0.24
+  },
+  {
+   "id": "jeu",
+   "t": "Imagine un jeu vidéo où t'as des vies infinies. Bah c'est elle, le personnage.",
+   "apres": 0.24
+  },
+  {
+   "id": "donc",
+   "t": "Donc elle est immortelle ? Sur le papier, oui.",
+   "apres": 0.24
+  },
+  {
+   "id": "gloups",
+   "t": "En vrai, un poisson passe. Et gloups.",
+   "apres": 0.24
+  },
+  {
+   "id": "fin",
+   "t": "Fin de l'immortalité.",
+   "apres": 0.24
+  },
+  {
+   "id": "cinq",
+   "t": "Sur cette planète, y'en a qui vivent cinq minutes. Et des arbres qui passent quatre mille ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "cerveau",
+   "t": "Et elle, elle peut tout recommencer. Mais y'a un prix. Elle a pas de cerveau.",
+   "apres": 0.24
+  },
+  {
+   "id": "souvenir",
+   "t": "Cent vies, et zéro souvenir. Pas une seule blague. Pas un seul été.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Toi, t'as pas de bouton recommencer. T'as qu'un tour.",
+   "apres": 0.24
+  },
+  {
+   "id": "garde",
+   "t": "Mais tu te souviens de tout. Enfin, sauf de tes clés.",
+   "apres": 0.24
+  },
+  {
+   "id": "choix",
+   "t": "Alors, tu choisis quoi ? Sa vie, ou la tienne ?",
+   "apres": 0.0
+  }
+ ]
+}

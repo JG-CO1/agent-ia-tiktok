@@ -1,0 +1,99 @@
+{
+ "id": "ep008",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "un",
+   "t": "Ton chien a un an ? En vrai, il en a [31|trente et un].",
+   "apres": 0.24
+  },
+  {
+   "id": "dos",
+   "t": "Il a mal au dos et il parle de son crédit.",
+   "apres": 0.24
+  },
+  {
+   "id": "sept",
+   "t": "On t'a toujours dit : un an de chien, c'est sept ans d'humain.",
+   "apres": 0.24
+  },
+  {
+   "id": "faux",
+   "t": "C'est faux. Et pas qu'un peu.",
+   "apres": 0.24
+  },
+  {
+   "id": "adn",
+   "t": "Des chercheurs ont lu l'âge directement dans l'ADN d'une centaine de chiens. Surtout des labradors.",
+   "apres": 0.24
+  },
+  {
+   "id": "fusee",
+   "t": "Et surprise : un chien, ça vieillit pas tout droit. Ça démarre comme une fusée.",
+   "apres": 0.24
+  },
+  {
+   "id": "bebe",
+   "t": "Huit semaines : c'est un bébé de neuf mois. Il fait ses dents. Sur tes baskets.",
+   "apres": 0.24
+  },
+  {
+   "id": "deux",
+   "t": "Deux ans : il en a [42|quarante-deux]. Il s'achète un barbecue.",
+   "apres": 0.24
+  },
+  {
+   "id": "frein",
+   "t": "Et puis d'un coup, il freine.",
+   "apres": 0.24
+  },
+  {
+   "id": "quatre",
+   "t": "Quatre ans : [53|cinquante-trois]. Sept ans : [62|soixante-deux]. Il pense à la retraite.",
+   "apres": 0.24
+  },
+  {
+   "id": "douze",
+   "t": "Douze ans : [70|soixante-dix]. C'est un papi. Mais un papi qui court encore après la balle.",
+   "apres": 0.24
+  },
+  {
+   "id": "quinze",
+   "t": "Donc entre un chiot et un ado, chez lui, y'a que quelques mois. Cligne pas des yeux.",
+   "apres": 0.24
+  },
+  {
+   "id": "race",
+   "t": "Attention, ça, c'est la courbe des labradors. Pour un chihuahua, elle change sûrement.",
+   "apres": 0.24
+  },
+  {
+   "id": "annee",
+   "t": "Mais ça veut dire un truc. Sa première année avec toi, c'est toute sa jeunesse.",
+   "apres": 0.24
+  },
+  {
+   "id": "matin",
+   "t": "La première année, chaque matin où tu dis « plus tard », pour lui, c'est presque un mois.",
+   "apres": 0.24
+  },
+  {
+   "id": "vie",
+   "t": "Toi, t'auras un chien pendant douze ans. Lui, il t'aura toute sa vie.",
+   "apres": 0.24
+  },
+  {
+   "id": "porte",
+   "t": "Et chaque soir, il attend derrière la porte, comme si t'étais parti dix ans.",
+   "apres": 0.24
+  },
+  {
+   "id": "balle",
+   "t": "Allez. Pose ton téléphone. Va lui lancer la balle.",
+   "apres": 0.0
+  }
+ ]
+}
