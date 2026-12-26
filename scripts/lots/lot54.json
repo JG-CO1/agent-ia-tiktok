@@ -1,0 +1,72 @@
+{
+ "lot": 54,
+ "regle": 38,
+ "videos": {
+  "maternite-lumiere": {
+   "n": "140",
+   "dossier": "video_A_maternite",
+   "fichier": "VIDEO_A_MATERNITE.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans cette maternité",
+   "rappel": "",
+   "motsMin": 200,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une salle de naissance bleue de nuit ; une infirmière, de dos, tend un bébé ; il ouvre la main et une lumière d'or en jaillit",
+      "mouvement": "la pièce entière passe du bleu à l'or en une demi-seconde, les ombres tournent, la caméra recule",
+      "son": "tintement de verre doux, souffle",
+      "bandeau": "REGARDE SA MAIN"
+     },
+     {
+      "image": "un garçon endormi dans le noir, une main ouverte qui éclaire tout le plafond",
+      "mouvement": "la main se soulève toute seule et le tire hors du lit",
+      "son": "draps, tintement",
+      "bandeau": "QUI L'APPELLE ?"
+     },
+     {
+      "image": "une ville entière la nuit, des milliers de petites lumières",
+      "mouvement": "elles s'éteignent par quartiers, une seule reste",
+      "son": "souffle, silence",
+      "bandeau": "IL EN RESTE UNE"
+     }
+    ],
+    "pourquoi": "la lumière qui sort de la main d'un bébé est impossible, douce, et se comprend sans aucun mot ; on veut savoir d'où elle vient."
+   }
+  },
+  "humour-cinema-rire": {
+   "n": "141",
+   "dossier": "video_C_cinema_rire",
+   "fichier": "VIDEO_C_CINEMA_RIRE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ce cinéma",
+   "rappel": "",
+   "motsMin": 200,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une rangée de spectateurs tout rouges, joues gonflées, écharpe dans la bouche ; au milieu, un monsieur éclate de rire et son fauteuil se plie",
+      "mouvement": "il part comme un bouchon vers le plafond, ses voisins le suivent des yeux sans bouger la tête",
+      "son": "ressort, dzoing à 0,0 s",
+      "bandeau": "NE RIS SURTOUT PAS"
+     },
+     {
+      "image": "un plafond de cinéma troué de silhouettes de spectateurs",
+      "mouvement": "une nouvelle silhouette s'ajoute, pouf, de la poussière",
+      "son": "choc mou, plâtre",
+      "bandeau": "ENCORE UN"
+     },
+     {
+      "image": "deux chaussures qui dépassent d'une montagne de pop-corn",
+      "mouvement": "une main sort, prend un grain, disparaît",
+      "son": "croustillement",
+      "bandeau": "IL A RI"
+     }
+    ],
+    "pourquoi": "un spectateur catapulté par son fauteuil fait rire avant la première phrase, et pose tout de suite la question : pourquoi ?"
+   }
+  }
+ }
+}

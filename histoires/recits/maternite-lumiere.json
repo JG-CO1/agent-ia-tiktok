@@ -1,0 +1,246 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "maternite",
+  "episode": "maternite-lumiere",
+  "id": "maternite-lumiere",
+  "titre": "DANS CETTE MATERNITÉ, CHAQUE BÉBÉ NAÎT AVEC UNE LUMIÈRE… ET LA MIENNE NE S'EST JAMAIS ÉTEINTE",
+  "publication": {
+    "titre": "Dans cette maternité, chaque bébé naît avec une lumière… et la mienne ne s'est jamais éteinte",
+    "bio": [
+      "Une lumière qui ne s'éteint jamais, ça veut dire quoi ?"
+    ],
+    "question": "Dis-moi qui pense à toi 👇",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#roblox",
+      "#robloxfr",
+      "#histoireroblox",
+      "#inthistown",
+      "#maman"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "À la naissance, dans cette maternité, chaque bébé reçoit une petite lumière dans la main.",
+      "gardee": true
+    },
+    {
+      "texte": "À la naissance, on reçoit une lumière dans la main… et la mienne ne s'est jamais éteinte."
+    },
+    {
+      "texte": "Ici, ta lumière brille quand quelqu'un pense à toi… la mienne brille jour et nuit."
+    },
+    {
+      "texte": "Toutes les lumières de la ville clignotent. La mienne, jamais. Cette nuit, j'ai compris pourquoi."
+    },
+    {
+      "texte": "Trois heures du matin. Ma main éclaire tout mon plafond."
+    }
+  ],
+  "twist": "Sacha (11 ans, narrateur) : dans sa ville, chaque bébé reçoit à la maternité une petite lumière dans la main ; elle brille quand quelqu'un pense à lui. Celle des autres s'éteint à la récré, en cours, la nuit. La sienne, jamais, même à trois heures du matin. Une nuit, elle lui tire la main comme une laisse, dans les rues vides, jusqu'à la maternité : dans le couloir, une infirmière berce un bébé qui pleure. C'est sa mère, elle travaille de nuit depuis sa naissance. « Je pense à toi à chaque bébé que je berce. » Tout le couloir devient doré. Script du chef du 26 décembre 2026, texte gardé mot pour mot.",
+  "cloture": "Dis-moi en commentaire : qui pense à toi, même quand tu dors ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "lumière",
+    "brille",
+    "suivie",
+    "berçait",
+    "mère",
+    "pense",
+    "doré",
+    "souri"
+  ],
+  "mots_rouges": [
+    "éteinte",
+    "éteint",
+    "populaire",
+    "bizarre",
+    "vides",
+    "pleurait"
+  ],
+  "voix_persos": {
+    "sacha": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.05,
+      "stabilite": 0.37,
+      "style": 0.58
+    },
+    "copain": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.62
+    },
+    "maman": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "La naissance",
+      "texte": "À la naissance, dans cette maternité, chaque bébé reçoit une petite lumière dans la main.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "À la naissance, dans cette maternité, chaque bébé reçoit une petite lumière dans la main.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Elle brille",
+      "texte": "Elle brille quand quelqu'un pense à lui. Et la mienne ne s'est jamais éteinte.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Elle brille quand quelqu'un pense à lui. Et la mienne ne s'est jamais éteinte.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La récré",
+      "texte": "À l'école, les autres regardent leur main. Leur lumière s'éteint pendant la récré, pendant les cours, dès que tout le monde est occupé.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "À l'école, les autres regardent leur main. Leur lumière s'éteint pendant la récré, pendant les cours, dès que tout le monde est occupé.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Populaire",
+      "texte": "Alors ils me demandent : T'es trop populaire, ou quoi ? Moi, je rigole. Je n'ai aucune réponse.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Alors ils me demandent :",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "copain",
+          "texte": "T'es trop populaire, ou quoi ?",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "sacha",
+          "texte": "Moi, je rigole. Je n'ai aucune réponse.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Trois heures",
+      "texte": "La nuit, c'est encore plus bizarre. À trois heures du matin, tout le quartier dort, toutes les lumières sont éteintes… sauf la mienne.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "La nuit, c'est encore plus bizarre. À trois heures du matin, tout le quartier dort, toutes les lumières sont éteintes… sauf la mienne.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La paume",
+      "texte": "Elle éclaire mon plafond, elle me réchauffe la paume, comme si quelqu'un me serrait la main très fort.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Elle éclaire mon plafond, elle me réchauffe la paume, comme si quelqu'un me serrait la main très fort.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Mais qui",
+      "texte": "Je me suis dit : il y a forcément quelqu'un qui pense à moi, là, maintenant. Mais qui ?",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Je me suis dit : il y a forcément quelqu'un qui pense à moi, là, maintenant. Mais qui ?",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La laisse",
+      "texte": "Alors cette nuit, je l'ai suivie. Ma lumière tirait ma main, comme une laisse. Dans les rues vides, jusqu'à la maternité.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Alors cette nuit, je l'ai suivie. Ma lumière tirait ma main, comme une laisse. Dans les rues vides, jusqu'à la maternité.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le couloir",
+      "texte": "Dans le couloir, une infirmière berçait un bébé qui pleurait. C'était ma mère.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Dans le couloir, une infirmière berçait un bébé qui pleurait. C'était ma mère.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "De nuit",
+      "texte": "Elle travaille de nuit depuis ma naissance. Elle m'a vu, elle a souri, et elle m'a dit :",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Elle travaille de nuit depuis ma naissance. Elle m'a vu, elle a souri, et elle m'a dit :",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Chaque bébé",
+      "texte": "Je pense à toi à chaque bébé que je berce. À chaque minute.",
+      "repliques": [
+        {
+          "qui": "maman",
+          "texte": "Je pense à toi à chaque bébé que je berce. À chaque minute.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Tout doré",
+      "texte": "Ma lumière a brillé si fort que tout le couloir est devenu doré.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Ma lumière a brillé si fort que tout le couloir est devenu doré.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Dis-moi en commentaire : qui pense à toi, même quand tu dors ?",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Dis-moi en commentaire : qui pense à toi, même quand tu dors ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

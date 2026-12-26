@@ -60,6 +60,8 @@ Crédits ElevenLabs au 25 décembre, après ces voix : 17 908 (réservés au fil
 
 **Place dans l'ordre** : après le film « Niveau 99 » et les lots 51 à 53, avant tout lot pas encore commencé. Prévu pour le 11 janvier 2027. **Aucun script B** : le compteur de règles ne bouge pas (il sera à 38 après le lot 53, la prochaine règle sera la n°39).
 
+**Où on en est** : récits, mise en scène (`docs/lot54-regie.md`), fiche et consignes de décor écrits le 26 décembre ; décors, rendus et contrôles après les lots 51 à 53.
+
 **Voix** : pas encore faites. Solde lu le 26 décembre à 7 h 13 (UTC) : 17 736 crédits, pour environ 1 100 nécessaires aux deux voix : pas d'attente. Un seul passage chacune. Si le solde manquait au moment de les faire, les deux scripts attendraient la recharge, sans rien dépenser.
 
 **Textes gardés mot pour mot.** Les hashtags sont ceux du chef ; aucun élément de Roblox dans les images. À la livraison : deux versions sonores, musique coupée avant la chute, personnages entiers, comme pour tous les Shorts.

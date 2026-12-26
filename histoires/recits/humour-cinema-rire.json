@@ -1,0 +1,236 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cinerire",
+  "episode": "humour-cinema-rire",
+  "id": "humour-cinema-rire",
+  "titre": "DANS CE CINÉMA, IL EST INTERDIT DE RIRE PLUS DE 3 SECONDES… ET MOI, JE RIS 10 SECONDES 😂",
+  "publication": {
+    "titre": "Dans ce cinéma, il est interdit de rire plus de 3 secondes… et moi, je ris 10 secondes 😂",
+    "bio": [
+      "Rire plus de 3 secondes ? Interdit."
+    ],
+    "question": "Toi, tu tiens combien ? 😂",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#roblox",
+      "#robloxfr",
+      "#humour",
+      "#inthistown",
+      "#histoireroblox"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Dans ce cinéma, il est interdit de rire plus de trois secondes.",
+      "gardee": true
+    },
+    {
+      "texte": "Dans ce cinéma, rire plus de trois secondes est interdit : ton fauteuil te catapulte."
+    },
+    {
+      "texte": "Moi, je suis né avec un rire de dix secondes… et ce soir, je vais voir une comédie."
+    },
+    {
+      "texte": "Un monsieur a ri trois secondes et demie. Il a fini dans le pop-corn."
+    },
+    {
+      "texte": "Je suis collé dans l'écran du cinéma. Et je ris encore."
+    }
+  ],
+  "twist": "Basile (12 ans, héros) : dans ce cinéma, rire plus de trois secondes est interdit ; après, le fauteuil se plie en deux et catapulte au plafond. Lui est né avec un rire de dix secondes. Il s'équipe (casque, genouillères, coussins), l'ouvreuse sort son chronomètre, le film commence : un pigeon tombe dans une soupe. Il décolle, traverse le plafond, retombe dans l'écran et y reste collé ; toute la salle se tait, et c'est lui, en géant, qui rit dix secondes entières. Le directeur met son fou rire dans la bande-annonce. Script du chef du 26 décembre 2026, texte gardé mot pour mot.",
+  "cloture": "Et toi, tu tiens combien de secondes avant de craquer ? Dis-le en commentaire.",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "rire",
+    "dix",
+    "comédie",
+    "pigeon",
+    "soupe",
+    "décolle",
+    "bande-annonce",
+    "écran"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "trois",
+    "catapulte",
+    "pouf",
+    "tiens",
+    "fini",
+    "collé"
+  ],
+  "voix_persos": {
+    "basile": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.1,
+      "stabilite": 0.32,
+      "style": 0.64
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Interdit",
+      "texte": "Dans ce cinéma, il est interdit de rire plus de trois secondes.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Dans ce cinéma, il est interdit de rire plus de trois secondes.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Sur la porte",
+      "texte": "C'est écrit sur la porte, en gros, avec un petit chronomètre. Trois secondes, pas une de plus.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "C'est écrit sur la porte, en gros, avec un petit chronomètre. Trois secondes, pas une de plus.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Au plafond",
+      "texte": "Après, ton fauteuil se plie en deux et te catapulte au plafond.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Après, ton fauteuil se plie en deux et te catapulte au plafond.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Pouf",
+      "texte": "Hier, un monsieur a ri trois secondes et demie : pouf, il a atterri dans le pop-corn.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Hier, un monsieur a ri trois secondes et demie : pouf, il a atterri dans le pop-corn.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Dix",
+      "texte": "Et moi, je suis né avec un rire qui dure dix secondes. Dix !",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Et moi, je suis né avec un rire qui dure dix secondes. Dix !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La naissance",
+      "texte": "Ma mère a gardé l'enregistrement de ma naissance : la sage-femme est sortie de la salle en pleurant de rire.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Ma mère a gardé l'enregistrement de ma naissance : la sage-femme est sortie de la salle en pleurant de rire.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Prêt",
+      "texte": "Alors ce soir, je me prépare. Casque de vélo, genouillères, trois coussins, ceinture serrée. L'ouvreuse me regarde, elle sort son chronomètre.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Alors ce soir, je me prépare. Casque de vélo, genouillères, trois coussins, ceinture serrée. L'ouvreuse me regarde, elle sort son chronomètre.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La comédie",
+      "texte": "Le film commence. Une comédie. Évidemment.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Le film commence. Une comédie. Évidemment.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Trois blagues",
+      "texte": "Première blague : je tiens. Deuxième blague : je me mords la main. Troisième blague : un pigeon tombe dans une soupe.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Première blague : je tiens. Deuxième blague : je me mords la main. Troisième blague : un pigeon tombe dans une soupe.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Je décolle",
+      "texte": "Là, c'est fini. Un, deux, trois… mon fauteuil se plie en deux, et je décolle !",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Là, c'est fini. Un, deux, trois… mon fauteuil se plie en deux, et je décolle !",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Collé",
+      "texte": "Mais mon rire est tellement fort que je traverse le plafond, je retombe sur l'écran et je reste collé dedans.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Mais mon rire est tellement fort que je traverse le plafond, je retombe sur l'écran et je reste collé dedans.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Silence",
+      "texte": "Toute la salle se tait. Et sur l'écran géant, c'est moi qui continue à rire pendant dix secondes entières.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Toute la salle se tait. Et sur l'écran géant, c'est moi qui continue à rire pendant dix secondes entières.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Bande-annonce",
+      "texte": "Le directeur a mis mon fou rire dans la bande-annonce.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Le directeur a mis mon fou rire dans la bande-annonce.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Et toi, tu tiens combien de secondes avant de craquer ? Dis-le en commentaire.",
+      "repliques": [
+        {
+          "qui": "basile",
+          "texte": "Et toi, tu tiens combien de secondes avant de craquer ? Dis-le en commentaire.",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}
