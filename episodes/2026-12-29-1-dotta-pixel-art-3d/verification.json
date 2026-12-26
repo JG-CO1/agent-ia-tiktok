@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-26T13:18:25.694Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/aimrdy/dotta-experiments/HEAD/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/aimrdy/dotta-experiments/HEAD/README.md",
+      "via": "http",
+      "octets": 2591,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/aimrdy/dotta-experiments",
+      "http": 200,
+      "url_finale": "https://github.com/aimrdy/dotta-experiments",
+      "via": "raw:README (main)",
+      "octets": 2750,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a8",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

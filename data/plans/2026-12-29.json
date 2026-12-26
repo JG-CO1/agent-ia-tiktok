@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-29",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Demande un objet, Claude le dessine en pixel art 3D",
+      "angle": "Résultat d'abord : un katana en pixel art qui tourne. Skill gratuit dotta-experiments ; limites : WebGPU (Chrome ou Edge), Claude Code nécessaire.",
+      "sources": ["https://github.com/aimrdy/dotta-experiments"],
+      "scores": {"interet_fr": 4, "nouveaute": 5, "utilite": 3.5, "viralite": 4.5, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Créé le 24/12, licence MIT, très visuel. Les démos armes (pistolet, avion de chasse) ne sont pas mises en avant."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Dicte ta demande à voix haute, Claude prépare la présentation (idée à tester)",
+      "angle": "Mode vocal : documents, présentations et tableaux pendant qu'on parle. Idée : préparer le support d'un commerçant avec lui. Aucun revenu promis.",
+      "sources": ["https://claude.com/changelog/request-work-in-voice-mode"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 3, "utilite": 4.5, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Officiel (11/12), jamais traité, réserve du 28/12."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "Claude range lui-même le fichier dans ton appli",
+      "angle": "Transfert de fichiers avec les connecteurs : envoyer le fichier fabriqué vers un stockage en ligne, avec ton accord.",
+      "sources": ["https://claude.com/changelog/files-now-work-with-connectors"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 3.5, "utilite": 5, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Officiel (18/12), grand public, jamais traité. Aucune actu grand public datée de 3 jours au plus : 2e découverte le soir."
+    }
+  ],
+  "reserve": [
+    {"format": "business", "titre_de_travail": "paywall-expert : décider d'un prix d'abonnement avec un skill", "sources": ["https://github.com/adaptyteam/paywall-expert"], "pourquoi": "Récent, plus de niche."}
+  ]
+}

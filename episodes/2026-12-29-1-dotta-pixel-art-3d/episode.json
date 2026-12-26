@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "id": "2026-12-29-1-dotta-pixel-art-3d",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-29T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "dotta-experiments : un skill pour Claude Code qui dessine des objets 3D en pixel art",
+  "angle": "Résultat d'abord : on dit un objet, Claude le construit en 3D et le rend en pixel art. Limites : Claude Code, Chrome ou Edge avec WebGPU.",
+  "accroche": "Dis un objet à Claude, il le dessine en pixel art 3D.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/aimrdy/dotta-experiments/HEAD/README.md",
+      "titre": "README de dotta-experiments",
+      "type": "github",
+      "consultee_le": "2026-12-26T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/aimrdy/dotta-experiments",
+      "titre": "Dépôt aimrdy/dotta-experiments",
+      "type": "github",
+      "consultee_le": "2026-12-26T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On dit ce qu'on veut, et Claude le construit comme un vrai modèle 3D, le regarde sous tous les angles et corrige ce qui ne va pas",
+      "source": "s1",
+      "citation": "Say what you want, and Claude builds it as a real 3D model, looks at it from every side and fixes what is wrong.",
+      "statut": "verifiee",
+      "note": "Citation couvre toute l'affirmation"
+    },
+    {
+      "id": "a2",
+      "texte": "C'est un skill pour Claude Code qui dessine des objets 3D en pixel art",
+      "source": "s1",
+      "citation": "A Claude Code skill for hi-bit style: real 3D objects drawn as crisp, detailed pixel art.",
+      "statut": "verifiee",
+      "note": "Skill Claude Code, objets 3D en pixel art"
+    },
+    {
+      "id": "a3",
+      "texte": "Un katana avec des fleurs de cerisier est l'un des exemples fournis",
+      "source": "s1",
+      "citation": "**Katana**: cherry blossoms, light that runs along the steel, three looks (pixel, blocks, cel shaded)",
+      "statut": "verifiee",
+      "note": "Katana et fleurs de cerisier nommés"
+    },
+    {
+      "id": "a7",
+      "texte": "Le skill est fourni avec trois exemples finis",
+      "source": "s1",
+      "citation": "It comes with three finished ones to play with and to start from.",
+      "statut": "verifiee",
+      "note": "Trois exemples finis"
+    },
+    {
+      "id": "a8",
+      "texte": "Il faut Node 20.19 ou plus récent",
+      "source": "s1",
+      "citation": "[Node](https://nodejs.org) 20.19 or newer",
+      "statut": "verifiee",
+      "note": "Node 20.19 or newer"
+    },
+    {
+      "id": "a4",
+      "texte": "On fait tourner l'objet en le faisant glisser",
+      "source": "s1",
+      "citation": "Drag to turn, scroll to zoom.",
+      "statut": "verifiee",
+      "note": "Drag to turn"
+    },
+    {
+      "id": "a5",
+      "texte": "Il faut Chrome ou Edge avec WebGPU",
+      "source": "s1",
+      "citation": "Chrome or Edge with WebGPU",
+      "statut": "verifiee",
+      "note": "Chrome ou Edge avec WebGPU"
+    },
+    {
+      "id": "a6",
+      "texte": "Le code est sous licence MIT",
+      "source": "s2",
+      "citation": "api:github:aimrdy/dotta-experiments:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT (API et README)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Dis un objet à Claude, il le dessine en *pixel art* 3D.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ta phrase",
+        "points": [
+          "Un katana"
+        ]
+      },
+      "droite": {
+        "nom": "Claude",
+        "points": [
+          "Pixel art 3D"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "C'est un *skill* pour Claude Code. Claude construit un vrai modèle 3D, le regarde sous tous les angles et corrige ce qui cloche.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Tu demandes",
+          "detail": "Dans Claude Code",
+          "icone": "Sparkles",
+          "sur_mot": "skill"
+        },
+        {
+          "titre": "Il construit",
+          "detail": "Un modèle 3D",
+          "icone": "Puzzle",
+          "sur_mot": "modèle"
+        },
+        {
+          "titre": "Il corrige",
+          "detail": "Vu sous tous les angles",
+          "icone": "Wrench",
+          "sur_mot": "corrige"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU COLORIES TES PIXELS UN PAR UN ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "PIXELS"
+        }
+      ],
+      "transition": "flash",
+      "type": "titre",
+      "titre": "Un par un ?",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. En exemple, il y a un katana aux fleurs de *cerisier*, que tu fais tourner en le glissant.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Katana, fleurs de cerisier",
+          "icone": "Sparkles",
+          "sur_mot": "cerisier"
+        },
+        {
+          "texte": "Glisse pour tourner",
+          "etat": "neutre",
+          "sur_mot": "tourner"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Il te faut Node, et Chrome ou Edge avec *WebGPU*. Tu lui demanderais quel objet en premier ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Node, Chrome ou Edge (WebGPU)",
+          "etat": "neutre",
+          "sur_mot": "Chrome"
+        },
+        {
+          "texte": "Licence MIT",
+          "etat": "ok",
+          "sur_mot": "objet"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Dis un objet, ce skill Claude le dessine en pixel art 3D",
+    "description_youtube": "dotta-experiments est un skill pour Claude Code : tu décris un objet, Claude le construit en 3D et le dessine en pixel art. Il faut Node 20.19 ou plus récent, et Chrome ou Edge avec WebGPU.",
+    "description_tiktok": "Tu décris un objet, Claude le dessine en pixel art 3D avec ce skill pour Claude Code. Tu demanderais quel objet en premier ?",
+    "hashtags": [
+      "#claudecode",
+      "#pixelart",
+      "#3d"
+    ],
+    "tags_youtube": [
+      "claude code skill",
+      "pixel art 3d",
+      "claude ia"
+    ],
+    "commentaire_epingle": "Quel objet tu veux voir en pixel art ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-26T13:16:48.391Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-26T13:17:27.023Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-26T13:18:26.847Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-26T13:18:41.207Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation couvre toute l'affirmation"
+    },
+    {
+      "date": "2026-12-26T13:18:41.691Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Skill Claude Code, objets 3D en pixel art"
+    },
+    {
+      "date": "2026-12-26T13:18:42.170Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Katana et fleurs de cerisier nommés"
+    },
+    {
+      "date": "2026-12-26T13:18:42.662Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Drag to turn"
+    },
+    {
+      "date": "2026-12-26T13:18:43.153Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Chrome ou Edge avec WebGPU"
+    },
+    {
+      "date": "2026-12-26T13:18:43.647Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Licence MIT (API et README)"
+    },
+    {
+      "date": "2026-12-26T13:18:44.138Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Trois exemples finis"
+    },
+    {
+      "date": "2026-12-26T13:18:44.619Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Node 20.19 or newer"
+    },
+    {
+      "date": "2026-12-26T13:18:58.736Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.0 s"
+    },
+    {
+      "date": "2026-12-26T13:24:38.514Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.9 s) en 314 s"
+    },
+    {
+      "date": "2026-12-26T13:24:57.528Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

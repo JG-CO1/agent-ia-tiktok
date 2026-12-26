@@ -1,0 +1,355 @@
+# https://claude.com/changelog/request-work-in-voice-mode
+# consulté le 2026-12-26T13:20:12.376Z via http
+
+ Give Claude tasks in voice mode | Claude by Anthropic 
+ Skip to main content Product 
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Platform 
+ Claude Tag 
+ Specialized
+ Claude Security 
+ Claude Science 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Import to Claude 
+ Download apps 
+ Login (opens in new tab) 
+ Developers 
+ Build with
+ Claude Code 
+ Claude Platform 
+ Claude Ship 
+ Code Review 
+ Managed Agents 
+ For developers
+ Changelog 
+ Claude Academy 
+ Community 
+ Cookbooks 
+ Developer blog 
+ Platform Docs 
+ Developer docs 
+ Console 
+ Enterprise 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Claude Platform 
+ Claude Ship 
+ Use Cases
+ AI Agents 
+ Coding 
+ Commerce 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ More for enterprises
+ Claude Partner Network 
+ Startup program 
+ Browse marketplace 
+ Customers 
+ Contact sales 
+ Resources 
+ Insights
+ Resources 
+ Articles 
+ Webinars 
+ Changelog 
+ Customer stories 
+ Marketplace 
+ Anthropic news 
+ Learn
+ Claude Academy 
+ Courses 
+ Tutorials 
+ Use cases 
+ Connect
+ Events 
+ Community 
+ Pricing 
+ Overview 
+ API 
+ Login Contact sales Try Claude 
+ Changelog / 
+ Give Claude tasks in voice mode 
+ Explore here 
+ Ask questions about this page 
+ Copy as markdown 
+ Beta Dec 11, 2026 
+ Give Claude tasks in voice mode
+ In voice mode, you can now ask Claude to make or update documents, presentations, and spreadsheets, and keep talking while it works.
+ Product Claude 
+ Feature Voice 
+ Account type Individual Team 
+ Related links Help Center 
+ Share Copy link 
+ In voice mode, you can now give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works. Claude tells you about the results during the conversation, and you open the finished work in the same chat.
+ To start, start voice mode in a chat and say what you need. Giving Claude tasks in voice mode is in beta on Pro, Max, Ultra, and Team plans in Claude for iOS and Android, Claude Desktop, the web, and CarPlay. Tasks count toward your usage limits.
+ Earlier updates
+ Dec 11, 2026 
+ Dec 11, 2026 Tags on chats and sessions are now in beta 
+ Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
+ Beta Admin controls Usage and billing +5 
+ Dec 10, 2026 
+ Dec 10, 2026 Accept artifact invites with your existing Claude account 
+ You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
+ Artifacts Claude Individual +2 
+ Dec 10, 2026 Claude Duet is out of research preview 
+ Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
+ Claude Claude Duet Individual +1 
+ Dec 10, 2026 Organization settings has a new menu 
+ On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page.
+ Admin controls Claude Team +1 
+ Dec 10, 2026 SharePoint lists and OneNote now in Claude Desktop on third-party (3P) 
+ For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
+ Plugins Claude Desktop +1 
+ Dec 10, 2026 Memory controls for Claude Desktop on third-party (3P) 
+ If your organization sends Claude Desktop's inference through a provider it configures, admins can now turn off Claude's memory outside Code.
+ Admin controls Claude Desktop +1 
+ Dec 10, 2026 Claude Desktop adds new AWS and Google Cloud providers 
+ Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
+ Claude Desktop IT and admins 
+ Dec 10, 2026 Admin API for project tags is now available 
+ Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
+ Beta Admin controls Claude +2 
+ View more 
+ All updates 
+ © 2026 Anthropic PBC
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Tag 
+ Claude Science 
+ Claude Security 
+ Claude Ship 
+ Code Review 
+ Download app 
+ Pricing 
+ Log in 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ Small business 
+ Programs
+ Campus 
+ Frontier Academy 
+ Scientists 
+ Startups 
+ Developers
+ Developer docs 
+ Developer blog 
+ Community 
+ Console 
+ Engineering at Anthropic 
+ Platform
+ Overview 
+ Marketplace 
+ Claude on AWS 
+ Google Cloud 
+ Microsoft Foundry 
+ Managed Agents 
+ Resources
+ Overview 
+ Articles 
+ Webinars 
+ Changelog 
+ Claude partner network 
+ Claude Academy 
+ Customer stories 
+ Events 
+ Powered by Claude 
+ Service partners 
+ Help and security
+ Availability 
+ Check files 
+ Regional compliance 
+ Report abuse 
+ Security and compliance 
+ Status 
+ Support center 
+ Company
+ Anthropic 
+ Careers 
+ Policy 
+ Research 
+ Anthropic news 
+ Policy on the AI Exponential 
+ Responsible Scaling Policy 
+ Transparency 
+ Terms and policies
+ Privacy choices 
+ Privacy policy 
+ Responsible disclosure policy 
+ Terms of service: Commercial 
+ Terms of service: Consumer 
+ Terms of Service: US K-12 
+ Data Processing Agreement: US K-12 
+ Usage Policy 
+ Products
+ Claude 
+ Claude Code 
+ Claude Cowork 
+ Claude Duet 
+ Claude Tag 
+ Claude Science 
+ Claude Security 
+ Claude Ship 
+ Code Review 
+ Download app 
+ Pricing 
+ Log in 
+ Capabilities
+ Artifacts 
+ Plugins 
+ Skills 
+ Extensions
+ Claude in Chrome 
+ Claude for Google Workspace 
+ Claude for Microsoft 365 
+ Models
+ Mythos (including Fable) 
+ Opus 
+ Sonnet 
+ Haiku 
+ Enterprise
+ Overview 
+ Claude Code for Enterprise 
+ Departments
+ Customer support 
+ Cybersecurity 
+ Legal 
+ Sales 
+ Industries
+ Financial advisors 
+ Financial services 
+ Government 
+ Healthcare 
+ Higher education 
+ K-12 teachers 
+ Life sciences 
+ Manufacturing 
+ Nonprofits 
+ Small business 
+ Programs
+ Campus 
+ Frontier Academy 
+ Scientists 
+ Startups 
+ Developers
+ Developer docs 
+ Developer blog 
+ Community 
+ Console 
+ Engineering at Anthropic 
+ Platform
+ Overview 
+ Marketplace 
+ Claude on AWS 
+ Google Cloud 
+ Microsoft Foundry 
+ Managed Agents 
+ Resources
+ Overview 
+ Articles 
+ Webinars 
+ Changelog 
+ Claude partner network 
+ Claude Academy 
+ Customer stories 
+ Events 
+ Powered by Claude 
+ Service partners 
+ Help and security
+ Availability 
+ Check files 
+ Regional compliance 
+ Report abuse 
+ Security and compliance 
+ Status 
+ Support center 
+ Company
+ Anthropic 
+ Careers 
+ Policy 
+ Research 
+ Anthropic news 
+ Policy on the AI Exponential 
+ Responsible Scaling Policy 
+ Transparency 
+ Terms and policies
+ Privacy choices 
+ Privacy policy 
+ Responsible disclosure policy 
+ Terms of service: Commercial 
+ Terms of service: Consumer 
+ Terms of Service: US K-12 
+ Data Processing Agreement: US K-12 
+ Usage Policy 
+ © 2026 Anthropic PBC
+ Add to Preferred Sources 
+ English 
+ English 
+ 日本語 
+ Deutsch 
+ Français 
+ 한국어 
+ Italiano 
+ Español 
+ 

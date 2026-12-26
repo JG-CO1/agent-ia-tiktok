@@ -58,6 +58,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 - Production du 28/12 (faite le 25/12) : quota ElevenLabs de nouveau à 0, 3 épisodes vérifiés restés à l'étape `voix` (comme le 17/12) : à surveiller avant qu'il soit vide. Le vérificateur refuse une citation arrêtée avant le mot qui prouve (« until you tap » sans « Allow », « counts toward your plan » sans « usage limits », « Don't rely » perdu) et exige les plateformes à l'oral (« iPhone et Android »).
 - Reprise du 28/12 (26/12) : quota ElevenLabs revenu, 3 épisodes publiables. 79 mots ont donné 23,6 s (sous le minimum de 24 s) : viser ≥ 82 mots. La plongée d'Ecto sur la 1re scène `comparaison` cache en partie le résultat écrit (widget, dictée).
 
+- Production du 29/12 (faite le 26/12) : `fm capture` échoue toujours (« reading 'type' »), y compris sur une page GitHub. Le vérificateur refuse une citation qui omet le nom prouvé (« Katana »), « sous les cerisiers » pour « cherry blossoms », un prérequis partiel (Node oublié) et un titre qui généralise (« tes applis »). 81 mots ont donné 23,5 s : viser ≥ 84 mots. Sujets neufs : dotta-experiments, tâches en mode vocal, transfert de fichiers par les connecteurs.
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).
