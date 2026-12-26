@@ -36,9 +36,9 @@ Mesures faites sur les fichiers livrés, puis relecture à l'œil. **Rien n'est 
 | `partie_1.mp4` | 4 min 43 | 8 483 | −16,0 LUFS | −4,6 dBFS |
 | `partie_2.mp4` | 2 min 11 | 3 944 | −16,0 LUFS | −3,8 dBFS |
 | `partie_3.mp4` | 2 min 05 | 3 753 | −15,9 LUFS | −4,6 dBFS |
-| `partie_4.mp4` | 3 min 35 prévues | 6 455 prévues | pas encore mesuré | pas encore mesurée |
+| `partie_4.mp4` | 3 min 35 | 6 455 | −16,2 LUFS | −4,3 dBFS |
 
-Parties 1 à 3 : première et dernière image regardées. La partie 4 est encore en cours d'encodage, pas encore vérifiée.
+Chaque partie commence et finit sur son plan : premières et dernières images regardées. Les quatre parties relues en entier : aucune erreur.
 
 ## Livrables
 - Titre, bio, chapitres horodatés, titre et bio des 4 parties : `publication.txt` ; `script.txt`, `storyboard.md`, `sous_titres.srt`.
