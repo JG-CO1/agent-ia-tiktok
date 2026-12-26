@@ -12,8 +12,8 @@ D, S = "histoires/sorties/longue-niveau99", "output/video_LONGUE_niveau99"
 
 
 def porte() -> None:  # Nino, petit, chiffre 0, face au 99 immense dans l'encadrement de la porte
-    fabriquer_large(f"{D}/miniature-brut-porte.png", f"{S}/miniature.jpg", "4 SECONDES", x=360, y=560, taille=150, couleur=JAUNE, etal=(1.1, 1.18, 1.12))
-    fabriquer(f"{D}/miniature-brut-porte-v.png", f"{S}/miniature_verticale.jpg", "4 SECONDES", y=1180, taille=200, couleur=JAUNE, coupe=["4", "SECONDES"], etal=(1.1, 1.18, 1.12))
+    fabriquer_large(f"{D}/miniature-brut-porte.png", f"{S}/miniature.jpg", "J'SUIS NIVEAU 0", x=870, y=120, taille=140, couleur=JAUNE, coupe=["J'SUIS", "NIVEAU 0"], etal=(1.1, 1.2, 1.12))
+    fabriquer(f"{D}/miniature-brut-porte-v.png", f"{S}/miniature_verticale.jpg", "J'SUIS NIVEAU 0", y=400, taille=165, couleur=JAUNE, coupe=["J'SUIS", "NIVEAU 0"], etal=(1.1, 1.2, 1.12))
 
 
 def poings() -> None:  # les deux poings tendus, 97 face à 99
