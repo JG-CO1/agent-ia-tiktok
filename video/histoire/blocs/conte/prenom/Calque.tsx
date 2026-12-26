@@ -39,9 +39,9 @@ const Page: React.FC<{ k: number }> = ({ k }) => {
         </g>
         <polygon points={etoile(13, 250, 92, 0.2)} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} strokeLinejoin="round" /><polygon points={etoile(11, 128, 50, 0.5)} fill={FEU} />
         {[0.7, 1.5, 2.3, 3.6, 4.4, 5.2].map((a, i) => <path key={i} d={fissure(a, i * 17)} fill="none" stroke={ENCRE} strokeWidth={11} strokeLinejoin="bevel" />)}
-        <g transform={`translate(1000 905) rotate(-7) scale(${f < 1 ? 1.3 : f < 2 ? 1.15 : 1})`}>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={400} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">BOUM</text>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={400} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">BOUM</text>
+        <g transform={`translate(1010 960) rotate(-7) scale(${f < 1 ? 1.3 : f < 2 ? 1.15 : 1})`}>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">BOUM</text>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">BOUM</text>
         </g>
       </g>
     </svg>
