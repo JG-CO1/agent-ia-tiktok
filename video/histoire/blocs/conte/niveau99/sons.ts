@@ -50,6 +50,6 @@ export function sonsNiveau99(rec: RecitBlocs, m: Minutage, plans: PlanMinute<Pla
   musiqueMarque(c, "melancolique", (x) => {
     if (x >= toc - 0.03 && x < retour) return 0; // silence net du premier « Toc » à la fin des quatre secondes ; la musique revient quand le 99 se baisse
     return (x < 1.2 ? Math.max(0.55, base(x)) : base(x)) * (x >= retour ? Math.min(1, (x - retour) / 1.6) : 1);
-  }, { duck: 0.5, chute: CHUTE[video(d)]?.(d) });
+  }, { duck: 0.55, chute: CHUTE[video(d)]?.(d) });
   return valides([...c.sons, ...Object.entries(LIEUX).flatMap(([l, f]) => { const ici = plans.filter((p) => (p.def as PlanLong).lieu === l); return ici.length ? f(rec, m, ici, data) : []; })]); // un lieu absent de cet épisode ne sonne pas
 }

@@ -40,6 +40,8 @@ assert abs(d - M["duree"]) < 0.2, f"durée {d:.2f} s, minutage {M['duree']:.2f} 
 assert len(P["titre"]) <= 100, len(P["titre"])
 assert len(P["bio"]) == 2 and len(P["hashtags"]) == 5 and P["hashtags"][0] == "#Shorts"
 assert "Le film complet est sur la chaîne" in P["rappel"]
+CTL = S / "controles.json"
+assert CTL.exists() and CTL.stat().st_mtime > SRC.stat().st_mtime, f"mesures absentes ou plus anciennes que la vidéo : python3 scripts/lots/controler.py S99 {ID}"
 bio = "\n".join([" ".join(P["bio"]), P["question"], P["rappel"], " ".join(P["hashtags"])])
 
 OUT.mkdir(parents=True, exist_ok=True)

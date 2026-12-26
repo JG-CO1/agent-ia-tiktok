@@ -16,6 +16,7 @@ lot, id_ = sys.argv[1], sys.argv[2]
 FIGES = [f for f in (f"/tmp/lot{lot}-tranches/{id_}/code", f"/tmp/retouche-plans/{id_}/code") if os.path.isfile(f"{f}/.fige")]
 if FIGES: os.chdir(max(FIGES, key=lambda f: os.path.getmtime(f"{f}/.fige")))
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
+Path(f"histoires/sorties/{id_}/controles.json").unlink(missing_ok=True)  # un contrôle qui échoue ne laisse jamais les mesures d'une ancienne version
 v = json.load(open(f"scripts/lots/lot{lot}.json"))["videos"][id_]
 F = f"output/{v['dossier']}/{v['fichier']}"
 min_ = json.load(open(f"histoires/sorties/{id_}/minutage.json"))
