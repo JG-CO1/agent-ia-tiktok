@@ -291,6 +291,8 @@ import { FOURNIL } from "./conte/fournil/Decor";
 import { sonsFournil } from "./conte/fournil/sons";
 import { DEFAUTS } from "./conte/defauts/Decor";
 import { sonsDefauts } from "./conte/defauts/sons";
+import { PAS_MONDE } from "./conte/pas/Decor";
+import { sonsPas } from "./conte/pas/sons";
 import { GANT } from "./conte/gant/Decor";
 import { sonsGant } from "./conte/gant/sons";
 import { LAISSE } from "./conte/laisse/Decor";
@@ -475,6 +477,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   camping: { ...CAMPING, sons: sonsCamping, preparer: preparerAtelier },
   fournil: { ...FOURNIL, sons: sonsFournil, preparer: preparerAtelier },
   defauts: { ...DEFAUTS, sons: sonsDefauts, preparer: preparerAtelier },
+  pas: { ...PAS_MONDE, sons: sonsPas, preparer: preparerAtelier },
   gant: { ...GANT, sons: sonsGant, preparer: preparerAtelier },
   laisse: { ...LAISSE, sons: sonsLaisse, preparer: preparerAtelier },
   horlogerie: { ...HORLOGERIE, sons: sonsHorlogerie, preparer: preparerAtelier },

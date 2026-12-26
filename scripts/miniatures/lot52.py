@@ -24,7 +24,12 @@ def arcade(q=(1, 2)):
     if 2 in q: faire("arcade-souvenir", 2, "ELLE MANGE TOUT", ["ELLE MANGE", "TOUT"], 1365, 160, BLANC)
 
 
-TOUT = {"arcade": arcade}
+def pas(q=(1, 2)):
+    if 1 in q: faire("regle-pas", 1, "C'EST INTERDIT !", ["C'EST", "INTERDIT !"], 360, 124, JAUNE)
+    if 2 in q: faire("regle-pas", 2, "LA MER REFUSE", ["LA MER", "REFUSE"], 1365, 170, BLANC)
+
+
+TOUT = {"arcade": arcade, "pas": pas}
 if __name__ == "__main__":
     noms = [a for a in sys.argv[1:] if a in TOUT] or list(TOUT)
     q = tuple(int(a) for a in sys.argv[1:] if a in ("1", "2")) or (1, 2)

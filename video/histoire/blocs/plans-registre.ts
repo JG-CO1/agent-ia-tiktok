@@ -108,6 +108,7 @@ import { PLANS_ATTENDRE } from "./conte/attendre/plans";
 import { PLANS_CAMPING } from "./conte/camping/plans";
 import { PLANS_FOURNIL } from "./conte/fournil/plans";
 import { PLANS_DEFAUTS } from "./conte/defauts/plans";
+import { PLANS_PAS } from "./conte/pas/plans";
 import { PLANS_GANT } from "./conte/gant/plans";
 import { PLANS_LAISSE } from "./conte/laisse/plans";
 import { PLANS_HORLOGERIE } from "./conte/horlogerie/plans";
@@ -269,6 +270,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "camping") return PLANS_CAMPING;
   if (nom === "fournil") return PLANS_FOURNIL;
   if (nom === "defauts") return PLANS_DEFAUTS;
+  if (nom === "pas") return PLANS_PAS;
   if (nom === "gant") return PLANS_GANT;
   if (nom === "laisse") return PLANS_LAISSE;
   if (nom === "horlogerie") return PLANS_HORLOGERIE;
