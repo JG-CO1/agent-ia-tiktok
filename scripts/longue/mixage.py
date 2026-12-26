@@ -8,7 +8,7 @@ Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique 
 - normalisation finale (loudnorm, −16 LUFS, crête −3,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
   Consigne permanente du 26/12/2026 : aucune crête au-dessus de −3 dBFS dans la vidéo livrée ; la marge couvre l'encodeur AAC.
 """
-import json, subprocess, sys
+import re, json, subprocess, sys
 from pathlib import Path
 import numpy as np
 
@@ -114,9 +114,18 @@ brut_wav = D / "mixage-brut.wav"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(brut_wav)], input=pcm.tobytes(), check=True)
 (D / "mixage-brut.npy").unlink()
 # normalisation et sortie stéréo
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-3.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(D / "mixage.wav")], check=True)
+mesure = lambda f: subprocess.run(["ffmpeg", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+norm_wav = D / "mixage-norm.wav"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-3.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(norm_wav)], check=True)
+# loudnorm en une passe s'arrête parfois 1 à 2 dB trop bas : un gain fixe finit d'arriver à −16 LUFS, sans dépasser −3,5 dBTP
+_r = mesure(norm_wav); _r = _r[_r.rfind("Summary"):]
+_i, _p = (float(re.search(m + r"\s+(-?[\d.]+)", _r).group(1)) for m in ("I:", "Peak:"))
+_g = min(-16 - _i, -3.5 - _p)
+print(f"gain final {_g:+.1f} dB (mesuré {_i} LUFS, crête {_p} dBTP)")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(norm_wav), "-af", f"volume={_g:.2f}dB", "-ar", str(SR), str(D / "mixage.wav")], check=True)
+norm_wav.unlink()
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(D / "mixage.wav"), "-c:a", "aac", "-b:a", "192k", str(D / "mixage.m4a")], check=True)
 brut_wav.unlink()
-r = subprocess.run(["ffmpeg", "-i", str(D / "mixage.wav"), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+r = mesure(D / "mixage.wav")
 print(r[r.rfind("Summary"):][:400])
 print(f"{len(sons)} sons, {len(cache)} fichiers, durée {N/SR:.1f} s")
