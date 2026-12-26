@@ -1,0 +1,17 @@
+{
+ "niveau99-ep1-v2": {
+  "e1-QD-01": { "qui": ["elio", "n99"], "k": 1.75 },
+  "e1-QD-33": { "qui": ["elio:tete"], "l": 0.75, "k": 1.25 },
+  "e1-QD-35": { "qui": ["elio:tete"], "l": 0.75, "k": 1.25 },
+  "e1-PRO-4": { "qui": ["nino:buste"] }
+ },
+ "niveau99-ep2-v2": {
+  "e2-BD-15": { "qui": ["nino:tete"], "l": 0.45, "k": 1.25 },
+  "e2-BK-CHU-6": { "qui": ["nino", "bako"] },
+  "e2-BK-CHU-7": { "qui": ["nino"], "k": 0.95, "l": 0.3, "t": -0.12 }
+ },
+ "niveau99-ep3-v2": {
+  "e3-QE-24": { "qui": ["g60"] },
+  "e3-QE-25": { "qui": ["nino", "g60"] }
+ }
+}

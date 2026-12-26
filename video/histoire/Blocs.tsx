@@ -1,3 +1,4 @@
+import { Carton, type CartonVu } from "./blocs/conte/niveau99/Carton";
 import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -228,6 +229,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr, sa
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
+      {!miniature && (etat as { carton?: CartonVu }).carton && <Carton c={(etat as { carton?: CartonVu }).carton!} largeur={width} hauteur={height} />}
       {!miniature && hab && <Habillage h={hab} spec={spec} minutage={minutage} t={t} />}
       {!miniature && groupes && cloture < 0.01 && <SousTitresGroupes groupes={groupes} t={t} y={yST} spec={spec} geants={hab?.mots_geants} />}
       {!miniature && !groupes && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} fort={motFort(mot.texte)} />}

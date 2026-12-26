@@ -150,6 +150,7 @@ import { PLANS as PLANS_ZIDANE } from "./conte/zidane/plans";
 import { PLANS as PLANS_LONGUEMER } from "./conte/longuemer/plans";
 import { PLANS as PLANS_LONGUECIMETIERE } from "./conte/longuecimetiere/plans";
 import { PLANS_EXTRAITS as EXTRAITS_NIVEAU99 } from "./conte/niveau99/extraits";
+import { PLANS_EXTRAITS_V2 as EXTRAITS_NIVEAU99_V2 } from "./conte/niveau99/extraits2";
 import { PLANS_EP1 as PLANS_NIVEAU99_EP1, PLANS_FILM as PLANS_NIVEAU99_FILM, PLANS_V2 as PLANS_NIVEAU99_V2 } from "./conte/niveau99/plans";
 import { PLANS_PHRASES } from "./conte/phrases/plans";
 import { PLANS_MUR } from "./conte/mur/plans";
@@ -317,7 +318,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "zidane") return PLANS_ZIDANE;
   if (nom === "longuemer") return PLANS_LONGUEMER;
   if (nom === "longuecimetiere") return PLANS_LONGUECIMETIERE;
-  if (nom === "niveau99v2") return PLANS_NIVEAU99_V2;
+  if (nom === "niveau99v2") return EXTRAITS_NIVEAU99_V2[episode ?? ""] ?? PLANS_NIVEAU99_V2;
   if (nom === "niveau99") return episode === "niveau99-ep1" ? PLANS_NIVEAU99_EP1 : (EXTRAITS_NIVEAU99[episode ?? ""] ?? PLANS_NIVEAU99_FILM);
   if (nom === "phrases") return PLANS_PHRASES;
   if (nom === "mur") return PLANS_MUR;

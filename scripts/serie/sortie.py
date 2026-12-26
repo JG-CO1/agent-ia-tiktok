@@ -10,7 +10,9 @@ import sys
 from pathlib import Path
 
 ID = sys.argv[1]
-V = json.load(open("scripts/lots/lotS99.json"))["videos"][ID]
+LOT = "S99v2" if ID.endswith("-v2") else "S99"
+FICHE = json.load(open(f"scripts/lots/lot{LOT}.json"))
+V = FICHE["videos"][ID]
 R = json.load(open(f"histoires/recits/{ID}.json"))
 S = Path(f"histoires/sorties/{ID}")
 M = json.load(open(S / "minutage.json"))
@@ -35,13 +37,13 @@ v = next(s for s in i["streams"] if "width" in s)
 a = next(s for s in i["streams"] if "width" not in s)
 d = float(i["format"]["duration"])
 assert (v["width"], v["height"], v["r_frame_rate"], v["codec_name"], a["codec_name"]) == (1080, 1920, "30/1", "h264", "aac"), i
-assert 75 <= d <= 90, f"durée hors 75-90 s : {d:.1f}"
+assert (60 if LOT == "S99v2" else 75) <= d <= 90, f"durée hors limites : {d:.1f}"
 assert abs(d - M["duree"]) < 0.2, f"durée {d:.2f} s, minutage {M['duree']:.2f} s"
 assert len(P["titre"]) <= 100, len(P["titre"])
 assert len(P["bio"]) == 2 and len(P["hashtags"]) == 5 and P["hashtags"][0] == "#Shorts"
 assert "Le film complet est sur la chaîne" in P["rappel"]
 CTL = S / "controles.json"
-assert CTL.exists() and CTL.stat().st_mtime > SRC.stat().st_mtime, f"mesures absentes ou plus anciennes que la vidéo : python3 scripts/lots/controler.py S99 {ID}"
+assert CTL.exists() and CTL.stat().st_mtime > SRC.stat().st_mtime, f"mesures absentes ou plus anciennes que la vidéo : python3 scripts/lots/controler.py {LOT} {ID}"
 bio = "\n".join([" ".join(P["bio"]), P["question"], P["rappel"], " ".join(P["hashtags"])])
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -89,9 +91,9 @@ if sc.exists():
 
 # ---- controles.md : uniquement ce que controler.py a mesuré, plus les remarques écrites après la revue des images
 c = S / "controles.json"
-assert c.exists(), "lancer d'abord : python3 scripts/lots/controler.py S99 " + ID
+assert c.exists(), "lancer d'abord : python3 scripts/lots/controler.py " + LOT + " " + ID
 C = json.load(open(c))
-rem = json.load(open("scripts/lots/lotS99.json")).get("remarques", {}).get(ID, {})
+rem = FICHE.get("remarques", {}).get(ID, {})
 K = [f"# Contrôles de « {P['titre']} »", "", "Mesures faites sur le MP4 livré.", "",
      f"- Format : {v['codec_name'].upper()} {v['width']}×{v['height']}, {v['r_frame_rate']} i/s ; son {a['codec_name'].upper()} ; {d:.2f} s ; {OUT.joinpath(V['fichier']).stat().st_size / 1e6:.1f} Mo",
      f"- Décodage complet : {len(C['erreurs'])} erreur",

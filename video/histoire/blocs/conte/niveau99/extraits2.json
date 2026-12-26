@@ -1,0 +1,11 @@
+{
+  "_": "Shorts de la version 2, coupés dans le film « longue-niveau99-v2 » (docs/NIVEAU-99-COMBATS.md, partie 7). morceaux = [début, fin exclue] : un plan du film, ou une seconde du film. Le premier morceau est l'ouverture : l'action, tout de suite. chute = la réplique qui frappe (seconde du film) : la musique de marque se tait juste avant. fin = « Le film entier est sur ma chaîne. », sur la fin du dernier plan, au ralenti. themes = les musiques de combat du film, aux mêmes images.",
+  "niveau99-ep1-v2": { "accroche": ["61 CONTRE 99"], "themes": ["frere"], "chute": 213.71, "fin": { "vitesse": 0.25, "queue": 1.0 },
+    "morceaux": [["QD-07", "QD-10"], ["OV-F1", "OV-Q4"], ["QD-01", "QD-28"], ["QD-31", "PLE-3"], [193.94, "PLE-7"], ["PRO-1", 216.7]] },
+  "niveau99-ep2-v2": { "accroche": ["9 CONTRE 20"], "themes": ["bako"], "chute": 392.62, "fin": { "vitesse": 0.25, "queue": 1.0 },
+    "morceaux": [["BD-09", "BD-12"], ["borne-neuf-a", "borne-neuf-b"], ["BD-01", 394.7]] },
+  "niveau99-ep3-v2": { "accroche": ["RESTE", "PAR TERRE"], "themes": ["silence"], "chute": 523.32, "fin": { "vitesse": 0.25, "queue": 1.0 },
+    "morceaux": [["QE-20", "QE-23"], ["MER-1", 419.6], ["QE-01", 524.9]] },
+  "niveau99-ep4-v2": { "accroche": ["97 CONTRE 99"], "themes": ["cendre"], "chute": 542.45, "fin": { "vitesse": 0.25, "queue": 1.0 },
+    "morceaux": [["CD-46", "CD-49"], ["PLE-10", "PLE-11"], ["SM-POR-1", 585.0]] }
+}

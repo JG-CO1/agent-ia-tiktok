@@ -15,8 +15,8 @@ import { k01, lisse, mel, type V3 } from "../fleurs/poses";
 import { coupes } from "./doux";
 import DEFS from "./extraits.json";
 import { entreR, points, tient, type Coupe, type Regard } from "./lieux/maison/cadre";
-import { PLANS_FILM } from "./plans";
-import { extrait, type Donnees } from "./temps";
+import { PLANS_FILM, PLANS_V2 } from "./plans";
+import { extrait, v2, type Donnees } from "./temps";
 import VUES from "./verticaux.json";
 
 /** L'élan de la première image : la caméra part de plus loin (`d` × la distance), de côté (`a` radians), d'un champ plus large (`f` ×), et fonce jusqu'au cadrage prévu en `s` secondes. */
@@ -56,7 +56,7 @@ let ACTEURS: ((d: Donnees, T: number) => ActeurM[]) | undefined;
 export const brancher = (f: (d: Donnees, T: number) => ActeurM[]): void => { ACTEURS = f; };
 const MEMO = new WeakMap<object, Map<string, V3[]>>(), COUPE = new WeakMap<object, PlanMinute<PlanLong>[]>();
 /** Le découpage du film : début et fin réels de chaque plan. */
-export const planFilm = (d: Donnees, id: string): PlanMinute<PlanLong> | undefined => { const x = extrait(d)!; let L = COUPE.get(x.film); if (!L) COUPE.set(x.film, (L = decouper(x.recit, x.minutage, PLANS_FILM))); return L.find((p) => p.def.id === id); };
+export const planFilm = (d: Donnees, id: string): PlanMinute<PlanLong> | undefined => { const x = extrait(d)!; let L = COUPE.get(x.film); if (!L) COUPE.set(x.film, (L = decouper(x.recit, x.minutage, v2(x.film) ? PLANS_V2 : PLANS_FILM))); return L.find((p) => p.def.id === id); };
 /** Caméra verticale d'un plan : `v` 0..1 dans le plan du Short ; [Ta, Tb] = la part du plan qu'on voit, en temps du film. */
 export function camera(film: Donnees, cle: string, vue: Vue | undefined, cam: Cam, k: number, Ta: number, Tb: number, T: number): Cam {
   if (!vue || vue.film || !vue.r) return appliquer(cam as CamR, { r: 0, c: 0, h: 0, l: 0, t: 0, k: vue?.film ?? 1.25, ...vue?.g });

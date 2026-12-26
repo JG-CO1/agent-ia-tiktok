@@ -1,0 +1,139 @@
+{
+ "lot": "S99v2",
+ "regle": 36,
+ "transcrit": true,
+ "videos": {
+  "niveau99-ep1-v2": {
+   "n": "144",
+   "dossier": "video_S_niveau99_ep1_v2",
+   "fichier": "NIVEAU_99_EP1_V2.mp4",
+   "lettre": "S",
+   "debutTitre": "On l'appelait",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la rafale d'Elio « Tonnerre », 61 : vingt coups en deux secondes sur le 99",
+      "mouvement": "la caméra est au contact ; coupes à 0,7 s et 1,3 s : le visage d'Elio par-dessus l'épaule, puis le coude, et le mur se fend",
+      "son": "coups à la chaîne, pierre qui craque, tambours",
+      "bandeau": "61 CONTRE 99"
+     },
+     {
+      "image": "la porte de la maison qui s'envole dans la rue",
+      "mouvement": "l'onde part derrière le 99, qui n'a pas bougé",
+      "son": "souffle, bois, verre",
+      "bandeau": "IL A PAS BOUGÉ"
+     },
+     {
+      "image": "Elio au plafond, un seul poing chargé",
+      "mouvement": "il tombe droit sur nous",
+      "son": "silence, une goutte, puis le coup",
+      "bandeau": "TOUT DANS UN POING"
+     }
+    ],
+    "pourquoi": "on comprend sans le son : un petit nombre s'acharne sur un grand nombre, et rien ne se passe ; la réponse vient avec les quatre secondes"
+   }
+  },
+  "niveau99-ep2-v2": {
+   "n": "145",
+   "dossier": "video_S_niveau99_ep2_v2",
+   "fichier": "NIVEAU_99_EP2_V2.mp4",
+   "lettre": "S",
+   "debutTitre": "Pour battre",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "Nino, 9, traverse deux piliers et le mur",
+      "mouvement": "image d'impact, puis le décor file derrière lui ; coupes à 0,4 s et 0,6 s",
+      "son": "coup énorme, deux piliers, le mur",
+      "bandeau": "9 CONTRE 20"
+     },
+     {
+      "image": "les gantelets de Bako Sans-Peur qui cognent",
+      "mouvement": "l'image s'arrête sur son nom",
+      "son": "métal, pierre",
+      "bandeau": "ILS M'ENVOIENT UN 9"
+     },
+     {
+      "image": "Nino pendu à une corde, au-dessus du vide",
+      "mouvement": "il fait le tour et revient les deux pieds en avant",
+      "son": "corde, vent",
+      "bandeau": "IL REVIENT"
+     }
+    ],
+    "pourquoi": "le plus petit chiffre traverse le décor à la première image : on veut savoir s'il se relève"
+   }
+  },
+  "niveau99-ep3-v2": {
+   "n": "146",
+   "dossier": "video_S_niveau99_ep3_v2",
+   "fichier": "NIVEAU_99_EP3_V2.mp4",
+   "lettre": "S",
+   "debutTitre": "Ce matin",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la troisième chute contre Madame Silence, 60",
+      "mouvement": "il fonce, le mur se fend derrière lui, elle lui prend le poignet et tourne ; le palier entier s'affaisse",
+      "son": "course, souffle, puis un bruit énorme après un silence",
+      "bandeau": "RESTE PAR TERRE"
+     },
+     {
+      "image": "un téléphone qui sonne au cou d'une dame, et le poing de Nino arrêté juste devant",
+      "mouvement": "le poing tremble, le téléphone non",
+      "son": "sonnerie seule",
+      "bandeau": "ELLE DÉCROCHE JAMAIS"
+     },
+     {
+      "image": "une maman qui pleure devant un enfant qui la regarde sans la reconnaître",
+      "mouvement": "il penche la tête",
+      "son": "rien, puis un sanglot",
+      "bandeau": "C'EST QUI ?"
+     }
+    ],
+    "pourquoi": "une vieille dame immobile met par terre un enfant de niveau 41 sans décoiffer un cheveu : l'image pose la question toute seule"
+   }
+  },
+  "niveau99-ep4-v2": {
+   "n": "147",
+   "dossier": "video_S_niveau99_ep4_v2",
+   "fichier": "NIVEAU_99_EP4_V2.mp4",
+   "lettre": "S",
+   "debutTitre": "Il a tué",
+   "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+   "motsMin": 0,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la mer de nuages se troue sous le choc, puis vingt coups en deux secondes",
+      "mouvement": "vu de très loin, puis au contact à 0,7 s ; coupe sur le visage de Nino à 1,9 s",
+      "son": "tonnerre rond, puis coups à la chaîne",
+      "bandeau": "97 CONTRE 99"
+     },
+     {
+      "image": "un poing géant qui s'arrête à dix centimètres d'une tête d'enfant",
+      "mouvement": "la main tremble",
+      "son": "vent coupé net",
+      "bandeau": "IL SE RETIENT ?"
+     },
+     {
+      "image": "tout le ciel qui vient dans un poing",
+      "mouvement": "les nuages tournent, la lumière baisse",
+      "son": "une voix : « Une. »",
+      "bandeau": "UNE. DEUX. TROIS."
+     }
+    ],
+    "pourquoi": "le plus grand décor de la série dès la première image ; le compte des quatre secondes donne la raison de rester"
+   }
+  }
+ }
+}

@@ -6,6 +6,7 @@ import { assembler, type LieuAtelier } from "../atelier/longue";
 import type { DefMonde } from "../atelier/Scene";
 import { TEMPS, miniature, video, type Donnees } from "./commun";
 import { ACCROCHES, brancher, duFilm, tFilm } from "./extraits";
+import { ACCROCHES_V2, brancherV2 } from "./extraits2";
 import { LIEU as BAKO } from "./lieux/bako/lieu";
 import { LIEU as BORNE } from "./lieux/borne/lieu";
 import { LIEU as ETAGES } from "./lieux/etages/lieu";
@@ -32,7 +33,7 @@ const MONDE: DefMonde<Donnees> = {
   lumiere: (d, T, ou) => (pose(T) ? HORS(T) : de(d)).lumiere(d, T, pose(T) ? "base" : ou),
   prises: (d: Donnees, T: number) => { if (pose(T)) return []; const id = de(d).lieu(d, T).split("/")[0], l = LIEUX.find((x) => x.id === id) as LieuAtelier & { prises?: (d: Donnees, T: number) => never[] }; return l.prises?.(d, T) ?? []; },
 } as DefMonde<Donnees>;
-brancher((d, T) => MONDE.acteurs(d, T) as never);
+brancher((d, T) => MONDE.acteurs(d, T) as never); brancherV2((d, T) => MONDE.acteurs(d, T) as never);
 /** Ce que lisent le rendu, les croquis et les contrôles : instant arrondi à l'image, puis reporté dans le film pour un extrait. */
 const q = (d: Donnees, T: number): number => (pose(T) ? im(T) : tFilm(d, im(T)));
 export const DEF: DefMonde<Donnees> = {
@@ -40,7 +41,7 @@ export const DEF: DefMonde<Donnees> = {
   acteurs: (d, T) => MONDE.acteurs(duFilm(d), q(d, T)),
   fixe: (ou, d) => MONDE.fixe(ou, duFilm(d)),
   mobile: (d, T, ou) => MONDE.mobile!(duFilm(d), q(d, T), ou),
-  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.125; DEF.accroche = ACCROCHES[(d as { id?: string }).id ?? ""] ?? ["61 CONTRE 99"]; return MONDE.effets!(duFilm(d), q(d, T), cam, ou); },
+  effets: (d, T, cam, ou) => { DEF.yAccroche = miniature(cam) ? 4 : 0.125; { const id = (d as { id?: string }).id ?? ""; DEF.accroche = ACCROCHES[id] ?? ACCROCHES_V2[id] ?? ["61 CONTRE 99"]; } return MONDE.effets!(duFilm(d), q(d, T), cam, ou); },
   lumiere: (d, T, ou) => MONDE.lumiere(duFilm(d), q(d, T), ou),
   prises: (d: Donnees, T: number) => (MONDE as unknown as { prises: (d: Donnees, T: number) => never[] }).prises(duFilm(d), q(d, T)),
   accroche: ["61 CONTRE 99"], jaune: [], yAccroche: 0.125,

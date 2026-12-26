@@ -8,7 +8,7 @@ import type { Minutage, PlanMinute, RecitBlocs } from "../../decoupage";
 import type { Son } from "../../minuit/sons";
 import type { PlanGen } from "../../types";
 import type { PlanLong } from "../atelier/longue";
-import { courbeMarque, musiqueMarque } from "../marque";
+import { NIVEAU_MUSIQUE, courbeMarque, musiqueMarque } from "../marque";
 import { chef, valides } from "../numbers";
 import { sons as bako } from "./lieux/bako/sons";
 import { sons as borne } from "./lieux/borne/sons";
@@ -19,16 +19,20 @@ import { sons as sommet } from "./lieux/sommet/sons";
 import { decouper, tempsMot } from "../../decoupage";
 import { lire } from "../numbers";
 import { EXTRAITS } from "./extraits";
-import { PLANS_FILM } from "./plans";
-import { bornes, extrait, r, video, type Donnees, type Video } from "./temps";
+import { PLANS_FILM, PLANS_V2 } from "./plans";
+import { bornes, extrait, r, v2, video, type Donnees, type Video } from "./temps";
 
 /** La réplique qui frappe, par vidéo (repère de histoire.ts) : épisode 1, « Il m'appelait comment, déjà ? ». Sans entrée : la dernière phrase prononcée. */
 const CHUTE: Partial<Record<Video, (d: Donnees) => number>> = { ep1: (d) => r(d, "comment") };
 const LIEUX = { maison, borne, rue, bako, etages, sommet };
 /** Bruitages d'un extrait : ceux du film, reportés à leur place. Un son bref est gardé s'il commence dans le morceau ; une ambiance est coupée aux bords (fondu de 0,12 s) et tenue, plus basse, pendant la phrase de fin. */
 function sonsExtrait(m: Minutage, d: Donnees): Son[] {
-  const x = extrait(d)!, id = (d as { id?: string }).id ?? "", E = EXTRAITS[id], c = chef(m, d), plansF = decouper(x.recit, x.minutage, PLANS_FILM), out: Son[] = [];
-  musiqueMarque(c, "melancolique", (q) => { const b = courbeMarque(d.fin)(q); return q < 1.2 ? Math.max(0.55, b) : b; }, { duck: E.duck ?? 0.6, chute: tempsMot({} as RecitBlocs, m, E.chute[0], E.chute[1]) });
+  const x = extrait(d)!, id = (d as { id?: string }).id ?? "", E = EXTRAITS[id], c = chef(m, d), plansF = decouper(x.recit, x.minutage, v2(x.film) ? PLANS_V2 : PLANS_FILM), out: Son[] = [];
+  const q2 = (m as unknown as { extrait: { themes?: Array<[number, number]>; chute?: number } }).extrait, fondu = (t: number, [a, b]: [number, number]): number => Math.min(1, Math.max(0, t < a ? (a - t) / 0.12 : (t - b) / 1.2));
+  if (q2.themes) { // version 2 : les musiques de combat du film, aux mêmes images (video/public/musique/<id>.wav) ; la musique de marque seulement là où elles se taisent
+    c.piste(`musique/${id}.wav`, 1, 0.62, () => 1, { niveau: [[0, NIVEAU_MUSIQUE]], periode: Math.ceil(d.fin) + 2 });
+    musiqueMarque(c, "melancolique", (q) => q2.themes!.reduce((v, w) => v * (q >= w[0] && q <= w[1] ? 0 : fondu(q, w)), 1) * Math.min(1, Math.max(0, (d.fin - q) / 1.5)), { duck: 0.6, chute: q2.chute });
+  } else musiqueMarque(c, "melancolique", (q) => { const b = courbeMarque(d.fin)(q); return q < 1.2 ? Math.max(0.55, b) : b; }, { duck: E.duck ?? 0.6, chute: tempsMot({} as RecitBlocs, m, E.chute[0], E.chute[1]) });
   const F = valides(Object.entries(LIEUX).flatMap(([l, f]) => f(x.recit, x.minutage, plansF.filter((p) => p.def.lieu === l), x.film)));
   x.table.forEach((q, i) => {
     const t1 = x.table[i + 1]?.t0 ?? d.fin, lent = q.v !== 1, f1 = lent ? q.f0 + 0.001 : q.f0 + t1 - q.t0;

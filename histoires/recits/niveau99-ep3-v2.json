@@ -1,0 +1,242 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99v2",
+  "episode": "niveau99-ep3-v2",
+  "id": "niveau99-ep3-v2",
+  "titre": "ELLE M'A MIS PAR TERRE TROIS FOIS… ET SON TÉLÉPHONE A SONNÉ (NIVEAU 99, ÉPISODE 3)",
+  "publication": {
+    "titre": "Elle m'a mis par terre trois fois… et son téléphone a sonné (Niveau 99, épisode 3)",
+    "bio": [
+      "Madame Silence, niveau 60. Autour du cou, un téléphone qui sonne tout le temps.",
+      "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+    ],
+    "question": "Toi, tu sais qui est le grand sur la photo ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "(l'action seule : la troisième chute, le palier entier s'affaisse)",
+      "gardee": true
+    },
+    {
+      "texte": "Ce matin, une femme a pleuré en me voyant."
+    },
+    {
+      "texte": "Elle m'a mis par terre trois fois."
+    },
+    {
+      "texte": "Reste par terre, petit."
+    },
+    {
+      "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+    }
+  ],
+  "twist": "Nino monte et oublie : il ne reconnaît plus sa mère. Au troisième étage, Madame Silence, niveau 60, le met par terre trois fois, sans un bruit. Il se relève : il a promis, il ne sait plus à qui. Alors il décroche le téléphone qu'elle porte au cou. Sa tête avait oublié son enfant, pas le reste : elle tombe à genoux. Puis elle demande à Nino le nom de celui qu'il venge.",
+  "cloture": "Toi, tu sais qui est le grand sur la photo ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "60",
+    "Silence",
+    "trois",
+    "promis",
+    "téléphone",
+    "Maman",
+    "photo"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99-v2",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 3,
+    "version": 2,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "",
+      "repliques": []
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Ce matin, une femme a pleuré en me voyant. Il paraît que c'est ma mère.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Ce matin, une femme a pleuré en me voyant."
+        },
+        {
+          "qui": "nino",
+          "texte": "Il paraît que c'est ma mère."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Troisième étage. Niveau 60. Madame Silence. Elle m'a mis par terre trois fois. Reste par terre, petit. J'peux pas. J'ai promis. Promis à qui ? Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais. C'est qui ? Quelqu'un qui se trompe de numéro. Alors j'ai décroché. Maman ? Tu rentres quand ? Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste. J'avais gagné. J'allais monter. Et elle m'a demandé : Et toi, petit ? Il s'appelle comment, celui que tu venges ? Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Troisième étage. Niveau 60."
+        },
+        {
+          "qui": "nino",
+          "texte": "Madame Silence."
+        },
+        {
+          "qui": "nino",
+          "texte": "Elle m'a mis par terre trois fois."
+        },
+        {
+          "qui": "g60",
+          "texte": "Reste par terre, petit. J'peux"
+        },
+        {
+          "qui": "ninod",
+          "texte": "pas. J'ai promis."
+        },
+        {
+          "qui": "g60",
+          "texte": "Promis à qui ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Autour du cou, elle a un téléphone. Il sonne. Il sonne tout le temps. Et elle décroche jamais."
+        },
+        {
+          "qui": "ninod",
+          "texte": "C'est qui ?"
+        },
+        {
+          "qui": "g60",
+          "texte": "Quelqu'un qui se trompe de numéro."
+        },
+        {
+          "qui": "nino",
+          "texte": "Alors j'ai décroché."
+        },
+        {
+          "qui": "enfant",
+          "texte": "Maman ? Tu rentres quand ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Elle a pas reconnu la voix. Mais elle est tombée à genoux. Sa tête avait oublié. Pas le reste."
+        },
+        {
+          "qui": "nino",
+          "texte": "J'avais gagné. J'allais monter. Et elle m'a demandé :"
+        },
+        {
+          "qui": "g60",
+          "texte": "Et toi, petit ? Il s'appelle comment, celui que tu venges ?"
+        },
+        {
+          "qui": "nino",
+          "texte": "Sur ma photo, y'a deux personnes. Y'a moi. Et y'a un grand."
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}

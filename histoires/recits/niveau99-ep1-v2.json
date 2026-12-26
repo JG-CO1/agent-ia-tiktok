@@ -1,0 +1,240 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "niveau99v2",
+  "episode": "niveau99-ep1-v2",
+  "id": "niveau99-ep1-v2",
+  "titre": "MON FRÈRE « TONNERRE », NIVEAU 61… CELUI QUI A SONNÉ ÉTAIT NIVEAU 99 (NIVEAU 99, ÉPISODE 1)",
+  "publication": {
+    "titre": "Mon frère « Tonnerre », niveau 61… celui qui a sonné était niveau 99 (Niveau 99, épisode 1)",
+    "bio": [
+      "On l'appelait Tonnerre : niveau 61, le plus fort du quartier. Hier soir, un niveau 99 a sonné chez nous.",
+      "Ça a duré quatre secondes. Et ses quatre secondes, j'vais lui rendre."
+    ],
+    "question": "Toi, tu l'aurais faite, cette promesse ?",
+    "rappel": "Le film complet est sur la chaîne. Abonne-toi, t'es ma sauvegarde.",
+    "hashtags": [
+      "#Shorts",
+      "#Niveau99",
+      "#InThisTown",
+      "#Storytime",
+      "#Suspense"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "(l'action seule : la rafale de Tonnerre, vingt coups en deux secondes)",
+      "gardee": true
+    },
+    {
+      "texte": "Mon frère, il était niveau 61. Le plus fort du quartier."
+    },
+    {
+      "texte": "Ça a duré quatre secondes."
+    },
+    {
+      "texte": "Une seconde. Mon frère frappe."
+    },
+    {
+      "texte": "Ses quatre secondes… j'vais lui rendre."
+    }
+  ],
+  "twist": "Elio « Tonnerre », niveau 61, donne tout ce qu'il a à l'homme au manteau gris : vingt coups en deux secondes, un sillon de cinquante mètres. Le 99 n'a pas bougé. En quatre secondes, il lui prend son dernier souvenir ; puis il pleure devant Nino, sans savoir pourquoi. Nino, niveau zéro, promet à son frère de rendre ces quatre secondes.",
+  "cloture": "Toi, tu l'aurais faite, cette promesse ?",
+  "queue": 1.0,
+  "mots_jaunes": [
+    "61",
+    "99",
+    "Tonnerre",
+    "quatre",
+    "dorée",
+    "promesse",
+    "rendre"
+  ],
+  "mots_rouges": [],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "ninod": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.6,
+      "hauteur": 1.08
+    },
+    "elio": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "n99": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5,
+      "hauteur": 0.84
+    },
+    "n99z": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 0.95,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "voisine": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 0.97,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bako": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6,
+      "hauteur": 0.92
+    },
+    "g40": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.5,
+      "hauteur": 0.9
+    },
+    "g60": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "enfant": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.6,
+      "hauteur": 1.2
+    },
+    "elioe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.55,
+      "hauteur": 1.12
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "extrait_de": "longue-niveau99-v2",
+  "serie": {
+    "nom": "Niveau 99",
+    "episode": 1,
+    "version": 2,
+    "publication": "NE PAS PUBLIER : épreuve pour Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Morceau 1",
+      "texte": "",
+      "repliques": []
+    },
+    {
+      "titre": "Morceau 2",
+      "texte": "Mon frère, il était niveau 61. Le plus fort du quartier. On l'appelait Tonnerre. Hier soir, un mec a sonné chez nous. Au-dessus de sa tête, y'avait écrit : 99. Ça a duré quatre secondes.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mon frère, il était niveau 61. Le plus fort du quartier."
+        },
+        {
+          "qui": "nino",
+          "texte": "On l'appelait Tonnerre."
+        },
+        {
+          "qui": "nino",
+          "texte": "Hier soir, un mec a sonné chez nous. Au-dessus de sa tête, y'avait écrit : 99."
+        },
+        {
+          "qui": "nino",
+          "texte": "Ça a duré quatre secondes."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 3",
+      "texte": "Une seconde. Mon frère frappe. Deux. Le mec a pas bougé.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Une seconde. Mon frère frappe."
+        },
+        {
+          "qui": "nino",
+          "texte": "Deux. Le mec a pas bougé."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 4",
+      "texte": "Trois. La bille dorée sort d'Elio, toute seule. Quatre. Il referme sa main dessus. Mon frère est pas tombé. Il a pas crié. Son chiffre a clignoté. Et il s'est éteint. Debout. En regardant sous la table. Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Trois. La bille dorée sort d'Elio, toute seule."
+        },
+        {
+          "qui": "nino",
+          "texte": "Quatre. Il referme sa main dessus."
+        },
+        {
+          "qui": "nino",
+          "texte": "Mon frère est pas tombé. Il a pas crié. Son chiffre a clignoté. Et il s'est éteint. Debout. En regardant sous la table."
+        },
+        {
+          "qui": "nino",
+          "texte": "Et là, le mec s'est baissé. Il m'a vu. Il a tendu sa main vers moi."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 5",
+      "texte": "Sa main tremblait. Et il pleurait.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Sa main tremblait. Et il pleurait."
+        }
+      ]
+    },
+    {
+      "titre": "Morceau 6",
+      "texte": "Alors j'lui ai fait une promesse. Ce mec, j'vais le trouver. J'vais monter, niveau par niveau. Et ses quatre secondes… j'vais lui rendre.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Alors j'lui ai fait une promesse. Ce mec, j'vais le trouver. J'vais monter, niveau par niveau. Et ses quatre secondes… j'vais lui rendre."
+        }
+      ]
+    },
+    {
+      "titre": "Le film",
+      "texte": "Le film entier est sur ma chaîne.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le film entier est sur ma chaîne."
+        }
+      ]
+    }
+  ]
+}

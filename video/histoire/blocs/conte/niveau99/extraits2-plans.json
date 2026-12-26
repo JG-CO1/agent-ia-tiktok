@@ -1,0 +1,1294 @@
+{
+"niveau99-ep1-v2": [
+{
+"id": "e1-QD-07",
+"film": "QD-07",
+"scene": 0,
+"dt": 0.058
+},
+{
+"id": "e1-QD-08",
+"film": "QD-08",
+"scene": 0,
+"dt": 0.758
+},
+{
+"id": "e1-QD-09",
+"film": "QD-09",
+"scene": 0,
+"dt": 1.39133
+},
+{
+"id": "e1-OV-F1",
+"film": "OV-F1",
+"scene": 1,
+"dt": -0.062
+},
+{
+"id": "e1-OV-F2",
+"film": "OV-F2",
+"scene": 1,
+"dt": 0.738
+},
+{
+"id": "e1-OUV-2",
+"film": "OUV-2",
+"scene": 1,
+"dt": 1.438
+},
+{
+"id": "e1-OUV-2b",
+"film": "OUV-2b",
+"scene": 1,
+"dt": 4.038
+},
+{
+"id": "e1-OUV-3",
+"film": "OUV-3",
+"scene": 1,
+"dt": 6.37133
+},
+{
+"id": "e1-OUV-4",
+"film": "OUV-4",
+"scene": 1,
+"dt": 8.40467
+},
+{
+"id": "e1-OV-Q1",
+"film": "OV-Q1",
+"scene": 1,
+"dt": 11.90467
+},
+{
+"id": "e1-OV-Q2",
+"film": "OV-Q2",
+"scene": 1,
+"dt": 12.538
+},
+{
+"id": "e1-OV-Q3",
+"film": "OV-Q3",
+"scene": 1,
+"dt": 13.27133
+},
+{
+"id": "e1-QD-01",
+"film": "QD-01",
+"scene": 2,
+"dt": 0.00144
+},
+{
+"id": "e1-QD-02",
+"film": "QD-02",
+"scene": 2,
+"dt": 1.1681
+},
+{
+"id": "e1-QD-03",
+"film": "QD-03",
+"scene": 2,
+"dt": 1.5681
+},
+{
+"id": "e1-QD-04",
+"film": "QD-04",
+"scene": 2,
+"dt": 2.1681
+},
+{
+"id": "e1-QD-05",
+"film": "QD-05",
+"scene": 2,
+"dt": 3.2681
+},
+{
+"id": "e1-QD-06",
+"film": "QD-06",
+"scene": 2,
+"dt": 4.0681
+},
+{
+"id": "e1-QD-07-2",
+"film": "QD-07",
+"scene": 2,
+"dt": 4.73477
+},
+{
+"id": "e1-QD-08-2",
+"film": "QD-08",
+"scene": 2,
+"dt": 5.43477
+},
+{
+"id": "e1-QD-09-2",
+"film": "QD-09",
+"scene": 2,
+"dt": 6.0681
+},
+{
+"id": "e1-QD-10",
+"film": "QD-10",
+"scene": 2,
+"dt": 7.03477
+},
+{
+"id": "e1-QD-11",
+"film": "QD-11",
+"scene": 2,
+"dt": 7.80144
+},
+{
+"id": "e1-QD-12",
+"film": "QD-12",
+"scene": 2,
+"dt": 8.7681
+},
+{
+"id": "e1-QD-13",
+"film": "QD-13",
+"scene": 2,
+"dt": 10.3681
+},
+{
+"id": "e1-QD-14",
+"film": "QD-14",
+"scene": 2,
+"dt": 11.0681
+},
+{
+"id": "e1-QD-15",
+"film": "QD-15",
+"scene": 2,
+"dt": 11.83477
+},
+{
+"id": "e1-QD-16",
+"film": "QD-16",
+"scene": 2,
+"dt": 12.5681
+},
+{
+"id": "e1-QD-17",
+"film": "QD-17",
+"scene": 2,
+"dt": 13.73477
+},
+{
+"id": "e1-QD-18",
+"film": "QD-18",
+"scene": 2,
+"dt": 14.93477
+},
+{
+"id": "e1-QD-19",
+"film": "QD-19",
+"scene": 2,
+"dt": 15.83477
+},
+{
+"id": "e1-QD-20",
+"film": "QD-20",
+"scene": 2,
+"dt": 16.63477
+},
+{
+"id": "e1-QD-21",
+"film": "QD-21",
+"scene": 2,
+"dt": 17.3681
+},
+{
+"id": "e1-QD-22",
+"film": "QD-22",
+"scene": 2,
+"dt": 17.80144
+},
+{
+"id": "e1-QD-23",
+"film": "QD-23",
+"scene": 2,
+"dt": 18.0681
+},
+{
+"id": "e1-QD-24",
+"film": "QD-24",
+"scene": 2,
+"dt": 18.93477
+},
+{
+"id": "e1-QD-25",
+"film": "QD-25",
+"scene": 2,
+"dt": 19.7681
+},
+{
+"id": "e1-QD-26",
+"film": "QD-26",
+"scene": 2,
+"dt": 21.4681
+},
+{
+"id": "e1-QD-27",
+"film": "QD-27",
+"scene": 2,
+"dt": 23.9681
+},
+{
+"id": "e1-QD-31",
+"film": "QD-31",
+"scene": 3,
+"dt": -5.97958
+},
+{
+"id": "e1-QD-32",
+"film": "QD-32",
+"scene": 3,
+"dt": -4.74625
+},
+{
+"id": "e1-QD-33",
+"film": "QD-33",
+"scene": 3,
+"dt": -3.41292
+},
+{
+"id": "e1-QD-34",
+"film": "QD-34",
+"scene": 3,
+"dt": -2.11292
+},
+{
+"id": "e1-QD-35",
+"film": "QD-35",
+"scene": 3,
+"dt": -0.77958
+},
+{
+"id": "e1-QUA-3",
+"film": "QUA-3",
+"scene": 3,
+"dt": 0.02042
+},
+{
+"id": "e1-QUA-4",
+"film": "QUA-4",
+"scene": 3,
+"dt": 1.65375
+},
+{
+"id": "e1-QUA-5",
+"film": "QUA-5",
+"scene": 3,
+"dt": 3.72042
+},
+{
+"id": "e1-QUA-6",
+"film": "QUA-6",
+"scene": 3,
+"dt": 6.88708
+},
+{
+"id": "e1-QUA-7",
+"film": "QUA-7",
+"scene": 3,
+"dt": 9.58708
+},
+{
+"id": "e1-QUA-8",
+"film": "QUA-8",
+"scene": 3,
+"dt": 12.55375
+},
+{
+"id": "e1-PLE-1",
+"film": "PLE-1",
+"scene": 3,
+"dt": 16.72042
+},
+{
+"id": "e1-PLE-2",
+"film": "PLE-2",
+"scene": 3,
+"dt": 18.65375
+},
+{
+"id": "e1-PLE-5",
+"film": "PLE-5",
+"scene": 4,
+"dt": -0.02211
+},
+{
+"id": "e1-PLE-6",
+"film": "PLE-6",
+"scene": 4,
+"dt": 1.3779
+},
+{
+"id": "e1-PRO-1",
+"film": "PRO-1",
+"scene": 5,
+"dt": -0.09715
+},
+{
+"id": "e1-PRO-2",
+"film": "PRO-2",
+"scene": 5,
+"dt": 1.73619
+},
+{
+"id": "e1-PRO-3",
+"film": "PRO-3",
+"scene": 5,
+"dt": 3.40285
+},
+{
+"id": "e1-PRO-4",
+"film": "PRO-4",
+"scene": 5,
+"dt": 5.66952
+},
+{
+"id": "e1-PRO-5",
+"film": "PRO-5",
+"scene": 5,
+"dt": 7.16952
+}
+],
+"niveau99-ep2-v2": [
+{
+"id": "e2-BD-09",
+"film": "BD-09",
+"scene": 0,
+"dt": 0.058
+},
+{
+"id": "e2-BD-10",
+"film": "BD-10",
+"scene": 0,
+"dt": 0.42467
+},
+{
+"id": "e2-BD-11",
+"film": "BD-11",
+"scene": 0,
+"dt": 0.69133
+},
+{
+"id": "e2-borne-neuf-a",
+"film": "borne-neuf-a",
+"scene": 1,
+"dt": 0.01925
+},
+{
+"id": "e2-BD-01",
+"film": "BD-01",
+"scene": 2,
+"dt": 0.058
+},
+{
+"id": "e2-BD-02",
+"film": "BD-02",
+"scene": 2,
+"dt": 2.658
+},
+{
+"id": "e2-BD-03",
+"film": "BD-03",
+"scene": 2,
+"dt": 3.62467
+},
+{
+"id": "e2-BD-04",
+"film": "BD-04",
+"scene": 2,
+"dt": 5.69133
+},
+{
+"id": "e2-BD-05",
+"film": "BD-05",
+"scene": 2,
+"dt": 8.39133
+},
+{
+"id": "e2-BD-06",
+"film": "BD-06",
+"scene": 2,
+"dt": 10.52467
+},
+{
+"id": "e2-BD-07",
+"film": "BD-07",
+"scene": 2,
+"dt": 11.49133
+},
+{
+"id": "e2-BD-08",
+"film": "BD-08",
+"scene": 2,
+"dt": 13.09133
+},
+{
+"id": "e2-BD-09-2",
+"film": "BD-09",
+"scene": 2,
+"dt": 13.42467
+},
+{
+"id": "e2-BD-10-2",
+"film": "BD-10",
+"scene": 2,
+"dt": 13.79133
+},
+{
+"id": "e2-BD-11-2",
+"film": "BD-11",
+"scene": 2,
+"dt": 14.058
+},
+{
+"id": "e2-BD-12",
+"film": "BD-12",
+"scene": 2,
+"dt": 15.19133
+},
+{
+"id": "e2-BD-13",
+"film": "BD-13",
+"scene": 2,
+"dt": 16.22467
+},
+{
+"id": "e2-BD-14",
+"film": "BD-14",
+"scene": 2,
+"dt": 17.32467
+},
+{
+"id": "e2-BD-15",
+"film": "BD-15",
+"scene": 2,
+"dt": 18.82467
+},
+{
+"id": "e2-BD-16",
+"film": "BD-16",
+"scene": 2,
+"dt": 19.52467
+},
+{
+"id": "e2-BD-17",
+"film": "BD-17",
+"scene": 2,
+"dt": 20.258
+},
+{
+"id": "e2-BD-18",
+"film": "BD-18",
+"scene": 2,
+"dt": 21.09133
+},
+{
+"id": "e2-BD-19",
+"film": "BD-19",
+"scene": 2,
+"dt": 21.42467
+},
+{
+"id": "e2-BD-20",
+"film": "BD-20",
+"scene": 2,
+"dt": 21.958
+},
+{
+"id": "e2-BD-21",
+"film": "BD-21",
+"scene": 2,
+"dt": 23.19133
+},
+{
+"id": "e2-BD-22",
+"film": "BD-22",
+"scene": 2,
+"dt": 24.29133
+},
+{
+"id": "e2-BD-23",
+"film": "BD-23",
+"scene": 2,
+"dt": 25.52467
+},
+{
+"id": "e2-BD-24",
+"film": "BD-24",
+"scene": 2,
+"dt": 26.658
+},
+{
+"id": "e2-BD-25",
+"film": "BD-25",
+"scene": 2,
+"dt": 27.32467
+},
+{
+"id": "e2-BD-26",
+"film": "BD-26",
+"scene": 2,
+"dt": 27.858
+},
+{
+"id": "e2-BD-27",
+"film": "BD-27",
+"scene": 2,
+"dt": 29.058
+},
+{
+"id": "e2-BD-28",
+"film": "BD-28",
+"scene": 2,
+"dt": 29.658
+},
+{
+"id": "e2-BD-29",
+"film": "BD-29",
+"scene": 2,
+"dt": 30.158
+},
+{
+"id": "e2-BD-30",
+"film": "BD-30",
+"scene": 2,
+"dt": 31.02467
+},
+{
+"id": "e2-BD-31",
+"film": "BD-31",
+"scene": 2,
+"dt": 32.42467
+},
+{
+"id": "e2-BD-32",
+"film": "BD-32",
+"scene": 2,
+"dt": 32.958
+},
+{
+"id": "e2-BD-33",
+"film": "BD-33",
+"scene": 2,
+"dt": 34.39133
+},
+{
+"id": "e2-BD-34",
+"film": "BD-34",
+"scene": 2,
+"dt": 37.62467
+},
+{
+"id": "e2-BK-COM-1",
+"film": "BK-COM-1",
+"scene": 2,
+"dt": 39.82467
+},
+{
+"id": "e2-BK-COM-2",
+"film": "BK-COM-2",
+"scene": 2,
+"dt": 41.558
+},
+{
+"id": "e2-BK-COM-3",
+"film": "BK-COM-3",
+"scene": 2,
+"dt": 44.158
+},
+{
+"id": "e2-BK-COM-4",
+"film": "BK-COM-4",
+"scene": 2,
+"dt": 47.09133
+},
+{
+"id": "e2-BK-COM-5",
+"film": "BK-COM-5",
+"scene": 2,
+"dt": 49.558
+},
+{
+"id": "e2-BK-COM-6",
+"film": "BK-COM-6",
+"scene": 2,
+"dt": 51.22467
+},
+{
+"id": "e2-BD-40",
+"film": "BD-40",
+"scene": 2,
+"dt": 52.82467
+},
+{
+"id": "e2-BD-41",
+"film": "BD-41",
+"scene": 2,
+"dt": 54.99133
+},
+{
+"id": "e2-BD-42",
+"film": "BD-42",
+"scene": 2,
+"dt": 56.958
+},
+{
+"id": "e2-BD-43",
+"film": "BD-43",
+"scene": 2,
+"dt": 58.02467
+},
+{
+"id": "e2-BD-44",
+"film": "BD-44",
+"scene": 2,
+"dt": 58.558
+},
+{
+"id": "e2-BD-45",
+"film": "BD-45",
+"scene": 2,
+"dt": 59.12467
+},
+{
+"id": "e2-BD-46",
+"film": "BD-46",
+"scene": 2,
+"dt": 59.92467
+},
+{
+"id": "e2-BD-47",
+"film": "BD-47",
+"scene": 2,
+"dt": 60.758
+},
+{
+"id": "e2-BK-CHU-2",
+"film": "BK-CHU-2",
+"scene": 2,
+"dt": 61.79133
+},
+{
+"id": "e2-BK-CHU-3",
+"film": "BK-CHU-3",
+"scene": 2,
+"dt": 63.62467
+},
+{
+"id": "e2-BK-CHU-4",
+"film": "BK-CHU-4",
+"scene": 2,
+"dt": 66.82467
+},
+{
+"id": "e2-BK-CHU-5",
+"film": "BK-CHU-5",
+"scene": 2,
+"dt": 68.89133
+},
+{
+"id": "e2-BK-CHU-6",
+"film": "BK-CHU-6",
+"scene": 2,
+"dt": 71.42467
+},
+{
+"id": "e2-BK-CHU-7",
+"film": "BK-CHU-7",
+"scene": 2,
+"dt": 73.42467
+}
+],
+"niveau99-ep3-v2": [
+{
+"id": "e3-QE-20",
+"film": "QE-20",
+"scene": 0,
+"dt": 0.058
+},
+{
+"id": "e3-QE-21",
+"film": "QE-21",
+"scene": 0,
+"dt": 0.42467
+},
+{
+"id": "e3-QE-22",
+"film": "QE-22",
+"scene": 0,
+"dt": 0.958
+},
+{
+"id": "e3-MER-1",
+"film": "MER-1",
+"scene": 1,
+"dt": 0.00785
+},
+{
+"id": "e3-MER-2",
+"film": "MER-2",
+"scene": 1,
+"dt": 1.87452
+},
+{
+"id": "e3-MER-3",
+"film": "MER-3",
+"scene": 1,
+"dt": 3.44118
+},
+{
+"id": "e3-QE-01",
+"film": "QE-01",
+"scene": 2,
+"dt": 0.00696
+},
+{
+"id": "e3-QE-02",
+"film": "QE-02",
+"scene": 2,
+"dt": 2.47362
+},
+{
+"id": "e3-QE-03",
+"film": "QE-03",
+"scene": 2,
+"dt": 3.97362
+},
+{
+"id": "e3-QE-04",
+"film": "QE-04",
+"scene": 2,
+"dt": 4.94029
+},
+{
+"id": "e3-QE-05",
+"film": "QE-05",
+"scene": 2,
+"dt": 5.74029
+},
+{
+"id": "e3-QE-06",
+"film": "QE-06",
+"scene": 2,
+"dt": 6.57362
+},
+{
+"id": "e3-QE-07",
+"film": "QE-07",
+"scene": 2,
+"dt": 7.77362
+},
+{
+"id": "e3-QE-08",
+"film": "QE-08",
+"scene": 2,
+"dt": 8.64029
+},
+{
+"id": "e3-QE-09",
+"film": "QE-09",
+"scene": 2,
+"dt": 9.87362
+},
+{
+"id": "e3-QE-10",
+"film": "QE-10",
+"scene": 2,
+"dt": 10.57362
+},
+{
+"id": "e3-QE-11",
+"film": "QE-11",
+"scene": 2,
+"dt": 11.10696
+},
+{
+"id": "e3-QE-12",
+"film": "QE-12",
+"scene": 2,
+"dt": 12.30696
+},
+{
+"id": "e3-QE-13",
+"film": "QE-13",
+"scene": 2,
+"dt": 13.07362
+},
+{
+"id": "e3-QE-14",
+"film": "QE-14",
+"scene": 2,
+"dt": 14.14029
+},
+{
+"id": "e3-QE-15",
+"film": "QE-15",
+"scene": 2,
+"dt": 15.97362
+},
+{
+"id": "e3-QE-16",
+"film": "QE-16",
+"scene": 2,
+"dt": 18.04029
+},
+{
+"id": "e3-QE-17",
+"film": "QE-17",
+"scene": 2,
+"dt": 20.10696
+},
+{
+"id": "e3-QE-18",
+"film": "QE-18",
+"scene": 2,
+"dt": 21.27362
+},
+{
+"id": "e3-QE-19",
+"film": "QE-19",
+"scene": 2,
+"dt": 22.20696
+},
+{
+"id": "e3-QE-20-2",
+"film": "QE-20",
+"scene": 2,
+"dt": 23.27362
+},
+{
+"id": "e3-QE-21-2",
+"film": "QE-21",
+"scene": 2,
+"dt": 23.64029
+},
+{
+"id": "e3-QE-22-2",
+"film": "QE-22",
+"scene": 2,
+"dt": 24.17362
+},
+{
+"id": "e3-QE-23",
+"film": "QE-23",
+"scene": 2,
+"dt": 25.37362
+},
+{
+"id": "e3-QE-24",
+"film": "QE-24",
+"scene": 2,
+"dt": 26.44029
+},
+{
+"id": "e3-QE-25",
+"film": "QE-25",
+"scene": 2,
+"dt": 28.64029
+},
+{
+"id": "e3-ET-SOI-7",
+"film": "ET-SOI-7",
+"scene": 2,
+"dt": 30.84029
+},
+{
+"id": "e3-ET-SOI-8",
+"film": "ET-SOI-8",
+"scene": 2,
+"dt": 34.17362
+},
+{
+"id": "e3-ET-SOI-9",
+"film": "ET-SOI-9",
+"scene": 2,
+"dt": 36.97362
+},
+{
+"id": "e3-ET-SOI-10",
+"film": "ET-SOI-10",
+"scene": 2,
+"dt": 39.17362
+},
+{
+"id": "e3-ET-SOI-11",
+"film": "ET-SOI-11",
+"scene": 2,
+"dt": 42.04029
+},
+{
+"id": "e3-ET-SOI-12",
+"film": "ET-SOI-12",
+"scene": 2,
+"dt": 44.90696
+},
+{
+"id": "e3-ET-QUI-1",
+"film": "ET-QUI-1",
+"scene": 2,
+"dt": 47.97362
+},
+{
+"id": "e3-ET-QUI-2",
+"film": "ET-QUI-2",
+"scene": 2,
+"dt": 51.57362
+},
+{
+"id": "e3-ET-QUI-3",
+"film": "ET-QUI-3",
+"scene": 2,
+"dt": 55.17362
+},
+{
+"id": "e3-ET-GRA-1",
+"film": "ET-GRA-1",
+"scene": 2,
+"dt": 58.44029
+},
+{
+"id": "e3-ET-GRA-2",
+"film": "ET-GRA-2",
+"scene": 2,
+"dt": 60.57362
+},
+{
+"id": "e3-ET-GRA-3",
+"film": "ET-GRA-3",
+"scene": 2,
+"dt": 62.14029
+}
+],
+"niveau99-ep4-v2": [
+{
+"id": "e4-CD-46",
+"film": "CD-46",
+"scene": 0,
+"dt": 0.058
+},
+{
+"id": "e4-CD-47",
+"film": "CD-47",
+"scene": 0,
+"dt": 0.79133
+},
+{
+"id": "e4-CD-48",
+"film": "CD-48",
+"scene": 0,
+"dt": 1.99133
+},
+{
+"id": "e4-PLE-10",
+"film": "PLE-10",
+"scene": 1,
+"dt": -0.00115
+},
+{
+"id": "e4-SM-POR-1",
+"film": "SM-POR-1",
+"scene": 2,
+"dt": 0.00227
+},
+{
+"id": "e4-SM-POR-2",
+"film": "SM-POR-2",
+"scene": 2,
+"dt": 5.10227
+},
+{
+"id": "e4-SM-POR-3",
+"film": "SM-POR-3",
+"scene": 2,
+"dt": 7.46893
+},
+{
+"id": "e4-SM-POR-4",
+"film": "SM-POR-4",
+"scene": 2,
+"dt": 8.90227
+},
+{
+"id": "e4-SM-POR-5",
+"film": "SM-POR-5",
+"scene": 2,
+"dt": 10.3356
+},
+{
+"id": "e4-CD-01",
+"film": "CD-01",
+"scene": 2,
+"dt": 13.76893
+},
+{
+"id": "e4-CD-02",
+"film": "CD-02",
+"scene": 2,
+"dt": 15.66893
+},
+{
+"id": "e4-SM-POR-6",
+"film": "SM-POR-6",
+"scene": 2,
+"dt": 18.5356
+},
+{
+"id": "e4-CD-10",
+"film": "CD-10",
+"scene": 2,
+"dt": 20.20227
+},
+{
+"id": "e4-CD-11",
+"film": "CD-11",
+"scene": 2,
+"dt": 21.4356
+},
+{
+"id": "e4-CD-12",
+"film": "CD-12",
+"scene": 2,
+"dt": 22.6356
+},
+{
+"id": "e4-CD-13",
+"film": "CD-13",
+"scene": 2,
+"dt": 23.20227
+},
+{
+"id": "e4-CD-14",
+"film": "CD-14",
+"scene": 2,
+"dt": 23.9356
+},
+{
+"id": "e4-CD-15",
+"film": "CD-15",
+"scene": 2,
+"dt": 24.40227
+},
+{
+"id": "e4-CD-16",
+"film": "CD-16",
+"scene": 2,
+"dt": 24.7356
+},
+{
+"id": "e4-CD-17",
+"film": "CD-17",
+"scene": 2,
+"dt": 25.20227
+},
+{
+"id": "e4-CD-18",
+"film": "CD-18",
+"scene": 2,
+"dt": 25.60227
+},
+{
+"id": "e4-CD-19",
+"film": "CD-19",
+"scene": 2,
+"dt": 25.96893
+},
+{
+"id": "e4-CD-20",
+"film": "CD-20",
+"scene": 2,
+"dt": 27.1356
+},
+{
+"id": "e4-CD-21",
+"film": "CD-21",
+"scene": 2,
+"dt": 28.3356
+},
+{
+"id": "e4-CD-22",
+"film": "CD-22",
+"scene": 2,
+"dt": 29.40227
+},
+{
+"id": "e4-CD-23",
+"film": "CD-23",
+"scene": 2,
+"dt": 30.26893
+},
+{
+"id": "e4-CD-24",
+"film": "CD-24",
+"scene": 2,
+"dt": 31.40227
+},
+{
+"id": "e4-CD-25",
+"film": "CD-25",
+"scene": 2,
+"dt": 32.16893
+},
+{
+"id": "e4-CD-26",
+"film": "CD-26",
+"scene": 2,
+"dt": 33.06893
+},
+{
+"id": "e4-CD-27",
+"film": "CD-27",
+"scene": 2,
+"dt": 34.20227
+},
+{
+"id": "e4-CD-28",
+"film": "CD-28",
+"scene": 2,
+"dt": 34.70227
+},
+{
+"id": "e4-CD-30",
+"film": "CD-30",
+"scene": 2,
+"dt": 35.40227
+},
+{
+"id": "e4-CD-31",
+"film": "CD-31",
+"scene": 2,
+"dt": 36.8356
+},
+{
+"id": "e4-CD-40",
+"film": "CD-40",
+"scene": 2,
+"dt": 38.30227
+},
+{
+"id": "e4-CD-41",
+"film": "CD-41",
+"scene": 2,
+"dt": 39.1356
+},
+{
+"id": "e4-CD-42",
+"film": "CD-42",
+"scene": 2,
+"dt": 40.06893
+},
+{
+"id": "e4-CD-43",
+"film": "CD-43",
+"scene": 2,
+"dt": 41.2356
+},
+{
+"id": "e4-CD-44",
+"film": "CD-44",
+"scene": 2,
+"dt": 42.2356
+},
+{
+"id": "e4-CD-45",
+"film": "CD-45",
+"scene": 2,
+"dt": 43.00227
+},
+{
+"id": "e4-CD-46-2",
+"film": "CD-46",
+"scene": 2,
+"dt": 43.50227
+},
+{
+"id": "e4-CD-47-2",
+"film": "CD-47",
+"scene": 2,
+"dt": 44.2356
+},
+{
+"id": "e4-CD-48-2",
+"film": "CD-48",
+"scene": 2,
+"dt": 45.4356
+},
+{
+"id": "e4-CD-49",
+"film": "CD-49",
+"scene": 2,
+"dt": 46.0356
+},
+{
+"id": "e4-CD-50",
+"film": "CD-50",
+"scene": 2,
+"dt": 46.70227
+},
+{
+"id": "e4-CD-51",
+"film": "CD-51",
+"scene": 2,
+"dt": 47.5356
+},
+{
+"id": "e4-CD-52",
+"film": "CD-52",
+"scene": 2,
+"dt": 48.80227
+},
+{
+"id": "e4-CD-53",
+"film": "CD-53",
+"scene": 2,
+"dt": 50.16893
+},
+{
+"id": "e4-CD-54",
+"film": "CD-54",
+"scene": 2,
+"dt": 51.8356
+},
+{
+"id": "e4-CD-55",
+"film": "CD-55",
+"scene": 2,
+"dt": 52.70227
+},
+{
+"id": "e4-CD-56",
+"film": "CD-56",
+"scene": 2,
+"dt": 53.5356
+},
+{
+"id": "e4-CD-57",
+"film": "CD-57",
+"scene": 2,
+"dt": 54.5356
+},
+{
+"id": "e4-CD-58",
+"film": "CD-58",
+"scene": 2,
+"dt": 55.3356
+},
+{
+"id": "e4-CD-59",
+"film": "CD-59",
+"scene": 2,
+"dt": 56.9356
+},
+{
+"id": "e4-CD-60",
+"film": "CD-60",
+"scene": 2,
+"dt": 58.86893
+}
+]
+}
