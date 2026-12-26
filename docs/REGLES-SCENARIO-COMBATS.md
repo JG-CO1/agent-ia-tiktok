@@ -20,3 +20,10 @@ https://www.instagram.com/reel/DhVeYEDz_YB/ (compte whattif.__). S'en inspirer, 
 - Impacts : page de manga noir et blanc avec « BOUM », lignes de vitesse, traînées lumineuses, plans noir et blanc.
 - Sous-titres un ou deux mots à la fois.
 - Son (mesuré) : environ 129 BPM, basses très présentes, montées de volume sur les moments forts.
+
+## Retour de Gabriel, 26 déc. 23 h 39 (pour tous les prochains épisodes)
+- Niveau 99 : c'était un test. On n'y touche plus et on le publie tel quel.
+- Scénario simple à suivre : un héros, un but, un adversaire. Peu de personnages et de règles ; on ne doit jamais se perdre.
+- Personnages développés avant les retournements : rien ne « tombe du ciel ». Chaque victoire, pouvoir ou révélation est préparé (on l'a vu avant), le rythme prend son temps.
+- Animation : meilleurs coups et duels (élan, impact, réaction du corps, enchaînements lisibles). Avant de produire un épisode entier, montrer un essai de duel de 15 à 20 s à Gabriel.
+- Si le modèle du monteur limite la qualité, Gabriel accepte d'en changer (à lui proposer d'abord : coût sur sa limite).
