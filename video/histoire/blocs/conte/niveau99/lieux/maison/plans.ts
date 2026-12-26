@@ -47,7 +47,7 @@ export const FILM: PlanM[] = [
     P.push([MAIN_G[0] - 0.7, MAIN_G[1] - 0.6, MAIN_G[2]], [MAIN_G[0] + 0.7, MAIN_G[1] + 0.75, MAIN_G[2]], ...points(h.n99!, "tete", true)); return vue(tient(P, { az: 0.3, el: -0.1, fov: 36, m: [0.2, 0.2, 0.08, 0.12] }), MAIN_G, { ...NUIT, flou: 0.4 });
   }),
   pl("OUV-6", "Et moi, zéro : Nino de face sous la table, le 99 immense derrière ; puis la caméra file vers la silhouette dans la porte, où tombe le titre", [0, 32], ({ cadre, G, T, d, b }) => {
-    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.38, z + 0.98), u = k01(T, z + 0.9, b), B = libre([-0.1, 1.75, 5.0], [-0.1, 1.75, 4.5], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
+    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.1, z + 0.58), u = k01(T, z + 0.5, b), B = libre([-0.1, 1.75, 5.0], [-0.1, 1.75, 4.5], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
     return vue({ pos: m3(A.pos, B.pos, k), look: m3(A.look, B.look, k), fov: mel(A.fov, B.fov, k) }, k < 0.5 ? tete(h.nino) : tete(h.n99), { ...NUIT, flou: mel(0.12, 0.03, k) });
   }),
 
@@ -89,7 +89,7 @@ export const FILM: PlanM[] = [
   pl("QUA-5", "Quatre : il referme la main dessus", [1, 333], ({ cadre }) => vue(cadre(["n99", "elio"], { az: 0.42, el: -0.06, fov: 42, m: [0.1, 0.1, 0.05, 0.14], z: 1.06 }, { az: 0.34, z: 0.96 }), MAIN_G, { ...NUIT, flou: 0.15 })),
   pl("QUA-6", "Mon frère n'est pas tombé", [1, 339], ({ cadre, G, T }) => vue(cadre(["elio"], { az: 0.1, el: -0.03, fov: 38, m: [0.2, 0.3, 0.06, 0.08], z: 1.08 }, { az: 0.16, z: 0.98 }), tete(G(T).elio), { ...GRIS, flou: 0.25 })),
   pl("QUA-7", "Son chiffre clignote, trois fois, et s'éteint", [1, 348], ({ cadre, G, T }) => vue(cadre([["elio", "buste"]], { az: 0.1, el: -0.04, fov: 32, m: [0.24, 0.24, 0.07, 0.12], z: 1.0 }, { z: 1.14 }), tete(G(T).elio), { ...GRIS, flou: 0.4 })),
-  pl("QUA-8", "Debout, en regardant sous la table", [1, 356], ({ cadre, G, T }) => vue(cadre(["elio", "nino", ["n99", "tete"]], { az: -0.24, el: 0.03, fov: 56, m: [0.07, 0.07, 0.05, 0.12], z: 1.02 }, { az: -0.16, z: 0.96 }), tete(G(T).elio), { ...GRIS, flou: 0.05 })),
+  pl("QUA-8", "Debout, en regardant sous la table", [1, 356], ({ cadre, G, T }) => vue(cadre(["elio", "nino", ["n99", "tete"]], { az: -0.24, el: 0.03, fov: 56, m: [0.07, 0.07, 0.05, 0.12], z: 1.1 }, { az: -0.1, z: 0.88 }), tete(G(T).elio), { ...GRIS, flou: 0.05 })),
 
   // ---------------------------------------------------------------- Il pleure
   pl("PLE-1", "Il se baisse", [1, 362], ({ cadre, G, T }) => vue(cadre(["n99", "nino"], { az: -0.5, el: 0.0, fov: 44, m: [0.08, 0.08, 0.05, 0.06], z: 1.02 }, { az: -0.56, z: 0.94 }), tete(G(T).n99), { ...GRIS, flou: 0.05 })),
