@@ -8,7 +8,7 @@ import type { ActeurM } from "../atelier/persos";
 import { cut } from "../atelier/temps";
 import { PI, pt, type Mb, type Pose, type V3 } from "../fleurs/poses";
 import { squelette } from "../physique/mouvement";
-import { video, type Donnees, type Video } from "./temps";
+import { v2, video, type Donnees, type Video } from "./temps";
 
 type C = { p: V3; ry: number; pose: Pose; rx?: number };
 type Vu = { v: number[]; q: V3[] } | null;
@@ -16,16 +16,16 @@ type Vu = { v: number[]; q: V3[] } | null;
 const SEUIL = 0.05, NET = 2.8, LONG = 14;
 
 // ------------------------------------------------------------------ Les coupes (même règle que `decouper`) : le registre des plans les déclare
-type Repere = { scene: number; mot: number; continu?: boolean };
-const PLANS: Partial<Record<Video, ReadonlyArray<Repere>>> = {}, COUPES = new WeakMap<object, number[]>();
-export const declarerPlans = (v: Video, l: ReadonlyArray<Repere>): void => { PLANS[v] = l; };
+type Repere = { scene: number; mot: number; continu?: boolean; dt?: number; vif?: boolean };
+const PLANS: Partial<Record<Video | "v2", ReadonlyArray<Repere>>> = {}, COUPES = new WeakMap<object, number[]>();
+export const declarerPlans = (v: Video | "v2", l: ReadonlyArray<Repere>): void => { PLANS[v] = l; };
 /** Première image de chaque plan. */
 export function coupes(d: Donnees): number[] {
   const deja = COUPES.get(d); if (deja) return deja;
-  const l = PLANS[video(d)]; if (!l) return [];
+  const l = PLANS[v2(d) ? "v2" : video(d)]; if (!l) return [];
   const out: number[] = []; let prec = -1, coupe = 0;
   l.forEach((q) => {
-    let t = prec < 0 ? 0 : Math.max(0, cut(d, q.scene, q.mot)); if (prec >= 0 && !q.continu && t - coupe < 0.7) return;
+    let t = prec < 0 ? 0 : Math.max(0, cut(d, q.scene, q.mot) + (q.dt ?? 0)); if (prec >= 0 && !q.continu && !q.vif && t - coupe < 0.7) return;
     if (prec >= 0) t = Math.max(t, prec + 0.1); if (!q.continu) coupe = t; prec = t; out.push(Math.ceil(t * 30 - 1e-6));
   });
   COUPES.set(d, out); return out;

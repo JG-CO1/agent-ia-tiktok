@@ -30,6 +30,8 @@ export function video(d: Donnees): Video {
   const id = (d as { id?: string }).id;
   return id ? (id === "niveau99-ep1" ? "ep1" : "film") : d.mw.length > 5 ? "ep1" : "film";
 }
+/** La version 2 du film (combats rouverts, docs/NIVEAU-99-COMBATS.md) ? Mêmes mots, mêmes repères : seuls les instants bougent. */
+export const v2 = (d: Donnees): boolean => (d as { id?: string }).id === "longue-niveau99-v2";
 /** Le film 16:9 ? */
 export const film = (d: Donnees): boolean => video(d) === "film";
 export const passage = (d: Donnees, T: number): Passage => (film(d) ? H.film.seg(d, T) : H.ep1.seg(d, T)) as Passage;

@@ -8,7 +8,7 @@ export type Minutage = { duree: number; mots: Mot[]; scenes: Array<{ debut: numb
 export type RecitBlocs = { id: string; titre: string; scenes: Array<{ texte: string }>; cloture: string; format?: string; mise_en_scene?: string; episode?: string; /** Bouton like animé (désactivé par défaut) : true, ou { t?, duree? } — voir video/histoire/BoutonLike.tsx */ bouton_like?: boolean | { t?: number; duree?: number }; /** Ordonnée (px, canevas 1080×1920) du centre des sous-titres ; défaut 1018 (≈ 53 %). */ sous_titres_y?: number; /** Animation S'ABONNER / cloche / J'AIME calée sur la phrase parlée « Abonne-toi… demain » (voir AppelAbonne.tsx). */ appel_abonne?: boolean; /** Mots mis en évidence dans les sous-titres (comparés sans accents ni ponctuation) : jaune / rouge, légèrement plus gros au moment où ils apparaissent. */ mots_jaunes?: string[]; mots_rouges?: string[]; /** « cinema » : vraies lumières, ombres, occlusion ambiante, bloom, profondeur de champ, étalonnage (voir cinema.tsx) ; `cinema` = réglages d'image par défaut du récit. */ rendu?: "cinema"; cinema?: Record<string, unknown> };
 
 /** Un plan : scène (indice), mot-repère (indice du mot dans la scène), et `continu` s'il prolonge le plan précédent sans coupe. */
-export type Repere = { id: string; scene: number; mot: number; continu?: boolean };
+export type Repere = { id: string; scene: number; mot: number; continu?: boolean; /** secondes après (ou avant) le mot : coupes d'un combat, dans un trou de la voix */ dt?: number; /** plan-éclair voulu (combat) : le garde-fou des 0,7 s ne s'applique pas */ vif?: boolean };
 export type PlanMinute<T extends Repere = Repere> = { def: T; debut: number; fin: number; index: number };
 
 /** Durée minimale de la vidéo finie (la plateforme demande plus d'une minute). */
@@ -35,8 +35,8 @@ export function decouper<T extends Repere>(recit: RecitBlocs, m: Minutage, plans
   let coupe = 0; // instant de la dernière coupe franche
   plans.forEach((def) => {
     const prec = out[out.length - 1];
-    let debut = prec ? Math.max(0, tempsMot(recit, m, def.scene, def.mot) - AVANCE) : 0;
-    if (prec && !def.continu && debut - coupe < 0.7) return; // garde-fou : jamais de plan-éclair
+    let debut = prec ? Math.max(0, tempsMot(recit, m, def.scene, def.mot) - AVANCE + (def.dt ?? 0)) : 0;
+    if (prec && !def.continu && !def.vif && debut - coupe < 0.7) return; // garde-fou : jamais de plan-éclair
     if (prec) {
       debut = Math.max(debut, prec.debut + 0.1);
       prec.fin = debut;

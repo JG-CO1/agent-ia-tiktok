@@ -30,7 +30,7 @@ type Barre = readonly [number, number, number, number];
 const S = 0.18, W = 0.62, H2 = 0.5 - S / 2, X2 = W / 2 - S / 2;
 const HA: Barre = [0, H2, W, S], MI: Barre = [0, 0, W, S], BA: Barre = [0, -H2, W, S], GA: Barre = [-X2, 0, S, 1], DR: Barre = [X2, 0, S, 1];
 const GH: Barre = [-X2, 0.25, S, 0.5], GB: Barre = [-X2, -0.25, S, 0.5], DH: Barre = [X2, 0.25, S, 0.5], DB: Barre = [X2, -0.25, S, 0.5];
-const BARRES: ReadonlyArray<ReadonlyArray<Barre>> = [
+export const BARRES: ReadonlyArray<ReadonlyArray<Barre>> = [
   [HA, BA, GA, DR], [[0.05, 0, S, 1], [-0.1, 0.33, 0.2, 0.15], [0.05, -H2, 0.46, S]], [HA, DH, MI, GB, BA], [HA, MI, BA, DR], [GH, MI, DR],
   [HA, GH, MI, DB, BA], [HA, GA, MI, DB, BA], [HA, DR], [HA, MI, BA, GA, DR], [HA, GH, MI, BA, DR],
 ];

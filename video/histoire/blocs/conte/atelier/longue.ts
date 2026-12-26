@@ -48,7 +48,7 @@ export type PlanLong = PlanGen & { lieu: string };
 /** Plan d'une vidéo longue : `P` + le lieu. */
 export const PL = (lieu: string, id: string, titre: string, scene: number, mot: number, f: (c: CtxGen) => EtatA | EtatConte | Cam): PlanLong => ({ ...P(id, titre, scene, mot, f), lieu });
 /** Tous les plans des lieux, triés par (scène, mot). */
-export const trier = (...L: PlanLong[][]): PlanLong[] => L.flat().map((p, i) => ({ p, i })).sort((a, b) => a.p.scene - b.p.scene || a.p.mot - b.p.mot || a.i - b.i).map((x) => x.p);
+export const trier = (...L: PlanLong[][]): PlanLong[] => L.flat().map((p, i) => ({ p, i })).sort((a, b) => a.p.scene - b.p.scene || a.p.mot - b.p.mot || (a.p.dt ?? 0) - (b.p.dt ?? 0) || a.i - b.i).map((x) => x.p);
 /** Visée 16:9 : `sujet` apparaît en (sx, sy) de l'écran (0,0 = haut gauche ; 1,1 = bas droite). Le `viser` de cam.ts suppose un écran vertical. */
 export const vise = (pos: V3, sujet: V3, fov: number, sx = 0.5, sy = 0.45): Cam => viser(pos, sujet, fov, 0.5 + (sx - 0.5) * (256 / 81), sy);
 export const LARGE = 16 / 9;
