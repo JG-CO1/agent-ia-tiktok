@@ -226,7 +226,8 @@ fs.copyFileSync(path.join(src, "storyboard-detaille.md"), path.join(dir, "storyb
 // assets : sous-titres, minutage, récit ; audio : voix + sons utilisés par la bande-son
 for (const f of ["sous-titres.srt", "sous-titres.json", "minutage.json"]) fs.copyFileSync(path.join(src, f), path.join(dir, "assets", f));
 fs.copyFileSync(path.resolve("histoires/recits", `${id}.json`), path.join(dir, "assets", "recit.json"));
-fs.copyFileSync(path.join(src, "voix.mp3"), path.join(dir, "audio", "voix-narration.mp3"));
+const voix = path.join(src, "voix.mp3"); // un Short tiré d'un film n'a que la voix coupée, dans video/public/histoires
+fs.copyFileSync(fs.existsSync(voix) ? voix : path.resolve("video/public/histoires", `${id}.mp3`), path.join(dir, "audio", "voix-narration.mp3"));
 const sons = path.resolve("video/histoire/blocs/conte", cible.dossier, "sons.ts");
 const utilises = new Set<string>();
 const dossiersSfx = ["conte", cible.dossier, "blocs"];
