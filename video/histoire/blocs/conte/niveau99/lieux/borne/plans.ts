@@ -3,6 +3,7 @@ import type { CtxGen } from "../../../../types";
 import { borne, k01, lisse, mel, type V3 } from "../../../fleurs/poses";
 import { N, PE, PF, coup, m3, plus3, viser, vise, vue, type Cam, type EtatA, type PlanLong } from "../../commun";
 import { K } from "./coupe";
+import { PLANS_E } from "./entrainement";
 import { C_TOUR, angleTour, nuitPasse } from "./lieu";
 import { P_MUR } from "./jeu";
 
@@ -83,3 +84,5 @@ export const FILM: PlanLong[] = [
 function tour9(c: CtxGen, e: EtatA): EtatA { const n = nuitPasse(N(c), c.T); return brume(e, n > 0.5 ? "#8A98C8" : n > 0.2 ? "#B4BEDC" : "#DCE6F4", 52, 240); }
 function TARD(e: EtatA): EtatA { return brume(e, "#A4AECC", 46, 220); }
 void borne; void lisse;
+/** Version 2 : l'entraînement en plus. */
+export const V2: PlanLong[] = [...FILM, ...PLANS_E];

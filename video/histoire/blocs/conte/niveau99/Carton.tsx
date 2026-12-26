@@ -1,9 +1,22 @@
 /** NIVEAU 99 (version 2) — le carton d'entrée : le nom claque en très grand, l'image reste figée une seconde. Blanc et blanc bleuté ; jamais sur un moment d'émotion, jamais sur un sous-titre. */
 import React from "react";
 
-export type CartonVu = { nom: string; niveau: string; sous?: string; /** secondes depuis le claquement */ k: number; cote: "g" | "d" };
+export type CartonVu = { nom: string; niveau: string; sous?: string; /** secondes depuis le claquement */ k: number; cote: "g" | "d"; /** sans coup ni traînée : le vrai nom, retrouvé (secondes jusqu'à la fin) */ doux?: number };
 const POLICE = "Inter Display, Inter, sans-serif", sec = (x: number): number => 1 - (1 - Math.min(1, Math.max(0, x))) ** 4;
+/** Le petit carton de la fin : il vient et il s'en va comme un souffle. */
+const Doux: React.FC<{ c: CartonVu; largeur: number; hauteur: number }> = ({ c, largeur, hauteur }) => {
+  const v = hauteur > largeur, u = (x: number) => { const y = Math.min(1, Math.max(0, x)); return y * y * (3 - 2 * y); }, o = u(c.k / 0.7) * u((c.doux ?? 0) / 0.5), t = v ? 92 : 104;
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", fontFamily: POLICE }}>
+      <div style={{ position: "absolute", [c.cote === "d" ? "right" : "left"]: v ? "8%" : "7%", top: v ? "20%" : "40%", opacity: o, transform: `translateY(${(1 - u(c.k / 0.9)) * 14}px)`, textAlign: c.cote === "d" ? "right" : "left", color: "#FFFFFF", textShadow: "0 2px 18px rgba(11,22,56,0.75), 0 0 3px rgba(11,22,56,0.9)" }}>
+        <div style={{ fontSize: t, fontWeight: 700, letterSpacing: t * 0.06, lineHeight: 1 }}>{c.nom}</div>
+        <div style={{ marginTop: t * 0.2, fontSize: t * 0.36, fontWeight: 600, letterSpacing: t * 0.05, color: "#E4EEFF" }}>{c.niveau}</div>
+      </div>
+    </div>
+  );
+};
 export const Carton: React.FC<{ c: CartonVu; largeur: number; hauteur: number }> = ({ c, largeur, hauteur }) => {
+  if (c.doux !== undefined) return <Doux c={c} largeur={largeur} hauteur={hauteur} />;
   const v = hauteur > largeur, s = c.cote === "g" ? -1 : 1, mots = c.nom.split(" "), long = Math.max(...mots.map((m) => m.length)), t = Math.min(v ? 210 : 250, ((v ? 0.9 : 0.5) * largeur) / (0.66 * long)), a = sec(c.k / 0.12), b = sec((c.k - 0.07) / 0.12), n = sec((c.k - 0.2) / 0.16), bande = sec(c.k / 0.09), g = 1 + 0.02 * c.k;
   const ligne = (m: string, i: number, u: number) => (
     <div key={i} style={{ position: "relative", whiteSpace: "nowrap", opacity: u > 0 ? 1 : 0, transform: `translateX(${s * (1 - u) * 900}px) scale(${1 + 0.35 * (1 - u)})` }}>

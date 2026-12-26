@@ -6,6 +6,7 @@ import { N, coup, m3, poings, vue, type Donnees, type EtatA } from "../../commun
 import { K, place, type Instants, type Seg } from "./coupe";
 import { Q, Q_SOIR, billeDoree, jeu } from "./jeu";
 import { DUEL } from "./duel-plans";
+import { RAPPEL, debut58, rejoue } from "./rappel";
 import { brume } from "./lieu";
 
 type C = { c: CtxGen; d: Donnees; T: number; p: number; /** p lissé */ q: number; k: Instants };
@@ -81,7 +82,14 @@ export const FILM: PlanLong[] = [
   pl("AUB-3", "Il reviendra pas", ({ q }) => g(q, [3.6, 1.7, 4.2], [4.2, 1.8, 2.6], [8.4, 3.5, -8], [8.4, 3.4, -8], 49, [8.7, 1.6, -8], { flou: 0 })),
   pl("AUB-4", "Ça, j'étais pas prêt", ({ q }) => g(q, [6.6, 1.7, -2.6], [7.0, 1.75, -3.2], [8.6, 1.85, -7.4], [8.65, 1.85, -7.4], 40, [8.75, 1.9, -7.3], { flou: 0.2 })),
 ];
+/** La phrase ajoutée au sommet (voir rappel.ts). */
+const DONNEE: PlanLong[] = [
+  { ...pl("FRA-9", "", ({ q }) => g(q, [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], 40, [0, 0, 0])), id: "SM-DNE-1", titre: "« La quatrième seconde, j'l'ai pas prise. » : on revoit le poing, arrêté à un doigt", scene: 4, mot: 145, dt: RAPPEL.x + 0.06, vif: true, etat: (c: CtxGen) => { const d = N(c), T = rejoue(d, c.T), P = DUEL.find((x) => x.id === "CD-58")!, a = debut58(d); return P.etat({ ...c, T, t: T - a, p: Math.min(1, (T - a) / 1.58) }); } } as PlanLong,
+  { ...pl("FRA-9", "", ({ d, T, q }) => { const h = tete(d, T, "nino"); return g(q, v2(h, [1.6, -0.3, 4.3]), v2(h, [1.4, -0.28, 3.95]), v2(h, [-0.42, 0.42, 0]), v2(h, [-0.4, 0.44, 0]), 44, h, { flou: 0.4 }); }), id: "SM-DNE-2", titre: "« J'l'ai donnée. » : il relève la tête vers lui", scene: 4, mot: 145, dt: RAPPEL.x + RAPPEL.d + 0.06, vif: true } as PlanLong,
+];
+/** Quand il dit « Lou », il retrouve son vrai nom : un petit carton doux, sans coup. */
+const sacha = (d: Donnees, T: number): object => { const a = K(d).lou + 0.4; return T >= a ? { carton: { nom: "SACHA", niveau: "NIVEAU 0", k: T - a, doux: 9, cote: "g" } } : {}; };
 /** Version 2 : le grand combat remplace le plan où il tend son poing (il le tend dans le ciel) ; « Nino serre les poings » s'arrête quand le combat commence. */
 const REFAITS = ["SM-POR-7"];
-export const V2: PlanLong[] = [...FILM.filter((x) => !REFAITS.includes(x.id)), ...DUEL];
+export const V2: PlanLong[] = [...FILM.filter((x) => !REFAITS.includes(x.id)), ...DUEL, ...DONNEE].map((x) => (x.id === "SM-LOU-3" ? { ...x, etat: (c: CtxGen) => ({ ...x.etat(c), ...sacha(N(c), c.T) }) } as PlanLong : x));
 export const EP1: PlanLong[] = [];

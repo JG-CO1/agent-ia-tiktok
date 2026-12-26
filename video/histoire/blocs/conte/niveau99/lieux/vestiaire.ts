@@ -6,7 +6,7 @@ import { PI, alea, type Pose, type V3 } from "../../fleurs/poses";
 import { campe, type Appui } from "../combat";
 import { FACE, HEURE, ECH, chiffre, cielOublies, perso, taille, type Cam3, type Donnees, type LieuAtelier, type Nom, type OptPerso } from "../commun";
 
-export const TENUES0 = 900;
+export const TENUES0 = 3000;
 const R2 = 60, R3 = 120;
 type Fiche = { nom: Nom; p: V3; ry: number; q: Pose; a: Appui; face: (typeof FACE)[keyof typeof FACE]; o?: OptPerso; id: string; n: number };
 const GARDE_ELIO: Pose = { y: -0.17, torse: 0.13, roulis: 0.02, tete: [-0.12, -0.08, 0], bg: [-1.35, 0.16, -0.42], bd: [0.55, 0.55, -1.75], jg: [0], jd: [0] };

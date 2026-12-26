@@ -4,7 +4,7 @@
  */
 import { bornes, film, passage, r, t, type Donnees, type Passage } from "../../temps";
 
-export type Ou = "jour" | "soir" | "mur" | "pluie" | "neuf" | "encore" | "nuit";
+export type Ou = "jour" | "soir" | "mur" | "pluie" | "neuf" | "encore" | "nuit" | "cour";
 export const ouDe = (p: Passage): Ou => (({ premier: "soir", non: "soir", mur: "mur", pluie: "pluie", neuf: "neuf", encore: "encore", centun: "nuit" }) as Partial<Record<Passage, Ou>>)[p] ?? "jour";
 export const pas = (d: Donnees, T: number): Passage => passage(d, T);
 

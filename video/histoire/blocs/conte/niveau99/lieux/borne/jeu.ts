@@ -4,10 +4,11 @@
  */
 import { G, PI, alea, borne, debout, k01, lisse, mel, mixM, pt, sursaut, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { bond, flechit, melAngle, mixP, plante, regarde, respire, saisir, suit, trajet } from "../../../physique/mouvement";
-import { F, FACE, NIVEAUX, dit, film, habitant, m3, ou, paume, perso, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
+import { t, trou, F, FACE, NIVEAUX, dit, film, habitant, m3, ou, paume, perso, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
 import type { Dedans } from "../../toile";
 import { douxListe } from "../../doux";
 import { K, pas } from "./coupe";
+import { enCour, ninoCour } from "./entrainement";
 import { BANC, CADRAN, EMPREINTE, MARCHE, sol } from "./decor";
 
 const Y0 = MARCHE.h;
@@ -187,7 +188,7 @@ const memoDons = new WeakMap<Donnees, Record<"neuf" | "encore", Don[]>>();
 export function dons(d: Donnees): Record<"neuf" | "encore", Don[]> {
   let R = memoDons.get(d); if (R) return R;
   const q = K(d), n = q.neuf, e = q.encore, c = (n.neuf - n.jours) / 3;
-  R = { neuf: [{ s: n.voix, e: n.voix + 1.1, dedans: "maman" }, ...(["ami", "mer", "pain"] as const).map((x, i) => ({ s: n.jours - 0.32 + i * c, e: n.jours - 0.04 + i * c, dedans: x, plus: n.jours + 0.06 + i * c })), { s: n.celui - 0.55, e: n.commence - 0.1, dedans: "ami" }],
+  R = { neuf: [{ s: n.voix, e: n.voix + 1.1, dedans: "maman" }, ...(["ami", "mer", "pain"] as const).map((x, i) => ({ s: n.jours - 0.32 + i * c, e: n.jours - 0.04 + i * c, dedans: x, plus: n.jours + 0.06 + i * c })), ...(trou(d, "entrainement")[0] < Infinity ? [{ s: n.celui - 0.55, e: n.besoin + 0.7, dedans: "ami" as const }, { s: t(d, 5, 39) - 0.35, e: t(d, 5, 41) + 0.1, dedans: "mer" as const }, { s: n.commence - 1.2, e: n.commence - 0.1, dedans: "velo" as const }] : [{ s: n.celui - 0.55, e: n.commence - 0.1, dedans: "ami" as const }])],
     encore: [{ s: e.sort - 0.1, e: e.a1 - 0.12, dedans: "ecole", plus: e.a1 }, { s: e.a2 - 0.5, e: e.a2 - 0.12, dedans: "mer", plus: e.a2 }, { s: e.a3 - 0.5, e: e.a3 - 0.12, dedans: "velo", plus: e.a3 }] };
   memoDons.set(d, R); return R;
 }
@@ -217,6 +218,7 @@ function ninoTour(d: Donnees, T: number): ActeurM {
 /** Tout le monde, sans à-coup. */
 export const jeu = (d: Donnees, T: number): ActeurM[] => douxListe(d, T, "borne", (t) => joue(d, t));
 function joue(d: Donnees, T: number): ActeurM[] {
+  if (enCour(d, T)) return ninoCour(d, T);
   switch (pas(d, T)) {
     case "regle": return [dame(d, T), ...autour(T)];
     case "premier": return [ninoPremier(d, T), ...autour(T, [7, 2])];

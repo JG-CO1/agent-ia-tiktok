@@ -77,7 +77,7 @@ const H0 = (sq: Sq, o: Habit): H => ({ vent: o.vent ?? [0, 0, 0], charge: borne(
 
 // ------------------------------------------------------------------ Pièces communes
 /** Bandes de tissu enroulées sur un avant-bras, un tibia… de `y0` à `y1`. */
-function bandes(L: ListeO, M: M4, y0: number, y1: number, w: number, d: number, n: number, c: string, charge = 0): void {
+export function bandes(L: ListeO, M: M4, y0: number, y1: number, w: number, d: number, n: number, c: string, charge = 0): void {
   const pas = (y1 - y0) / n; for (let i = 0; i < n; i++) bx(L, [0, y0 + pas * (i + 0.5), 0], [w + 0.012 * (i % 2), Math.abs(pas) * 0.96, d + 0.012 * (i % 2)], i % 2 ? c : nuance(c, 0.94), "tissu", [0.05 * (i % 2 ? 1 : -1), 0, 0.1 * (i % 2 ? 1 : -1)], M, undefined, false);
   if (charge > 0.04) for (let i = 1; i < n; i++) bx(L, [0, y0 + pas * i, 0], [w + 0.03, 0.022, d + 0.03], LIGNE, "lum", [0, 0, 0.1 * (i % 2 ? 1 : -1)], M, 0.2 + 1.3 * charge, false);
 }

@@ -8,6 +8,8 @@ import type { PlanGen } from "../../../../types";
 import { chef, lire, valides, type Pt } from "../../../numbers";
 import { bornes, cut, film, r, type Donnees, type Passage, type Repere } from "../../commun";
 import { N_TAPE, T_RETOUR, T_TEND, coupe, tape } from "./jeu-film";
+import { v2 } from "../../temps";
+import { sonsCendre } from "../sons-v2";
 import DUREES from "./durees.json";
 
 type Nom = keyof typeof DUREES;
@@ -57,6 +59,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("semelles", l0 + 0.5, 0.26); S("tissu", k("quivient") - 0.32, 0.34); S("tetes", pi + 0.1, 0.52, { duck: 0.22 }); S("semelles", pi + 1.0, 0.44, { duck: 0.25 }); S("retourne", k("gardiens") - 0.35, 0.3);
   S("etage-1", k("g20") - 0.03, 0.56, { duck: 0.25 }); S("etage-2", k("g40") - 0.03, 0.58, { duck: 0.25 }); S("etage-3", k("g60") - 0.03, 0.62, { duck: 0.22, duree: bas - k("g60") + 0.1 });
   S("genoux", bas + 0.05, 0.34); S("tissu", bas + 0.3, 0.3); S("foule-pas", mar - 0.05, 0.52, { duck: 0.35 }); S("poing", k("ici") + 0.45, 0.5, { duck: 0.22 });
+  if (v2(d)) sonsCendre(d, c);
   // ------------------------------------------------------------------ Depuis : les couleurs reviennent, porte après porte
   const [q0, q1] = bornes(d, "depuis"), ri = cut(d, 4, 332), pr = k("prenom4"), re = T_RETOUR(d);
   amb("amb-vif", [[q0 - 0.05, 0], [q0 + 0.5, 0.56], [ri, 0.5], [coupe(d, "voisinefin"), 0.4], [pr, 0.5], [q1 - 0.05, 0.46], [q1 + 0.1, 0]]);

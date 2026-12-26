@@ -5,6 +5,7 @@ import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { borne, k01, mel, pt, type V3 } from "../../../fleurs/poses";
 import { HEURE, NIVEAU, NIVEAUX, bille, billes, bornes, chiffre, cielOublies, eclat, film, ou, passage, r, tourLoin, type ActeurM, type Cam3, type Donnees, type LieuAtelier, type SqP } from "../../commun";
 import { douxListe } from "../../doux";
+import { cendreQuiPasse, enNuit, facadesNuit, lumiereCendre, lumieresVolees, reverberesNuit } from "./cendre";
 import { K_JOUR } from "./couleur";
 import { FACADES, REVERBERES, H_REV, cour, facadesFixes, lessive, maFacade, rue, voiture } from "./decor";
 import { TOUR } from "./geo";
@@ -22,16 +23,16 @@ function joue(d: Donnees, T: number): ActeurM[] {
     case "voisine": return auMatin(d, T) ? matins(d, T) : voisine(d, T);
     case "vide": return film(d) ? videFilm(d, T) : videShort(d, T);
     case "zero": return zero(d, T);
-    case "lendemain": return lendemain(d, T);
+    case "lendemain": return enNuit(d, T) ? cendreQuiPasse(d, T) : lendemain(d, T);
     case "depuis": return depuis(d, T);
     default: return reponds(d, T);
   }
 }
 /** Variante du décor : la rue pâle de tous les jours, la rue qui change de couleur (façades dans `mobile`), la rue vive, la rue le soir, la cour. */
-type Ou = "jour" | "vague" | "retour" | "vif" | "soir" | "cour" | "pale";
+type Ou = "jour" | "vague" | "retour" | "vif" | "soir" | "cour" | "pale" | "cendre";
 function decor(d: Donnees, T: number): Ou {
   switch (passage(d, T)) {
-    case "zero": return "cour"; case "lendemain": return "pale"; case "vide": return film(d) ? "vague" : "jour";
+    case "zero": return "cour"; case "lendemain": return enNuit(d, T) ? "cendre" : "pale"; case "vide": return film(d) ? "vague" : "jour";
     case "depuis": return partDepuis(d, T) < 2 ? "retour" : "vif"; case "reponds": return T < T_TEND(d) ? "vif" : "soir"; default: return "jour";
   }
 }
@@ -39,12 +40,13 @@ const memo = new Map<string, ListeO>();
 const garder = (cle: string, f: (L: ListeO) => void): ListeO => { let L = memo.get(cle); if (!L) { L = liste(); f(L); memo.set(cle, L); } return L; };
 const FIXE: Record<Ou, (L: ListeO) => void> = {
   jour: (L) => { fondre(L, rue(false)); fondre(L, facadesFixes(K_JOUR, false)); }, pale: (L) => { fondre(L, rue(false)); fondre(L, facadesFixes(0.28, false)); }, vif: (L) => { fondre(L, rue(false)); fondre(L, facadesFixes(1.08, false)); },
-  vague: (L) => fondre(L, rue(false)), retour: (L) => fondre(L, rue(false)), soir: (L) => { fondre(L, rue(true)); fondre(L, facadesFixes(1, true)); }, cour: (L) => fondre(L, cour()),
+  vague: (L) => fondre(L, rue(false)), cendre: (L) => fondre(L, rue(false)), retour: (L) => fondre(L, rue(false)), soir: (L) => { fondre(L, rue(true)); fondre(L, facadesFixes(1, true)); }, cour: (L) => fondre(L, cour()),
 };
 function mobile(d: Donnees, T: number, o: string): ListeO {
   const L = liste(), s = passage(d, T);
   if (o === "vague") for (const f of FACADES) fondre(L, maFacade(f.id, vague(d, T, f.z)));
   if (o === "retour") for (const f of FACADES) fondre(L, maFacade(f.id, retour(d, T, f.z)));
+  if (o === "cendre") { facadesNuit(L, d, T); reverberesNuit(L, d, T); }
   if (s === "voisine") voiture(L, repVoiture(d, T, !auMatin(d, T)), "#93B4C8");
   return L;
 }
@@ -67,7 +69,7 @@ function lumiere(d: Donnees, T: number): Eclairage {
     case "ville": return VILLE;
     case "voisine": { if (!auMatin(d, T)) return JOUR; const { m } = matin(d, T); return m === 1 ? PLUIE : SEUIL; }
     case "vide": return film(d) ? { ...JOUR, soleil: { ...JOUR.soleil, i: mel(2.5, 1.9, k01(T, r(d, "videmot"), r(d, "videmot") + 0.8)) } } : JOUR;
-    case "lendemain": return T >= coupe(d, "g20") && T < coupe(d, "oubliepetit") ? ETAGES : FROID; case "depuis": return partDepuis(d, T) < 2 ? CLAIR : SEUIL; case "reponds": return T < T_TEND(d) ? PLACE : SOIR; default: return JOUR;
+    case "lendemain": return enNuit(d, T) ? lumiereCendre(d, T) : T >= coupe(d, "g20") && T < coupe(d, "oubliepetit") ? ETAGES : FROID; case "depuis": return partDepuis(d, T) < 2 ? CLAIR : SEUIL; case "reponds": return T < T_TEND(d) ? PLACE : SOIR; default: return JOUR;
   }
 }
 
@@ -94,7 +96,7 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
   tourLoin(L, o === "cour" ? [34, -4, -165] : TOUR, { cam: cam.pos, T, a20: a("g20"), a40: a("g40"), a60: a("g60") });
   cielOublies(L, T, { centre: [0, 4, -50], k: o === "vif" || o === "retour" ? 0.35 : o === "soir" ? 0.6 : 1 }); // à la fin, beaucoup de souvenirs sont redescendus chez eux
   if (o !== "cour") lessive(L, T, -19.6, 7.4, o === "vague" ? vague(d, T, -19.6) : o === "retour" ? retour(d, T, -19.6) : o === "vif" || o === "soir" ? 1 : o === "pale" ? 0.28 : K_JOUR);
-  chiffres(L, d, T, A, cam);
+  chiffres(L, d, T, A, cam); if (o === "cendre") lumieresVolees(L, d, T, A, cam);
   const b = A.find((x) => x.id === "boulanger"); if (b) fumee(L, b, T, cam.pos);
   if (s === "voisine") { if (!auMatin(d, T)) { const q = posBallon(d, T); ballon(L, q.p, q.roule); } else if (matin(d, T).m === 1) pluie(L, T, { c: [2.6, 3.4, -3.4], s: [9, 7, 9] }, 150, "#CFE4FF", 0.08, 12); }
   if (s === "vide" && film(d)) { // à chaque vague, une petite lumière quitte chacun d'eux et monte rejoindre les autres

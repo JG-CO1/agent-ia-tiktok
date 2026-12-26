@@ -5,7 +5,7 @@
 import { G, PI, alea, borne, fen, k01, mel, mixM, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { bond, flechit, plante, regarde, saisir, suit, trajet } from "../../../physique/mouvement";
 import type { ListeO } from "../../../atelier/dessin";
-import { ECH, F, FACE, bornes, cut, dit, habitant, ici, ou, paume, perso, poings, poseTour, r, video, type ActeurM, type Donnees, type Face, type OptPerso, type SqP } from "../../commun";
+import { t as mot, ECH, F, FACE, bornes, cut, dit, habitant, ici, ou, paume, perso, poings, poseTour, r, trou, video, type ActeurM, type Donnees, type Face, type OptPerso, type SqP } from "../../commun";
 import { ELIO_PLACE, PENTE, PERRON, ROND, R_ROND, Y_PLACE, Z_MAISON, au, plat, sol, yRue } from "./geo";
 import { arrive, miche, pers, plantee, type O } from "./jeu";
 import { cartable } from "./objets";
@@ -153,12 +153,12 @@ export const P_VLEND: V3 = au(2.05, 4.35), P_SEUL: V3 = au(0, 2.4), P_BAS: V3 = 
 /** 0 = devant la maison ; 1 = la voisine s'accroupit près de lui (« Oublie, petit ») ; 2 = tout le monde s'en va. */
 export const partLend = (d: Donnees, T: number): 0 | 1 | 2 => (T >= coupe(d, "marrant") ? 2 : T >= coupe(d, "oubliepetit") ? 1 : 0);
 export function lendemain(d: Donnees, T: number): ActeurM[] {
-  const dm = r(d, "demande"), qv = r(d, "quivient"), pi = r(d, "pieds"), v0 = cut(d, 1, 450), gd = r(d, "gardiens"), g20 = r(d, "g20"), ob = r(d, "oubliepetit"), ma = r(d, "marrant"), ic = r(d, "ici"), e = ECH.nino, V = P_VLEND, k = partLend(d, T);
+  const dm = r(d, "demande"), qv = r(d, "quivient"), pi = r(d, "pieds"), ce = trou(d, "cendre")[0], no = trou(d, "non")[0], v0 = Math.min(cut(d, 1, 450), ce - 0.05), gd = r(d, "gardiens"), g20 = r(d, "g20"), ob = r(d, "oubliepetit"), ma = r(d, "marrant"), ic = r(d, "ici"), e = ECH.nino, V = P_VLEND, k = partLend(d, T);
   let N: ActeurM;
   if (k < 2) {
-    const p = k ? P_BAS : P_PERRON, ry = k ? PI / 2 - 0.26 : PI, ouvre = fen(T, qv - 0.35, qv + 0.1, pi + 0.35, pi + 0.95), cherche = 0.6 * Math.sin((T - dm) * 2.4) * k01(T, dm, dm + 0.3) * (1 - k01(T, v0 - 0.6, v0 - 0.2)), tend = [-0.95, 0.75, -0.45] as Mb, bas: Mb = [-0.1, 0.1, -0.3];
-    const tete = T >= v0 ? regarde(p, ry, e, T > g20 - 0.35 && !k ? [V[0] * 0.4, 30, -190] : [V[0], V[1] + (k ? 1.35 : 2.3), V[2]]) : ([cherche, -0.12 + 0.22 * k01(T, pi + 0.4, pi + 1.0), 0] as [number, number, number]);
-    N = pers(T, "nino", p, T < qv - 0.2 ? F("normal", "inquiet", "ferme", [0.4 * cherche, -0.1]) : T < pi + 0.5 ? F("grand", "inquiet", "doux", [0.4 * cherche, 0]) : T < v0 ? FACE.triste : k ? F("normal", "triste", "ferme", [0, -0.2]) : F("grand", "inquiet", "ferme", [0, -0.2]), { ry, tete, bg: mixM(bas, tend, ouvre), bd: mixM(bas, tend, ouvre) });
+    const p = k ? P_BAS : P_PERRON, tourne = no < Infinity && T >= mot(d, 1, 462) - 0.13 + 0.68 - 1e-3, ry = tourne ? 2.5 : k ? PI / 2 - 0.26 : PI, ouvre = fen(T, qv - 0.35, qv + 0.1, pi + 0.35, pi + 0.95), cherche = 0.6 * Math.sin((T - dm) * 2.4) * k01(T, dm, dm + 0.3) * (1 - k01(T, v0 - 0.6, v0 - 0.2)), tend = [-0.95, 0.75, -0.45] as Mb, bas: Mb = [-0.1, 0.1, -0.3];
+    const tete = tourne ? ([0, mel(0.62, -0.16, k01(T, no + 0.02, no + 0.3)), 0] as [number, number, number]) : T >= v0 ? regarde(p, ry, e, T > g20 - 0.35 && !k ? [V[0] * 0.4, 30, -190] : [V[0], V[1] + (k ? mel(1.35, -0.6, no < Infinity ? k01(T, ob + 0.5, ob + 0.9) : 0) : 2.3), V[2]]) : ([cherche, -0.12 + 0.22 * k01(T, pi + 0.4, pi + 1.0), 0] as [number, number, number]);
+    N = pers(T, "nino", p, T < qv - 0.2 ? F("normal", "inquiet", "ferme", [0.4 * cherche, -0.1]) : T < pi + 0.5 ? F("grand", "inquiet", "doux", [0.4 * cherche, 0]) : T < v0 ? FACE.triste : k && T > no + 0.1 ? F("normal", "colere", "ferme", [0, 0]) : k ? F("normal", "triste", "ferme", [0, T > ob + 0.5 && no < Infinity ? 0.3 : -0.2]) : F("grand", "inquiet", "ferme", [0, -0.2]), { ry, tete, bg: mixM(bas, tend, ouvre), bd: mixM(bas, mixM(tend, [-0.3, 0.2, -1.4], k01(T, no, no + 0.3)), Math.max(ouvre, k01(T, no, no + 0.3))) }, no < Infinity ? { ouv: dit(d, T, 5, 38, 38) as ActeurM["ouv"] } : {});
   } else {
     const se = 0.7 * Math.sin((T - ma) * 1.5) * (1 - k01(T, ic - 0.3, ic + 0.1)), poing = k01(T, ic + 0.4, ic + 0.9), serre: Mb = [-0.35, 0.2, -1.5];
     N = pers(T, "nino", P_SEUL, T < ic ? F("normal", "inquiet", "ferme", [0.4 * se, 0]) : F("normal", "colere", "ferme"), { ry: 0, tete: [se, mel(0.02, 0.06, poing), 0], bd: mixM(REPOS, serre, poing), bg: mixM(REPOS, serre, poing) });
@@ -176,7 +176,7 @@ export function lendemain(d: Donnees, T: number): ActeurM[] {
   const tour = fen(T, gd - 0.35, gd + 0.15, ob - 0.75, ob - 0.3), acc = k01(T, ob - 0.1, ob + 0.25), eV = ECH.voisine, vN = pt(N.sq.tete, [0, 0.4, 0]), ryV = k ? Math.atan2(P_BAS[0] - V[0], P_BAS[2] - V[2]) : mel(-0.32, -0.95, tour), bw = T < v0 - 0.12 ? k01(T, pi + 0.15, pi + 0.5) : 0;
   let q: Pose = { bg: REPOS, bd: REPOS, jg: [0], jd: [0], torse: 0.03 + 0.05 * acc, tete: bw > 0 ? [0, 0.55 * bw, 0] : regarde(V, ryV, eV, vN) }; q = flechit(V, ryV, eV, plante(V, ryV, eV, q), 0.24 * acc);
   q = saisir(V, ryV, eV, q, { g: [V[0] + 0.35, V[1] + 2.3, V[2] - 1.25] }, tour); if (acc > 0) q = saisir(V, ryV, eV, q, { g: pt(N.sq.torse, [-0.56, 0.98, 0.1]) }, k01(T, ob, ob + 0.4));
-  return [N, perso("voisine", V, ryV, q, bw > 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : k ? F("normal", "doux", "doux") : F("normal", "inquiet", "doux"), { ouv: dit(d, T, 1, 450, 462) as ActeurM["ouv"], etat: { touche: ["nino"] } }), ...foule.filter((a) => !k || !["f2", "f4"].includes(a.id))];
+  return [N, perso("voisine", V, ryV, q, bw > 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : k ? F("normal", "doux", "doux") : F("normal", "inquiet", "doux"), { ouv: (ce < Infinity && T < cut(d, 1, 450) ? dit(d, T, 5, 26, 37) : dit(d, T, 1, 450, 462)) as ActeurM["ouv"], etat: { touche: ["nino"] } }), ...foule.filter((a) => !k || !["f2", "f4"].includes(a.id))];
 }
 
 // ------------------------------------------------------------------ Depuis : les couleurs reviennent de porte en porte

@@ -9,6 +9,7 @@ import { chef, lire, valides, type Pt } from "../../../numbers";
 import { v2, video, type Donnees } from "../../commun";
 import { H, K, deb } from "./coupe";
 import { DUREES_COMBAT, remplace, silence, sonsDuel, srcCombat } from "./duel-sons";
+import { sonsDonnee } from "../sons-v2";
 import DUREES from "./durees.json";
 
 type Nom = keyof typeof DUREES;
@@ -24,6 +25,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   const muet = (t: number) => duo && (remplace(d, t) || (t > silence(d)[0] && t < silence(d)[1])); // le combat a son propre vent, et un vrai silence
   const amb = (n: Nom, pts: Pt[]) => c.piste(src(n), 0.5, 0.4, (t) => (muet(t) || t < pts[0][0] || t > pts[pts.length - 1][0] ? 0 : lire(pts, t)), { periode: 8, t0: pts[0][0], t1: pts[pts.length - 1][0] });
   const pas = (n: number, t0: number, dt: number, v: number, g: "pas" | "lourd" = "pas") => { for (let i = 0; i < n; i++) S(`${g}-${1 + (i % 2)}` as Nom, t0 + i * dt, v, { duck: g === "lourd" ? 0.28 : 0.35 }); };
+  if (duo) sonsDonnee(d, c);
   if (duo) sonsDuel(d, (n, t, vol, o = {}) => { const dur = Math.min(o.duree ?? DUREES_COMBAT[n], DUREES_COMBAT[n]); if (dur > 0.05) c.hit(srcCombat(n), t, vol, { duck: o.duck ?? 0.35, duree: dur, fade: o.fade ?? 0 }); });
   // ------------------------------------------------------------------ Les ambiances
   amb("amb-palier", [[A - 0.1, 0], [A + 0.25, 0.5], [k.pousse, 0.44], [k.porte + 0.4, 0]]);

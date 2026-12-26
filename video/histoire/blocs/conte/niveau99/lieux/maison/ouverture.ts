@@ -38,5 +38,10 @@ export function ouverture(DUEL: PlanLong[], bille: PlanLong): PlanLong[] {
   const de = (L: Bout[], nom: string, scene: number, mot: number): PlanLong[] => L.map(([id, x0, x1], i) => { const P = DUEL.find((p) => p.id === id)!; return { ...P, id: `OV-${nom}${i + 1}`, titre: `L'ouverture : ${P.titre}`, scene, mot, dt: cumul(L, i) - (scene || mot ? 0 : 0.06), vif: true, etat: (c: CtxGen) => { const d = c.data as Donnees, T = jouee(d, c.T).T, a = D(d).a; return P.etat({ ...c, T, t: T - a - x0, p: Math.min(1, Math.max(0, (T - a - x0) / (x1 - x0))) }); } } as PlanLong; });
   return [...de(FROID, "F", 0, 0), ...de(QUATRE, "Q", 0, 27), { ...bille, id: "OV-Q8", titre: "L'ouverture : la bille dorée sort de lui", scene: 0, mot: 27, dt: BILLE, vif: true, etat: (c: CtxGen) => { const d = c.data as Donnees, T = jouee(d, c.T).T; return bille.etat({ ...c, T, t: T - trois(d), p: Math.min(1, (T - trois(d)) / 2.05) }); } } as PlanLong];
 }
+/** Les morceaux du combat rejoués dans l'ouverture (pour les sons) : x = instant du combat, t0 = instant du film, duree, fin de la série (« Ça… » : la bille coupe tout). */
+export function morceaux(d: Donnees): Array<{ x: number; t0: number; duree: number; fin: number }> {
+  const a = D(d).a, q = debQuatre(d), f = (L: Bout[], t0: number, fin: number) => L.map((b, i) => ({ x: a + b[3], t0: t0 + cumul(L, i), duree: Number.isFinite(b[4]) ? duree(b[4]) : fin - t0 - cumul(L, i), fin }));
+  return [...f(FROID, 0, finFroid(d)), ...f(QUATRE, q, q + BILLE)];
+}
 /** Le carton de Nino : dans le trou qui suit « j'suis niveau zéro ». */
 export const cartonZero = (d: Donnees): [number, number] => trou(d, "zero");

@@ -13,6 +13,7 @@ import DUREES from "./durees.json";
 import { DUREES_COMBAT, remplace, sonsDuel, srcCombat } from "./duel-sons";
 import { D as DU } from "./duel";
 import { v2 } from "../../temps";
+import { sonsOuverture, sonsPromesse } from "../sons-v2";
 import { REVERBERES } from "./geo";
 
 type Nom = keyof typeof DUREES;
@@ -25,7 +26,8 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   const pas = (g: "pas" | "pas-e" | "lourd", n: number, t0: number, dt: number, v: number): void => { for (let i = 0; i < n; i++) S(`${g === "pas" ? "pas-" : g === "pas-e" ? "pas-e" : "lourd-"}${1 + (i % 2)}` as Nom, t0 + i * dt, v, { duck: g === "lourd" ? 0.28 : 0.35 }); };
 
   // ------------------------------------------------------------------ L'ouverture : la porte claque à 0,0 s
-  if (passage(...bornes(d, "ouverture"))) {
+  if (duo) { sonsOuverture(d, c); sonsPromesse(d, c); }
+  if (!duo && passage(...bornes(d, "ouverture"))) {
     const o = k.ouv, E = (o.zero - o.ecl) / 4; S("claque", 0, 0.62, { duck: 0.5 }); S("tinte", 0.12, 0.3); S("tissu-2", 0.35, 0.3); S("grince", 1.5, 0.3);
     amb("amb-nuit", [[0, 0.6], [2, 0.5], [o.ecl - 0.1, 0.45], [o.ecl, 0.06], [o.zero - 0.1, 0.06], [o.zero + 0.2, 0.5], [Z - 0.4, 0.45], [Z + 0.05, 0]]);
     pas("lourd", 2, o.entre + 0.3, 0.72, 0.56); S("tissu-2", o.entre + 1.4, 0.36); S("grince", o.haut - 0.9, 0.36); S("eteint", o.haut - 0.15, 0.3, { duck: 0.25, duree: 1.4 });

@@ -23,7 +23,7 @@ import { texChrono, texChrono100 } from "./toile";
 const texReflet = () => texture("n99m-reflet", 200, 240, (c) => { c.clearRect(0, 0, 200, 240); bonhomme(c, 100, 230, 196, { peau: "#FFF04A", poil: "#FFF04A", haut: "#FFF04A", bas: "#FFF04A", ombre: "#FFF04A" }); });
 let memo: { d: Donnees; T: number; ph: Phase; G: Gens } | null = null;
 /** Miniatures : scène POSÉE hors du film (T ≥ POSE). C'est l'entrée du 99 (T − POSE secondes après le début de « manteau »), Elio et sa chaise en moins : le petit sous la table, le géant dans la porte. */
-export const POSE = 600;
+export const POSE = 2000; // loin après la fin du film (la version 2 dure 754 s)
 function etat(d: Donnees, T0: number): { T: number; ph: Phase; G: Gens; n: number } {
   if (T0 >= POSE) { const T = K(d).manteau.a + T0 - POSE, G = gens(d, T, "manteau", false); return { T, ph: "manteau", G: { ...G, elio: undefined, liste: G.liste.filter((x) => x !== G.elio) }, n: -1 }; }
   const e = eclair(d, T0), T = e.Tj, ph = e.n >= 0 ? "quatre" : phase(d, T0); if (memo && memo.d === d && memo.T === T && memo.ph === ph) return { T, ph, G: memo.G, n: e.n };

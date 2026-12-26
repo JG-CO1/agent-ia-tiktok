@@ -2,6 +2,7 @@
 import type { CtxGen } from "../../../../types";
 import { lisse, mel, type V3 } from "../../../fleurs/poses";
 import { N, PE, PF, bornes, ou, r, viser, vise, vue, type ActeurM, type Cam, type EtatA, type PlanLong } from "../../commun";
+import { P_CAM } from "./cendre";
 import { ELIO_PLACE } from "./geo";
 import { P_BAS, P_BF, P_DIT, P_MERE, P_PETIT, P_SEUL, P_SOIR, P_VLEND, poingSoir } from "./jeu-film";
 import { jeu } from "./lieu";
@@ -137,3 +138,21 @@ export const FILM: PlanLong[] = [
     return air(vue(glisse(prof, tourne, w), q.point, { flou: mel(0.25, 0.4, k), chaud: 0.05 }), "#8FA2CC", 30, 300);
   }),
 ];
+
+/** Version 2 : les trois plans des phrases ajoutées. `x` = secondes après le début (imprimé) du mot d'ancrage. */
+const plusTard = (p: PlanLong, x: number): PlanLong => ({ ...p, dt: x + 0.06 } as PlanLong);
+const AJOUTS: PlanLong[] = [
+  plusTard(PF("rue", "rue-cendre", "Lui, c'est Cendre : toutes les têtes sont baissées, sauf une", [1, 449], (c) => {
+    const k = lisse(c.p), s = plus(P_VLEND, [-0.1, 2.25, 0]);
+    return air(vue(vise(m([0.55, 2.45, 7.75], [0.75, 2.5, 7.35], k), s, 46, 0.58, 0.46), s, { flou: 0.45 }));
+  }), 0.63),
+  plusTard(PF("rue", "rue-cendre-nuit", "Là où il passe, y'a plus rien qui brille : la nuit, il descend la rue, et tout s'éteint derrière lui", [1, 449], (c) => {
+    const q = P_CAM(lisse(c.p)), n = de(c, "n99"), s: V3 = [n.p[0], n.p[1] + 2.5, n.p[2]];
+    return air(vue(vise(q.pos, s, mel(40, 44, lisse(c.p)), 0.5, 0.5), s, { flou: 0.12 }), "#31477E", 30, 260);
+  }), 2.21),
+  plusTard(PF("rue", "rue-non", "Non : il relève la tête", [1, 462], (c) => {
+    const n = de(c, "nino"), k = lisse(c.p), s = plus(ou(n, "tete"), [0.15, -0.1, 0]);
+    return air(vue(vise(plus(n.p, m([1.15, 1.0, -3.3], [0.95, 0.95, -2.75], k)), s, 38, 0.5, 0.45), s, { flou: 0.5 }));
+  }), 0.68),
+];
+export const V2: PlanLong[] = [...FILM, ...AJOUTS];

@@ -7,7 +7,7 @@
 import { bx, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, flechit, jambeVers, melAngle, mixP, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
-import { ECH, F, FACE, STYLES, dit, gris, habitant, m3, ou, perso, poings, taille, v2, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
+import { ECH, F, FACE, STYLES, dit, gris, habitant, m3, ou, perso, poings, t, taille, trou, v2, valeurA, type ActeurM, type Donnees, type Face, type Roule } from "../../commun";
 import { doux, douxListe } from "../../doux";
 import { H, K, deb, des, fin, parle, type Seg } from "./coupe";
 import { BERCEAU, H_LIT, LIT, PORTE } from "./decor";
@@ -160,7 +160,7 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
     pose = plante(p, ry, EN, pose, 0.32 - 0.07 * bas); if (part > 0) pose = saisir(p, ry, EN, pose, { g: [-0.02 + vib, 1.8 + vib, 0.72] }, part); if (bas > 0) { pose.bg = mixM(pose.bg, b0.bg, bas); pose.bd = mixM(pose.bd, b0.bd, bas); }
     pose.tete = t3(nez(p, ry, bi, 1), nez(p, ry, [PN[0] - 1, 0.6, 1], 1), bas); return { p, ry, pose, ech, face: s === "FRA-1" ? FACE.force : s === "FRA-2" ? F("grand", "inquiet", "force") : F(T > k.part - 0.4 ? "bas" : "normal", "triste", "triste", [0, 0], [], 1), etat: { glisse: true, recule: true } };
   }
-  if (s === "FRA-9") { const a = k01(T, k.monstre - 0.1, k.monstre + 1.1), pose = genou(PN, RYN, EN, { ...b0, torse: 0.2 * a, bg: mixM(b0.bg, [-0.62, 0.06, -0.72], a), bd: mixM(b0.bd, [-0.5, 0.14, -0.75], a) }, a); pose.tete = t3(nez(PN, RYN, t99, 1), [0, 0.46, 0], k01(T, k.monstre + 0.5, k.dixans)); return { p: PN, ry: RYN, pose, ech, face: F("bas", "triste", "ferme"), posture: "genoux", etat: { glisse: true, touche: ["n99"] } }; }
+  if (s === "FRA-9") { const dn = t(d, 5, 100), le = Number.isFinite(trou(d, "donnee")[0]) ? k01(T, dn - 0.3, dn + 0.35) : 0, a = k01(T, k.monstre - 0.1, k.monstre + 1.1), pose = genou(PN, RYN, EN, { ...b0, torse: 0.2 * a, bg: mixM(b0.bg, [-0.62, 0.06, -0.72], a), bd: mixM(b0.bd, [-0.5, 0.14, -0.75], a) }, a); pose.tete = t3(nez(PN, RYN, t99, 1), [0, 0.46, 0], k01(T, k.monstre + 0.5, k.dixans)); pose.tete = t3(pose.tete as Tete, nez(PN, RYN, t99, 1), le); return { p: PN, ry: RYN, pose, ech, face: le > 0.4 ? F("normal", "doux", "ferme") : F("bas", "triste", "ferme"), posture: "genoux", etat: { glisse: true, touche: ["n99"] } }; }
   if (s.startsWith("DON")) {
     const a = k01(T, k.jouvre - 0.1, k.mamain), l = k01(T, k.monte + 0.2, k.a98 + 1.2), c: V3 = T < k.donne ? [0.32, 1.35, 0.5] : [P99[0] + 1.08, 1.8, P99[2]], up: Tete = [0.05, -0.55, 0]; let pose = plante(PN, RYN, EN, { ...b0, torse: 0.08 }, 0.25); pose = saisir(PN, RYN, EN, pose, { g: [0.2, 1.2, 0.5] }, a * (1 - l));
     pose.tete = s === "DON-2" ? t3(t3(nez(PN, RYN, c, 1), up, fen(T, k.monte - 0.1, k.monte + 0.3, k.descendu - 0.9, k.descendu - 0.3)), nez(PN, RYN, [t99[0], 5.4, t99[2]], 1), k01(T, k.descendu - 0.9, k.descendu - 0.3)) : nez(PN, RYN, s === "DON-3" ? t99 : c, 1);

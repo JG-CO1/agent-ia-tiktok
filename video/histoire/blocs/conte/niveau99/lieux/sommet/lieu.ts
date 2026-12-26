@@ -15,6 +15,7 @@ import { chiffresDuel, effetsDuel, fixeDuel, fondFile, genedelaRue, mobileDuel, 
 import { NOIR, lumiereDuel } from "./duel-lumiere";
 import { billeDoree, jeu } from "./jeu";
 import { fond, mobile, vie } from "./objets";
+import { rejoue } from "./rappel";
 
 // ------------------------------------------------------------------ Quatre lumières : la nuit qui finit ; avec tout le monde, plus clair ; avant l'aube ; l'aube. Et la lampe du soir, dans la bille.
 const NUIT: Eclairage = { ...HEURE.sommet, ciel: { ...HEURE.sommet.ciel, zen: "#34529A", mil: "#7C95D2", hor: "#D2CCEA", nuit: 0.4 }, hemi: ["#D2DAFA", "#8E8AAC", 1.08], soleil: { dir: [-0.35, 0.78, 0.5], c: "#DCE2FF", i: 1.6, ombre: 0.5 }, appoint: ["#F4F0FF", 0.26] };
@@ -34,7 +35,7 @@ export const brume = (d: Donnees, T: number): [string, number, number] => { cons
 const VIDE = liste();
 /** Version 2 : pendant le grand combat, trois endroits (la chambre, le ciel, la rue d'en bas) et les images d'impact (« choc »). */
 const combat = (d: Donnees, T: number): boolean => v2(d) && enDuel(d, T);
-export const LIEU: LieuAtelier = {
+const BASE: LieuAtelier = {
   id: "sommet",
   ou: (d, T) => { if (!combat(d, T)) return ouDe(d, T); if (flash(d, T)) return "choc"; const o = ouDuel(d, T); return o === "chambre" ? ouDe(d, T) : o; },
   acteurs: (d, T) => { if (combat(d, T)) { if (flash(d, T)) return []; if (ouDuel(d, T) === "rue") return genedelaRue(d, T); } const j = jeu(d, T); return j.soir ? [j.soir.elio, j.soir.bebe] : [j.nino, j.grand, ...j.gens.map((q) => q.a)].filter((a): a is ActeurM => !!a); },
@@ -46,4 +47,13 @@ export const LIEU: LieuAtelier = {
     vie(L, d, T, cam, ou); if (v2(d) && ou !== "soir") traces(L, d, T); return L;
   },
   lumiere: (d, T, ou) => (ou === "choc" ? NOIR : (combat(d, T) ? lumiereDuel(d, T) : null) ?? lumiere(d, T)),
+};
+/** Version 2 : pendant « la quatrième seconde », on revoit le poing arrêté (`rejoue`, plans.ts). */
+export const LIEU: LieuAtelier = {
+  ...BASE,
+  ou: (d, T) => BASE.ou!(d, rejoue(d, T)),
+  acteurs: (d, T) => { const u = rejoue(d, T), L = BASE.acteurs(d, u); if (u !== T) for (const a of L) a.etat = { ...a.etat, apparait: true, glisse: true }; return L; },
+  mobile: (d, T, o) => BASE.mobile!(d, rejoue(d, T), o),
+  effets: (d, T, cam, o) => BASE.effets!(d, rejoue(d, T), cam, o),
+  lumiere: (d, T, o) => BASE.lumiere(d, rejoue(d, T), o),
 };

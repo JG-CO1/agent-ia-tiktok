@@ -8,6 +8,7 @@ import type { Eclairage, Lampe } from "../../../atelier/Scene";
 import { PI, alea, borne, k01, lisse, mel, tr, type V3 } from "../../../fleurs/poses";
 import { HEURE, bille, billes, chiffre, cielOublies, eclat, film, lueur, onde, ou as corps, paume, passants, tourLoin, type ActeurM, type Cam3, type Donnees, type LieuAtelier, type Passant } from "../../commun";
 import { coupes } from "../../doux";
+import { cour, effetsE, enCour, lumiereE, murE } from "./entrainement";
 import { K, ouDe, pas, type Ou } from "./coupe";
 import { CADRAN, EMPREINTE, FEUX, TABLEAU, Z_FAC, feuBorne, mur, place, sousLaPluie } from "./decor";
 import { H_DAME, P_MUR, banc, billeDonnee, billeNino, billesTour, dons, jeu, niveaux, placeChien, qui, trajetBille, type Souvenir } from "./jeu";
@@ -37,6 +38,7 @@ const TARD: Eclairage = { ...entre("t", SOIR, NUIT, 0.5), lampes: lampes("#E4ECF
 export const nuitPasse = (d: Donnees, T: number): number => { const n = K(d).neuf, c = (n.neuf - n.jours) / 3, a = n.jours - 0.1; if (T < a) return 0; if (T > a + 3 * c) return 0.55 * k01(T, n.neuf + 0.3, n.velo + 0.4); return 0.8 * (0.5 - 0.5 * Math.cos((2 * PI * (T - a)) / c)); };
 const PLUIE: Eclairage = { ...HEURE.pluie, lampes: [{ p: [0, 3.3, Z_FAC + 1.6], c: "#FFE6C8", i: 6.5, dd: 9 }, { p: [-3.6, 2.8, Z_FAC + 1.1], c: "#FFE6C8", i: 3, dd: 6 }, { p: [3.6, 2.8, Z_FAC + 1.1], c: "#FFE6C8", i: 3, dd: 6 }] };
 function lumiere(d: Donnees, T: number, o: string): Eclairage {
+  if (o === "cour") return lumiereE(d, T);
   if (o === "pluie") return PLUIE;
   if (o === "nuit") { const n = K(d).nuit, k = k01(T, n.allume, n.allume + 0.5), base = NUIT.lampes!.map((l) => ({ ...l, i: l.i * (1 - 0.6 * k) })); return { ...NUIT, lampes: [{ p: [0, 2.7, 2.6], c: "#9CCBFF", i: 24 * k, dd: 13 }, { p: [0, 1.5, 1.6], c: "#9CCBFF", i: 7 * k, dd: 7 }, ...base].slice(0, 6) as Lampe[] }; }
   if (o === "neuf" || o === "encore") {
@@ -55,7 +57,7 @@ function etatMur(d: Donnees, T: number): [number, number, number] { const c = K(
 function mobile(d: Donnees, T: number, o: string): ListeO {
   const L = liste();
   if (o === "jour") bancBorne(L, banc(d, T));
-  if (o === "mur") mur(L, ...etatMur(d, T));
+  if (o === "mur") mur(L, ...etatMur(d, T)); if (o === "cour") murE(L, d, T);
   return L;
 }
 
@@ -93,6 +95,7 @@ export function rond(d: Donnees, T: number): [number, number, number] {
 }
 function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
   const L = liste(), q = K(d), A = jeu(d, T), p = pas(d, T);
+  if (o === "cour") { effetsE(L, d, T, cam, A); return L; }
   if (o === "pluie") {
     const zc = Math.min(4.8, cam.pos[2] - 2.6); pluie(L, T, { c: [0, 4.4, 0.3 + zc / 2], s: [20, 9.6, zc] }, 260, "#DDE9F6", 0.1, 12); pluie(L, T, { c: [-9, 4.4, -1], s: [11, 9.6, 5] }, 60, "#DDE9F6", 0.1, 12); pluie(L, T, { c: [9, 4.4, -1], s: [11, 9.6, 5] }, 60, "#DDE9F6", 0.1, 12);
     impacts(L, T, { c: [0, 0.03, 5.2], s: [16, 0, 9.4] }, 46, "#E6F0FA");
@@ -186,8 +189,8 @@ const memo = new Map<string, ListeO>();
 const garde = (o: string, f: () => ListeO): ListeO => memo.get(o) ?? (memo.set(o, f()), memo.get(o)!);
 export const LIEU: LieuAtelier = {
   id: "borne",
-  ou: (d, T) => ouDe(pas(d, T)),
+  ou: (d, T) => (enCour(d, T) ? "cour" : ouDe(pas(d, T))),
   acteurs: jeu,
-  fixe: (o) => garde(o, () => { switch (o as Ou) { case "pluie": return sousLaPluie(); case "jour": return place("jour", "intact"); case "mur": { const L = place("soir", "rien"); bancBorne(L, 1); return L; } default: { const L = place(o === "nuit" ? "nuit" : "soir", o === "soir" ? "intact" : "fendu"); bancBorne(L, 1); return L; } } }),
+  fixe: (o) => garde(o, () => { switch (o as Ou) { case "cour": return cour(); case "pluie": return sousLaPluie(); case "jour": return place("jour", "intact"); case "mur": { const L = place("soir", "rien"); bancBorne(L, 1); return L; } default: { const L = place(o === "nuit" ? "nuit" : "soir", o === "soir" ? "intact" : "fendu"); bancBorne(L, 1); return L; } } }),
   mobile, effets, lumiere,
 };

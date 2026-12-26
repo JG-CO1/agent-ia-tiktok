@@ -10,6 +10,8 @@ import type { Donnees } from "../../commun";
 import { bornes, type Passage } from "../../temps";
 import { K } from "./coupe";
 import { dons, saut } from "./jeu";
+import { v2 } from "../../temps";
+import { sonsEntrainement } from "../sons-v2";
 import DUREES from "./durees.json";
 
 type Nom = keyof typeof DUREES;
@@ -62,6 +64,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("grelot", e.velo + 0.1, 0.42, { duck: 0.25 }); S("referme", e.mamie - 0.54, 0.38); S("marmite", e.mamie + 0.1, 0.46); S("referme", e.maman - 0.54, 0.38); S("notes", e.maman + 0.06, 0.4, { duree: Math.max(0.6, e.endort - e.maman + 0.1), fade: 0.7 });
   S("tissu", e.besoin - 0.5, 0.36); S("paume", e.chaque + 1.0, 0.3); S("tissu", e.commence - 0.25, 0.32); S("bille-loin", e.commence - 0.1, 0.44); S("borne-note", e.commence + 0.02, 0.4);
 
+  if (v2(d)) sonsEntrainement(d, c);
   // ------------------------------------------------------------------ Encore : les mêmes gestes, plus secs, plus rien autour
   const f = q.encore; amb("amb-soir", [[f.a - 0.05, 0], [f.a + 0.3, 0.42], [f.pose, 0.3], [f.fin - 0.2, 0.2], [f.fin + 0.05, 0]]);
   S("paume", f.pose + 0.36, 0.46); S("borne-monte", f.pose + 0.42, 0.34, { duree: 1.1 }); D.encore.forEach((b, i) => { S("verre", b.s, 0.34 - 0.05 * i, { duree: 0.9 }); S("bille-part", b.e - 0.05, 0.28 - 0.05 * i, { duree: 0.9 }); }); [f.a1, f.a2, f.a3].forEach((t0, i) => { S("rouleau", t0 - 0.02, 0.58 - 0.04 * i, { duck: 0.12 }); S("borne-note", t0, 0.46, { duck: 0.2, duree: 1.1 }); });
