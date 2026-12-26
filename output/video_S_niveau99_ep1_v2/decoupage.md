@@ -19,7 +19,7 @@ Pourquoi : on comprend sans le son : un petit nombre s'acharne sur un grand nomb
 
 # Découpage scène par scène — « Mon frère « Tonnerre », niveau 61… celui qui a sonné était niveau 99 (Niveau 99, épisode 1) » (S)
 
-- **Minutage** : vraies voix ElevenLabs (`minutage.json`), durée 85,10 s, 1 voix distincte(s) : nino.
+- **Minutage** : vraies voix ElevenLabs (`minutage.json`), durée 85,13 s, 1 voix distincte(s) : nino.
 - **Structure** : 7 scènes, 59 plans, 134 mots prononcés.
 - **Histoire** : Elio « Tonnerre », niveau 61, donne tout ce qu'il a à l'homme au manteau gris : vingt coups en deux secondes, un sillon de cinquante mètres. Le 99 n'a pas bougé. En quatre secondes, il lui prend son dernier souvenir ; puis il pleure devant Nino, sans savoir pourquoi. Nino, niveau zéro, promet à son frère de rendre ces quatre secondes.
 - **Son** : musique de marque originale, version mélancolique, sous les voix ; 50 bruitages synthétisés en local, placés 278 fois sur les gestes et les mots.
@@ -133,39 +133,39 @@ Pourquoi : on comprend sans le son : un petit nombre s'acharne sur un grand nomb
 - **Son** : amb nuit à 42,6 s, amb lent à 42,6 s, amb lent à 43,7 s, souffle à 44,0 s, coup 1 à 44,6 s, onde à 44,6 s, souffle à 45,1 s, coup 2 à 45,4 s, souffle à 45,9 s, rafale 1 à 46,2 s, fuse 2 à 46,6 s, gants à 46,9 s, amb nuit à 47,6 s, souffle à 47,9 s, tissu 2 à 48,9 s, sort à 50,0 s, amb lent à 51,7 s, prise à 53,4 s, amb gris à 53,4 s, clig à 58,4 s, clig à 58,7 s, clig à 59,0 s, eteint à 60,2 s, amb gris à 61,4 s, tissu 2 à 65,5 s, genoux à 66,6 s, tissu 2 à 67,2 s, tissu 2 à 68,3 s, amb gris à 69,4 s, tremble à 69,7 s.
 - **Transition** : coupe franche.
 
-## Scène 5 — Morceau 5 · 70,00 → 73,13 s (3,1 s) · 6 mots
+## Scène 5 — Morceau 5 · 70,00 → 73,17 s (3,2 s) · 6 mots
 
 > **nino** (70,08 s) : Sa main tremblait. Et il pleurait.  
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
 | e1-PLE-5 | 70,00 s | 1,40 s | Sa main tremble |
-| e1-PLE-6 | 71,40 s | 1,73 s | Et il pleure |
+| e1-PLE-6 | 71,40 s | 1,77 s | Et il pleure |
 
 - **Son** : amb gris à 70,0 s, larme à 71,4 s, amb gris à 73,0 s.
 - **Transition** : coupe franche.
 
-## Scène 6 — Morceau 6 · 73,13 → 81,93 s (8,8 s) · 23 mots
+## Scène 6 — Morceau 6 · 73,17 → 81,97 s (8,8 s) · 23 mots
 
-> **nino** (73,29 s) : Alors j'lui ai fait une promesse. Ce mec, j'vais le trouver. J'vais monter, niveau par niveau. Et ses quatre secondes… j'vais lui rendre.  
+> **nino** (73,32 s) : Alors j'lui ai fait une promesse. Ce mec, j'vais le trouver. J'vais monter, niveau par niveau. Et ses quatre secondes… j'vais lui rendre.  
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| e1-PRO-1 | 73,13 s | 1,83 s | Il est monté sur un bloc du mur : il remonte le col de son frère |
-| e1-PRO-2 | 74,96 s | 1,67 s | « Ce mec, j'vais le trouver. » : la main sur le poing tendu de son frère, il regarde la rue |
-| e1-PRO-3 | 76,63 s | 2,27 s | « J'vais monter, niveau par niveau. » : la rue ouverte, et la tour au bout |
-| e1-PRO-4 | 78,90 s | 1,50 s | Gros plan : « Et ses quatre secondes… » |
-| e1-PRO-5 | 80,40 s | 4,70 s | « … j'vais lui rendre. » : il sort ; le frère reste, la tour attend |
+| e1-PRO-1 | 73,16 s | 1,83 s | Il est monté sur un bloc du mur : il remonte le col de son frère |
+| e1-PRO-2 | 75,00 s | 1,67 s | « Ce mec, j'vais le trouver. » : la main sur le poing tendu de son frère, il regarde la rue |
+| e1-PRO-3 | 76,66 s | 2,27 s | « J'vais monter, niveau par niveau. » : la rue ouverte, et la tour au bout |
+| e1-PRO-4 | 78,93 s | 1,50 s | Gros plan : « Et ses quatre secondes… » |
+| e1-PRO-5 | 80,43 s | 4,70 s | « … j'vais lui rendre. » : il sort ; le frère reste, la tour attend |
 
-- **Son** : amb nuit à 73,1 s, amb gris à 73,1 s, amb nuit à 73,1 s, tissu 2 à 73,1 s, tissu 2 à 73,6 s, tissu à 74,3 s, tissu à 75,1 s, vent à 75,1 s, amb nuit à 76,8 s, coeur à 76,9 s, tissu à 77,6 s, amb gris à 78,2 s, pas e1 à 80,1 s, pierre 1 à 80,1 s, pas e2 à 80,4 s, amb nuit à 80,7 s, pas e1 à 80,8 s, pas e2 à 81,2 s, pierre 1 à 81,2 s, pas e1 à 81,5 s, pas e2 à 81,9 s.
+- **Son** : tissu 2 à 73,1 s, amb nuit à 73,2 s, amb gris à 73,2 s, amb nuit à 73,2 s, tissu 2 à 73,6 s, tissu à 74,4 s, tissu à 75,1 s, vent à 75,1 s, amb nuit à 76,9 s, coeur à 76,9 s, tissu à 77,7 s, amb gris à 78,2 s, pas e1 à 80,1 s, pierre 1 à 80,2 s, pas e2 à 80,5 s, amb nuit à 80,7 s, pas e1 à 80,8 s, pas e2 à 81,2 s, pierre 1 à 81,3 s, pas e1 à 81,6 s, pas e2 à 81,9 s.
 - **Transition** : coupe franche.
 
-## Scène 7 — Le film · 81,93 → 85,10 s (3,2 s) · 7 mots
+## Scène 7 — Le film · 81,97 → 85,13 s (3,2 s) · 7 mots
 
-> **nino** (81,97 s) : Le film entier est sur ma chaîne.  
+> **nino** (82,01 s) : Le film entier est sur ma chaîne.  
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
 
-- **Son** : amb nuit à 81,9 s.
+- **Son** : amb nuit à 82,0 s.
 - **Transition** : coupe franche.

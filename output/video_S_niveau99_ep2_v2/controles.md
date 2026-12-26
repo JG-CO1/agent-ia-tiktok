@@ -5,7 +5,7 @@ Mesures faites sur le MP4 livré.
 - Format : H264 1080×1920, 30/1 i/s ; son AAC ; 84.80 s ; 97.3 Mo
 - Décodage complet : 0 erreur
 - Images noires : 0 ; images figées : 0 ; silences de plus de 1,2 s : aucun
-- Niveau sonore : -17.2 LUFS, crête -3.4 dBFS
+- Niveau sonore : -17.3 LUFS, crête -3.4 dBFS
 - Voix et mixage : décalages mesurés 5.0 ms, 5.0 ms, 5.0 ms
 - Plans : 58 ; coupes retrouvées dans l'image : 57/57
 - Physique 3D : niveau99-ep2-v2 (niveau99v2) : 2544 images, 21 grave(s), 34 moyenne(s), 4 légère(s)
@@ -16,6 +16,7 @@ Mesures faites sur le MP4 livré.
 ## Corrigé après la revue
 
 - Quatre images parasites aux changements de plan remplacées (5,0, 13,4 et 18,4 s).
+- Musique des combats changée le 26 décembre au soir : la funk « Impacto Mandalão », choisie et fournie par Gabriel, étouffée sous chaque voix. L'image n'a pas changé.
 
 ## Limites connues
 
