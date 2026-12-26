@@ -48,8 +48,8 @@
     "gardee": 1,
     "idees": [
      {
-      "image": "Nino, chiffre 1 au-dessus de la tête, la main posée sur la Borne de la place",
-      "mouvement": "il tourne la tête vers nous, les passants avancent derrière lui, la Borne s'allume",
+      "image": "Nino, chiffre 1 au-dessus de la tête, qui pose la main sur la Borne de la place",
+      "mouvement": "la caméra fonce sur lui dès la première image ; coupe à 1,4 s : le souvenir sort de sa main",
       "son": "bourdonnement de la Borne, pas sur les pavés",
       "bandeau": "1 CONTRE 20"
      },
@@ -81,8 +81,8 @@
     "gardee": 1,
     "idees": [
      {
-      "image": "une femme en larmes, main tendue, qui recule d'un pas dans l'entrée",
-      "mouvement": "elle se retourne vers Nino, qui arrive sans s'arrêter",
+      "image": "une femme en larmes dans l'entrée, le chiffre 7 au-dessus de la tête",
+      "mouvement": "la caméra fonce sur elle dès la première image ; Nino, 41, arrive derrière elle ; coupe à 1,9 s",
       "son": "souffle, vaisselle cassée, pas",
       "bandeau": "ELLE L'A RECONNU"
      },
@@ -115,7 +115,7 @@
     "idees": [
      {
       "image": "le poing d'Elio, 61, qui part vers le 99 dans l'encadrement de la porte",
-      "mouvement": "l'impact souffle les papiers, le chrono démarre à l'écran",
+      "mouvement": "la caméra fonce dans la pièce dès la première image ; coupe à 1,1 s : le coup part, les papiers et la vaisselle s'envolent",
       "son": "coup sourd, assiettes, tic-tac",
       "bandeau": "4 SECONDES"
      },
@@ -146,6 +146,18 @@
     "Le 99 est immense et le cadre est vertical : il déborde un peu à droite pendant 0,6 s (3,4 s) et 1,4 s (45,5 s). C'est voulu, on doit sentir qu'il ne rentre pas dans la pièce.",
     "Au plan de 54,3 s, Nino est coupé sur le bord gauche pendant 1,5 s : la caméra est dans son dos, face au 99.",
     "Trois à-coups d'image à 5,5, 6,0 et 6,5 s : ce sont les coups d'Elio, voulus."
+   ]
+  },
+  "niveau99-ep2": {
+   "corrections": [
+    "Ouverture : la caméra fonce sur Nino dès la première image, et une coupe de plus à 1,4 s.",
+    "À 28 s, le souvenir de la maman débordait d'un instant sur le plan suivant : il se referme maintenant avant la coupe.",
+    "Musique un peu plus basse sous la voix."
+   ],
+   "limites": [
+    "À 24,2 s, Nino est coupé sur le bord droit pendant 1,7 s : la cuisine de sa grand-mère passe devant.",
+    "À 48,5 s, Nino est coupé sur le bord gauche pendant 2 s : il vient de s'écraser contre le mur.",
+    "À 61,2 s, le bras de Bako sort du cadre pendant 1,7 s, quand il ouvre les bras."
    ]
   }
  }
