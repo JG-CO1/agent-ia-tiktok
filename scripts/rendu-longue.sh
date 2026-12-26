@@ -12,7 +12,7 @@ bash scripts/priorite-rendu.sh $$ & # Chromium remet à 0 le fil qui dessine : o
 # le noyau regroupe sinon les processus par session et ignore les priorités : le rendu n'aurait pas plus de temps qu'une planche
 echo 0 2>/dev/null > /proc/sys/kernel/sched_autogroup_enabled || true
 mkdir -p "$D" "$SEG/tr"
-exec 9>/tmp/rendu.lock; flock 9   # un seul rendu complet à la fois
+exec 9>"${RENDER_VERROU:-/tmp/rendu.lock}"; flock 9   # un seul rendu complet par verrou (RENDER_VERROU pour en faire tourner un second, cinq tranches au plus en tout)
 bash scripts/figer-code.sh "$D/code"
 export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 [ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"
