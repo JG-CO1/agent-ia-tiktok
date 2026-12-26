@@ -1,6 +1,6 @@
 {
   "_": "Shorts 2 à 4 : morceaux du film. s = scène du film, a et b = premier et dernier mot (indices dans la scène), apres = silence gardé après le dernier mot (s ; \"suite\" = jusqu'à la coupe du mot suivant du film). fin = la phrase « Le film entier est sur ma chaîne. » : l'action du film continue au ralenti (vitesse). chute = [morceau, mot] : la réplique qui frappe, la musique se tait juste avant.",
-  "niveau99-ep2": { "accroche": ["NIVEAU 1", "CONTRE 20"], "chute": [3, 161], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
+  "niveau99-ep2": { "accroche": ["1 CONTRE 20"], "chute": [3, 161], "fin": {"vitesse": 0.25, "queue": 1.0}, "morceaux": [
     {"s": 2, "a": 0, "b": 11, "apres": 0.42},
     {"s": 1, "a": 410, "b": 425, "apres": 0.45},
     {"s": 1, "a": 450, "b": 474, "apres": 0.5},

@@ -13,8 +13,8 @@ E = (1.1, 1.22, 1.12)
 # short : [(image brute, sortie, phrase, lignes, y, taille, couleur, recadrage)]
 M = {
     "ep1": [
-        ("ep1-pleure", "miniature.jpg", "IL A PLEURÉ", ["IL A", "PLEURÉ"], 1330, 230, JAUNE, (0.55, 0.52, 1.28)),
-        ("ep1-porte", "miniature_b.jpg", "61 CONTRE 99", ["61", "CONTRE 99"], 1330, 200, BLANC, None),
+        ("ep1-pleure", "miniature.jpg", "IL A PLEURÉ", ["IL A", "PLEURÉ"], 1330, 230, JAUNE, (0.468, 0.5, 1.1)),
+        ("ep1-porte", "miniature_b.jpg", "IL A SONNÉ", ["IL A", "SONNÉ"], 1330, 230, BLANC, None),
     ],
     "ep2": [
         ("ep2-main", "miniature_b.jpg", "LÂCHE PAS", ["LÂCHE", "PAS"], 1330, 230, JAUNE, None),
