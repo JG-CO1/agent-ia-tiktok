@@ -11,7 +11,7 @@ const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.
 const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
 const min = { ...m, voix: null };
 const plans = decouper(spec, min, plansDe(spec.mise_en_scene, spec.episode ?? spec.id) as never);
-const mod = await import(`../../video/histoire/blocs/conte/${spec.mise_en_scene}/sons.ts`);
+const mod = await import(`../../video/histoire/blocs/conte/${spec.mise_en_scene.replace(/v2$/, "")}/sons.ts`); // niveau99v2 : les sons sont dans niveau99
 const f = Object.values(mod).find((v) => typeof v === "function") as (r: unknown, m: unknown, p: unknown, d: unknown) => Array<{ src: string; t: number; boucle?: boolean }>;
 const sons = f(spec, min, plans, await preparer(spec.mise_en_scene, spec, min)).filter((s) => s.src.startsWith("sfx/")).sort((a, b) => a.t - b.t);
 const debuts = (m.scenes as Array<{ debut: number }>).map((s) => s.debut);
