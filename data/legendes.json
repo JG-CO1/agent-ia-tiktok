@@ -219,6 +219,33 @@
       "commentaire_epingle": "Quels deux projets tu ferais parler entre eux ?"
     },
     {
+      "id": "2026-12-28-1-widget-ecran-accueil-claude",
+      "titre": "Demande un widget à Claude pour ton écran d'accueil",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-28T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Tu demandes un widget à Claude, il le fabrique (bêta Pro, Max, Ultra). Tu mettrais quoi sur ton écran d'accueil ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #widget #apprendresurtiktok",
+      "commentaire_epingle": "Quel widget tu demanderais en premier ?"
+    },
+    {
+      "id": "2026-12-28-2-traduction-face-a-face-commerce",
+      "titre": "Claude fait l'interprète face à face : idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-28T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude peut traduire à voix haute sur un seul téléphone (bêta iPhone et Android, Pro, Max, Ultra). Une idée à tester chez un commerçant : lequel ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #traduction #apprendresurtiktok",
+      "commentaire_epingle": "Chez quel commerçant tu testerais ça ?"
+    },
+    {
+      "id": "2026-12-28-3-dictee-quick-write",
+      "titre": "Tu parles, Claude écrit dans tes autres applis",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-28T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Dicte dans tes applis avec Claude sur ordinateur (bêta en cours de déploiement, offre gratuite comprise). Tu dicterais quoi en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #dictee #apprendresurtiktok",
+      "commentaire_epingle": "Quel texte tu dicterais en premier ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",

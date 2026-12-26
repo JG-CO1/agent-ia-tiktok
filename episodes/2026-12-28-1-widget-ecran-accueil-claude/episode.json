@@ -228,8 +228,21 @@
     ],
     "commentaire_epingle": "Quel widget tu demanderais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 145,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/145",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "uVJOBsK5Ves",
+      "url": "https://youtube.com/shorts/uVJOBsK5Ves",
+      "statut": "programme",
+      "verifie_le": "2026-12-26T08:43:57.059Z",
+      "programme_pour": "2026-12-28T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-25T13:17:13.695Z",
@@ -305,6 +318,16 @@
       "date": "2026-12-26T08:28:02.139Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-26T08:43:24.793Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/145"
+    },
+    {
+      "date": "2026-12-26T08:43:57.059Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-28T09:00:00+01:00"
     }
   ]
 }

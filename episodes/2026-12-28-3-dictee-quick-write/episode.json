@@ -220,8 +220,21 @@
     ],
     "commentaire_epingle": "Quel texte tu dicterais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 147,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/147",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "eFvdFKNVBW8",
+      "url": "https://youtube.com/shorts/eFvdFKNVBW8",
+      "statut": "programme",
+      "verifie_le": "2026-12-26T08:45:35.634Z",
+      "programme_pour": "2026-12-28T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-25T13:17:14.402Z",
@@ -302,6 +315,16 @@
       "date": "2026-12-26T08:33:52.286Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-26T08:45:03.995Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/147"
+    },
+    {
+      "date": "2026-12-26T08:45:35.634Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-28T19:00:00+01:00"
     }
   ]
 }

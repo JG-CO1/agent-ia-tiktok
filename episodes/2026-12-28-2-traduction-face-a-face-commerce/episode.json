@@ -236,8 +236,21 @@
     ],
     "commentaire_epingle": "Chez quel commerçant tu testerais ça ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 146,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/146",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "K4o_13Sr5lM",
+      "url": "https://youtube.com/shorts/K4o_13Sr5lM",
+      "statut": "programme",
+      "verifie_le": "2026-12-26T08:44:52.348Z",
+      "programme_pour": "2026-12-28T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-25T13:17:14.052Z",
@@ -318,6 +331,16 @@
       "date": "2026-12-26T08:33:40.739Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-26T08:44:20.189Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/146"
+    },
+    {
+      "date": "2026-12-26T08:44:52.348Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-28T13:00:00+01:00"
     }
   ]
 }
