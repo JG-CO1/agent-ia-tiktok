@@ -25,6 +25,8 @@ import { Monde as MondeLonguecimetiere, ciel as cielLonguecimetiere } from "../l
 import { PLANS_FILM as PLANS_NIVEAU99, PLANS_V2 as PLANS_NIVEAU99V2 } from "../niveau99/plans";
 import { Monde as MondeNiveau99, ciel as cielNiveau99 } from "../niveau99/Decor";
 import { preparer as preparerNiveau99 } from "../niveau99/mise";
+import { PLANS as PLANS_PRENOM } from "../prenom/plans";
+import { Monde as MondePrenom, ciel as cielPrenom } from "../prenom/Decor";
 
 type MondeLong = { PLANS: PlanLong[]; lieuDe: (id: string) => Pick<Lieu, "Monde" | "ciel">; preparer: (r: RecitBlocs, m: Minutage) => Donnees };
 const monde = (PLANS: PlanLong[], Monde: unknown, ciel: unknown): MondeLong => ({ PLANS, lieuDe: () => ({ Monde, ciel }) as Pick<Lieu, "Monde" | "ciel">, preparer: preparerAtelier });
@@ -40,4 +42,5 @@ export const MONDES_LONGS: Record<string, MondeLong> = {
   longuecimetiere: monde(PLANS_LONGUECIMETIERE, MondeLonguecimetiere, cielLonguecimetiere),
   niveau99: { ...monde(PLANS_NIVEAU99, MondeNiveau99, cielNiveau99), preparer: preparerNiveau99 },
   niveau99v2: { ...monde(PLANS_NIVEAU99V2, MondeNiveau99, cielNiveau99), preparer: preparerNiveau99 },
+  prenom: monde(PLANS_PRENOM, MondePrenom, cielPrenom),
 };

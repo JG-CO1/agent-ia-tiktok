@@ -1,0 +1,28 @@
+{
+  "mise_en_scene": "prenom",
+  "rendu": "cinema",
+  "sous_titres": "mots",
+  "episode": "longue-prenom-essai1",
+  "id": "longue-prenom-essai1",
+  "format": "longue",
+  "titre": "Le Dernier Prénom — essai du premier combat : Maël contre Monsieur Minuit",
+  "cloture": "",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 30,
+  "queue": 0,
+  "decalage_mots": 0,
+  "acceleration": 1.0,
+  "serie": {
+    "nom": "Le Dernier Prénom",
+    "publication": "NE PAS PUBLIER : essai à montrer à Gabriel"
+  },
+  "scenes": [
+    {
+      "titre": "Monsieur Minuit",
+      "texte": "",
+      "repliques": []
+    }
+  ],
+  "version": 1
+}

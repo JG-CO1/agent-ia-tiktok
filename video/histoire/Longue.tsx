@@ -27,6 +27,7 @@ import { MONDES_LONGS } from "./blocs/conte/atelier/mondes-longs";
 import { recadrer } from "./blocs/cadrage";
 import { CADRAGES } from "./blocs/cadrages";
 import { Carton, type CartonVu } from "./blocs/conte/niveau99/Carton";
+import { Calque, type CalqueVu } from "./blocs/conte/prenom/Calque";
 
 ensureFonts();
 
@@ -198,6 +199,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature, dpr }
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
       {!miniature && (etat as { carton?: CartonVu }).carton && <Carton c={(etat as { carton?: CartonVu }).carton!} largeur={width} hauteur={height} />}
+      {!miniature && (etat as { calque?: CalqueVu }).calque && <Calque c={(etat as { calque?: CalqueVu }).calque!} hauteur={height} />}
       {!miniature && spec.carton_titre && plan.def.scene === 0 && <CartonTitre lignes={spec.carton_titre} minutage={minutage} t={t} />}
       {!miniature && plan.def.scene > 0 && sc && <Plaque titre={spec.scenes[plan.def.scene].titre ?? ""} age={ageScene} />}
       {!miniature && phrase && !(etat.fx?.noir && etat.fx.noir > 0.85) && (parMots ? <SousTitreMots p={phrase} t={t} frame={frame} fps={fps} /> : <SousTitre p={phrase} t={t} frame={frame} fps={fps} />)}

@@ -1,7 +1,7 @@
 # « Le Dernier Prénom » : scénario, combats coup par coup, tenues, sons
 
 Écrit le 26 décembre 2026 à partir de `docs/MINI-SERIE-LE-DERNIER-PRENOM.md` et de `docs/REGLES-SCENARIO-COMBATS.md` (branche main).
-**Rien n'est publié avant que Gabriel ait vu le film. La fabrication ne démarre pas sans son accord** (26 décembre au soir). État : scénario écrit, aucune voix enregistrée, aucune image rendue.
+**Rien n'est publié avant que Gabriel ait vu le film. Accord de fabrication donné par Gabriel le 26 décembre 2026 au soir (« Démarre la série »)** (26 décembre au soir). État : scénario écrit, aucune voix enregistrée, aucune image rendue.
 
 ## 1. Le format
 

@@ -101,9 +101,9 @@ function rendre(DEF: any, d: any, plans: any[], T: number, mini?: Mini): { image
       for (let k = 1; k + 1 < poly.length; k++) plot([poly[0], poly[k], poly[k + 1]], colr, lum, alpha, damier);
     }
   };
-  for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k !== "verre") objet(g, q.m, lin(q.c), q.k === "lum" ? (q.lum ?? 1) : 0, 1);
+  for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k !== "verre" && q.k !== "encre" && q.k !== "mouille") objet(g, q.m, lin(q.c), q.k === "lum" ? (q.lum ?? 1) : 0, 1);
   for (const l of L) for (const q of l.p as any[]) objet(PLAN, q.m, [0.75, 0.68, 0.5], q.brut ? 0.6 * q.brut : 0, q.alpha ? 0.25 * (q.opac ?? 1) : 1, true);
-  for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k === "verre") objet(g, q.m, lin(q.c), 0, 0.3);
+  for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k === "verre" || q.k === "mouille") objet(g, q.m, lin(q.c), 0, q.k === "verre" ? 0.3 : 0.62);
   const [b0, b1] = mini ? [2, 2] : LONG ? [0.83, 0.95] : [0.66, 0.735]; // bande des sous-titres : on l'assombrit un peu, aucun visage ne doit y tomber
   const out = Buffer.alloc(W * H * 3);
   for (let o = 0; o < W * H * 3; o++) { const y = Math.floor(o / 3 / W) / H, x = C[o] * (y > b0 && y < b1 ? 0.72 : 1), t = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14); out[o] = Math.round(255 * Math.min(1, Math.max(0, t)) ** (1 / 2.2)); }

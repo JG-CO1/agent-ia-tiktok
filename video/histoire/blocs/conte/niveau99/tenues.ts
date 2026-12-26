@@ -73,7 +73,7 @@ export function pan(L: ListeO, M: M4, p: V3, n: V3, T: number, h: H, o: OptPan):
 }
 /** Bout de ceinture, lanière, bandage défait : étroit et léger. */
 export const ruban = (L: ListeO, M: M4, p: V3, n: V3, T: number, h: H, o: Partial<OptPan> & { l: number; c: string }): V3[] => pan(L, M, p, n, T, h, { w: 0.13, m: 6, ep: 0.035, prise: 1.35, ouvre: 0.25, ...o });
-const H0 = (sq: Sq, o: Habit): H => ({ vent: o.vent ?? [0, 0, 0], charge: borne(o.charge ?? 0), sol: o.sol ?? pt(sq.racine, [0, 0, 0])[1], e: echelle(sq.racine) });
+export const H0 = (sq: Sq, o: Habit): H => ({ vent: o.vent ?? [0, 0, 0], charge: borne(o.charge ?? 0), sol: o.sol ?? pt(sq.racine, [0, 0, 0])[1], e: echelle(sq.racine) });
 
 // ------------------------------------------------------------------ Pièces communes
 /** Bandes de tissu enroulées sur un avant-bras, un tibia… de `y0` à `y1`. */
@@ -107,7 +107,7 @@ function manteau(L: ListeO, sq: Sq, T: number, h: H, o: OptManteau): void {
     pan(L, B, [s * (0.41 * a + 0.05 * ecart), 0.04, 0.29 * a], [s * 0.42, 0, 0.9], T, h, { ...com, l: o.l * 0.93, w: 0.28 * a, w1: 0.34 * a, ph: 5.2 + f, jambe: J, ouvre: 0.16, ligne: o.ligne });
   }
 }
-function bottes(L: ListeO, sq: Sq, c: string, h: number, revers: string, sangles: number): void {
+export function bottes(L: ListeO, sq: Sq, c: string, h: number, revers: string, sangles: number): void {
   for (const [g, p] of [[sq.genouG, sq.piedG], [sq.genouD, sq.piedD]] as Array<[M4, M4]>) {
     bx(L, [0, -0.36 + h / 2, 0.005], [0.47, h, 0.49], c, "cuir", undefined, g, undefined, false); bx(L, [0, -0.36 + h, 0.005], [0.52, 0.09, 0.54], revers, "cuir", [0.04, 0, 0], g, undefined, false);
     for (let i = 0; i < sangles; i++) { bx(L, [0, -0.28 + i * 0.12, 0.005], [0.49, 0.045, 0.51], revers, "cuir", [0, 0, 0.05 * (i % 2 ? 1 : -1)], g, undefined, false); bx(L, [0.2, -0.28 + i * 0.12, 0.255], [0.07, 0.07, 0.03], "#C3CCD8", "metal", undefined, g, undefined, false); }
@@ -115,7 +115,7 @@ function bottes(L: ListeO, sq: Sq, c: string, h: number, revers: string, sangles
   }
 }
 /** Ceinture large ; `bouts` = longueur des deux bouts qui volent (hanche gauche, vers l'arrière). */
-function ceinture(L: ListeO, sq: Sq, T: number, h: H, c: string, a: number, haut: number, bouts: number, boucle = "#C3CCD8"): void {
+export function ceinture(L: ListeO, sq: Sq, T: number, h: H, c: string, a: number, haut: number, bouts: number, boucle = "#C3CCD8"): void {
   const M = sq.torse; bx(L, [0, 0.07, 0], [1.13 * a, haut, 0.74 * a], c, "tissu", undefined, M, undefined, false); bx(L, [0, 0.07 + haut * 0.36, 0], [1.145 * a, 0.03, 0.755 * a], nuance(c, 0.8), "tissu", undefined, M, undefined, false); bx(L, [0, 0.07 - haut * 0.36, 0], [1.145 * a, 0.03, 0.755 * a], nuance(c, 0.8), "tissu", undefined, M, undefined, false);
   bx(L, [0.02, 0.07, 0.385 * a], [0.24, haut * 0.86, 0.05], boucle, "metal", undefined, M, undefined, false); bx(L, [0.02, 0.07, 0.412 * a], [0.13, haut * 0.4, 0.03], "#566076", "metal", undefined, M, undefined, false);
   if (bouts) { bx(L, [0.5 * a, 0.06, -0.26 * a], [0.24, 0.24, 0.24], c, "tissu", [0.3, 0.5, 0.2], M, undefined, false); for (const [i, l] of [[0, 1], [1, 0.82]]) ruban(L, M, [0.5 * a - 0.1 * i, 0.02, -0.4 * a], [0.45 - 0.5 * i, 0, -0.9], T, h, { l: bouts * l, c, w: 0.17, w1: 0.23, m: 7, ph: 1 + i * 2, flotte: 0.34, ourlet: nuance(c, 0.78) }); }

@@ -18,9 +18,10 @@ export type { Pq };
 /**
  * Familles de matière. mat : plastique mat satiné (défaut) ; lisse : laqué ; metal ; lum : émissif (couleur × `lum`) ; peau ; tissu : toile cousue ;
  * laine : maille tricotée ; cuir ; bois : fil du bois ; parquet : lames ; platre : mur peint ; papier : carton, livre ; brique ; pierre : blocs taillés ; pave ;
- * carrelage ; beton ; herbe ; neige ; tole : tôle peinte ; verre : translucide ; sans : mat sans ombre portée ; ombre : invisible mais projette une ombre.
+ * carrelage ; beton ; herbe ; neige ; tole : tôle peinte ; verre : translucide ; sans : mat sans ombre portée ; ombre : invisible mais projette une ombre ;
+ * encre : coque noire retournée (contour dessiné, voir ../prenom/encre.ts) ; mouille : sol noyé de pluie, à demi transparent (on voit dessous la copie renversée des choses).
  */
-export const FAMILLES = ["mat", "lisse", "metal", "lum", "peau", "tissu", "laine", "cuir", "bois", "parquet", "platre", "papier", "brique", "pierre", "pave", "carrelage", "beton", "herbe", "neige", "tole", "verre", "sans"] as const;
+export const FAMILLES = ["mat", "lisse", "metal", "lum", "peau", "tissu", "laine", "cuir", "bois", "parquet", "platre", "papier", "brique", "pierre", "pave", "carrelage", "beton", "herbe", "neige", "tole", "verre", "sans", "encre", "mouille"] as const;
 export type Fam = (typeof FAMILLES)[number];
 export type Bt = { m: M4; c: string; k?: Fam; lum?: number; /** solide pour le contrôle physique : nom ; false = traversable (petit détail, tissu) */ nom?: string | false };
 export type ListeO = { b: Bt[]; c: Bt[]; s: Bt[]; p: Pq[] };
@@ -108,13 +109,13 @@ const SPH = new THREE.IcosahedronGeometry(0.5, 3);
 
 // ------------------------------------------------------------------ Matières
 type Reglage = { rug: number; metal?: number; /** rayon des arêtes (u) */ r?: number; /** numéro du motif dans le shader */ motif: number; opac?: number };
-const REG: Record<Exclude<Fam, "lum">, Reglage> = {
+const REG: Record<Exclude<Fam, "lum" | "encre">, Reglage> = {
   mat: { rug: 0.72, r: 0.03, motif: 0 }, sans: { rug: 0.8, r: 0.03, motif: 0 }, lisse: { rug: 0.26, r: 0.035, motif: 0 }, metal: { rug: 0.36, metal: 0.9, r: 0.02, motif: 1 },
   peau: { rug: 0.62, r: 0.055, motif: 2 }, tissu: { rug: 0.93, r: 0.045, motif: 3 }, laine: { rug: 0.97, r: 0.055, motif: 4 }, cuir: { rug: 0.46, r: 0.045, motif: 5 },
   bois: { rug: 0.62, r: 0.025, motif: 6 }, parquet: { rug: 0.44, r: 0.01, motif: 7 }, platre: { rug: 0.92, r: 0.02, motif: 8 }, papier: { rug: 0.9, r: 0.012, motif: 9 },
   brique: { rug: 0.92, r: 0.015, motif: 10 }, pierre: { rug: 0.9, r: 0.03, motif: 11 }, pave: { rug: 0.72, r: 0.02, motif: 12 }, carrelage: { rug: 0.2, r: 0.012, motif: 13 },
   beton: { rug: 0.93, r: 0.02, motif: 14 }, herbe: { rug: 0.97, r: 0.05, motif: 15 }, neige: { rug: 0.82, r: 0.09, motif: 16 }, tole: { rug: 0.42, metal: 0.35, r: 0.02, motif: 17 },
-  verre: { rug: 0.08, metal: 0.1, r: 0.01, motif: 0, opac: 0.3 },
+  verre: { rug: 0.08, metal: 0.1, r: 0.01, motif: 0, opac: 0.3 }, mouille: { rug: 0.2, metal: 0.1, r: 0.01, motif: 18, opac: 0.6 },
 };
 const SOMMET_TETE = /* glsl */ `
 #include <common>
@@ -181,6 +182,7 @@ void matiere(inout vec3 col) {
   else if (uMotif == 15) { float b = bruit(vec2(g.x * 24.0, g.y * 24.0)); v = 0.80 + b * 0.32 * mfin + 0.2 * (1.0 - mfin) * 0.5 + bruit(g * 1.3) * 0.22; col = mix(col, col * vec3(1.18, 1.05, 0.7), bruit(g * 0.8) * 0.35); }
   else if (uMotif == 16) { v += (bruit(g * 2.0) - 0.5) * 0.06; float e = step(0.985, h21(floor(uv * 42.0))) * fin; gRug = -0.5 * e; v += e * 0.25; }
   else if (uMotif == 17) { v += (bruit(g * 2.0) - 0.5) * 0.06 + arete * us * 0.22; float ra = smoothstep(0.66, 0.78, bruit(g * vec2(6.0, 1.6))) * smoothstep(0.35, 0.0, db); col = mix(col, vec3(0.36, 0.17, 0.08), ra * 0.55); gRug = ra * 0.4; }
+  else if (uMotif == 18) { float f = smoothstep(0.42, 0.62, bruit(g * 0.32) * 0.65 + bruit(g * 1.1) * 0.35); v = 0.82 + 0.3 * f + (bruit(g * 11.0) - 0.5) * 0.12 * mfin; gRug = 0.34 * f; gHaut = bruit(g * 7.0) * 0.5 * f * mfin; }
   col *= v;
 }
 `;
@@ -192,7 +194,7 @@ void matiere(inout vec3 col) {
 }
 /** Passe de profondeur (invisible) dessinée avant les couleurs : chaque pixel n'est ensuite peint qu'une fois, au lieu d'une fois par objet empilé. Même image. */
 const avants = new Map<string, THREE.Material>();
-function prepasse(k: Exclude<Fam, "lum">, cube: boolean): THREE.Material {
+function prepasse(k: Exclude<Fam, "lum" | "encre">, cube: boolean): THREE.Material {
   const cle = `${k}|${cube}`;
   let m = avants.get(cle);
   if (m) return m;
@@ -212,9 +214,10 @@ function materiau(k: Fam, cube: boolean): THREE.Material {
   let m = mats.get(cle);
   if (m) return m;
   if (k === "lum") m = new THREE.MeshBasicMaterial();
+  else if (k === "encre") m = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
   else {
     const q = REG[k];
-    const s = new THREE.MeshStandardMaterial({ roughness: q.rug, metalness: q.metal ?? 0, transparent: q.opac !== undefined, opacity: q.opac ?? 1, depthWrite: q.opac === undefined });
+    const s = new THREE.MeshStandardMaterial({ roughness: q.rug, metalness: q.metal ?? 0, transparent: q.opac !== undefined, opacity: q.opac ?? 1, depthWrite: q.opac === undefined || k === "mouille" });
     if (cube) s.defines = { ...s.defines, CUBE_ROND: "" };
     s.onBeforeCompile = (sh) => {
       sh.uniforms.uR = { value: q.r ?? 0.03 };
@@ -244,9 +247,10 @@ const Lot: React.FC<{ l: Bt[]; k: Fam; geo: THREE.BufferGeometry }> = ({ l, k, g
   const mesh = useMemo(() => {
     const m = new THREE.InstancedMesh(geo, materiau(k, geo === CUBE), cap);
     m.frustumCulled = false;
-    m.castShadow = k !== "lum" && k !== "sans" && k !== "verre";
-    m.receiveShadow = k !== "lum";
+    m.castShadow = k !== "lum" && k !== "sans" && k !== "verre" && k !== "encre" && k !== "mouille";
+    m.receiveShadow = k !== "lum" && k !== "encre";
     if (k === "verre") m.renderOrder = 30;
+    if (k === "mouille") m.renderOrder = -20; // le premier des translucides : les halos passent par-dessus
     return m;
   }, [cap, k, geo]);
   useLayoutEffect(() => {
@@ -260,7 +264,7 @@ const Lot: React.FC<{ l: Bt[]; k: Fam; geo: THREE.BufferGeometry }> = ({ l, k, g
   }, [mesh, l, k]);
   useEffect(() => () => void mesh.dispose(), [mesh]);
   const avant = useMemo(() => {
-    if (k === "lum" || k === "verre") return null;
+    if (k === "lum" || k === "verre" || k === "encre" || k === "mouille") return null;
     const m = new THREE.InstancedMesh(geo, prepasse(k, geo === CUBE), 1);
     m.instanceMatrix = mesh.instanceMatrix; // les mêmes positions, partagées
     m.frustumCulled = false;
