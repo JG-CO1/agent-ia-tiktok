@@ -12,6 +12,9 @@ R = json.load(open("histoires/recits/longue-niveau99.json")); M = json.load(open
 # (nom du trou, scène, « derniers mots avant le trou »[, n-ième fois], durée en secondes, [(phrase ajoutée, instant dans le trou)])
 TROUS = [
  ("tonnerre", 0, "Le plus fort du quartier.", 1, 2.2, [("tonnerre", 0.1)]),
+ # l'ouverture : quatre vrais morceaux du combat du frère, puis le carton de Nino
+ ("quatre", 0, "Ça a duré quatre secondes.", 1, 3.6, []),
+ ("zero", 0, "j'suis niveau zéro.", 1, 1.2, []),
  ("promesse", 1, "il a pas pu me toucher.", 1, 9.0, [("promesse", 0.35)]),
  ("cendre", 1, "Ils ont regardé leurs pieds.", 1, 4.6, [("cendre", 0.35)]),
  ("non", 1, "Oublie, petit.", 1, 1.5, [("non", 0.45)]),

@@ -44,7 +44,7 @@ export function flash4(d: Donnees, T: number): number { if (!v2(d)) return 0; fo
 // ------------------------------------------------------------------ Les endroits
 /** Nino au garde-à-vous sans le vouloir ; où il recule ; le banc, le mur ; puis sa place, juste devant le miroir. */
 export const NP: V3 = [-4.6, 0, -1.2], NP2: V3 = [-5.7, 0, -1.4], BANC: V3 = [-6.6, 0.95, -4.35], MUR: V3 = [-7.45, 1.7, -5.28], BASM: V3 = [-7.3, 0, -4.7], NF: V3 = [-2.6, 0, -3.45];
-const P4: V3 = [NF[0] + 2.18, 0, NF[2] - 0.28], S4: V3 = [5.6, 0, -2.2];
+const P4: V3 = [NF[0] + 2.02, 0, NF[2] - 0.28], S4: V3 = [5.6, 0, -2.2];
 export const R1: V3 = [6.3, 0, -2.5];
 export type Corps4 = { p?: V3; ry?: number; M?: ReturnType<typeof vole>["M"]; pose: Pose; face: Face; vent?: V3; charge?: number; etat?: ActeurM["etat"]; et?: [V3, number]; posture?: ActeurM["posture"]; capuche?: number; cache?: boolean };
 const ryV = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);
@@ -116,7 +116,7 @@ const melP = (a: Pose, b: Pose, k: number): Pose => ({ ...a, y: mel(a.y ?? 0, b.
 function stations(d: Donnees): Station[] {
   const t = D4(d), S0: V3[] = [[0.9, 0, -1.5], [2.3, 0, -2.7], [-0.3, 0, -2.7], [1.9, 0, -0.5], [-0.2, 0, -1.2], [2.6, 0, -1.7], [0.6, 0, -2.9]], L: Station[] = S0.map((p, i) => ({ t: t.deb + 0.02 + 0.4 * i, d: i ? 0.09 : 0.01, p, ry: ryV(p, mouche4(d, t.deb + 0.2 + 0.4 * i)!), c: [t.deb + 0.18 + 0.4 * i] }));
   const M0: V3 = [1.0, 0, -0.9], PD: V3 = [7.35, 0, -3.55]; L.push({ t: t.nomme - 0.14, d: 0.12, p: [0.55, 0, 0.1], ry: -0.42, q: () => CARTE, pl: 0.62 });
-  L.push({ t: t.mouche - 0.07, d: 0.1, p: M0, ry: ryV(M0, mouche4(d, t.mouche)!), c: [t.mouche] }, { t: t.rideau - 0.06, d: 0.1, p: [5.2, 0, -3.95], ry: PI - 0.05, c: [t.rideau] }, { t: t.pend - 0.06, d: 0.1, p: PD, ry: ryV(PD, [8.25, 0, -5.0]), c: [t.pend], q: (T) => ({ ...GARDE4, tete: [mel(0, -1.05, av(T, t.tourne - 0.16, t.tourne, "arrive")), -0.08, 0.14 * k01(T, t.tourne - 0.1, t.tourne)] }) });
+  L.push({ t: t.mouche - 0.07, d: 0.1, p: M0, ry: ryV(M0, mouche4(d, t.mouche)!), c: [t.mouche] }, { t: t.rideau - 0.06, d: 0.1, p: [5.2, 0, -3.95], ry: PI - 0.05, c: [t.rideau] }, { t: t.pend - 0.06, d: 0.1, p: PD, ry: ryV(PD, [8.25, 0, -5.0]), c: [t.pend], q: (T) => ({ ...GARDE4, tete: [mel(0, 1.05, av(T, t.tourne - 0.16, t.tourne, "arrive")), -0.08, 0.14 * k01(T, t.tourne - 0.1, t.tourne)] }) }, { t: t.tourne, d: 0.005, p: PD, ry: -EST, q: (T) => ({ ...GARDE4, tete: [mel(-1.02, 0, av(T, t.tourne, t.tourne + 0.1, "arrive")), -0.08, 0.14] }) });
   L.push({ t: t.a0 - 0.03, d: 0.12, p: add(NP, [1.95, 0, 0.05]), ry: -EST });
   return L;
 }
@@ -149,9 +149,9 @@ function rafale(d: Donnees, T0: number): Corps4 {
   if (T < t.leve4) { // il part de l'autre bout ; le poing s'arrête à un doigt du nez ; il pulvérise une goutte ; il écoute
     const A: V3 = [6.4, 0, -2.6], k = av(T, t.part2, t.stop, "lin"), l = Math.hypot(P4[0] - A[0], P4[2] - A[2]), v = nor(sub(P4, A)); if (T < t.stop - 0.05) { const c = sprint(l * k, E4, { torse: 0.7 }), w = k01(k, 0.55, 0.85); return { p: entre(A, P4, k), ry: Math.atan2(v[0], v[2]), pose: { ...c, bg: m3(c.bg as number[], [0.75, 0.35, -1.95], w) }, face, vent: [-3 * v[0], 0.3, 0], et: [v, 1.35], etat: { glisse: true } }; }
     const s = av(T, t.stop - 0.05, t.stop, "part"), ar = av(T, t.goutte - 0.26, t.goutte - 0.07, "arrive"), g = av(T, t.goutte - 0.05, t.goutte, "part"), ec = k01(T, t.ecoute - 0.35, t.ecoute + 0.15), re = k01(T, t.ecoute + 0.35, t.leve4), ry = -EST, gt = goutte(d, T);
-    let q: Pose = { ...TAPE, bg: [0.7, 0.35, -1.9], bd: [0.35, 0.45, -1.8], y: -0.36, torse: 0.3, tete: [0, -0.28, 0] }; q = melP(q, { ...q, y: -0.32, torse: 0.42, bd: [-2.5, 0.35, -1.5] }, ar * (1 - g)); q = melP(q, { ...q, y: -0.62, torse: 1.05, tete: [0, -0.75, 0], bd: [-1.2, 0.05, -0.05], bg: [0.5, 0.55, -1.2] }, g);
-    q = plante(P4, ry, E4, q, 0.62); const tient = s * (1 - av(T, t.goutte - 0.3, t.goutte - 0.12, "part")); q = main4(P4, ry, q, "g", add(STOP, [0.004 * Math.sin(T * 47), 0, 0]), tient); q = main4(P4, ry, q, "d", SOLP, g * (1 - re));
-    const vise: V3 = gt && T > t.tombe ? gt.p : ec > 0.5 ? [NF[0], 1.8, NF[2]] : [NF[0] + 0.2, 1.9, NF[2]], tt = regarde(P4, ry, E4, vise, 0.9); q = { ...q, tete: [tt[0] + 0.1 * ec, mel(tt[1], q.tete?.[1] ?? 0, 0.35 * g * (1 - ec)), 0.3 * ec * (1 - re) + 0.12 * k01(T, t.tombe, t.tombe + 0.4) * (1 - g)] };
+    let q: Pose = { ...TAPE, bg: [0.7, 0.35, -1.9], bd: [0.35, 0.45, -1.8], y: -0.36, torse: 0.3, tete: [0, -0.28, 0] }; q = melP(q, { ...q, y: -0.32, torse: 0.42, bd: [-2.5, 0.35, -1.5] }, ar * (1 - g)); q = melP(q, { ...q, y: -0.62, torse: 1.05, tete: [0, -0.75, 0], bd: [-1.2, 0.05, -0.05], bg: [0.5, 0.55, -1.2] }, g); q = melP(q, { ...q, y: -0.42, torse: 0.62, bd: [-0.2, 0.35, -0.5], bg: [0.3, 0.4, -0.6] }, ec * (1 - re));
+    q = plante(P4, ry, E4, q, 0.62); const tient = s * (1 - av(T, t.goutte - 0.3, t.goutte - 0.12, "part")); q = main4(P4, ry, q, "g", add(STOP, [0.004 * Math.sin(T * 47), 0, 0]), tient); q = main4(P4, ry, q, "d", SOLP, g * (1 - Math.max(ec, re)));
+    const vise: V3 = gt && T > t.tombe ? gt.p : ec > 0.5 ? [NF[0], 1.8, NF[2]] : [NF[0] + 0.2, 1.9, NF[2]], tt = regarde(P4, ry, E4, vise, 0.9); q = { ...q, tete: [tt[0] + 0.1 * ec, mel(mel(tt[1], q.tete?.[1] ?? 0, 0.35 * g * (1 - ec)), -0.62, ec * (1 - re)), 0.3 * ec * (1 - re) + 0.12 * k01(T, t.tombe, t.tombe + 0.4) * (1 - g)] };
     const u = T - t.stop, w = u > 0 ? Math.exp(-u / 0.5) : 1, z = T > t.goutte ? Math.exp(-(T - t.goutte) / 0.4) : 0; return { p: P4, ry, pose: q, face, vent: [-2.4 * w, 0.3 * w + 1.1 * z, 0.05], etat: { glisse: true, saisit: ["sol"], touche: ["nino"] } };
   }
   if (T < t.pierre + 0.1) { // il marche le long des cadres ; il en touche un ; le cadre penche, alors il le frappe

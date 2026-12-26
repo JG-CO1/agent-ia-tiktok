@@ -14,7 +14,7 @@ import type { squelette } from "../physique/mouvement";
 import { BARRES, IVOIRE } from "./objets";
 
 type Sq = ReturnType<typeof squelette>;
-export type Habit = { vent?: V3; charge?: number; sol?: number; masque?: number; /** la capuche de Nino (41) : 1 = relevée, 0 = arrachée par le vent */ capuche?: number; tenue?: 0 | 9 | 41 | 97; gants?: boolean };
+export type Habit = { vent?: V3; charge?: number; sol?: number; masque?: number; /** la capuche de Nino (41) : 1 = relevée, 0 = arrachée par le vent */ capuche?: number; tenue?: 0 | 9 | 41 | 97; gants?: boolean; /** le col d'Elio : 1 = droit, 0.4 = retombé */ col?: number };
 export type Teinte = (c: string, h: number) => string;
 type H = { vent: V3; charge: number; sol: number; e: number };
 type Tenue = (L: ListeO, sq: Sq, T: number, g: Teinte, o: Habit & { n: number }) => void;
@@ -133,7 +133,7 @@ const NUIT = "#1E2F6C", BANDE = "#EEF0EA", FIL = "#B9CBEE";
 // ------------------------------------------------------------------ Elio, et le manteau qu'il laisse
 const elio: Tenue = (L, sq, T, g, o) => {
   const h = H0(sq, o), c = g(NUIT, 0.6), b = g(BANDE, 0.6);
-  manteau(L, sq, T, h, { c, a: 1.04, l: 1.12, ligne: g(FIL, 0.6), brode: "#EAF0FA", m: 6, prise: 1 });
+  manteau(L, sq, T, h, { c, a: 1.04, l: 1.12, ligne: g(FIL, 0.6), brode: "#EAF0FA", m: 6, prise: 1, col: 0.44 * (o.col ?? 1) });
   ceinture(L, sq, T, h, "#DCE5F4", 0.99, 0.23, 1.25); bottes(L, sq, g("#2A3350", 0.1), 0.33, g("#55648C", 0.1), 2);
   for (const k of [sq.coudeG, sq.coudeD]) bandes(L, k, 0.05, -0.33, 0.375, 0.385, 5, b, h.charge);
   ruban(L, sq.coudeD, [-0.18, -0.12, -0.1], [-0.7, 0, -0.7], T, h, { l: 0.5, w: 0.09, c: b, ph: 4, flotte: 0.3 }); mitaines(L, sq, g("#25304E", 0.5)); epis(L, sq, g("#4A2C1A", 1));

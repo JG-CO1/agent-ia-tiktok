@@ -12,6 +12,8 @@ import { accroupi, auSol, cap, garde, leverSur, plie, raide, vise } from "./pose
 import { douxListe } from "../../doux";
 import { D as D2, POIGNET, duel, enDuel, glisse, tientPoignet } from "./duel";
 import { assise } from "./mesures";
+import { trou } from "../../temps";
+import { colElio, enPromesse, ninoPromesse } from "./promesse";
 
 export const E = 1.02, N = 0.72, G = 1.75, FEM = 0.98;
 void dit; void sp;
@@ -26,6 +28,7 @@ export type Geant = { p: V3; ry: number; pose: Pose; face: Face; ouv: 0 | 1 | 2;
 /** Plié selon sa place : il ne se redresse qu'une fois la porte passée. */
 const porteZ = (z: number): number => k01(z, -8.4, -7.5) * (1 - k01(z, -5.3, -3.7));
 export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
+  if (ph === "pleure" && enPromesse(d, T)) return null; // il est loin
   const k = K(d), ouv = bouche(d, T, "n99");
   if (ph === "zero") return { p: SEUIL, ry: 0, pose: plante(SEUIL, 0, G, plie(raide(T), 1)), face: FACE.vide, ouv: 0, dehors: false };
   if (ph === "ouv") {
@@ -93,7 +96,8 @@ function joueCible(a: Pose, _p: Pose): V3 { const A = perso("n99", GENOUX, RY_GE
 // ------------------------------------------------------------------ Elio
 export function elio(d: Donnees, T: number, ph: Phase): ActeurM | null {
   const k = K(d), ouv = bouche(d, T, "elio"), D = (p: V3, ry: number, pose: Pose, face: Face, o: Parameters<typeof perso>[5] = {}) => perso("elio", p, ry, pose, face, { ouv, ...o });
-  if (ph === "ouv" || ph === "zero") { const vent = 1 - 0.6 * k01(T, 0.6, 2.2), p = { ...garde(T) }; p.torse = 0.12 - 0.1 * vent * (0.6 + 0.4 * Math.sin(T * 9)); const q = plante(ELIO_0, RY_E0, E, p, 0.3); const h = geant(d, T, ph); q.tete = h ? vise(ELIO_0, RY_E0, E, q, [h.p[0] + 0.6, 3.4 + 0.8 * k01(T, k.ouv.entre + 1.5, k.ouv.haut), h.p[2] + 1], 0.8) : q.tete; return D(ELIO_0, RY_E0, q, T > 1.4 && T < 3.4 && ph === "ouv" ? FACE.decide : F("normal", "inquiet", "ferme", [0, -0.3])); }
+  if (ph === "ouv" || ph === "zero") { const vent = 1 - 0.6 * k01(T, 0.6, 2.2), p = { ...garde(T) }; p.torse = 0.12 - 0.1 * vent * (0.6 + 0.4 * Math.sin(T * 9)); const q = plante(ELIO_0, RY_E0, E, p, 0.3); const h = geant(d, T, ph); q.tete = h ? vise(ELIO_0, RY_E0, E, q, [h.p[0] + 0.6, 3.4 + 0.8 * k01(T, k.ouv.entre + 1.5, k.ouv.haut), h.p[2] + 1], 0.8) : q.tete; const [ta, tb] = trou(d, "tonnerre"), f = ph === "ouv" ? tenu(T, ta + 0.12, tb - 0.3, 0.35, 0.4) : 0; if (f > 0) { // « On l'appelait Tonnerre » : le poing se ferme devant lui, les lignes de lumière s'allument
+      const s = Math.sin(RY_E0), c = Math.cos(RY_E0), w = saisir(ELIO_0, RY_E0, E, q, { d: [ELIO_0[0] + 0.72 * s - 0.2 * c, 2.0 + 0.02 * Math.sin(T * 31) * f, ELIO_0[2] + 0.72 * c + 0.2 * s] }, f); w.tete = q.tete; return D(ELIO_0, RY_E0, w, FACE.decide, { habit: { charge: f * (0.85 + 0.15 * Math.sin(T * 17)), vent: [0.35 * f, 0, 0.6 * f] } }); } return D(ELIO_0, RY_E0, q, T > 1.4 && T < 3.4 && ph === "ouv" ? FACE.decide : F("normal", "inquiet", "ferme", [0, -0.3])); }
   if (ph === "poing") {
     const p: V3 = [LIT.x, 0, -2.35], a = assisSur(T, 0.7, E, 1, { bg: [-0.6, 0.12, -0.55], bd: [-0.35, 0.05, -0.8] }), kt = k01(T, k.poing.tend - 0.55, k.poing.tend + 0.15), tape = bond(T, k.poing.saut - 0.18, 0.5); void tape;
     const rec = 0.1 * Math.exp(-Math.max(0, T - k.poing.saut) / 0.12) * (T > k.poing.saut ? 1 : 0), M: V3 = [POING[0], POING[1] + 0.015 * Math.sin(T * 2.2), POING[2] - 0.05 - rec], q = saisir(p, 0, E, { ...a, torse: 0.1 + 0.06 * kt }, { d: M }, kt); q.tete = vise(p, 0, E, q, ninoTete(d, T, ph), 0.9);
@@ -132,7 +136,7 @@ export const eteintA = (d: Donnees, T: number): number => { const o = K(d).quatr
 /** Éteint : debout, le poing encore tendu, les yeux vers la table. `photo`, `mere` : quelqu'un a posé une couverture sur ses épaules. */
 export function fige(d: Donnees, T: number, ph: Phase): ActeurM {
   let q = plante(ELIO_1, RY_E1, E, { ...debout(0), torse: 0.27, y: -0.1 }, 0.34); q = saisir(ELIO_1, RY_E1, E, q, { d: IMPACT }, 1); q.tete = vise(ELIO_1, RY_E1, E, q, TETE_N, 0.95); const couv = ph === "photo" || ph === "mere"; void d; void T;
-  return perso("elio", ELIO_1, RY_E1, q, F("normal", "doux", "ferme", [0.5, 0.1]), { eteint: 1, plus: couv ? (L, sq) => { const c = "#9DB6C9", c2 = "#C9D8E2"; bx(L, [0, 0.62, -0.32], [1.5, 0.95, 0.1], c, "laine", [0.04, 0, 0], sq.torse, undefined, false); bx(L, [0, 0.98, -0.12], [1.62, 0.12, 0.5], c, "laine", undefined, sq.torse, undefined, false); for (const s of [-1, 1]) { bx(L, [s * 0.86, 0.66, -0.12], [0.08, 0.72, 0.46], c, "laine", [0, 0, s * 0.1], sq.torse, undefined, false); bx(L, [s * 0.36, 0.72, 0.31], [0.34, 0.6, 0.06], c, "laine", [0, 0, -s * 0.16], sq.torse, undefined, false); } for (const y of [0.3, 0.75]) bx(L, [0, y, -0.375], [1.46, 0.08, 0.02], c2, "laine", [0.04, 0, 0], sq.torse, undefined, false); } : undefined });
+  return perso("elio", ELIO_1, RY_E1, q, F("normal", "doux", "ferme", [0.5, 0.1]), { eteint: 1, habit: { col: ph === "pleure" ? colElio(d, T) : 1 }, plus: couv ? (L, sq) => { const c = "#9DB6C9", c2 = "#C9D8E2"; bx(L, [0, 0.62, -0.32], [1.5, 0.95, 0.1], c, "laine", [0.04, 0, 0], sq.torse, undefined, false); bx(L, [0, 0.98, -0.12], [1.62, 0.12, 0.5], c, "laine", undefined, sq.torse, undefined, false); for (const s of [-1, 1]) { bx(L, [s * 0.86, 0.66, -0.12], [0.08, 0.72, 0.46], c, "laine", [0, 0, s * 0.1], sq.torse, undefined, false); bx(L, [s * 0.36, 0.72, 0.31], [0.34, 0.6, 0.06], c, "laine", [0, 0, -s * 0.16], sq.torse, undefined, false); } for (const y of [0.3, 0.75]) bx(L, [0, y, -0.375], [1.46, 0.08, 0.02], c2, "laine", [0.04, 0, 0], sq.torse, undefined, false); } : undefined });
 }
 
 // ------------------------------------------------------------------ Nino
@@ -166,6 +170,7 @@ export function nino(d: Donnees, T: number, ph: Phase): ActeurM | null {
     const vE: V3 = T > o.leve ? [mel(1.9, PRES[0], k01(T, o.vers - 0.3, o.vers + 0.5)), 2.5, mel(1.2, PRES[2], k01(T, o.vers - 0.3, o.vers + 0.5))] : [CH_ELIO.p[0], 2.3, CH_ELIO.p[2]]; q.tete = vise(p, r, N, q, T < o.fige ? m3([bol[0], 1.5, bol[2]], vE, 0.5 - 0.5 * Math.sin(T * 0.9)) : m3(vE, [5.0, 2.6, -8], tenu(T, o.eteint - 0.2, o.eteint + 2.0, 0.4)), 0.9);
     return D(p, r, q, T < o.fige ? F("joie", "doux", "doux") : T > o.eteint ? FACE.inquiet : F("normal", "haut", "ferme"), { posture: "assis", etat: { saisit: ["chaise", "~coussin", "dossier", "table"], touche: ["elio"] } });
   }
+  if (ph === "pleure" && enPromesse(d, T)) return ninoPromesse(d, T, fige(d, T, ph));
   if (ph === "manteau" || ph === "quatre" || ph === "pleure") {
     const o = k.pleure, peur = ph === "pleure" ? fen(T, o.vu + 0.2, o.vu + 0.7, o.rouvert < Infinity ? o.rouvert + 0.2 : o.larme, (o.rouvert < Infinity ? o.rouvert : o.larme) + 1.0) : 0.25, c = cache(T, false, 0.35 * peur), q = { ...c.pose }, h = geant(d, T, ph); if (h) { const A = perso("n99", h.p, h.ry, h.pose, FACE.vide), t = ou(A, "tete"); q.tete = vise(c.p, c.ry, N, q, (ph === "quatre" && T > k.quatre.clig) || (ph === "pleure" && T > o.seul) ? [ELIO_1[0], 2.2, ELIO_1[2]] : t, 0.75, 0, [0.9, 1.35]); }
     const clos = ph === "pleure" && T > o.ferme + 0.1 && T < o.rouvert, cote = ph === "pleure" && o.ferme < Infinity ? tenu(T, o.ferme - 0.15, o.rouvert - 0.25, 0.45) : 0; if (cote > 0.01) q.tete = mixT(q.tete, vise(c.p, c.ry, N, q, [TETE_N[0] + 2.0, 0.95, TETE_N[2] - 2.6], 1, 0, [1.15, 1.35]), cote); return D(c.p, c.ry, q, clos ? F("ferme", "inquiet", "pince") : ph === "pleure" && T > o.part + 0.6 ? FACE.triste : ph === "pleure" && T > (o.rouvert < Infinity ? o.rouvert : o.larme) ? F("grand", "haut", "o") : FACE.peur);

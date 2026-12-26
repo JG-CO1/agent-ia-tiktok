@@ -13,6 +13,9 @@ import { ELIO_1, LIT, POING } from "./geo";
 import { MAIN_BILLE, MAIN_G, billeToi, gens, photoA, surTable, type Gens } from "./jeu";
 import { CH_ELIO } from "./geo";
 import { DUEL } from "./duel-plans";
+import { cartonZero, ouverture } from "./ouverture";
+import { BLOC } from "./promesse";
+import { TOUR } from "./geo";
 
 /** Plan de la maison ; `mur` = le mur effacé derrière la caméra. */
 type PlanM = PlanLong & { mur?: string };
@@ -46,8 +49,8 @@ export const FILM: PlanM[] = [
     P.push([MAIN_G[0] - 0.7, MAIN_G[1] - 0.6, MAIN_G[2]], [MAIN_G[0] + 0.7, MAIN_G[1] + 0.75, MAIN_G[2]], ...points(h.n99!, "tete", true)); return vue(tient(P, { az: 0.3, el: -0.1, fov: 36, m: [0.2, 0.2, 0.08, 0.12] }), MAIN_G, { ...NUIT, flou: 0.4 });
   }),
   pl("OUV-6", "Et moi, zéro : Nino de face sous la table, le 99 immense derrière ; puis la caméra file vers la silhouette dans la porte, où tombe le titre", [0, 32], ({ cadre, G, T, d, b }) => {
-    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.1, z + 0.58), u = k01(T, z + 0.5, b), B = libre([-0.1, 1.75, 5.5], [-0.1, 1.75, 5.1], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
-    return vue({ pos: m3(A.pos, B.pos, k), look: m3(A.look, B.look, k), fov: mel(A.fov, B.fov, k) }, k < 0.5 ? tete(h.nino) : tete(h.n99), { ...NUIT, flou: mel(0.12, 0.03, k) });
+    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), Z = cartonZero(d), z = Z[1] < Infinity ? Z[1] - 0.14 : finMot(d, 0, 36), k = k01(T, z + 0.1, z + 0.58), u = k01(T, z + 0.5, b), B = libre([-0.1, 1.75, 5.5], [-0.1, 1.75, 5.1], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
+    return { ...vue({ pos: m3(A.pos, B.pos, k), look: m3(A.look, B.look, k), fov: mel(A.fov, B.fov, k) }, k < 0.5 ? tete(h.nino) : tete(h.n99), { ...NUIT, flou: mel(0.12, 0.03, k) }), ...(T >= Z[0] && T < Z[1] ? { carton: { nom: "NINO «\u00a0ZÉRO\u00a0»", niveau: "NIVEAU 0", k: T - Z[0], cote: "g" } } : {}) };
   }),
 
   // ---------------------------------------------------------------- Le poing
@@ -187,7 +190,19 @@ export const EP1: PlanM[] = [
 ];
 void k01;
 /** Version 2 : « quatre secondes » rouvert (duel-plans.ts) ; « Trois… Quatre… » et la suite ne bougent pas. */
-const REFAITS = ["QUA-1", "QUA-2"];
-export const V2: PlanLong[] = [...(FILM as PlanLong[]).filter((x) => !REFAITS.includes(x.id)), ...DUEL];
+const REFAITS = ["QUA-1", "QUA-2", "OUV-1", "OUV-5"];
+/** Les plans des phrases ajoutées. `x` = secondes après le début (imprimé) du mot d'ancrage. */
+const plus = (id: string, titre: string, ici: Ou, x: number, f: (x: X) => EtatA & { carton?: unknown }, mur?: string): PlanLong => ({ ...pl(id, titre, ici, f as (x: X) => EtatA, mur), dt: x + 0.06 } as PlanLong);
+export const AJOUTS: PlanLong[] = [
+  plus("OUV-2b", "On l'appelait Tonnerre : il ferme le poing, les lignes de son manteau s'allument", [0, 10], 0.62, ({ q, G, T }) => { const e = G(T).elio!, h = tete(e), m = ou(e, "mainD"); return vue(libre([h[0] + 1.5, 1.05, h[2] - 2.55], [h[0] + 1.25, 1.2, h[2] - 2.15], m3(h, m, 0.42), m3(h, m, 0.34), 44, 41, q, 0.44, 0.46), h, { ...NUIT, flou: 0.18 }); }),
+  // ---------------------------------------------------------------- La promesse
+  plus("PRO-1", "Il est monté sur un bloc du mur : il remonte le col de son frère", [1, 425], 0.7, ({ q, G, T }) => { const h = tete(G(T).nino); return vue(libre([-3.3, 1.75, -5.3], [-2.95, 1.85, -5.0], [-0.95, 1.95, -2.95], [-0.95, 2.05, -2.95], 47, 43, q, 0.5, 0.5), h, { ...GRIS, flou: 0.08 }); }),
+  plus("PRO-2", "« Ce mec, j'vais le trouver. » : la main sur le poing tendu de son frère, il regarde la rue", [1, 425], 2.52, ({ q, G, T }) => { const h = tete(G(T).nino); return vue(libre([0.55, 2.0, -7.0], [0.4, 2.1, -6.5], [h[0] - 0.12, h[1] - 0.22, h[2]], [h[0] - 0.1, h[1] - 0.16, h[2]], 38, 36, q, 0.5, 0.47), h, { ...GRIS, flou: 0.25 }); }),
+  plus("PRO-3", "« J'vais monter, niveau par niveau. » : la rue ouverte, et la tour au bout", [1, 425], 4.2, ({ q }) => vue(libre([0.7, 1.5, 0.4], [0.62, 1.55, -0.1], [0.1, 2.7, -6], [0.1, 2.9, -6], 46, 44, q, 0.5, 0.5), [TOUR[0], 20, TOUR[2]], { ...GRIS, sat: 0.92, flou: 0.02 })),
+  plus("PRO-4", "Gros plan : « Et ses quatre secondes… »", [1, 425], 6.44, ({ q, G, T }) => { const h = tete(G(T).nino); return vue(libre([h[0] + 0.3, h[1] - 0.1, h[2] - 2.1], [h[0] + 0.22, h[1] - 0.06, h[2] - 1.75], h, h, 36, 35, q, 0.45, 0.5), h, { ...GRIS, sat: 0.92, flou: 0.4 }); }),
+  plus("PRO-5", "« … j'vais lui rendre. » : il sort ; le frère reste, la tour attend", [1, 425], 7.96, ({ q, G, T }) => vue(libre([0.75, 1.55, 1.5], [0.68, 1.6, 0.9], [0.05, 2.75, -6], [0.05, 2.85, -6], 48, 46, q, 0.5, 0.5), tete(G(T).nino), { ...GRIS, sat: 0.92, flou: 0.02 })),
+];
+void BLOC;
+export const V2: PlanLong[] = [...(FILM as PlanLong[]).filter((x) => !REFAITS.includes(x.id)).map((x) => (x.id === "OUV-2" ? { ...x, mot: 5, vif: true } as PlanLong : x)), ...ouverture(DUEL, FILM.find((x) => x.id === "QUA-4")!), ...AJOUTS, ...DUEL];
 /** Le mur effacé à l'instant T (« base » : aucun). */
 export function murA(d: Donnees, T: number): string { let m = "base"; for (const x of (film(d) ? FILM : EP1) as PlanM[]) { if (T < cut(d, x.scene, x.mot) - 1e-6) break; m = x.mur ?? "base"; } return m; }

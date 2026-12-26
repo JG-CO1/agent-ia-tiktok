@@ -23,7 +23,7 @@ export const extrait = (d: Donnees): Extrait | undefined => (d as { extrait?: Ex
 /** Préparation du récit : celle de l'atelier, plus l'identifiant de la vidéo (et le film, pour un extrait). */
 export function preparer(rec: RecitBlocs, m: Minutage): Donnees {
   const q = rec as unknown as { episode?: string; id?: string }, x = (m as { extrait?: { table: Morceau[]; film: { recit: RecitBlocs; minutage: Minutage } } }).extrait;
-  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id, ...(x ? { extrait: { table: x.table, film: { ...preparer(x.film.recit, x.film.minutage), vertical: true } as Donnees, recit: x.film.recit, minutage: x.film.minutage } } : {}) } as Donnees;
+  return { ...preparerAtelier(rec, m), id: q.episode ?? q.id, trous: (m as { trous?: Record<string, [number, number]> }).trous, ...(x ? { extrait: { table: x.table, film: { ...preparer(x.film.recit, x.film.minutage), vertical: true } as Donnees, recit: x.film.recit, minutage: x.film.minutage } } : {}) } as Donnees;
 }
 /** Quelle vidéo : le film (et ses extraits) ou le Short n°1. */
 export function video(d: Donnees): Video {
@@ -32,6 +32,8 @@ export function video(d: Donnees): Video {
 }
 /** La version 2 du film (combats rouverts, docs/NIVEAU-99-COMBATS.md) ? Mêmes mots, mêmes repères : seuls les instants bougent. */
 export const v2 = (d: Donnees): boolean => (d as { id?: string }).id === "longue-niveau99-v2";
+/** Version 2 : un trou ouvert dans la voix, par son nom (scripts/serie/monter_v2.py) : [début, fin] en secondes ; [Infinity, Infinity] ailleurs. */
+export const trou = (d: Donnees, nom: string): [number, number] => { const x = (d as { trous?: Record<string, [number, number]> }).trous?.[nom]; return x ? [x[0], x[1]] : [Infinity, Infinity]; };
 /** Le film 16:9 ? */
 export const film = (d: Donnees): boolean => video(d) === "film";
 export const passage = (d: Donnees, T: number): Passage => (film(d) ? H.film.seg(d, T) : H.ep1.seg(d, T)) as Passage;

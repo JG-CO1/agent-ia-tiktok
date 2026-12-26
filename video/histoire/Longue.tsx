@@ -126,7 +126,8 @@ const Plaque: React.FC<{ titre: string; age: number }> = ({ titre, age }) => {
 /** Carton-titre : occupe la respiration entre la fin de l'ouverture à froid (scène 0) et le chapitre 1. Impact, puis lente poussée. */
 const CartonTitre: React.FC<{ lignes: string[]; minutage: Minutage; t: number }> = ({ lignes, minutage, t }) => {
   const mots0 = minutage.mots.filter((m) => m.scene === 0);
-  const a = (mots0[mots0.length - 1]?.fin ?? 0) + 0.45;
+  const zero = (minutage as { trous?: Record<string, [number, number]> }).trous?.zero; // Niveau 99 v2 : le carton de Nino passe d'abord
+  const a = zero ? zero[1] + 0.3 : (mots0[mots0.length - 1]?.fin ?? 0) + 0.45;
   const b = (minutage.scenes[1]?.debut ?? a + 3) - 0.12;
   if (t < a || t > b) return null;
   const k = Math.min(1, (t - a) / 0.16);

@@ -14,6 +14,8 @@ import { chiffresDuel, effetsDuel, fondFile, pese, silhouettes } from "./duel-de
 import { lumiereDuel } from "./duel-lumiere";
 import { dehors } from "./duel-plans";
 import { v2 } from "../../temps";
+import { jouee } from "./ouverture";
+import { bloc, enPromesse } from "./promesse";
 import { murA } from "./plans";
 import { cap } from "./poses";
 import { texChrono, texChrono100 } from "./toile";
@@ -53,7 +55,7 @@ function chiffres(L: ListeO, d: Donnees, T: number, ph: Phase, G: Gens, cam: Cam
 function effets(d: Donnees, T0: number, cam: Cam3): ListeO {
   if (combat(d, T0)) { const L = liste(); if (flash(d, T0)) { silhouettes(L, d, T0, cam); return L; } if (ouDuel(d, T0) !== "leve") { const g = etat(d, T0).G.elio; if (g) { const c = pt(g.sq.torse, [0, 0.62, 0.2]); bille(L, c, { T: T0, cam, doree: true, k: 0.7, taille: 0.32, halo: 0.7 }); lueur(L, c, cam.pos, 0.9, 0.45, "#FFD24A"); } } cielOublies(L, T0, { centre: [-4, 0, -70], n: 170 }); tourLoin(L, TOUR, { cam: cam.pos, T: T0, a20: 0, haut: 1 }); effetsDuel(L, d, T0, cam); fondFile(L, d, T0, cam); chiffresDuel(L, d, T0, cam); chronometre(L, d, T0, cam); return L; }
   const L = liste(), { T, ph, G, n } = etat(d, T0), k = K(d), mini = miniature(cam), jour = ph === "mere", neuf = ouverte(d, T0, ph, n);
-  if (!jour) cielOublies(L, T, { centre: [-4, 0, -70], n: 170 }); tourLoin(L, TOUR, { cam: cam.pos, T, a20: 0, haut: jour ? 0 : 1 }); if (!jour && !neuf) lumieresRue(L, d, T, ph, cam);
+  if (!jour) cielOublies(L, T, { centre: [-4, 0, -70], n: 170 }); tourLoin(L, TOUR, { cam: cam.pos, T, a20: ph === "pleure" && enPromesse(d, T0) ? 1 : 0, haut: jour ? 0 : 1 }); if (!jour && !neuf) lumieresRue(L, d, T, ph, cam);
   chiffres(L, d, T, ph, G, cam); if (ph === "pates") ronds(L, d, T);
   const b = doree(d, T, ph, G); if (b) { if (b.dans === "torse") { bille(L, b.p, { T, cam, doree: true, k: b.k, taille: b.taille, halo: 1.1 * b.k }); lueur(L, b.p, cam.pos, 1.0, 0.55 * b.k, "#FFD24A"); } else if (b.dans === "poing") { sp(L, b.p, [0.46, 0.46, 0.46], "#FFD35A", "lum", undefined, null, 0.9 + 0.5 * b.k); lueur(L, b.p, cam.pos, 1.15 + 0.12 * Math.sin(PI * T), 0.8 * b.k, "#FFCB3A"); } else bille(L, b.p, { T, cam, doree: true, k: b.k, taille: b.taille, halo: 1 }); }
   if (ph === "doree" && b) { // son reflet jaune glisse sur le verre et vient se poser exactement sur la petite silhouette
@@ -87,12 +89,12 @@ function ecran(cam: Cam3, large: boolean, a: number) {
   return tr(M, [large ? -0.83 * w : -0.6 * w, (large ? 0.84 : 0.7) * h, -D], undefined, [t, t * (200 / 512), 1]);
 }
 const melC = (a: string, b: string, k: number): string => `#${[1, 3, 5].map((i) => Math.round(mel(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), Math.round(borne(k) * 12) / 12)).toString(16).padStart(2, "0")).join("")}`;
-export const LIEU: LieuAtelier = {
+const BASE: LieuAtelier = {
   id: "maison",
   acteurs: (d, T) => (combat(d, T) && (flash(d, T) || ouDuel(d, T) === "leve") ? [] : etat(d, T).G.liste),
   ou: (d, T) => { if (T >= POSE) return "base"; if (combat(d, T)) { const o = ouDuel(d, T); return o === "leve" || o === "choc" ? o : "q"; } const m = murA(d, T), e = v2(d) ? etat(d, T) : null; return e && ouverte(d, T, e.ph, e.n) ? (m === "E" ? "qE" : "q") : m; },
   fixe: (ou) => (ou === "choc" ? liste() : decor(ou === "base" ? "" : ou)),
-  mobile: (d, T0) => { if (combat(d, T0) && flash(d, T0)) return liste(); const { T, ph, G, n } = etat(d, T0), leve = combat(d, T0) && ouDuel(d, T0) === "leve", neuf = T0 < POSE && ouverte(d, T0, ph, n), L = leve ? liste() : mobile(d, T, ph, G, neuf); if (neuf) pese(L, d, T0); return L; },
+  mobile: (d, T0) => { if (combat(d, T0) && flash(d, T0)) return liste(); const { T, ph, G, n } = etat(d, T0), leve = combat(d, T0) && ouDuel(d, T0) === "leve", neuf = T0 < POSE && ouverte(d, T0, ph, n), L = leve ? liste() : mobile(d, T, ph, G, neuf); if (neuf) pese(L, d, T0); if (ph === "pleure" && enPromesse(d, T0)) bloc(L); return L; },
   effets: (d, T, cam) => effets(d, T, cam),
   lumiere: (d, T0) => {
     if (combat(d, T0)) return lumiereDuel(d, T0, dehors(d, T0), balance(d, T0, "quatre"))!;
@@ -107,3 +109,12 @@ export const LIEU: LieuAtelier = {
   },
 };
 void E; void FEN; void FENC; void GENOUX; void MERE; void bx; void allume;
+/** Version 2 : pendant l'ouverture à froid, tout le lieu joue un autre instant du combat (`ouverture.ts`). Au tout premier plan, pas de chronomètre : on ne sait pas encore ce qu'on compte. */
+export const LIEU: LieuAtelier = {
+  ...BASE,
+  acteurs: (d, T) => { const j = jouee(d, T), L = BASE.acteurs(d, j.T); if (j.ou) for (const a of L) a.etat = { ...a.etat, apparait: true, glisse: true }; return L; },
+  ou: (d, T) => BASE.ou!(d, jouee(d, T).T),
+  mobile: (d, T, v) => BASE.mobile!(d, jouee(d, T).T, v),
+  effets: (d, T, cam, v) => { const j = jouee(d, T), L = BASE.effets!(d, j.T, cam, v); if (j.ou === "froid") L.p = L.p.filter((x) => !(x as { dessus?: boolean }).dessus); return L; },
+  lumiere: (d, T, v) => BASE.lumiere(d, jouee(d, T).T, v),
+};
