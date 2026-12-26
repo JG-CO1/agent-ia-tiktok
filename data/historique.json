@@ -2927,6 +2927,27 @@
         "permalien": "https://www.instagram.com/reel/Dhab7iuhac4/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-26-3-claude-gratuit-sonnet-5-6",
+      "date": "2026-12-26T19:00:00+01:00",
+      "titre": "Claude gratuit : le modèle par défaut a changé",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Sonnet 5.6, annoncé le 21 décembre 2026, devient le modèle par défaut de l'offre gratuite",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "youtube": {
+        "id": "jvRek9wYH3k",
+        "url": "https://youtube.com/shorts/jvRek9wYH3k",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18121305515147292",
+        "permalien": "https://www.instagram.com/reel/Dha3ZOquG21/",
+        "statut": "publie"
+      }
     }
   ]
 }
