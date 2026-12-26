@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-24-2-claude-watch-video-resumes-service",
-      "titre": "Claude répond sur tes vidéos et peut citer la minute",
-      "format": "business",
-      "heure_tiktok": "2026-12-24T13:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Claude répond à tes questions sur une vidéo et peut citer la minute. Idée à tester pour de petites équipes. Tu testerais sur quelle vidéo ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok",
-      "commentaire_epingle": "Sur quelle vidéo tu voudrais une réponse avec la minute ?"
-    },
-    {
       "id": "2026-12-24-3-reelcue-musique-video",
       "titre": "Une musique calée sur ta vidéo avec ReelCue",
       "format": "decouverte",

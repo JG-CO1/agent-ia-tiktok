@@ -2906,6 +2906,27 @@
         "permalien": "https://www.instagram.com/reel/DhZyvK2JSuS/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-26-2-section-3d-commerce-service",
+      "date": "2026-12-26T13:00:00+01:00",
+      "titre": "Freelance : propose une section 3D à un commerce avec Claude",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Immersive Section : un skill gratuit pour proposer à un commerce une section de site en 3D animée au défilement",
+      "sources": [
+        "https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md"
+      ],
+      "youtube": {
+        "id": "V9Ek3LSGxE8",
+        "url": "https://youtube.com/shorts/V9Ek3LSGxE8",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18103678112693781",
+        "permalien": "https://www.instagram.com/reel/Dhab7iuhac4/",
+        "statut": "publie"
+      }
     }
   ]
 }
