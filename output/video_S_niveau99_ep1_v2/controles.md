@@ -6,7 +6,7 @@ Mesures faites sur le MP4 livré.
 - Décodage complet : 0 erreur
 - Images noires : 0 ; images figées : 0 ; silences de plus de 1,2 s : aucun
 - Niveau sonore : -16.9 LUFS, crête -3.5 dBFS
-- Voix et mixage : décalages mesurés 5.0 ms, -100.0 ms, 5.0 ms
+- Voix et mixage : décalages mesurés 5.0 ms, pas de voix à 42.5 s, 5.0 ms
 - Plans : 59 ; coupes retrouvées dans l'image : 58/58
 - Physique 3D : niveau99-ep1-v2 (niveau99v2) : 2553 images, 13 grave(s), 14 moyenne(s), 0 légère(s)
 - Cadrage : {"entiers": 38, "coupes": 14, "gros_plans": 2, "graves": 0, "moyennes": 24}
