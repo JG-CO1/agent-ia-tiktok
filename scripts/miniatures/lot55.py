@@ -21,5 +21,5 @@ def faire(k, texte, lignes, y, taille, couleur, etal=(1.06, 1.08, 1.0)):
 
 if __name__ == "__main__":
     q = [int(a) for a in sys.argv[1:] if a in ("1", "2")] or [1, 2]
-    if 1 in q: faire(1, "T'AS MANGÉ ?", ["T'AS", "MANGÉ ?"], 1400, 190, JAUNE)
-    if 2 in q: faire(2, "T'AS MANGÉ ?", ["T'AS", "MANGÉ ?"], 1400, 190, BLANC)
+    if 1 in q: faire(1, "T'AS MANGÉ ?", ["T'AS", "MANGÉ ?"], 1365, 134, JAUNE)
+    if 2 in q: faire(2, "T'AS MANGÉ ?", ["T'AS", "MANGÉ ?"], 1365, 134, BLANC)

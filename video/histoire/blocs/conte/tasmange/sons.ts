@@ -1,7 +1,7 @@
 /**
  * « T'as mangé ? » (humour-tas-mange) — bande son. La mécanique : UNE question, UN gong qui revient cinq fois, plus grand à chaque fois (onde, flou, recul : le dessin est calé sur les mêmes
  * instants `E(d)`), et deux VRAIS silences : dans la rue, on n'entend plus que les pantoufles (*frot, frot, frot*) puis un ventre ; sous la table, seulement le frigo et le ventre de Léo.
- * Musique de MARQUE rapide, coupée net dans les deux silences et juste avant « Et les amours ? » ; la mélancolique, tout bas, pour l'assiette vide ; la rapide revient le dimanche.
+ * Musique de MARQUE rapide, coupée net dans les deux silences et 0,9 s avant « Et les amours ? » (elle ne repart qu'avec la fuite générale, à plein, jusqu'à la coupe sèche) ; la mélancolique, tout bas, pour l'assiette vide ; la rapide revient le dimanche.
  * Bruitages synthétisés (video/public/sfx/tasmange/, src/audio/synth-tasmange.ts), aucun mot.
  */
 import type { Minutage, PlanMinute, RecitBlocs } from "../../decoupage";
@@ -41,10 +41,10 @@ export function sonsTasMange(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pla
   // ---------------------------------------------------------------- Musique : elle s'arrête quand on se cache, elle ne revient qu'après le rire
   const calme = q("dehaut") - 0.2, table = q("tablee") - 0.05;
   /** [coupée net, muette jusqu'à, revenue en] : chaque gong suspend la musique un instant ; les deux silences sont de vrais silences. */
-  const muets: Array<[number, number, number]> = [[e.gong1 - 0.02, e.gong1 + 0.45, 0.5], [e.gong2 - 0.02, e.gong2 + 0.35, 0.4], [q("vide") - 0.35, e.pop3 + 0.5, 0.6], [q("dessous") - 0.1, e.pop4 + 0.1, 0.5]];
+  const muets: Array<[number, number, number]> = [[t(d, 14, 0) - 0.9, e.fuite14, 0.03], [e.gong1 - 0.02, e.gong1 + 0.45, 0.5], [e.gong2 - 0.02, e.gong2 + 0.35, 0.4], [q("vide") - 0.35, e.pop3 + 0.5, 0.6], [q("dessous") - 0.1, e.pop4 + 0.1, 0.5]];
   const net = (x: number) => muets.reduce((v, [a, b, r]) => v * (x < a - 0.06 || x > b + r ? 1 : x < a ? (a - x) / 0.06 : x < b ? 0 : (x - b) / r), 1);
   const base = courbeMarque(fin), sortie = (x: number, a: number, s: number) => Math.min(1, Math.max(0, (a - x) / s)), entree = (x: number, a: number, s: number) => Math.min(1, Math.max(0, (x - a) / s));
-  musiqueMarque(c, "rapide", (x) => (x < 1.2 ? Math.max(0.7, base(x)) : base(x)) * net(x) * Math.max(sortie(x, calme, 0.3), entree(x, table, 0.4)) * (x > e.gong5 - 0.02 ? 0 : 1), { duck: 0.5, chute: t(d, 14, 0), coupure: 0.9 });
+  musiqueMarque(c, "rapide", (x) => (x < 1.2 ? Math.max(0.7, base(x)) : x > e.fuite14 ? 1 : base(x)) * net(x) * Math.max(sortie(x, calme, 0.3), entree(x, table, 0.4)) , { duck: 0.5, chute: fin + 5 });
   musiqueMarque(c, "melancolique", (x) => entree(x, calme + 0.3, 1.1) * sortie(x, table, 0.6) * (x > e.clinc - 0.75 && x < q("personne") - 0.1 ? 0.0 : 1) * (x >= q("personne") - 0.1 && x < q("personne") + 0.8 ? (x - q("personne") + 0.1) / 0.9 : 1) * 0.85, { duck: 0.45, t0: calme, chute: fin + 5 });
 
   // ---------------------------------------------------------------- Ambiances (boucles)

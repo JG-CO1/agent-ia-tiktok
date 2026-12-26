@@ -205,7 +205,7 @@ function scene(d: Donnees, T: number): ActeurM[] {
     case "redescend": return redescend(c);
     case "tablee": case "nouvelle": case "amours": case "fige": case "fuite2": return convives(c);
     case "mini1": case "mini2": { // miniature : elle au premier plan, le facteur rond qui s'envole derrière
-      const P: V3 = [0.1, 0, 3.2], q = p === "mini1" ? ([0.95, 4.95, -5] as V3) : ([-2.1, 5.7, -5] as V3); return [mamieA(c, P, 0.02, sta(1, P, 0.02, EM, { ...mains(1), tete: [0, -0.02, 0.07] }), DOUX), gonflable("facteur", q, p === "mini1" ? -0.3 : 0.35, EF, S_FACT, F("grand", "haut", "o", [0, 0.5]), 1, 1.3, { vol: true, roul: p === "mini1" ? -0.28 : 0.26 }), ...VOISINS.filter((v) => v.i % 5 !== 2).map((v) => voisinRond(1, v))];
+      const P: V3 = [0.1, 0, 3.2], q = p === "mini1" ? ([1.55, 5.65, -7] as V3) : ([-2.85, 5.75, -5] as V3); return [mamieA(c, P, 0.02, sta(1, P, 0.02, EM, { ...mains(1), tete: [0, -0.02, 0.07] }), DOUX), gonflable("facteur", q, p === "mini1" ? -0.3 : 0.35, EF, S_FACT, F("grand", "haut", "o", [0, 0.5]), 1, 1.3, { vol: true, roul: p === "mini1" ? -0.28 : 0.26 }), ...VOISINS.filter((v) => v.i % 5 !== 2).map((v) => voisinRond(1, v))];
     }
   }
   return [];
