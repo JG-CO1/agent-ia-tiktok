@@ -260,6 +260,8 @@ import { OBJETS } from "./conte/objets/Decor";
 import { sonsObjets } from "./conte/objets/sons";
 import { COIFFEUR } from "./conte/coiffeur/Decor";
 import { sonsCoiffeur } from "./conte/coiffeur/sons";
+import { ARCADE } from "./conte/arcade/Decor";
+import { sonsArcade } from "./conte/arcade/sons";
 import { VETO } from "./conte/veto/Decor";
 import { sonsVeto } from "./conte/veto/sons";
 import { ONYVA } from "./conte/onyva/Decor";
@@ -332,7 +334,6 @@ import { sonsSoustitres } from "./conte/soustitres/sons";
 import { MARCHE } from "./conte/marche/Decor";
 import { sonsMarche } from "./conte/marche/sons";
 import { PASSER } from "./conte/passer/Decor";
-import { sonsPasser } from "./conte/passer/sons";
 import { FLOUE } from "./conte/floue/Decor";
 import { sonsFloue } from "./conte/floue/sons";
 import { CAVA } from "./conte/cava/Decor";
@@ -458,6 +459,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
   objets: { ...OBJETS, sons: sonsObjets, preparer: preparerAtelier },
   coiffeur: { ...COIFFEUR, sons: sonsCoiffeur, preparer: preparerAtelier },
+  arcade: { ...ARCADE, sons: sonsArcade, preparer: preparerAtelier },
   veto: { ...VETO, sons: sonsVeto, preparer: preparerAtelier },
   onyva: { ...ONYVA, sons: sonsOnyva, preparer: preparerAtelier },
   wifi: { ...WIFI, sons: sonsWifi, preparer: preparerAtelier },
@@ -493,7 +495,6 @@ export const SCENES: Record<string, MiseEnScene> = {
   hoquet: { ...HOQUET, sons: sonsHoquet, preparer: preparerAtelier },
   soustitres: { ...SOUSTITRES, sons: sonsSoustitres, preparer: preparerAtelier },
   marche: { ...MARCHE, sons: sonsMarche, preparer: preparerAtelier },
-  passer: { ...PASSER, sons: sonsPasser, preparer: preparerAtelier },
   floue: { ...FLOUE, sons: sonsFloue, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
