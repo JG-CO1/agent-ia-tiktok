@@ -66,7 +66,7 @@ export function boulanger(d: Donnees, T: number): ActeurM[] {
 // ------------------------------------------------------------------ La foule des forts : ils passent, pâles, chacun son tour de force
 type Hab = { i: number; x: number; z: number; v: number; cap: 1 | -1; ech: number; dy?: number; x2?: number };
 /** Décalage du chiffre quand l'objet porté monte au-dessus de la tête. */
-export const DY: Record<number, number> = { 4: 1.2, 6: 1.5, 11: 1.75, 9: 0.1 };
+export const DY: Record<number, number> = { 4: 0.25, 6: 1.5, 11: 1.75, 9: 0.1 };
 /** `z` = où il est à l'instant `t0`. */
 export function passant(d: Donnees, T: number, h: Hab, t0: number, face?: Face): ActeurM {
   const j = passe(h.x, h.z, t0, h.v, h.cap, h.x2), q0 = poseTour(h.i, T), { jg: _g, jd: _d, y: _y, ...haut } = q0, m = suit(j, T, h.ech, sol, { haut, amp: 0.7, g: h.i }); void _g; void _d; void _y; void d;

@@ -9,6 +9,7 @@ import { decor } from "./decor";
 import { DEDANS, ELIO_1, FEN, FENC, GENOUX, TOUR } from "./geo";
 import { E, IMPACT, MAIN_G, MERE, TETE_N, gens, type Gens } from "./jeu";
 import { LAMPE, allume, balance, eclairage, lumieresRue, mobile, ronds } from "./mobile";
+import { murA } from "./plans";
 import { cap } from "./poses";
 import { texChrono } from "./toile";
 
@@ -33,7 +34,7 @@ export function doree(d: Donnees, T: number, ph: Phase, G: Gens): { p: V3; k: nu
 }
 function chiffres(L: ListeO, d: Donnees, T: number, ph: Phase, G: Gens, cam: Cam3): void {
   const k = K(d), mini = miniature(cam);
-  if (G.elio && !["pleure", "photo", "mere", "toi"].includes(ph)) chiffre(L, G.elio, 61, T, cam, { clignote: ph === "quatre" ? k.quatre.clig : undefined });
+  if (G.elio && !["pleure", "photo", "mere", "toi"].includes(ph)) chiffre(L, G.elio, 61, T, cam, { clignote: ph === "quatre" ? k.quatre.clig : undefined, dx: ph === "quatre" ? -0.5 * k01(T, k.quatre.frappe - 0.3, k.quatre.frappe + 0.2) : 0 });
   if (G.nino) { const seul = ph === "ouv" && !mini, n = ph === "mere" ? 41 : ph === "photo" || ph === "toi" ? 1 : 0; if (!seul) chiffre(L, G.nino, n, T, cam, {}); }
   if (G.mere) chiffre(L, G.mere, 7, T, cam, {});
   if (G.n99 && G.h) { const z = ou(G.n99, "tete")[2], a = z < -9 ? k01(-z, 10, 12) : k01(z, -5.4, -4.4); chiffre(L, G.n99, 99, T, cam, { k: a, taille: 0.98 }); }
@@ -54,6 +55,7 @@ function effets(d: Donnees, T0: number, cam: Cam3): ListeO {
   }
   if (ph === "pleure" && G.n99) {
     const o = k.pleure, A = G.n99, e = A.ech, y0 = pt(A.sq.tete, [-0.2, 0.36, 0.43]), y1 = pt(A.sq.tete, [-0.28, 0.02, 0.45]), u = k01(T, o.larme + 0.1, o.joue - 0.2); if (T > o.larme && T < o.joue + 0.05) sp(L, m3(y0, y1, u), [0.075 * e, 0.11 * e, 0.06 * e], "#CFEBFF", "lum", undefined, null, 1.0);
+    if (T > o.larme + 0.15 && T < o.leve + 0.4) { const v = k01(T, o.larme + 0.25, o.larme + 2.4); sp(L, m3(pt(A.sq.tete, [0.22, 0.34, 0.45]), pt(A.sq.tete, [0.27, 0.02, 0.46]), v), [0.085 * e, 0.13 * e, 0.06 * e], "#CFEBFF", "lum", undefined, null, 1.05); }
     if (T > o.joue && T < o.leve + 0.6) { const h = ou(A, "mainD"); sp(L, [h[0], h[1] + 0.18, h[2]], [0.13, 0.15, 0.13], "#D6EEFF", "lum", undefined, null, 1.15); lueur(L, [h[0], h[1] + 0.18, h[2]], cam.pos, 0.42, 0.6); } if (T > o.larme + 1.2 && T < o.joue) gouttes(L, T, o.larme + 1.25, y1, { n: 1, v: 0.1, c: "#CFEBFF", e: 0.12 });
     if (T > o.dehors - 0.3) rai(L, [0, 5.0, -6.6], [0.4, 0.2, -2.2], 2.6, cam.pos, 0.2 * k01(T, o.dehors - 0.3, o.dehors + 0.6));
   }
@@ -71,7 +73,8 @@ const melC = (a: string, b: string, k: number): string => `#${[1, 3, 5].map((i) 
 export const LIEU: LieuAtelier = {
   id: "maison",
   acteurs: (d, T) => etat(d, T).G.liste,
-  fixe: () => decor(),
+  ou: (d, T) => murA(d, T),
+  fixe: (ou) => decor(ou === "base" ? "" : ou),
   mobile: (d, T0) => { const { T, ph, G } = etat(d, T0); return mobile(d, T, ph, G); },
   effets: (d, T, cam) => effets(d, T, cam),
   lumiere: (d, T0) => {

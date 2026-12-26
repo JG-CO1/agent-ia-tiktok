@@ -30,7 +30,7 @@ export const SEUIL: V3 = [0, 0, -5.9], DEDANS: V3 = [0.05, 0, -3.5];
 export const ELIO_0: V3 = [-2.3, 0, -0.7], ELIO_1: V3 = [-1.3, 0, -2.35];
 
 /** À genoux devant la nappe (sous ses hanches), tourné vers la gauche de l'enfant pour que son bras droit l'atteigne ; la main arrêtée ; le poing fermé sur la bille. */
-export const GENOUX: V3 = [0.765, 0, -2.746], RY_GENOUX = 1.034, MAIN_ARRET: V3 = [2.97, 0.95, -0.61], POING_BILLE: V3 = [3.55, 0.42, -2.05];
+export const GENOUX: V3 = [0.765, 0, -2.746], RY_GENOUX = 1.034, MAIN_ARRET: V3 = [2.97, 0.95, -0.61], POING_BILLE: V3 = [3.62, 0.72, -2.2];
 /** Où Elio se lève, où il pose la main sur la tête de Nino. */
 export const PRES: V3 = [2.62, 0, -0.85];
 

@@ -103,7 +103,7 @@ function corps99(d: Donnees, T: number, s: Seg): Corps {
     const a = s === "LOU-2" ? k01(T, k.serree - 0.2, k.serree + 0.7) : 1, sq0 = squelette(P99, RY99, pose, e), c = pt(sq0.torse, [0.16, 0.76, 0.5]), sang = des(s, "LOU-4") ? 0.02 * Math.sin(T * 13) * (0.6 + 0.4 * Math.sin(T * 2.1)) : 0; pose = { ...pose, torse: (pose.torse ?? 0) + 0.06 * a + sang }; pose = saisir(P99, RY99, e, pose, { g: c }, a);
     tete = t3([0.1, 0.42, 0.05], [0.04, 0.5, 0], a); face = F("bas", "triste", "ferme");
     if (T > k.dit) { tete = t3(tete, [-0.12, 0.2, 0.08], k01(T, k.dit, k.lou - 0.3)); face = F("normal", "inquiet", "ferme"); }
-    if (s === "LOU-3") { tete = [-0.12, 0.2 - 0.06 * k01(T, k.lou, k.lou + 0.4), 0.08]; face = F("grand", "inquiet", T > k.lou + 0.55 ? "doux" : "ferme", [0, 0], [], 1); etiquette = k01(T, k.lou - 0.08, k.lou + 0.3); }
+    if (s === "LOU-3") { tete = [-0.42, 0.18 - 0.08 * k01(T, k.lou, k.lou + 0.4), 0.06]; face = F("grand", "inquiet", T > k.lou + 0.55 ? "doux" : "ferme", [0, 0], [], 1); etiquette = k01(T, k.lou - 0.08, k.lou + 0.3); }
     if (des(s, "LOU-4")) { etiquette = 1; tete = t3([-0.1, 0.3, 0.04], [-0.05, 0.44, -0.04], 0.5 + 0.5 * Math.sin(T * 1.3)); face = s === "LOU-5" && T > k.savait2 - 0.2 ? F("ferme", "triste", "doux", [0, 0], [], 2) : F("bas", "triste", "triste", [0, 0.2], [], 2); }
   }
   if (des(s, "LIT-1")) { etiquette = 1; const a = k01(T, k.rendu - 0.4, k.rendu + 0.25), rl = k01(T, k.bille2 + 0.2, k.bille2 + 0.9); pose = saisir(P99, RY99, e, pose, { d: [-0.74, 1.12, 0.36] }, a * (1 - 0.8 * rl)); const c = pt(squelette(P99, RY99, pose, e).torse, [0.16, 0.76, 0.5]); pose = saisir(P99, RY99, e, pose, { g: c }, 1); tete = nez(P99, RY99, e, [0.2, 1.6, 0.2], 1); face = F("normal", "triste", "doux", [0, 0], [], 1); }
@@ -179,8 +179,8 @@ const AUBE_RY = (d: Donnees, T: number): number => { const s = H.seg(d, T); retu
 export function billeDoree(d: Donnees, T: number): V3 {
   const k = K(d), s = H.seg(d, T) as Seg;
   if (!des(s, "LIT-1")) { const c = corps99(d, T, s), sq = squelette(c.p, c.ry, c.pose, c.ech), h = pt(MAIN99(s) === "g" ? sq.coudeG : sq.coudeD, [0, -0.47, 0]), e = c.ech, haut = mel(0.12, 0.3, (e - 1) / 0.75); return [h[0] + 0.2 * e * Math.sin(c.ry), h[1] + haut + 0.14, h[2] + 0.2 * e * Math.cos(c.ry)]; }
-  if (s === "LIT-1") { const c = corps99(d, T, s), h = pt(squelette(c.p, c.ry, c.pose, c.ech).coudeD, [0, -0.47, 0]), A: V3 = [h[0] + 0.18, h[1] + 0.26, h[2] + 0.1], B: V3 = [-0.12, 1.36, 0.46], C: V3 = [0.02, 1.5, 0.6]; return T < k.rendu - 0.1 ? A : m3(m3([-0.55, 1.37, 0.43], B, k01(T, k.rendu + 0.15, k.rendu + 0.75)), C, k01(T, k.bille2 + 0.1, k.bille2 + 0.8)).map((x, i) => mel(A[i], x, k01(T, k.rendu - 0.1, k.rendu + 0.3))) as V3; }
-  const ry = AUBE_RY(d, T), D: V3 = [Math.sin(ry), 0, Math.cos(ry)], se = s === "AUB-1" ? 0 : s === "AUB-2" ? k01(T, k.garde + 0.2, k.garde2 + 0.2) : 1, r0 = mel(0.62, 0.46, se), y = mel(1.2, 1.26, se); return [AUBE[0] + D[0] * r0, y, AUBE[2] + D[2] * r0];
+  if (s === "LIT-1") { const c = corps99(d, T, s), h = pt(squelette(c.p, c.ry, c.pose, c.ech).coudeD, [0, -0.47, 0]), A: V3 = [h[0] + 0.18, h[1] + 0.26, h[2] + 0.1], B: V3 = [-0.12, 1.2, 0.5], C: V3 = [-0.04, 1.14, 0.62]; return T < k.rendu - 0.1 ? A : m3(m3([-0.55, 1.37, 0.43], B, k01(T, k.rendu + 0.15, k.rendu + 0.75)), C, k01(T, k.bille2 + 0.1, k.bille2 + 0.8)).map((x, i) => mel(A[i], x, k01(T, k.rendu - 0.1, k.rendu + 0.3))) as V3; }
+  const ry = AUBE_RY(d, T), D: V3 = [Math.sin(ry), 0, Math.cos(ry)], se = s === "AUB-1" ? 0 : s === "AUB-2" ? k01(T, k.garde + 0.2, k.garde2 + 0.2) : 1, r0 = mel(0.62, 0.46, se), y = mel(1.08, 1.12, se); return [AUBE[0] + D[0] * r0, y, AUBE[2] + D[2] * r0];
 }
 
 // ------------------------------------------------------------------ Toute la rue
@@ -189,25 +189,25 @@ type Fiche = { id: string; hab?: number; nom?: "bako" | "g40" | "g60" | "boulang
 const FICHES: Fiche[] = [
   { id: "bako", nom: "bako", n: 20, place: [2.7, -5.5], t: (d) => K(d).bako - 0.5, dz: -0.35, v: 3.3 }, { id: "g40", nom: "g40", n: 40, place: [5.3, -5.1], t: (d) => K(d).g40 + 0.05, dz: 0.0, v: 3.2 },
   { id: "g60", nom: "g60", n: 60, place: [7.75, -3.9], t: (d) => K(d).g60 - 0.1, dz: 0.0, v: 3.0 }, { id: "boulanger", nom: "boulanger", n: 30, place: [8.2, -1.6], t: (d) => K(d).boulanger - 0.35, dz: 0.0, v: 2.9 },
-  { id: "voisine", nom: "voisine", n: 44, place: [7.9, 0.6], t: (d) => K(d).voisine - 0.35, dz: 0.3, v: 2.9 }, { id: "fils", nom: "fils", n: 0, place: [6.2, 1.4], t: (d) => K(d).voisine + 0.12, dz: 0.75, v: 3.0 },
+  { id: "voisine", nom: "voisine", n: 44, place: [7.9, 0.6], t: (d) => K(d).voisine - 0.35, dz: 0.3, v: 2.9 }, { id: "fils", nom: "fils", n: 0, place: [5.6, 2.5], t: (d) => K(d).voisine + 0.5, dz: 0.75, v: 3.0 },
   { id: "h1", hab: 0, n: 23, place: [9.8, -5.4], t: (d) => K(d).rue - 0.35, dz: -0.75, v: 3.1 }, { id: "h2", hab: 1, n: 31, place: [9.9, 1.3], t: (d) => K(d).rue + 0.05, dz: 0.75, v: 3.1 },
   { id: "h3", hab: 5, n: 14, place: [10.4, -2.8], t: (d) => K(d).rue + 0.45, dz: -0.75, v: 3.0 }, { id: "h4", hab: 8, n: 33, place: [11.7, -0.6], t: (d) => K(d).rue + 0.8, dz: 0.55, v: 3.0 }, { id: "h5", hab: 7, n: 38, place: [11.6, -4.6], t: (d) => K(d).rue + 1.3, dz: -0.75, v: 3.0 }, { id: "h6", hab: 9, n: 46, place: [10.2, 3.7], t: (d) => K(d).rue + 1.75, dz: 0.6, v: 3.3 },
 ];
 const CENTRE: V3 = [-0.8, 0, -0.2];
 /** Après la pluie de billes, le cercle se resserre un peu autour de lui (d'un plan à l'autre). */
-const PRES: Record<string, P2> = { bako: [2.4, -6.0], g40: [4.95, -5.2], g60: [6.7, -3.7], boulanger: [7.6, -1.5], voisine: [7.5, 0.8], fils: [6.1, 0.9], h1: [8.6, -5.4], h2: [9.5, 0.0], h3: [9.7, -3.0], h4: [10.6, 1.8], h5: [-0.1, -6.6], h6: [-2.1, -6.3] };
+const PRES: Record<string, P2> = { bako: [3.3, -7.2], g40: [5.75, -5.4], g60: [7.4, -3.6], boulanger: [8.6, -0.9], voisine: [7.7, 1.2], fils: [6.2, 1.0], h1: [9.0, -5.6], h2: [9.5, 0.0], h3: [9.7, -3.0], h4: [10.6, 1.8], h5: [11.6, -4.6], h6: [10.2, 3.7] };
 export function gens(d: Donnees, T: number): Quelquun[] {
   const s = H.seg(d, T) as Seg, k = K(d); if (!(s.startsWith("TOU") || s.startsWith("LOU") || s === "LIT-1")) return [];
   const lou = !s.startsWith("TOU");
   return FICHES.flatMap((f, i): Quelquun[] => {
-    const e = f.nom ? ECH[f.nom] : 0.95 + 0.1 * alea((f.hab ?? 0) * 5 + 2), t0 = f.t(d), don = Math.max(k.chacun + 0.25 + 0.11 * ((i * 5) % 12), t0 + 1.25), P = lou ? PRES[f.id] : f.place, ryF = vers([P[0], 0, P[1]], CENTRE);
+    const e = f.nom ? ECH[f.nom] : 0.95 + 0.1 * alea((f.hab ?? 0) * 5 + 2), t0 = f.t(d), don = Math.max(k.chacun + 0.25 + 0.11 * ((i * 5) % 12), t0 + 1.25), P = lou ? (s === "LOU-3" && f.id === "g40" ? [7.6, -5.8] as P2 : PRES[f.id]) : f.place, ryF = vers([P[0], 0, P[1]], CENTRE);
     let p: V3 = [P[0], 0, P[1]], ry = ryF, pose: Pose, pivote = false;
     if (!lou && T < t0 - 1.4) return [];
     if (!lou) { const zc = PORTE.z0 + PORTE.l / 2 + f.dz, j = trajet([[19.5, zc], [13.2, zc], [P[0], P[1]]], t0 - 5.5 / f.v, f.v, { ry0: -PI / 2, ryFin: ryF }), q = suit(j, T, e, () => 0, { amp: 0.85, g: i }); p = q.p; ry = q.ry; pose = q.pose; pivote = T > j.t1 - 0.35 && T < j.t1 + 0.5; }
     else pose = plante(p, ry, e, respire(P0({ torse: 0.04 }), T, i), 0.25);
     if (f.id === "bako" && (s === "LOU-5" || s === "LIT-1")) { // il s'est mis à genoux derrière lui, la main sur son épaule
-      p = [-2.85, 0, -1.35]; ry = 0.8; const a = s === "LOU-5" ? k01(T, k.cette - 0.05, k.cette + 0.75) : 1, sq = squelette(P99, RY99, corps99(d, T, s).pose, 1), ep = pt(sq.brasD, [-0.04, 0.16, 0]); pose = genou(p, ry, e, respire(P0({ torse: 0.46, tete: [0, 0.22, 0], bg: [-0.55, 0.1, -0.7], bd: [-0.45, 0.12, -0.7] }), T, i), 1); pose = saisir(p, ry, e, pose, { d: [ep[0], ep[1] + 0.06 + 0.4 * (1 - a), ep[2]] }, mel(0.6, 1, a)); pose.tete = regarde(p, ry, e, [P99[0], 1.7, P99[2]], 1);
-      return [{ a: perso("bako", p, ry, pose, F("normal", "triste", "doux", [0, 0], [], 1), { n: 14, posture: "genoux", etat: { touche: ["n99"], saisit: [] } }), n: 21, don: Infinity, main: p }];
+      p = [-3.62, 0, -0.95]; ry = 0.72; const a = s === "LOU-5" ? k01(T, k.cette - 0.05, k.cette + 0.75) : 1, sq = squelette(P99, RY99, corps99(d, T, s).pose, 1), ep = pt(sq.brasG, [0.02, 0.16, 0.02]); pose = genou(p, ry, e, respire(P0({ torse: 0.1, tete: [0, 0.1, 0], bg: [-0.55, 0.1, 0.5], bd: [-0.45, 0.12, -0.2] }), T, i), 1); pose = saisir(p, ry, e, pose, { g: [ep[0], ep[1] + 0.06 + 0.4 * (1 - a), ep[2]] }, mel(0.6, 1, a)); pose.tete = biais(regarde(p, ry, e, [P99[0], 1.5, P99[2] + 0.5], 1) as Tete, 0.5, 0.3);
+      return [{ a: perso("bako", p, ry, pose, F("normal", "triste", "doux", [0.35, 0.3], [], 1), { n: 14, posture: "genoux", etat: { touche: ["n99"], saisit: [] } }), n: 21, don: Infinity, main: p }];
     }
     const lev = lou ? 0 : fen(T, don - 0.45, don + 0.05, k.petit, k.petit + 1), c: V3 = lou ? [P99[0], 1.4, P99[2]] : T < k.chacun ? [P99[0], 3.6, P99[2]] : [P99[0], mel(3.6, 1.6, k01(T, k.n90, k.zero)), P99[2]]; pose = { ...pose, bd: mixM(pose.bd, [-1.32, 0.1, -0.3], lev), tete: regarde(p, ry, e, c, 0.9) };
     if (f.id === "bako" && !lou) { const co = T - (t0 + 0.08), tp = co > 0 ? Math.exp(-co / 0.2) : 0; pose = { ...pose, tete: [pose.tete![0], pose.tete![1] - 0.3 * tp, 0.08 * Math.sin(T * 7) * tp] }; }
@@ -222,9 +222,9 @@ export const P_ELIO: V3 = [-0.42, 0, 1.1], P_BEBE: V3 = [0.16, BERCEAU.matelas +
 /** Elio, huit ans, et son frère d'une heure. */
 export function soirActeurs(d: Donnees, T: number): { elio: ActeurM; bebe: ActeurM } {
   const k = K(d), e = ECH.elio8, s = H.seg(d, T) as Seg, vient = k01(T, deb(d, "LIT-3") + 0.02, deb(d, "LIT-3") + 0.85), tend = 0.9 * k01(T, k.tend + 0.15, k.contre - 0.1) + 0.1 * k01(T, k.contre, k.contre + 0.35), p: V3 = [P_ELIO[0], 0, P_ELIO[2] + (s === "LIT-2" ? 2.0 : 0.55 * (1 - vient))], ry = PI;
-  let pose = plante(p, ry, e, respire(P0({ y: -0.36 * (1 - vient) - 0.01, torse: 0.1 + 0.2 * vient }), T, 2), 0.24); pose = saisir(p, ry, e, pose, { g: [-0.86, 1.04, 0.52] }, vient);
-  pose = saisir(p, ry, e, pose, { d: mE([0.02, 1.05, 0.54], [Q_SOIR[0] + 0.01, Q_SOIR[1] + 0.03, Q_SOIR[2] + 0.09], tend) }, Math.max(0.9 * vient, tend)); const h: V3 = [-0.52, 0.92, 0.02]; pose.tete = regarde(p, ry, e, h, 1) as Tete; if (s === "LIT-3") pose.tete = [pose.tete[0], (pose.tete[1] ?? 0) - 0.12 * k01(T, k.yeux - 0.3, k.yeux + 0.2), 0.12 * Math.sin(T * 1.6) * vient];
-  const clin = Math.abs((T % 2.9) - 2.8) < 0.07 && s !== "LIT-5", elio = perso("elio8", p, ry, pose, F(clin ? "ferme" : "grand", "haut", T > k.contre ? "sourire" : "doux"), { n: 0, ouv: parle(d, T, "spret2", "sfinpret2"), etat: { saisit: ["berceau"], touche: ["bebe"], glisse: true } });
+  let pose = plante(p, ry, e, respire(P0({ y: -0.36 * (1 - vient) - 0.01, torse: 0.1 + (s === "LIT-4" || s === "LIT-5" ? 0.09 : 0.2) * vient }), T, 2), 0.24); pose = saisir(p, ry, e, pose, { g: [-0.86, 1.04, 0.52] }, vient);
+  pose = saisir(p, ry, e, pose, { d: mE([0.02, 1.05, 0.54], [Q_SOIR[0] + 0.01, Q_SOIR[1] + 0.03, Q_SOIR[2] + 0.09], tend) }, Math.max(0.9 * vient, tend)); const h: V3 = [-0.52, 0.92, 0.02]; pose.tete = regarde(p, ry, e, h, s === "LIT-4" || s === "LIT-5" ? 0.62 : 1) as Tete; if (s === "LIT-3") pose.tete = [pose.tete[0], (pose.tete[1] ?? 0) - 0.12 * k01(T, k.yeux - 0.3, k.yeux + 0.2), 0.12 * Math.sin(T * 1.6) * vient];
+  const clin = Math.abs((T % 2.9) - 2.8) < 0.07 && s === "LIT-2", elio = perso("elio8", p, ry, pose, F(clin ? "ferme" : "grand", "haut", T > k.contre ? "sourire" : "doux", s === "LIT-4" || s === "LIT-5" ? [0.05, 0.45] : [0, 0]), { n: 0, ouv: parle(d, T, "spret2", "sfinpret2"), etat: { saisit: ["berceau"], touche: ["bebe"], glisse: true } });
   // le bébé : couché sur le dos, la tête vers l'oreiller ; il agite une main, puis la pose contre le poing
   const w = T * 2.1, leve = k01(T, k.tend + 0.9, k.contre + 0.15), repos: Pose = P0({ tete: [0.16 * Math.sin(w * 0.5) - 0.3 * leve, -0.12, 0], bg: [-0.5 + 0.35 * Math.sin(w), 0.5, -1.0], bd: [-0.9 + 0.35 * Math.sin(w + 1.3), 0.25, -0.8], jg: [-0.5 + 0.2 * Math.sin(w * 0.8), 0.2, 0.8], jd: [-0.5 - 0.2 * Math.sin(w * 0.8), 0.2, 0.8] }), pb = saisir(P_BEBE, PI / 2, ECH.nino0, repos, { d: [Q_SOIR[0], Q_SOIR[1] - 0.02, Q_SOIR[2]] }, leve, -PI / 2);
   const bebe = perso("nino0", P_BEBE, PI / 2, pb, F(Math.sin(w * 0.37) > 0.9 ? "ferme" : "grand", "haut", T > k.contre + 0.2 ? "sourire" : "o"), { id: "bebe", n: 0, rx: -PI / 2, posture: "couche", etat: { enLair: true, saisit: ["matelas", "berceau", "oreiller", "couverture"], touche: ["elio8"] } });

@@ -13,7 +13,7 @@ import { mobile, vie } from "./objets";
 
 // ------------------------------------------------------------------ Trois lumières : le jour froid et clair d'un musée ; le soir bleu, une lampe pâle ; la fin de la nuit
 const GALERIE: Eclairage = { ...HEURE.jour, ciel: { ...HEURE.jour.ciel, zen: "#7FA9D4", mil: "#B7D0E6", hor: "#E6EEF4" }, hemi: ["#E4EEFA", "#B8B0A8", 1.02], soleil: { dir: [0.5, 0.72, 0.6], c: "#F6F6FF", i: 2.0, ombre: 0.58 }, appoint: ["#FAF8FF", 0.24], lampes: [{ p: [5.8, 5.0, -3.4], c: "#DCEBFF", i: 12, dd: 12 }] };
-const PALIER: Eclairage = { ...HEURE.soir, hemi: ["#CBD0F4", "#94828C", 1.05], soleil: { dir: [-0.35, 0.78, 0.6], c: "#D6DCFF", i: 1.55, ombre: 0.5 }, appoint: ["#FFEBDC", 0.28], lampes: [{ p: [2.05, 4.9, -4.4], c: "#FFD8B4", i: 11, dd: 10 }, { p: [-4.35, 4.9, -4.4], c: "#FFD8B4", i: 9, dd: 10 }, { p: [9.6, 6.6, -3.6], c: "#DCD8FF", i: 12, dd: 10 }] };
+const PALIER: Eclairage = { ...HEURE.soir, hemi: ["#D2D6F6", "#9C8A94", 1.16], soleil: { dir: [-0.35, 0.78, 0.6], c: "#D6DCFF", i: 1.55, ombre: 0.5 }, appoint: ["#FFEBDC", 0.28], lampes: [{ p: [2.05, 4.9, -4.4], c: "#FFD8B4", i: 11, dd: 10 }, { p: [-4.35, 4.9, -4.4], c: "#FFD8B4", i: 9, dd: 10 }, { p: [9.6, 6.6, -3.6], c: "#DCD8FF", i: 12, dd: 10 }] };
 const ESCALIER: Eclairage = { ...HEURE.sommet, hemi: ["#CFD6FA", "#8A84A6", 1.08], soleil: { dir: [0.15, 0.85, 0.75], c: "#DCE2FF", i: 1.6, ombre: 0.45 }, appoint: ["#F4F0FF", 0.3], lampes: [{ p: [-1.7, 9.4, -3.4], c: "#FFE2CC", i: 8, dd: 9 }, { p: [3.4, 11.6, -1.7], c: "#FFE2CC", i: 8, dd: 9 }] };
 export const brume = (d: Donnees, T: number): [string, number, number] => { const o = ouDe(H.seg(d, T) as Seg); return o === "galerie" ? ["#DCE7F2", 40, 200] : o === "palier" ? ["#8E9CCB", 40, 260] : ["#A9AFDA", 26, 160]; };
 
@@ -27,9 +27,9 @@ export const LIEU: LieuAtelier = {
     const L = liste(), j = jeu(d, T), s = H.seg(d, T) as Seg, k = K(d); if (ou !== "galerie") nuagesBas(L, T, { y: -12, trou: 14, rayon: 150, n: 90, c: ou === "palier" ? "#8C9CD0" : "#A9B2E0" });
     vie(L, d, T, cam, ou);
     // derrière le miroir, Nino ne laisse dépasser que son chiffre
-    const cache = s === "QUA-4" ? k01(T, k.decroche - 0.1, k.decroche + 0.35) : 0; chiffre(L, j.nino, s === "GRA-3" ? Math.round(niveau(d, T)) : 41, T, cam, { dy: 2.85 * cache, dx: s === "SOI-9" ? -0.8 : 0 });
+    const cache = s === "QUA-4" ? k01(T, k.decroche - 0.1, k.decroche + 0.35) : 0; chiffre(L, j.nino, s === "GRA-3" ? Math.round(niveau(d, T)) : 41, T, cam, { dy: 0.09 + 2.8 * cache, dx: s === "SOI-9" ? -0.8 : 0 });
     if (j.g40) chiffre(L, j.g40, 40, T, cam, { dy: 0.1 }); if (j.g60) chiffre(L, j.g60, 60, T, cam, { dy: 0.16 });
     return L;
   },
-  lumiere: (d, T) => { const o = ouDe(H.seg(d, T) as Seg); if (o === "galerie") return GALERIE; if (o === "escalier") return ESCALIER; const r = 1 + 0.07 * Math.sin((T - deb(d, "QUI-1")) * 0.9); return { ...PALIER, lampes: PALIER.lampes!.map((l) => ({ ...l, i: l.i * r })) }; },
+  lumiere: (d, T) => { const o = ouDe(H.seg(d, T) as Seg); if (o === "galerie") return GALERIE; if (o === "escalier") return ESCALIER; const r = 1 + 0.1 * Math.sin((T - deb(d, "QUI-1")) * 0.9); return { ...PALIER, lampes: PALIER.lampes!.map((l) => ({ ...l, i: l.i * r })) }; },
 };

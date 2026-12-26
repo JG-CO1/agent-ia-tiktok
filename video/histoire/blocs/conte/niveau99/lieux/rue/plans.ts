@@ -36,7 +36,7 @@ const glisse = (a: Cam, b: Cam, k: number, k2 = k): Cam => ({ pos: m(a.pos, b.po
 /** Les trois matins : UN cadre, qui avance à peine d'un matin à l'autre. */
 const cadreMatin = (c: CtxGen): EtatA => { const [, b] = bornes(D(c), "voisine"), a = r(D(c), "matins"), k = (c.T - a) / (b - a); return seuil(k); };
 /** Le seuil de la voisine, vu de la rue : le cadre des trois matins, repris quand elle retrouve le prénom. */
-const seuil = (k: number): EtatA => { const s: V3 = plus(m(P_MERE, P_PETIT, 0.5), [0, 1.78, 0]); return air(vue(vise([mel(-3.7, -3.0, k), 2.5, mel(-2.7, -2.95, k)], s, 33, 0.5, 0.5), s, { flou: 0.35 })); };
+const seuil = (k: number): EtatA => { const s: V3 = plus(m(P_MERE, P_PETIT, 0.5), [0, 1.68, 0]); return air(vue(vise([mel(-3.7, -3.0, k), 2.5, mel(-2.7, -2.95, k)], s, 33, 0.5, 0.5), s, { flou: 0.35 })); };
 
 export const FILM: PlanLong[] = [
   PF("rue", "rue-ville", "Dans ma ville, tout le monde a un chiffre : du ciel plein de lumières jusqu'à la rue, douze chiffres, un seul 0", "ville", (c) => {
@@ -93,7 +93,7 @@ export const FILM: PlanLong[] = [
   }),
   PF("rue", "rue-pieds", "Ils ont regardé leurs pieds : les têtes tombent, trente paires de chaussures", "pieds", (c) => {
     const k = lisse((c.p - 0.36) / 0.5), p = m([-1.25, 3.9, 9.3], [-0.7, 0.6, 6.2], k);
-    return air(vue({ pos: p, look: m([-0.1, 2.4, 0], [0.1, 0.42, 1.2], k), fov: 42 }, [0, 1, 2.5], { flou: 0.12 }));
+    return air(vue({ pos: p, look: m([0.4, 2.5, 0], [0.1, 0.42, 1.2], k), fov: 42 }, [0, 1, 2.5], { flou: 0.12 }));
   }),
   PF("rue", "rue-vit-la", "Il vit dans la tour. Y'a trois gardiens : la voisine parle et montre", [1, 450], (c) => {
     const k = lisse(c.p), s = plus(P_VLEND, [0, 1.95, 0]);
@@ -101,7 +101,7 @@ export const FILM: PlanLong[] = [
   }),
   PF("rue", "rue-gardiens", "20. 40. 60 : dans la tour, les trois étages s'allument l'un après l'autre", "g20", (c) => {
     const k = lisse(c.p), p = m([0, 23, 6], [0, 24, 0], k);
-    return air(vue({ pos: p, look: [0, mel(40, 41, k), -190], fov: mel(31, 29, k) }, [0, 3, -60], { flou: 0.02, focus: 60 }), "#D4DEEA", 60, 520);
+    return air(vue({ pos: p, look: [0, mel(40, 41, k), -190], fov: mel(31, 29, k) }, [0, 3, -60], { flou: 0.02, focus: 60 }), "#A6BAD6", 70, 760);
   }),
   PF("rue", "rue-oublie", "Oublie, petit. Oublier : la voisine, gentille, une main sur son épaule", "oubliepetit", (c) => {
     const k = lisse(c.p), s: V3 = plus(m(P_BAS, P_VLEND, 0.5), [0, 1.78, 0]);
@@ -109,7 +109,7 @@ export const FILM: PlanLong[] = [
   }),
   PF("rue", "rue-conseil", "C'est marrant, comme conseil : ils repartent tous, il reste seul au milieu de la rue", "marrant", (c) => {
     const k = lisse(c.p), s = plus(P_SEUL, [0, 1.75, 0]);
-    return air(vue(vise(plus(P_SEUL, m([1.0, 2.7, 6.2], [0.3, 3.2, 7.6], k)), s, 42, 0.5, 0.54), s, { flou: 0.15 }));
+    return air(vue(vise(plus(P_SEUL, m([1.0, 2.7, 5.9], [0.3, 3.1, 6.9], k)), s, 42, 0.5, 0.54), s, { flou: 0.15 }));
   }),
   PF("rue", "rue-fort", "Ici, c'est comme ça qu'on devient fort : il serre les poings, la tour derrière lui", "ici", (c) => {
     const k = lisse(c.p), s = plus(P_SEUL, [0, 1.65, 0]);

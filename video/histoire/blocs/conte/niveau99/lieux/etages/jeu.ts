@@ -7,8 +7,8 @@ import { liste } from "../../../atelier/dessin";
 import { PI, alea, borne, fen, k01, lisse, mel, mixP, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { jambeVers, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet, type P2 } from "../../../physique/mouvement";
 import { ECH, F, FACE, perso, type Donnees, type Face } from "../../commun";
-import { H, K, deb, fin, parle, sonne, type Instants, type Seg } from "./coupe";
-import { ESC, FEN, VIS, Z_G, surVis, yEsc, yVis } from "./decor";
+import { H, K, deb, fin, parle, sonne, type Seg } from "./coupe";
+import { ESC, VIS, Z_G, surVis, yEsc, yVis } from "./decor";
 
 export const EN = ECH.nino, E4 = ECH.g40, E6 = ECH.g60;
 const EST = PI / 2;
@@ -37,18 +37,18 @@ function boxe(T: number, p: V3, ry: number, base: Pose, ts: number[], haut = -1.
 }
 /** Les coups de poing du 40, par instants (les bruitages et la mouche les lisent). */
 export const coups40 = (d: Donnees): number[] => { const a = deb(d, "QUA-1"), k = K(d); return [a + 0.32, a + 1.02, a + 1.8, k.frappe + 0.34]; };
-export const pietine40 = (d: Donnees): number[] => { const k = K(d); return [k.bouge + 0.22, k.bouge + 0.58]; };
+export const pietine40 = (d: Donnees): number[] => { const k = K(d); return [k.bouge + 0.16, k.bouge + 0.47]; };
 /** La mouche : un petit point têtu, toujours un peu plus vite que lui ; à la fin, elle se pose sur son épaule. */
 export function mouche(d: Donnees, T: number, s = H.seg(d, T) as Seg): V3 | null {
   const k = K(d), w = T * 4.4;
   if (s === "QUA-1") return [0.95 + 1.6 * Math.sin(w), 3.2 + 0.6 * Math.sin(w * 1.7), -2.7 + 2.2 * Math.abs(Math.sin(w))];
-  if (s === "QUA-2") { const u = k01(T, k.frappe + 0.1, k.frappe + 0.6); return [mel(4.4, 7.9, u) + 0.2 * Math.sin(w * 2), 3.6 + 1.2 * u + 0.3 * Math.sin(w * 1.7), -4.1 + 1.2 * u]; }
+  if (s === "QUA-2") { const u = k01(T, k.frappe + 0.1, k.frappe + 0.6); return [mel(7.0, 8.0, u) + 0.2 * Math.sin(w * 2), 3.5 + 1.2 * u + 0.3 * Math.sin(w * 1.7), -4.1 + 1.2 * u]; }
   if (s === "QUA-4") return [2.55 + 0.45 * Math.sin(w), 3.2 + 0.5 * Math.sin(w * 1.7), 0.9 + 0.5 * Math.cos(w * 1.2)];
   if (s === "QUA-7") { const j = corps40(d, T, s)!, b = pt(squelette(j.p, j.ry, j.pose, E4).torse, [0.44, 1.08, -0.02]), u = k01(T, k.attend + 0.1, k.attend + 0.95); return [b[0] + (1 - u) * (0.9 + 0.3 * Math.sin(w * 2)), b[1] + 0.05 + (1 - u) * (1.0 + 0.2 * Math.sin(w * 3)), b[2] + (1 - u) * 0.8]; }
   return null;
 }
 /** Le rideau encaisse le coup : où et combien. */
-export const coupRideau = (d: Donnees, T: number): { p: V3; k: number } => { const t = K(d).frappe + 0.34; return { p: [5.25, 3.05, Z_G], k: T < t - 0.05 ? 0 : k01(T, t - 0.05, t + 0.06) * Math.exp(-Math.max(0, T - t - 0.2) / 0.35) * Math.cos(Math.max(0, T - t - 0.2) * 7) }; };
+export const coupRideau = (d: Donnees, T: number): { p: V3; k: number } => { const t = K(d).frappe + 0.34; return { p: [4.75, 2.7, Z_G], k: T < t - 0.05 ? 0 : k01(T, t - 0.05, t + 0.06) * Math.exp(-Math.max(0, T - t - 0.2) / 0.35) * Math.cos(Math.max(0, T - t - 0.2) * 7) }; };
 export const P_RIDEAU: V3 = [5.25, 0, -3.95];
 
 function corps40(d: Donnees, T: number, s: Seg): Corps | null {
@@ -59,8 +59,8 @@ function corps40(d: Donnees, T: number, s: Seg): Corps | null {
     return { p, ry, pose: { ...pose, tete: nez(p, ry, m) }, face: F("normal", "colere", "force"), etat: { glisse: true } };
   }
   if (s === "QUA-2") { // le rideau, puis son ombre
-    const p: V3 = [...P_RIDEAU], t = k.frappe + 0.34, tour = borne((T - t - 0.2) / (k.bouge + 0.1 - t - 0.2)), ry = melAngle(PI - 0.12, -0.6, tour), pose = boxe(T, p, ry, b0, [t], -1.55);
-    let q: Pose = tour < 0.5 ? { ...pose, tete: nez(p, ry, [5.25, 3.2, Z_G]) } : plante(p, ry, E4, { ...b0, ...GARDE, y: -0.1, torse: 0.28, tete: [0.1, 0.5, 0] }, 0.34);
+    const p: V3 = [...P_RIDEAU], t = k.frappe + 0.34, tour = borne((T - t - 0.13) / (k.bouge + 0.05 - t - 0.13)), ry = melAngle(PI - 0.12, -0.6, tour), pose = boxe(T, p, ry, b0, [t - 9, t], -1.55); // du gauche : le côté de la caméra
+    let q: Pose = tour < 0.5 ? { ...pose, tete: nez(p, ry, [5.25, 3.2, Z_G]) } : plante(p, ry, E4, { ...b0, ...GARDE, y: -0.1, torse: 0.18, tete: [0.06, 0.24, 0] }, 0.34);
     for (const u of pietine40(d)) { const h = fen(T, u - 0.26, u - 0.1, u - 0.06, u + 0.02), f = fen(T, u - 0.02, u + 0.03, u + 0.1, u + 0.3); if (h + f < 0.01) continue; const c: V3 = [p[0] - Math.cos(ry) * 0.34 * E4 * 0.5 + Math.sin(ry) * 0.42 * (h + f), 0.72 * h, p[2] + Math.sin(ry) * 0.34 * E4 * 0.5 + Math.cos(ry) * 0.42 * (h + f)]; q = { ...q, jd: jambeVers(squelette(p, ry, q, E4), "d", c), torse: (q.torse ?? 0) - 0.1 * h + 0.12 * f, bg: mb(q.bg, [-0.6, 0.9, -1.0], h), bd: mb(q.bd, [-0.6, 0.9, -1.0], h) }; }
     return { p, ry, pose: q, face: tour > 0.5 ? F("grand", "colere", "force", [0, 0.3]) : F("normal", "colere", "force"), etat: { glisse: true, saisit: ["rideau", "mur", "appui"] } };
   }
@@ -142,7 +142,7 @@ function corps60(d: Donnees, T: number, s: Seg): Corps | null {
   } else {
     // ---- elle tombe à genoux, et ses bras se referment tout seuls
     const g = s === "SOI-11" ? borne((T - (k.tombe - 0.12)) / 0.62) ** 1.7 : 1, choc = T > k.genoux + 0.2 ? Math.exp(-(T - k.genoux - 0.2) / 0.16) : 0, hug = s === "SOI-11" ? 0 : s === "SOI-12" ? k01(T, k.tete - 0.05, k.oublie + 0.4) : 1, ber = hug * (s === "SOI-12" ? 1 : 0.45) * Math.sin(T * 1.9);
-    const debo = plante(p, ry, E6, q, 0.17); q = mixP(debo, { ...debo, ...GENOUX, torse: 0.1 + 0.08 * choc }, g); if (g > 0.02 && g < 0.98) { const h = squelette(p, ry, q, E6); q.jg = mb(debo.jg, GENOUX.jg!, g); q.jd = mb(debo.jd, GENOUX.jd!, g); void h; }
+    const debo = plante(p, ry, E6, q, 0.17); q = mixP(debo, { ...debo, ...GENOUX, torse: 0.1 + 0.08 * choc }, g); if (g > 0.02 && g < 0.98) { q.jg = mb(debo.jg, GENOUX.jg!, g); q.jd = mb(debo.jd, GENOUX.jd!, g); }
     q = { ...q, torse: (q.torse ?? 0) + 0.07 * hug, roulis: 0.055 * ber, tete: [0.05, 0.08 + 0.08 * g + 0.04 * hug, 0.1 + 0.05 * ber], bg: mb([-0.95, -0.2, -1.35], HUG.bg, Math.max(hug, 0.4 * g)), bd: mb(q.bd, HUG.bd, hug) };
     if (hug < 1) { const sq = squelette(p, ry, q, E6); q = { ...saisir(p, ry, E6, q, { d: combineA(d, T, s, sq) }, 1 - hug), bg: q.bg }; }
     face = s === "SOI-11" ? (T < k.tombe - 0.1 ? F("normal", "inquiet", "ferme", [0.3 * Math.sin(T * 1.6), 0]) : F("grand", "inquiet", "o")) : s === "SOI-12" ? F(T > k.pasle - 0.1 ? "ferme" : "bas", "inquiet", "ferme") : F("bas", "triste", "ferme", [0.1, 0.2]); posture = g > 0.5 ? "genoux" : "debout"; etat = { glisse: true, enLair: g > 0.02 && g < 0.98 };
@@ -168,7 +168,7 @@ export const decroche = (d: Donnees, T: number): boolean => { const s = H.seg(d,
 const VOL: Pose = P0({ torse: 0.55, tete: [0, 0.1, 0], bg: [-1.75, 0.35, -0.12], bd: [-1.6, 0.25, -0.2], jg: [-1.25, 0.12, 0.35], jd: [-1.05, 0.2, 0.2], pg: -0.2, pd: -0.2 });
 const PAR_TERRE: Pose = { y: 0.23 - 0.95, torse: -0.12, tete: [0, 0.1, 0], bg: [0.35, 0.5, -0.35], bd: [0.35, 0.5, -0.35], jg: [-1.42, 0.22, 0.22], jd: [-1.42, 0.2, 0.5], pg: -0.3, pd: -0.2 };
 /** Assis par terre après la troisième chute, puis debout à côté d'elle. */
-export const ASSIS_N: V3 = [-2.7, 0, 0.3], N1: V3 = [-1.85, 0, -0.55], N2: V3 = [-0.42, 0, -0.27];
+export const ASSIS_N: V3 = [-2.7, 0, 0.3], N1: V3 = [-1.85, 0, -0.55], N2: V3 = [-0.62, 0, -0.14];
 /** Une chute : il court, elle lève une main, il repart en arrière et glisse assis. `c` = de quel côté il vient (−1 gauche). */
 function tombe(T: number, t0: number, c: 1 | -1, loin: number): Corps {
   const z = -0.35, x0 = c * 1.95, x1 = c * loin, ry = -c * EST, j = trajet([[c * 7.4, 0.9], [c * 3.6, 0.1], [x0, z]], t0 - 1.35, 5, { arrivee: t0 + 0.22 }), q = suit(j, Math.min(T, t0), EN, undefined, { amp: 1.2 });
@@ -213,7 +213,7 @@ function corpsNino(d: Donnees, T: number, s: Seg): Corps {
     return { p, ry, pose: q, face: s === "QUA-5" && T < k.demande ? F("ferme", "inquiet", "pince") : s === "QUA-6" ? F("normal", "triste", "ferme") : F("grand", "haut", "pince"), etat: { saisit: ["miroir"], touche: ["g40"] } };
   }
   if (s === "QUA-7") { // il s'en va sur la pointe des pieds, et se retourne
-    const j = trajet([[1.6, 2.5], [4.6, 1.9], [6.6, 0.2]], a - 0.55, 2.2, { arrivee: k.reponse - 0.12, ryFin: -0.9 }), q = suit(j, T, EN, undefined, { amp: 0.4, haut: { bg: [-0.35, 0.7, -0.9], bd: [-0.35, 0.7, -0.9] } }), l = nez(q.p, q.ry, [0.7, 3.2, -0.4], 0.8), v = k01(T, k.reponse - 0.35, k.reponse + 0.15); return { p: q.p, ry: q.ry, pose: { ...q.pose, tete: [l[0] * v, l[1] * v, 0] }, face: v > 0.3 ? FACE.triste : F("normal", "inquiet", "pince") };
+    const j = trajet([[1.6, 2.5], [4.6, 1.9], [6.6, 0.2]], a - 0.55, 2.2, { arrivee: k.reponse - 0.12, ryFin: 0.6 }), q = suit(j, T, EN, undefined, { amp: 0.4, haut: { bg: [-0.35, 0.7, -0.9], bd: [-0.35, 0.7, -0.9] } }), l = nez(q.p, q.ry, [0.7, 3.2, -0.4], 0.8), v = k01(T, k.reponse - 0.35, k.reponse + 0.15); return { p: q.p, ry: q.ry, pose: { ...q.pose, tete: [l[0] * v, l[1] * v, 0] }, face: v > 0.3 ? FACE.triste : F("normal", "inquiet", "pince") };
   }
   if (s === "SOI-1") return tombe(T, chutes(d)[0], -1, 3.7); if (s === "SOI-2") return tombe(T, chutes(d)[1], 1, 3.1); if (s === "SOI-3") return tombe(T, chutes(d)[2], -1, 2.8);
   if (s === "SOI-4" || s === "SOI-5") { // assis, puis il se relève, les yeux sur le téléphone
@@ -272,4 +272,3 @@ export function jeu(d: Donnees, T: number): Joueurs {
   const j: Joueurs = { nino: perso("nino", a.p, a.ry, a.pose, a.face, { ...f(a), n: a.n ?? 41 }), g40: b && perso("g40", b.p, b.ry, b.pose, b.face, { ...f(b), n: 40 }), g60: g && telephone(perso("g60", g.p, g.ry, g.pose, g.face, { ...f(g), n: 60 }), decroche(d, T) ? 0 : sonne(d, T), decroche(d, T)) };
   CACHE.set(d, { T, j }); return j;
 }
-export type { Instants }; void [FEN, VIS];

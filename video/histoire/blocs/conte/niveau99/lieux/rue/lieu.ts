@@ -50,16 +50,21 @@ function mobile(d: Donnees, T: number, o: string): ListeO {
 const la = (p: V3, c: string, i: number, dd = 12): Lampe => ({ p, c, i, dd });
 const JOUR: Eclairage = { ...HEURE.jour, ciel: { ...HEURE.jour.ciel, zen: "#5C92D0", mil: "#A6C8E8", hor: "#E8EEF2" } };
 const VILLE: Eclairage = { ...JOUR, ciel: { ...JOUR.ciel, zen: "#3E70BC", mil: "#7FAFE0", hor: "#DCE8F2" } };
-const FROID: Eclairage = { ...HEURE.jour, ciel: { ...HEURE.jour.ciel, zen: "#6E90B8", mil: "#A9BED2", hor: "#DDE4EA", nuages: 0.8 }, hemi: ["#D2DEEE", "#B4B4B4", 1.0], soleil: { dir: [0.45, 0.8, 0.55], c: "#EEF2FA", i: 1.9, ombre: 0.55 } };
+const FROID: Eclairage = { ...HEURE.jour, ciel: { ...HEURE.jour.ciel, zen: "#6E90B8", mil: "#A9BED2", hor: "#DDE4EA", nuages: 0.8 }, hemi: ["#DCE6F2", "#C0C0C0", 1.2], soleil: { dir: [0.45, 0.8, 0.55], c: "#F2F4FA", i: 2.3, ombre: 0.5 } };
+/** Le plan de la tour : un ciel plus dense, pour que les trois étages s'allument vraiment. */
+const ETAGES: Eclairage = { ...FROID, ciel: { ...FROID.ciel, zen: "#3C5C92", mil: "#6A88B6", hor: "#A6BAD6", nuages: 0.6 } };
 const CLAIR: Eclairage = { ...HEURE.matin, soleil: { dir: [0.5, 0.62, 0.55], c: "#FFE9CC", i: 2.5, ombre: 0.6 } };
+/** Le seuil de la voisine regarde vers -x : son soleil vient de la rue. */
+const SEUIL: Eclairage = { ...HEURE.matin, hemi: ["#E6EEFA", "#C8BCAE", 1.1], soleil: { dir: [-0.62, 0.58, 0.42], c: "#FFEBD2", i: 2.6, ombre: 0.5 } };
+const PLUIE: Eclairage = { ...HEURE.pluie, hemi: ["#D2E0F0", "#AEB0B4", 1.25] };
 const PLACE: Eclairage = { ...HEURE.aube, soleil: { dir: [0.35, 0.5, 0.7], c: "#FFDCC0", i: 2.2, ombre: 0.55 } };
 const SOIR: Eclairage = { ...HEURE.soir, envI: 0.46, lampes: [la([REVERBERES[0][0] + 0.4, REVERBERES[0][1] + H_REV + 0.3, REVERBERES[0][2]], "#FFD7A0", 12, 15), la([REVERBERES[1][0] - 0.4, REVERBERES[1][1] + H_REV + 0.3, REVERBERES[1][2]], "#FFD7A0", 12, 15), la([4.4, 2.6, -3.4], "#FFCF98", 6, 9), la([REVERBERES[2][0] + 0.4, REVERBERES[2][1] + H_REV + 0.3, REVERBERES[2][2]], "#FFD7A0", 12, 15), la([REVERBERES[3][0] - 0.4, REVERBERES[3][1] + H_REV + 0.3, REVERBERES[3][2]], "#FFD7A0", 12, 15)] };
 function lumiere(d: Donnees, T: number): Eclairage {
   switch (passage(d, T)) {
     case "ville": return VILLE;
-    case "voisine": { if (!auMatin(d, T)) return JOUR; const { m } = matin(d, T); return m === 0 ? CLAIR : m === 1 ? { ...HEURE.pluie } : { ...HEURE.matin, soleil: { dir: [-0.5, 0.6, 0.45], c: "#FFF0E0", i: 2.2, ombre: 0.6 } }; }
+    case "voisine": { if (!auMatin(d, T)) return JOUR; const { m } = matin(d, T); return m === 1 ? PLUIE : SEUIL; }
     case "vide": return film(d) ? { ...JOUR, soleil: { ...JOUR.soleil, i: mel(2.5, 1.9, k01(T, r(d, "videmot"), r(d, "videmot") + 0.8)) } } : JOUR;
-    case "lendemain": return FROID; case "depuis": return CLAIR; case "reponds": return T < T_TEND(d) ? PLACE : SOIR; default: return JOUR;
+    case "lendemain": return T >= coupe(d, "g20") && T < coupe(d, "oubliepetit") ? ETAGES : FROID; case "depuis": return partDepuis(d, T) < 2 ? CLAIR : SEUIL; case "reponds": return T < T_TEND(d) ? PLACE : SOIR; default: return JOUR;
   }
 }
 
@@ -78,7 +83,7 @@ function chiffres(L: ListeO, d: Donnees, T: number, A: ActeurM[], cam: Cam3): vo
     const n = niveauDe(d, T, a); if (n === null) continue; const i = Number(a.id.slice(1)), h = a.id[0] === "h" && !Number.isNaN(i);
     if (h && i === 6) { chiffre(L, pt(a.sq.tete, [0, 1.2, 0.95]), n, T, cam, { taille: 0.72, id: a.id }); continue; } // sur le piano qu'il porte
     const cote = s === "zero" && !short && partCour(d, T) === 2 ? (a.id === "elio" ? 0.3 : a.id === "nino" ? -0.2 : 0) * k01(T, r(d, "minus") - 0.6, r(d, "minus") - 0.1) : 0;
-    chiffre(L, a, n, T, cam, { taille: s === "vide" && a.id === "nino" ? (short ? 1.0 : 0.85) : s === "lendemain" && a.id !== "nino" ? 0.8 : undefined, dx: cote, dy: h ? (DY[i] ?? 0) + (short && s === "vide" ? FOULE_V.find((q) => q.i === i)?.dy ?? 0 : 0) : 0 });
+    chiffre(L, a, n, T, cam, { taille: s === "vide" && a.id === "nino" ? (short ? 1.0 : 0.85) : s === "lendemain" && a.id !== "nino" ? 0.8 : undefined, dx: cote + (s === "ville" && i === 4 && h ? 0.42 : 0), dy: h ? (DY[i] ?? 0) + (short && s === "vide" ? FOULE_V.find((q) => q.i === i)?.dy ?? 0 : 0) : 0 });
   }
 }
 function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
@@ -95,7 +100,7 @@ function effets(d: Donnees, T: number, cam: Cam3, o: string): ListeO {
     billes(L, P, T, cam); const N = A.find((x) => x.id === "nino")!, q = sauvegarde(d, T, N); if (q.k > 0.02) bille(L, q.p, { T, cam, k: q.k, taille: 0.4 * q.k + 0.001, etiquette: q.k > 0.5 ? "SAUVEGARDE" : undefined });
   }
   if (s === "zero" && partCour(d, T) === 0) { const h = essai(d, T), N = A[0], m = ou(N, "mainD"); if (h > 0.03) bille(L, [m[0], m[1] + 0.06 + 0.4 * borne(h), m[2] + 0.02], { T, cam, k: 0.4 + 0.6 * borne(h), taille: 0.3 * k01(h, 0, 0.5), dedans: "poing" }); }
-  if (s === "depuis" && partDepuis(d, T) === 2) { const V = A[0], t0 = T_RETOUR(d), c = ou(V, "torse"), k = 1 - k01(T, t0 - 0.72, t0), p: V3 = [c[0] - 0.35, c[1] + 0.25 + 4.4 * k, c[2] + 0.5 * k]; if (T < t0) bille(L, p, { T, cam, taille: 0.32, dedans: "ami" }); else eclat(L, p, T, t0, { cam, n: 18, force: 0.9 }); }
+  if (s === "depuis" && partDepuis(d, T) === 2) { const V = A[0], t0 = T_RETOUR(d), c = ou(V, "torse"), k = 1 - k01(T, t0 - 0.72, t0), p: V3 = [c[0] - 0.35, c[1] + 0.2 + 4.4 * k * k, c[2] + 1.55 * Math.pow(k, 0.6)]; if (T < t0) bille(L, p, { T, cam, taille: 0.32, dedans: "ami" }); else eclat(L, p, T, t0, { cam, n: 18, force: 0.9 }); }
   if (s === "depuis" && partDepuis(d, T) < 2) for (const [i, e] of echanges(d, T, A).entries()) { if (e.k < 1) { const p: V3 = [mel(e.a[0], e.b[0], e.k), mel(e.a[1], e.b[1], e.k) + 0.25 + 0.5 * Math.sin(Math.PI * e.k), mel(e.a[2], e.b[2], e.k)]; bille(L, p, { T, cam, taille: 0.3, dedans: (["cuisine", "ami", "mer", "velo", "chien"] as const)[i] }); } else eclat(L, [e.b[0], e.b[1] + 0.25, e.b[2]], T, bornes(d, "depuis")[0] + 1.0 + 0.22 * i, { cam, n: 12, force: 0.7 }); }
   return L;
 }

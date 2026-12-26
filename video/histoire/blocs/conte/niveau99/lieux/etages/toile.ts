@@ -1,6 +1,6 @@
 /** Lieu « etages » : les panneaux d'histoire, le dessin d'enfant, le compteur d'appels, le reflet du miroir (canevas, aucune image externe, aucune marque). */
 import type { CanvasTexture } from "three";
-import { MAIN, POLICE, bonhomme, ecrire, rr, texture, user } from "../../toile";
+import { MAIN, bonhomme, ecrire, rr, texture, user } from "../../toile";
 
 /** Le panneau d'un étage, le même bois peint qu'au premier (« 1er ÉTAGE : FRAPPEZ FORT »). Hauteur / largeur = 0,5. */
 export const RATIO_ETAGE = 0.5;
@@ -41,4 +41,3 @@ export const texReflet = (): CanvasTexture => texture("n99-etages-reflet", 512, 
 export const texEclatVitre = (): CanvasTexture => texture("n99-etages-vitre", 256, 320, (c) => {
   c.clearRect(0, 0, 256, 320); c.fillStyle = "rgba(255,255,255,0.75)"; for (const [x, l] of [[20, 46], [92, 16], [206, 26]]) { c.beginPath(); c.moveTo(x + 90, 0); c.lineTo(x + 90 + l, 0); c.lineTo(x - 60 + l, 320); c.lineTo(x - 60, 320); c.fill(); }
 });
-void POLICE;

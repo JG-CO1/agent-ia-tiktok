@@ -25,11 +25,11 @@ function table(L: ListeO): void {
   const n = 44; for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI, y0 = bordNappe(a), l = h - y0, k = i % 2, R = r + 0.02 + 0.05 * k, M = tr(null, [c[0], 0, c[2]], [0, a, 0]);
     bx(L, [0, y0 + l / 2, R + 0.03 * l], [0.245, l + 0.02, 0.035], k ? LIN : nuance(LIN, 0.94), "tissu", [-0.05, 0, 0], M, undefined, false); bx(L, [0, y0 + 0.05, R + 0.055 * l + 0.004], [0.247, 0.06, 0.036], "#8FB4CC", "tissu", [-0.05, 0, 0], M, undefined, false); }
 }
-function salon(L: ListeO): void {
+function salon(L: ListeO, sans = ""): void {
   const { x0, x1, z0, z1 } = SALON, p = (nom: string) => nom, w = (o: object) => ({ c: MUR, k: "platre" as Fam, soubassement: { h: 1.15, c: BAS, k: "bois" as Fam }, cadre: BLANC, corniche: BLANC, plinthe: "#C9D3D2", ...o }); void p;
   bx(L, [0, -0.15, 1.5], [16, 0.3, 15.3], "#B99270", "parquet", undefined, null, undefined, "sol"); bx(L, [5.6, 0.006, 5.3], [4.8, 0.02, 7.2], "#C7D6DC", "carrelage", undefined, null, undefined, false);
   mur(L, [x0, z0], [x1, z0], HAUT, w({ ouv: [{ d: PORTE.x0 - x0, l: PORTE.x1 - PORTE.x0, h: PORTE.h }, { d: FEN.x0 - x0, l: FEN.x1 - FEN.x0, h: FEN.y1 - FEN.y0, y: FEN.y0 }] }));
-  mur(L, [x1, z0], [x1, z1], HAUT, w({})); mur(L, [x1, z1], [x0, z1], HAUT, w({}));
+  if (sans !== "E") mur(L, [x1, z0], [x1, z1], HAUT, w({})); mur(L, [x1, z1], [x0, z1], HAUT, w({}));
   for (const z of [-2.5, 1.5, 5.5]) bx(L, [0, HAUT - 0.12, z], [16, 0.34, 0.34], BOIS2, "bois", undefined, null, undefined, false); bx(L, [0, HAUT + 0.08, 1.5], [16, 0.1, 15.3], "#D7DEDC", "platre", undefined, null, undefined, false);
   tapis(L, [-3.1, 0, 2.7], [4.4, 3.2], "#8FA9C6", "#E1E7EA", 0); bx(L, [0, 0.02, -4.85], [2.3, 0.04, 1.1], "#7C8A78", "laine", undefined, null, undefined, false);
   // au mur du fond : les deux toises, l'avis, le tableau brodé, les patères
@@ -44,6 +44,7 @@ function salon(L: ListeO): void {
   const E = repere([1.6, 0, 8.45], PI), e = dans(L, E); for (const y of [0.06, 1.0, 1.95, 2.9, 3.8]) e([0, y, 0], [2.6, 0.1, 0.7], BOIS, "bois", undefined, y < 0.1 ? "bibliothèque" : false); for (const x of [-1.28, 1.28]) e([x, 1.95, 0], [0.1, 3.8, 0.7], BOIS, "bois", undefined, "bibliothèque"); e([0, 1.95, -0.32], [2.5, 3.7, 0.06], BOIS2); for (let i = 0; i < 4; i++) { livres(L, E, -1.15, 0.12 + i * 0.95, 0.02, 8 + (i % 2) * 3, i * 11); if (i !== 2) livres(L, E, 0.55, 0.12 + i * 0.95, 0.02, 5, i * 17 + 4); } pot(L, [1.0, 2.0, 8.4], 0.8, "#C9D3D2", 3);
   // bahut et plante, côté chambre
   const F = repere([-7.4, 0, 4.4], PI / 2), f = dans(L, F); f([0, 0.62, 0], [2.6, 1.24, 0.82], BOIS, "bois", undefined, "bahut"); for (const x of [-0.65, 0.65]) { f([x, 0.62, 0.42], [1.18, 0.98, 0.05], nuance(BOIS, 1.1)); f([x * 0.3, 0.66, 0.46], [0.06, 0.22, 0.05], "#8894A0", "metal"); } livres(L, F, -1.1, 1.24, 0, 6, 40); pot(L, [-7.4, 1.24, 3.6], 0.9, "#7FA0B8", 1); 
+  if (sans === "E") return table(L); // la caméra regarde depuis la cuisine : son mur et ses meubles s'effacent derrière elle
   // cuisine, le long du mur de droite
   const K = repere([7.42, 0, 5.0], -PI / 2), k = dans(L, K); k([0, 0.66, 0], [6.4, 1.32, 1.02], BLEU, "bois", undefined, "meuble de cuisine"); k([0, 1.36, 0.03], [6.5, 0.1, 1.1], "#E9E4D6", "pierre", undefined, "plan de travail"); for (let i = 0; i < 6; i++) { k([-2.67 + i * 1.07, 0.7, 0.53], [0.98, 1.06, 0.05], nuance(BLEU, 1.12)); k([-2.67 + i * 1.07, 1.1, 0.58], [0.34, 0.05, 0.06], "#C8D0D6", "metal"); }
   k([0, 2.05, -0.44], [6.4, 1.3, 0.05], "#DCE9EC", "carrelage"); for (let i = 0; i < 4; i++) { if (i === 2) continue; k([-2.4 + i * 1.6, 3.65, -0.12], [1.5, 1.5, 0.7], nuance(BLEU, 0.95), "bois", undefined, "placard"); k([-2.4 + i * 1.6, 3.65, 0.25], [1.36, 1.34, 0.04], nuance(BLEU, 1.14)); }
@@ -86,8 +87,8 @@ const MAISONS: Mais[] = [[-1, -14.6, 7.2, 5.6, "#A9BBD6", "#5E7192"], [-1, -22.6
 export const VITRES: Array<{ M: M4; p: V3; z: number }> = [];
 for (const m of MAISONS) { const M = tr(null, [m.x, yRue(m.z), m.z], [0, m.ry, 0]), n = Math.round(m.l / 2.4), et = Math.floor(m.h / 2.9); for (let e = 0; e < et; e++) for (let i = 0; i < n; i++) if (!(e === 0 && i === 1) && alea(m.g * 13 + e * 5 + i * 3) > 0.34) VITRES.push({ M, p: [-m.l / 2 + (m.l * (i + 0.5)) / n, 1.95 + e * 2.8, 0.06], z: m.z }); }
 function rue(L: ListeO): void {
-  const a = Math.atan(PENTE); bx(L, [0, -0.3, -7.2], [44, 0.3, 2.2], "#8F9CB4", "pave", undefined, null, undefined, false); // le sol de la maison dépasse : seuil
-  bx(L, [0, yRue(-34) - 0.2, -34], [9.4, 0.3, 52.6], "#7F8DA8", "pave", [a, 0, 0], null, undefined, false); for (const s of [-1, 1]) bx(L, [s * 5.6, yRue(-34) - 0.08, -34], [2.3, 0.34, 52.6], "#A3AFC4", "pierre", [a, 0, 0], null, undefined, false);
+  const a = Math.atan(PENTE); bx(L, [0, -0.3, -7.2], [44, 0.3, 2.2], "#8F9CB4", "pave", undefined, null, undefined, "sol"); // le sol de la maison dépasse : seuil
+  bx(L, [0, yRue(-34) - 0.2, -34], [9.4, 0.3, 52.6], "#7F8DA8", "pave", [a, 0, 0], null, undefined, "sol"); for (const s of [-1, 1]) bx(L, [s * 5.6, yRue(-34) - 0.08, -34], [2.3, 0.34, 52.6], "#A3AFC4", "pierre", [a, 0, 0], null, undefined, false);
   bx(L, [0, 1.6, -100], [220, 0.4, 82], "#6C7FA0", "herbe", undefined, null, undefined, false); bx(L, [-17, -0.32, -30], [18, 0.3, 46], "#6E8E86", "herbe", undefined, null, undefined, false); bx(L, [17, -0.32, -30], [18, 0.3, 46], "#6E8E86", "herbe", undefined, null, undefined, false);
   bx(L, [0, 0.03, -6.75], [3.2, 0.1, 1.2], "#B9C2D0", "pierre", undefined, null, undefined, false);
   for (const m of MAISONS) {
@@ -97,9 +98,10 @@ function rue(L: ListeO): void {
   }
   for (const [x, y, z] of REVERBERES) { const s = Math.sign(x); cy(L, [x, y + 0.2, z], [0.34, 0.4, 0.34], "#3C4A66", "metal", undefined, null, undefined, false); cy(L, [x, y + 2.3, z], [0.13, 4.6, 0.13], "#3C4A66", "metal", undefined, null, undefined, false); bx(L, [x - s * 0.34, y + 4.62, z], [0.8, 0.09, 0.09], "#3C4A66", "metal", undefined, null, undefined, false); cy(L, [x - s * 0.7, y + 4.55, z], [0.56, 0.12, 0.56], "#3C4A66", "metal", undefined, null, undefined, false); }
 }
-let fixe: ListeO | null = null;
-export function decor(): ListeO {
-  if (fixe) return fixe; const L = liste(); salon(L); chambre(L); croisee(L, FEN, -6, "#DCE4EC", true); croisee(L, FENC, -6, "#D6DEEC", false); rue(L); return (fixe = L);
+const fixes = new Map<string, ListeO>();
+/** `sans` = « E » : sans le mur de la cuisine (quand la caméra est derrière lui). */
+export function decor(sans = ""): ListeO {
+  const deja = fixes.get(sans); if (deja) return deja; const L = liste(); salon(L, sans); chambre(L); croisee(L, FEN, -6, "#DCE4EC", true); croisee(L, FENC, -6, "#D6DEEC", false); rue(L); fixes.set(sans, L); return L;
 }
 /** Position de l'ampoule du réverbère `i`. */
 export const ampoule = (i: number): V3 => { const [x, y, z] = REVERBERES[i]; return [x - Math.sign(x) * 0.7, y + 4.36, z]; };

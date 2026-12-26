@@ -16,7 +16,7 @@ export const Z_MUR = -9, X_G = -14, X_D = 14, H_MUR = 9.2;
 export const PORTE = { x: X_D, z0: -2.4, l: 3.8, h: 6.2 } as const;
 /** Le petit lit, au milieu du vide : on s'assied sur son côté droit. */
 export const LIT: V3 = [-7.4, 0, -2.6], H_LIT = 0.8;
-export const DESSIN: V3 = [-6.0, 4.7, Z_MUR + 0.06], L_DESSIN = 3.5, OUBLIE: V3 = [3.0, 6.35, Z_MUR + 0.07], L_OUBLIE = 5.4;
+export const DESSIN: V3 = [-6.0, 4.7, Z_MUR + 0.06], L_DESSIN = 3.5, OUBLIE: V3 = [2.5, 6.35, Z_MUR + 0.07], L_OUBLIE = 5.4;
 /** Le bord éventré du mur, à droite. */
 export const BRECHE = { x0: 7.2, x1: 12.2 } as const;
 
@@ -62,7 +62,7 @@ function jouets(L: ListeO, g: (c: string) => string): void {
   const cube = (p: V3, ry: number, c: string, l?: string, s = 0.62) => { bx(L, [p[0], p[1] + s / 2, p[2]], [s, s, s], g(c), "bois", [0, ry, 0], null, undefined, "cube"); if (l) lettre(L, tr(null, [p[0] + (s / 2 + 0.012) * Math.sin(ry), p[1] + s / 2, p[2] + (s / 2 + 0.012) * Math.cos(ry)], [0, ry, 0], s), l); };
   cube([-4.4, 0, 1.2], 0.35, "#8FB6E2", "L"); cube([2.7, 0, -2.3], -0.3, "#9CCDB4", "O"); cube([-9.6, 0, 0.9], 0.2, "#C9BBE8", "U"); cube([-9.0, 0, 1.75], -0.5, "#F2EDE2"); cube([-9.3, 0.62, 1.25], 0.7, "#8FB6E2", undefined, 0.5); cube([3.5, 0, -1.9], 0.6, "#F2EDE2");
   // le train de bois
-  for (let i = 0; i < 4; i++) { const M = tr(null, [2.6 + i * 1.02, 0, -8.2], [0, 0, 0]); bx(L, [0, 0.34, 0], [0.86, 0.3, 0.5], g(["#5E93C4", "#9CCDB4", "#C9BBE8", "#8FB6E2"][i]), "bois", undefined, M, undefined, "train"); if (!i) { bx(L, [0.2, 0.66, 0], [0.4, 0.4, 0.46], g("#5E93C4"), "bois", undefined, M, undefined, "train"); cy(L, [-0.22, 0.62, 0], [0.18, 0.34, 0.18], g("#3E587E"), "bois", undefined, M, undefined, false); } for (const x of [-0.26, 0.26]) for (const z of [-0.27, 0.27]) cy(L, [x, 0.15, z], [0.3, 0.08, 0.3], g("#6E5A48"), "bois", [PI / 2, 0, 0], M, undefined, false); }
+  for (let i = 0; i < 4; i++) { const M = tr(null, [-4.9 + i * 1.02, 0, -8.2], [0, 0, 0]); bx(L, [0, 0.34, 0], [0.86, 0.3, 0.5], g(["#5E93C4", "#9CCDB4", "#C9BBE8", "#8FB6E2"][i]), "bois", undefined, M, undefined, "train"); if (!i) { bx(L, [0.2, 0.66, 0], [0.4, 0.4, 0.46], g("#5E93C4"), "bois", undefined, M, undefined, "train"); cy(L, [-0.22, 0.62, 0], [0.18, 0.34, 0.18], g("#3E587E"), "bois", undefined, M, undefined, false); } for (const x of [-0.26, 0.26]) for (const z of [-0.27, 0.27]) cy(L, [x, 0.15, z], [0.3, 0.08, 0.3], g("#6E5A48"), "bois", [PI / 2, 0, 0], M, undefined, false); }
   // le cheval à bascule
   const H = tr(null, [-11.0, 0, 2.6], [0, 0.9, 0]); for (const z of [-0.3, 0.3]) for (let i = 0; i < 7; i++) { const a = -0.55 + i * 0.183; bx(L, [2.2 * Math.sin(a), 0.07 + 2.2 * (1 - Math.cos(a)), z], [0.42, 0.1, 0.12], g("#B79A7A"), "bois", [0, 0, a], H, undefined, false); }
   bx(L, [0, 1.15, 0], [1.3, 0.5, 0.5], g("#D9C7AE"), "bois", undefined, H, undefined, "cheval"); for (const x of [-0.5, 0.5]) for (const z of [-0.2, 0.2]) bx(L, [x, 0.6, z], [0.16, 0.9, 0.14], g("#D9C7AE"), "bois", [0, 0, -x * 0.2], H, undefined, "cheval"); bx(L, [0.72, 1.62, 0], [0.34, 0.8, 0.32], g("#D9C7AE"), "bois", [0, 0, -0.35], H, undefined, false); bx(L, [1.02, 1.92, 0], [0.62, 0.32, 0.3], g("#D9C7AE"), "bois", undefined, H, undefined, false); for (let i = 0; i < 5; i++) bx(L, [0.52 + 0.06 * i, 1.35 + 0.18 * i, 0], [0.18, 0.2, 0.12], g("#7A9AC4"), "laine", undefined, H, undefined, false);

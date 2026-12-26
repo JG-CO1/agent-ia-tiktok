@@ -4,8 +4,7 @@ import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import { lisse, mel, pt, type V3 } from "../../../fleurs/poses";
 import { N, coup, m3, vue, type Donnees, type EtatA } from "../../commun";
 import { K, place, type Instants, type Seg } from "./coupe";
-import { VIS, yVis } from "./decor";
-import { MI, P6, LEVEE, REPOND, jeu, pres } from "./jeu";
+import { LEVEE, REPOND, jeu, pres } from "./jeu";
 import { brume } from "./lieu";
 
 type C = { c: CtxGen; d: Donnees; T: number; p: number; /** p lissé */ q: number; k: Instants };
@@ -23,7 +22,7 @@ export const FILM: PlanLong[] = [
   pl("QUA-2", "Le rideau, puis son ombre", ({ q, T, k }) => V(v2(m3([-0.7, 2.9, 0.9], [-0.2, 2.8, 0.7], q), coup(T, k.bouge + 0.12, 0.05)), [4.7, 2.4, -4], 47, [5.2, 2.4, -4])),
   pl("QUA-3", "Cent cadres, pas un visage : le miroir est tout au bout", ({ q }) => V(m3([3.0, 1.9, 5.6], [0.0, 2.0, 5.4], q), m3([0.9, 2.9, -4], [-1.9, 2.85, -4], q), 48, [0, 2.4, -4])),
   pl("QUA-4", "Un miroir à deux pattes traverse la salle", ({ q }) => V(m3([-2.2, 2.2, 9.8], [-1.2, 2.2, 9.1], q), m3([-0.7, 2.9, -1.4], [0.1, 2.9, 0], q), 44, [-0.4, 2, -0.6])),
-  pl("QUA-5", "Le poing s'arrête ; l'autre aussi", ({ q }) => V(pres(mel(4.4, 4.0, q), mel(5.4, 5.0, q), 2.5), pres(0.55, 0.1, 2.75), 46, pres(0.6, -0.8, 2.6), 0.1)),
+  pl("QUA-5", "Le poing s'arrête ; l'autre aussi", ({ q }) => V(pres(mel(5.0, 4.6, q), mel(6.1, 5.7, q), 2.5), pres(0.55, 0.1, 2.42), 47.5, pres(0.6, -0.8, 2.6), 0.1)),
   pl("QUA-6", "« T'es qui, toi ? »", ({ q }) => V(pres(mel(2.7, 2.4, q), mel(4.5, 4.2, q), 2.75), pres(0.35, -0.35, 2.95), 47, pres(-0.3, -0.7, 2.9), 0.25)),
   pl("QUA-7", "Il attend encore la réponse", ({ q }) => V(m3([-1.2, 2.3, 8.6], [-0.4, 2.5, 10.0], q), m3([1.0, 2.75, 0], [2.4, 2.75, -0.4], q), 46, [0.6, 2.4, 0.2])),
   // ---------------------------------------------------------------- La 60
@@ -41,11 +40,10 @@ export const FILM: PlanLong[] = [
   // ---------------------------------------------------------------- « Et toi ? »
   pl("QUI-1", "Gagné ? Il peut monter", ({ q }) => V(m3([2.2, 2.0, 8.0], [2.7, 2.1, 7.4], q), [1.7, 2.45, -2.4], 48, [2, 2, -2])),
   pl("QUI-2", "« Et toi, mon petit… comment il s'appelle ? »", ({ q }) => V(m3([4.4, 2.5, 4.4], [4.0, 2.35, 4.0], q), [1.3, 2.35, -2.2], 50, [0, 1.8, -1], 0.15)),
-  pl("QUI-3", "Il ouvre la bouche. Il ne trouve rien.", ({ q, p }) => V(m3([3.3, 2.15, 1.35], [3.55, 2.2, 0.35], 0.35 * p + 0.65 * q), [REPOND[0] - 0.05, REPOND[1] + 1.35, REPOND[2]], 42, [REPOND[0], REPOND[1] + 1.7, REPOND[2]], 0.4)),
+  pl("QUI-3", "Il ouvre la bouche. Il ne trouve rien.", ({ q, p }) => V(m3([3.3, 2.15, 1.35], [3.55, 2.2, 0.35], 0.35 * p + 0.65 * q), [REPOND[0] - 0.05, REPOND[1] + 1.52, REPOND[2]], 43, [REPOND[0], REPOND[1] + 1.7, REPOND[2]], 0.4)),
   // ---------------------------------------------------------------- Le grand
   pl("GRA-1", "Il sort la photo", ({ q, d, T }) => { const n = jeu(d, T).nino; return V(v2(n.p, m3([3.2, 1.5, 6.2], [2.7, 1.5, 5.4], q)), v2(n.p, [0.2, 1.5, 0]), 44, v2(n.p, [0, 1.5, 0])); }),
-  pl("GRA-2", "« Y avait que deux silhouettes : moi, et le grand »", ({ q, d, T }) => { const n = jeu(d, T).nino, f: V3 = pt(n.sq.torse, LEVEE); return V(pt(n.sq.torse, m3([-1.35, 1.8, -1.75], [-1.2, 1.7, -1.25], q) as V3), pt(n.sq.torse, [LEVEE[0] + 0.12, LEVEE[1] - 0.06, LEVEE[2]]), mel(42, 34, q), f, 0.1); }),
+  pl("GRA-2", "« Y avait que deux silhouettes : moi, et le grand »", ({ q, d, T }) => { const n = jeu(d, T).nino, f: V3 = pt(n.sq.torse, LEVEE); return V(pt(n.sq.torse, m3([-1.62, 1.7, -2.1], [-1.2, 1.68, -1.25], q) as V3), pt(n.sq.torse, [LEVEE[0] + 0.12, LEVEE[1] - 0.06, LEVEE[2]]), mel(41, 34, q), f, 0.1); }),
   pl("GRA-3", "Il monte ; il n'a presque plus de couleur", ({ q, d, T }) => { const n = jeu(d, T).nino; return V([mel(-1.6, -0.2, q), n.p[1] + mel(1.9, 1.1, q), 2.6], [n.p[0] * 0.9, n.p[1] + 1.45, n.p[2]], 46, n.p, 0.1); }),
 ];
 export const EP1: PlanLong[] = [];
-void [MI, P6, VIS, yVis];

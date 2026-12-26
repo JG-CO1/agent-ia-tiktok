@@ -16,14 +16,14 @@ export const coupe = (d: Donnees, nom: string): number => cut(d, ...ici(video(d)
 // ------------------------------------------------------------------ La ville : douze habitants, douze chiffres, douze tours de force
 /** [tour, x, z, orientation, échelle, vitesse (0 = sur place)] ; le douzième (10) saute d'un toit à l'autre, par-dessus la rue. */
 export const DOUZE: Array<[number, number, number, number, number, number]> = [
-  [1, -3.0, -7.4, 0.3, 1.02, 0], [4, 3.1, -7.7, -0.35, 1.0, 0.55], [0, -2.7, -13.4, 0.15, 1.06, 0.8], [6, 3.25, -14.6, -0.15, 1.04, 0.7], [7, -2.5, -21.5, 0.1, 1.04, 0.8], [8, 2.6, -20.6, -0.2, 1.04, 0],
-  [3, -1.6, -27.5, 0, 1.06, 0.9], [9, 1.5, -30.5, 0, 1.06, 0.8], [5, 4.9, -26.5, -0.3, 1.04, 0], [2, -5.4, -35.0, 0.4, 1.0, 0], [11, 0.2, -38.5, 0, 0.92, 0.6],
+  [1, -3.0, -7.4, 0.3, 1.02, 0], [4, 3.42, -7.7, -0.35, 1.0, 0.55], [0, -3.0, -13.4, 0.15, 1.06, 0.8], [6, 2.95, -14.6, -0.15, 1.04, 0.7], [7, -2.5, -21.5, 0.1, 1.04, 0.8], [8, 2.75, -20.6, -0.2, 1.04, 0],
+  [3, -1.6, -27.5, 0, 1.06, 0.9], [9, 1.5, -30.5, 0, 1.06, 0.8], [5, 2.9, -34.5, -0.3, 1.04, 0], [2, -5.4, -35.0, 0.4, 1.0, 0], [11, 0.2, -38.5, 0, 0.92, 0.6],
 ];
 export const SAUT = { a: [-6.2, yRue(-24.6) + 10.6, -24.6] as V3, b: [6.2, yRue(-24.6) + 9.4, -24.2] as V3 };
 export function ville(d: Donnees, T: number): ActeurM[] {
   const [t0, t1] = bornes(d, "ville"), j = arrive([[0.35, -30], [0.2, -6.6]], t1 + 0.5, 1.35), m = suit(j, T, ECH.nino, sol, { haut: { tete: [0.45 * Math.sin((T - t0) * 1.7), -0.12, 0] } });
   const N = perso("nino", m.p, m.ry, m.pose, F("normal", "haut", "doux", [0.3 * Math.sin((T - t0) * 1.7), -0.1]));
-  const ts = t1 - 1.75, D = 1.45, u = borne((T - ts) / D), s = Math.sin(PI * u), p: V3 = [mel(SAUT.a[0], SAUT.b[0], u), mel(SAUT.a[1], SAUT.b[1], u) + 12 * u * (1 - u), mel(SAUT.a[2], SAUT.b[2], u)];
+  const ts = t0 + 0.8, D = 1.05, u = borne((T - ts) / D), s = Math.sin(PI * u), p: V3 = [mel(SAUT.a[0], SAUT.b[0], u), mel(SAUT.a[1], SAUT.b[1], u) + 12 * u * (1 - u), mel(SAUT.a[2], SAUT.b[2], u)];
   const saute = habitant("h10", 10, p, PI / 2 - 0.5, { bg: [-2.4 * s, 0.5, -0.3], bd: [-2.0 * s, 0.6, -0.4], jg: [-1.1 * s, 0.1, 1.1 * s], jd: [0.5 * s, 0.1, 0.8 * s], tete: [-0.4, 0.2, 0] }, FACE.loin, { ech: 1.04, tour: false, etat: { enLair: true } });
   return [N, saute, ...DOUZE.map(([i, x, z, ry, e, v]) => {
     if (!v) return plantee(T, `h${i}`, i, au(x, z), ry, e);
@@ -86,7 +86,7 @@ export function vague(d: Donnees, T: number, z: number): number {
   return 1 - 0.46 * l(f) - 0.48 * l(v);
 }
 export const P_DIT: V3 = au(0, -5.4);
-const GENS_VIDE: Array<[number, number, number, number, number]> = [[0, -3.0, -13.2, 0.35, 1.08], [8, 3.1, -14.4, -0.3, 1.06], [3, -2.5, -21.6, 0.1, 1.06], [1, 2.3, -22.8, -0.1, 1.04], [7, -5.0, -36.2, 0, 1.06], [9, 5.0, -30.5, 0, 1.06]];
+const GENS_VIDE: Array<[number, number, number, number, number]> = [[0, -3.0, -13.2, 0.35, 1.08], [8, 3.1, -14.4, -0.3, 1.06], [3, -2.5, -21.6, 0.1, 1.06], [1, 2.3, -22.8, -0.1, 1.04], [10, -4.4, -37.5, 0, 1.06], [9, 5.0, -30.5, 0, 1.06]];
 /** Où est la bille « SAUVEGARDE » (dans sa main droite), et sa présence 0..1. */
 export function sauvegarde(d: Donnees, T: number, N: ActeurM): { p: V3; k: number } { const a = r(d, "abonne"); return { p: pt(paume(N.sq as SqP, "d"), [0.0, -0.05, 0.27]), k: k01(T, a + 0.22, a + 0.5) }; }
 export function videFilm(d: Donnees, T: number): ActeurM[] {
@@ -101,7 +101,7 @@ export function videFilm(d: Donnees, T: number): ActeurM[] {
 
 // ------------------------------------------------------------------ L'école : « ils m'appellent Zéro »
 const eN = ECH.nino, P_NC: V3 = [ROND[0], 0, ROND[2]];
-export const NIV_ENFANT = [3, 5, 2, 7, 4, 6, 1, 8];
+export const NIV_ENFANT = [3, 5, 2, 7, 4, 6, 8, 1];
 /** 0 = seul au milieu, il n'arrive pas à donner ; 1 = le cercle ; 2 = Elio à la grille. */
 export const partCour = (d: Donnees, T: number): 0 | 1 | 2 => (T < coupe(d, "ecole") ? 0 : T < coupe(d, "frere") ? 1 : 2);
 const QUEL = [2, 3, 7, 11, 5, 1, 9, 4];
@@ -123,7 +123,7 @@ export function zero(d: Donnees, T: number): ActeurM[] {
     const N = perso("nino", P_NC, 0, q, rate > 0.5 ? F("bas", "triste", "ferme", [0, 0.2]) : eff > 0.4 ? F("plisse", "inquiet", "pince") : F("bas", "inquiet", "ferme", [0, 0.3]), { plus: (L, sq) => sac(L, sq) });
     const pas = Math.min(3, Math.floor(Math.max(0, T - t0) / 0.95)), b = bond(T, t0 + 0.35 + 0.95 * pas, 0.52), km = borne((T - t0 - 0.35 - 0.95 * pas) / (b.t1 - t0 - 0.35 - 0.95 * pas)), zm = 2.4 - 0.9 * (pas + km); // la marelle, case après case
     const M = enfant(T, 0, [-6.55, b.y, zm], PI, b.enLair ? { enLair: true, pose: { bg: [-1.2, 0.8, -0.4], bd: [-1.2, 0.8, -0.4], jg: [-0.5, 0.1, 0.9], jd: [0.1, 0.05, 0.4], tete: [0, 0.1, 0] } } : { bg: [-0.6, 0.7, -0.4], bd: [-0.6, 0.7, -0.4], plie: 0.6 * b.plie });
-    return [N, M, enfant(T, 1, [3.6, 0, -4.6], -1.2, { bd: [-1.2, -0.1, -0.35], face: FACE.doux }), enfant(T, 2, [2.3, 0, -4.2], 1.6, { bg: [-1.15, -0.1, -0.35] }), enfant(T, 3, [-3.0, 0, -6.4], 0.4, { face: FACE.doux }), enfant(T, 4, [6.4, 0, -2.2], -0.7, { bd: G.hanche(), face: FACE.loin }), enfant(T, 5, [-9.0, 0, -1.2], 0.9)];
+    return [N, M, enfant(T, 1, [-3.5, 0, -4.6], -1.2, { bd: [-1.2, -0.1, -0.35], face: FACE.doux }), enfant(T, 2, [-4.8, 0, -4.2], 1.6, { bg: [-1.15, -0.1, -0.35] }), enfant(T, 3, [1.6, 0, -7.4], -0.2, { face: FACE.doux }), enfant(T, 4, [6.4, 0, -2.2], -0.7, { bd: G.hanche(), face: FACE.loin }), enfant(T, 5, [4.6, 0, -8.6], -0.4)];
   }
   if (k === 1) {
     const zz = cut(d, 1, 179), N = pers(T, "nino", P_NC, F("bas", "triste", "ferme", [0, 0.3]), { ry: PI - 0.35, tete: [0.05, mel(0.18, 0.42, k01(T, zz - 0.1, zz + 0.3)), 0], torse: mel(0.06, 0.14, k01(T, zz, zz + 0.3)), bg: [-0.2, 0.06, -0.5], bd: [-0.2, 0.06, -0.5] }, { plus: (L, sq) => sac(L, sq) });
@@ -139,7 +139,7 @@ export function zero(d: Donnees, T: number): ActeurM[] {
   const dos = pt(N.sq.torse, [0.24 * Math.sin(T * 11) * fen(T, z + 0.4, z + 0.55, z + 1.7, z + 1.9), 0.52 + 0.14 * Math.cos(T * 7), -0.72]), nq = pt(N.sq.torse, [0.5, 1.02, -0.1]);
   let qe = flechit(P_ELIO, ryE, eE, plante(P_ELIO, ryE, eE, { bg: mixM(REPOS, [-2.6, 0.3 + 0.2 * Math.sin(T * 10), -0.2], fen(T, tA - 1.6, tA - 1.3, tA - 0.6, tA - 0.3)), bd: REPOS, jg: [0], jd: [0], torse: 0.03 + 0.16 * pen, tete: [0, 0.18 + 0.04 * pen, 0] }), 0.18 * pen);
   qe = saisir(P_ELIO, ryE, eE, qe, { d: dos, g: nq }, k01(T, tA + 0.05, tA + 0.6));
-  return [perso("elio", P_ELIO, ryE, qe, pen > 0.4 ? F("joie", "doux", "sourire") : F("normal", "doux", "sourire"), { etat: { touche: ["nino"] } }), N, enfant(T, 1, [3.4, 0, -4.8], 0.6, { face: FACE.loin }), enfant(T, 4, [1.4, 0, -5.4], 0.5, { face: FACE.doux }), enfant(T, 6, [3.0, 0, -1.6], 1.4, { bd: G.leve(0.1 * Math.sin(T * 8)) })];
+  return [perso("elio", P_ELIO, ryE, qe, pen > 0.4 ? F("joie", "doux", "sourire") : F("normal", "doux", "sourire"), { etat: { touche: ["nino"] } }), N, enfant(T, 1, [3.4, 0, -4.8], 0.6, { face: FACE.loin }), enfant(T, 4, [1.4, 0, -5.4], 0.5, { face: FACE.doux })];
 }
 
 // ------------------------------------------------------------------ Le lendemain : toute la rue
@@ -147,7 +147,7 @@ export const P_PERRON: V3 = [0, PERRON.y, PERRON.z0 + 0.52];
 type Rang = { i: number; x: number; z: number; e: number; t: number };
 /** Les voisins, en rangs, une allée au milieu ; `t` = quand chacun baisse la tête. */
 export const FOULE: Rang[] = [];
-([[3.1, [-5.15, -2.7]], [4.7, [5.15]], [1.2, [-1.75, 1.9]], [-0.5, [-5.1, -3.2, 3.2]], [-2.1, [-1.7, 1.75]], [-3.7, [-5.1, -3.1, 3.1]], [-5.4, [-1.65, 1.65]], [-7.0, [-3.1, 3.15]]] as Array<[number, number[]]>).forEach(([z, X], q) => X.forEach((x, k) => { const i = q * 5 + k; FOULE.push({ i, x: x + 0.1 * (alea(i * 3) - 0.5), z: z + 0.2 * (alea(i * 7) - 0.5), e: 0.96 + 0.14 * alea(i * 5), t: 0.09 * (Math.abs(x) * 0.8 + q * 1.5) }); }));
+([[3.1, [-5.15, -2.7]], [4.7, [5.15]], [1.2, [-1.75, 1.9]], [-0.5, [-4.85, -3.1, 3.2]], [-2.1, [-1.7, 1.75]], [-3.7, [-5.1, -3.1, 3.1]], [-5.4, [-1.65, 1.65]], [-7.0, [-3.1, 3.15]]] as Array<[number, number[]]>).forEach(([z, X], q) => X.forEach((x, k) => { const i = q * 5 + k; FOULE.push({ i, x: x + 0.1 * (alea(i * 3) - 0.5), z: z + 0.2 * (alea(i * 7) - 0.5), e: 0.96 + 0.14 * alea(i * 5), t: 0.09 * (Math.abs(x) * 0.8 + q * 1.5) }); }));
 export const NIV_FOULE = [52, 37, 61, 48, 33, 45, 29, 57, 41, 38, 66, 35, 43, 54, 31, 49, 58, 36, 47];
 export const P_VLEND: V3 = au(2.05, 4.35), P_SEUL: V3 = au(0, 2.4), P_BAS: V3 = au(0.72, 4.05);
 /** 0 = devant la maison ; 1 = la voisine s'accroupit près de lui (« Oublie, petit ») ; 2 = tout le monde s'en va. */
@@ -176,7 +176,7 @@ export function lendemain(d: Donnees, T: number): ActeurM[] {
   const tour = fen(T, gd - 0.35, gd + 0.15, ob - 0.75, ob - 0.3), acc = k01(T, ob - 0.1, ob + 0.25), eV = ECH.voisine, vN = pt(N.sq.tete, [0, 0.4, 0]), ryV = k ? Math.atan2(P_BAS[0] - V[0], P_BAS[2] - V[2]) : mel(-0.32, -0.95, tour), bw = T < v0 - 0.12 ? k01(T, pi + 0.15, pi + 0.5) : 0;
   let q: Pose = { bg: REPOS, bd: REPOS, jg: [0], jd: [0], torse: 0.03 + 0.05 * acc, tete: bw > 0 ? [0, 0.55 * bw, 0] : regarde(V, ryV, eV, vN) }; q = flechit(V, ryV, eV, plante(V, ryV, eV, q), 0.24 * acc);
   q = saisir(V, ryV, eV, q, { g: [V[0] + 0.35, V[1] + 2.3, V[2] - 1.25] }, tour); if (acc > 0) q = saisir(V, ryV, eV, q, { g: pt(N.sq.torse, [-0.56, 0.98, 0.1]) }, k01(T, ob, ob + 0.4));
-  return [N, perso("voisine", V, ryV, q, bw > 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : k ? F("normal", "doux", "doux") : F("normal", "inquiet", "doux"), { ouv: dit(d, T, 1, 450, 462) as ActeurM["ouv"], etat: { touche: ["nino"] } }), ...foule];
+  return [N, perso("voisine", V, ryV, q, bw > 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : k ? F("normal", "doux", "doux") : F("normal", "inquiet", "doux"), { ouv: dit(d, T, 1, 450, 462) as ActeurM["ouv"], etat: { touche: ["nino"] } }), ...foule.filter((a) => !k || !["f2", "f4"].includes(a.id))];
 }
 
 // ------------------------------------------------------------------ Depuis : les couleurs reviennent de porte en porte
@@ -185,7 +185,7 @@ export const retour = (d: Donnees, T: number, z: number, rang = 0): number => { 
 export const T_ELIO = (d: Donnees): number => cut(d, 4, 348);
 /** 0 = la rue, 1 = le boulanger, 2 = la voisine et son fils. */
 export const partDepuis = (d: Donnees, T: number): 0 | 1 | 2 => (T < cut(d, 4, 332) ? 0 : T < coupe(d, "voisinefin") ? 1 : 2);
-const DUOS: Array<[number, number, number, number, number, number]> = [[0, 5, -2.5, -3.6, 0, 14], [3, 8, 2.5, -7.6, 1, 11], [7, 1, -2.7, -17.0, 2, 9], [2, 10, 2.9, -21.0, 3, 16], [4, 9, -2.7, -30.0, 4, 12]];
+const DUOS: Array<[number, number, number, number, number, number]> = [[0, 5, -2.5, -3.6, 0, 14], [3, 8, 2.5, -7.6, 1, 11], [7, 1, -2.7, -17.0, 2, 9], [2, 10, 2.45, -21.0, 3, 16], [4, 9, -2.7, -30.0, 4, 12]];
 /** Billes rendues : de la main de l'un à la main de l'autre, avancement 0..1. */
 export function echanges(d: Donnees, T: number, A: ActeurM[]): Array<{ a: V3; b: V3; k: number }> { const [t0] = bornes(d, "depuis"); return DUOS.flatMap(([i, k, , , g]) => { const x = A.find((q) => q.id === `u${i}`), y = A.find((q) => q.id === `u${k}`); return x && y ? [{ a: ou(x, "mainD"), b: ou(y, "mainG"), k: k01(T, t0 + 0.35 + 0.22 * g, t0 + 1.0 + 0.22 * g) }] : []; }); }
 export const NIV_DUO: Record<string, number> = Object.fromEntries(DUOS.flatMap(([i, j, , , , n]) => [[`u${i}`, n], [`u${j}`, n - 4]]));

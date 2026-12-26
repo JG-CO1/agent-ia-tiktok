@@ -8,7 +8,7 @@ import { assisSur, bond, flechit, mixP, plante, respire, saisir, suit, trajet, t
 import { F, FACE, apres, dit, m3, ou, perso, photo, tenu, type ActeurM, type Donnees, type Face } from "../../commun";
 import { K, bouche, phase, type Phase } from "./coupe";
 import { CACHE, CACHE_B, CH_ELIO, CH_NINO, COFFRE, DEDANS, ELIO_0, ELIO_1, GENOUX, LIT, MAIN_ARRET, PHOTO, POING, POING_BILLE, PRES, RY_GENOUX, RY_U, SEUIL, TABLE, U } from "./geo";
-import { accroupi, cap, garde, lever, plie, raide, vise } from "./poses";
+import { accroupi, auSol, cap, garde, leverSur, plie, raide, vise } from "./poses";
 import { assise } from "./mesures";
 
 export const E = 1.02, N = 0.72, G = 1.75, FEM = 0.98;
@@ -44,15 +44,15 @@ export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
     const q = k.pleure;
     if (T >= q.leve) { // il se relève, recule, se cogne au linteau, sort à reculons, puis s'en va dans la rue
       const deb = k01(T, q.leve, q.leve + 0.75), v = 3.1 / Math.max(0.6, q.dehors - q.part - 0.1);
-      if (T < q.part) { const H = GENOUX, ry = mel(RY_GENOUX, 0.55, deb); let pose = mixP(solPose(d, T), plante(H, ry, G, { ...raide(T), torse: 0.22 }), deb); pose = saisir(H, ry, G, pose, { g: poingContre(H, ry) }, deb); pose.tete = vise(H, ry, G, pose, TETE_N, 0.8); return { p: H, ry, pose, face: FACE.pleure, ouv: 0, dehors: false }; }
-      const R = trajet([[0, -8.4], [0.15, -5.6], [1.35, -3.9], [GENOUX[0], GENOUX[2]]], 0, v * 1.95, { ry0: 0, ryFin: 0.55 }), tb = q.part + R.t1, Tb = R.t1 - (T - q.part);
+      if (T < q.part) { const H = GENOUX, ry = mel(RY_GENOUX, 0.55, deb); let pose = auSol(H, ry, G, mixP(solPose(d, T), plante(H, ry, G, { ...raide(T), torse: 0.22 }), deb)); pose = saisir(H, ry, G, pose, { g: poingContre(H, ry), d: poingContre(H, ry, -0.25) }, deb); pose.tete = vise(H, ry, G, pose, TETE_N, 0.8); return { p: H, ry, pose, face: FACE.pleure, ouv: 0, dehors: false }; }
+      const R = trajet([[0, -8.4], [0.15, -5.6], [1.35, -3.9], [GENOUX[0], GENOUX[2]]], 0, v * 2.35, { ry0: 0, ryFin: 0.55 }), tc = R.t1 - tempsA(R, -5.35), u = T - q.part, STOP = 0.42, tb = q.part + R.t1 + STOP, Tb = R.t1 - (u < tc ? u : u < tc + STOP + 0.05 ? tc + (0.05 * (u - tc)) / (STOP + 0.05) : u - STOP);
       if (T < tb) {
-        const z = suit(R, Tb, G).p[2], cogne = q.part + R.t1 - tempsA(R, -5.3), choc = Math.exp(-Math.max(0, T - cogne) / 0.16) * (T >= cogne ? 1 : 0), f = 0.12 + 0.88 * k01(T, cogne + 0.05, cogne + 0.4) * (1 - k01(z, -8.4, -7.9)), q0 = plie(raide(T), f), m = suit(R, Tb, G, () => 0, { haut: { torse: (q0.torse ?? 0) + 0.16 * choc, tete: [0, (q0.tete?.[1] ?? 0) + 0.35 * choc, 0], bg: mixM(q0.bg, [-0.9, -0.2, -1.6], 0.8), bd: q0.bd } });
+        const z = suit(R, Tb, G).p[2], cogne = q.part + tc, choc = Math.exp(-Math.max(0, T - cogne) / 0.16) * (T >= cogne ? 1 : 0), f = 0.12 + 0.88 * k01(T, cogne + 0.06, cogne + 0.42) * (1 - k01(z, -8.4, -7.9)), q0 = plie(raide(T), f), m = suit(R, Tb, G, () => 0, { haut: { torse: (q0.torse ?? 0) + 0.16 * choc, tete: [0, (q0.tete?.[1] ?? 0) + 0.35 * choc, 0], bg: mixM(q0.bg, [-0.9, -0.2, -1.6], 0.8), bd: mixM(q0.bd, [-0.7, -0.25, -1.9], 0.85) } });
         return { p: m.p, ry: m.ry, pose: m.pose, face: FACE.pleure, ouv: 0, dehors: z < -6.4 };
       }
       const j = trajet([[0, -8.4], [0.4, -12], [-0.5, -24], [0, -40]], tb + 0.1, 2.0, { ry0: 0 }), m = suit(j, T, G, (_x, z) => 0.05 * Math.max(0, -8 - z), { haut: { torse: 0.22, tete: [0, 0.3, 0], bg: [-0.9, -0.2, -1.6] } }); return { p: m.p, ry: m.ry, pose: m.pose, face: FACE.pleure, ouv: 0, dehors: true };
     }
-    if (T < q.baisse + 0.9) { const j = trajet([[DEDANS[0], DEDANS[2]], [GENOUX[0], GENOUX[2]]], q.baisse, 1.7, { ry0: RY_IN1, ryFin: RY_GENOUX }), m = suit(j, T, G, () => 0, { haut: { bg: saisir(DEDANS, RY_IN1, G, raide(T), { g: MAIN_G }, 1).bg } }), pose = { ...m.pose }; pose.tete = vise(m.p, m.ry, G, pose, TETE_N, 0.9); return { p: m.p, ry: m.ry, pose, face: FACE.vide, ouv: 0, dehors: false }; }
+    if (T < q.baisse + 0.9) { const j = trajet([[DEDANS[0], DEDANS[2]], [GENOUX[0], GENOUX[2]]], q.baisse, 1.7, { ry0: RY_IN1, ryFin: RY_GENOUX }), m = suit(j, T, G, () => 0, { haut: { bg: saisir(DEDANS, RY_IN1, G, raide(T), { g: MAIN_G }, 1).bg, bd: [0.42, -0.02, -0.25] } }), pose = { ...m.pose }; pose.tete = vise(m.p, m.ry, G, pose, TETE_N, 0.9); return { p: m.p, ry: m.ry, pose, face: FACE.vide, ouv: 0, dehors: false }; }
     const pose = solPose(d, T), mu = T > q.larme, tou = T > q.joue - 0.3;
     return { p: GENOUX, ry: RY_GENOUX, pose, face: tou ? F("normal", "inquiet", ouv ? "triste" : "ferme", T > q.regarde ? [0.3, 0.6] : [0, 0.2], [], 1) : mu ? F("normal", "triste", "ferme", [0, 0.1], [], 1) : T > q.vu ? F("normal", "plat", "ferme") : FACE.vide, ouv, dehors: false };
   }
@@ -60,16 +60,16 @@ export function geant(d: Donnees, T: number, ph: Phase): Geant | null {
 }
 /** Instant du trajet où il passe à l'abscisse z (il recule : le trajet est joué à l'envers). */
 function tempsA(R: ReturnType<typeof trajet>, z: number): number { let a = 0, b = R.t1; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (suit(R, m, 1).p[2] < z) a = m; else b = m; } return a; }
-const poingContre = (p: V3, ry: number): V3 => [p[0] + 1.1 * Math.sin(ry) + 0.55 * Math.cos(ry), 2.35, p[2] + 1.1 * Math.cos(ry) - 0.55 * Math.sin(ry)];
+const poingContre = (p: V3, ry: number, c = 0.55): V3 => [p[0] + 1.1 * Math.sin(ry) + c * Math.cos(ry), c > 0 ? 2.35 : 2.55, p[2] + 1.1 * Math.cos(ry) - c * Math.sin(ry)];
 /** Sa paume ouverte, à hauteur de poitrine d'Elio : la bille y vient toute seule. */
 export const MAIN_G: V3 = (() => { const r = RY_IN1; return [DEDANS[0] + 1.05 * Math.sin(r) + 0.95 * Math.cos(r), 2.45, DEDANS[2] + 1.05 * Math.cos(r) - 0.95 * Math.sin(r)] as V3; })();
 /** Au sol, le buste couché, la main qui avance vers l'enfant, puis qui touche sa propre joue. */
 function solPose(d: Donnees, T: number): Pose {
   const q = K(d).pleure, bas = k01(T, q.baisse + 0.75, q.sol), rel = k01(T, q.quoi - 0.2, q.joue - 0.15), kk = mel(0.25, 1, bas) * (1 - 0.52 * rel);
-  let p = mixP(plante(GENOUX, RY_GENOUX, G, { ...raide(T), torse: 0.3 }), accroupi(T, kk), k01(T, q.baisse + 0.7, q.baisse + 1.5));
+  let p = auSol(GENOUX, RY_GENOUX, G, mixP(plante(GENOUX, RY_GENOUX, G, { ...raide(T), torse: 0.3 }), accroupi(T, kk), k01(T, q.baisse + 0.88, q.baisse + 1.75)));
   p = saisir(GENOUX, RY_GENOUX, G, p, { g: m3(POING_BILLE, [POING_BILLE[0] - 0.5, 1.15, POING_BILLE[2] - 0.25], rel) }, bas);
-  const av = k01(T, q.tend, q.stop), tr = apres(T, q.stop - 0.1, 0.5), M: V3 = [mel(MAIN_ARRET[0] - 1.0, MAIN_ARRET[0], av), mel(0.25, MAIN_ARRET[1], av) + tremble(T, 0.03 * tr), mel(MAIN_ARRET[2] - 0.75, MAIN_ARRET[2], av) + tremble(T + 3, 0.022 * tr)];
-  const avant = saisir(GENOUX, RY_GENOUX, G, p, { d: M }, bas); avant.tete = vise(GENOUX, RY_GENOUX, G, avant, TETE_N, k01(T, q.baisse + 0.6, q.baisse + 1.2), 0.24 * (1 - rel)); if (rel <= 0) return avant;
+  const av = k01(T, q.tend, q.stop), tr = apres(T, q.stop - 0.1, 0.5), M: V3 = [mel(MAIN_ARRET[0] - 1.0, MAIN_ARRET[0], av), mel(0.5, MAIN_ARRET[1], av) + tremble(T, 0.03 * tr), mel(MAIN_ARRET[2] - 0.75, MAIN_ARRET[2], av) + tremble(T + 3, 0.022 * tr)];
+  const avant = saisir(GENOUX, RY_GENOUX, G, p, { d: M }, bas); avant.tete = vise(GENOUX, RY_GENOUX, G, avant, m3(TETE_N, [4.7, 1.5, -0.35], 0.75 * tenu(T, q.larme - 0.1, q.quoi - 0.1, 0.5)), k01(T, q.baisse + 0.6, q.baisse + 1.2), 0.06 * (1 - rel)); if (rel <= 0) return avant;
   const jo = joueCible(avant, p), r = k01(T, q.regarde, q.regarde + 0.55), C = m3(jo, devantLui(), r), monte = k01(T, q.quoi + 0.05, q.joue); const fini = saisir(GENOUX, RY_GENOUX, G, { ...p, tete: avant.tete }, { d: m3(M, C, monte) }, 1);
   fini.tete = vise(GENOUX, RY_GENOUX, G, fini, m3(TETE_N, devantLui(), 0.9 * r), 1, 0.1); return fini;
 }
@@ -86,21 +86,22 @@ export function elio(d: Donnees, T: number, ph: Phase): ActeurM | null {
     const ri = T > k.poing.saut + 0.1; return D(p, 0, q, ri ? FACE.sourit : T > k.poing.tend - 0.3 ? FACE.doux : FACE.calme, { style: { pied: "#E9EEF4", semelle: "#D5DEE8" }, etat: { saisit: ["lit", "~couette", "~matelas"] } });
   }
   if (ph === "doree") {
-    const p: V3 = [-16.55, 0, -4.35], ry = 2.62, o = k.doree, kt = k01(T, o.ouvre - 0.75, o.ouvre + 0.05), ref = k01(T, o.bats - 0.1, o.bats + 0.5) , B = MAIN_BILLE; let q = saisir(p, ry, E, plante(p, ry, E, { ...debout(T, 1), torse: 0.1 }), { g: m3([B[0], B[1] - 0.12, B[2]], [p[0] + 0.62, 1.55, p[2] - 0.62], ref) }, kt);
-    q = { ...q, bd: mixM(q.bd, [-1.15 - 0.12 * Math.sin((T - o.bats) * 2.4), 0.05, -1.35], tenu(T, o.bats + 0.35, o.regarde - 0.1, 0.4)) }; q.tete = vise(p, ry, E, q, m3(m3(B, ninoTete(d, T, ph), k01(T, o.dit - 0.2, o.dit + 0.3)), [-15.4, 7.5, -30], k01(T, o.regarde + 0.2, o.regarde + 1.0)), 0.9);
+    const p: V3 = [-16.55, 0, -4.4], ry = 2.05, o = k.doree, kt = k01(T, o.ouvre - 0.75, o.ouvre + 0.05), ref = k01(T, o.bats - 0.1, o.bats + 0.5) , B = MAIN_BILLE; let q = saisir(p, ry, E, plante(p, ry, E, { ...debout(T, 1), torse: 0.1 }), { g: m3([B[0], B[1] - 0.12, B[2]], [p[0] + 0.62, 1.55, p[2] - 0.62], ref) }, kt);
+    q = { ...q, bd: mixM(q.bd, [-0.95 - 0.1 * Math.sin((T - o.bats) * 2.4), -0.3, -1.95], tenu(T, o.bats + 0.35, o.regarde - 0.1, 0.4)) }; q.tete = vise(p, ry, E, q, m3(m3(B, ninoTete(d, T, ph), k01(T, o.dit - 0.2, o.dit + 0.3)), [-15.4, 7.5, -30], k01(T, o.regarde + 0.2, o.regarde + 1.0)), 0.9);
     return D(p, ry, q, T > o.bats ? F("normal", "doux", "doux", [0.2, 0]) : FACE.doux);
   }
   if (ph === "pates") {
     const o = k.pates, r = CH_ELIO.ry, rec = 0.5 * k01(T, o.leve - 0.3, o.leve + 0.1), P0 = CH_ELIO.p, A: V3 = [P0[0] - rec * Math.sin(r), 0, P0[2] - rec * Math.cos(r)], fige = k01(T, o.fige, o.fige + 0.18), leve = borne((T - o.leve - 0.08) / 0.62);
     if (leve < 1) {
       const u = mange(T, 0.35), bol: V3 = surTable(CH_ELIO.p, 0.62, 0.5), M: V3 = m3([bol[0], 1.72, bol[2]], [A[0] + 0.34 * Math.sin(r), 2.12, A[2] + 0.34 * Math.cos(r)], u * (1 - fige)), g: V3 = surTable(CH_ELIO.p, 0.62, -0.5);
-      const s = saisir(A, r, E, { ...assisSur(T, assise.elio, E, 1), torse: 0.12 + 0.05 * u * (1 - fige) }, { d: M, g }, 1 - lisse(leve)), S: V3 = [mel(A[0], P0[0], lisse(leve)), 0, mel(A[2], P0[2], lisse(leve))], q = lever(S, r, E, s, T, leve), por = k01(T, o.toc[0] + 0.12, o.toc[0] + 0.5);
+      const s = saisir(A, r, E, { ...assisSur(T, assise.elio, E, 1), torse: 0.12 + 0.05 * u * (1 - fige) }, { d: M, g }, 1 - lisse(leve)), S: V3 = [mel(A[0], P0[0], lisse(leve)), 0, mel(A[2], P0[2], lisse(leve))], q = leverSur(S, P0, r, E, s, T, leve), por = k01(T, o.toc[0] + 0.12, o.toc[0] + 0.5);
       q.tete = vise(S, r, E, q, m3(m3([bol[0], 1.6, bol[2]], ninoTete(d, T, ph), 0.5 + 0.5 * Math.sin(T * 0.9)), T > o.toc[2] + 1.2 ? [4.6, 2.4, -9] : [0.2, 2.4, -6], por), 0.9);
       return D(S, r, q, T > o.eteint + 1.6 ? F("grand", "inquiet", "ferme", [0.2, 0]) : fige > 0.3 ? F("normal", "plat", "ferme", [0.4, 0]) : FACE.doux, { etat: { saisit: ["chaise", "~coussin", "dossier", "table"] } });
     }
     const j1 = trajet([[P0[0], P0[2]], [1.75, 0.1], [PRES[0], PRES[2]]], o.vers - 0.05 - (k.F ? 0.35 : 0.3), 2.6, { ry0: r, ryFin: 1.39 });
     if (T < o.va) { const m = suit(j1, T, E), ar = k01(T, o.pousse - 0.45, o.pousse - 0.05), q = saisir(m.p, m.ry, E, { ...m.pose, torse: (m.pose.torse ?? 0) + 0.2 * ar }, { d: mainEpaule(d, T, ph) }, ar); q.tete = vise(m.p, m.ry, E, q, T < o.vers ? [4.6, 2.4, -9] : ninoTete(d, T, ph), 0.9); return D(m.p, m.ry, q, T < o.vers + 0.1 ? F("grand", "inquiet", "ferme", [0.3, 0]) : F("normal", "inquiet", "ferme"), { etat: { touche: ["nino"] } }); }
-    const j2 = trajet([[PRES[0], PRES[2]], [0.6, -1.5], [ELIO_0[0], ELIO_0[2]]], o.va, 3.0, { ry0: 1.39, ryFin: RY_E0 }), m = suit(j2, T, E); return D(m.p, m.ry, m.pose, FACE.decide);
+    // « Et tu sors pas. » : penché vers lui, le doigt vers le sol ; puis il se redresse et regarde la porte
+    const ry = cap(PRES, TETE_N), dr = k01(T, o.va + 1.05, o.va + 1.5); let q = plante(PRES, ry, E, { ...debout(T, 1), torse: 0.42 * (1 - dr) + 0.03 }); q = saisir(PRES, ry, E, q, { d: [TETE_N[0] - 0.42, 1.35 + 0.06 * Math.sin(T * 9), TETE_N[2] - 0.62] }, 1 - dr); q.tete = vise(PRES, ry, E, q, m3(TETE_N, [0.4, 2.6, -8], dr), 0.95); return D(PRES, ry, q, dr > 0.3 ? FACE.decide : F("normal", "inquiet", "doux"), { etat: { touche: ["nino"] } });
   }
   if (ph === "manteau") { const o = k.manteau, ref = k01(T, o.refuse - 0.2, o.refuse + 0.15), pd = m3([0, 0, 0], [0.12, 0, -0.16], ref), p: V3 = [ELIO_0[0] + pd[0], 0, ELIO_0[2] + pd[2]], j = trajet([[ELIO_0[0], ELIO_0[2]], [ELIO_0[0] + 0.22, ELIO_0[2] - 0.3]], o.refuse - 0.25, 1.2, { ry0: RY_E0, ryFin: RY_E0 }), m = suit(j, T, E); void p; const h = geant(d, T, ph)!, q = mixP(m.pose, plante(m.p, m.ry, E, garde(T), 0.28), T < o.refuse - 0.3 ? 1 : 0); q.tete = vise(m.p, m.ry, E, q, [h.p[0], Math.min(4.2, 3.0 + 0.3 * (h.p[2] + 7)), h.p[2]], 0.9); return D(m.p, m.ry, q, ref > 0.3 ? FACE.decide : F("normal", "inquiet", "ferme", [0, -0.3])); }
   if (ph === "quatre" || ph === "pleure" || ph === "photo" || ph === "mere") {
@@ -125,7 +126,7 @@ const mange = (T: number, g: number): number => { const u = (T * 0.42 + g) % 1; 
 /** Un point sur la nappe, vu d'une chaise : `av` devant, `c` de côté (+ = à droite du convive). */
 export function surTable(ch: V3, av: number, c: number): V3 { const r = cap(ch, TABLE.c); return [ch[0] + av * Math.sin(r) - 0.62 * c * Math.cos(r), 1.5, ch[2] + av * Math.cos(r) + 0.62 * c * Math.sin(r)]; }
 /** Le point où se tient la bille dorée, à la fenêtre. */
-export const MAIN_BILLE: V3 = [-15.85, 1.92, -4.95];
+export const MAIN_BILLE: V3 = [-15.9, 1.86, -5.0];
 const NINO_FEN: V3 = [-15.15, 0, -4.3];
 const ninoTete = (d: Donnees, T: number, ph: Phase): V3 => ph === "poing" ? [LIT.x, 1.75 + bond(T, K(d).poing.saut - 0.2, 0.55).y, mel(1.2, -0.75, k01(T, K(d).poing.court, K(d).poing.tend + 0.6))] : ph === "doree" ? [NINO_FEN[0], 1.75, NINO_FEN[2] - 0.1] : ph === "pates" && T < K(d).pates.pousse + 0.15 ? [CH_NINO.p[0], 2.1, CH_NINO.p[2]] : TETE_N;
 const mainEpaule = (d: Donnees, T: number, ph: Phase): V3 => { const h = ninoTete(d, T, ph), b = k01(T, K(d).pates.pousse, K(d).pates.pousse + 0.35); return [CH_NINO.p[0] - 0.5, 1.95 - 0.22 * b, h[2] - 0.08]; };
@@ -134,10 +135,11 @@ function cache(T: number, B = false, rentre = 0): { p: V3; ry: number; pose: Pos
   const s = B ? -1 : 1, c = B ? CACHE_B : CACHE, p: V3 = [c[0] - 0.3 * rentre * s * U[0], 0, c[2] - 0.3 * rentre * s * U[2]], ry = B ? RY_U + PI : RY_U, q = accroupi(T, 0.62); q.torse = 1.12 + 0.012 * Math.sin(T * 2.1); q.tete = [0, -0.92, 0];
   const o = (a: number, b: number, y: number): V3 => [p[0] + a * Math.sin(ry) + b * Math.cos(ry), y, p[2] + a * Math.cos(ry) - b * Math.sin(ry)]; return { p, ry, pose: saisir(p, ry, N, q, { g: o(0.78, 0.36, 0.1), d: o(0.78, -0.36, 0.1) }, 1) };
 }
+const mixT = (a: Pose["tete"], b: Pose["tete"], k: number): [number, number, number] => [0, 1, 2].map((i) => mel(a?.[i] ?? 0, b?.[i] ?? 0, k)) as [number, number, number];
 export function nino(d: Donnees, T: number, ph: Phase): ActeurM | null {
   const k = K(d), ouv = bouche(d, T, "nino"), D = (p: V3, ry: number, pose: Pose, face: Face, o: Parameters<typeof perso>[5] = {}) => perso("nino", p, ry, pose, face, { ouv, ...o });
   if (ph === "zero") { const c = cache(T, true), q = { ...c.pose }; q.tete = [0.1 * Math.sin(T * 0.8), -0.98, 0.05]; return D(c.p, c.ry, q, T > k.ouv.zero + 1.6 ? F("grand", "inquiet", "ferme", [0, -0.1]) : FACE.peur); }
-  if (ph === "ouv") { const c = cache(T); return D(c.p, c.ry, c.pose, FACE.peur); }
+  if (ph === "ouv") return null; // on ne sait pas encore qu'il est là
   if (ph === "poing") {
     const o = k.poing, x = LIT.x, fin: V3 = [x, 0, -0.78], j = trajet([[-10.0, 3.2], [-10.7, 1.4], [fin[0], fin[2]]], o.court, 3.7, { ry0: PI, ryFin: PI }), m = suit(j, T, N, () => 0, { amp: 1.3 }), b = bond(T, o.saut - 0.2, 0.55), p: V3 = [m.p[0], b.y, m.p[2]]; let q = m.pose;
     if (!m.enMarche && T > o.court) { q = plante([p[0], 0, p[2]], m.ry, N, respire(debout(T, 2), T, 0, 0.35)); if (b.plie > 0.004) q = flechit([p[0], 0, p[2]], m.ry, N, q, b.plie); if (b.enLair) q = { ...q, jg: [-0.35, 0.05, 0.75], jd: [0.1, 0.05, 0.9], pg: 0.5, pd: 0.5 }; const mo = k01(T, o.saut - 0.22, o.saut - 0.02), re = k01(T, o.saut + 0.14, o.saut + 0.4); q = saisir(p, m.ry, N, q, { g: [POING[0], POING[1], POING[2] + 0.06] }, mo * (1 - re)); q.bg = mixM(q.bg, [-2.7, 0.3, -0.3], re * (1 - k01(T, o.saut + 0.8, o.saut + 1.3))); q.tete = vise(p, m.ry, N, q, [LIT.x, 2.35, -2.3], 0.8); }
@@ -146,31 +148,34 @@ export function nino(d: Donnees, T: number, ph: Phase): ActeurM | null {
   if (ph === "doree") { const o = k.doree, ry = 3.35, pen = k01(T, o.penche - 0.1, o.penche + 0.7) * (1 - k01(T, o.dit - 0.3, o.dit + 0.3)), q0 = plante(NINO_FEN, ry, N, { ...debout(T, 2), torse: 0.12 + 0.3 * pen, bg: [-0.5, 0.1, -0.9], bd: [-0.6, 0.12, -1.0] }), q = { ...q0 }; q.tete = vise(NINO_FEN, ry, N, q, m3(m3(MAIN_BILLE, [-16.55, 2.45, -4.4], k01(T, o.dit, o.dit + 0.3)), [-15.3, 6.5, -30], k01(T, o.regarde + 0.4, o.regarde + 1.2)), 0.95); return D(NINO_FEN, ry, q, T < o.dit ? (T > o.ouvre ? FACE.etonne : FACE.doux) : F("normal", "haut", "doux")); }
   if (ph === "pates") {
     const o = k.pates, r = CH_NINO.ry, P = CH_NINO.p; if (T >= o.cache) { const c = cache(T, false, 0.5 * (1 - k01(T, o.cache + 0.5, o.cache + 1.2))), q = { ...c.pose }; return D(c.p, c.ry, q, FACE.peur); }
-    const f = k01(T, o.fige, o.fige + 0.2), u = mange(T, 0.0) * (1 - f), bol = surTable(P, 0.62, 0.5), M: V3 = m3([bol[0], 1.72, bol[2]], [P[0] + 0.36 * Math.sin(r), 1.88, P[2] + 0.36 * Math.cos(r)], u), de = k01(T, o.pousse + 0.05, o.cache), p: V3 = [P[0] + 0.28 * de * Math.sin(r), 0, P[2] + 0.28 * de * Math.cos(r)], a = assisSur(T, assise.nino * (1 - 0.35 * de), N, 2), q = saisir(p, r, N, { ...a, torse: 0.1 + 0.3 * de }, { d: M, g: surTable(P, 0.55, -0.5) }, 1);
+    const f = k01(T, o.fige, o.fige + 0.2), u = mange(T, 0.0) * (1 - f), bol = surTable(P, 0.62, 0.5), M: V3 = m3([bol[0], 1.72, bol[2]], [P[0] + 0.36 * Math.sin(r), 1.88, P[2] + 0.36 * Math.cos(r)], u), de = k01(T, o.pousse + 0.05, o.cache), p: V3 = [P[0] + 0.1 * de * Math.sin(r), 0, P[2] + 0.1 * de * Math.cos(r)], a = assisSur(T, assise.nino * (1 - 0.35 * de), N, 2), q = saisir(p, r, N, { ...a, torse: 0.1 + 0.06 * de }, { d: M, g: surTable(P, 0.55, -0.5) }, 1);
     const vE: V3 = T > o.leve ? [mel(1.9, PRES[0], k01(T, o.vers - 0.3, o.vers + 0.5)), 2.5, mel(1.2, PRES[2], k01(T, o.vers - 0.3, o.vers + 0.5))] : [CH_ELIO.p[0], 2.3, CH_ELIO.p[2]]; q.tete = vise(p, r, N, q, T < o.fige ? m3([bol[0], 1.5, bol[2]], vE, 0.5 - 0.5 * Math.sin(T * 0.9)) : m3(vE, [5.0, 2.6, -8], tenu(T, o.eteint - 0.2, o.eteint + 2.0, 0.4)), 0.9);
     return D(p, r, q, T < o.fige ? F("joie", "doux", "doux") : T > o.eteint ? FACE.inquiet : F("normal", "haut", "ferme"), { etat: { saisit: ["chaise", "~coussin", "dossier", "table"], touche: ["elio"] } });
   }
   if (ph === "manteau" || ph === "quatre" || ph === "pleure") {
-    const o = k.pleure, peur = ph === "pleure" ? fen(T, o.vu + 0.2, o.vu + 0.7, o.rouvert < Infinity ? o.rouvert + 0.2 : o.larme, (o.rouvert < Infinity ? o.rouvert : o.larme) + 1.0) : 0.25, c = cache(T, false, 0.35 * peur), q = { ...c.pose }, h = geant(d, T, ph); if (h) { const A = perso("n99", h.p, h.ry, h.pose, FACE.vide), t = ou(A, "tete"); q.tete = vise(c.p, c.ry, N, q, ph === "quatre" && T > k.quatre.clig ? [ELIO_1[0], 2.2, ELIO_1[2]] : t, 0.75, 0, [0.9, 1.35]); }
-    const clos = ph === "pleure" && T > o.ferme + 0.1 && T < o.rouvert; return D(c.p, c.ry, q, clos ? F("ferme", "inquiet", "pince") : ph === "pleure" && T > (o.rouvert < Infinity ? o.rouvert : o.larme) ? F("grand", "haut", "o") : ph === "pleure" && T > o.part ? FACE.triste : FACE.peur);
+    const o = k.pleure, peur = ph === "pleure" ? fen(T, o.vu + 0.2, o.vu + 0.7, o.rouvert < Infinity ? o.rouvert + 0.2 : o.larme, (o.rouvert < Infinity ? o.rouvert : o.larme) + 1.0) : 0.25, c = cache(T, false, 0.35 * peur), q = { ...c.pose }, h = geant(d, T, ph); if (h) { const A = perso("n99", h.p, h.ry, h.pose, FACE.vide), t = ou(A, "tete"); q.tete = vise(c.p, c.ry, N, q, (ph === "quatre" && T > k.quatre.clig) || (ph === "pleure" && T > o.seul) ? [ELIO_1[0], 2.2, ELIO_1[2]] : t, 0.75, 0, [0.9, 1.35]); }
+    const clos = ph === "pleure" && T > o.ferme + 0.1 && T < o.rouvert, cote = ph === "pleure" && o.ferme < Infinity ? tenu(T, o.ferme - 0.15, o.rouvert - 0.25, 0.45) : 0; if (cote > 0.01) q.tete = mixT(q.tete, vise(c.p, c.ry, N, q, [TETE_N[0] + 2.0, 0.95, TETE_N[2] - 2.6], 1, 0, [1.15, 1.35]), cote); return D(c.p, c.ry, q, clos ? F("ferme", "inquiet", "pince") : ph === "pleure" && T > o.part + 0.6 ? FACE.triste : ph === "pleure" && T > (o.rouvert < Infinity ? o.rouvert : o.larme) ? F("grand", "haut", "o") : FACE.peur);
   }
   if (ph === "photo") return ninoPhoto(d, T, ouv);
-  if (ph === "mere") { const o = k.mere, j = trajet([[-9.6, -2.15], [-7.6, -2.3], [-5.9, -3.9], [-3.6, -4.75], [-1.2, -4.7], [0, -5.4], [0, -9.5]], o.a - 0.15, 1.95, { ry0: PI / 2 }), m = suit(j, T, N), q = { ...m.pose }; q.tete = vise(m.p, m.ry, N, q, [MERE[0], 2.2, MERE[2]], 0.85 * tenu(T, o.lache + 0.1, o.fin - 1.0, 0.35, 0.8)); return D(m.p, m.ry, q, F("normal", "plat", "ferme"), { n: 41 }); }
+  if (ph === "mere") { const o = k.mere, j = trajet([[-9.6, -2.15], [-7.6, -2.3], [-5.9, -3.2], [-3.4, -3.9], [-1.2, -4.5], [0, -5.4], [0, -9.5]], o.a - 0.15, 1.95, { ry0: PI / 2 }), m = suit(j, T, N), q = { ...m.pose }; q.tete = vise(m.p, m.ry, N, q, [MERE[0], 2.2, MERE[2]], 0.85 * tenu(T, o.lache + 0.1, o.fin - 1.0, 0.35, 0.8)); return D(m.p, m.ry, q, F("normal", "plat", "ferme"), { n: 41 }); }
   const p: V3 = [-15.6, 0, -3.2]; return D(p, 0, plante(p, 0, N, debout(T, 2)), FACE.triste, { n: 1 });
 }
 /** Il monte sur le coffre, décroche la photo, puis il refait le geste, seul. */
 function ninoPhoto(d: Donnees, T: number, ouv: 0 | 1 | 2): ActeurM {
   const o = K(d).photo; const face = T > o.comment - 0.2 ? F("bas", "triste", ouv ? "triste" : "ferme", [0.1, 0.3]) : T > o.pret1 + 0.6 ? F("normal", "triste", "ferme", [0, 0]) : FACE.triste;
-  if (T < o.voulu - 0.09) { const y = COFFRE.s[1], p: V3 = [-8.86, y, PHOTO[2]], ry = PI / 2, dec = k01(T, o.tient - 0.45, o.tient + 0.35), P0: V3 = PHOTO, P1: V3 = [p[0] + 0.5, y + 1.25, p[2]], c = m3([P0[0] - 0.02, P0[1], P0[2]], P1, dec), kk = k01(T, o.prend - 0.75, o.prend - 0.1); let q = plante(p, ry, N, { ...debout(T, 2), torse: 0.06 * kk }); q = saisir(p, ry, N, q, { g: [c[0] - 0.05, c[1] - 0.3, c[2] - 0.52], d: [c[0] - 0.05, c[1] - 0.3, c[2] + 0.52] }, kk); q.tete = vise(p, ry, N, q, c, 0.95, 0, [1.1, 0.9]); return perso("nino", p, ry, q, face, { n: 1, ouv, etat: { saisit: ["coffre"] } }); }
-  const p: V3 = [LIT.x, 0, -0.62], ry = PI, kt = k01(T, o.tend - 0.55, o.tend + 0.1), las = 0.12 * k01(T, o.pret2 - 0.6, o.pret2) + 0.5 * k01(T, o.comment - 0.3, o.comment + 0.9), M: V3 = [POING[0], POING[1] - 0.28 - 0.35 * las, POING[2] + 0.12]; let q = plante(p, ry, N, { ...debout(T, 2), torse: 0.05 + 0.1 * las });
-  const tien = T < o.tend - 0.5 ? 1 : 1 - k01(T, o.tend - 0.55, o.tend - 0.15); q = saisir(p, ry, N, q, { g: m3([p[0] - 0.42, 1.32, p[2] - 0.56], M, kt), d: m3([p[0] + 0.42, 1.32, p[2] - 0.56], [p[0] + 0.36, 0.98, p[2] - 0.34], 1 - tien) }, 1); q.tete = vise(p, ry, N, q, T < o.tend - 0.4 ? [p[0], 1.4, p[2] - 0.6] : m3([LIT.x, 2.2, -2.35], [p[0], 1.1, p[2] - 0.8], k01(T, o.comment - 0.2, o.comment + 0.7)), 0.92);
-  return perso("nino", p, ry, q, face, { n: 1, ouv, plus: undefined });
+  if (T < o.cVoulu) { const y = COFFRE.s[1], p: V3 = [-8.86, y, PHOTO[2]], ry = PI / 2, dec = k01(T, o.tient - 0.45, o.tient + 0.35), P0: V3 = PHOTO, P1: V3 = [p[0] + 0.5, y + 1.25, p[2]], c = m3([P0[0] - 0.02, P0[1], P0[2]], P1, dec), kk = k01(T, o.prend - 0.75, o.prend - 0.1); let q = plante(p, ry, N, { ...debout(T, 2), torse: 0.06 * kk }); q = saisir(p, ry, N, q, { g: [c[0] - 0.05, c[1] - 0.3, c[2] - 0.52], d: [c[0] - 0.05, c[1] - 0.3, c[2] + 0.52] }, kk); q.tete = vise(p, ry, N, q, c, 0.95, 0, [1.1, 0.9]); return perso("nino", p, ry, q, face, { n: 1, ouv, etat: { saisit: ["coffre"] } }); }
+  // la photo est posée debout au bord du lit, à la place où Elio s'asseyait ; il se recule, et il tend son poing
+  const j = trajet([[LIT.x, -0.62], [LIT.x, -1.25]], 0, 1.1, { ry0: PI, ryFin: PI }), rec = suit(j, Math.max(0, j.t1 - (T - o.voulu - 0.35)), T < 0 ? N : N), p: V3 = [LIT.x, 0, rec.p[2]], ry = PI, kt = k01(T, o.tend - 0.55, o.tend + 0.1), las = 0.12 * k01(T, o.pret2 - 0.6, o.pret2) + 0.5 * k01(T, o.comment - 0.3, o.comment + 0.9), M: V3 = [POING[0], POING[1] - 0.28 - 0.35 * las, POING[2] + 0.12], pose = 1 - k01(T, o.voulu + 0.1, o.voulu + 0.6);
+  let q: Pose = rec.enMarche && T > o.voulu + 0.35 ? { ...rec.pose } : plante(p, ry, N, { ...debout(T, 2), torse: 0.05 + 0.1 * las + 0.25 * pose }); if (pose > 0) q = saisir(p, ry, N, q, { g: [PHOTO_LIT[0] - 0.42, PHOTO_LIT[1] - 0.05, PHOTO_LIT[2] + 0.1], d: [PHOTO_LIT[0] + 0.42, PHOTO_LIT[1] - 0.05, PHOTO_LIT[2] + 0.1] }, pose); if (kt > 0) q = saisir(p, ry, N, q, { g: M }, kt);
+  q.tete = vise(p, ry, N, q, m3(m3(PHOTO_LIT, [LIT.x, 1.75, -2.4], k01(T, o.pret2 - 0.3, o.pret2 + 0.3)), [p[0], 0.9, p[2] - 1.1], k01(T, o.comment - 0.2, o.comment + 0.7)), 0.92); return perso("nino", p, ry, q, face, { n: 1, ouv });
 }
+/** La photo au bord du lit. */
+export const PHOTO_LIT: V3 = [LIT.x, 1.22, -2.42];
 /** Où est la photo, et ce qu'elle dit encore : au mur, dans ses mains, puis contre lui. */
 export function photoA(d: Donnees, T: number, ph: Phase): { p: V3; ry: number; rx: number; noms: number } {
   const o = K(d).photo; if (ph !== "photo" && ph !== "toi" && ph !== "mere") return { p: PHOTO, ry: -PI / 2, rx: 0, noms: 2 }; if (ph !== "photo") return { p: PHOTO, ry: -PI / 2, rx: 0, noms: 1 };
-  if (T < o.voulu - 0.09) { const y = COFFRE.s[1], dec = k01(T, o.tient - 0.45, o.tient + 0.35); return { p: m3(PHOTO, [-8.36, y + 1.25, PHOTO[2]], dec), ry: -PI / 2, rx: -0.5 * dec, noms: 1 }; }
-  const pose = k01(T, o.tend - 0.55, o.tend - 0.05); return { p: m3([LIT.x, 1.36, -1.22], [LIT.x + 0.3, 1.06, -0.98], pose), ry: PI * 0 + 0, rx: -0.55 - 0.55 * pose, noms: 1 + 0.9 * (1 - k01(T, o.voulu - 0.05, o.voulu + 1.1)) };
+  if (T < o.cVoulu) { const y = COFFRE.s[1], dec = k01(T, o.tient - 0.45, o.tient + 0.35); return { p: m3(PHOTO, [-8.36, y + 1.25, PHOTO[2]], dec), ry: -PI / 2, rx: -0.5 * dec, noms: 1 }; }
+  return { p: PHOTO_LIT, ry: 0, rx: -0.2, noms: 1 + 0.9 * (1 - k01(T, o.voulu + 0.25, o.voulu + 1.5)) };
 }
 
 // ------------------------------------------------------------------ La mère (film)
@@ -185,8 +190,8 @@ export function mere(d: Donnees, T: number, ph: Phase): ActeurM | null {
 export type Gens = { liste: ActeurM[]; nino?: ActeurM; elio?: ActeurM; n99?: ActeurM; mere?: ActeurM; h: Geant | null };
 export function gens(d: Donnees, T: number, ph: Phase = phase(d, T), saut = false): Gens {
   const h = geant(d, T, ph), q = K(d).quatre, meche = 0.5 * Math.exp(-Math.max(0, T - q.frappe - 0.1) / 0.5) * (T > q.frappe + 0.1 ? 1 : 0) * Math.sin((T - q.frappe) * 11);
-  const g = h ? perso("n99", h.p, h.ry, h.pose, h.face, { ouv: h.ouv, etat: saut ? { apparait: true } : ph === "pleure" ? { touche: ["elio"] } : {}, plus: (L, sq) => { for (let i = 0; i < 3; i++) bx(L, [-0.16 + 0.12 * i, 0.84 - 0.03 * i, 0.47], [0.1, 0.3, 0.05], i % 2 ? "#D8D6D2" : "#C4C2BE", "mat", [0.1 + 0.5 * Math.abs(meche), 0, -0.25 + meche * (0.6 + 0.2 * i)], sq.tete, undefined, false); } }) : undefined;
-  const e = ph === "toi" ? null : elio(d, T, ph), n = nino(d, T, ph), m = mere(d, T, ph); if (saut) for (const a of [e, n]) if (a) a.etat = { ...a.etat, apparait: true };
+  const g = h ? perso("n99", h.p, h.ry, h.pose, h.face, { ouv: h.ouv, etat: saut ? { apparait: true, glisse: true } : ph === "pleure" ? { touche: ["elio"] } : {}, plus: (L, sq) => { for (let i = 0; i < 3; i++) bx(L, [-0.16 + 0.12 * i, 0.84 - 0.03 * i, 0.47], [0.1, 0.3, 0.05], i % 2 ? "#D8D6D2" : "#C4C2BE", "mat", [0.1 + 0.5 * Math.abs(meche), 0, -0.25 + meche * (0.6 + 0.2 * i)], sq.tete, undefined, false); } }) : undefined;
+  const e = ph === "toi" ? null : elio(d, T, ph), n = nino(d, T, ph), m = mere(d, T, ph); if (saut) for (const a of [e, n]) if (a) a.etat = { ...a.etat, apparait: true, glisse: true }; // quatre images coupées net dans le même plan : le pas lui-même est contrôlé dans « quatre »
   return { liste: [e, n, g, m].filter((x): x is ActeurM => !!x), nino: n ?? undefined, elio: e ?? undefined, n99: g, mere: m ?? undefined, h };
 }
 export { photo, type M4, type Marche };

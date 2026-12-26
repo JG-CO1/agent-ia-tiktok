@@ -4,16 +4,16 @@
  */
 import { dit, f, horloge, ici, r, video, type Donnees, type Repere } from "../../temps";
 
-/** [morceau, repère ou passage] : un morceau = un état du jeu (jeu.ts), et un plan du film. */
+/** [morceau, repère ou passage, décalage en mots] : un morceau = un état du jeu (jeu.ts), et un plan du film. */
 export const COUPE = [
   ["QUA-1", "quarante"], ["QUA-2", "efrappe"], ["QUA-3", "elui"], ["QUA-4", "ealors"], ["QUA-5", "earrete"], ["QUA-6", "etesqui"], ["QUA-7", "eattend"],
   ["SOI-1", "soixante"], ["SOI-2", "epar"], ["SOI-3", "etrois"], ["SOI-4", "eautour"], ["SOI-5", "esonne"], ["SOI-7", "ejamais0"], ["SOI-8", "equelquun"], ["SOI-9", "ealors2"], ["SOI-10", "emaman"], ["SOI-11", "eelle"], ["SOI-12", "etete"],
   ["QUI-1", "qui"], ["QUI-2", "eettoi"], ["QUI-3", "esilence"],
-  ["GRA-1", "grand"], ["GRA-2", "ymoi"], ["GRA-3", "egrand"],
+  ["GRA-1", "grand"], ["GRA-2", "ymoi"], ["GRA-3", "egrand", -1],
   ["fin", "porte"],
 ] as const;
 export type Seg = (typeof COUPE)[number][0];
-const TABLE = COUPE.map(([s, n]) => [s, ...ici("film", n)] as const);
+const TABLE = COUPE.map((q) => { const [sc, mot] = ici("film", q[1]); return [q[0], sc, mot + ((q as readonly unknown[])[2] as number | undefined ?? 0)] as const; });
 export const H = horloge(TABLE) as { seg: (d: Donnees, T: number) => Seg; bornes: (d: Donnees, s: Seg) => [number, number] };
 export const deb = (d: Donnees, s: Seg): number => H.bornes(d, s)[0];
 export const fin = (d: Donnees, s: Seg): number => H.bornes(d, s)[1];

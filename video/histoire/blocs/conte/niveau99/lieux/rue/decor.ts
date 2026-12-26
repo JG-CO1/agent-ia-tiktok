@@ -95,14 +95,14 @@ function facade(L: ListeO, M: M4, f: Fac, nuit: boolean): void {
     case "boulangerie": {
       B([0, 1.7, 0.06], [l - 0.9, 3.5, 0.16], "#9A7448", "bois"); vitrine(L, M, -1.3, 4.0, "#8A6238", nuit ? 1 : 0.55);
       for (let i = 0; i < 5; i++) pain(L, M, [-2.85 + i * 0.78, 1.24, 0.36], 0, i); for (let i = 0; i < 7; i++) pain(L, M, [-2.9 + i * 0.53, 2.0, 0.3], i % 2 ? 2 : 0, i + 2); for (let i = 0; i < 6; i++) pain(L, M, [-2.8 + i * 0.6, 2.86, 0.26], 1, i);
-      porteRue(L, M, 2.45, "#8A6238", { lum: nuit ? 0.8 : 0 }); store(L, M, -1.3, 4.6, 3.66, "#F6EEDC", "#D9A860");
+      porteRue(L, M, 2.45, "#8A6238", { lum: nuit ? 0.8 : 0 }); store(L, M, -1.3, 4.6, 3.66, "#F6EEDC", "#B08A62");
       bx(L, [0, 4.62, 0.16], [7.0, 1.74, 0.16], "#6E5030", "bois", undefined, M, undefined, false); pq(L, [0, 4.62, 0.25], [6.76, 6.76 * RATIO_BOUL], texBoulangerie(), { M, rug: 0.7 });
       tube(L, pt(M, [3.7, 6.3, 0.1]), pt(M, [3.7, 6.3, 1.7]), 0.07, "#3A4250", "metal"); { const E = tr(M, [3.7, 5.72, 1.05]); sp(L, [0, 0, 0], [0.34, 0.66, 1.16], "#C98E4E", "bois", undefined, E); for (let i = 0; i < 3; i++) bx(L, [0, 0.16, -0.3 + i * 0.3], [0.36, 0.05, 0.22], "#F0DAB0", "bois", [0.5, 0, 0], E, undefined, false); for (const z of [-0.3, 0.3]) bx(L, [0, 0.42, z], [0.03, 0.3, 0.03], "#3A4250", "metal", undefined, E, undefined, false); }
       break; }
     case "voisine": {
       porteRue(L, M, 0, f.porte, { ouverte: true, lum: nuit ? 0.8 : 0.0 }); B([0, -0.02, 0.62], [3.0, 0.24, 1.25], "#CFC5B2", "pierre", undefined, "marche");
       for (const s of [-1, 1]) B([s * 1.7, 4.18, 0.62], [0.1, 0.1, 1.2], "#3A4250", "metal"); for (let i = 0; i < 7; i++) B([-1.8 + i * 0.6, 4.26, 0.66], [0.58, 0.08, 1.5], i % 2 ? "#F4F0EA" : "#A898DC", "tissu", [0.16, 0, 0]);
-      const E = tr(M, [-1.78, 2.42, 0.16], [0, 0, 0.05]); pq(L, [0, 0, 0], [1.02, 0.785], texPenseBete(), { M: E, rug: 0.9 }); for (const s of [-1, 1]) bx(L, [s * 0.4, 0.38, 0.012], [0.26, 0.1, 0.01], "#EADFB4", "papier", [0, 0, s * 0.5], E, undefined, false);
+      const E = tr(M, [2.06, 2.3, 0.16], [0, 0, 0.04]); pq(L, [0, 0, 0], [0.92, 0.708], texPenseBete(), { M: E, rug: 0.9 }); for (const s of [-1, 1]) bx(L, [s * 0.4, 0.38, 0.012], [0.26, 0.1, 0.01], "#EADFB4", "papier", [0, 0, s * 0.5], E, undefined, false);
       for (const x of [2.35, -2.75]) { cy(L, [x, 0.34, 0.6], [0.76, 0.68, 0.76], "#B98E5E", "beton", undefined, M, undefined, "pot"); for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 0.3 * Math.sqrt(alea(i + g)); sp(L, [x + Math.sin(a) * r, 0.86 + 0.34 * alea(i * 3), 0.6 + Math.cos(a) * r], [0.36, 0.34, 0.36], i % 3 ? "#5E9E56" : ["#B8A4F0", "#FFFFFF"][i % 2], "herbe", undefined, M); } }
       break; }
     case "objets": {
