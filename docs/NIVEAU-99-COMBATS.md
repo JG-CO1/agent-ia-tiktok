@@ -1,18 +1,20 @@
-# « Niveau 99 », version 2 : les combats
+# « Niveau 99 », version 2 : combats, vengeance et tenues
 
 **Demande de Gabriel, 26 décembre 2026, 12 h 20** (après avoir vu le film) : le concept est « trop bien », on n'y touche pas. Mais il veut des combats « bien plus épiques » et une meilleure animation : « il faut vraiment que ça tabasse », « animation épique, comme les animés », « que ça tape sur la gueule, que ça s'envoie ».
+
+**Deuxième message, juste après** : reprendre le scénario « sur certains petits points », plus épique, « plus en mode vengeance, en mode je vais le faire » ; et donner aux gens forts « des skins un peu particuliers », « des tenues stylées » : celle du frère était trop simple.
 
 Ce fichier passe avant `docs/niveau99-regie.md` et `docs/NIVEAU-99-FILM.md` pour tout ce qui est combat. **La règle « jamais de choc visible » est annulée** : les coups portent, on voit les corps partir, casser des murs, se relever.
 
 ## 1. Ce qui ne change pas
-- L'histoire, les phrases, les voix déjà faites, les personnages, les décors, la fin, la loi des couleurs (rouge = l'écharpe seulement, or = la bille dorée seulement).
+- L'histoire, les phrases et les voix déjà faites (on en AJOUTE quelques-unes, voir le point 5), les décors, la fin, la loi des couleurs (rouge = l'écharpe seulement, or = la bille dorée seulement).
 - Ni sang, ni blessure, ni arme, ni corps à terre qui ne se relève pas. C'est du combat de dessin animé : poussière, pierre, vent, lumière.
 - Rien de copié : aucun personnage, aucune attaque connue, aucun nom, aucun son d'un animé existant.
 - Rien n'est publié avant l'accord de Gabriel.
 
 ## 2. Donner du temps aux combats
-Aujourd'hui les combats passent sous la voix, en deux secondes. **On ouvre des trous dans la voix** : on coupe la piste entre deux phrases, et l'image prend la place, sans narration, avec les coups, les souffles et la musique. Aucune voix à refaire. Si un cri manque vraiment, 300 crédits ElevenLabs au maximum, sinon rien.
-Le film passe d'environ 9 min 30 à **11 ou 12 minutes**. Les moments d'émotion gardent leur rythme : c'est le contraste qui fait mal.
+Aujourd'hui les combats passent sous la voix, en deux secondes. **On ouvre des trous dans la voix** : on coupe la piste entre deux phrases, et l'image prend la place, sans narration, avec les coups, les souffles et la musique. Aucune voix déjà faite à refaire. Pour les phrases ajoutées au point 5 et quelques cris : mêmes voix, mêmes réglages, un seul passage, 1 000 crédits ElevenLabs au maximum, pris sur le solde existant.
+Le film passe d'environ 9 min 30 à **12 à 13 minutes**. Les moments d'émotion gardent leur rythme : c'est le contraste qui fait mal.
 
 | Combat | Où (version 1) | Avant | Après |
 |---|---|---|---|
@@ -51,7 +53,7 @@ L'idée : quatre secondes pour eux, quarante pour nous. Le chronomètre avance a
 
 ### C. Nino, 9, contre Bako, 20 : la force pure
 - **« Il a tapé. J'ai volé contre le mur. »** Un seul coup. Nino traverse un pilier, deux piliers, creuse le mur du fond. Il décolle du mur, tombe à genoux, crache de la poussière, se relève.
-- **« J'me suis relevé. »** Trou dans la voix : il se bat. Il court sur les murs, glisse entre les jambes de Bako, le frappe au ventre de toutes ses forces : Bako recule d'un centimètre et rigole. Il attrape Nino par la capuche, le fait tourner, le lance à travers la halle. Nino s'agrippe à une chaîne, revient avec l'élan, les deux pieds dans la mâchoire. Bako se cogne à une poutre, elle casse, il ne sent rien.
+- **« J'me suis relevé. »** Trou dans la voix : il se bat. Il court sur les murs, glisse entre les jambes de Bako, le frappe au ventre de toutes ses forces : Bako recule d'un centimètre et rigole. Il attrape Nino par la capuche, le fait tourner, le lance à travers la halle. Nino s'agrippe à une corde, revient avec l'élan, les deux pieds dans la mâchoire. Bako se cogne à une poutre, elle casse, il ne sent rien.
 - **« Il a retapé. »** Le deuxième coup le jette au ras du vide. La voix d'Elio arrive là, tout ralentit.
 - **« Vas-y ! Tape plus fort ! »** Bako charge, tout l'étage tremble, les pierres montent, silence, il frappe : Nino saute au dernier moment, le sol s'ouvre en étoile sur toute la halle, un morceau de la tour part dans les nuages. Puis la main qui rattrape, comme avant.
 
@@ -71,17 +73,62 @@ Il se place entre **« Il s'est approché. J'ai serré les poings. »** et **« 
 - Ils montent. Combat au-dessus des nuages, au soleil couchant : ils se croisent, chaque choc ouvre un trou rond dans la mer de nuages ; en bas, dans la rue, les gens lèvent la tête, les vitres tremblent. Un morceau de la tour tombe, Nino court dessus pendant qu'il tombe, saute, frappe.
 - **Le secret du combat : le 99 ne frappe jamais Nino.** Il pare, il esquive, il encaisse. Quand sa main part, elle s'arrête toujours à dix centimètres et elle tremble, comme sous la table. À la première vision on croit qu'il se retient ; après la phrase de la bille, on comprend.
 - Nino, lui, n'a presque plus de couleur, et il ne sait plus pourquoi il frappe.
-- Dernier coup : tout le ciel est aspiré dans son poing, quatre-vingt-dix-sept billes s'allument dans sa poitrine, moins trois. Il plonge. Silence total. Le 99 ne se protège pas. Il tend son poing, doucement.
+- Dernier coup : tout le ciel est aspiré dans son poing, les billes qu'il lui reste s'allument dans sa poitrine. Il compte (point 5) : « Une. Deux. Trois. » Il plonge. Silence total. Le 99 ne se protège pas. Il tend son poing, doucement.
 - Le coup de Nino s'arrête à un doigt. L'onde part quand même, passe autour du 99 et coupe la mer de nuages en deux jusqu'à l'horizon.
 - **« T'es prêt, Minus ? »** Ils sont redescendus dans la chambre. Le reste du film est inchangé.
 
-## 5. Les Shorts
+## 5. Le scénario : la promesse
+Le fil qui manquait : **Nino fait une promesse, « lui rendre ses quatre secondes »**, et tout le film la tient. Phrases à ajouter, au mot près, entre les phrases existantes :
+
+1. **Après 2:44 à 2:49, « Et moi, il a pas pu me toucher. »** Nino devant son frère éteint, il lui remonte son col. Gros plan, puis il sort, la tour au bout de la rue.
+   NINO : « Alors j'lui ai fait une promesse. Ce mec, j'vais le trouver. J'vais monter, niveau par niveau. Et ses quatre secondes… j'vais lui rendre. »
+2. **Après 2:58, « Oublie, petit. »** Il relève la tête.
+   NINO : « Non. »
+   (puis « Oublier. C'est marrant, comme conseil… » comme avant)
+3. **Après 3:52, « En trois jours, j'suis monté à 9… celui-là, j'en ai pas besoin. »** Entraînement, 15 à 20 s, montage nerveux : le même mur, la pluie, les mains bandées, la nuit, il tombe, il recommence, la fissure grandit.
+   NINO : « Le jour, j'donnais. La nuit, j'frappais. Le même mur. Mille fois. Et à chaque fois, j'comptais. Une seconde. Deux. Trois. Quatre. » Au « quatre », le mur s'effondre.
+4. **Après 4:12, « 9 ? Ils m'envoient un 9 ? »**
+   NINO : « Personne m'envoie. J'viens le chercher. »
+   Bako rigole. Puis il tape.
+5. **Entre la deuxième et la troisième chute contre la 60.** Il est au sol, il se relève en tremblant.
+   LA 60 : « Reste par terre, petit. »
+   NINO : « J'peux pas. J'ai promis. »
+   LA 60 : « Promis à qui ? »
+   Il ouvre la bouche. Rien ne vient. Alors il charge. (Première fois que la vengeance sonne creux.)
+6. **Avant le grand combat, après « Il s'est approché. »**
+   LE 99 : « Tu te bats pour qui ? »
+   NINO : « J'sais plus. Mais j'ai promis. »
+   Et il frappe.
+7. **Le dernier coup dans le ciel.** Il compte, comme contre le mur.
+   NINO : « Une. Deux. Trois. »
+   Le « quatre » ne vient jamais : le 99 lui a tendu son poing.
+8. **Juste avant 7:44, « Alors j'ai ouvert ma main. »**
+   NINO : « La quatrième seconde, j'l'ai pas prise. J'l'ai donnée. »
+
+Le ton : sec, décidé, jamais criard. Pas de grand discours. La vengeance le fait monter, et c'est elle qui l'efface : c'est ça, l'histoire.
+
+## 6. Les tenues : chacun doit se reconnaître à sa seule ombre
+Dessins originaux, en blocs comme le reste. Aucune marque, aucun personnage connu. Plus de formes, de volumes et de pièces qui bougent (pans, ceintures, lanières) : le mouvement du tissu fait la moitié d'un combat. Loi des couleurs gardée : plus le niveau est haut, plus c'est pâle, mais plus la silhouette est forte. Les lignes de lumière blanc-bleu s'allument quand on charge un coup.
+- **Elio, 61, le champion du quartier** : long manteau sans manches bleu nuit, col haut, grand « 61 » brodé dans le dos, avant-bras bandés, mitaines, grosse ceinture dont les deux bouts volent, bottes. Cheveux plus hauts, en pointes. Au poignet, un bracelet de laine jaune tressé par Nino : la seule couleur vive sur lui.
+- **Le 99** : son manteau devient immense, déchiré en bas, et flotte comme de la fumée même sans vent. La doublure est pleine de petites lumières : tous les souvenirs qu'il a pris. Épaules de pierre fendue, gants gris, yeux pâles. Et toujours cette petite écharpe rouge d'enfant, ridicule et terrible.
+- **Nino change à chaque étape** :
+  - 0 : le sweat jaune, comme avant ;
+  - 9 : il a pris le manteau de son frère, beaucoup trop grand, manches bandées, le « 61 » dans le dos, le jaune dessous ;
+  - 41 : le manteau lui va presque, bas déchiré, capuche relevée, jaune passé ;
+  - 97 : le manteau est devenu gris, il flotte tout seul. **Il ressemble au 99.** On doit le voir avant qu'il le dise (« C'était moi, dans dix ans »).
+- **Bako, 20, le mur** : une épaule en pierre taillée dans la tour, deux gantelets de pierre, énorme ceinture de lutteur, bandages, pansements d'enfant à motifs.
+- **Le 40, la vitesse** : manteau de cuir coupé en longues lanières qui tracent des lignes quand il bouge, masque lisse et blanc, sans visage. Il le relève lui-même devant le miroir, juste avant « T'es qui, toi ? ».
+- **La 60, la maîtresse** : grand manteau de gardienne bleu pétrole à col montant, courte cape sur une épaule, gants blancs, chignon tenu par deux longues épingles, le téléphone à la ceinture au bout de son cordon.
+- La tenue est la même dans TOUTES les scènes du personnage, souvenirs compris (dans les souvenirs d'enfance, Elio a une version simple).
+
+## 7. Les Shorts
 Refaits avec les nouveaux combats, 60 à 90 s chacun :
 - Short 1 : ouvre sur la rafale d'Elio ; Short 2 : ouvre sur Nino qui traverse les piliers ; Short 3 : ouvre sur la troisième chute contre la 60 ; Short 4 : le grand combat dans les nuages, coupé quand le poing s'arrête.
 - Toujours deux versions sonores, avec et sans musique.
 
-## 6. Ordre de travail
-1. **Un essai d'abord : le combat C (Bako), en entier, 60 à 70 s, rendu final 16:9 avec le son**, dans `output/video_LONGUE_niveau99_v2/essai_combat_bako.mp4`. Il sert à régler la grammaire du point 3. Le pousser dès qu'il est prêt pour que Gabriel le voie.
-2. Pendant qu'il regarde, construire les autres combats, dans l'ordre F, B, E, D, A. Tenir compte de ses remarques.
-3. Le film entier dans `output/video_LONGUE_niveau99_v2`, avec chapitres, sous-titres, 4 parties et miniatures (dont une du grand combat dans les nuages), puis les Shorts dans `output/video_S_niveau99_ep1_v2` à `ep4_v2`. **Garder la version 1 telle quelle.** Ne rendre que les plans qui changent.
-4. Contrôle avant de livrer : regarder chaque combat image par image aux impacts, puis à vitesse réelle avec le son. Question à se poser à chaque coup : « est-ce que je le sens ? » Si non, reprendre l'élan, l'arrêt sur l'impact ou le son.
+## 8. Ordre de travail
+1. **Les tenues d'abord** : une seule image, `output/video_LONGUE_niveau99_v2/planche_tenues.jpg`, avec Elio, le 99, Bako, le 40, la 60 et les quatre Nino, en pied, en pose de combat. La pousser dès qu'elle est prête.
+2. **Puis un essai : le combat C (Bako), en entier, 60 à 70 s, rendu final 16:9 avec le son**, dans `output/video_LONGUE_niveau99_v2/essai_combat_bako.mp4`. Il sert à régler la grammaire du point 3. Le pousser dès qu'il est prêt pour que Gabriel le voie.
+3. Pendant qu'il regarde, construire les autres combats, dans l'ordre F, B, E, D, A. Tenir compte de ses remarques.
+4. Le film entier dans `output/video_LONGUE_niveau99_v2`, avec chapitres, sous-titres, 4 parties et miniatures (dont une du grand combat dans les nuages), puis les Shorts dans `output/video_S_niveau99_ep1_v2` à `ep4_v2`. **Garder la version 1 telle quelle.** Ne rendre que les plans qui changent (combats, phrases ajoutées, tous les plans où une tenue change).
+5. Contrôle avant de livrer : regarder chaque combat image par image aux impacts, puis à vitesse réelle avec le son. Question à se poser à chaque coup : « est-ce que je le sens ? » Si non, reprendre l'élan, l'arrêt sur l'impact ou le son.
