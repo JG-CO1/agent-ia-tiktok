@@ -41,14 +41,18 @@ export const texGrandDessin = (q: number): CanvasTexture => texture(`n99-som-gra
   c.fillStyle = encre; ecrire(c, "MOI", 344, 652, 200, 96, encre, undefined, MAIN);
   c.globalAlpha = 0.55; c.fillStyle = "#B9C0CC"; for (let i = 0; i < 9; i++) { c.beginPath(); c.ellipse(560 + i * 20, 650 + 9 * Math.sin(i * 2), 34, 17, -0.3, 0, 7); c.fill(); } c.globalAlpha = 1;
 });
-/** À la craie, en grand, sur le mur : « N'OUBLIE PAS : » et, dessous, une traînée. Fond transparent. Hauteur / largeur = 0,46. */
-export const RATIO_OUBLIE = 0.46;
-export const texOublie = (): CanvasTexture => texture("n99-som-oublie", 1024, 471, (c) => {
-  c.clearRect(0, 0, 1024, 471); ecrire(c, "N'OUBLIE PAS :", 512, 118, 980, 168, "#F7FAFF", ["#5C6E92", 16], MAIN);
+/**
+ * La craie du mur : « N'OUBLIE PAS : » et sa traînée ; puis « LOU », qui revient dessus. Même taille et même centre que le lé de papier déchiré (8,4 × 9,1) : les plaques
+ * transparentes sont triées par leur centre ; une plaque plus petite passait derrière le papier dès que la caméra regardait vers le haut.
+ */
+const K_LE = 1536 / 8.4, surLe = (c: CanvasRenderingContext2D, x: number, y: number, l: number, dessin: () => void): void => { c.clearRect(0, 0, 1536, 1664); c.save(); c.translate((x + 0.7) * K_LE, (9.15 - y) * K_LE); c.scale(l, l); dessin(); c.restore(); }; // coin haut gauche (x, y du monde), échelle
+export const texOublie = (): CanvasTexture => texture("n99-som-oublie", 1536, 1664, (c) => surLe(c, -0.2, 7.59, (5.4 * K_LE) / 1024, () => {
+  ecrire(c, "N'OUBLIE PAS :", 512, 118, 980, 168, "#F7FAFF", ["#5C6E92", 16], MAIN);
   c.globalAlpha = 0.5; c.fillStyle = "#EDF3FF"; for (let i = 0; i < 22; i++) { c.beginPath(); c.ellipse(300 + i * 21, 330 + 22 * Math.sin(i * 1.7), 46, 22 + 10 * Math.sin(i), -0.25, 0, 7); c.fill(); } c.globalAlpha = 1;
-});
-/** « LOU », à la craie, qui revient sur la traînée ; `papier` : le même mot au crayon, sous le petit bonhomme. */
-export const texLou = (papier: boolean): CanvasTexture => texture(`n99-som-lou|${papier}`, 512, 256, (c) => { c.clearRect(0, 0, 512, 256); ecrire(c, "LOU", 256, 132, 470, 220, papier ? "#33456E" : "#FFFFFF", papier ? undefined : ["#4C5F88", 20], MAIN); });
+}));
+export const texLouMur = (): CanvasTexture => texture("n99-som-lou-mur", 1536, 1664, (c) => surLe(c, 1.4, 6.355, (2.5 * K_LE) / 512, () => { ecrire(c, "LOU", 256, 132, 470, 220, "#FFFFFF", ["#4C5F88", 20], MAIN); }));
+/** Le même mot, au crayon, sous le petit bonhomme. */
+export const texLou = (): CanvasTexture => texture("n99-som-lou", 512, 256, (c) => { c.clearRect(0, 0, 512, 256); ecrire(c, "LOU", 256, 132, 470, 220, "#33456E", undefined, MAIN); });
 /** Petits dessins punaisés : maison, bateau, baleine, arbre, fusée de papier, chat. */
 export const texDessin = (i: number, q: number): CanvasTexture => texture(`n99-som-dessin|${i}|${q}`, 384, 300, (c) => {
   const v = V(q), g = (x: string) => gris(x, v), e = q > 1 ? "#33456E" : "#8A94A8", a = 0.28 + 0.72 * (q / 4), P = (pts: Array<[number, number]>, col: string) => { c.globalAlpha = a; c.fillStyle = g(col); c.beginPath(); pts.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); c.globalAlpha = 1; trait(c, pts, 6, e, true); };

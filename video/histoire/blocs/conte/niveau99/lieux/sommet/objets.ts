@@ -5,9 +5,9 @@ import { PI, alea, borne, k01, lisse, mel, pt, tr, type V3 } from "../../../fleu
 import { bille, billes, chiffre, cielOublies, eclat, lueur, m3, nuagesBas, onde, ou, DORE, type Cam3, type Donnees } from "../../commun";
 import { texLueur } from "../../toile";
 import { H, K, deb, des, teinte, type Seg } from "./coupe";
-import { BERCEAU, DESSIN, L_DESSIN, L_OUBLIE, OUBLIE, PORTE, Z_MUR } from "./decor";
+import { BERCEAU, DESSIN, LE, L_DESSIN, OUBLIE, PORTE, T_LE, Z_MUR } from "./decor";
 import { P99, Q, Q_SOIR, R99, RNINO, billeDoree, jeu, ouverture } from "./jeu";
-import { RATIO_OMBRE, texLou, texOmbre } from "./toile";
+import { RATIO_OMBRE, texLou, texLouMur, texOmbre } from "./toile";
 import { gris } from "../../persos";
 
 /** Poussière qui se lève : des boules pâles qui s'ouvrent et fondent. */
@@ -63,7 +63,7 @@ export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, ouLieu: string)
   }
   // --- l'ombre de deux frères, sur le mur, dans la lumière de la bille
   const om = s === "BIL-7" ? k01(T, k.dernier + 0.5, k.dernier + 1.4) : 0;
-  if (om > 0.03) { const h = 5.5 * (0.94 + 0.06 * om); pq(L, [-6.3, 3.7, Z_MUR + 0.5], [13, 9], texLueur("#FFE3A0"), { alpha: true, additif: true, brut: Math.round(20 * 0.55 * om) / 20 }); pq(L, [-6.3, h / 2 + 0.25, Z_MUR + 0.56], [h / RATIO_OMBRE, h], texOmbre(), { alpha: true, opac: Math.round(20 * 0.72 * om) / 20 }); }
+  if (om > 0.03) { const h = 5.5 * (0.94 + 0.06 * om); pq(L, [-6.3, 3.7, Z_MUR + 0.5], [17, 12], texLueur("#FFE3A0"), { alpha: true, additif: true, brut: Math.round(20 * 0.25 * om) / 20 }); pq(L, [-6.3, h / 2 + 0.25, Z_MUR + 0.56], [h / RATIO_OMBRE, h], texOmbre(), { alpha: true, opac: Math.round(20 * 0.72 * om) / 20 }); }
   // --- il arme son coup : le sol tremble, la poussière monte
   if (s === "FRA-1" || s === "FRA-2") { const a = k01(T, k.javais + 0.2, k.javais + 1.6), F = N ? ou(N, "poingG") : Q; lueur(L, F, cam.pos, 0.7 + 1.0 * a + 0.12 * Math.sin(T * 23), 0.85 * a * (1 - 0.88 * k01(T, k.fini, k.fini + 0.55)), "#BFDCFF"); for (let i = 0; i < 26; i++) { const u = (alea(i * 3) + (T - k.javais) * (0.35 + 0.3 * alea(i))) % 1, q = 0.7 + 1.9 * alea(i * 5), b = i * 2.4; if (T > k.javais + 0.3) bx(L, [0.9 + q * Math.cos(b), 0.05 + 1.9 * u * a, q * Math.sin(b) - 0.2], [0.07, 0.05, 0.06], i % 2 ? "#D9E4F6" : "#A9B5CB", i % 2 ? "lum" : "pierre", [u * 5, i, u * 3], null, i % 2 ? 0.9 * Math.sin(PI * u) : undefined, false); } onde(L, [0.4, 1.5, 0.45], PI / 2, T, k.fini, { r: 1.7, duree: 0.6, k: 0.7 }); }
   // --- il donne une de ses billes
@@ -80,7 +80,7 @@ export function vie(L: ListeO, d: Donnees, T: number, cam: Cam3, ouLieu: string)
     for (const t of [k.n90, k.n60, k.n30, k.n10]) { const c: V3 = [P99[0], 0.05, P99[2]]; onde(L, c, 0, T, t + 0.1, { r: 7, duree: 1.0, sol: true, n: 2, k: 0.7 }); eclat(L, [P99[0], 1.7, P99[2] + 0.2], T, t + 0.06, { cam, n: 14, force: 1.2 }); }
   }
   // --- le mot revient, à la craie, sur le mur ; et au crayon, sous le petit bonhomme
-  const w = T >= k.lou ? k01(T, k.lou + 0.1, k.lou + 1.4) : 0; if (w > 0.02) { const op = Math.round(20 * w) / 20; pq(L, [OUBLIE[0] + 0.15, OUBLIE[1] - 0.62, OUBLIE[2] + 0.04], [2.5, 1.25], texLou(false), { alpha: true, opac: op, rug: 0.95 }); pq(L, [DESSIN[0] + ((640 - 480) / 960) * L_DESSIN, DESSIN[1] - ((652 - 360) / 960) * L_DESSIN, DESSIN[2] + 0.05], [0.62, 0.31], texLou(true), { alpha: true, opac: op, rug: 0.95 }); if (T < k.lou + 2.5) for (let i = 0; i < 18; i++) { const u = (T - k.lou - 0.1 - 0.05 * i) / 1.2; if (u > 0 && u < 1) sp(L, [OUBLIE[0] - 0.9 + 0.12 * i, OUBLIE[1] - 0.9 - 1.6 * u * u, OUBLIE[2] + 0.15], [0.05 * (1 - u) + 0.01, 0.05 * (1 - u) + 0.01, 0.05], "#FFFFFF", "lum", undefined, null, 0.8); } } void L_OUBLIE;
+  const w = T >= k.lou ? k01(T, k.lou + 0.1, k.lou + 1.4) : 0; if (w > 0.02) { const op = Math.round(20 * w) / 20; pq(L, [LE[0], LE[1], OUBLIE[2] + 0.04], T_LE, texLouMur(), { alpha: true, opac: op, rug: 0.95 }); pq(L, [DESSIN[0] + ((640 - 480) / 960) * L_DESSIN, DESSIN[1] - ((652 - 360) / 960) * L_DESSIN, DESSIN[2] + 0.05], [0.62, 0.31], texLou(), { alpha: true, opac: op, rug: 0.95 }); if (T < k.lou + 2.5) for (let i = 0; i < 18; i++) { const u = (T - k.lou - 0.1 - 0.05 * i) / 1.2; if (u > 0 && u < 1) sp(L, [OUBLIE[0] - 0.9 + 0.12 * i, OUBLIE[1] - 0.9 - 1.6 * u * u, OUBLIE[2] + 0.15], [0.05 * (1 - u) + 0.01, 0.05 * (1 - u) + 0.01, 0.05], "#FFFFFF", "lum", undefined, null, 0.8); } }
   // --- les chiffres
   if (s === "BIL-6") return; // très gros plan de la bille : pas de chiffre coupé au bord
   if (N) chiffre(L, N, 97, T, cam, { roule: RNINO(d) });

@@ -8,7 +8,7 @@ import { affiche, commode, etagere, lit, mur, nuance, tapis } from "../../../ate
 import { bx, cable, cy, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 import { PI, alea, tr, type V3 } from "../../../fleurs/poses";
 import { gris } from "../../persos";
-import { RATIO_GRAND, RATIO_OUBLIE, RATIO_PALIER, texBienvenue, texDessin, texGrandDessin, texOublie, texPalier, texPapier, texPorteSoir, texToise } from "./toile";
+import { RATIO_GRAND, RATIO_PALIER, texBienvenue, texDessin, texGrandDessin, texOublie, texPalier, texPapier, texPorteSoir, texToise } from "./toile";
 
 export const PIERRE = "#A9B5CB", SOMBRE = "#8494B2", CORNICHE = "#6F82A8";
 export const Z_MUR = -9, X_G = -14, X_D = 14, H_MUR = 9.2;
@@ -16,7 +16,7 @@ export const Z_MUR = -9, X_G = -14, X_D = 14, H_MUR = 9.2;
 export const PORTE = { x: X_D, z0: -2.4, l: 3.8, h: 6.2 } as const;
 /** Le petit lit, au milieu du vide : on s'assied sur son côté droit. */
 export const LIT: V3 = [-7.4, 0, -2.6], H_LIT = 0.8;
-export const DESSIN: V3 = [-6.0, 4.7, Z_MUR + 0.06], L_DESSIN = 3.5, OUBLIE: V3 = [2.5, 6.35, Z_MUR + 0.07], L_OUBLIE = 5.4;
+export const DESSIN: V3 = [-6.0, 4.7, Z_MUR + 0.06], L_DESSIN = 3.5, OUBLIE: V3 = [2.5, 6.35, Z_MUR + 0.07], LE: V3 = [3.5, 4.6, Z_MUR + 0.032], T_LE: [number, number] = [8.4, 9.1];
 /** Le bord éventré du mur, à droite. */
 export const BRECHE = { x0: 7.2, x1: 12.2 } as const;
 
@@ -27,7 +27,7 @@ function chambre(q: number): ListeO {
   B([3.6, -0.15, 1.9], [37.2, 0.3, 23.4], g("#C8AB8C"), "parquet", undefined, "sol"); B([0, -0.75, 1.9], [30.4, 0.9, 24.2], CORNICHE, "pierre", undefined, false);
   // mur du fond : rangs de pierre rongés à droite, papier peint, plinthe
   const bouts = [7.7, 7.35, 7.9, 7.1, 6.5, 6.8, 5.9, 4.9]; bouts.forEach((x, i) => B([(X_G - 0.8 + x) / 2, 0.575 + i * 1.15, Z_MUR - 0.4], [x - X_G + 0.8, 1.154, 0.8 + 0.04 * (i % 2)], i % 3 === 1 ? nuance(PIERRE, 0.96) : PIERRE, "pierre", undefined, "mur"));
-  pq(L, [-7.3, 4.6, Z_MUR + 0.03], [13.4, 9.1], texPapier(q), { rug: 0.95 }); pq(L, [3.5, 4.6, Z_MUR + 0.032], [8.4, 9.1], texPapier(q, true), { rug: 0.95, alpha: true });
+  pq(L, [-7.3, 4.6, Z_MUR + 0.03], [13.4, 9.1], texPapier(q), { rug: 0.95 }); pq(L, LE, T_LE, texPapier(q, true), { rug: 0.95, alpha: true });
   B([-4.0, 0.2, Z_MUR + 0.08], [19.6, 0.4, 0.14], g("#F2EDE2"), "bois", undefined, false);
   // la brèche : un muret d'éboulis, et le pilier du coin
   for (let i = 0; i < 9; i++) { const x = BRECHE.x0 + 0.3 + i * 0.58, h = 0.34 + 0.4 * alea(i * 7) * (i > 1 && i < 5 ? 0.5 : 1); B([x, h / 2, Z_MUR - 0.45 + 0.12 * (alea(i) - 0.5)], [0.66, h, 0.8], i % 2 ? PIERRE : SOMBRE, "pierre", [0, 0.24 * (alea(i * 3) - 0.5), 0], "muret"); }
@@ -43,7 +43,7 @@ function chambre(q: number): ListeO {
   for (const [x, l, r] of [[-9.2, 18, 0], [-5.4, 10.5, 0.03], [-1.8, 6.4, -0.05], [2.4, 4.6, 0.06], [5.9, 3.0, -0.08], [10.6, 15, 0]] as const) B([x, H_MUR + 0.25, Z_MUR - 0.2 + l / 2], [0.5, 0.62, l], g("#A88A70"), "bois", [r, 0, 0], false);
   B([-7.6, H_MUR + 0.7, 2.6], [13.2, 0.5, 0.5], g("#A88A70"), "bois", [0, 0, -0.03], false); B([0.2, H_MUR + 0.7, -5.6], [21.6, 0.5, 0.5], g("#A88A70"), "bois", undefined, false);
   // au mur : le grand dessin, la craie, les petits dessins punaisés, la toise
-  affiche(L, DESSIN, 0, [L_DESSIN, L_DESSIN * RATIO_GRAND], texGrandDessin(q), 0.02); pq(L, OUBLIE, [L_OUBLIE, L_OUBLIE * RATIO_OUBLIE], texOublie(), { alpha: true, rug: 0.95 });
+  affiche(L, DESSIN, 0, [L_DESSIN, L_DESSIN * RATIO_GRAND], texGrandDessin(q), 0.02); pq(L, [LE[0], LE[1], OUBLIE[2]], T_LE, texOublie(), { alpha: true, rug: 0.95 });
   for (const [i, x, y, s, a] of [[0, -9.4, 5.6, 1.5, -0.05], [1, -9.6, 3.9, 1.35, 0.06], [2, -2.6, 6.0, 1.5, 0.05], [3, -2.3, 3.4, 1.3, -0.06], [4, 0.1, 4.2, 1.25, 0.04], [5, 2.2, 3.6, 1.4, -0.04], [1, 4.6, 4.0, 1.2, 0.07], [0, -11.6, 6.4, 1.3, 0.05]] as const) affiche(L, [x, y, Z_MUR + 0.07], 0, [s, s * 0.78], texDessin(i, q), a);
   for (const [i, z, y, s, a] of [[2, -5.6, 5.2, 1.6, 0.05], [3, -3.0, 4.4, 1.4, -0.06], [4, 0.6, 5.0, 1.5, 0.04], [5, 3.2, 4.2, 1.4, -0.05]] as const) affiche(L, [X_G + 0.07, y, z], PI / 2, [s, s * 0.78], texDessin(i, q), a);
   pq(L, [-11.7, 2.55, Z_MUR + 0.075], [1.05, 4.2], texToise(q), { rug: 0.9 });

@@ -26,7 +26,7 @@ export function doree(d: Donnees, T: number, ph: Phase, G: Gens): { p: V3; k: nu
   if (!G.elio && ph !== "pleure") return null;
   if (ph === "manteau" || ph === "quatre") {
     const o = k.quatre, c = pt(G.elio!.sq.torse, [0, 0.62, 0.2]); if (ph === "manteau" || T < o.sort - 0.3) { const a = ph === "manteau" ? tenu(T, k.manteau.dit - 0.5, 1e9, 0.8) : 1; return a > 0.02 ? { p: c, k: 0.8 * a, dans: "torse", taille: 0.36 } : null; }
-    const g = G.n99 ? ou(G.n99, "mainG") : MAIN_G, but: V3 = [g[0], g[1] + 0.34, g[2]], a = lisse(k01(T, o.sort - 0.25, o.sort + 0.55)), b = k01(T, o.sort + 0.5, o.pris), mi: V3 = [mel(c[0], but[0], 0.45) + 0.35, 3.05, mel(c[2], but[2], 0.45) + 0.35], q = b > 0 ? m3(mi, but, b) : m3(c, mi, a), f = k01(T, o.referme - 0.12, o.referme + 0.22);
+    const g = G.n99 ? ou(G.n99, "mainG") : MAIN_G, but: V3 = [g[0], g[1] + 0.3, g[2]], a = lisse(k01(T, o.sort - 0.25, o.sort + 0.55)), b = k01(T, o.sort + 0.5, o.pris), mi: V3 = [mel(c[0], but[0], 0.45) + 0.35, 2.74, mel(c[2], but[2], 0.45) + 0.35], q = b > 0 ? m3(mi, but, b) : m3(c, mi, a), f = k01(T, o.referme - 0.12, o.referme + 0.22);
     return { p: f > 0 ? m3([q[0], q[1] + 0.12 * Math.sin(PI * b), q[2]], g, f) : [q[0], q[1] + 0.12 * Math.sin(PI * b), q[2]], k: 1, dans: f > 0.6 ? "poing" : "air", taille: mel(0.5, 0.34, f) };
   }
   if (ph === "pleure" && G.n99) { const g = ou(G.n99, "mainG"), o = k.pleure; return { p: g, k: 0.75 + 0.45 * tenu(T, o.larme, o.part, 0.6), dans: "poing", taille: 0.36 }; }

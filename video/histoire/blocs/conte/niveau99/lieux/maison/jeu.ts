@@ -78,9 +78,9 @@ function solPose(d: Donnees, T: number): Pose {
   const av = k01(T, q.tend, q.stop), tr = apres(T, q.stop - 0.1, 0.5), M: V3 = [mel(MAIN_ARRET[0] - 1.0, MAIN_ARRET[0], av), mel(0.68, MAIN_ARRET[1], av) + tremble(T, 0.03 * tr), mel(MAIN_ARRET[2] - 0.75, MAIN_ARRET[2], av) + tremble(T + 3, 0.022 * tr)];
   const avant = saisir(GENOUX, RY_GENOUX, G, p, { d: M }, bas); avant.tete = vise(GENOUX, RY_GENOUX, G, avant, m3(TETE_N, [4.7, 1.5, -0.35], 0.75 * tenu(T, q.larme - 0.1, q.quoi - 0.1, 0.5)), 1, 0.06 * (1 - rel)); if (rel <= 0) return avant;
   const jo = joueCible(avant, p), r = k01(T, q.regarde, q.regarde + 0.55), C = m3(jo, devantLui(), r), monte = k01(T, q.quoi + 0.05, q.joue); const fini = saisir(GENOUX, RY_GENOUX, G, { ...p, tete: avant.tete }, { d: m3(M, C, monte) }, 1);
-  fini.tete = vise(GENOUX, RY_GENOUX, G, fini, m3(TETE_N, devantLui(), 0.9 * r), 1, 0.1); return fini;
+  fini.tete = vise(GENOUX, RY_GENOUX, G, fini, m3(m3(TETE_N, [4.6, 2.3, -0.6], 0.8 * rel), [4.4, 2.35, -1.2], r), 1, 0.1 + 0.12 * r); return fini;
 }
-const devantLui = (): V3 => [GENOUX[0] + 1.62 * Math.sin(RY_GENOUX - 0.35) + 0.0, 2.15, GENOUX[2] + 1.62 * Math.cos(RY_GENOUX - 0.35)];
+const devantLui = (): V3 => [GENOUX[0] + 1.95 * Math.sin(RY_GENOUX - 0.1), 1.75, GENOUX[2] + 1.95 * Math.cos(RY_GENOUX - 0.1)];
 function joueCible(a: Pose, _p: Pose): V3 { const A = perso("n99", GENOUX, RY_GENOUX, a, FACE.vide); return pt(A.sq.tete, [-0.3, 0.2, 0.52]); }
 
 // ------------------------------------------------------------------ Elio
@@ -172,7 +172,7 @@ function ninoPhoto(d: Donnees, T: number, ouv: 0 | 1 | 2): ActeurM {
   const o = K(d).photo; const face = T > o.comment - 0.2 ? F("bas", "triste", ouv ? "triste" : "ferme", [0.1, 0.3]) : T > o.pret1 + 0.6 ? F("normal", "triste", "ferme", [0, 0]) : FACE.triste;
   if (T < o.cVoulu) { const y = COFFRE.s[1], p: V3 = [-8.86, y, PHOTO[2]], ry = PI / 2, dec = k01(T, o.tient - 0.45, o.tient + 0.35), P0: V3 = PHOTO, P1: V3 = [p[0] + 0.5, y + 1.25, p[2]], c = m3([P0[0] - 0.02, P0[1], P0[2]], P1, dec), kk = k01(T, o.prend - 0.75, o.prend - 0.1); let q = plante(p, ry, N, { ...debout(T, 2), torse: 0.06 * kk }); q = saisir(p, ry, N, q, { g: [c[0] - 0.05, c[1] - 0.3, c[2] - 0.52], d: [c[0] - 0.05, c[1] - 0.3, c[2] + 0.52] }, kk); q.tete = vise(p, ry, N, q, c, 0.95, 0, [1.1, 0.9]); return perso("nino", p, ry, q, face, { n: 1, ouv, etat: { saisit: ["coffre"] } }); }
   // la photo est posée debout au bord du lit, à la place où Elio s'asseyait ; il se recule, et il tend son poing
-  const j = trajet([[LIT.x, -0.62], [LIT.x, -1.25]], 0, 1.1, { ry0: PI, ryFin: PI }), rec = suit(j, Math.max(0, j.t1 - (T - o.voulu - 0.35)), T < 0 ? N : N), p: V3 = [LIT.x, 0, rec.p[2]], ry = PI, kt = k01(T, o.tend - 0.55, o.tend + 0.1), las = 0.12 * k01(T, o.pret2 - 0.6, o.pret2) + 0.5 * k01(T, o.comment - 0.3, o.comment + 0.9), M: V3 = [POING[0], POING[1] - 0.28 - 0.35 * las, POING[2] + 0.12], pose = 1 - k01(T, o.voulu + 0.1, o.voulu + 0.6);
+  const j = trajet([[LIT.x, -0.62], [LIT.x, -1.25]], 0, 1.1, { ry0: PI, ryFin: PI }), rec = suit(j, Math.max(0, j.t1 - (T - o.voulu - 0.35)), T < 0 ? N : N), p: V3 = [LIT.x, 0, rec.p[2]], ry = PI, kt = k01(T, o.tend - 0.55, o.tend + 0.1), las = 0.12 * k01(T, o.pret2 - 0.6, o.pret2) + 0.5 * k01(T, o.comment - 0.3, o.comment + 0.9), M: V3 = [POING[0] + 0.1, POING[1] - 0.68 - 0.3 * las, POING[2] + 0.1], pose = 1 - k01(T, o.voulu + 0.1, o.voulu + 0.6);
   let q: Pose = rec.enMarche && T > o.voulu + 0.35 ? { ...rec.pose } : plante(p, ry, N, { ...debout(T, 2), torse: 0.05 + 0.1 * las + 0.25 * pose }); if (pose > 0) q = saisir(p, ry, N, q, { g: [PHOTO_LIT[0] - 0.42, PHOTO_LIT[1] - 0.05, PHOTO_LIT[2] + 0.1], d: [PHOTO_LIT[0] + 0.42, PHOTO_LIT[1] - 0.05, PHOTO_LIT[2] + 0.1] }, pose); if (kt > 0) q = saisir(p, ry, N, q, { g: M }, kt);
   q.tete = vise(p, ry, N, q, m3(m3(PHOTO_LIT, [LIT.x, 1.75, -2.4], k01(T, o.pret2 - 0.3, o.pret2 + 0.3)), [p[0], 0.9, p[2] - 1.1], k01(T, o.comment - 0.2, o.comment + 0.7)), 0.92); return perso("nino", p, ry, q, face, { n: 1, ouv });
 }

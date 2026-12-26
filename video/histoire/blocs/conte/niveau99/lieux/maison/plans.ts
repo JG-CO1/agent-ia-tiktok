@@ -6,7 +6,7 @@ import type { CtxGen } from "../../../../types";
 import type { Cam } from "../../../../maths";
 import type { EtatA } from "../../../atelier/Scene";
 import { PI, k01, lisse, mel, type V3 } from "../../../fleurs/poses";
-import { N, PF, bornes, coup, cut, film, m3, ou, passage, plus3, poings, t, vise, vue, type ActeurM, type Donnees, type Ou, type PlanLong } from "../../commun";
+import { N, PF, bornes, coup, cut, f as finMot, film, m3, ou, passage, plus3, poings, t, vise, vue, type ActeurM, type Donnees, type Ou, type PlanLong } from "../../commun";
 import { plansVides } from "../attente";
 import { entreR, points, tient, type Coupe, type Regard } from "./cadre";
 import { K, eclair, phase, type Instants } from "./coupe";
@@ -42,11 +42,14 @@ export const FILM: PlanM[] = [
   pl("OUV-4", "Il se redresse, le chiffre monte jusqu'au plafond", [0, 19], ({ cadre, G, T }) => vue(cadre(["elio", "n99"], { az: 0.06, el: -0.2, fov: 46, m: [0.06, 0.1, 0.05, 0.06], z: 1 }, { az: 0.14, el: -0.26, z: 1.05 }), tete(G(T).n99), { ...NUIT, flou: 0.05 })),
   pl("OUV-5", "Quatre secondes, en quatre éclairs", [0, 27], ({ d, T, k }) => {
     const e = eclair(d, T), n = Math.max(0, e.n), g = gens(d, e.Tj, "quatre"), q = k.quatre, S = [q.frappe + 0.1, q.bouge - 0.3, q.sort + 0.9, q.referme + 0.1][n], h = gens(d, S, "quatre"), P: V3[] = [];
-    if (n === 0 || n === 1) { P.push(...points(h.elio!), ...points(h.n99!)); return vue(tient(P, n ? { az: -0.62, el: 0.04, fov: 50, z: 1.05 } : { az: 0.42, el: 0.03, fov: 48, m: [0.14, 0.1, 0.06, 0.08] }), tete(g.elio), { ...NUIT, flou: 0 }); }
+    if (n === 0 || n === 1) { P.push(...points(h.elio!), ...points(h.n99!)); return vue(tient(P, n ? { az: -0.14, el: -0.05, fov: 40, z: 1.02 } : { az: 0.28, el: 0.03, fov: 48, m: [0.12, 0.12, 0.06, 0.08] }), tete(g.elio), { ...NUIT, flou: 0 }); }
     if (n === 2) { P.push(...points(h.elio!, "buste"), MAIN_G); return vue(tient(P, { az: 0.12, el: 0.02, fov: 36, m: [0.14, 0.14, 0.07, 0.12] }), MAIN_G, { ...NUIT, flou: 0.4 }); }
     P.push([MAIN_G[0] - 0.7, MAIN_G[1] - 0.6, MAIN_G[2]], [MAIN_G[0] + 0.7, MAIN_G[1] + 0.75, MAIN_G[2]], ...points(h.n99!, "tete", true)); return vue(tient(P, { az: 0.3, el: -0.1, fov: 36, m: [0.2, 0.2, 0.08, 0.12] }), MAIN_G, { ...NUIT, flou: 0.4 });
   }),
-  pl("OUV-6", "Et moi, zéro : Nino de face sous la table, le 99 immense derrière", [0, 32], ({ cadre, G, T }) => vue(cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), tete(G(T).nino), { ...NUIT, flou: 0.12 })),
+  pl("OUV-6", "Et moi, zéro : Nino de face sous la table, le 99 immense derrière ; puis la caméra file vers la silhouette dans la porte, où tombe le titre", [0, 32], ({ cadre, G, T, d, b }) => {
+    const A = cadre(["nino", "n99"], { az: 0.26, el: 0.0, fov: 47, m: [0.12, 0.12, 0.05, 0.06], z: 1.12 }, { az: 0.32, el: -0.03, z: 0.98 }), z = finMot(d, 0, 36), k = k01(T, z + 0.38, z + 0.98), u = k01(T, z + 0.9, b), B = libre([-0.1, 1.75, 5.0], [-0.1, 1.75, 4.5], [0, 1.4, -6], [0, 1.5, -6], 56, 56, u), h = G(T);
+    return vue({ pos: m3(A.pos, B.pos, k), look: m3(A.look, B.look, k), fov: mel(A.fov, B.fov, k) }, k < 0.5 ? tete(h.nino) : tete(h.n99), { ...NUIT, flou: mel(0.12, 0.03, k) });
+  }),
 
   // ---------------------------------------------------------------- Le poing
   pl("POI-1", "Tous les soirs, il me tendait son poing", [1, 190], ({ cadre, G, T }) => vue(cadre(["elio", "nino"], { az: -1.3, el: 0.06, fov: 48, z: 1.02 }, { az: -1.38, z: 0.95 }), tete(G(T).elio), { ...SOIR, flou: 0.1 })),
@@ -55,7 +58,7 @@ export const FILM: PlanM[] = [
 
   // ---------------------------------------------------------------- La bille dorée
   pl("DOR-1", "De la rue, à travers la fenêtre : il ouvre sa main", [1, 204], ({ cadre }) => vue(cadre([["elio", "buste"], ["nino", "buste"]], { az: PI + 0.1, el: 0.0, fov: 34, m: [0.1, 0.1, 0.06, 0.14], z: 1.06 }, { az: PI - 0.02, z: 0.98 }), MAIN_BILLE, { ...SOIR, flou: 0.25 })),
-  pl("DOR-2", "Ce qu'il y a dedans : le reflet de Nino se pose sur la petite silhouette", [1, 212], ({ q, G, b }) => { const h = ou(G(b).elio!, "mainG"), B: V3 = [h[0], h[1] + 0.27, h[2]]; return vue(libre([B[0] - 0.35, B[1] + 0.95, B[2] - 2.5], [B[0] - 0.28, B[1] + 0.8, B[2] - 2.1], B, B, 17, 16, q, 0.5, 0.5), B, { ...SOIR, flou: 0.6 }); }),
+  pl("DOR-2", "Ce qu'il y a dedans : le reflet de Nino se pose sur la petite silhouette", [1, 212], ({ q, G, b }) => { const h = ou(G(b).elio!, "mainG"), B: V3 = [h[0], h[1] + 0.27, h[2]]; return vue(libre([B[0] - 0.35, B[1] + 0.95, B[2] - 2.5], [B[0] - 0.28, B[1] + 0.8, B[2] - 2.1], [B[0], B[1] - 0.05, B[2]], [B[0], B[1] - 0.04, B[2]], 15.6, 15, q, 0.5, 0.5), B, { ...SOIR, flou: 0.6 }); }),
   pl("DOR-3", "« Ce qui me rend fort »", [1, 218], ({ cadre, G, T }) => vue(cadre(["elio", "nino"], { az: 0.36, el: 0.03, fov: 40, z: 1.06 }, { az: 0.28, z: 0.98 }), tete(G(T).elio), { ...SOIR, flou: 0.3 })),
   pl("DOR-4", "« Et quand tu te bats… »", [1, 227], ({ cadre, G, T }) => vue(cadre([["elio", "buste"], ["nino", "buste"]], { az: PI + 0.3, el: 0.03, fov: 32, m: [0.1, 0.1, 0.05, 0.12], z: 0.98 }, { az: PI + 0.22, z: 1.03 }), tete(G(T).elio), { ...SOIR, flou: 0.3 })),
   pl("DOR-5", "« Regarde ce qu'il a perdu » : la ville, la tour, les lumières oubliées", [1, 240], ({ cadre }) => vue(cadre(["elio", "nino"], { az: 0.12, el: 0.02, fov: 38, z: 1.02 }, { az: 0.04, el: -0.02, z: 1.16 }), [-15.8, 3, -30], { ...SOIR, flou: 0 })),
@@ -72,21 +75,21 @@ export const FILM: PlanM[] = [
 
   // ---------------------------------------------------------------- Le manteau gris
   pl("MAN-1", "Un long manteau gris", [1, 285], ({ cadre, G, T }) => vue(cadre(["elio", "n99"], { az: 0.12, el: -0.02, fov: 37, m: [0.08, 0.08, 0.05, 0.08], px: 0.4, z: 1.04 }, { az: 0.16, z: 0.96 }), tete(G(T).n99), { ...NUIT, flou: 0.1 })),
-  pl("MAN-2", "Autour du cou, une écharpe rouge", [1, 289], ({ cadre, G, T }) => vue(cadre([["n99", "tete"]], { az: 0.48, el: -0.1, fov: 55, m: [0.1, 0.1, 0.06, 0.2], z: 1.0 }, { az: 0.54, z: 0.92 }), tete(G(T).n99), { ...NUIT, flou: 0.35 })),
-  pl("MAN-3", "Une écharpe d'enfant, avec une étiquette", [1, 296], ({ G, q, a }) => { const A = G(a + 0.4).n99!, h = ou(A, "tete"), S: V3 = [h[0] - 0.55, h[1] - 0.8, h[2] + 0.55]; return vue(libre([S[0] + 0.7, S[1] - 0.2, S[2] + 3.6], [S[0] + 0.5, S[1] - 0.15, S[2] + 3.0], S, S, 34, 32, q, 0.5, 0.5), S, { ...NUIT, flou: 0.5 }); }),
+  pl("MAN-2", "Autour du cou, une écharpe rouge", [1, 289], ({ cadre, G, T }) => vue(cadre([["n99", "tete"]], { az: 0.42, el: -0.1, fov: 50, m: [0.2, 0.1, 0.06, 0.2], px: 1, z: 1.12 }, { az: 0.48, z: 1.04 }), tete(G(T).n99), { ...NUIT, flou: 0.35 })),
+  pl("MAN-3", "Une écharpe d'enfant, avec une étiquette", [1, 296], ({ G, q, a }) => { const A = G(a + 0.4).n99!, h = ou(A, "tete"), S: V3 = [h[0] - 0.3, h[1] - 0.8, h[2] + 0.55]; return vue(libre([S[0] + 0.3, S[1] - 0.2, S[2] + 3.7], [S[0] + 0.1, S[1] - 0.15, S[2] + 3.2], S, S, 40, 39, q, 0.5, 0.5), S, { ...NUIT, flou: 0.5 }); }),
   pl("MAN-4", "Trop petite pour lui : tous les trois dans la pièce", [1, 299], ({ cadre, G, T }) => vue(cadre(["nino", "n99", "elio"], { az: 1.6, el: 0.0, fov: 42, m: [0.05, 0.05, 0.05, 0.06], z: 1.04 }, { az: 1.68, z: 0.98 }), tete(G(T).n99), { ...NUIT, flou: 0 }), "E"),
   pl("MAN-5", "« La tienne, elle brille plus que les autres »", [1, 303], ({ cadre, G, T }) => vue(cadre(["elio", "n99"], { az: 0.42, el: -0.05, fov: 46, m: [0.08, 0.08, 0.05, 0.08], z: 1.04 }, { az: 0.36, z: 0.96 }), tete(G(T).elio), { ...NUIT, flou: 0.15 })),
   pl("MAN-6", "« Tu l'auras pas »", [1, 311], ({ cadre, G, T }) => vue(cadre(["elio"], { az: -2.68, el: -0.12, fov: 54, m: [0.1, 0.1, 0.06, 0.06], px: 0.6, z: 1.02 }, { az: -2.6, z: 0.94 }), tete(G(T).elio), { ...NUIT, flou: 0.35 })),
 
   // ---------------------------------------------------------------- Quatre secondes
-  pl("QUA-1", "Une seconde : mon frère frappe", [1, 314], ({ cadre, T, k }) => vue(bouge(cadre(["elio", "n99"], { az: 0.4, el: 0.06, fov: 54, m: [0.1, 0.08, 0.05, 0.15], z: 1.06 }, { az: 0.34, z: 0.94 }), coup(T, k.quatre.frappe, 0.14)), [-0.6, 2, -3], { ...NUIT, flou: 0 })),
+  pl("QUA-1", "Une seconde : mon frère frappe", [1, 314], ({ cadre, T, k }) => vue(bouge(cadre(["elio", "n99"], { az: 0.24, el: 0.05, fov: 52, m: [0.1, 0.08, 0.05, 0.15], z: 1.06 }, { az: 0.18, z: 0.94 }), coup(T, k.quatre.frappe, 0.14)), [-0.6, 2, -3], { ...NUIT, flou: 0 })),
   pl("QUA-2", "Deux : il n'a pas bougé, tout flotte", [1, 319], ({ cadre, T, k }) => vue(bouge(cadre(["elio", "n99"], { az: -0.12, el: -0.06, fov: 40, m: [0.1, 0.1, 0.05, 0.08], z: 1.0 }, { az: -0.2, z: 1.06 }), coup(T, k.quatre.bouge + 0.1, 0.05)), [-0.6, 2, -3], { ...NUIT, flou: 0 })),
   pl("QUA-3", "Trois : la bille dorée sort d'Elio", [1, 325], ({ cadre }) => vue(cadre(["elio", "n99"], { az: 0.26, el: 0.0, fov: 46, m: [0.06, 0.06, 0.04, 0.14], z: 1.02 }, { az: 0.16, z: 0.92 }), [-0.9, 2.4, -2.6], { ...NUIT, flou: 0.1 })),
-  pl("QUA-4", "Toute seule", [1, 329], ({ q }) => { const S = m3([ELIO_1[0] + 0.6, 2.7, ELIO_1[2] + 0.2], [MAIN_G[0] - 0.2, MAIN_G[1] + 0.4, MAIN_G[2]], q); return vue(libre([S[0] - 0.4, 2.5, S[2] + 5.0], [S[0] + 0.1, 2.6, S[2] + 4.2], S, S, 36, 34, q, 0.5, 0.52), S, { ...NUIT, flou: 0.4 }); }),
+  pl("QUA-4", "Toute seule", [1, 329], ({ q }) => { const S = m3([ELIO_1[0] + 0.6, 2.7, ELIO_1[2] + 0.2], [MAIN_G[0] - 0.2, MAIN_G[1] + 0.4, MAIN_G[2]], q); return vue(libre([S[0] - 0.4, 3.3, S[2] + 5.0], [S[0] + 0.1, 3.5, S[2] + 4.2], S, S, 36, 34, q, 0.5, 0.52), S, { ...NUIT, flou: 0.4 }); }),
   pl("QUA-5", "Quatre : il referme la main dessus", [1, 333], ({ cadre }) => vue(cadre(["n99", "elio"], { az: 0.42, el: -0.06, fov: 42, m: [0.1, 0.1, 0.05, 0.14], z: 1.06 }, { az: 0.34, z: 0.96 }), MAIN_G, { ...NUIT, flou: 0.15 })),
   pl("QUA-6", "Mon frère n'est pas tombé", [1, 339], ({ cadre, G, T }) => vue(cadre(["elio"], { az: 0.1, el: -0.03, fov: 38, m: [0.2, 0.3, 0.06, 0.08], z: 1.08 }, { az: 0.16, z: 0.98 }), tete(G(T).elio), { ...GRIS, flou: 0.25 })),
   pl("QUA-7", "Son chiffre clignote, trois fois, et s'éteint", [1, 348], ({ cadre, G, T }) => vue(cadre([["elio", "buste"]], { az: 0.1, el: -0.04, fov: 32, m: [0.24, 0.24, 0.07, 0.12], z: 1.0 }, { z: 1.14 }), tete(G(T).elio), { ...GRIS, flou: 0.4 })),
-  pl("QUA-8", "Debout, en regardant sous la table", [1, 356], ({ cadre, G, T }) => vue(cadre(["elio", "nino"], { az: -0.72, el: 0.05, fov: 40, m: [0.07, 0.07, 0.06, 0.08], z: 1.0 }, { az: -0.66, z: 1.1 }), tete(G(T).elio), { ...GRIS, flou: 0.05 })),
+  pl("QUA-8", "Debout, en regardant sous la table", [1, 356], ({ cadre, G, T }) => vue(cadre(["elio", "nino", ["n99", "tete"]], { az: -0.24, el: 0.03, fov: 56, m: [0.07, 0.07, 0.05, 0.12], z: 1.02 }, { az: -0.16, z: 0.96 }), tete(G(T).elio), { ...GRIS, flou: 0.05 })),
 
   // ---------------------------------------------------------------- Il pleure
   pl("PLE-1", "Il se baisse", [1, 362], ({ cadre, G, T }) => vue(cadre(["n99", "nino"], { az: -0.5, el: 0.0, fov: 44, m: [0.08, 0.08, 0.05, 0.06], z: 1.02 }, { az: -0.56, z: 0.94 }), tete(G(T).n99), { ...GRIS, flou: 0.05 })),
@@ -104,10 +107,10 @@ export const FILM: PlanM[] = [
   // ---------------------------------------------------------------- La photo
   pl("PHO-1", "Je suis rentré", [1, 553], ({ cadre, G, T }) => vue(cadre(["nino"], { az: -0.55, el: 0.04, fov: 54, m: [0.12, 0.1, 0.07, 0.07], z: 1.06 }, { az: -0.62, z: 1.0 }), tete(G(T).nino), { ...SOIR, flou: 0.1 })),
   pl("PHO-2", "J'ai pris sa photo", [1, 555], ({ q }) => vue(libre([-11.3, 3.1, -2.7], [-10.9, 3.05, -2.4], [-8.5, 2.8, 0.2], [-8.5, 2.7, 0.2], 50, 46, q, 0.5, 0.52), [-8.3, 2.7, 0.35], { ...SOIR, flou: 0.3 })),
-  pl("PHO-3", "Une moitié du nom s'efface", [1, 560], ({ q }) => vue(libre([LIT.x + 1.5, 2.15, -0.6], [LIT.x + 1.3, 2.1, -0.72], [LIT.x + 0.0, 1.36, -2.3], [LIT.x + 0.0, 1.3, -2.35], 36, 31, q, 0.47, 0.5), [LIT.x, 1.3, -2.4], { ...SOIR, flou: 0.3 })),
+  pl("PHO-3", "Une moitié du nom s'efface", [1, 560], ({ q }) => vue(libre([LIT.x + 1.5, 2.15, -0.6], [LIT.x + 1.3, 2.1, -0.72], [LIT.x + 0.0, 1.36, -2.3], [LIT.x + 0.0, 1.3, -2.35], 40, 36, q, 0.47, 0.39), [LIT.x, 1.3, -2.4], { ...SOIR, flou: 0.3 })),
   pl("PHO-4", "« T'es prêt… » : le petit poing, et personne en face", [1, 565], ({ q }) => vue(MOTIF(q), POING, { ...SOIR, sat: 0.9, flou: 0.05 })),
   pl("PHO-5", "« T'es prêt… »", [1, 567], ({ cadre, G, T }) => vue(cadre(["nino"], { az: PI + 0.66, el: 0.04, fov: 50, m: [0.1, 0.12, 0.07, 0.08], z: 1.06 }, { az: PI + 0.74, z: 0.96 }), tete(G(T).nino), { ...SOIR, sat: 0.9, flou: 0.3 })),
-  pl("PHO-6", "« Il m'appelait comment, déjà ? » : Elio debout, éteint, au premier plan", [1, 569], ({ q }) => vue(libre([2.2, 2.35, -4.75], [2.9, 2.45, -5.0], [-5.6, 2.25, -2.0], [-5.0, 2.25, -2.0], 40, 41, q, 0.5, 0.5), [LIT.x, 1.6, -0.6], { ...SOIR, sat: 0.88, flou: 0.05 })),
+  pl("PHO-6", "« Il m'appelait comment, déjà ? » : Elio debout, éteint, au premier plan", [1, 569], ({ q }) => vue(libre([1.9, 3.15, -5.3], [2.5, 3.25, -5.45], [-5.0, 1.9, -2.15], [-4.6, 1.95, -2.2], 42, 43, q, 0.5, 0.5), [LIT.x, 1.6, -0.6], { ...SOIR, sat: 0.88, flou: 0.05 })),
 
   // ---------------------------------------------------------------- La mère
   pl("MER-1", "Ce matin, une femme a pleuré", [3, 0], ({ cadre, G, T }) => vue(cadre(["mere", "nino", "elio"], { az: 0.3, el: 0.04, fov: 42, m: [0.07, 0.07, 0.06, 0.08], z: 1.06 }, { az: 0.22, z: 1 }), tete(G(T).mere), { ...MATIN, flou: 0.05 })),
