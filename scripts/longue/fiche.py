@@ -34,5 +34,5 @@ if F: L.append(f"- Fluidité : {F}.")
 L += ["", "## Relecture à l'œil", *[f"- {x}" for x in ([rem["relu"]] if isinstance(rem.get("relu"), str) else rem.get("relu", []))], "", "## Corrigé avant la livraison", *[f"- {x}" for x in rem["corrections"]], "", "## Limites connues", *[f"- {x}" for x in rem["limites"]]]
 if coupes: L.append(f"- Une partie d'un corps sort du cadre (alertes moyennes, aucun visage coupé pendant qu'il parle) à : {', '.join(ts(x['debut']) for x in coupes)}.")
 if gros: L.append(f"- Gros plans de plus de 1,5 s à : {', '.join(ts(x['debut']) for x in gros)}.")
-l = R["livrables"]; L += ["", "## Livrables", f"- {l['chapitres']} chapitres horodatés et {l['coupes']} instants de coupe dans `publication.txt` ; script, storyboard et sources présents.", "- Miniatures : " + ", ".join(f"`{k}` {t.replace(',', '×')}" for k, t in l["miniatures"].items()) + "."]
+l = R["livrables"]; L += ["", "## Livrables", f"- {l['chapitres']} chapitres horodatés et {l['coupes']} instants de coupe dans `publication.txt` ; " + ("script, storyboard et sources présents." if l.get("sources") else "script et storyboard présents ; histoire inventée, donc pas de fichier de sources."), "- Miniatures : " + ", ".join(f"`{k}` {t.replace(',', '×')}" for k, t in l["miniatures"].items()) + "."]
 (OUT / "controles.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

@@ -1,0 +1,15 @@
+{
+ "relu": [
+  "Sept planches (251 plans, deux images pour les plans longs) relues en entier sur le vrai rendu : sous-titres dans la zone, aucun visage caché, panneaux et enseignes lisibles (« INTERDIT DE TOURNER LE DOS À LA MER », « LA POSTE DU PORT », « GLACES », « FÊTE DE LA MER », compteur « PLOUF N° » 8 à 13)."
+ ],
+ "corrections": [
+  "Chapitre 6 : la barbe blanche de papa manquait sur une partie des plans ; 689 images recalculées, bords des plages relus image par image.",
+  "Dernière image de sept plans (0:09, 0:24, 0:25, 4:56, 7:07, 7:32 et 8:33) : le décor changeait une image avant la caméra, un personnage pouvait disparaître pendant un trentième de seconde. Chacune est remplacée par l'image d'avant, et le moteur est corrigé pour les prochaines vidéos."
+ ],
+ "limites": [
+  "Pendant « Alors papa », le halo de la lampe éclaircit le visage du garçon pendant une seconde environ.",
+  "6:16 : un gros plan dure 1,8 s (1,5 s au plus dans la règle) ; il tient la phrase entière.",
+  "Les bruitages forts (vague, lampe, pluie) montent par endroits au niveau de la voix ; la musique, elle, reste 10 dB en dessous en moyenne (voix -15,9 dB, musique -25,9 dB)."
+ ],
+ "sauts": "14 signalés, tous regardés image par image : ce sont les coups de lampe de papa et du garçon (la lumière s'allume d'un coup, c'est le signal de l'histoire)"
+}

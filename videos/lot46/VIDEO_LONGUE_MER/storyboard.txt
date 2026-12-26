@@ -1,0 +1,324 @@
+# Storyboard minuté — Dans ma ville, il est interdit de tourner le dos à la mer… l'histoire complète
+
+Récit `longue-mer` · mise en scène `longuemer` · minutage de la VRAIE voix · durée 528.1 s · 1920×1080, 30 i/s.
+
+## Découpage par plan
+
+| # | Plan | Scène | Début (s) | Durée (s) | Narration | Mots affichés | Caméra et action | Transition |
+|---|---|---|---|---|---|---|---|---|
+| 1 | OUV-1 | 1 | 0.00 | 2.24 | Cette vague est arrêtée en l'air. | CETTE · VAGUE · EST · ARRÊTÉE · EN · L'AIR | Première image : la vague énorme arrêtée au-dessus de la promenade ; la caméra fonce vers le garçon à travers les gouttes | coupe franche |
+| 2 | OUV-2 | 1 | 2.24 | 1.28 | Et c'est ma faute. | ET · C'EST · MA · FAUTE | Et c'est ma faute : lui, seul de face, la vague au-dessus de sa tête | coupe franche |
+| 3 | OUV-3 | 1 | 3.52 | 1.60 | Tous ces gens qui hurlent, là ? | TOUS · CES · GENS · QUI · HURLENT · LÀ ? | Tous ces gens qui hurlent : on file le long des visages, dans le creux de la vague | coupe franche |
+| 4 | OUV-4 | 1 | 5.12 | 1.12 | J'ai rien cassé. | J'AI · RIEN · CASSÉ | J'ai rien cassé : non de la tête, la vague enroulée à côté de lui | coupe franche |
+| 5 | OUV-5 | 1 | 6.24 | 1.04 | J'ai rien volé. | J'AI · RIEN · VOLÉ | J'ai rien volé : les poches retournées | coupe franche |
+| 6 | OUV-6 | 1 | 7.28 | 1.00 | J'ai juste regardé | J'AI · JUSTE · REGARDÉ | J'ai juste regardé : on avance vers lui | coupe franche |
+| 7 | OUV-7 | 1 | 8.28 | 0.84 | derrière moi. | DERRIÈRE · MOI | Gros plan : derrière moi. Sur sa joue, trois éclats jaunes | coupe franche |
+| 8 | OUV-8 | 1 | 9.12 | 1.52 | Parce que dans ma ville, il est | PARCE · QUE · DANS · MA · VILLE · IL · EST | Dans ma ville : par-dessus la crête, toutes les maisons, tout le monde face à la mer | coupe franche |
+| 9 | OUV-9 | 1 | 10.64 | 1.92 | interdit de tourner le dos à la mer. | INTERDIT · DE · TOURNER · LE · DOS · À · LA · MER | Tourner le dos à la mer : des rangées de dos, et lui seul de face | coupe franche |
+| 10 | OUV-10 | 1 | 12.56 | 1.44 | Jamais. Même pas une | JAMAIS · MÊME · PAS · UNE | Jamais : minuscule, sous la lèvre de la vague | coupe franche |
+| 11 | OUV-11 | 1 | 14.00 | 4.96 | seconde. | SECONDE | Même pas une seconde : on monte le long de la vague figée (carton-titre) | coupe franche |
+| 12 | VIL-1 | 2 | 18.96 | 2.16 | Chez moi, tout regarde la mer. | CHEZ · MOI · TOUT · REGARDE · LA · MER | Vue du ciel : cinq cents façades du même côté, comme des tournesols | coupe franche |
+| 13 | VIL-2 | 2 | 21.12 | 0.84 | Les bancs. | LES · BANCS | Les bancs, pleins, face aux vagues | coupe franche |
+| 14 | VIL-3 | 2 | 21.96 | 0.96 | Les cabanes. | LES · CABANES | Les cabanes, portes et fenêtres vers l'eau | coupe franche |
+| 15 | VIL-4 | 2 | 22.92 | 1.48 | Même les chiens dorment le museau | MÊME · LES · CHIENS · DORMENT · LE · MUSEAU | Trois chiens alignés, le museau aux vagues | coupe franche |
+| 16 | VIL-5 | 2 | 24.40 | 1.00 | vers les vagues. | VERS · LES · VAGUES | Le chat qui triche : un œil s'ouvre, le chien se tourne, l'œil se referme | coupe franche |
+| 17 | MAI-1 | 2 | 25.40 | 6.00 | Fais le tour d'une maison : derrière, y'a pas une fenêtre. Pas une porte. Juste un mur, tout lisse. | FAIS · LE · TOUR · D'UNE · MAISON · DERRIÈRE · Y'A · PAS · UNE · FENÊTRE · PAS · UNE · PORTE · JUSTE · UN · MUR · TOUT · LISSE | Le tour de la maison en un seul mouvement : la façade fleurie, le côté, et derrière, un mur lisse | coupe franche |
+| 18 | GLA-1 | 2 | 31.40 | 2.28 | Le marchand de glaces, il sert à reculons. | LE · MARCHAND · DE · GLACES · IL · SERT · À · RECULONS | Le marchand, de profil : il sert dans son dos | coupe franche |
+| 19 | GLA-2 | 2 | 33.68 | 3.08 | Tu tends la main, et la glace arrive par-dessus son épaule. | TU · TENDS · LA · MAIN · ET · LA · GLACE · ARRIVE · PAR-DESSUS · SON · ÉPAULE | La boule penche, passe l'épaule, et la main l'attrape | coupe franche |
+| 20 | ECO-1 | 2 | 36.76 | 2.40 | À l'école, le tableau, c'est une vitre. | À · L'ÉCOLE · LE · TABLEAU · C'EST · UNE · VITRE | L'école : toute la classe devant une immense vitre ; la maîtresse finit le calcul à la craie | coupe franche |
+| 21 | ECO-2 | 2 | 39.16 | 1.68 | Comme ça, même pendant les maths, | COMME · ÇA · MÊME · PENDANT · LES · MATHS | Vus de la vitre : ils font semblant de compter | coupe franche |
+| 22 | ECO-3 | 2 | 40.84 | 1.12 | on voit les vagues. | ON · VOIT · LES · VAGUES | On voit les vagues à travers les chiffres : une mouette passe dans le 8 | coupe franche |
+| 23 | RUE-1 | 2 | 41.96 | 3.36 | Et le soir, toute la ville rentre en marchant en arrière. | ET · LE · SOIR · TOUTE · LA · VILLE · RENTRE · EN · MARCHANT · EN · ARRIÈRE | Le soir : toute la ville remonte la rue en marche arrière | coupe franche |
+| 24 | RUE-2 | 2 | 45.32 | 2.08 | Deux cents personnes qui reculent en même temps, | DEUX · CENTS · PERSONNES · QUI · RECULENT · EN · MÊME · TEMPS | Vu d'en haut : deux cents personnes qui reculent du même pas, comme un ballet | coupe franche |
+| 25 | RUE-3 | 2 | 47.40 | 1.90 | en se disant bonne nuit. | EN · SE · DISANT · BONNE · NUIT | Bonne nuit, sans se retourner | coupe franche |
+| 26 | RET-1 | 2 | 49.30 | 2.72 | Au poignet, on a tous un petit rétroviseur. | AU · POIGNET · ON · A · TOUS · UN · PETIT · RÉTROVISEUR | Au poignet : cinq rétroviseurs se déplient, clic, clic, clic | coupe franche |
+| 27 | RET-2 | 2 | 52.02 | 1.60 | C'est pour voir où on met les pieds. | C'EST · POUR · VOIR · OÙ · ON · MET · LES · PIEDS | Dans le miroir : ses pieds, rien que ses pieds | coupe franche |
+| 28 | RET-3 | 2 | 53.62 | 1.68 | Les pieds. Pas plus haut. | LES · PIEDS · PAS · PLUS · HAUT | Pas plus haut : un doigt baisse le miroir du petit | coupe franche |
+| 29 | RET-4 | 2 | 55.30 | 1.52 | Plus haut, c'est interdit. | PLUS · HAUT · C'EST · INTERDIT | Interdit : le panneau de la règle | coupe franche |
+| 30 | FAC-1 | 2 | 56.82 | 1.80 | Forcément, y'a des accidents. | FORCÉMENT · Y'A · DES · ACCIDENTS | Forcément, y'a des accidents : printemps, le facteur recule vers la fontaine, plouf | coupe franche |
+| 31 | FAC-2 | 2 | 58.62 | 1.52 | Le facteur est tombé onze fois | LE · FACTEUR · EST · TOMBÉ · ONZE · FOIS | Le facteur est tombé onze fois : automne, autre angle, plouf ; il se relève en saluant | coupe franche |
+| 32 | FAC-3 | 2 | 60.14 | 1.00 | dans la fontaine. | DANS · LA · FONTAINE | Dans la fontaine : hiver, plouf ; la voisine avait ouvert son parapluie | coupe franche |
+| 33 | FAC-4 | 2 | 61.14 | 1.52 | Toujours la même fontaine. | TOUJOURS · LA · MÊME · FONTAINE | Toujours la même fontaine : il se relève, le canard sur la casquette, il salue ; le compteur dit 11 | coupe franche |
+| 34 | PER-1 | 2 | 62.66 | 2.80 | Et quand t'es petit et que tu demandes pourquoi, on t'emmène voir | ET · QUAND · T'ES · PETIT · ET · QUE · TU · DEMANDES · POURQUOI · ON · T'EMMÈNE · VOIR | Et quand le petit demande « pourquoi ? » : il tire la main de maman, on part le long du quai | coupe franche |
+| 35 | PER-2 | 2 | 65.46 | 2.60 | madame Perle. C'est la plus vieille de la ville. | MADAME · PERLE · C'EST · LA · PLUS · VIEILLE · DE · LA · VILLE | Madame Perle, la plus vieille de la ville : sur son banc, face à la mer, elle tricote | coupe franche |
+| 36 | ECH-1 | 2 | 68.06 | 4.48 | Elle tricote face aux vagues depuis toujours, et son écharpe fait déjà le tour du port. | ELLE · TRICOTE · FACE · AUX · VAGUES · DEPUIS · TOUJOURS · ET · SON · ÉCHARPE · FAIT · DÉJÀ · LE · TOUR · DU · PORT | Elle tricote, et son écharpe a déjà fait le tour du port : un seul mouvement, des aiguilles au banc, au réverbère, au bateau, à tout le port, et retour à ses pieds | coupe franche |
+| 37 | PER-4 | 2 | 72.54 | 2.60 | Et à tout le monde, elle répond la même chose. | ET · À · TOUT · LE · MONDE · ELLE · RÉPOND · LA · MÊME · CHOSE | Et à tout le monde : chacun se penche et demande ; elle répond la même chose sans lever les yeux | coupe franche |
+| 38 | PER-5 | 2 | 75.14 | 1.96 | La mer oublie ceux qui lui | LA · MER · OUBLIE · CEUX · QUI · LUI | « La mer oublie ceux qui lui… » : elle parle, le petit la regarde | coupe franche |
+| 39 | PER-6 | 2 | 77.10 | 1.52 | tournent le dos. | TOURNENT · LE · DOS | « …tournent le dos » : les aiguilles s'arrêtent sur le dernier mot | coupe franche |
+| 40 | OUB-1 | 2 | 78.62 | 2.56 | Et ceux que la mer oublie, elle les rend pas. | ET · CEUX · QUE · LA · MER · OUBLIE · ELLE · LES · REND · PAS | Ceux que la mer oublie : une place vide sur le banc, une casquette pliée | coupe franche |
+| 41 | TAB-1 | 2 | 81.18 | 2.40 | Alors à table, on dîne tous du même côté. | ALORS · À · TABLE · ON · DÎNE · TOUS · DU · MÊME · CÔTÉ | La table du soir : douze dîneurs, tous du même côté ; le plat passe de main en main | coupe franche |
+| 42 | TAB-2 | 2 | 83.58 | 1.44 | Épaule contre épaule. | ÉPAULE · CONTRE · ÉPAULE | Épaule contre épaule | coupe franche |
+| 43 | TAB-3 | 2 | 85.02 | 1.60 | Et derrière nous, y'a quoi ? | ET · DERRIÈRE · NOUS · Y'A · QUOI ? | Et derrière nous, y'a quoi ? Les fourchettes s'arrêtent | coupe franche |
+| 44 | TAB-4 | 2 | 86.62 | 1.24 | Personne le sait. | PERSONNE · LE · SAIT | Derrière les chaises : douze dos | coupe franche |
+| 45 | TAB-5 | 2 | 87.86 | 2.88 | Personne a jamais regardé. | PERSONNE · A · JAMAIS · REGARDÉ | La caméra glisse, commence à se retourner vers le mur, et s'arrête | coupe franche |
+| 46 | PAP-1 | 3 | 90.74 | 2.88 | Avant, moi, je l'aimais, la mer. | AVANT · MOI · JE · L'AIMAIS · LA · MER | Avant, je l'aimais, la mer : le petit court sur le ponton doré, les bras en ailes | coupe franche |
+| 47 | PAP-2 | 3 | 93.62 | 1.92 | Parce que la mer, c'était papa. | PARCE · QUE · LA · MER · C'ÉTAIT · PAPA | La mer, c'était papa : il le soulève, le petit fait la mouette | coupe franche |
+| 48 | PAP-3 | 3 | 95.54 | 1.44 | Papa était pêcheur. | PAPA · ÉTAIT · PÊCHEUR | Papa était pêcheur : le filet sort de l'eau, plein d'argent | coupe franche |
+| 49 | PAP-4 | 3 | 96.98 | 2.20 | Il avait un bateau tout petit, tout jaune, | IL · AVAIT · UN · BATEAU · TOUT · PETIT · TOUT · JAUNE | Un bateau tout petit, tout jaune, entre deux grands | coupe franche |
+| 50 | PAP-5 | 3 | 99.18 | 1.84 | et c'est moi qui avais peint l'œil à l'avant. | ET · C'EST · MOI · QUI · AVAIS · PEINT · L'ŒIL · À · L'AVANT | C'est moi qui avais peint l'œil : la langue tirée, papa accroupi, du jaune sur le nez | coupe franche |
+| 51 | PAP-6 | 3 | 101.02 | 1.52 | Un œil plus gros que l'autre. | UN · ŒIL · PLUS · GROS · QUE · L'AUTRE | Un œil plus gros que l'autre : le bateau nous regarde | coupe franche |
+| 52 | PAP-7 | 3 | 102.54 | 2.36 | Le matin, il partait avant le soleil. | LE · MATIN · IL · PARTAIT · AVANT · LE · SOLEIL | Le matin, il partait avant le soleil | coupe franche |
+| 53 | PAP-8 | 3 | 104.90 | 2.22 | Et maman lui criait, depuis le ponton : | ET · MAMAN · LUI · CRIAIT · DEPUIS · LE · PONTON | Maman court sur les planches, l'écharpe au vent | coupe franche |
+| 54 | PAP-9 | 3 | 107.12 | 2.18 | T'as oublié ton écharpe ! | T'AS · OUBLIÉ · TON · ÉCHARPE ! | « T'as oublié ton écharpe ! » : il fait semblant de n'y avoir pas pensé | coupe franche |
+| 55 | PAP-10 | 3 | 109.30 | 1.92 | Il l'oubliait tous les jours. | IL · L'OUBLIAIT · TOUS · LES · JOURS | Il l'oubliait tous les jours : il revient à toute vitesse, ravi | coupe franche |
+| 56 | BIS-1 | 3 | 111.22 | 1.32 | Exprès. Pour avoir | EXPRÈS · POUR · AVOIR | Exprès : premier matin, l'écharpe, le bisou | coupe franche |
+| 57 | BIS-2 | 3 | 112.54 | 0.76 | un bisou de plus | UN · BISOU · DE · PLUS | Un bisou de plus : deuxième matin, le même geste | coupe franche |
+| 58 | BIS-3 | 3 | 113.30 | 1.32 | quand elle la lui mettait. | QUAND · ELLE · LA · LUI · METTAIT | Quand elle la lui mettait : troisième matin, encore | coupe franche |
+| 59 | SOI-1 | 3 | 114.62 | 2.60 | Et le soir, on avait notre jeu à nous. | ET · LE · SOIR · ON · AVAIT · NOTRE · JEU · À · NOUS | Et le soir : la maison, sa fenêtre qui s'ouvre à l'étage | coupe franche |
+| 60 | SOI-2 | 3 | 117.22 | 2.00 | Dès que son bateau passait les rochers noirs, | DÈS · QUE · SON · BATEAU · PASSAIT · LES · ROCHERS · NOIRS | Son bateau passe les rochers noirs, la nuit d'été | coupe franche |
+| 61 | SOI-3 | 3 | 119.22 | 3.88 | il allumait sa lampe. Un coup. Deux coups. Trois coups. | IL · ALLUMAIT · SA · LAMPE · UN · COUP · DEUX · COUPS · TROIS · COUPS | Il allume sa lampe : un coup, deux coups, trois coups | coupe franche |
+| 62 | SOI-4 | 3 | 123.10 | 2.04 | Ça voulait dire : je rentre. | ÇA · VOULAIT · DIRE · JE · RENTRE | Je rentre : le bateau jaune aux deux yeux vient vers la maison | coupe franche |
+| 63 | SOI-5 | 3 | 125.14 | 2.80 | Moi, j'étais à ma fenêtre, avec ma lampe de poche. | MOI · J'ÉTAIS · À · MA · FENÊTRE · AVEC · MA · LAMPE · DE · POCHE | Moi, j'étais à ma fenêtre, avec ma lampe de poche | coupe franche |
+| 64 | SOI-6 | 3 | 127.94 | 3.04 | Trois coups. Ça voulait dire : je t'attends. | TROIS · COUPS · ÇA · VOULAIT · DIRE · JE · T'ATTENDS | Les deux lampes dans le même plan : la fenêtre, le bateau, trois coups chacun | coupe franche |
+| 65 | LAM-1 | 3 | 130.98 | 1.88 | Tant que tu vois ma lampe, moussaillon, | TANT · QUE · TU · VOIS · MA · LAMPE · MOUSSAILLON | « Tant que tu vois ma lampe, moussaillon… » : la lampe posée entre eux | coupe franche |
+| 66 | LAM-2 | 3 | 132.86 | 1.60 | c'est que je suis pas loin. | C'EST · QUE · JE · SUIS · PAS · LOIN | « … c'est que je suis pas loin » : la main sur l'épaule, la lumière sur les joues | coupe franche |
+| 67 | DIM-1 | 3 | 134.46 | 2.92 | Le dimanche, on montait tous les trois dans le bateau jaune. | LE · DIMANCHE · ON · MONTAIT · TOUS · LES · TROIS · DANS · LE · BATEAU · JAUNE | Le dimanche : le petit saute dans le bateau, tous les trois | coupe franche |
+| 68 | DIM-2 | 3 | 137.38 | 1.36 | Maman chantait faux. | MAMAN · CHANTAIT · FAUX | Maman chantait faux : elle chante de tout son cœur, il se bouche les oreilles | coupe franche |
+| 69 | DIM-3 | 3 | 138.74 | 2.36 | Mais tellement faux que les mouettes s'en allaient. | MAIS · TELLEMENT · FAUX · QUE · LES · MOUETTES · S'EN · ALLAIENT | Les mouettes s'en vont l'une après l'autre ; la dernière met une aile sur sa tête | coupe franche |
+| 70 | DIM-4 | 3 | 141.10 | 2.72 | Et papa, il quittait jamais les vagues des yeux. | ET · PAPA · IL · QUITTAIT · JAMAIS · LES · VAGUES · DES · YEUX | Papa ne quitte jamais les vagues des yeux | coupe franche |
+| 71 | DIM-5 | 3 | 143.82 | 2.80 | Un marin qui tourne le dos à la mer, ça existe pas. | UN · MARIN · QUI · TOURNE · LE · DOS · À · LA · MER · ÇA · EXISTE · PAS | Un marin qui tourne le dos à la mer, ça n'existe pas : on lui remet la tête droite | coupe franche |
+| 72 | DEM-1 | 3 | 146.62 | 2.16 | Une fois, je lui ai demandé s'il avait jamais eu | UNE · FOIS · JE · LUI · AI · DEMANDÉ · S'IL · AVAIT · JAMAIS · EU | Une fois, je lui ai demandé : assis au bout du ponton, les cannes dans l'eau | coupe franche |
+| 73 | DEM-2 | 3 | 148.78 | 1.52 | envie de regarder derrière. | ENVIE · DE · REGARDER · DERRIÈRE | Regarder derrière : leurs deux dos, le soleil devant, son pouce qui montre la ville | coupe franche |
+| 74 | DEM-3 | 3 | 150.30 | 1.12 | Il a souri. | IL · A · SOURI | Il a souri (gros plan) | coupe franche |
+| 75 | DEM-4 | 3 | 151.42 | 2.08 | Si un jour je me retourne, c'est qu'il y aura | SI · UN · JOUR · JE · ME · RETOURNE · C'EST · QU'IL · Y · AURA | « Si un jour je me retourne… » : il parle à la mer | coupe franche |
+| 76 | DEM-5 | 3 | 153.50 | 2.78 | quelque chose de plus important que la mer. | QUELQUE · CHOSE · DE · PLUS · IMPORTANT · QUE · LA · MER | « … quelque chose de plus important que la mer » : son regard glisse vers son fils, une seconde | coupe franche |
+| 77 | FIN-1 | 3 | 156.28 | 1.32 | J'avais cinq ans. | J'AVAIS · CINQ · ANS | J'avais cinq ans : cinq doigts, face à la mer | coupe franche |
+| 78 | FIN-2 | 3 | 157.60 | 2.32 | J'ai pas compris. | J'AI · PAS · COMPRIS | J'ai pas compris : l'écharpe est restée sur la planche, le bateau s'en va | coupe franche |
+| 79 | TEM-1 | 4 | 159.92 | 2.40 | Et puis y'a eu la nuit de la tempête. | ET · PUIS · Y'A · EU · LA · NUIT · DE · LA · TEMPÊTE | Et puis y'a eu la nuit de la tempête : le vent, l'écharpe, les mouettes qui rentrent | coupe franche |
+| 80 | TEM-2 | 4 | 162.32 | 2.76 | Le ciel est devenu noir en plein après-midi. | LE · CIEL · EST · DEVENU · NOIR · EN · PLEIN · APRÈS-MIDI | Le ciel se ferme comme un couvercle ; il ne reste qu'une fente de jour | coupe franche |
+| 81 | TEM-3 | 4 | 165.08 | 2.00 | Les bateaux rentraient, un par un. | LES · BATEAUX · RENTRAIENT · UN · PAR · UN | Les bateaux rentrent, un par un, dans la houle | coupe franche |
+| 82 | TEM-4 | 4 | 167.08 | 2.12 | Moi, je les comptais depuis ma fenêtre. | MOI · JE · LES · COMPTAIS · DEPUIS · MA · FENÊTRE | Moi, je les comptais : cinq petits bateaux dessinés dans la buée | coupe franche |
+| 83 | TEM-5 | 4 | 169.20 | 1.56 | Il manquait plus que le jaune. | IL · MANQUAIT · PLUS · QUE · LE · JAUNE | Il manquait plus que le jaune : sa place vide, sa bouée, la planche « PAPA » | coupe franche |
+| 84 | TEM-6 | 4 | 170.76 | 1.08 | J'ai pris ma lampe. | J'AI · PRIS · MA · LAMPE | J'ai pris ma lampe | coupe franche |
+| 85 | TEM-7 | 4 | 171.84 | 1.76 | Trois coups. Rien. | TROIS · COUPS · RIEN | Trois coups. Rien : un éclair montre la mer, immense | coupe franche |
+| 86 | TEM-8 | 4 | 173.60 | 1.68 | Trois coups. Rien. | TROIS · COUPS · RIEN | Trois coups. Rien : une toute petite fenêtre dans le noir | coupe franche |
+| 87 | TEM-9 | 4 | 175.28 | 1.60 | J'ai fait ça toute la nuit. | J'AI · FAIT · ÇA · TOUTE · LA · NUIT | Toute la nuit : elle passe sur son visage | coupe franche |
+| 88 | TEM-10 | 4 | 176.88 | 2.40 | Jusqu'à ce qu'elle s'éteigne dans ma main. | JUSQU'À · CE · QU'ELLE · S'ÉTEIGNE · DANS · MA · MAIN | La lampe faiblit, tremble, et s'éteint dans sa main | coupe franche |
+| 89 | MAT-1 | 4 | 179.28 | 2.64 | Au matin, la mer était toute plate. | AU · MATIN · LA · MER · ÉTAIT · TOUTE · PLATE | Au matin, la mer toute plate : le petit, seul au bord, sa lampe éteinte à la main | coupe franche |
+| 90 | MAT-2 | 4 | 181.92 | 2.48 | Toute calme. Comme si elle avait rien fait. | TOUTE · CALME · COMME · SI · ELLE · AVAIT · RIEN · FAIT | Toute calme, comme si elle avait rien fait : une vaguelette vient lui lécher les pieds | coupe franche |
+| 91 | MAT-3 | 4 | 184.40 | 3.20 | Et sur le sable, y'avait une rame. Une seule. | ET · SUR · LE · SABLE · Y'AVAIT · UNE · RAME · UNE · SEULE | Sur le sable, une rame. Une seule : les traces, le crabe, et le petit qui s'arrête devant | coupe franche |
+| 92 | VIL-1 | 4 | 187.60 | 2.80 | Toute la ville est descendue. Personne parlait. | TOUTE · LA · VILLE · EST · DESCENDUE · PERSONNE · PARLAIT | Toute la ville est descendue ; personne ne parle : tous alignés au bord de l'eau, la caméra glisse | coupe franche |
+| 93 | VIL-2 | 4 | 190.40 | 2.00 | Madame Perle a posé ses aiguilles. | MADAME · PERLE · A · POSÉ · SES · AIGUILLES | Madame Perle, assise sur sa caisse, pose ses aiguilles | coupe franche |
+| 94 | VIL-3 | 4 | 192.40 | 1.88 | C'était la première fois de sa vie. | C'ÉTAIT · LA · PREMIÈRE · FOIS · DE · SA · VIE | La première fois de sa vie : les aiguilles couchées sur le bois ; les voisins glissent un regard | coupe franche |
+| 95 | ECH-1 | 4 | 194.28 | 2.16 | Et maman, elle a pris l'écharpe de papa, | ET · MAMAN · ELLE · A · PRIS · L'ÉCHARPE · DE · PAPA | Maman prend l'écharpe de papa au portemanteau, à côté de son ciré ; le petit la regarde | coupe franche |
+| 96 | ECH-2 | 4 | 196.44 | 1.88 | et elle est montée sur les rochers noirs. | ET · ELLE · EST · MONTÉE · SUR · LES · ROCHERS · NOIRS | Elle monte sur les rochers noirs, l'écharpe à la main ; le petit reste en bas | coupe franche |
+| 97 | SOIR-1 | 4 | 198.32 | 6.60 | Ce soir-là, elle a regardé l'horizon. Et le lendemain aussi. Et tous les soirs d'après. Ça fait sept ans. | CE · SOIR-LÀ · ELLE · A · REGARDÉ · L'HORIZON · ET · LE · LENDEMAIN · AUSSI · ET · TOUS · LES · SOIRS · D'APRÈS · ÇA · FAIT · SEPT · ANS | Ce soir-là, et le lendemain, et tous les soirs d'après : un seul cadre, douze lumières ; elle ne bouge pas, lui grandit, sept marques sur le rocher | coupe franche |
+| 98 | THE-1 | 4 | 204.92 | 2.32 | Elle emmène un thermos, et deux tasses. | ELLE · EMMÈNE · UN · THERMOS · ET · DEUX · TASSES | Sept ans : elle sort du panier un thermos, et deux tasses | coupe franche |
+| 99 | THE-2 | 4 | 207.24 | 5.04 | Une pour elle. Une pour lui. Elle verse les deux. Et elle regarde la deuxième refroidir. | UNE · POUR · ELLE · UNE · POUR · LUI · ELLE · VERSE · LES · DEUX · ET · ELLE · REGARDE · LA · DEUXIÈME · REFROIDIR | Une pour elle, une pour lui, elle verse les deux, et elle regarde la deuxième refroidir : la vapeur s'éteint toute seule | coupe franche |
+| 100 | NEI-1 | 4 | 212.28 | 2.56 | L'hiver, elle avait de la neige sur les épaules. | L'HIVER · ELLE · AVAIT · DE · LA · NEIGE · SUR · LES · ÉPAULES | L'hiver, elle avait de la neige sur les épaules | coupe franche |
+| 101 | NEI-2 | 4 | 214.84 | 2.52 | Je lui disais : viens, maman, on rentre. | JE · LUI · DISAIS · VIENS · MAMAN · ON · RENTRE | « Viens, maman, on rentre » : le garçon, derrière elle, lui met son propre bonnet | coupe franche |
+| 102 | NEI-3 | 4 | 217.36 | 2.12 | Et elle répondait toujours pareil. | ET · ELLE · RÉPONDAIT · TOUJOURS · PAREIL | Et elle répondait toujours pareil : elle fait non, tout doucement | coupe franche |
+| 103 | NEI-4 | 4 | 219.48 | 1.36 | Si je me retourne, | SI · JE · ME · RETOURNE | « Si je me retourne… » : son visage, le bonnet trop petit, la neige | coupe franche |
+| 104 | NEI-5 | 4 | 220.84 | 1.88 | la mer va l'oublier. | LA · MER · VA · L'OUBLIER | « …la mer va l'oublier » : de dos, deux petites silhouettes devant une mer immense | coupe franche |
+| 105 | MAI-1 | 4 | 222.72 | 1.92 | Alors elle se retournait pas. | ALORS · ELLE · SE · RETOURNAIT · PAS | Alors elle se retournait pas : il tend la main derrière elle | coupe franche |
+| 106 | MAI-2 | 4 | 224.64 | 1.92 | Jamais. Même pas pour moi. | JAMAIS · MÊME · PAS · POUR · MOI | Jamais. Même pas pour moi : sa main recule et serre la sienne | coupe franche |
+| 107 | DET-1 | 4 | 226.56 | 3.04 | Et c'est là que j'ai commencé à la détester, la mer. | ET · C'EST · LÀ · QUE · J'AI · COMMENCÉ · À · LA · DÉTESTER · LA · MER | C'est là que j'ai commencé à la détester, la mer : il lui jette un caillou | coupe franche |
+| 108 | DET-2 | 4 | 229.60 | 1.28 | Elle avait pris papa. | ELLE · AVAIT · PRIS · PAPA | Elle avait pris papa : la place vide, son écharpe pliée, sa tasse froide | coupe franche |
+| 109 | DET-3 | 4 | 230.88 | 4.04 | Et tout doucement, elle était en train de prendre maman. | ET · TOUT · DOUCEMENT · ELLE · ÉTAIT · EN · TRAIN · DE · PRENDRE · MAMAN | Et tout doucement, elle était en train de prendre maman : l'eau monte sans bruit autour du rocher, le garçon est resté sur le sable | coupe franche |
+| 110 | FLA-1 | 5 | 234.92 | 3.28 | Alors le soir, pendant que maman regardait l'horizon, | ALORS · LE · SOIR · PENDANT · QUE · MAMAN · REGARDAIT · L'HORIZON | Alors le soir, pendant que maman regardait l'horizon : la plage à marée basse, lui au bord d'une flaque, elle minuscule sur ses rochers | coupe franche |
+| 111 | FLA-2 | 5 | 238.20 | 3.44 | moi, je regardais l'eau. Juste là, à mes pieds. | MOI · JE · REGARDAIS · L'EAU · JUSTE · LÀ · À · MES · PIEDS | Moi, je regardais l'eau. Juste là, à mes pieds : la caméra descend de son visage à son reflet | coupe franche |
+| 112 | FLA-3 | 5 | 241.64 | 3.36 | Et un soir, dans une flaque, j'ai vu une lumière. | ET · UN · SOIR · DANS · UNE · FLAQUE · J'AI · VU · UNE · LUMIÈRE | Et un soir, dans une flaque, j'ai vu une lumière : un point s'allume entre le nuage et ses genoux | coupe franche |
+| 113 | FLA-4 | 5 | 245.00 | 2.00 | Toute petite. Toute jaune. | TOUTE · PETITE · TOUTE · JAUNE | Toute petite. Toute jaune : le crabe passe dessus, elle ne bouge pas | coupe franche |
+| 114 | FLA-5 | 5 | 247.00 | 1.20 | Elle était pas devant nous. | ELLE · ÉTAIT · PAS · DEVANT · NOUS | Elle était pas devant nous : la mer, vide | coupe franche |
+| 115 | FLA-6 | 5 | 248.20 | 1.16 | C'était un reflet. | C'ÉTAIT · UN · REFLET | C'était un reflet : son doigt touche l'eau, la lueur se casse et se recolle | coupe franche |
+| 116 | FLA-7 | 5 | 249.36 | 1.56 | Elle était derrière. | ELLE · ÉTAIT · DERRIÈRE | Elle était derrière : sa tête commence à tourner, et s'arrête net ; une lueur frôle un toit | coupe franche |
+| 117 | FLA-8 | 5 | 250.92 | 2.76 | Le lendemain, elle est revenue. À la même heure. | LE · LENDEMAIN · ELLE · EST · REVENUE · À · LA · MÊME · HEURE | Le lendemain, elle est revenue, à la même heure : autre flaque, autre ciel, le réveil à côté de lui | coupe franche |
+| 118 | FLA-9 | 5 | 253.68 | 1.74 | Et le jour d'après aussi. | ET · LE · JOUR · D'APRÈS · AUSSI | Et le jour d'après aussi : troisième soir, troisième coquillage, la même lumière | coupe franche |
+| 119 | QUE-1 | 5 | 255.42 | 3.36 | Le problème, c'est que derrière, personne en parle. | LE · PROBLÈME · C'EST · QUE · DERRIÈRE · PERSONNE · EN · PARLE | Derrière nous, personne n'en parle : une rangée de gens qui regardent ailleurs, et lui au milieu | coupe franche |
+| 120 | QUE-2 | 5 | 258.78 | 1.60 | J'ai demandé au marchand de glaces. | J'AI · DEMANDÉ · AU · MARCHAND · DE · GLACES | J'ai demandé au marchand de glaces : côte à côte, face à la mer | coupe franche |
+| 121 | QUE-3 | 5 | 260.38 | 2.00 | Il a fait tomber trois boules d'un coup. | IL · A · FAIT · TOMBER · TROIS · BOULES · D'UN · COUP | Il a fait tomber trois boules d'un coup : au ralenti, splash | coupe franche |
+| 122 | QUE-4 | 5 | 262.38 | 2.11 | J'ai demandé au facteur. Il est retombé | J'AI · DEMANDÉ · AU · FACTEUR · IL · EST · RETOMBÉ | J'ai demandé au facteur : le même grand cadre, on le voit venir | coupe franche |
+| 123 | QUE-5 | 5 | 264.49 | 1.01 | dans la fontaine. | DANS · LA · FONTAINE | Dans la fontaine : les jambes en l'air, il salue ; la margelle passe à 12 | coupe franche |
+| 124 | RET-1 | 5 | 265.50 | 2.08 | La seule qui a pas eu peur, c'est Lou. | LA · SEULE · QUI · A · PAS · EU · PEUR · C'EST · LOU | La seule qui a pas eu peur, c'est Lou : elle traverse la plage à reculons, comme on danse | coupe franche |
+| 125 | RET-2 | 5 | 267.58 | 1.18 | Ma meilleure amie. | MA · MEILLEURE · AMIE | Ma meilleure amie : assis côte à côte, le goûter passe d'une main à l'autre | coupe franche |
+| 126 | RET-3 | 5 | 268.76 | 2.10 | Et si c'était quelqu'un ? | ET · SI · C'ÉTAIT · QUELQU'UN ? | « Et si c'était quelqu'un ? » : elle le dit à l'eau, il s'arrête de mâcher | coupe franche |
+| 127 | RET-4 | 5 | 270.86 | 1.68 | Alors on a enquêté. | ALORS · ON · A · ENQUÊTÉ | Alors on a enquêté : la loupe, le carnet | coupe franche |
+| 128 | RET-5 | 5 | 272.54 | 2.56 | Première idée : le rétroviseur. | PREMIÈRE · IDÉE · LE · RÉTROVISEUR | Première idée : le rétroviseur ; elle le montre du doigt, à son poignet | coupe franche |
+| 129 | RET-6 | 5 | 275.10 | 1.36 | J'ai levé mon poignet. | J'AI · LEVÉ · MON · POIGNET | J'ai levé mon poignet | coupe franche |
+| 130 | RET-7 | 5 | 276.46 | 1.36 | Un peu plus haut que mes pieds. | UN · PEU · PLUS · HAUT · QUE · MES · PIEDS | Un peu plus haut que mes pieds : dans le miroir, ses pieds, puis le sable | coupe franche |
+| 131 | RET-8 | 5 | 277.82 | 1.12 | Encore un peu. | ENCORE · UN · PEU | Encore un peu : le poignet monte, dans leur dos | coupe franche |
+| 132 | RET-9 | 5 | 278.94 | 2.88 | J'ai vu les toits. J'ai vu le début d'une dune. | J'AI · VU · LES · TOITS · J'AI · VU · LE · DÉBUT · D'UNE · DUNE | J'ai vu les toits. J'ai vu le début d'une dune : dans le miroir, au bout de la rue | coupe franche |
+| 133 | RET-10 | 5 | 281.82 | 2.96 | Et là, la mer a grogné. Pour de vrai. | ET · LÀ · LA · MER · A · GROGNÉ · POUR · DE · VRAI | Et là, la mer a grogné. Pour de vrai : tout le sable tremble, l'eau noire se soulève | coupe franche |
+| 134 | RET-11 | 5 | 284.78 | 2.04 | Une vague a traversé toute la plage, | UNE · VAGUE · A · TRAVERSÉ · TOUTE · LA · PLAGE | Une vague a traversé toute la plage : fine comme un doigt, elle se faufile entre les flaques | coupe franche |
+| 135 | RET-12 | 5 | 286.82 | 2.68 | et elle est venue casser le miroir, sur mon poignet. | ET · ELLE · EST · VENUE · CASSER · LE · MIROIR · SUR · MON · POIGNET | Et elle est venue casser le miroir, sur mon poignet : au ralenti, sans toucher un cheveu | coupe franche |
+| 136 | RET-13 | 5 | 289.50 | 1.20 | Juste le miroir. | JUSTE · LE · MIROIR | Juste le miroir : la coque vide, la manche sèche | coupe franche |
+| 137 | RET-14 | 5 | 290.70 | 1.54 | Comme un avertissement. | COMME · UN · AVERTISSEMENT | Comme un avertissement : le silence, une trace mouillée qui s'arrête à ses chaussures | coupe franche |
+| 138 | DEU-1 | 5 | 292.24 | 2.40 | Deuxième idée : madame Perle. | DEUXIÈME · IDÉE · MADAME · PERLE | Deuxième idée, madame Perle : le banc à l'heure bleue, les réverbères, l'écharpe | coupe franche |
+| 139 | DEU-2 | 5 | 294.64 | 1.76 | Elle a pas répondu tout de suite. | ELLE · A · PAS · RÉPONDU · TOUT · DE · SUITE | Elle a pas répondu tout de suite : les aiguilles ralentissent, elle regarde le large | coupe franche |
+| 140 | DEU-3 | 5 | 296.40 | 1.76 | Mais ses mains tremblaient. | MAIS · SES · MAINS · TREMBLAIENT | Mais ses mains tremblaient : une maille saute et file | coupe franche |
+| 141 | DEU-4 | 5 | 298.16 | 2.32 | Il y a des choses, derrière nous, | IL · Y · A · DES · CHOSES · DERRIÈRE · NOUS | « Il y a des choses, derrière nous… » : elle parle au large, lui l'écoute | coupe franche |
+| 142 | DEU-5 | 5 | 300.48 | 1.04 | qui attendent depuis | QUI · ATTENDENT · DEPUIS | « …qui attendent » : dans ses lunettes, un reflet jaune | coupe franche |
+| 143 | DEU-6 | 5 | 301.52 | 1.46 | très longtemps. | TRÈS · LONGTEMPS | « …depuis très longtemps » : tout près, le reflet bat encore, puis s'éteint | coupe franche |
+| 144 | CPT-1 | 5 | 302.98 | 2.48 | Et la troisième idée, c'est Lou qui l'a eue. | ET · LA · TROISIÈME · IDÉE · C'EST · LOU · QUI · L'A · EUE | Et la troisième idée, c'est Lou qui l'a eue : trois doigts en l'air, elle file devant | coupe franche |
+| 145 | CPT-2 | 5 | 305.46 | 1.74 | Accroupie devant la flaque. | ACCROUPIE · DEVANT · LA · FLAQUE | Accroupie devant la flaque : elle montre l'eau, il s'accroupit à côté d'elle | coupe franche |
+| 146 | CPT-3 | 5 | 307.20 | 1.76 | Elle s'allume pas n'importe comment. | ELLE · S'ALLUME · PAS · N'IMPORTE · COMMENT | « Elle s'allume pas n'importe comment. » : la lueur bat, son doigt bat avec elle | coupe franche |
+| 147 | CPT-4 | 5 | 308.96 | 1.78 | Regarde. Compte ! | REGARDE · COMPTE ! | « Regarde. Compte ! » : à plat ventre, le menton au ras de l'eau | coupe franche |
+| 148 | CPT-5 | 5 | 310.74 | 1.60 | Alors j'ai compté. | ALORS · J'AI · COMPTÉ | Alors j'ai compté : il se penche au-dessus de l'eau | coupe franche |
+| 149 | CPT-6 | 5 | 312.34 | 2.80 | Un coup. Deux coups. Trois coups. | UN · COUP · DEUX · COUPS · TROIS · COUPS | Un coup. Deux coups. Trois coups : l'eau s'allume, les doigts comptent | coupe franche |
+| 150 | CPT-7 | 5 | 315.14 | 1.12 | Et plus rien. | ET · PLUS · RIEN | Et plus rien : la nuit bleue, le bruit de la mer | coupe franche |
+| 151 | CPT-8 | 5 | 316.26 | 2.72 | Un coup. Deux coups. Trois coups. | UN · COUP · DEUX · COUPS · TROIS · COUPS | Un coup. Deux coups. Trois coups : la même chose, encore ; il compte sur ses doigts | coupe franche |
+| 152 | CPT-9 | 5 | 318.98 | 1.44 | J'ai arrêté de respirer. | J'AI · ARRÊTÉ · DE · RESPIRER | J'ai arrêté de respirer : l'eau devient lisse | coupe franche |
+| 153 | CPT-10 | 5 | 320.42 | 1.60 | Parce que ce signal-là… | PARCE · QUE · CE · SIGNAL-LÀ | Parce que ce signal-là… : la vieille lampe sort de sa poche | coupe franche |
+| 154 | CPT-11 | 5 | 322.02 | 2.28 | je le connaissais. | JE · LE · CONNAISSAIS | Je le connaissais : la flaque, lisse comme un miroir, et trois coups de lampe | coupe franche |
+| 155 | FET-1 | 6 | 324.30 | 2.48 | Le lendemain, c'était la fête de la mer. | LE · LENDEMAIN · C'ÉTAIT · LA · FÊTE · DE · LA · MER | La fête de la mer : la fanfare, la banderole, les guirlandes | coupe franche |
+| 156 | FET-2 | 6 | 326.78 | 1.80 | Toute la ville était sur la promenade, | TOUTE · LA · VILLE · ÉTAIT · SUR · LA · PROMENADE | Toute la ville sur la promenade | coupe franche |
+| 157 | FET-3 | 6 | 328.58 | 1.92 | avec des lampions, face aux vagues. | AVEC · DES · LAMPIONS · FACE · AUX · VAGUES | Les lampions levés, face aux vagues | coupe franche |
+| 158 | FET-4 | 6 | 330.50 | 1.68 | Maman était sur ses rochers. | MAMAN · ÉTAIT · SUR · SES · ROCHERS | Maman, toute petite, sur ses rochers | coupe franche |
+| 159 | FET-5 | 6 | 332.18 | 1.32 | Et moi, au milieu, | ET · MOI · AU · MILIEU | Et moi, au milieu | coupe franche |
+| 160 | FET-6 | 6 | 333.50 | 2.08 | je serrais ma vieille lampe de poche. | JE · SERRAIS · MA · VIEILLE · LAMPE · DE · POCHE | Je serrais ma vieille lampe de poche : on s'arrête sur lui | coupe franche |
+| 161 | FLA-1 | 6 | 335.58 | 1.84 | Dans la flaque : trois coups. | DANS · LA · FLAQUE · TROIS · COUPS | Dans la flaque : trois coups. Une flaque sur la promenade, trois lumières jaunes à ses pieds | coupe franche |
+| 162 | LOU-1 | 6 | 337.42 | 3.02 | Lou m'a pris la main. Vas-y. | LOU · M'A · PRIS · LA · MAIN · VAS-Y | Lou m'a pris la main. « Vas-y. » : côte à côte, face à la mer | coupe franche |
+| 163 | TOUR | 6 | 340.44 | 4.24 | Et je me suis retourné. Dos à la mer. Les gens ont hurlé. | ET · JE · ME · SUIS · RETOURNÉ · DOS · À · LA · MER · LES · GENS · ONT · HURLÉ | Et je me suis retourné. Dos à la mer : le tour complet, la caméra avec lui, la vague qui se lève derrière | coupe franche |
+| 164 | GLA-1 | 6 | 344.68 | 1.88 | Le marchand de glaces a tout lâché. | LE · MARCHAND · DE · GLACES · A · TOUT · LÂCHÉ | Le marchand de glaces a tout lâché : quatre cornets en l'air | coupe franche |
+| 165 | ARR-1 | 6 | 346.56 | 2.12 | Et puis d'un coup, plus un bruit. | ET · PUIS · D'UN · COUP · PLUS · UN · BRUIT | Et puis d'un coup, plus un bruit : le cadre de la toute première image, la vague s'arrête | coupe franche |
+| 166 | ARR-2 | 6 | 348.68 | 2.56 | Derrière moi, les vagues s'étaient arrêtées. | DERRIÈRE · MOI · LES · VAGUES · S'ÉTAIENT · ARRÊTÉES | Derrière moi, les vagues s'étaient arrêtées : lui, les yeux qui glissent de côté, la lèvre de la vague au-dessus | coupe franche |
+| 167 | ARR-3 | 6 | 351.24 | 2.24 | Net. Suspendues dans l'air. | NET · SUSPENDUES · DANS · L'AIR | Net. Suspendues dans l'air : sous le rouleau, les gouttes et une mouette arrêtées | coupe franche |
+| 168 | VIE-1 | 6 | 353.48 | 1.92 | Et pour la première fois de ma vie, | ET · POUR · LA · PREMIÈRE · FOIS · DE · MA · VIE | Et pour la première fois de ma vie : son visage s'ouvre | coupe franche |
+| 169 | VIE-2 | 6 | 355.40 | 1.92 | j'ai vu ce qu'il y avait derrière nous. | J'AI · VU · CE · QU'IL · Y · AVAIT · DERRIÈRE · NOUS | J'ai vu ce qu'il y avait derrière nous : de dos, la rue, les murs aveugles, la dune et une lumière | coupe franche |
+| 170 | DUN-1 | 6 | 357.32 | 1.28 | Une dune. | UNE · DUNE | Une dune : on avance dans la rue, elle monte derrière les toits | coupe franche |
+| 171 | DUN-2 | 6 | 358.60 | 2.00 | Tout en haut, une vieille cabane. | TOUT · EN · HAUT · UNE · VIEILLE · CABANE | Tout en haut, une vieille cabane : la caméra gravit la dune | coupe franche |
+| 172 | PLA-1 | 6 | 360.60 | 2.28 | Au-dessus de la porte, une planche jaune, | AU-DESSUS · DE · LA · PORTE · UNE · PLANCHE · JAUNE | Au-dessus de la porte, une planche jaune | coupe franche |
+| 173 | PLA-2 | 6 | 362.88 | 1.48 | avec un œil peint dessus. | AVEC · UN · ŒIL · PEINT · DESSUS | Avec un œil peint dessus : on s'approche de l'œil | coupe franche |
+| 174 | OEI-1 | 6 | 364.36 | 1.55 | Un œil plus gros que l'autre. | UN · ŒIL · PLUS · GROS · QUE · L'AUTRE | Un œil plus gros que l'autre : la barque jaune de ses cinq ans, l'avant et ses deux yeux | coupe franche |
+| 175 | FEN-1 | 6 | 365.91 | 1.77 | À la fenêtre, une lampe. | À · LA · FENÊTRE · UNE · LAMPE | À la fenêtre, une lampe : une main la tient, on ne voit qu'elle | coupe franche |
+| 176 | HOM-1 | 6 | 367.68 | 1.96 | Et un homme qui la tient. | ET · UN · HOMME · QUI · LA · TIENT | Et un homme qui la tient : il est assis derrière sa fenêtre, il regarde en bas | coupe franche |
+| 177 | LEV-1 | 6 | 369.64 | 1.44 | J'ai levé ma lampe de poche. | J'AI · LEVÉ · MA · LAMPE · DE · POCHE | J'ai levé ma lampe de poche : à bout de bras, vers la dune | coupe franche |
+| 178 | LEV-2 | 6 | 371.08 | 1.52 | Elle marchait à peine. | ELLE · MARCHAIT · À · PEINE | Elle marchait à peine : il tape dessus, elle tremble | coupe franche |
+| 179 | LEV-3 | 6 | 372.60 | 2.72 | Un coup. Deux coups. Trois coups. | UN · COUP · DEUX · COUPS · TROIS · COUPS | Un coup. Deux coups. Trois coups : de dos, vers la petite lumière tout en haut | coupe franche |
+| 180 | ATT-1 | 6 | 375.32 | 0.96 | Je t'attends. | JE · T'ATTENDS | Je t'attends : son visage dans la lumière de sa lampe | coupe franche |
+| 181 | HAU-1 | 6 | 376.28 | 1.84 | Là-haut, l'homme a plus bougé. | LÀ-HAUT · L'HOMME · A · PLUS · BOUGÉ | Là-haut, l'homme a plus bougé : par-dessus son épaule, la fenêtre, la mer arrêtée et la petite lampe jaune, en bas | coupe franche |
+| 182 | SOR-1 | 6 | 378.12 | 1.60 | Et puis il est sorti. | ET · PUIS · IL · EST · SORTI | Et puis il est sorti : il se baisse sous la porte | coupe franche |
+| 183 | SOR-2 | 6 | 379.72 | 2.40 | Plus vieux. La barbe toute blanche. | PLUS · VIEUX · LA · BARBE · TOUTE · BLANCHE | Plus vieux. La barbe toute blanche : on remonte jusqu'à son visage | coupe franche |
+| 184 | PAP-1 | 6 | 382.12 | 0.88 | Papa. | PAPA | Papa | coupe franche |
+| 185 | COU-1 | 6 | 383.00 | 0.88 | J'ai couru. | J'AI · COURU | J'ai couru : il fonce vers nous dans la rue, la mer arrêtée derrière lui | coupe franche |
+| 186 | COU-2 | 6 | 383.88 | 1.28 | Dans le sable, à fond, | DANS · LE · SABLE · À · FOND | Dans le sable, à fond : le sable gicle, on court à côté de lui | coupe franche |
+| 187 | COU-3 | 6 | 385.16 | 0.80 | jusqu'en haut. | JUSQU'EN · HAUT | Jusqu'en haut : papa ouvre les bras | coupe franche |
+| 188 | BON-1 | 6 | 385.96 | 1.04 | Et il m'a attrapé | ET · IL · M'A · ATTRAPÉ | Et il m'a attrapé : le même geste, le même cadre qu'au ponton | coupe franche |
+| 189 | BON-2 | 6 | 387.00 | 1.70 | comme quand j'avais cinq ans. | COMME · QUAND · J'AVAIS · CINQ · ANS | Comme quand j'avais cinq ans : le ponton doré, papa jeune, la mouette | coupe franche |
+| 190 | BON-3 | 6 | 388.70 | 2.64 | T'as vu ma lampe, moussaillon. | T'AS · VU · MA · LAMPE · MOUSSAILLON | « T'as vu ma lampe, moussaillon. » : ses mains sur mes épaules | coupe franche |
+| 191 | REC-1 | 6 | 391.34 | 1.28 | La nuit de la tempête, | LA · NUIT · DE · LA · TEMPÊTE | La nuit de la tempête : dans la cabane, sur un bout de bateau, il raconte | coupe franche |
+| 192 | REC-2 | 6 | 392.62 | 2.64 | son bateau s'était cassé de l'autre côté de la dune. | SON · BATEAU · S'ÉTAIT · CASSÉ · DE · L'AUTRE · CÔTÉ · DE · LA · DUNE | Son bateau s'était cassé de l'autre côté de la dune : l'avant ici, l'arrière là | coupe franche |
+| 193 | REC-3 | 6 | 395.26 | 1.80 | Lui, il était vivant. | LUI · IL · ÉTAIT · VIVANT | Lui, il était vivant : trempé, debout | coupe franche |
+| 194 | REC-4 | 6 | 397.06 | 2.64 | Et pour rentrer chez nous, y'avait qu'un seul chemin : | ET · POUR · RENTRER · CHEZ · NOUS · Y'AVAIT · QU'UN · SEUL · CHEMIN | Et pour rentrer chez nous, y'avait qu'un seul chemin : la dune, et la lueur de la ville derrière | coupe franche |
+| 195 | REC-5 | 6 | 399.70 | 3.48 | marcher vers la maison. Et donc tourner le dos à la mer. | MARCHER · VERS · LA · MAISON · ET · DONC · TOURNER · LE · DOS · À · LA · MER | Marcher vers la maison. Et donc tourner le dos à la mer : il se détourne, elle gronde derrière lui | coupe franche |
+| 196 | REC-6 | 6 | 403.18 | 1.12 | Il a pas hésité. | IL · A · PAS · HÉSITÉ | Il a pas hésité : il monte | coupe franche |
+| 197 | REC-7 | 6 | 404.30 | 3.32 | Y'avait quelque chose de plus important qu'elle. Nous. | Y'AVAIT · QUELQUE · CHOSE · DE · PLUS · IMPORTANT · QU'ELLE · NOUS | Y'avait quelque chose de plus important qu'elle. Nous : sa main se pose sur mon épaule | coupe franche |
+| 198 | EAU-1 | 6 | 407.62 | 2.40 | Sauf que celui qui lui a tourné le dos, | SAUF · QUE · CELUI · QUI · LUI · A · TOURNÉ · LE · DOS | Sauf que celui qui lui a tourné le dos : arrivé en haut, la ville à ses pieds | coupe franche |
+| 199 | EAU-2 | 6 | 410.02 | 1.68 | il a plus le droit de redescendre. | IL · A · PLUS · LE · DROIT · DE · REDESCENDRE | Il a plus le droit de redescendre : tout petit, tout en haut | coupe franche |
+| 200 | EAU-3 | 6 | 411.70 | 1.20 | Il avait essayé. | IL · AVAIT · ESSAYÉ | Il avait essayé : un pas vers le bas | coupe franche |
+| 201 | EAU-4 | 6 | 412.90 | 2.00 | À chaque pas, l'eau montait. | À · CHAQUE · PAS · L'EAU · MONTAIT | À chaque pas, l'eau montait : trois pas, trois marches d'eau dans la ville | coupe franche |
+| 202 | EAU-5 | 6 | 414.90 | 1.92 | Vers nos maisons. Vers nous. | VERS · NOS · MAISONS · VERS · NOUS | Vers nos maisons. Vers nous : l'eau vient jusqu'à la marche, et s'arrête | coupe franche |
+| 203 | EAU-6 | 6 | 416.82 | 2.20 | Alors il est resté là-haut. Tout près. | ALORS · IL · EST · RESTÉ · LÀ-HAUT · TOUT · PRÈS | Alors il est resté là-haut, tout près : l'eau redescend | coupe franche |
+| 204 | HIV-1 | 6 | 419.02 | 2.88 | Pendant sept ans. Il voyait maman, tous les soirs, | PENDANT · SEPT · ANS · IL · VOYAIT · MAMAN · TOUS · LES · SOIRS | Pendant sept ans. Il voyait maman, tous les soirs : un seul cadre, sept hivers | coupe franche |
+| 205 | HIV-2 | 6 | 421.90 | 1.28 | avec ses deux tasses. | AVEC · SES · DEUX · TASSES | Avec ses deux tasses : maman, vue de là-haut | coupe franche |
+| 206 | CRE-1 | 6 | 423.18 | 1.00 | Il criait. | IL · CRIAIT | Il criait : les mains en porte-voix | coupe franche |
+| 207 | CRE-2 | 6 | 424.18 | 2.72 | Mais avec le bruit des vagues, personne l'entendait. | MAIS · AVEC · LE · BRUIT · DES · VAGUES · PERSONNE · L'ENTENDAIT | Mais avec le bruit des vagues, personne l'entendait : elle, tout près ; lui, minuscule, là-haut | coupe franche |
+| 208 | LAM-1 | 6 | 426.90 | 2.36 | Alors chaque soir, il allumait sa lampe. | ALORS · CHAQUE · SOIR · IL · ALLUMAIT · SA · LAMPE | Alors chaque soir, il allumait sa lampe : un, deux, trois | coupe franche |
+| 209 | LAM-2 | 6 | 429.26 | 3.04 | En attendant que quelqu'un se retourne. | EN · ATTENDANT · QUE · QUELQU'UN · SE · RETOURNE | En attendant que quelqu'un se retourne : aujourd'hui, tous les deux devant la cabane | coupe franche |
+| 210 | BAS-1 | 7 | 432.30 | 2.80 | Et en bas, y'avait encore quelqu'un qui savait pas. | ET · EN · BAS · Y'AVAIT · ENCORE · QUELQU'UN · QUI · SAVAIT · PAS | Et en bas, y'avait encore quelqu'un qui savait pas : papa et le garçon de dos, toute la baie arrêtée, et un rocher minuscule | coupe franche |
+| 211 | BAS-2 | 7 | 435.10 | 2.40 | Maman. Toute seule sur ses rochers, | MAMAN · TOUTE · SEULE · SUR · SES · ROCHERS | Maman. Toute seule sur ses rochers, comme sur une île dans un tableau | coupe franche |
+| 212 | BAS-3 | 7 | 437.50 | 1.52 | devant une mer arrêtée. | DEVANT · UNE · MER · ARRÊTÉE | Devant une mer arrêtée : derrière elle, les vagues debout, les gouttes en l'air | coupe franche |
+| 213 | CRI-1 | 7 | 439.02 | 1.73 | J'ai crié de toutes mes forces | J'AI · CRIÉ · DE · TOUTES · MES · FORCES | J'ai crié de toutes mes forces : le garçon, mains en porte-voix ; papa, la lampe à la main | coupe franche |
+| 214 | CRI-2 | 7 | 440.75 | 2.11 | : maman, retourne-toi ! | MAMAN · RETOURNE-TOI ! | « Maman, retourne-toi ! » : elle face à nous ; derrière elle, la ville, la dune, et une lampe minuscule | coupe franche |
+| 215 | CRI-3 | 7 | 442.86 | 1.50 | Elle a secoué la tête. | ELLE · A · SECOUÉ · LA · TÊTE | Elle a secoué la tête, les yeux fermés | coupe franche |
+| 216 | CRI-4 | 7 | 444.36 | 2.96 | Si je me retourne, la mer va l'oublier ! | SI · JE · ME · RETOURNE · LA · MER · VA · L'OUBLIER ! | « Si je me retourne, la mer va l'oublier ! » : elle parle à la mer, la grande vague suspendue au-dessus d'elle | coupe franche |
+| 217 | PAP-1 | 7 | 447.32 | 2.40 | Alors papa a crié, lui aussi. | ALORS · PAPA · A · CRIÉ · LUI · AUSSI | Alors papa a crié, lui aussi : de profil, au-dessus de la ville, la baie arrêtée devant lui | coupe franche |
+| 218 | PAP-2 | 7 | 449.72 | 2.18 | Une seule phrase. J'ai oublié mon | UNE · SEULE · PHRASE · J'AI · OUBLIÉ · MON | Une seule phrase. « J'ai oublié mon… » : il prend tout son souffle | coupe franche |
+| 219 | PAP-3 | 7 | 451.90 | 1.88 | écharpe ! | ÉCHARPE ! | « …écharpe ! » : ses yeux s'ouvrent | coupe franche |
+| 220 | TAS-1 | 7 | 453.78 | 1.52 | Sa tasse est tombée. | SA · TASSE · EST · TOMBÉE | Sa tasse est tombée : au ralenti ; elle casse, et une goutte de thé reste en l'air avec les vagues | coupe franche |
+| 221 | TOURNE | 7 | 455.30 | 5.92 | Et tout doucement, pour la première fois en sept ans, maman a tourné le dos à la mer. Et elle l'a | ET · TOUT · DOUCEMENT · POUR · LA · PREMIÈRE · FOIS · EN · SEPT · ANS · MAMAN · A · TOURNÉ · LE · DOS · À · LA · MER · ET · ELLE · L'A | LE plan : elle se retourne. La caméra tourne avec elle ; la mer sort du cadre ; la ville, la dune, puis la lampe entrent une par une | coupe franche |
+| 222 | VU | 7 | 461.22 | 1.30 | vu. | VU | Et elle l'a vu | coupe franche |
+| 223 | PAS-1 | 7 | 462.52 | 2.00 | Papa a fait un pas vers elle. | PAPA · A · FAIT · UN · PAS · VERS · ELLE | Papa a fait un pas vers elle | coupe franche |
+| 224 | PAS-2 | 7 | 464.52 | 0.96 | Un seul. | UN · SEUL | Un seul : le pied dans le sable de la dune | coupe franche |
+| 225 | PAS-3 | 7 | 465.48 | 1.76 | Tout le monde regardait les vagues. | TOUT · LE · MONDE · REGARDAIT · LES · VAGUES | Tout le monde regardait les vagues | coupe franche |
+| 226 | PAS-4 | 7 | 467.24 | 1.92 | Deux pas. Trois pas. | DEUX · PAS · TROIS · PAS | Deux pas. Trois pas | coupe franche |
+| 227 | RET-1 | 7 | 469.16 | 2.68 | Et les vagues sont retombées. Toutes douces. | ET · LES · VAGUES · SONT · RETOMBÉES · TOUTES · DOUCES | Et les vagues sont retombées. Toutes douces | coupe franche |
+| 228 | RET-2 | 7 | 471.84 | 3.04 | Elles sont venues lui toucher les pieds, et elles sont reparties. | ELLES · SONT · VENUES · LUI · TOUCHER · LES · PIEDS · ET · ELLES · SONT · REPARTIES | Elles sont venues lui toucher les pieds, et elles sont reparties ; maman arrive par le bord de l'eau | coupe franche |
+| 229 | ECH-3 | 7 | 474.88 | 1.67 | Maman a sorti l'écharpe. | MAMAN · A · SORTI · L'ÉCHARPE | Maman a sorti l'écharpe | coupe franche |
+| 230 | ECH-4 | 7 | 476.55 | 1.21 | Elle la lui a mise. | ELLE · LA · LUI · A · MISE | Elle la lui a mise | coupe franche |
+| 231 | BIS-1 | 7 | 477.76 | 2.46 | Et il a eu son bisou de plus. | ET · IL · A · EU · SON · BISOU · DE · PLUS | Et il a eu son bisou de plus ; le garçon se glisse entre eux | coupe franche |
+| 232 | VIL-1 | 7 | 480.22 | 1.44 | Alors madame Perle s'est | ALORS · MADAME · PERLE · S'EST | Alors madame Perle s'est… : ses aiguilles s'arrêtent, elle lève les yeux | coupe franche |
+| 233 | VIL-2 | 7 | 481.66 | 1.88 | levée, et elle s'est retournée. | LEVÉE · ET · ELLE · S'EST · RETOURNÉE | …levée, et s'est retournée : la première de toute la ville ; l'écharpe tourne avec elle comme une vague | coupe franche |
+| 234 | VIL-3 | 7 | 483.54 | 1.08 | Puis le facteur. | PUIS · LE · FACTEUR | Puis le facteur : il se retourne, et découvre la fontaine | coupe franche |
+| 235 | VIL-4 | 7 | 484.62 | 2.04 | Puis toute la ville, un par un. | PUIS · TOUTE · LA · VILLE · UN · PAR · UN | Puis toute la ville, un par un : la place entière tourne comme un champ de fleurs | coupe franche |
+| 236 | AUB-1 | 7 | 486.66 | 1.12 | Et le lendemain matin, | ET · LE · LENDEMAIN · MATIN | Et le lendemain matin : l'ombre des toits se retire de la plage | coupe franche |
+| 237 | AUB-2 | 7 | 487.78 | 1.52 | on a découvert un truc que | ON · A · DÉCOUVERT · UN · TRUC · QUE | On a découvert un truc : deux cents visages, éclairés de face | coupe franche |
+| 238 | AUB-3 | 7 | 489.30 | 1.51 | personne avait jamais vu : | PERSONNE · AVAIT · JAMAIS · VU | Que personne avait jamais vu : le facteur, le glacier, madame Perle, papa, moi, maman, Lou | coupe franche |
+| 239 | AUB-4 | 7 | 490.81 | 2.57 | chez nous, le soleil se lève derrière. | CHEZ · NOUS · LE · SOLEIL · SE · LÈVE · DERRIÈRE | Chez nous, le soleil se lève derrière : la cabane en ombre, le soleil sort de la dune | coupe franche |
+| 240 | FEN-1 | 7 | 493.38 | 1.12 | Aujourd'hui, les maisons | AUJOURD'HUI · LES · MAISONS | Aujourd'hui, les… : derrière la maison, le mur aveugle s'ouvre, un visage éclate de rire | coupe franche |
+| 241 | FEN-2 | 7 | 494.50 | 1.68 | ont des fenêtres des deux côtés. | ONT · DES · FENÊTRES · DES · DEUX · CÔTÉS | …maisons ont des fenêtres des deux côtés : les murs deviennent des visages, l'un après l'autre | coupe franche |
+| 242 | FEN-3 | 7 | 496.18 | 2.36 | Le marchand de glaces te regarde dans les yeux. | LE · MARCHAND · DE · GLACES · TE · REGARDE · DANS · LES · YEUX | Le marchand de glaces te regarde dans les yeux : il sert en face, étonné | coupe franche |
+| 243 | FEN-4 | 7 | 498.54 | 2.20 | Le facteur tombe encore dans la fontaine, | LE · FACTEUR · TOMBE · ENCORE · DANS · LA · FONTAINE | Le facteur tombe encore dans la fontaine : cette fois il marche en avant, fier, le nez en l'air | coupe franche |
+| 244 | FEN-5 | 7 | 500.74 | 1.60 | mais ça, c'est juste lui. | MAIS · ÇA · C'EST · JUSTE · LUI | …mais ça, c'est lui : le canard sur la tête, il salue, tout le monde rit ; 13 | coupe franche |
+| 245 | TAS-1 | 7 | 502.34 | 2.00 | Et le soir, on sort trois tasses. | ET · LE · SOIR · ON · SORT · TROIS · TASSES | Et le soir, on sort trois tasses : trois, posées sur la pierre | coupe franche |
+| 246 | TAS-2 | 7 | 504.34 | 2.52 | Y'en a plus une seule qui refroidit. | Y'EN · A · PLUS · UNE · SEULE · QUI · REFROIDIT | Y'en a plus une seule qui refroidit : elles fument, on boit | coupe franche |
+| 247 | MER-1 | 7 | 506.86 | 1.96 | La mer nous a jamais oubliés. | LA · MER · NOUS · A · JAMAIS · OUBLIÉS | La mer nous a jamais oubliés : elle respire, toute douce | coupe franche |
+| 248 | MER-2 | 7 | 508.82 | 2.20 | Elle attendait juste qu'on regarde ailleurs. | ELLE · ATTENDAIT · JUSTE · QU'ON · REGARDE · AILLEURS | Elle attendait juste qu'on regarde ailleurs : vus de la mer, ils tournent la tête | coupe franche |
+| 249 | TOI-1 | 7 | 511.02 | 2.28 | Alors peut-être que derrière toi aussi, | ALORS · PEUT-ÊTRE · QUE · DERRIÈRE · TOI · AUSSI | Alors peut-être que derrière toi aussi : eux, de dos, on s'approche | coupe franche |
+| 250 | TOI-2 | 7 | 513.30 | 2.72 | y'a quelqu'un qui allume sa lampe, tous les soirs. | Y'A · QUELQU'UN · QUI · ALLUME · SA · LAMPE · TOUS · LES · SOIRS | Y'a quelqu'un qui allume sa lampe, tous les soirs : la ville, la dune, trois coups tout en haut | coupe franche |
+| 251 | FIN-1 | 7 | 516.02 | 12.10 | Et toi, pour qui tu te retournerais ? | ET · TOI · POUR · QUI · TU · TE · RETOURNERAIS ? | Et toi, pour qui tu te retournerais ? : trois silhouettes, trois tasses ; il se retourne vers nous et allume sa lampe | fin : question finale à l'écran |
+
+## Détail par scène
+
+### Scène 1 — Ouverture (0.00 → 19.02 s, 19.0 s)
+
+- **Narration** : Cette vague est arrêtée en l'air. Et c'est ma faute. Tous ces gens qui hurlent, là ? J'ai rien cassé. J'ai rien volé. J'ai juste regardé derrière moi. Parce que dans ma ville, il est interdit de tourner le dos à la mer. Jamais. Même pas une seconde.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : OUV-1, OUV-2, OUV-3, OUV-4, OUV-5, OUV-6, OUV-7, OUV-8, OUV-9, OUV-10, OUV-11
+
+### Scène 2 — Chapitre 1 : La ville qui regarde la mer (19.02 → 90.80 s, 71.8 s)
+
+- **Narration** : Chez moi, tout regarde la mer. Les bancs. Les cabanes. Même les chiens dorment le museau vers les vagues. Fais le tour d'une maison : derrière, y'a pas une fenêtre. Pas une porte. Juste un mur, tout lisse. Le marchand de glaces, il sert à reculons. Tu tends la main, et la glace arrive par-dessus son épaule. À l'école, le tableau, c'est une vitre. Comme ça, même pendant les maths, on voit les vagues. Et le soir, toute la ville rentre en marchant en arrière. Deux cents personnes qui reculent en même temps, en se disant bonne nuit. Au poignet, on a tous un petit rétroviseur. C'est pour voir où on met les pieds. Les pieds. Pas plus haut. Plus haut, c'est interdit. Forcément, y'a des accidents. Le facteur est tombé onze fois dans la fontaine. Toujours la même fontaine. Et quand t'es petit et que tu demandes pourquoi, on t'emmène voir madame Perle. C'est la plus vieille de la ville. Elle tricote face aux vagues depuis toujours, et son écharpe fait déjà le tour du port. Et à tout le monde, elle répond la même chose. La mer oublie ceux qui lui tournent le dos. Et ceux que la mer oublie, elle les rend pas. Alors à table, on dîne tous du même côté. Épaule contre épaule. Et derrière nous, y'a quoi ? Personne le sait. Personne a jamais regardé.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : VIL-1, VIL-2, VIL-3, VIL-4, VIL-5, MAI-1, GLA-1, GLA-2, ECO-1, ECO-2, ECO-3, RUE-1, RUE-2, RUE-3, RET-1, RET-2, RET-3, RET-4, FAC-1, FAC-2, FAC-3, FAC-4, PER-1, PER-2, ECH-1, PER-4, PER-5, PER-6, OUB-1, TAB-1, TAB-2, TAB-3, TAB-4, TAB-5
+
+### Scène 3 — Chapitre 2 : Trois coups de lampe (90.80 → 159.98 s, 69.2 s)
+
+- **Narration** : Avant, moi, je l'aimais, la mer. Parce que la mer, c'était papa. Papa était pêcheur. Il avait un bateau tout petit, tout jaune, et c'est moi qui avais peint l'œil à l'avant. Un œil plus gros que l'autre. Le matin, il partait avant le soleil. Et maman lui criait, depuis le ponton : T'as oublié ton écharpe ! Il l'oubliait tous les jours. Exprès. Pour avoir un bisou de plus quand elle la lui mettait. Et le soir, on avait notre jeu à nous. Dès que son bateau passait les rochers noirs, il allumait sa lampe. Un coup. Deux coups. Trois coups. Ça voulait dire : je rentre. Moi, j'étais à ma fenêtre, avec ma lampe de poche. Trois coups. Ça voulait dire : je t'attends. Tant que tu vois ma lampe, moussaillon, c'est que je suis pas loin. Le dimanche, on montait tous les trois dans le bateau jaune. Maman chantait faux. Mais tellement faux que les mouettes s'en allaient. Et papa, il quittait jamais les vagues des yeux. Un marin qui tourne le dos à la mer, ça existe pas. Une fois, je lui ai demandé s'il avait jamais eu envie de regarder derrière. Il a souri. Si un jour je me retourne, c'est qu'il y aura quelque chose de plus important que la mer. J'avais cinq ans. J'ai pas compris.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : PAP-1, PAP-2, PAP-3, PAP-4, PAP-5, PAP-6, PAP-7, PAP-8, PAP-9, PAP-10, BIS-1, BIS-2, BIS-3, SOI-1, SOI-2, SOI-3, SOI-4, SOI-5, SOI-6, LAM-1, LAM-2, DIM-1, DIM-2, DIM-3, DIM-4, DIM-5, DEM-1, DEM-2, DEM-3, DEM-4, DEM-5, FIN-1, FIN-2
+
+### Scène 4 — Chapitre 3 : Les deux tasses (159.98 → 234.98 s, 75.0 s)
+
+- **Narration** : Et puis y'a eu la nuit de la tempête. Le ciel est devenu noir en plein après-midi. Les bateaux rentraient, un par un. Moi, je les comptais depuis ma fenêtre. Il manquait plus que le jaune. J'ai pris ma lampe. Trois coups. Rien. Trois coups. Rien. J'ai fait ça toute la nuit. Jusqu'à ce qu'elle s'éteigne dans ma main. Au matin, la mer était toute plate. Toute calme. Comme si elle avait rien fait. Et sur le sable, y'avait une rame. Une seule. Toute la ville est descendue. Personne parlait. Madame Perle a posé ses aiguilles. C'était la première fois de sa vie. Et maman, elle a pris l'écharpe de papa, et elle est montée sur les rochers noirs. Ce soir-là, elle a regardé l'horizon. Et le lendemain aussi. Et tous les soirs d'après. Ça fait sept ans. Elle emmène un thermos, et deux tasses. Une pour elle. Une pour lui. Elle verse les deux. Et elle regarde la deuxième refroidir. L'hiver, elle avait de la neige sur les épaules. Je lui disais : viens, maman, on rentre. Et elle répondait toujours pareil. Si je me retourne, la mer va l'oublier. Alors elle se retournait pas. Jamais. Même pas pour moi. Et c'est là que j'ai commencé à la détester, la mer. Elle avait pris papa. Et tout doucement, elle était en train de prendre maman.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : TEM-1, TEM-2, TEM-3, TEM-4, TEM-5, TEM-6, TEM-7, TEM-8, TEM-9, TEM-10, MAT-1, MAT-2, MAT-3, VIL-1, VIL-2, VIL-3, ECH-1, ECH-2, SOIR-1, THE-1, THE-2, NEI-1, NEI-2, NEI-3, NEI-4, NEI-5, MAI-1, MAI-2, DET-1, DET-2, DET-3
+
+### Scène 5 — Chapitre 4 : La lumière dans la flaque (234.98 → 324.36 s, 89.4 s)
+
+- **Narration** : Alors le soir, pendant que maman regardait l'horizon, moi, je regardais l'eau. Juste là, à mes pieds. Et un soir, dans une flaque, j'ai vu une lumière. Toute petite. Toute jaune. Elle était pas devant nous. C'était un reflet. Elle était derrière. Le lendemain, elle est revenue. À la même heure. Et le jour d'après aussi. Le problème, c'est que derrière, personne en parle. J'ai demandé au marchand de glaces. Il a fait tomber trois boules d'un coup. J'ai demandé au facteur. Il est retombé dans la fontaine. La seule qui a pas eu peur, c'est Lou. Ma meilleure amie. Et si c'était quelqu'un ? Alors on a enquêté. Première idée : le rétroviseur. J'ai levé mon poignet. Un peu plus haut que mes pieds. Encore un peu. J'ai vu les toits. J'ai vu le début d'une dune. Et là, la mer a grogné. Pour de vrai. Une vague a traversé toute la plage, et elle est venue casser le miroir, sur mon poignet. Juste le miroir. Comme un avertissement. Deuxième idée : madame Perle. Elle a pas répondu tout de suite. Mais ses mains tremblaient. Il y a des choses, derrière nous, qui attendent depuis très longtemps. Et la troisième idée, c'est Lou qui l'a eue. Accroupie devant la flaque. Elle s'allume pas n'importe comment. Regarde. Compte ! Alors j'ai compté. Un coup. Deux coups. Trois coups. Et plus rien. Un coup. Deux coups. Trois coups. J'ai arrêté de respirer. Parce que ce signal-là… je le connaissais.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : FLA-1, FLA-2, FLA-3, FLA-4, FLA-5, FLA-6, FLA-7, FLA-8, FLA-9, QUE-1, QUE-2, QUE-3, QUE-4, QUE-5, RET-1, RET-2, RET-3, RET-4, RET-5, RET-6, RET-7, RET-8, RET-9, RET-10, RET-11, RET-12, RET-13, RET-14, DEU-1, DEU-2, DEU-3, DEU-4, DEU-5, DEU-6, CPT-1, CPT-2, CPT-3, CPT-4, CPT-5, CPT-6, CPT-7, CPT-8, CPT-9, CPT-10, CPT-11
+
+### Scène 6 — Chapitre 5 : Dos à la mer (324.36 → 432.36 s, 108.0 s)
+
+- **Narration** : Le lendemain, c'était la fête de la mer. Toute la ville était sur la promenade, avec des lampions, face aux vagues. Maman était sur ses rochers. Et moi, au milieu, je serrais ma vieille lampe de poche. Dans la flaque : trois coups. Lou m'a pris la main. Vas-y. Et je me suis retourné. Dos à la mer. Les gens ont hurlé. Le marchand de glaces a tout lâché. Et puis d'un coup, plus un bruit. Derrière moi, les vagues s'étaient arrêtées. Net. Suspendues dans l'air. Et pour la première fois de ma vie, j'ai vu ce qu'il y avait derrière nous. Une dune. Tout en haut, une vieille cabane. Au-dessus de la porte, une planche jaune, avec un œil peint dessus. Un œil plus gros que l'autre. À la fenêtre, une lampe. Et un homme qui la tient. J'ai levé ma lampe de poche. Elle marchait à peine. Un coup. Deux coups. Trois coups. Je t'attends. Là-haut, l'homme a plus bougé. Et puis il est sorti. Plus vieux. La barbe toute blanche. Papa. J'ai couru. Dans le sable, à fond, jusqu'en haut. Et il m'a attrapé comme quand j'avais cinq ans. T'as vu ma lampe, moussaillon. La nuit de la tempête, son bateau s'était cassé de l'autre côté de la dune. Lui, il était vivant. Et pour rentrer chez nous, y'avait qu'un seul chemin : marcher vers la maison. Et donc tourner le dos à la mer. Il a pas hésité. Y'avait quelque chose de plus important qu'elle. Nous. Sauf que celui qui lui a tourné le dos, il a plus le droit de redescendre. Il avait essayé. À chaque pas, l'eau montait. Vers nos maisons. Vers nous. Alors il est resté là-haut. Tout près. Pendant sept ans. Il voyait maman, tous les soirs, avec ses deux tasses. Il criait. Mais avec le bruit des vagues, personne l'entendait. Alors chaque soir, il allumait sa lampe. En attendant que quelqu'un se retourne.
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : FET-1, FET-2, FET-3, FET-4, FET-5, FET-6, FLA-1, LOU-1, TOUR, GLA-1, ARR-1, ARR-2, ARR-3, VIE-1, VIE-2, DUN-1, DUN-2, PLA-1, PLA-2, OEI-1, FEN-1, HOM-1, LEV-1, LEV-2, LEV-3, ATT-1, HAU-1, SOR-1, SOR-2, PAP-1, COU-1, COU-2, COU-3, BON-1, BON-2, BON-3, REC-1, REC-2, REC-3, REC-4, REC-5, REC-6, REC-7, EAU-1, EAU-2, EAU-3, EAU-4, EAU-5, EAU-6, HIV-1, HIV-2, CRE-1, CRE-2, LAM-1, LAM-2
+
+### Scène 7 — Chapitre 6 : Retourne-toi (432.36 → 518.62 s, 86.3 s)
+
+- **Narration** : Et en bas, y'avait encore quelqu'un qui savait pas. Maman. Toute seule sur ses rochers, devant une mer arrêtée. J'ai crié de toutes mes forces : maman, retourne-toi ! Elle a secoué la tête. Si je me retourne, la mer va l'oublier ! Alors papa a crié, lui aussi. Une seule phrase. J'ai oublié mon écharpe ! Sa tasse est tombée. Et tout doucement, pour la première fois en sept ans, maman a tourné le dos à la mer. Et elle l'a vu. Papa a fait un pas vers elle. Un seul. Tout le monde regardait les vagues. Deux pas. Trois pas. Et les vagues sont retombées. Toutes douces. Elles sont venues lui toucher les pieds, et elles sont reparties. Maman a sorti l'écharpe. Elle la lui a mise. Et il a eu son bisou de plus. Alors madame Perle s'est levée, et elle s'est retournée. Puis le facteur. Puis toute la ville, un par un. Et le lendemain matin, on a découvert un truc que personne avait jamais vu : chez nous, le soleil se lève derrière. Aujourd'hui, les maisons ont des fenêtres des deux côtés. Le marchand de glaces te regarde dans les yeux. Le facteur tombe encore dans la fontaine, mais ça, c'est juste lui. Et le soir, on sort trois tasses. Y'en a plus une seule qui refroidit. La mer nous a jamais oubliés. Elle attendait juste qu'on regarde ailleurs. Alors peut-être que derrière toi aussi, y'a quelqu'un qui allume sa lampe, tous les soirs. Et toi, pour qui tu te retournerais ?
+- **Décor** : —
+- **Personnages et positions** : —
+- **Ballon** : —
+- **Son** : —
+- **Plans** : BAS-1, BAS-2, BAS-3, CRI-1, CRI-2, CRI-3, CRI-4, PAP-1, PAP-2, PAP-3, TAS-1, TOURNE, VU, PAS-1, PAS-2, PAS-3, PAS-4, RET-1, RET-2, ECH-3, ECH-4, BIS-1, VIL-1, VIL-2, VIL-3, VIL-4, AUB-1, AUB-2, AUB-3, AUB-4, FEN-1, FEN-2, FEN-3, FEN-4, FEN-5, TAS-1, TAS-2, MER-1, MER-2, TOI-1, TOI-2, FIN-1

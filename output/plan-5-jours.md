@@ -100,7 +100,7 @@ Pour toutes les vidéos pas encore livrées (à partir du lot 50 et du film) : m
 
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
-| L1 | Interdit de tourner le dos à la mer | texte complet (8 433 signes, 6 chapitres) ; décors des 6 chapitres finis ; ouverture et chapitres 1 à 4 rendus ; chapitres 5 et 6 après le film « Niveau 99 » | **voix faite et transcrite le 25 décembre 2026** (8 min 48, 3 782 crédits) |
+| L1 | Interdit de tourner le dos à la mer | **LIVRÉE le 26 décembre 2026** : `videos/lot46/VIDEO_LONGUE_MER` (8 min 48, 251 plans, 6 chapitres, contrôles sans alerte grave, quatre miniatures) | à sept coupes, le décor changeait une image avant la caméra : corrigé dans le fichier et dans le moteur ; **voix faite et transcrite le 25 décembre 2026** (8 min 48, 3 782 crédits) |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, 8 min 05, 6 chapitres) ; ouverture et chapitre 1 construits, la maison et l'enterrement en cours | **voix faite et transcrite le 25 décembre 2026** (8 min 05) |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (9 min 25) |
 | L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | **voix faite et transcrite le 25 décembre 2026** (8 min 08) |
