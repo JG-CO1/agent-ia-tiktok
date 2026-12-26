@@ -27,3 +27,5 @@ https://www.instagram.com/reel/DhVeYEDz_YB/ (compte whattif.__). S'en inspirer, 
 - Personnages développés avant les retournements : rien ne « tombe du ciel ». Chaque victoire, pouvoir ou révélation est préparé (on l'a vu avant), le rythme prend son temps.
 - Animation : meilleurs coups et duels (élan, impact, réaction du corps, enchaînements lisibles). Avant de produire un épisode entier, montrer un essai de duel de 15 à 20 s à Gabriel.
 - Si le modèle du monteur limite la qualité, Gabriel accepte d'en changer (à lui proposer d'abord : coût sur sa limite).
+- Fin de Short : le renvoi vers la version complète / la chaîne ne tombe pas d'un coup. L'amener dans l'histoire (phrase liée à ce qui vient de se passer), avec une petite transition.
+- Début de CHAQUE Short d'une série : rappel court (3-5 s) de l'objectif de la série et d'où on en est (« Dans cette ville, … »). Le spectateur ne doit jamais être perdu en arrivant.
