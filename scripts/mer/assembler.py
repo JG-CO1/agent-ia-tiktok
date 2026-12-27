@@ -18,9 +18,9 @@ for q in qui:
     else: B.append([q[0], q[1], q[1] + 1])
 e = []; g = ""
 for i, (f, a, b) in enumerate(B): e += ["-i", f]; g += f"[{i}:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[v{i}];"
-g += "".join(f"[v{i}]" for i in range(len(B))) + f"concat=n={len(B)}:v=1,fps=30,setpts=N/30/TB[v]"; img = D + "/image.mp4"
+g += "".join(f"[v{i}]" for i in range(len(B))) + f"concat=n={len(B)}:v=1,settb=1/30,setpts=N[v]"; img = D + "/image.mp4"
 if not (os.path.exists(img) and nb(img) == N) or "encore" in sys.argv:
-    r = run("ffmpeg", "-y", "-v", "error", *e, "-filter_complex", g, "-map", "[v]", "-r", "30", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", img); print(r.stderr[-400:])
+    r = run("ffmpeg", "-y", "-v", "error", *e, "-filter_complex", g, "-map", "[v]", "-fps_mode", "passthrough", "-enc_time_base", "1:30", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", img); print(r.stderr[-400:])
 print("images", nb(img), "sur", N, os.path.getsize(img), "octets,", len(B), "morceaux")
 def essai(a):
     src, c, l = a; f = f"{D}/{src}_{c}_{l}.m4a"
