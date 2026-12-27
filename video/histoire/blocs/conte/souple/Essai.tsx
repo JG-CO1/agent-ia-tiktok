@@ -27,7 +27,7 @@ const place = (p: Pose, x: number, ry: number): Pose => { const r = axe(0, 1, 0,
 export const EssaiSouple: React.FC<PropsEssai> = ({ fiche, vue }) => {
   const frame = useCurrentFrame(), { width, height, fps } = useVideoConfig(), t = vue?.T !== undefined ? sortieA(vue.T) : (vue?.t ?? frame / fps), T = corpsA(t);
   const cam = useMemo<Cam3>(() => vue?.cam ?? (fiche ? { pos: [0, 1.2, 6.4], look: [0, 1.08, 0], fov: 24 } : camera(t)), [t, fiche, vue]), fl = useMemo(() => toitFixe(), []), me = useMemo(() => meubles(), []), so = useMemo(() => (fiche ? [] : souffles(t)), [t, fiche]), lu = useMemo(() => (fiche ? lumiereToit(0) : lumieres(t)), [t, fiche]), vie = useMemo(() => (fiche ? null : effets(t, cam)), [t, cam, fiche]);
-  const eclat = fiche ? 0 : Math.max(0, ...CHOCS.map(([t0, c]) => (t >= t0 && t < t0 + 0.3 ? 0.16 * Math.min(1.8, c.force) * Math.exp(-(t - t0) * 12) : 0))), l = eclaire(cam, eclat), n = fiche ? 0 : planA(T), gros = !fiche && !!PLANS[n].gros, px = gros ? 4.6 : 3.1, dt = 0.04;
+  const eclat = fiche ? 0 : Math.max(0, ...CHOCS.map(([t0, c]) => (t >= t0 && t < t0 + 0.3 ? 0.05 * Math.min(1.8, c.force) * Math.exp(-(t - t0) * 12) : 0))), l = eclaire(cam, eclat), n = fiche ? 0 : planA(T), gros = !fiche && !!PLANS[n].gros, px = gros ? 4.6 : 3.1, dt = 0.04;
   const etats: EtatCorps[] = fiche
     ? ([["mael", -1.75, 28, 1], ["mael", -0.6, 205, 1], ["iris", 0.6, -28, -1], ["iris", 1.75, 160, -1]] as const).map(([q, x, r, s]) => { const p = place(garde(s), x, r), m: Mine = { oeil: 0.9, sourcil: 0.8, regard: [0, 0], bouche: q === "mael" ? "dents" : "ferme" }; return { qui: q, pose: p, avant: p, dt, mine: m, feu: 0.8 }; })
     : ["mael", "iris"].map((q) => ({ qui: q, pose: FILM.pose(q, T), avant: FILM.pose(q, T - dt), dt, mine: mine(q, T, t), creux: creux(q, t, T), etire: etire(t), tremble: tremble(q, t), blanc: blanc(q, t), brulures: brulures(q, t, T), traces: traces(q, T), feu: feu(q, T, t), aura: aura(q, T, t) }));
@@ -46,6 +46,8 @@ export const EssaiSouple: React.FC<PropsEssai> = ({ fiche, vue }) => {
           {etats.map((e, i) => <CorpsSouple key={i} e={e} l={l} px={px} />)}
           {!fiche && <Echarpe film={(x) => FILM.pose("iris", x)} T={T} l={l} px={px} />}
           {!fiche && rubans(T).map((r, i) => <Ruban key={i} pts={r.pts} larg={(k) => r.l * mel(1, 0.3, k)} c={r.c} o={r.o} />)}
+          {/* la brume de pluie entre le toit et la ville : les fenêtres et l'enseigne restent, moins crues ; les personnages ressortent et le fond clignote moins aux coupes */}
+          {!fiche && <mesh position={[0, 8, -6.75]} renderOrder={1}><planeGeometry args={[120, 40]} /><meshBasicMaterial color="#0A1250" transparent opacity={0.36} depthWrite={false} /></mesh>}
           {so.map((e, i) => <Souffle key={i} e={e} cam={cam} />)}
         </ContexteCinema.Provider>
         <PostCinema r={{ flou: gros ? 0.005 : 0.003, ouverture: 0.0002, ao: 0.55, bloom: 0.24, seuil: 1.25, vignette: 0.3, grain: 0.008, contraste: 1.08, sat: 1.12, chaud: 0 }} cam={cam} frame={frame} />
