@@ -60,8 +60,8 @@ export function creux(qui: string, t: number, T: number): Creux[] {
   const r: Creux[] = []; for (const [t0, c] of CHOCS) { if (c.sur !== qui || c.ou === "garde") continue; const u = t - t0; if (u < -0.01 || u > 0.9) continue; const tete = c.ou === "face" || c.ou === "menton", o: NomOs = tete ? "tete" : "dos2", a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), lo = qv(qc(a.q[J[o]]), sub(c.p, a.p[J[o]])), ul = qv(qc(a.q[J[o]]), c.u), g = GEL(c), am = (tete ? 0.062 : 0.085) * (0.6 + 0.4 * c.force) * (u < 0 ? 0 : u < g ? 0.75 + 0.25 * (u / g) : Math.exp(-(u - g) * 8.5) * Math.cos((u - g) * 30)); r.push({ p: add(b.p[J[o]], qv(b.q[J[o]], lo)), u: qv(b.q[J[o]], ul), r: tete ? 0.15 : 0.18, a: am }); } return r;
 }
 export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of CHOCS) { const u = t - t0, g = GEL(c); if (u >= 0 && u < g && (c.sur === qui || c.force > 1.9)) { const n = Math.floor(u * 60), a = (c.sur === qui ? 0.01 : 0.004) * c.force * (1 - u / g); return [a * (n % 2 ? 1 : -1), a * 0.4 * ((n >> 1) % 2 ? 1 : -1), 0]; } } return [0, 0, 0]; };
-/** Deux images où celui qui prend le coup s'éclaire tout entier : l'œil va sur lui. */
-export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.032) return 0.5; return 0; };
+/** Deux images où celui qui prend le coup s'éclaire à peine : l'œil va sur lui, on lit encore sa pose. */
+export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.032) return 0.14; return 0; };
 const siege = (c: Coup): NomOs => (c.ou === "face" || c.ou === "menton" ? "tete" : "dos2");
 /** La douleur se voit là où elle est : un point chaud qui s'ouvre sur le corps pendant l'arrêt, puis bat et s'éteint. [x, y, z, force], rayon. */
 export function brulures(qui: string, t: number, T: number): Array<{ p: V3; k: number; r: number }> {
@@ -98,7 +98,7 @@ export const PLANS: Plan[] = [
   { a: T0, b: 1.02, c: (T, k) => vue(MI(T, 0.25), mel(0.6, 0.4, k), mel(4.6, 4.2, k), 0.75, 1.06, 34) },
   { a: 1.02, b: 2.5, c: (T, k) => vue(add(MI(T, 0.3), [0.15 + 0.15 * k, 0, 0]), mel(-0.62, -0.5, k), mel(4.0, 4.1, k), 1.1, 1.06, 33) },
   { a: 2.5, b: K + 0.3, c: (T, k) => vue(add(MI(T, 0.3), [0.25, 0, 0]), mel(-0.2, -0.5, k), mel(4.6, 4.9, k), 0.5, 1.02, 35) },
-  { a: K + 0.3, b: K + 1.28, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 2.1 + 0.3 * k, 0.4, m[2] + 2.35 - 0.2 * k], look: [m[0] - 0.22, 0.58, m[2]], fov: 34 }; } },
+  { a: K + 0.3, b: K + 1.28, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 2.1 + 0.3 * k, 0.3, m[2] + 2.35 - 0.2 * k], look: [m[0] - 0.22, 0.58, m[2]], fov: 34 }; } },
   { a: K + 1.28, b: K + 1.98, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.2); return { pos: [h[0] - 1.6 + 0.12 * k, h[1] - 0.18, h[2] + 1.15 - 0.08 * k], look: [h[0] + 0.1, h[1] - 0.16, h[2]], fov: 35 }; } },
   { a: K + 1.98, b: VIDE - 0.14, noms: true, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.8, 5.1, k), 0.8, 1.2, 34); } },
   { a: VIDE - 0.14, b: H[2] + 0.24, c: (T, k) => vue(add(MI(T, 0.3), [-0.12, 0, 0]), mel(0.34, 0.2, k), mel(4.3, 4.0, k), 0.62, 0.98, 33) },
@@ -111,9 +111,9 @@ export const PLANS: Plan[] = [
   { a: G[2] - 0.22, b: G[3] - 0.2, c: (T, k) => vue(add(MI(T, 0.4), [0.1, 0, 0]), mel(-0.52, -0.6, k), 3.9, 0.7, 1.02, 33) },
   { a: G[3] - 0.2, b: DB - 0.1, c: (T, k) => vue(add(MI(T, 0.4), [-0.12, 0, 0]), mel(0.36, 0.24, k), mel(3.8, 4.0, k), 1.0, 1.06, 33) },
   { a: DB - 0.1, b: DB + 0.06, gros: true, c: (T, k) => { const a = P("mael", DB, "tete", [0, 1.8, 0]), b = P("iris", DB, "tete", [0, 1.8, 0]); return { pos: [(a[0] + b[0]) / 2 - 0.1 + 0.05 * k, 1.28, 2.3 - 0.1 * k], look: [(a[0] + b[0]) / 2, 1.56, (a[2] + b[2]) / 2], fov: 39 }; } },
-  { a: DB + 0.06, b: DB + 0.66, c: (T, k) => vue(MI(T, 0.45), 0, mel(4.7, 5.9, 1 - (1 - k) ** 2), 0.95, 1.05, 34) },
+  { a: DB + 0.06, b: DB + 0.66, c: (T, k) => vue(MI(T, 0.45), 0, mel(5.0, 5.7, k), 0.95, 1.05, 34) },
   { a: DB + 0.66, b: DB + 1.36, c: (T, k) => { const i = I(T, 0.4); return { pos: [i[0] + 2.35 - 0.2 * k, 1.0, i[2] + 1.65], look: [i[0] + 0.14, 1.06, i[2]], fov: 34 }; } },
-  { a: DB + 1.36, b: SAUT - 0.94, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] - 2.5 + 0.25 * k, 0.72, m[2] + 1.75 - 0.15 * k], look: [m[0] - 0.12, 0.84, m[2]], fov: 35 }; } },
+  { a: DB + 1.36, b: SAUT - 0.94, c: (T, k) => { const m = M(T, 0.4), h = moy((x) => P("mael", x, "tete", [0, 1.9, 0]), T, 0.4)[1], e = 1.7 + 1.35 * h; return { pos: [m[0] - e * 0.82, 0.55 + 0.25 * h, m[2] + e * 0.6], look: [m[0] - 0.1, 0.62 * h + 0.06, m[2]], fov: 36 }; } },
   { a: SAUT - 0.94, b: SAUT + 0.36, noms: true, c: (T, k) => { const x = MI(T, 0.45); return { pos: [x[0] * 0.75 + 0.3, 0.32, 5.4 - 0.7 * k], look: [x[0] * 0.9 + 0.02, 1.18, 0], fov: 37 }; } },
   { a: SAUT + 0.36, b: KO - 0.38, c: (T, k) => { const m = M(T, 0.3), i = I(T, 0.3); return vue([(m[0] + i[0]) / 2, 0, (m[2] + i[2]) / 2], mel(-0.3, -0.12, k), mel(4.7, 4.3, k), 0.8, 1.06, 33); } },
   { a: KO - 0.38, b: KO - 0.16, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.1); return { pos: [h[0] + 1.0 - 0.1 * k, 1.5, h[2] + 1.85 - 0.12 * k], look: [h[0] + 0.1, h[1] - 0.18, h[2]], fov: 36 }; } },
@@ -129,7 +129,7 @@ export const planA = (T: number): number => Math.max(0, PLANS.findIndex((p) => T
 const recul = (u: number, d: V3, a: number): V3 => { const k = a * Math.exp(-7 * u) * Math.sin(2 * PI * 4.5 * u) * 1.35; return [d[0] * k, (d[1] * 0.5 - 0.35) * k, 0]; };
 export function camera(t: number): Cam3 {
   const T = corpsA(t), n = planA(T), p = PLANS[n], ta = sortieA(p.a), k = borne((t - ta) / Math.max(0.01, sortieA(p.b) - ta)), c = p.c(T, k); void ecart; let s: V3 = [0, 0, 0], z = 0;
-  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, recul(u, q.u, 0.03 + 0.022 * f)); z = Math.max(z, 0.03 * Math.min(2, f) * Math.exp(-u * 9)); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, recul(uc, [1, -0.5, 0], 0.16)); const ut = t - sortieA(TOIT); if (ut > 0 && ut < 0.6 && t0A(TOIT) >= ta - 0.02) s = add(s, recul(ut, [0, 1, 0], 0.1));
+  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, recul(u, q.T === DB ? [0, 1, 0] : q.u, q.T === DB ? 0.05 : 0.026 + 0.018 * f)); z = Math.max(z, 0.03 * Math.min(2, f) * Math.exp(-u * 9)); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, recul(uc, [1, -0.5, 0], 0.16)); const ut = t - sortieA(TOIT); if (ut > 0 && ut < 0.6 && t0A(TOIT) >= ta - 0.02) s = add(s, recul(ut, [0, 1, 0], 0.1));
   const w: V3 = [0.012 * Math.sin(t * 2.1), 0.01 * Math.sin(t * 2.9 + 1), 0]; return { pos: add(add(c.pos, s), w), look: add(add(c.look, s, 0.6), w, 0.4), fov: c.fov * (1 - Math.min(0.1, z)) };
 }
 
@@ -137,7 +137,7 @@ export function camera(t: number): Cam3 {
 const pieds = ["piedG", "piedD"] as const;
 export function effets(t: number, cam: Cam3): ListeO {
   const L = liste(), T = corpsA(t), n = planA(T);
-  linge(L, T, Math.max(0, ...CHOCS.map(([t0, c]) => (t > t0 && t < t0 + 0.9 ? (c.force / 3) * Math.exp(-(t - t0) * 4) : 0)))); compte(L, 1);
+  linge(L, T, Math.max(0, ...CHOCS.map(([t0, c]) => (t > t0 && t < t0 + 0.9 ? (c.T === DB ? 0.25 : c.force / 3) * Math.exp(-(t - t0) * 4) : 0)))); compte(L, 1);
   const uc = T - CUVE; citerne(L, -1, T, uc > 0 && uc < 0.7 ? 1.6 * (1 - uc / 0.7) : 0, k01(uc, 0, 0.05));
   // les ombres : petite ombre, grande force ; elles sont presque à égalité
   for (const [q, r, c] of [["mael", 0.36, "#FF8A2A"], ["iris", 0.32, CIEL]] as const) { const b = P(q, T, "bassin"), h = borne(1.25 - 0.35 * Math.max(0, b[1] - 0.95), 0.4, 1.1), al2 = b[1] < 0.5 ? 1.5 : 1; cy(L, [b[0], 0.022, b[2]], [2 * r * h * al2 + 0.07, 0.004, 1.5 * r * h + 0.07], c, "lum", undefined, null, 1.3, false); cy(L, [b[0], 0.027, b[2]], [2 * r * h * al2, 0.004, 1.5 * r * h], "#03040C", "lum", undefined, null, 1, false); }
@@ -152,10 +152,10 @@ export function effets(t: number, cam: Cam3): ListeO {
   if (T > KO - 0.6 && T < KO) { const k = k01(T, KO - 0.6, KO - 0.05), p = bout("mael", "poingD", T); lueur(L, p, cam.pos, 0.35 + 0.8 * k, 0.75 * k, "#FF8A2A"); for (let j = 0; j < 12; j++) { const v = (t * 1.6 + alea(j * 3)) % 1, a = 2 * PI * alea(j * 5), r = 0.8 * (1 - v); goutte(L, add(p, [r * Math.cos(a), r * Math.sin(a), 0.4 * r * Math.sin(a * 3)]), [-Math.cos(a), -Math.sin(a), 0], 0.018 * k, v); } }
   for (const [t0, c] of CHOCS) {
     const v = t - t0; if (v < 0 || v > 1) continue; const f = c.force, col = c.qui === "mael" ? FEU : CIEL, p = c.p, g = Math.round(c.T * 100), ko = c.T === KO;
-    if (v < 0.055 && f >= 1) rayons(L, cam, p, { n: Math.round(9 + 6 * f), g, r: 0.2 + 0.05 * f, l: 0.12 + 0.15 * f, e: 0.004 + 0.0025 * f, c: "#FFFFFF", lum: 1.4 }); const seul = TOUCHES.filter((q) => q.T === c.T).length > 1 ? 0.5 : 1; lueur(L, p, cam.pos, (0.5 + 0.35 * f) * (seul < 1 ? 0.7 : 1), 0.85 * seul * Math.exp(-v * (ko ? 5 : 11)), col); const u = Math.max(0, v - 0.6 * GEL(c));
+    if (v < 0.055 && f >= 1 && !(c.T === DB && c.qui === "iris")) rayons(L, cam, p, { n: c.T === DB ? 11 : Math.round(9 + 6 * f), g, r: 0.2 + 0.05 * f, l: c.T === DB ? 0.2 : 0.12 + 0.15 * f, e: 0.004 + 0.0025 * f, c: "#FFFFFF", lum: 1.4 }); const seul = TOUCHES.filter((q) => q.T === c.T).length > 1 ? 0.5 : 1; lueur(L, p, cam.pos, (0.5 + 0.35 * f) * (seul < 1 ? 0.7 : 1), 0.85 * seul * Math.exp(-v * (ko ? 5 : 11)), col); const u = Math.max(0, v - 0.6 * GEL(c));
     if (u > 0) { etincelles(L, p, t, t0 + 0.6 * GEL(c), col, Math.round(6 + 5 * f), 0.8 + 0.35 * f); }
     // le coup traverse : l'air sort de l'autre côté du corps, en anneaux et en traits
-    if (f >= 1.3 && u > 0 && u < 0.42) { const d = nor(c.u), q0 = 1 - Math.exp(-u * 11), fin = 1 - u / 0.42; for (let i = 0; i < Math.round(17 * f); i++) { const a = 2 * PI * alea(g + i * 17), bord = i % 3 === 0, r0 = (bord ? 0.3 + 0.24 * f * q0 : 0.05 + 0.26 * alea(g + i * 19)) * (0.8 + 0.4 * alea(g + i * 31)), x = 0.2 + (bord ? 0.35 : 0.3 + 1.5 * f * alea(g + i * 23)) * q0, l = (bord ? 0.16 : 0.42 * f) * (0.4 + alea(g + i * 29)) * fin, e = (0.007 + 0.006 * f) * (0.5 + alea(g + i * 37)) * fin; bx(L, [p[0] + d[0] * x, p[1] + r0 * Math.sin(a), p[2] + r0 * Math.cos(a)], [l, e, e], i % 4 ? "#FFFFFF" : col, "lum", undefined, null, 1.1, false); } }
+    if (f >= 1.3 && u > 0 && u < 0.42) { const d = nor(c.u), q0 = 1 - Math.exp(-u * 11), fin = 1 - u / 0.42; for (let i = 0; i < Math.round((c.T === DB ? 5 : 15) * f); i++) { const a = 2 * PI * alea(g + i * 17), bord = i % 3 === 0, r0 = (bord ? 0.3 + 0.24 * f * q0 : 0.05 + 0.26 * alea(g + i * 19)) * (0.8 + 0.4 * alea(g + i * 31)), x = 0.2 + (bord ? 0.35 : 0.3 + 1.5 * f * alea(g + i * 23)) * q0, l = (bord ? 0.16 : 0.42 * f) * (0.4 + alea(g + i * 29)) * fin, e = (0.007 + 0.006 * f) * (0.5 + alea(g + i * 37)) * fin; bx(L, [p[0] + d[0] * x, p[1] + r0 * Math.sin(a), p[2] + r0 * Math.cos(a)], [l, e, e], i % 4 ? "#FFFFFF" : col, "lum", undefined, null, 1.1, false); } }
     // la pluie accrochée au corps part d'un coup, dans le sens du coup
     const w = Math.max(0, T - c.T); if (w > 0.002 && w < 0.7) for (let i = 0; i < Math.round(24 * f); i++) { const a = 2 * PI * alea(g + i * 3), s = 0.4 + 1.5 * alea(g + i * 7), d: V3 = [c.u[0] * (1.5 + 4.2 * f * alea(g + i * 5)), 0.6 + 2.6 * alea(g + i * 11) + s * Math.sin(a), s * Math.cos(a) * 1.4], q: V3 = [p[0] + d[0] * w, p[1] + d[1] * w - 5 * w * w, p[2] + d[2] * w]; if (q[1] > 0.02) goutte(L, q, [d[0], d[1] - 10 * w, d[2]], 0.012 + 0.016 * alea(g + i), 1); }
     if (f >= 1.4) { onde(L, u, [p[0], 0, p[2]], 1.0 + 1.3 * f, 0.5, 0.1 + 0.13 * f, g); eclabousse(L, [p[0], 0.05, p[2]], u, Math.round(9 * f), 1.5 + 0.9 * f, g + 5); }
@@ -176,7 +176,7 @@ function flot(L: ListeO, u: number, T: number): void {
   const R = 6.5 * (1 - Math.exp(-u * 0.75)); cy(L, [x - 0.9, 0.007, z + 0.5], [2 * R, 0.01, 2 * R * 0.62], "#3A5CC4", "mouille", undefined, null, undefined, false); cy(L, [x - 0.9, 0.003, z + 0.5], [2 * R + 0.09, 0.008, 2 * R * 0.62 + 0.09], "#9CC4FF", "lum", undefined, null, 0.6, false);
 }
 export function lumieres(t: number): Eclairage {
-  const T = corpsA(t), x = T > KO ? mel(1.5, 7.5, k01(T, KO, CUVE)) : MI(T, 0.3)[0]; let e = 0, p: V3 = [0, 2, 1], c = FEU; for (const [t0, q] of CHOCS) if (t >= t0 && t < t0 + 0.4) { const k = q.force * 22 * Math.exp(-(t - t0) * 8); if (k > e) { e = k; p = add(q.p, [0, 0.2, 1.2]); c = q.qui === "mael" ? FEU : CIEL; } } const l: Lampe[] = e > 1 ? [{ p, c, i: Math.round(e), dd: 12 }] : []; const b = lumiereToit(x, l); return { ...b, lampes: b.lampes!.map((q, i) => (i === 0 ? { ...q, i: 150 } : i === 1 || i === 2 ? { ...q, i: 30 } : q)) };
+  const T = corpsA(t), x = T > KO ? mel(1.5, 7.5, k01(T, KO, CUVE)) : MI(T, 0.3)[0]; let e = 0, p: V3 = [0, 2, 1], c = FEU; for (const [t0, q] of CHOCS) if (t >= t0 && t < t0 + 0.4) { const k = (q.T === DB ? 0.8 : q.force) * 22 * Math.exp(-(t - t0) * 8); if (k > e) { e = k; p = add(q.p, [0, 0.2, 1.2]); c = q.qui === "mael" ? FEU : CIEL; } } const l: Lampe[] = e > 1 ? [{ p, c, i: Math.round(e), dd: 12 }] : []; const b = lumiereToit(x, l); return { ...b, lampes: b.lampes!.map((q, i) => (i === 0 ? { ...q, i: 150 } : i === 1 || i === 2 ? { ...q, i: 30 } : q)) };
 }
 /** Le membre qui frappe laisse une traînée. */
 export function rubans(T: number): Array<{ pts: V3[]; c: V3; o: number; l: number }> {

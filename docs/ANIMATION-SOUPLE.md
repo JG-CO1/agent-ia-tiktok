@@ -34,6 +34,9 @@ python3 scripts/longue/son_souple.py <musique.mp3>           # la musique n'est 
 - **Un corps frappé recule et tourne, il ne se couche pas en arrière** (`cambre`) : sinon la tête bascule et le visage disparaît au moment où il doit parler.
 - **L'étirement de vitesse ne touche jamais la tête**, et le point chaud reste léger sur un visage : il faut lire l'expression.
 - **Les pieds se replantent après les contacts** : les bras se recalent une dernière fois ensuite.
+- **Le corps touché s'éclaire à peine (0,14), il ne devient pas blanc** : un corps tout blanc cache la grimace. Sur le coup double, un seul jeu de rayons et une caméra qui bouge de haut en bas, sinon plus du quart de l'écran clignote.
+- **La caméra recule quand le personnage se relève** (distance réglée sur la hauteur de la tête) : il reste entier dans le cadre.
+- **Mesurer les éclats sur le film assemblé**, pas seulement partie par partie : une seconde à cheval sur deux parties échappe au contrôle.
 
 ## Captures de mouvement : source et droits
 Base de Carnegie Mellon University (mocap.cs.cmu.edu), version BVH de B. Hahne. Sa notice dit : « This data is free for use in research and commercial projects worldwide. » La base brute n'est pas dans le dépôt, seulement le combat cuit. Mention demandée par ses auteurs :
