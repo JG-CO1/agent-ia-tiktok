@@ -2,7 +2,7 @@
    python3 scripts/mouvement/eclats.py video.mp4"""
 import subprocess, sys
 import numpy as np
-fps = eval(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", sys.argv[1]], capture_output=True, text=True).stdout.strip(), {"__builtins__": {}}); s = int(round(fps))
+n, d = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "default=nk=1:nw=1", sys.argv[1]], capture_output=True, text=True).stdout.split()[0].split("/"); fps = int(n) / int(d); s = int(round(fps))
 g = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True, stdin=subprocess.DEVNULL).stdout, np.uint8).reshape(-1, 36, 64) / 255.0; L = g ** 2.2
 # une montée puis une descente d'au moins 0,10 de luminance relative, la plus sombre sous 0,80 = un éclat
 ext = L[0].copy(); sens = np.zeros_like(ext); tr = np.zeros(L.shape, bool)

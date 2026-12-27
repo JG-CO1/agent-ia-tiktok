@@ -2,7 +2,7 @@
  * Images fixes et rendu de l'essai « souple » (code figé dans un paquet léger).
  *   npx tsx scripts/mouvement/rendre.ts paquet <dossier>
  *   npx tsx scripts/mouvement/rendre.ts images <paquet> <dossier> <échelle> <T1,T2,…|fiche|cam:JSON> [t]     T = temps des corps (ou temps de la vidéo avec « t »)
- *   npx tsx scripts/mouvement/rendre.ts plage <paquet> <début> <fin> <fichier.mp4>
+ *   npx tsx scripts/mouvement/rendre.ts plage <paquet> <début> <fin> <fichier.mp4> [échelle]
  */
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
@@ -16,7 +16,7 @@ async function main(): Promise<void> {
     for (const [i, inputProps] of l.entries()) { const composition = await selectComposition({ serveUrl, id: "EssaiSouple", inputProps, puppeteerInstance: nav, ...commun }), nom = d.startsWith("cam:") ? (e ?? "cam") : d === "fiche" ? "fiche" : `i-${Number(d.split(",")[i]).toFixed(2)}`; await renderStill({ composition, serveUrl, inputProps, output: path.join(b, `${nom}.jpg`), imageFormat: "jpeg", jpegQuality: 88, scale: Number(c), puppeteerInstance: nav, ...commun, logLevel: "error", onBrowserLog: (m) => { if (m.type === "error") console.log(m.text.slice(0, 600)); } }); }
   } else {
     const composition = await selectComposition({ serveUrl, id: "EssaiSouple", inputProps: {}, puppeteerInstance: nav, ...commun }), t0 = Date.now(); let vu = 0;
-    await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, muted: true, frameRange: [Number(b), Number(c)], outputLocation: d, concurrency: 1, imageFormat: "jpeg", jpegQuality: 95, puppeteerInstance: nav, ...commun, x264Preset: "medium", onProgress: ({ renderedFrames }) => { if (renderedFrames >= vu + 60) { vu = renderedFrames; console.log(`${b} : ${renderedFrames} images, ${((Date.now() - t0) / 1000 / renderedFrames).toFixed(2)} s/image`); } } });
+    await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, muted: true, frameRange: [Number(b), Number(c)], outputLocation: d, scale: Number(e ?? 1), concurrency: 1, imageFormat: "jpeg", jpegQuality: 95, puppeteerInstance: nav, ...commun, x264Preset: "medium", onProgress: ({ renderedFrames }) => { if (renderedFrames >= vu + 60) { vu = renderedFrames; console.log(`${b} : ${renderedFrames} images, ${((Date.now() - t0) / 1000 / renderedFrames).toFixed(2)} s/image`); } } });
   }
   await nav.close({ silent: true });
 }

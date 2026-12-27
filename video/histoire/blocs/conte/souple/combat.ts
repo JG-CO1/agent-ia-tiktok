@@ -9,7 +9,7 @@ import donnees from "../../../../public/mouvement/essai-souple.json";
 import { bx, cy, liste, sp, type ListeO } from "../atelier/dessin";
 import type { Eclairage, Lampe } from "../atelier/Scene";
 import { PI, alea, borne, k01, mel, tr, type V3 } from "../fleurs/poses";
-import { add, anneau, choc, etoile, gravats, lignes, rayons, sub } from "../niveau99/combat";
+import { add, anneau, etoile, gravats, lignes, rayons, sub } from "../niveau99/combat";
 import { ORANGE_PRENOM, etincelles, lueur, prenom, type Cam3 } from "../prenom/neon";
 import { pluie } from "../prenom/rue";
 import { CITERNE, RC, citerne, compte, linge, lumiereToit } from "../prenom/toit";
@@ -49,7 +49,7 @@ export const CHOCS: Array<[number, Coup]> = TOUCHES.map((c) => [sortieA(TC(c) - 
 export function creux(qui: string, t: number, T: number): Creux[] {
   const r: Creux[] = []; for (const [t0, c] of CHOCS) { if (c.sur !== qui || c.ou === "garde") continue; const u = t - t0; if (u < -0.01 || u > 0.9) continue; const tete = c.ou === "face" || c.ou === "menton", o: NomOs = tete ? "tete" : "dos2", a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), lo = qv(qc(a.q[J[o]]), sub(c.p, a.p[J[o]])), ul = qv(qc(a.q[J[o]]), c.u), g = GEL(c), am = (tete ? 0.05 : 0.065) * (0.6 + 0.4 * c.force) * (u < 0 ? 0 : u < g ? 0.75 + 0.25 * (u / g) : Math.exp(-(u - g) * 11) * Math.cos((u - g) * 34)); r.push({ p: add(b.p[J[o]], qv(b.q[J[o]], lo)), u: qv(b.q[J[o]], ul), r: tete ? 0.115 : 0.15, a: am }); } return r;
 }
-export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of CHOCS) { const u = t - t0, g = GEL(c); if (u >= 0 && u < g && (c.sur === qui || c.force > 1.9)) { const n = Math.floor(u * 60), a = (c.sur === qui ? 0.016 : 0.006) * c.force * (1 - u / g); return [a * (n % 2 ? 1 : -1), a * 0.4 * ((n >> 1) % 2 ? 1 : -1), 0]; } } return [0, 0, 0]; };
+export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of CHOCS) { const u = t - t0, g = GEL(c); if (u >= 0 && u < g && (c.sur === qui || c.force > 1.9)) { const n = Math.floor(u * 60), a = (c.sur === qui ? 0.01 : 0.004) * c.force * (1 - u / g); return [a * (n % 2 ? 1 : -1), a * 0.4 * ((n >> 1) % 2 ? 1 : -1), 0]; } } return [0, 0, 0]; };
 export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.03) return 0; return 0; };
 export const etire = (t: number): number => { for (const [t0, c] of CHOCS) if (t >= t0 && t < t0 + GEL(c)) return 0.12; return 1; };
 export function mine(qui: string, T: number, t: number): Mine {
@@ -79,10 +79,9 @@ export const PLANS: Plan[] = [
   { a: 4.62, b: 5.58, noms: true, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.8, 5.1, k), 0.8, 1.2, 34); } },
   { a: 5.58, b: 7.2, c: (T, k) => vue(MI(T, 0.3), mel(-0.72, -0.3, k), mel(4.5, 4.4, k), 1.1, 1.04, 33) },
   { a: 7.2, b: 8.28, c: (T, k) => vue(add(MI(T, 0.3), [-0.15 * k, 0, 0]), mel(0.42, 0.24, k), mel(4.4, 5.2, k), 0.5, mel(1.05, 1.2, k), 35) },
-  { a: 8.28, b: 10.12, c: (T, k) => vue(MI(T, 0.35), mel(0.62, -0.5, k), mel(4.7, 4.4, k), mel(1.25, 1.0, k), 1.04, 33) },
-  { a: 10.12, b: 10.24, c: (T) => vue(MI(T, 0.35), -0.1, 4.3, 0.95, 1.06, 33) },
+  { a: 8.28, b: 10.24, c: (T, k) => vue(MI(T, 0.45), mel(0.55, -0.08, 1 - (1 - k) ** 2), mel(4.7, 4.4, k), mel(1.25, 1.0, k), 1.04, 33) },
   { a: 10.24, b: 10.39, gros: true, c: (T, k) => { const a = P("mael", 10.32, "tete", [0, 1.8, 0]), b = P("iris", 10.32, "tete", [0, 1.8, 0]); return { pos: [(a[0] + b[0]) / 2 - 0.1 + 0.05 * k, 1.28, 2.15 - 0.1 * k], look: [(a[0] + b[0]) / 2, 1.56, (a[2] + b[2]) / 2], fov: 39 }; } },
-  { a: 10.39, b: 10.98, c: (T, k) => vue(MI(T, 0.35), 0, mel(3.9, 6.2, k ** 0.7), 0.95, 1.12, 33) },
+  { a: 10.39, b: 10.98, c: (T, k) => vue(MI(T, 0.45), 0, mel(4.7, 5.9, 1 - (1 - k) ** 2), 0.95, 1.1, 33) },
   { a: 10.98, b: 11.72, noms: true, c: (T, k) => { const m = M(T, 0.4), i = I(T, 0.4); return { pos: [i[0] - 1.75, 1.5, i[2] + 1.35 - 0.1 * k], look: [m[0] - 0.7, 1.12, m[2]], fov: 33 - 1.5 * k }; } },
   { a: 11.72, b: 12.22, c: (T, k) => { const i = I(T, 0.4); return { pos: [i[0] + 2.35 - 0.3 * k, 1.05, i[2] + 1.5], look: [i[0] + 0.16, 1.18, i[2]], fov: 33 }; } },
   { a: 12.22, b: 13.52, c: (T, k) => { const x = MI(T, 0.45); return { pos: [x[0] * 0.6 + 0.45, 0.32, 5.4 - 0.7 * k], look: [x[0] * 0.8 + 0.05, 1.18, 0], fov: 37 }; } },
@@ -95,9 +94,11 @@ export const PLANS: Plan[] = [
   { a: 17.35, b: T1, c: (T, k) => ({ pos: [mel(5.35, 5.6, k), mel(0.5, 0.6, k), mel(2.75, 2.5, k)], look: [mel(8.05, 8.0, k), mel(0.42, 0.52, k), 0.3], fov: 33 }) },
 ];
 export const planA = (T: number): number => Math.max(0, PLANS.findIndex((p) => T < p.b) < 0 ? PLANS.length - 1 : PLANS.findIndex((p) => T < p.b));
+/** La caméra encaisse : poussée dans le sens du coup puis retour amorti. Jamais au hasard : une secousse image par image fait clignoter les néons. */
+const recul = (u: number, d: V3, a: number): V3 => { const k = a * Math.exp(-7 * u) * Math.sin(2 * PI * 4.5 * u) * 1.35; return [d[0] * k, (d[1] * 0.5 - 0.35) * k, 0]; };
 export function camera(t: number): Cam3 {
   const T = corpsA(t), n = planA(T), p = PLANS[n], ta = sortieA(p.a), k = borne((t - ta) / Math.max(0.01, sortieA(p.b) - ta)), c = p.c(T, k); void ecart; let s: V3 = [0, 0, 0], z = 0;
-  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, choc(u, 0, 0.022 + 0.03 * f, 0.2 + 0.12 * f)); z += 0.035 * f * Math.exp(-u * 9); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, choc(uc, 0, 0.22, 0.55));
+  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, recul(u, q.u, 0.03 + 0.022 * f)); z = Math.max(z, 0.03 * Math.min(2, f) * Math.exp(-u * 9)); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, recul(uc, [1, -0.5, 0], 0.16));
   const w: V3 = [0.012 * Math.sin(t * 2.1), 0.01 * Math.sin(t * 2.9 + 1), 0]; return { pos: add(add(c.pos, s), w), look: add(add(c.look, s, 0.6), w, 0.4), fov: c.fov * (1 - Math.min(0.1, z)) };
 }
 
