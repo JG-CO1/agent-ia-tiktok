@@ -1,2 +1,6 @@
 {"date":"2026-12-27T02:23:21.868Z","niveau":"ok","etape":"viral","message":"YouTube : 12/12 recherches, 923 vidéos lues, 32 nouvelles, 819 suivies, 151 des nôtres, 1227 unités"}
 {"date":"2026-12-27T02:23:22.343Z","niveau":"ok","etape":"viral","message":"radar automatique → data/viral/radar/2026-12-27.md (18 éléments)"}
+{"date":"2026-12-27T07:15:08.208Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-27T07:16:16.230Z","niveau":"warn","etape":"publication","message":"2026-12-27-1-copy-style-montage : YouTube : encore private (programmée 2026-12-27T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhcXmSKqSvX/"}
+{"date":"2026-12-27T07:16:16.238Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-27T07:16:16.650Z","niveau":"ok","etape":"legendes","message":"105 légende(s) TikTok, dont 12 brouillon(s) à publier"}

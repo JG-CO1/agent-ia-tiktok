@@ -2948,6 +2948,28 @@
         "permalien": "https://www.instagram.com/reel/Dha3ZOquG21/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-27-1-copy-style-montage",
+      "date": "2026-12-27T09:00:00+01:00",
+      "titre": "Claude copie le style de montage d'une vidéo",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "claude-copy-style : un skill Claude Code gratuit qui copie le style de montage d'une vidéo",
+      "sources": [
+        "https://raw.githubusercontent.com/jasonc00person/claude-copy-style/main/README.md",
+        "https://github.com/jasonc00person/claude-copy-style"
+      ],
+      "youtube": {
+        "id": "7sb4XJKEgTw",
+        "url": "https://youtube.com/shorts/7sb4XJKEgTw",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18095433194262502",
+        "permalien": "https://www.instagram.com/reel/DhcXmSKqSvX/",
+        "statut": "publie"
+      }
     }
   ]
 }
