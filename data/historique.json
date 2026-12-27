@@ -2992,6 +2992,27 @@
         "permalien": "https://www.instagram.com/reel/DhdAu4zBX94/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-27-3-projets-claude-messages",
+      "date": "2026-12-27T19:00:00+01:00",
+      "titre": "Les projets Claude peuvent s'écrire entre eux (bêta)",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Les projets Claude peuvent s'envoyer des messages (bêta, entrée du 22/12/2026)",
+      "sources": [
+        "https://claude.com/changelog/projects-can-message-each-other"
+      ],
+      "youtube": {
+        "id": "6PAEGRb1x3Q",
+        "url": "https://youtube.com/shorts/6PAEGRb1x3Q",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "17949272439379351",
+        "permalien": "https://www.instagram.com/reel/DhdcO88JeEy/",
+        "statut": "publie"
+      }
     }
   ]
 }
