@@ -18,7 +18,11 @@ for a, b in C:
     with torch.inference_mode(): o = asr({"raw": x[a:b].copy(), "sampling_rate": 16000}, return_timestamps="word", generate_kwargs={"language": "french", "task": "transcribe"})
     Q += [(c["text"], c["timestamp"][0] + a / 16000, (c["timestamp"][1] or (b - a) / 16000) + a / 16000) for c in o["chunks"]]
 net = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower().replace("œ", "oe")).encode("ascii", "ignore").decode())
-E = [(net(w), u, v) for w, u, v in Q if net(w)]
+R = []
+for w, u, v in Q:  # « l' » + « eau » est un seul mot du texte
+    if R and re.search(r"['’]$", R[-1][0].strip()): R[-1] = (R[-1][0] + w.strip(), R[-1][1], v)
+    else: R.append((w, u, v))
+E = [(net(w), u, v) for w, u, v in R if net(w)]
 
 
 def mots(s):
