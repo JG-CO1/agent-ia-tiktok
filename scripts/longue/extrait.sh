@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Rend un extrait d'une longue (essai d'un combat) : scripts/longue/extrait.sh <id> <première image> <dernière image exclue> <dossier de travail>
-# Code figé, un paquet, tranches de 238 images (RENDER_PARALLELE à la fois), puis <dossier>/muet.mp4. Reprise : relancer la même commande. Le son se pose ensuite (mixage.py avec PLAGE).
+# Code figé, un paquet, tranches de 238 images (ou TRANCHE ; RENDER_PARALLELE à la fois), puis <dossier>/muet.mp4. Reprise : relancer la même commande. Le son se pose ensuite (mixage.py avec PLAGE).
 set -euo pipefail
-cd "$(dirname "$0")/../.."; ID=$1 A=$2 B=$3 D=$4 PAS=238
+cd "$(dirname "$0")/../.."; ID=$1 A=$2 B=$3 D=$4 PAS=${TRANCHE:-238}
 renice -n -8 -p $$ >/dev/null 2>&1 || true
 mkdir -p "$D/tr"; bash scripts/figer-code.sh "$D/code"; export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 [ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"

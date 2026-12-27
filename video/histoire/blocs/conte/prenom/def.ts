@@ -5,10 +5,11 @@ import type { LieuAtelier } from "../atelier/longue";
 import type { Donnees } from "../atelier/temps";
 import { COMBAT1 } from "./lieu1";
 import { DUEL, DUEL0 } from "./duel-decor";
+import { ENTRAINEMENT, TRAIN0 } from "./entrainement-decor";
 import { PLANCHE, TENUES0 } from "./planche";
 
-const LIEUX: LieuAtelier[] = [PLANCHE, DUEL, COMBAT1];
-const de = (T: number): LieuAtelier => (T >= TENUES0 ? PLANCHE : T >= DUEL0 && T < DUEL0 + 60 ? DUEL : COMBAT1), im = (T: number): number => Math.round(T * 30) / 30;
+const LIEUX: LieuAtelier[] = [PLANCHE, DUEL, ENTRAINEMENT, COMBAT1];
+const de = (T: number): LieuAtelier => (T >= TENUES0 ? PLANCHE : T >= DUEL0 && T < DUEL0 + 60 ? DUEL : T >= TRAIN0 && T < TRAIN0 + 60 ? ENTRAINEMENT : COMBAT1), im = (T: number): number => Math.round(T * 30) / 30;
 const sep = (ou: string): [LieuAtelier, string] => { const i = ou.indexOf("/"); return [LIEUX.find((l) => l.id === ou.slice(0, i)) ?? COMBAT1, ou.slice(i + 1)]; };
 export const DEF: DefMonde<Donnees> = {
   lieu: (d: Donnees, T: number) => { const l = de(T); return `${l.id}/${l.ou?.(d, im(T)) ?? ""}`; },

@@ -9,6 +9,7 @@ import type { CalqueVu } from "./Calque";
 import { B, F12, I, M0, OURLET, fige, mael, minuit, xMael, xb } from "./combat1";
 import { T_CHUTE, T_SOL, poseChapeau, tremble } from "./combat1-decor";
 import { PLANS_DUEL } from "./plans-duel";
+import { PLANS_ENTRAINEMENT } from "./plans-entrainement";
 import { HORLOGE } from "./rue";
 
 type Rg = { flou?: number; vig?: number; sat?: number; expo?: number; tr?: number; calque?: CalqueVu; focus?: number };
@@ -21,7 +22,7 @@ const nom = (T: number, txt: string, t0: number, D: number, c: string): CalqueVu
 const milieu = (T: number): V3 => V(T0(T), TM(T), 0.5);
 
 export const PLANS: PlanLong[] = [
-  PA("A1", "Monsieur Minuit avale un prénom", 0, (T, _t, p) => [vise(V([0.2, 0.5, 6.4], [0.5, 0.42, 5.7], lisse(p)), [1.1, 2.2, -0.8], 47, 0.54, 0.5), M0, { flou: 0.25, calque: T > 1.22 ? { carton: { nom: "MONSIEUR MINUIT", k: T - 1.22, D: I.yeux - 1.22 } } : undefined }]),
+  PA("A1", "Monsieur Minuit n'a pas d'ombre", 0, (T, _t, p) => [vise(V([-0.6, 3.1, 7.0], [-0.1, 2.9, 6.2], lisse(p)), [0.9, 1.45, -1.8], 47, 0.52, 0.5), M0, { flou: 0.25, calque: T > 1.22 ? { carton: { nom: "MONSIEUR MINUIT", sous: "AUCUNE OMBRE", k: T - 1.22, D: I.yeux - 1.22 } } : { regle: "DANS CETTE VILLE, PETITE OMBRE = GROS DANGER" } }]),
   PA("A2", "les yeux de Maël", I.yeux, (_T, _t, p) => [vise(V([-11.4, 1.8, 0.5], [-12.1, 1.8, 0.2], p), [-14.75, 1.98, -1], 30, 0.5, 0.46), [-14.6, 2.3, -1], { flou: 0.6 }]),
   PA("A3", "il court, l'eau s'ouvre", I.court, (T) => { const x = mael(T).p[0]; return [vise([x + 2.4 - 0.9 * k01(T, I.court, 4.6), 1.0, 5.8], [x + 0.7, 1.5, -1], 46, 0.4, 0.5), [x, 1.4, -1], { flou: 0.25 }]; }),
   PA("A4", "un seul doigt", 4.52, (_T, t) => [vise(V([-1.3, 1.1, 6.6], [-0.7, 1.0, 5.9], lisse(t / 1.6)), [0.75, 1.95, -1], 46, 0.5, 0.52), [0.6, 2, -1], { flou: 0.15 }]),
@@ -54,10 +55,11 @@ export const PLANS: PlanLong[] = [
   PA("B11", "sept braises", 32.98, (T, _t, p) => { const q = ou(mael(T), "torse"); return [vise([q[0] - 2.3 + 0.2 * p, 1.75, 3.0 - 0.3 * p], add(q, [-0.1, 0.35, 0]), 46, 0.52, 0.5), q, { flou: 0.4 }]; }),
   PA("B12", "le douzième, au ralenti", 33.62, (T, _t, p) => { const a = mel(0.5, -0.32, lisse(p)), R = mel(7.0, 5.6, p); return [vise([xb(11) - 1.0 + R * Math.sin(a), mel(1.5, 1.2, p), -1 + R * Math.cos(a)], [xb(11) - 1.05, 2.15, -1], 50, 0.5, 0.52), [xb(11) - 1, 1.8, -1], { flou: 0.2 }]; }),
   PA("C1", "l'horloge tombe", B[11] + 0.075, (T) => { const x = T0(T)[0], y = mel(2.6, 4.6, k01(T, 36.1, 36.5)) - 1.9 * k01(T, T_CHUTE + 0.35, T_SOL); return [vise([44.6, 1.05, 8.6], [mel(43.4, 45.2, k01(T, 36.1, 36.7)), y, -2.4], 54, 0.5, 0.52), T < 36.6 ? [x, 1.4, -1] : [HORLOGE[0], 3, -3], { flou: 0.12 }]; }),
-  PA("C2", "quarante mètres", 38.0, (_T, _t, p) => [vise(V([53.6, 6.0, 6.0], [54.4, 7.8, 6.2], lisse(p)), [34, 0.2, -2.0], 50, 0.5, 0.46), [42, 0.5, -1], { flou: 0.05 }]),
+  PA("C2", "quarante mètres", 38.0, (T, _t, p) => [vise(V([53.6, 6.0, 6.0], [54.4, 7.8, 6.2], lisse(p)), [34, 0.2, -2.0], 50, 0.5, 0.46), [42, 0.5, -1], { flou: 0.05, calque: nom(T, "« CENT JOURS. »", 38.5, 1.2, "#B48CFF") }]),
   PA("C3", "il s'en va", 39.72, (T, _t, p) => [vise(V([49.6, 1.1, 5.6], [50.2, 1.0, 5.2], p), [mel(47.6, 48.8, k01(T, 39.9, 41.4)), 1.75, -1.6], 47, 0.5, 0.52), [48.6, 1, -1]]),
   PA("C4", "il ne lâche pas", 41.55, (_T, _t, p) => [vise(V([52.0, 0.8, 1.7], [51.7, 0.78, 1.45], p), [49.45, 1.0, -0.95], 44, 0.5, 0.5), OURLET, { flou: 0.45, tr: 0 }]),
   PA("C5", "le manteau", 42.62, (T, _t, p) => [vise(V([48.4, 0.7, 5.0], [48.7, 0.62, 4.4], lisse(p)), [49.4, 2.0, -1.6], 48, 0.5, 0.52), [49, 1.2, -1.4], { flou: 0.2, vig: mel(0.2, 0.5, k01(T, 43.2, 44)) }]),
   ...PLANS_DUEL,
+  ...PLANS_ENTRAINEMENT,
 ];
 const X = 5.5; void borne; void av; void milieu; void fige;

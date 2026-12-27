@@ -32,13 +32,12 @@ function flot(L: ListeO, T: number): void {
   const R = 9.5 * (1 - Math.exp(-u * 1.55)); cy(L, [x, 0.004, z], [2 * R, 0.012, 2 * R * 0.8], "#6FA4F2", "mouille", undefined, null, undefined, false);
   for (let i = 0; i < 64; i++) { const a = (i / 64) * 2 * PI, h = 0.62 * Math.exp(-u * 1.35) * (0.6 + 0.8 * alea(i * 3)), p: V3 = [x + R * Math.cos(a), h / 2, z + R * 0.8 * Math.sin(a)]; if (p[0] > 13.2 || p[2] < -5.9 || h < 0.02) continue; bx(L, p, [(2.2 * PI * R) / 64, h, 0.16], "#CDEBFF", "verre", [0, PI / 2 - a, 0]); bx(L, [p[0], h, p[2]], [(1.7 * PI * R) / 64, 0.05, 0.12], "#F2FAFF", "lum", [0, PI / 2 - a, 0], null, 0.95, false); }
 }
-const Lm = (T: number): string => (T < I.face ? "MAËL" : "MAËL"); void Lm;
 export function effets(T: number, cam: Cam3): ListeO {
   const L = liste(), u = U(T), G = liste(), P = presents(T), m = mael(T), i = iris(T); for (const a of P) personnage(G, a, T); contour(L, G, cam); miroir(L, G);
   linge(L, T, Math.max(0, ...CHOCS.map(([t, , f]) => (T > t && T < t + 0.9 ? (f / 3) * Math.exp(-(T - t) * 4) : 0)))); compte(L, T < I.jours ? 70 : Math.max(1, 100 - jour(T)));
   ombre(L, m, T, ombreMael(T), { c: "#FF8A2A" }); if (i) ombre(L, i, T, OMBRE_IRIS, { c: CIEL }); ombre(L, mamie(T), T, 0.3, { c: "#FFD21E" });
   // les prénoms
-  const a = ou(m, "tete"), b = i ? ou(i, "tete") : a, serre = i ? 0.62 * k01(1.75 - Math.abs(a[0] - b[0]), 0, 0.4) * k01(0.8 - Math.abs(a[1] - b[1]), 0, 0.3) : 0; const ko = T > I.a4 && T < I.jours, ki = T > I.mur; prenom(L, m, "MAËL", T, cam, { c: ORANGE_PRENOM, dy: surTete("mael"), k: T >= I.jours && T < I.face ? 0 : 1, etat: ko ? (j) => ({ k: alea(Math.floor(T * 18) * 5 + j * 11) > 0.45 ? 0.9 : 0.12 }) : undefined }); if (i && !(T > I.direct && T < I.mur)) prenom(L, i, "IRIS", T, cam, { c: CIEL, dy: surTete("iris") + serre, etat: ki ? (j) => ({ k: alea(Math.floor(T * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined });
+  const a = ou(m, "tete"), b = i ? ou(i, "tete") : a, serre = i ? 0.62 * k01(1.75 - Math.abs(a[0] - b[0]), 0, 0.4) * k01(0.8 - Math.abs(a[1] - b[1]), 0, 0.3) : 0; const ko = T > I.a4 && T < I.jours, ki = T > I.mur; prenom(L, m, "MAËL", T, cam, { c: ORANGE_PRENOM, dy: surTete("mael"), k: T < 0.98 || (T >= I.jours && T < I.court + 0.98) ? 0 : 1, etat: ko ? (j) => ({ k: alea(Math.floor(T * 18) * 5 + j * 11) > 0.45 ? 0.9 : 0.12 }) : undefined }); if (i && !(T > I.direct && T < I.mur)) prenom(L, i, "IRIS", T, cam, { c: CIEL, dy: surTete("iris") + serre, etat: ki ? (j) => ({ k: alea(Math.floor(T * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined });
   // la pluie, ralentie avec elle
   const Tp = T < I.lent ? T : T < I.direct ? I.lent + 0.16 * (T - I.lent) : I.lent + 0.16 * (I.direct - I.lent) + T - I.direct, len = T > I.lent && T < I.direct; pluie(L, Tp, cam, { n: 560, l: len ? 0.34 : 0.95, k: len ? 1.4 : 0.95, vent: [-0.14, 0, 0.05], v: 24 });
   // les traces et la vitesse

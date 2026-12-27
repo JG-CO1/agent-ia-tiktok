@@ -11,6 +11,7 @@ import { contour, miroir } from "./encre";
 import { BLEU_PRENOM, ORANGE_PRENOM, etincelles, lueur, mot, prenom, versCam, type Cam3, type EtatL } from "./neon";
 import { chapeau, surTete } from "./persos";
 import { CYAN, HORLOGE, JAUNE, LAVERIE, NUIT, ROSE, TRAM, VIOLET, horloge, laverie, pluie, tram } from "./rue";
+import { ombre } from "./ombre";
 
 const EAU = "#BFE0FF", TONS = ["#56689E", "#43528A", "#7384B8"], VERRE = ["#D8F1FF", "#A9DCFF", "#FFFFFF"];
 // ------------------------------------------------------------------ Le chapeau, l'horloge
@@ -76,9 +77,6 @@ export function lettres(T: number): (i: number) => EtatL {
   return (i) => { const g = Math.floor(T * 20) * 7 + i * 13; let k = 1; if (T > I.vol && T < I.lettre) k = i === 3 ? 0.55 + 0.45 * (alea(g) > 0.4 ? 1 : 0) : alea(g) > 0.12 ? 0.9 : 0.4; for (const t of B) if (T > t && T < t + 0.22) k *= alea(g + 1) > 0.5 ? 1 : 0.15; if (coups === 12) k *= i === 2 ? (alea(g + 3) > 0.7 ? 0.7 : 0.12) : alea(g + 2) > 0.08 ? 0.85 : 0.4;
     if (i === 3 && pend) return { k, r: [0, 0, 0.62 + 0.2 * Math.sin(T * 5.2)], pivot: "haut", d: [0.12, -0.16, 0] }; if (i === 3 && v >= 0 && v < 0.5) return { k: 1.4, d: [0, 0.35 * Math.exp(-v * 9) * Math.cos(v * 26), 0], r: [0, 0, -0.3 * Math.exp(-v * 9) * Math.sin(v * 26)] }; return { k, r: coups === 12 && i === 2 ? [0, 0, 0.1] : undefined }; };
 }
-/** L'ouverture : les quatre lettres d'Elma arrachées, avalées par le gant, une médaille de plus. */
-function vol4(L: ListeO, T: number, cam: Cam3): void { if (T > I.hap + 0.3) return; const m = ou(minuit(T), "mainD"), c = add(m, [0, 0.35, 0.1]); [..."ELMA"].forEach((l, i) => { const k = av(T, 0.05 + 0.24 * i, 0.52 + 0.24 * i, "part"), a: V3 = [PE[0] - 0.75 + 0.5 * i, 2.25 + 0.06 * Math.sin(T * 6 + i), PE[2] + 0.3], p = entre(a, c, k), v = versCam(p, cam.pos, 0.9), t = 0.56 + 0.3 * k * (1 - k) * 4 - 0.2 * k ** 3; if (k < 0.995) { p[1] += 0.6 * Math.sin(PI * k); mot(L, tr(null, p, [v[0], v[1], 0.4 * Math.sin(T * 9 + i) + 2.4 * k], t, "YXZ"), l, { c: BLEU_PRENOM, ep: 0.14, lum: 1.7, fond: true, halo: 0.8 }); for (let j = 1; j < 5; j++) { const q = entre(a, c, Math.max(0, k - 0.07 * j)); if (k > 0.05) sp(L, q, [0.1 / j, 0.1 / j, 0.1 / j], BLEU_PRENOM, "lum", undefined, null, 1.6); } } }); const f = T - I.hap + 0.25; if (f > 0) { anneau(L, c, sub(cam.pos, c), f, { r: 1.2, d: 0.4, e: 0.07, c: "#9FD2FF" }); lueur(L, c, cam.pos, 1.6, 1.0 * Math.exp(-f * 5), BLEU_PRENOM); } else lueur(L, c, cam.pos, 1.1, 0.5, BLEU_PRENOM); }
-
 // ------------------------------------------------------------------ L'image
 const NOIR = "#050818";
 /** Une image d'impact : deux silhouettes sur un fond franc. Deux images, aux trois plus gros chocs. */
@@ -94,7 +92,7 @@ function chiffres(L: ListeO, T: number, cam: Cam3): void { for (let i = 0; i < 1
 export function effets(T: number, cam: Cam3): ListeO {
   const L = liste(), u = U(T), f = flash(T); if (f) { impact(L, T, cam, f); return L; }
   const P = presents(T), C = liste(); for (const a of P) personnage(C, a, T); contour(L, C, cam); miroir(L, C);
-  const m = P[1], N = P[0]; prenom(L, m, "MAËL", T, cam, { c: ORANGE_PRENOM, dy: T > I.pich && T < I.pousse ? 0.35 : surTete("mael"), etat: lettres(T), k: T > I.pich - 0.05 && T < I.sol ? 0 : 1 }); if (T < 1.4) vol4(L, T, cam);
+  const m = P[1], N = P[0]; prenom(L, m, "MAËL", T, cam, { c: ORANGE_PRENOM, dy: T > I.pich && T < I.pousse ? 0.35 : surTete("mael"), etat: lettres(T), k: T > I.pich - 0.05 && T < I.sol ? 0 : 1 }); const el = P[2]; if (el) { prenom(L, el, "ELMA", T, cam, { c: BLEU_PRENOM }); ombre(L, el, T, 2.4, { c: BLEU_PRENOM }); } { const a = mel(2.53, 0.57, k01(T, I.upper, I.repose)); ombre(L, m, T, 9, { c: "#FF8A2A", dir: [Math.cos(a), 0, Math.sin(a)] }); } if (T < I.yeux) cy(L, [M0[0], 0.006, M0[2]], [5.2, 0.008, 3.8], "#4A5FD0", "beton", undefined, null, undefined, false); // Minuit : rien au sol, jamais
   // la pluie
   const q = fige(T); pluie(L, Tp(T), cam, { n: 620, l: mel(0.95, 0.17, q), k: mel(0.95, 1.5, q), vent: [-0.14, 0, 0.05], v: 24 });
   // l'eau

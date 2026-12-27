@@ -32,7 +32,7 @@ export function toitFixe(): ListeO {
   bx(L, [-7.0, 0.42, -4.6], [2.3, 0.84, 1.0], "#8A5A3C", "bois", undefined, null, undefined, "etabli"); bx(L, [-7.0, 0.87, -4.6], [2.5, 0.08, 1.16], "#B87A4E", "bois", undefined, null, undefined, false); cy(L, [-7.4, 1.2, -4.6], [0.78, 0.6, 0.78], "#A9B5D2", "metal", undefined, null, undefined, false); cy(L, [-7.4, 1.52, -4.6], [0.84, 0.06, 0.84], "#7888B4", "metal", undefined, null, undefined, false); for (let i = 0; i < 4; i++) cy(L, [-6.45, 0.97 + 0.11 * i, -4.5], [0.42 - 0.01 * i, 0.12, 0.42 - 0.01 * i], i % 2 ? "#F4F1EA" : "#2E6FD0", "lisse", undefined, null, undefined, false);
   for (const s of [-1, 1]) cy(L, [-7.0 + s * 1.5, 1.6, -5.3], [0.09, 3.2, 0.09], "#5A70C4", "tole", undefined, null, undefined, false); for (let i = 0; i < 9; i++) bx(L, [-8.36 + 0.34 * i, 3.16 - 0.02, -4.75], [0.34, 0.08, 1.5], i % 2 ? "#FFFFFF" : "#E2573F", "tissu", [0.24, 0, 0], null, undefined, false); // un auvent rayé
   // l'antenne et les fils à linge
-  cy(L, [4.9, 2.9, -5.2], [0.12, 5.8, 0.12], "#7E93DC", "metal", undefined, null, undefined, "antenne"); for (let i = 0; i < 5; i++) bx(L, [4.9, 3.7 + 0.42 * i, -5.2], [1.9 - 0.26 * i, 0.06, 0.06], "#9DB0EE", "metal", undefined, null, undefined, false); sp(L, [4.9, 5.86, -5.2], [0.14, 0.14, 0.14], "#FF4A4A", "lum", undefined, null, 2);
+  cy(L, [12.3, 2.9, -5.2], [0.12, 5.8, 0.12], "#7E93DC", "metal", undefined, null, undefined, "antenne"); for (let i = 0; i < 5; i++) bx(L, [12.3, 3.7 + 0.42 * i, -5.2], [1.9 - 0.26 * i, 0.06, 0.06], "#9DB0EE", "metal", undefined, null, undefined, false); sp(L, [12.3, 5.86, -5.2], [0.14, 0.14, 0.14], "#FF4A4A", "lum", undefined, null, 2);
   for (const x of [-4.6, 1.9]) { cy(L, [x, 1.7, -4.9], [0.11, 3.4, 0.11], "#7E93DC", "metal", undefined, null, undefined, "poteau"); bx(L, [x, 3.3, -4.9], [0.09, 0.09, 0.9], "#7E93DC", "metal", undefined, null, undefined, false); }
   // des boîtes d'aération, des tuyaux
   for (const [x, z, w, h] of [[-12.6, 3.6, 1.6, 0.9], [12.2, -4.6, 1.8, 1.2]] as const) { bx(L, [x, h / 2, z], [w, h, 1.2], "#5A6DB8", "tole", undefined, null, undefined, "aeration"); for (let i = 0; i < 5; i++) bx(L, [x, 0.2 + (i * h) / 6, z + 0.61], [w * 0.8, 0.05, 0.03], "#22306E", "sans", undefined, null, undefined, false); }
@@ -67,10 +67,10 @@ export function linge(L: ListeO, T: number, k = 0): void {
 /** Un trait de craie en travers du bout de l'ombre d'un corps placé en `p`, avec sa mesure. `k` 0..1 : le trait se dessine. */
 export function trait(L: ListeO, p: V3, m: number, k: number, txt?: string, o: { c?: string; e?: number; t?: number } = {}): void {
   const d = LUMIERE, n: V3 = [-d[2], 0, d[0]], q: V3 = [p[0] + d[0] * m, 0.03, p[2] + d[2] * m], w = 1.5 * k; if (k < 0.02) return; bx(L, [q[0] + n[0] * (w - 1.5) * 0.5, q[1], q[2] + n[2] * (w - 1.5) * 0.5], [w, 0.01, 0.1], o.c ?? "#FFFFFF", "lum", [0, Math.atan2(-n[2], n[0]), 0], null, 1.0 * (o.e ?? 1), false);
-  if (txt && k > 0.9) mot(L, tr(null, [q[0] + d[0] * 0.55, q[1] + 0.01, q[2] + d[2] * 0.55], [-PI / 2, 0, 0], o.t ?? 0.5), txt, { c: o.c ?? "#FFFFFF", lum: 1.1 * (o.e ?? 1), ep: 0.14, halo: 0 });
+  if (txt && k > 0.9) mot(L, tr(null, [q[0] + d[0] * 0.95, q[1] + 0.01, q[2] + d[2] * 0.95], [-PI / 2, 0, 0], o.t ?? 0.5), txt, { c: o.c ?? "#FFFFFF", lum: 1.1 * (o.e ?? 1), ep: 0.14, halo: 0 });
 }
 /** La lumière du toit : nuit bleue, l'enseigne derrière, une douce de face. `ecl` = l'éclair d'un choc. */
 export function lumiereToit(x: number, l: Lampe[] = []): Eclairage {
-  return { ...NUIT, soleil: { ...NUIT.soleil, dir: [0.3, 0.75, 0.8], c: "#E4E8FF", i: 2.6, ombre: 0 }, hemi: ["#B4C2FF", "#4A50A8", 1.2], lampes: ([{ p: [7, 5.4, -5.4], c: "#FFC94A", i: 260, dd: 26 }, { p: [x - 5.5, 4.6, -4.6], c: ROSE, i: 90, dd: 18 }, { p: [x + 5.5, 4.4, -3.8], c: CYAN, i: 90, dd: 18 }, { p: [x, 3.8, 5.4], c: "#F4F0FF", i: 70, dd: 18 }, ...l] as Lampe[]).slice(0, 6) };
+  return { ...NUIT, soleil: { ...NUIT.soleil, dir: [0.3, 0.75, 0.8], c: "#E4E8FF", i: 2.6, ombre: 0 }, hemi: ["#B4C2FF", "#4A50A8", 1.2], lampes: ([{ p: [7, 5.4, -5.4], c: "#FFC94A", i: 260, dd: 26 }, { p: [x - 5.5, 4.6, -4.6], c: ROSE, i: 90, dd: 18 }, { p: [Math.min(5.4, x + 5.5), 4.4, -3.8], c: CYAN, i: 90, dd: 18 }, { p: [x, 3.8, 5.4], c: "#F4F0FF", i: 70, dd: 18 }, ...l] as Lampe[]).slice(0, 6) };
 }
 export type { Cam3 }; void mel;

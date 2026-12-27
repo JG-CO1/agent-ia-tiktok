@@ -27,7 +27,7 @@ const ailleurs = (d: V3): V3 => (Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]);
 // ------------------------------------------------------------------ Le temps : l'arrêt sur l'impact
 /** [instant de l'impact, durée figée (s), durée du rattrapage]. Pendant l'arrêt, le temps n'avance presque plus ; ensuite il file plus vite, et tout est de nouveau à l'heure. */
 export type Arret = readonly [number, number, number?];
-export function arrets(T: number, l: ReadonlyArray<Arret>): number { for (const [t0, D, R = 0.28] of l) if (T >= t0 && T < t0 + D + R) return T < t0 + D ? t0 + 0.006 * ((T - t0) / D) : t0 + 0.006 + (D + R - 0.006) * ((T - t0 - D) / R) ** 0.72; return T; }
+export function arrets(T: number, l: ReadonlyArray<Arret>): number { for (const [t0, D, R = 0.28] of l) if (T >= t0 && T < t0 + D + R) return T < t0 + D ? t0 + 0.006 * ((T - t0) / D) : t0 + 0.006 + (D + R - 0.006) * Math.max(0, (T - t0 - D) / R) ** 0.72; return T; }
 export type Elan = "doux" | "lin" | "part" | "arrive" | "sec";
 export const elan = (k: number, e: Elan = "doux"): number => { const x = borne(k); return e === "lin" ? x : e === "part" ? x ** 2.6 : e === "arrive" ? 1 - (1 - x) ** 2.8 : e === "sec" ? 1 - (1 - x) ** 5 : lisse(x); };
 /** Avance de 0 à 1 entre deux instants, avec un élan. */
