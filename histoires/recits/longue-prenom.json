@@ -1,0 +1,267 @@
+{
+ "mise_en_scene": "prenom",
+ "rendu": "cinema",
+ "sous_titres": "mots",
+ "episode": "longue-prenom",
+ "id": "longue-prenom",
+ "format": "longue",
+ "titre": "Plus ton ombre est petite, plus tu es fort… (le film complet)",
+ "cloture": "",
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 300,
+ "queue": 0,
+ "decalage_mots": 0,
+ "acceleration": 1.0,
+ "voix_multi": true,
+ "serie": {
+  "nom": "Le Dernier Prénom",
+  "publication": "NE PAS PUBLIER : Gabriel regarde le film d'abord"
+ },
+ "voix_persos": {
+  "mael": {
+   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+   "vitesse": 1.05,
+   "stabilite": 0.34,
+   "style": 0.6
+  },
+  "elma": {
+   "voice_id": "FvmvwvObRqIHojkEGh5N",
+   "vitesse": 1.0,
+   "stabilite": 0.4,
+   "style": 0.55,
+   "hauteur": 1.12
+  },
+  "mamie": {
+   "voice_id": "EMuO6fFLrXKOryHzij6K",
+   "vitesse": 1.0,
+   "stabilite": 0.42,
+   "style": 0.55
+  },
+  "iris": {
+   "voice_id": "txtf1EDouKke753vN8SL",
+   "vitesse": 1.05,
+   "stabilite": 0.38,
+   "style": 0.6
+  },
+  "minuit": {
+   "voice_id": "t2969wgUwHbBoVCZNHRU",
+   "vitesse": 0.9,
+   "stabilite": 0.5,
+   "style": 0.5,
+   "hauteur": 0.92
+  }
+ },
+ "scenes": [
+  {
+   "titre": "Cent jours",
+   "texte": "Dans cette ville, tu perds, on te prend ton prénom. Plus ton ombre est petite, plus t'es fort. T'as vu mon ombre ? Ben justement. Il a pas d'ombre, lui. Hé, le manteau ! Prends le mien ! Cent jours. J'arrive, Elma ! T'as touché son chapeau. T'as mangé ? La suite m'a fait mal. C'est sur la chaîne.",
+   "repliques": [
+    {
+     "qui": "mael",
+     "texte": "Dans cette ville, tu perds, on te prend ton prénom. Plus ton ombre est petite, plus t'es fort.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "T'as vu mon ombre ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "elma",
+     "texte": "Ben justement.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "elma",
+     "texte": "Il a pas d'ombre, lui.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Hé, le manteau !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "elma",
+     "texte": "Prends le mien !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "minuit",
+     "texte": "Cent jours.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "J'arrive, Elma !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "T'as touché son chapeau. T'as mangé ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "La suite m'a fait mal. C'est sur la chaîne.",
+     "pause_avant": 0.5
+    }
+   ]
+  },
+  {
+   "titre": "Porte l'eau",
+   "texte": "Dans cette ville, Minuit a pris ma sœur. J'ai cent jours. Neuf mètres. Porte l'eau. Et les coups ? Quand t'auras des jambes. Encore. C'est ça, ton élève ? Il a pas fini sa soupe. Au jour 99, elle tombe. C'est sur la chaîne.",
+   "repliques": [
+    {
+     "qui": "mael",
+     "texte": "Dans cette ville, Minuit a pris ma sœur. J'ai cent jours.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Neuf mètres. Porte l'eau.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Et les coups ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Quand t'auras des jambes.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Encore.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "iris",
+     "texte": "C'est ça, ton élève ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Il a pas fini sa soupe.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Au jour 99, elle tombe. C'est sur la chaîne.",
+     "pause_avant": 0.5
+    }
+   ]
+  },
+  {
+   "titre": "Les yeux fermés",
+   "texte": "Dans cette ville, petite ombre, gros danger. La mienne rétrécit. Lui, y a rien à voir. T'as entendu quoi ? Ses médailles. Ferme les yeux. C'était qui ? Un élève trop pressé. Encore toi ? Vas-y. Prends-le. J'en ai pas besoin. Ramène aussi mon frère. Demain, c'est lui. Viens sur la chaîne.",
+   "repliques": [
+    {
+     "qui": "mael",
+     "texte": "Dans cette ville, petite ombre, gros danger. La mienne rétrécit.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Lui, y a rien à voir. T'as entendu quoi ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Ses médailles.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Ferme les yeux.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "C'était qui ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Un élève trop pressé.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "iris",
+     "texte": "Encore toi ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "iris",
+     "texte": "Vas-y. Prends-le.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "J'en ai pas besoin.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "iris",
+     "texte": "Ramène aussi mon frère.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Demain, c'est lui. Viens sur la chaîne.",
+     "pause_avant": 0.5
+    }
+   ]
+  },
+  {
+   "titre": "Jour 100",
+   "texte": "Dans cette ville, il a volé mille prénoms. Ce soir, je reprends celui d'Elma. Debout. Douze. Ruben… mon prénom. Fallait finir tes cent jours. T'as une toute petite ombre. Ben justement. Maël… elle est où, la mienne ?",
+   "repliques": [
+    {
+     "qui": "mael",
+     "texte": "Dans cette ville, il a volé mille prénoms. Ce soir, je reprends celui d'Elma.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "minuit",
+     "texte": "Debout.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Douze.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "minuit",
+     "texte": "Ruben… mon prénom.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mamie",
+     "texte": "Fallait finir tes cent jours.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "elma",
+     "texte": "T'as une toute petite ombre.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "mael",
+     "texte": "Ben justement.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "elma",
+     "texte": "Maël… elle est où, la mienne ?",
+     "pause_avant": 0.5
+    }
+   ]
+  }
+ ],
+ "version": 2
+}
