@@ -45,15 +45,15 @@ const Page: React.FC<{ k: number; v?: "boum" | "crac" | "iris" }> = ({ k, v = "b
         <polygon points={poly([[1500, 610], [1890, 420], [2010, 560], [1720, 640], [1960, 760], [1500, 800]])} fill="#FFFFFF" {...T} strokeWidth={12} />
         <g transform="translate(1330 500) rotate(20)">
           <polygon points={poly([[-110, 300], [190, 320], [340, 640], [-230, 620]])} fill={CYAN} {...T} /><polygon points={poly([[-130, 262], [200, 270], [214, 356], [-140, 350]])} fill="#FFFFFF" {...T} />
-          <rect x={-200} y={-200} width={390} height={430} rx={58} fill="#FFFFFF" {...T} />
-          <path d="M-214 -110 C-200 -290 60 -330 210 -236 C300 -170 318 40 372 250 L268 214 L250 300 L176 208 L128 262 C64 160 70 40 40 -46 L-30 -128 L-58 -38 L-104 -132 L-140 -52 L-168 -120 Z" fill={ENCRE} {...T} /><path d="M70 -40 C100 40 92 140 132 236 L92 214 C46 120 50 40 40 -46 Z" fill={CYAN} />
+          <rect x={-200} y={-200} width={390} height={430} rx={26} fill="#FFFFFF" {...T} />
+          <polygon points={poly([[-222, -70], [-226, -262], [236, -262], [262, 300], [96, 300], [92, 60], [52, 60], [48, -84], [-20, -84], [-24, -44], [-92, -44], [-96, -90], [-150, -90], [-154, -60]])} fill={ENCRE} {...T} /><polygon points={poly([[58, 72], [92, 72], [96, 286], [58, 286]])} fill={CYAN} />
           <path d="M-150 20 C-120 44 -76 44 -44 14" fill="none" stroke={ENCRE} strokeWidth={20} strokeLinecap="round" /><path d="M-160 14 L-186 -6 M-148 32 L-172 34" stroke={ENCRE} strokeWidth={12} strokeLinecap="round" /><path d="M-164 -44 L-52 -26" stroke={ENCRE} strokeWidth={20} strokeLinecap="round" />
           <ellipse cx={-112} cy={146} rx={44} ry={52} fill={ENCRE} /><ellipse cx={-112} cy={166} rx={24} ry={20} fill={FEU} />
         </g>
         {/* le poing de Maël, dans ses bandes */}
         <g transform="translate(690 470) rotate(-5)">
           <polygon points={poly([[-900, -210], [-250, -150], [-250, 170], [-900, 250]])} fill="#FFFFFF" {...T} />{[-820, -690, -560, -430, -300].map((x, i) => <polygon key={i} points={poly([[x, -200 + i * 9], [x + 84, -194 + i * 9], [x + 58, 238 - i * 14], [x - 26, 244 - i * 14]])} fill={ENCRE} />)}
-          <rect x={-150} y={-186} width={380} height={372} rx={56} fill="#FFFFFF" {...T} />{[-168, -84, 0, 84].map((y, i) => <rect key={i} x={70} y={y} width={196} height={86} rx={38} fill="#FFFFFF" {...T} />)}<rect x={-60} y={40} width={210} height={92} rx={42} fill="#FFFFFF" {...T} transform="rotate(-16 40 80)" />
+          <rect x={-190} y={-196} width={450} height={392} rx={34} fill="#FFFFFF" {...T} /><path d="M262 -98 H120 M262 0 H120 M262 98 H120" stroke={ENCRE} strokeWidth={14} strokeLinecap="round" /><rect x={-70} y={34} width={190} height={96} rx={22} fill="#FFFFFF" {...T} />
         </g>
         </> : <>
         {/* Iris pliée en deux autour du poing : l'écharpe, les bras et les jambes restent en arrière */}

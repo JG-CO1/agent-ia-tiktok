@@ -9,14 +9,22 @@ import donnees from "../../../../public/mouvement/essai-souple.json";
 import { bx, cy, liste, sp, type ListeO } from "../atelier/dessin";
 import type { Eclairage, Lampe } from "../atelier/Scene";
 import { PI, alea, borne, k01, mel, tr, type V3 } from "../fleurs/poses";
-import { add, anneau, etoile, gravats, lignes, rayons, sub } from "../niveau99/combat";
+import { add, etoile, gravats, lignes, nor, rayons, sub } from "../niveau99/combat";
 import { ORANGE_PRENOM, etincelles, lueur, prenom, type Cam3 } from "../prenom/neon";
 import { pluie } from "../prenom/rue";
 import { CITERNE, RC, citerne, compte, linge, lumiereToit } from "../prenom/toit";
-import { J, lire, point, qc, qv, type Coup, type Creux, type NomOs, type Pose } from "./squelette";
+import { J, REPOS, lire, point, qc, qv, type Coup, type Creux, type NomOs, type Pose } from "./squelette";
 import type { Mine } from "./visage";
 
-export const FILM = lire(donnees as never), COUPS = FILM.coups as Coup[], KO = 14.32, T0 = 0.16, T1 = 18.7, CUVE = 15.02;
+export const FILM = lire(donnees as never), COUPS = FILM.coups as Coup[];
+/** Les repères écrits par la chorégraphie : coup de pied, direct dans le vide, uppercut, dos au sol, debout, coup double, saut, dernier direct. */
+export const { K, VIDE, UP, DOS, DEB, DB, TC: SAUT, KO } = (donnees as unknown as { reperes: Record<"K" | "VIDE" | "UP" | "DOS" | "DEB" | "DB" | "TC" | "KO", number> }).reperes, T0 = 0.16, T1 = KO + 4.38;
+const G = COUPS.filter((c) => c.T > DEB && c.T < DB - 0.1).map((c) => c.T), H = COUPS.filter((c) => c.T > VIDE && c.T < UP - 0.1).map((c) => c.T);
+/** L'instant où elle s'arrête net contre la citerne. */
+export const CUVE = ((): number => { const x = (T: number): number => point(FILM.pose("iris", T), "torse")[0]; let v0 = 0; for (let T = KO + 0.3; T < KO + 1.4; T += 1 / 120) { const v = (x(T) - x(T - 1 / 120)) * 120; if (v < 0.45 * v0) return T - 1 / 120; v0 = Math.max(v0, v); } return KO + 0.7; })();
+/** Son dos touche le toit après l'uppercut. */
+export const TOIT = ((): number => { for (let T = UP + 0.4; T < DOS + 0.3; T += 1 / 120) if (point(FILM.pose("iris", T), "bassin")[1] < 0.24) return T; return DOS; })();
+export const GENOUX = K + 0.36;
 const CIEL = "#35E6FF", FEU = "#FFB050", TONS = ["#5E78D6", "#43579E", "#8EA2E6"], TOUCHES = COUPS.filter((c) => c.touche);
 export const P = (qui: string, T: number, o: NomOs, p?: V3): V3 => point(FILM.pose(qui, T), o, p);
 /** Le bout du membre qui frappe. */
@@ -31,12 +39,14 @@ function eclabousse(L: ListeO, c: V3, u: number, n: number, v: number, g: number
 function onde(L: ListeO, u: number, c: V3, R0: number, D: number, h0: number, g: number): void { if (u <= 0 || u > D) return; const k = u / D, R = R0 * (1 - (1 - k) ** 2.2); for (let i = 0; i < 90; i++) { const a = (i / 90) * 2 * PI + 0.05 * alea(g + i), h = h0 * (1 - k) * (0.2 + 1.1 * alea(g + i * 3)), r = R * (0.93 + 0.12 * alea(g + i * 5)); goutte(L, [c[0] + r * Math.cos(a), 0.015 + h, c[2] + r * Math.sin(a)], [3.4 * Math.cos(a) * (1 - k), 1.6 * (0.5 - k), 3.4 * Math.sin(a) * (1 - k)], (0.012 + 0.018 * alea(g + i * 7)) * (1 - 0.6 * k)); } }
 
 // ------------------------------------------------------------------ le temps
-const GEL = (c: Coup): number => (c.T === KO ? 0.5 : c.force >= 2 ? 0.15 : c.force >= 1.3 ? 0.085 : c.force >= 1 ? 0.06 : 0.03);
+const GEL = (c: Coup): number => (c.T === KO ? 0.55 : c.force >= 2 ? 0.22 : c.force >= 1.3 ? 0.12 : c.force >= 1 ? 0.07 : 0.03);
 /** L'image se tient PILE sur le contact : elle ralentit sur les derniers centimètres du poing et repart quand la tête part. */
 const TC = (c: Coup): number => Math.round(c.T * FILM.fps) / FILM.fps, LG = (c: Coup): number => (c.T === KO ? 0.01 : 0.003 + 0.0015 * c.force);
 const vitesse = (T: number): number => {
   for (const c of TOUCHES) { const L = LG(c); if (T >= TC(c) - L && T < TC(c)) return L / GEL(c); }
-  if (T > KO - 0.3 && T < KO) return mel(1, 0.2, k01(T, KO - 0.3, KO - 0.18)); if (T >= KO && T < KO + 0.5) return mel(0.25, 1, k01(T, KO, KO + 0.36)); if (T > 12.95 && T < 13.4) return 0.62; if (T > 3.55 && T < 4.3) return 1.25; if (T > 15.35 && T < 17.3) return 1.45; return 1;
+  if (T > KO - 0.3 && T < KO) return mel(1, 0.2, k01(T, KO - 0.3, KO - 0.18)); if (T >= KO && T < KO + 0.5) return mel(0.25, 1, k01(T, KO, KO + 0.36)); if (T > SAUT - 0.21 && T < SAUT + 0.24) return 0.62; if (T > KO + 1.03 && T < KO + 2.98) return 1.45;
+  for (const c of TOUCHES) if (c.force >= 1.3 && T >= TC(c) && T < TC(c) + 0.12) return mel(0.5, 1, k01(T, TC(c) + 0.02, TC(c) + 0.12)); // le corps part, puis tout reprend : on lit la réaction
+  return 1;
 };
 const PAS = 1 / 1920, TAB: number[] = [0]; for (let T = T0; T < T1; T += PAS) TAB.push(TAB[TAB.length - 1] + PAS / vitesse(T + PAS / 2));
 export const DUREE = TAB[TAB.length - 1];
@@ -47,23 +57,35 @@ export const CHOCS: Array<[number, Coup]> = TOUCHES.map((c) => [sortieA(TC(c) - 
 
 // ------------------------------------------------------------------ ce que le corps encaisse
 export function creux(qui: string, t: number, T: number): Creux[] {
-  const r: Creux[] = []; for (const [t0, c] of CHOCS) { if (c.sur !== qui || c.ou === "garde") continue; const u = t - t0; if (u < -0.01 || u > 0.9) continue; const tete = c.ou === "face" || c.ou === "menton", o: NomOs = tete ? "tete" : "dos2", a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), lo = qv(qc(a.q[J[o]]), sub(c.p, a.p[J[o]])), ul = qv(qc(a.q[J[o]]), c.u), g = GEL(c), am = (tete ? 0.05 : 0.065) * (0.6 + 0.4 * c.force) * (u < 0 ? 0 : u < g ? 0.75 + 0.25 * (u / g) : Math.exp(-(u - g) * 11) * Math.cos((u - g) * 34)); r.push({ p: add(b.p[J[o]], qv(b.q[J[o]], lo)), u: qv(b.q[J[o]], ul), r: tete ? 0.115 : 0.15, a: am }); } return r;
+  const r: Creux[] = []; for (const [t0, c] of CHOCS) { if (c.sur !== qui || c.ou === "garde") continue; const u = t - t0; if (u < -0.01 || u > 0.9) continue; const tete = c.ou === "face" || c.ou === "menton", o: NomOs = tete ? "tete" : "dos2", a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), lo = qv(qc(a.q[J[o]]), sub(c.p, a.p[J[o]])), ul = qv(qc(a.q[J[o]]), c.u), g = GEL(c), am = (tete ? 0.062 : 0.085) * (0.6 + 0.4 * c.force) * (u < 0 ? 0 : u < g ? 0.75 + 0.25 * (u / g) : Math.exp(-(u - g) * 8.5) * Math.cos((u - g) * 30)); r.push({ p: add(b.p[J[o]], qv(b.q[J[o]], lo)), u: qv(b.q[J[o]], ul), r: tete ? 0.15 : 0.18, a: am }); } return r;
 }
 export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of CHOCS) { const u = t - t0, g = GEL(c); if (u >= 0 && u < g && (c.sur === qui || c.force > 1.9)) { const n = Math.floor(u * 60), a = (c.sur === qui ? 0.01 : 0.004) * c.force * (1 - u / g); return [a * (n % 2 ? 1 : -1), a * 0.4 * ((n >> 1) % 2 ? 1 : -1), 0]; } } return [0, 0, 0]; };
-export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.03) return 0; return 0; };
+/** Deux images où celui qui prend le coup s'éclaire tout entier : l'œil va sur lui. */
+export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.032) return 0.5; return 0; };
+const siege = (c: Coup): NomOs => (c.ou === "face" || c.ou === "menton" ? "tete" : "dos2");
+/** La douleur se voit là où elle est : un point chaud qui s'ouvre sur le corps pendant l'arrêt, puis bat et s'éteint. [x, y, z, force], rayon. */
+export function brulures(qui: string, t: number, T: number): Array<{ p: V3; k: number; r: number }> {
+  return CHOCS.filter(([t0, c]) => c.sur === qui && c.ou !== "garde" && t >= t0 && t < t0 + 1.1).slice(-2).map(([t0, c]) => { const u = t - t0, o = siege(c), a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), g = GEL(c), tt = o === "tete", k = borne(0.45 + 0.3 * c.force, 0, 1.2) * (tt ? 0.5 : 1) * (u < g ? 1 : Math.exp(-(u - g) * 3.2) * (0.75 + 0.25 * Math.cos((u - g) * 16))); return { p: add(b.p[J[o]], qv(b.q[J[o]], qv(qc(a.q[J[o]]), sub(add(c.p, c.u, 0.05), a.p[J[o]])))), k, r: (0.1 + (0.1 + 0.05 * c.force) * (1 - Math.exp(-u * 14))) * (tt ? 0.62 : 1) }; });
+}
+/** Ce que le combat laisse : une trace par coup, à sa place sur le corps (repère bras en croix). */
+export function traces(qui: string, T: number): Array<{ p: V3; k: number }> { return TOUCHES.filter((c) => c.sur === qui && c.ou !== "garde" && T > c.T + 0.02).slice(-6).map((c) => { const o = siege(c), a = FILM.pose(qui, c.T); return { p: add(REPOS[J[o]], qv(qc(a.q[J[o]]), sub(add(c.p, c.u, 0.04), a.p[J[o]]))), k: borne(0.35 + 0.3 * c.force) }; }); }
 export const etire = (t: number): number => { for (const [t0, c] of CHOCS) if (t >= t0 && t < t0 + GEL(c)) return 0.12; return 1; };
 export function mine(qui: string, T: number, t: number): Mine {
-  const recus = TOUCHES.filter((c) => c.sur === qui && c.ou !== "garde"), der = recus.filter((c) => T >= TC(c) - LG(c)).pop(), marques = borne(recus.filter((c) => T > c.T).reduce((s, c) => s + c.force, 0) / 7), sien = COUPS.find((c) => c.qui === qui && T > c.T - 0.2 && T < c.T + 0.1), souffle = 0.5 + 0.5 * Math.sin(t * 5.2 + (qui === "mael" ? 0 : 1.7));
-  const cl = (Math.floor(t * 60) + (qui === "mael" ? 0 : 47)) % 190, clin = cl < 7 ? Math.abs(cl - 3) / 4 : 1, b = { marques, regard: [0, 0] as [number, number] };
-  if (qui === "iris" && T >= KO - 0.01) return T < 17.3 ? { ...b, oeil: 0, sourcil: -0.6, bouche: T < KO + 0.3 ? "cri" : "o", ouv: T < KO + 0.3 ? 1 : 0.4 } : { ...b, oeil: 0.62 * k01(T, 17.35, 17.6) * clin, sourcil: 0.1, bouche: T > 17.9 ? "coin" : "ferme", regard: [0, 0.4] };
-  if (der && T - der.T < 0.34) { const f = der.force; return { ...b, oeil: 0, oeil2: f > 1.4 ? 0 : 0.35, sourcil: -0.75, bouche: f >= 1.4 ? "cri" : "grimace", ouv: 0.9 }; }
+  const recus = TOUCHES.filter((c) => c.sur === qui && c.ou !== "garde"), der = recus.filter((c) => T >= TC(c) - LG(c)).pop(), marques = borne(recus.filter((c) => T > c.T).reduce((s, c) => s + c.force * (siege(c) === "tete" ? 1 : 0.35), 0) / 6), sien = COUPS.find((c) => c.qui === qui && T > c.T - 0.2 && T < c.T + 0.1), souffle = 0.5 + 0.5 * Math.sin(t * 5.2 + (qui === "mael" ? 0 : 1.7));
+  const cl = (Math.floor(t * 60) + (qui === "mael" ? 0 : 47)) % 190, clin = cl < 7 ? Math.abs(cl - 3) / 4 : 1, sueur = borne((T - 2) / 9) * 0.9, b = { marques, sueur, regard: [0, 0] as [number, number] }, mal: Mine = { ...b, oeil: 0, serre: true, sourcil: 0.7, bouche: "grimace", ouv: 1, sueur: 1 }, borgne: Mine = { ...b, oeil: 0.6, oeil2: 0, serre: true, sourcil: 0.45, bouche: "grimace", ouv: 0.8, sueur: 1 };
+  if (qui === "iris" && T >= KO - 0.01) return T < KO + 2.98 ? { ...mal, bouche: T < KO + 0.5 ? "cri" : "grimace" } : { ...b, oeil: 0.62 * k01(T, KO + 3.03, KO + 3.28) * clin, sourcil: 0.1, bouche: T > KO + 3.58 ? "coin" : "grimace", regard: [0, 0.4] };
+  // il est à genoux, le souffle coupé ; elle est sur le dos, puis elle se relève
+  if (qui === "mael" && T >= K - 0.01 && T < K + 1.95) { const v = T - K; return v < 0.05 ? { ...b, oeil: 1.25, pupille: 0.45, sourcil: -1, bouche: "o", ouv: 1 } : v < 0.62 ? { ...mal, bouche: "cri" } : v < 1.25 ? { ...mal, bouche: "cri", ouv: 0.35 + 0.4 * souffle } : v < 1.55 ? { ...borgne, regard: [0.4, 0.8] } : { ...b, oeil: 0.85, sourcil: 1, bouche: "dents", regard: [0.3, 0.9], ombre: 0.3 }; }
+  if (qui === "iris" && T >= UP - 0.01 && T < DEB + 0.02) { const v = T - UP; return v < 0.04 ? { ...b, oeil: 1.25, pupille: 0.45, sourcil: -1, bouche: "o", ouv: 1 } : T < DOS + 0.25 ? { ...mal, bouche: "cri" } : T < DOS + 0.75 ? mal : T < DEB - 0.45 ? borgne : { ...b, oeil: 0.8, sourcil: 1, bouche: "dents", ombre: 0.3 }; }
+  if (T >= DB - 0.01 && T < DB + 1.95) { const v = T - DB, fin = qui === "mael" ? 1.45 : 1.55; return v < 0.55 ? { ...mal, bouche: "cri" } : v < 1.0 ? mal : v < fin ? { ...borgne, bouche: "o", ouv: 0.35 + 0.5 * souffle } : { ...b, oeil: 0.85, sourcil: 1, bouche: "dents" }; }
+  if (der && T - der.T < 0.3) return der.T - T > -0.03 ? { ...b, oeil: 1.2, pupille: 0.5, sourcil: -1, bouche: "o", ouv: 1 } : { ...mal, bouche: der.force >= 1.5 ? "cri" : "grimace" };
   if (sien) { const k = k01(T, sien.T - 0.2, sien.T - 0.03); return { ...b, oeil: mel(0.75, 1.05, k), sourcil: 1, bouche: sien.force >= 1.3 ? "cri" : "dents", ouv: 0.35 + 0.65 * k, ombre: sien.force >= 2 ? 0.35 : 0, pupille: sien.force >= 2 ? 0.72 : 1 }; }
-  if (T > 10.7 && T < 12.05) { const r = k01(T, 11.72, 11.9); return { ...b, oeil: mel(0.58, 0.95, r) * clin, sourcil: mel(0.25, 1, r), bouche: r > 0.5 ? "dents" : "o", ouv: 0.35 + 0.5 * souffle }; }
-  if (qui === "mael" && T > KO + 0.5) return T < 17.4 ? { ...b, oeil: 0.72 * clin, sourcil: 0.3, bouche: "o", ouv: 0.3 + 0.5 * souffle } : { ...b, oeil: 0.8 * clin, sourcil: 0, bouche: "coin" };
-  if (der && T - der.T < 0.8) return { ...b, oeil: 0.62, sourcil: 0.55, bouche: "dents", ouv: 0.7 };
-  return { ...b, oeil: 0.86 * clin, sourcil: 0.85, bouche: qui === "iris" && T < 5 ? "ferme" : "dents", ouv: 0.7 };
+  if (der && T - der.T < 0.95) return borgne;
+  if (qui === "mael" && T > KO + 0.5) return T < KO + 3.08 ? { ...b, oeil: 0.72 * clin, sourcil: 0.1, bouche: "o", ouv: 0.3 + 0.5 * souffle, sueur: 1 } : { ...b, oeil: 0.8 * clin, sourcil: 0, bouche: "coin" };
+  if (qui === "mael" && T > UP + 0.5 && T < DEB) return { ...b, oeil: 0.62 * clin, sourcil: 0.3, bouche: "o", ouv: 0.3 + 0.5 * souffle, sueur: 1 };
+  return { ...b, oeil: 0.86 * clin, sourcil: 0.85, bouche: qui === "iris" && T < K + 2 ? "ferme" : "dents", ouv: 0.7 };
 }
-export const feu = (qui: string, T: number, t: number): number => { let k = qui === "mael" ? 0.25 + 0.5 * k01(T, 5, 10) : 0.5; for (const [t0, c] of CHOCS) if (c.qui === qui && t >= t0) k += 0.7 * Math.exp(-(t - t0) * 5); if (qui === "mael" && T > 13.7) k = mel(k, 1.7, k01(T, 13.7, KO - 0.1)) * (T > KO + 0.4 ? mel(1, 0.4, k01(T, KO + 0.4, KO + 1.4)) : 1); return k; };
+export const feu = (qui: string, T: number, t: number): number => { let k = qui === "mael" ? 0.25 + 0.5 * k01(T, VIDE - 0.7, DB) : 0.5; for (const [t0, c] of CHOCS) if (c.qui === qui && t >= t0) k += 0.7 * Math.exp(-(t - t0) * 5); if (qui === "mael" && T > KO - 0.62) k = mel(k, 1.7, k01(T, KO - 0.62, KO - 0.1)) * (T > KO + 0.4 ? mel(1, 0.4, k01(T, KO + 0.4, KO + 1.4)) : 1); return k; };
 
 // ------------------------------------------------------------------ la caméra
 const moy = (f: (T: number) => V3, T: number, l = 0.14): V3 => { let r: V3 = [0, 0, 0]; for (let i = -3; i <= 3; i++) r = add(r, f(borne(T + (i * l) / 3, T0, T1)), 1 / 7); return r; };
@@ -71,34 +93,43 @@ const M = (T: number, l?: number): V3 => moy((x) => P("mael", x, "bassin"), T, l
 const ecart = (T: number): number => Math.abs(M(T, 0.3)[0] - I(T, 0.3)[0]);
 type Plan = { a: number; b: number; /** gros plan : le fond se floute, pas de prénom */ gros?: true; noms?: true; c: (T: number, k: number) => Cam3 };
 const vue = (c: V3, az: number, d: number, y: number, h: number, fov = 32): Cam3 => ({ pos: [c[0] + d * Math.sin(az), y, c[2] + d * Math.cos(az)], look: [c[0], h, c[2]], fov });
+/** La règle de cadrage : la caméra se met du côté où l'on voit le VISAGE de celui qui encaisse (az < 0 : Maël, az > 0 : Iris). */
 export const PLANS: Plan[] = [
-  { a: T0, b: 1.16, c: (T, k) => vue(MI(T, 0.25), mel(-0.62, -0.42, k), mel(4.7, 4.3, k), 0.75, 1.06, 34) },
-  { a: 1.16, b: 2.62, c: (T, k) => vue(add(MI(T, 0.3), [0.15 * k, 0, 0]), mel(0.52, 0.3, k), mel(4.4, 4.9, k), 1.2, 1.04, 33) },
-  { a: 2.62, b: 3.72, c: (T, k) => vue(add(MI(T, 0.3), [0.2, 0, 0]), mel(0.02, -0.16, k), mel(4.8, 5.6, k), 0.55, 1.1, 35) },
-  { a: 3.72, b: 4.62, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 3.1 + 0.3 * k, 0.8, m[2] + 2.75 - 0.2 * k], look: [m[0] - 0.05, 1.14, m[2]], fov: 35 }; } },
-  { a: 4.62, b: 5.58, noms: true, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.8, 5.1, k), 0.8, 1.2, 34); } },
-  { a: 5.58, b: 7.2, c: (T, k) => vue(MI(T, 0.3), mel(-0.72, -0.3, k), mel(4.5, 4.4, k), 1.1, 1.04, 33) },
-  { a: 7.2, b: 8.28, c: (T, k) => vue(add(MI(T, 0.3), [-0.15 * k, 0, 0]), mel(0.42, 0.24, k), mel(4.4, 5.2, k), 0.5, mel(1.05, 1.2, k), 35) },
-  { a: 8.28, b: 10.24, c: (T, k) => vue(MI(T, 0.45), mel(0.55, -0.08, 1 - (1 - k) ** 2), mel(4.7, 4.4, k), mel(1.25, 1.0, k), 1.04, 33) },
-  { a: 10.24, b: 10.39, gros: true, c: (T, k) => { const a = P("mael", 10.32, "tete", [0, 1.8, 0]), b = P("iris", 10.32, "tete", [0, 1.8, 0]); return { pos: [(a[0] + b[0]) / 2 - 0.1 + 0.05 * k, 1.28, 2.15 - 0.1 * k], look: [(a[0] + b[0]) / 2, 1.56, (a[2] + b[2]) / 2], fov: 39 }; } },
-  { a: 10.39, b: 10.98, c: (T, k) => vue(MI(T, 0.45), 0, mel(4.7, 5.9, 1 - (1 - k) ** 2), 0.95, 1.1, 33) },
-  { a: 10.98, b: 11.72, noms: true, c: (T, k) => { const m = M(T, 0.4), i = I(T, 0.4); return { pos: [i[0] - 1.75, 1.5, i[2] + 1.35 - 0.1 * k], look: [m[0] - 0.7, 1.12, m[2]], fov: 33 - 1.5 * k }; } },
-  { a: 11.72, b: 12.22, c: (T, k) => { const i = I(T, 0.4); return { pos: [i[0] + 2.35 - 0.3 * k, 1.05, i[2] + 1.5], look: [i[0] + 0.16, 1.18, i[2]], fov: 33 }; } },
-  { a: 12.22, b: 13.52, c: (T, k) => { const x = MI(T, 0.45); return { pos: [x[0] * 0.6 + 0.45, 0.32, 5.4 - 0.7 * k], look: [x[0] * 0.8 + 0.05, 1.18, 0], fov: 37 }; } },
-  { a: 13.52, b: 13.94, c: (T, k) => { const m = M(T, 0.3), i = I(T, 0.3); return vue([(m[0] + i[0]) / 2, 0, (m[2] + i[2]) / 2], mel(-0.3, -0.12, k), mel(4.7, 4.3, k), 0.8, 1.06, 33); } },
-  { a: 13.94, b: KO - 0.16, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.1); return { pos: [h[0] + 1.0 - 0.1 * k, 1.5, h[2] + 1.75 - 0.12 * k], look: [h[0] + 0.1, h[1] - 0.18, h[2]], fov: 36 }; } },
-  { a: KO - 0.16, b: KO + 0.05, gros: true, c: (T, k) => { const c = COUPS[COUPS.length - 1].p; return { pos: [c[0] - 0.8 + 0.06 * k, 1.44, 2.12 - 0.14 * k], look: [c[0] - 0.05, 1.5, 0], fov: 37 }; } },
-  { a: KO + 0.05, b: 14.98, c: (T, k) => { const i = I(T, 0.12); return { pos: [i[0] - 1.7, 0.85, 5.6], look: [i[0] - 0.35, mel(1.3, 1.75, k), 0], fov: 36 }; } },
-  { a: 14.98, b: 16.3, c: (T, k) => ({ pos: [mel(4.4, 4.1, k), 1.25, mel(6.6, 7.0, k)], look: [mel(7.9, 7.2, k), 1.4, -0.3], fov: 36 }) },
-  { a: 16.3, b: 17.35, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] + 3.3 - 0.4 * k, 0.62, m[2] + 2.1 - 0.25 * k], look: [m[0] + 0.12, 1.1, m[2]], fov: 34 }; } },
-  { a: 17.35, b: T1, c: (T, k) => ({ pos: [mel(5.35, 5.6, k), mel(0.5, 0.6, k), mel(2.75, 2.5, k)], look: [mel(8.05, 8.0, k), mel(0.42, 0.52, k), 0.3], fov: 33 }) },
+  { a: T0, b: 1.02, c: (T, k) => vue(MI(T, 0.25), mel(0.6, 0.4, k), mel(4.6, 4.2, k), 0.75, 1.06, 34) },
+  { a: 1.02, b: 2.5, c: (T, k) => vue(add(MI(T, 0.3), [0.15 + 0.15 * k, 0, 0]), mel(-0.62, -0.5, k), mel(4.0, 4.1, k), 1.1, 1.06, 33) },
+  { a: 2.5, b: K + 0.3, c: (T, k) => vue(add(MI(T, 0.3), [0.25, 0, 0]), mel(-0.2, -0.5, k), mel(4.6, 4.9, k), 0.5, 1.02, 35) },
+  { a: K + 0.3, b: K + 1.28, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 2.1 + 0.3 * k, 0.4, m[2] + 2.35 - 0.2 * k], look: [m[0] - 0.22, 0.58, m[2]], fov: 34 }; } },
+  { a: K + 1.28, b: K + 1.98, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.2); return { pos: [h[0] - 1.6 + 0.12 * k, h[1] - 0.18, h[2] + 1.15 - 0.08 * k], look: [h[0] + 0.1, h[1] - 0.16, h[2]], fov: 35 }; } },
+  { a: K + 1.98, b: VIDE - 0.14, noms: true, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.8, 5.1, k), 0.8, 1.2, 34); } },
+  { a: VIDE - 0.14, b: H[2] + 0.24, c: (T, k) => vue(add(MI(T, 0.3), [-0.12, 0, 0]), mel(0.34, 0.2, k), mel(4.3, 4.0, k), 0.62, 0.98, 33) },
+  { a: H[2] + 0.24, b: UP + 0.1, c: (T, k) => vue(add(MI(T, 0.3), [-0.1, 0, 0]), mel(0.42, 0.5, k), mel(3.9, 3.8, k), 0.38, 1.14, 36) },
+  { a: UP + 0.1, b: TOIT - 0.1, c: (T, k) => vue(add(MI(T, 0.3), [-0.35 * k, 0, 0]), 0.14, mel(5.0, 5.5, k), 0.55, mel(1.5, 1.2, k), 36) },
+  { a: TOIT - 0.1, b: DOS + 0.72, c: (T, k) => { const i = I(DOS + 0.1, 0.1); return { pos: [i[0] + 1.35 - 0.15 * k, 0.55, i[2] + 2.75 - 0.2 * k], look: [i[0] - 0.12, 0.42, i[2]], fov: 36 }; } },
+  { a: DOS + 0.72, b: DEB - 0.42, noms: true, c: (T, k) => vue(add(MI(T, 0.5), [0.1, 0, 0]), mel(0.34, 0.2, k), mel(5.2, 4.9, k), 0.9, 1.05, 34) },
+  { a: DEB - 0.42, b: G[0] + 0.28, c: (T, k) => vue(add(MI(T, 0.4), [0.12, 0, 0]), mel(-0.5, -0.6, k), mel(4.3, 4.0, k), 1.0, 1.06, 33) },
+  { a: G[0] + 0.28, b: G[2] - 0.22, c: (T, k) => vue(add(MI(T, 0.4), [-0.12, 0, 0]), mel(0.36, 0.26, k), 3.9, 0.9, 1.06, 33) },
+  { a: G[2] - 0.22, b: G[3] - 0.2, c: (T, k) => vue(add(MI(T, 0.4), [0.1, 0, 0]), mel(-0.52, -0.6, k), 3.9, 0.7, 1.02, 33) },
+  { a: G[3] - 0.2, b: DB - 0.1, c: (T, k) => vue(add(MI(T, 0.4), [-0.12, 0, 0]), mel(0.36, 0.24, k), mel(3.8, 4.0, k), 1.0, 1.06, 33) },
+  { a: DB - 0.1, b: DB + 0.06, gros: true, c: (T, k) => { const a = P("mael", DB, "tete", [0, 1.8, 0]), b = P("iris", DB, "tete", [0, 1.8, 0]); return { pos: [(a[0] + b[0]) / 2 - 0.1 + 0.05 * k, 1.28, 2.3 - 0.1 * k], look: [(a[0] + b[0]) / 2, 1.56, (a[2] + b[2]) / 2], fov: 39 }; } },
+  { a: DB + 0.06, b: DB + 0.66, c: (T, k) => vue(MI(T, 0.45), 0, mel(4.7, 5.9, 1 - (1 - k) ** 2), 0.95, 1.05, 34) },
+  { a: DB + 0.66, b: DB + 1.36, c: (T, k) => { const i = I(T, 0.4); return { pos: [i[0] + 2.35 - 0.2 * k, 1.0, i[2] + 1.65], look: [i[0] + 0.14, 1.06, i[2]], fov: 34 }; } },
+  { a: DB + 1.36, b: SAUT - 0.94, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] - 2.5 + 0.25 * k, 0.72, m[2] + 1.75 - 0.15 * k], look: [m[0] - 0.12, 0.84, m[2]], fov: 35 }; } },
+  { a: SAUT - 0.94, b: SAUT + 0.36, noms: true, c: (T, k) => { const x = MI(T, 0.45); return { pos: [x[0] * 0.75 + 0.3, 0.32, 5.4 - 0.7 * k], look: [x[0] * 0.9 + 0.02, 1.18, 0], fov: 37 }; } },
+  { a: SAUT + 0.36, b: KO - 0.38, c: (T, k) => { const m = M(T, 0.3), i = I(T, 0.3); return vue([(m[0] + i[0]) / 2, 0, (m[2] + i[2]) / 2], mel(-0.3, -0.12, k), mel(4.7, 4.3, k), 0.8, 1.06, 33); } },
+  { a: KO - 0.38, b: KO - 0.16, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.1); return { pos: [h[0] + 1.0 - 0.1 * k, 1.5, h[2] + 1.85 - 0.12 * k], look: [h[0] + 0.1, h[1] - 0.18, h[2]], fov: 36 }; } },
+  { a: KO - 0.16, b: KO + 0.05, gros: true, c: (T, k) => { const c = COUPS[COUPS.length - 1].p; return { pos: [c[0] - 0.95 + 0.06 * k, 1.44, 2.2 - 0.14 * k], look: [c[0] - 0.02, 1.5, 0], fov: 37 }; } },
+  { a: KO + 0.05, b: CUVE - 0.04, c: (T, k) => { const i = I(T, 0.12); return { pos: [i[0] - 1.7, 0.85, 5.6], look: [i[0] - 0.35, mel(1.3, 1.75, k), 0], fov: 36 }; } },
+  { a: CUVE - 0.04, b: KO + 1.98, c: (T, k) => ({ pos: [mel(4.4, 4.1, k), 1.25, mel(6.6, 7.0, k)], look: [mel(7.9, 7.2, k), 1.4, -0.3], fov: 36 }) },
+  { a: KO + 1.98, b: KO + 3.03, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] + 3.3 - 0.4 * k, 0.62, m[2] + 2.1 - 0.25 * k], look: [m[0] + 0.12, 1.1, m[2]], fov: 34 }; } },
+  { a: KO + 3.03, b: T1, c: (T, k) => ({ pos: [mel(5.35, 5.6, k), mel(0.5, 0.6, k), mel(2.75, 2.5, k)], look: [mel(8.05, 8.0, k), mel(0.42, 0.52, k), 0.3], fov: 33 }) },
 ];
+const t0A = (T: number): number => sortieA(T);
 export const planA = (T: number): number => Math.max(0, PLANS.findIndex((p) => T < p.b) < 0 ? PLANS.length - 1 : PLANS.findIndex((p) => T < p.b));
 /** La caméra encaisse : poussée dans le sens du coup puis retour amorti. Jamais au hasard : une secousse image par image fait clignoter les néons. */
 const recul = (u: number, d: V3, a: number): V3 => { const k = a * Math.exp(-7 * u) * Math.sin(2 * PI * 4.5 * u) * 1.35; return [d[0] * k, (d[1] * 0.5 - 0.35) * k, 0]; };
 export function camera(t: number): Cam3 {
   const T = corpsA(t), n = planA(T), p = PLANS[n], ta = sortieA(p.a), k = borne((t - ta) / Math.max(0.01, sortieA(p.b) - ta)), c = p.c(T, k); void ecart; let s: V3 = [0, 0, 0], z = 0;
-  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, recul(u, q.u, 0.03 + 0.022 * f)); z = Math.max(z, 0.03 * Math.min(2, f) * Math.exp(-u * 9)); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, recul(uc, [1, -0.5, 0], 0.16));
+  for (const [t0, q] of CHOCS) { const u = t - t0; if (u < 0 || u > 0.6 || t0 < ta - 0.02) continue; const f = q.force; s = add(s, recul(u, q.u, 0.03 + 0.022 * f)); z = Math.max(z, 0.03 * Math.min(2, f) * Math.exp(-u * 9)); } const uc = t - sortieA(CUVE); if (uc > 0 && uc < 0.6) s = add(s, recul(uc, [1, -0.5, 0], 0.16)); const ut = t - sortieA(TOIT); if (ut > 0 && ut < 0.6 && t0A(TOIT) >= ta - 0.02) s = add(s, recul(ut, [0, 1, 0], 0.1));
   const w: V3 = [0.012 * Math.sin(t * 2.1), 0.01 * Math.sin(t * 2.9 + 1), 0]; return { pos: add(add(c.pos, s), w), look: add(add(c.look, s, 0.6), w, 0.4), fov: c.fov * (1 - Math.min(0.1, z)) };
 }
 
@@ -107,26 +138,30 @@ const pieds = ["piedG", "piedD"] as const;
 export function effets(t: number, cam: Cam3): ListeO {
   const L = liste(), T = corpsA(t), n = planA(T);
   linge(L, T, Math.max(0, ...CHOCS.map(([t0, c]) => (t > t0 && t < t0 + 0.9 ? (c.force / 3) * Math.exp(-(t - t0) * 4) : 0)))); compte(L, 1);
-  const uc = T - CUVE; citerne(L, -1, T, uc > 0 && uc < 0.7 ? 1.6 * (1 - uc / 0.7) : 0, k01(uc, 0, 0.05)); if (T > 14.6 && T < CUVE) void 0;
+  const uc = T - CUVE; citerne(L, -1, T, uc > 0 && uc < 0.7 ? 1.6 * (1 - uc / 0.7) : 0, k01(uc, 0, 0.05));
   // les ombres : petite ombre, grande force ; elles sont presque à égalité
   for (const [q, r, c] of [["mael", 0.36, "#FF8A2A"], ["iris", 0.32, CIEL]] as const) { const b = P(q, T, "bassin"), h = borne(1.25 - 0.35 * Math.max(0, b[1] - 0.95), 0.4, 1.1), al2 = b[1] < 0.5 ? 1.5 : 1; cy(L, [b[0], 0.022, b[2]], [2 * r * h * al2 + 0.07, 0.004, 1.5 * r * h + 0.07], c, "lum", undefined, null, 1.3, false); cy(L, [b[0], 0.027, b[2]], [2 * r * h * al2, 0.004, 1.5 * r * h], "#03040C", "lum", undefined, null, 1, false); }
   // les prénoms, hors des gros plans
-  if (PLANS[n].noms) for (const [q, txt, c] of [["mael", "MAËL", ORANGE_PRENOM], ["iris", "IRIS", CIEL]] as const) { const h = P(q, T, "tete", [0, 2.02, 0]), ko = q === "iris" && T > KO; prenom(L, [h[0], h[1] + (ko ? 0.34 : 0.34), h[2]], txt, T, cam, { c, taille: 0.17, etat: ko && T < 17.4 ? (j) => ({ k: alea(Math.floor(t * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined }); }
+  if (PLANS[n].noms) for (const [q, txt, c] of [["mael", "MAËL", ORANGE_PRENOM], ["iris", "IRIS", CIEL]] as const) { const h = P(q, T, "tete", [0, 2.02, 0]), ko = q === "iris" && T > KO; prenom(L, [h[0], h[1] + (ko ? 0.34 : 0.34), h[2]], txt, T, cam, { c, taille: 0.17, etat: ko && T < KO + 3.08 ? (j) => ({ k: alea(Math.floor(t * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined }); }
   pluie(L, T * 1.0 + 40, cam, { n: 620, l: T > KO - 0.2 && T < KO + 0.1 ? 0.2 : 0.8, k: 0.9, vent: [-0.14, 0, 0.05], v: 24 });
   // l'eau du sol : chaque pas qui claque ou qui glisse
   for (const q of ["mael", "iris"] as const) for (const o of pieds) for (let k = 0; k < 9; k++) { const s = Math.floor(T / 0.045 - k) * 0.045; if (s < T0 + 0.05 || (q === "iris" && s > KO)) continue; const a = P(q, s, o), b = P(q, s - 0.045, o), v = Math.hypot(a[0] - b[0], a[2] - b[2]) / 0.045, y = (b[1] - a[1]) / 0.045; if (a[1] > 0.16 || (v < 1.7 && y < 1.4)) continue; eclabousse(L, [a[0], 0.02, a[2]], T - s, 4, 0.9 + 0.22 * Math.min(6, v), Math.round(s * 997) + (o === "piedG" ? 3 : 8)); }
   // il glisse en arrière sur l'eau : deux gerbes sous ses semelles
-  if (T > 3.14 && T < 4.0) for (let k = 0; k < 12; k++) { const x = T - k * 0.03; if (x < 3.14 || x > 3.7) continue; for (const o of pieds) { const a = P("mael", x, o); if (a[1] < 0.2) eclabousse(L, [a[0] - 0.05, 0.02, a[2]], k * 0.03 + 0.01, 7, 1.5, 3000 + Math.floor(x * 33) * 7 + (o === "piedG" ? 1 : 2), [1.1, 0.3, 0]); } }
+  if (T > K + 0.04 && T < K + 0.9) for (let k = 0; k < 12; k++) { const x = T - k * 0.03; if (x < K + 0.04 || x > K + 0.6) continue; for (const o of pieds) { const a = P("mael", x, o); if (a[1] < 0.2) eclabousse(L, [a[0] - 0.05, 0.02, a[2]], k * 0.03 + 0.01, 7, 1.5, 3000 + Math.floor(x * 33) * 7 + (o === "piedG" ? 1 : 2), [1.1, 0.3, 0]); } }
   // le poing qui se charge, pendant le seul ralenti
   if (T > KO - 0.6 && T < KO) { const k = k01(T, KO - 0.6, KO - 0.05), p = bout("mael", "poingD", T); lueur(L, p, cam.pos, 0.35 + 0.8 * k, 0.75 * k, "#FF8A2A"); for (let j = 0; j < 12; j++) { const v = (t * 1.6 + alea(j * 3)) % 1, a = 2 * PI * alea(j * 5), r = 0.8 * (1 - v); goutte(L, add(p, [r * Math.cos(a), r * Math.sin(a), 0.4 * r * Math.sin(a * 3)]), [-Math.cos(a), -Math.sin(a), 0], 0.018 * k, v); } }
   for (const [t0, c] of CHOCS) {
     const v = t - t0; if (v < 0 || v > 1) continue; const f = c.force, col = c.qui === "mael" ? FEU : CIEL, p = c.p, g = Math.round(c.T * 100), ko = c.T === KO;
     if (v < 0.055 && f >= 1) rayons(L, cam, p, { n: Math.round(9 + 6 * f), g, r: 0.2 + 0.05 * f, l: 0.12 + 0.15 * f, e: 0.004 + 0.0025 * f, c: "#FFFFFF", lum: 1.4 }); const seul = TOUCHES.filter((q) => q.T === c.T).length > 1 ? 0.5 : 1; lueur(L, p, cam.pos, (0.5 + 0.35 * f) * (seul < 1 ? 0.7 : 1), 0.85 * seul * Math.exp(-v * (ko ? 5 : 11)), col); const u = Math.max(0, v - 0.6 * GEL(c));
     if (u > 0) { etincelles(L, p, t, t0 + 0.6 * GEL(c), col, Math.round(6 + 5 * f), 0.8 + 0.35 * f); }
+    // le coup traverse : l'air sort de l'autre côté du corps, en anneaux et en traits
+    if (f >= 1.3 && u > 0 && u < 0.42) { const d = nor(c.u), q0 = 1 - Math.exp(-u * 11), fin = 1 - u / 0.42; for (let i = 0; i < Math.round(17 * f); i++) { const a = 2 * PI * alea(g + i * 17), bord = i % 3 === 0, r0 = (bord ? 0.3 + 0.24 * f * q0 : 0.05 + 0.26 * alea(g + i * 19)) * (0.8 + 0.4 * alea(g + i * 31)), x = 0.2 + (bord ? 0.35 : 0.3 + 1.5 * f * alea(g + i * 23)) * q0, l = (bord ? 0.16 : 0.42 * f) * (0.4 + alea(g + i * 29)) * fin, e = (0.007 + 0.006 * f) * (0.5 + alea(g + i * 37)) * fin; bx(L, [p[0] + d[0] * x, p[1] + r0 * Math.sin(a), p[2] + r0 * Math.cos(a)], [l, e, e], i % 4 ? "#FFFFFF" : col, "lum", undefined, null, 1.1, false); } }
     // la pluie accrochée au corps part d'un coup, dans le sens du coup
-    const w = Math.max(0, T - c.T); if (w > 0.002 && w < 0.7) for (let i = 0; i < Math.round(16 * f); i++) { const a = 2 * PI * alea(g + i * 3), s = 0.4 + 1.5 * alea(g + i * 7), d: V3 = [c.u[0] * (1.5 + 4.2 * f * alea(g + i * 5)), 0.6 + 2.6 * alea(g + i * 11) + s * Math.sin(a), s * Math.cos(a) * 1.4], q: V3 = [p[0] + d[0] * w, p[1] + d[1] * w - 5 * w * w, p[2] + d[2] * w]; if (q[1] > 0.02) goutte(L, q, [d[0], d[1] - 10 * w, d[2]], 0.012 + 0.016 * alea(g + i), 1); }
+    const w = Math.max(0, T - c.T); if (w > 0.002 && w < 0.7) for (let i = 0; i < Math.round(24 * f); i++) { const a = 2 * PI * alea(g + i * 3), s = 0.4 + 1.5 * alea(g + i * 7), d: V3 = [c.u[0] * (1.5 + 4.2 * f * alea(g + i * 5)), 0.6 + 2.6 * alea(g + i * 11) + s * Math.sin(a), s * Math.cos(a) * 1.4], q: V3 = [p[0] + d[0] * w, p[1] + d[1] * w - 5 * w * w, p[2] + d[2] * w]; if (q[1] > 0.02) goutte(L, q, [d[0], d[1] - 10 * w, d[2]], 0.012 + 0.016 * alea(g + i), 1); }
     if (f >= 1.4) { onde(L, u, [p[0], 0, p[2]], 1.0 + 1.3 * f, 0.5, 0.1 + 0.13 * f, g); eclabousse(L, [p[0], 0.05, p[2]], u, Math.round(9 * f), 1.5 + 0.9 * f, g + 5); }
   }
+  // deux chutes : ses genoux à lui, son dos à elle ; l'eau saute sous le poids
+  { const ug = t - sortieA(GENOUX), us = t - sortieA(TOIT); for (const o of ["jambeG", "jambeD"] as const) { const a = P("mael", GENOUX + 0.05, o); eclabousse(L, [a[0], 0.03, a[2]], ug, 16, 2.4, o === "jambeG" ? 7100 : 7200, [0.5, 0, 0]); } if (us > 0 && us < 0.9) { const a = P("iris", TOIT, "dos2"); eclabousse(L, [a[0], 0.04, a[2]], us, 60, 3.6, 7300); eclabousse(L, [a[0] - 0.35, 0.04, a[2]], us, 26, 2.8, 7400); onde(L, us, [a[0], 0, a[2]], 2.4, 0.55, 0.3, 7500); etoile(L, tr(null, [a[0], 0.02, a[2]], [-PI / 2, 0, 0]), 0.8, borne(us / 0.06), 733, { n: 7, e: 0.032 }); } else if (us > 0) { const a = P("iris", TOIT, "dos2"); etoile(L, tr(null, [a[0], 0.02, a[2]], [-PI / 2, 0, 0]), 0.8, 1, 733, { n: 7, e: 0.032 }); } }
   // le dernier coup : le toit se fend, elle part comme une balle
   if (T > KO) { etoile(L, tr(null, [-0.1, 0.02, 0.05], [-PI / 2, 0, 0]), 1.5, borne((T - KO) / 0.07), 271, { n: 10, e: 0.05 }); gravats(L, [-0.1, 0.1, 0.05], T - KO, { n: 18, v: 2.8, dir: [0.8, 2.8, 0.4], e: 0.12, g: 900, reste: 8, tons: TONS }); }
   if (T > KO + 0.05 && T < CUVE) { const i = P("iris", T, "torse"); lignes(L, i, [1, 0.05, 0], T, { n: 40, r0: 0.6, r: 1.8, v: 46, k: 0.9, l: 2.2, e: 0.012 }); for (let j = 0; j < 8; j++) { const s = T - 0.05 * j; if (s > KO + 0.05) { const q = P("iris", s, "bassin"); eclabousse(L, [q[0], 0.02, q[2] + 0.1], 0.05 * j + 0.02, 7, 1.7, 500 + Math.floor(s * 20) * 9); } } }
