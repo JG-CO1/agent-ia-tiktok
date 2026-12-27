@@ -60,8 +60,8 @@ export function creux(qui: string, t: number, T: number): Creux[] {
   const r: Creux[] = []; for (const [t0, c] of CHOCS) { if (c.sur !== qui || c.ou === "garde") continue; const u = t - t0; if (u < -0.01 || u > 0.9) continue; const tete = c.ou === "face" || c.ou === "menton", o: NomOs = tete ? "tete" : "dos2", a = FILM.pose(qui, c.T), b = FILM.pose(qui, T), lo = qv(qc(a.q[J[o]]), sub(c.p, a.p[J[o]])), ul = qv(qc(a.q[J[o]]), c.u), g = GEL(c), am = (tete ? 0.062 : 0.085) * (0.6 + 0.4 * c.force) * (u < 0 ? 0 : u < g ? 0.75 + 0.25 * (u / g) : Math.exp(-(u - g) * 8.5) * Math.cos((u - g) * 30)); r.push({ p: add(b.p[J[o]], qv(b.q[J[o]], lo)), u: qv(b.q[J[o]], ul), r: tete ? 0.15 : 0.18, a: am }); } return r;
 }
 export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of CHOCS) { const u = t - t0, g = GEL(c); if (u >= 0 && u < g && (c.sur === qui || c.force > 1.9)) { const n = Math.floor(u * 60), a = (c.sur === qui ? 0.01 : 0.004) * c.force * (1 - u / g); return [a * (n % 2 ? 1 : -1), a * 0.4 * ((n >> 1) % 2 ? 1 : -1), 0]; } } return [0, 0, 0]; };
-/** Deux images où celui qui prend le coup s'éclaire à peine : l'œil va sur lui, on lit encore sa pose. */
-export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.032) return 0.14; return 0; };
+/** Deux images où celui qui prend le coup s'éclaire à peine : l'œil va sur lui, on lit encore sa pose. Pas dans la rafale qui mène au coup double : les coups y sont trop serrés, tout clignoterait. */
+export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && !(c.T > DB - 1.6 && c.T <= DB) && t >= t0 - 0.002 && t < t0 + 0.032) return 0.14; return 0; };
 const siege = (c: Coup): NomOs => (c.ou === "face" || c.ou === "menton" ? "tete" : "dos2");
 /** La douleur se voit là où elle est : un point chaud qui s'ouvre sur le corps pendant l'arrêt, puis bat et s'éteint. [x, y, z, force], rayon. */
 export function brulures(qui: string, t: number, T: number): Array<{ p: V3; k: number; r: number }> {
@@ -137,7 +137,7 @@ export function camera(t: number): Cam3 {
 const pieds = ["piedG", "piedD"] as const;
 export function effets(t: number, cam: Cam3): ListeO {
   const L = liste(), T = corpsA(t), n = planA(T);
-  linge(L, T, Math.max(0, ...CHOCS.map(([t0, c]) => (t > t0 && t < t0 + 0.9 ? (c.T === DB ? 0.25 : c.force / 3) * Math.exp(-(t - t0) * 4) : 0)))); compte(L, 1);
+  linge(L, T, Math.max(0, ...CHOCS.map(([t0, c]) => (t > t0 && t < t0 + 0.9 ? (c.T === DB ? 0.25 : c.force / 3) * Math.exp(-(t - t0) * 4) : 0))), 0.6); compte(L, 1);
   const uc = T - CUVE; citerne(L, -1, T, uc > 0 && uc < 0.7 ? 1.6 * (1 - uc / 0.7) : 0, k01(uc, 0, 0.05));
   // les ombres : petite ombre, grande force ; elles sont presque à égalité
   for (const [q, r, c] of [["mael", 0.36, "#FF8A2A"], ["iris", 0.32, CIEL]] as const) { const b = P(q, T, "bassin"), h = borne(1.25 - 0.35 * Math.max(0, b[1] - 0.95), 0.4, 1.1), al2 = b[1] < 0.5 ? 1.5 : 1; cy(L, [b[0], 0.022, b[2]], [2 * r * h * al2 + 0.07, 0.004, 1.5 * r * h + 0.07], c, "lum", undefined, null, 1.3, false); cy(L, [b[0], 0.027, b[2]], [2 * r * h * al2, 0.004, 1.5 * r * h], "#03040C", "lum", undefined, null, 1, false); }
@@ -176,7 +176,7 @@ function flot(L: ListeO, u: number, T: number): void {
   const R = 6.5 * (1 - Math.exp(-u * 0.75)); cy(L, [x - 0.9, 0.007, z + 0.5], [2 * R, 0.01, 2 * R * 0.62], "#3A5CC4", "mouille", undefined, null, undefined, false); cy(L, [x - 0.9, 0.003, z + 0.5], [2 * R + 0.09, 0.008, 2 * R * 0.62 + 0.09], "#9CC4FF", "lum", undefined, null, 0.6, false);
 }
 export function lumieres(t: number): Eclairage {
-  const T = corpsA(t), x = T > KO ? mel(1.5, 7.5, k01(T, KO, CUVE)) : MI(T, 0.3)[0]; let e = 0, p: V3 = [0, 2, 1], c = FEU; for (const [t0, q] of CHOCS) if (t >= t0 && t < t0 + 0.4) { const k = (q.T === DB ? 0.8 : q.force) * 22 * Math.exp(-(t - t0) * 8); if (k > e) { e = k; p = add(q.p, [0, 0.2, 1.2]); c = q.qui === "mael" ? FEU : CIEL; } } const l: Lampe[] = e > 1 ? [{ p, c, i: Math.round(e), dd: 12 }] : []; const b = lumiereToit(x, l); return { ...b, lampes: b.lampes!.map((q, i) => (i === 0 ? { ...q, i: 150 } : i === 1 || i === 2 ? { ...q, i: 30 } : q)) };
+  const T = corpsA(t), x = T > KO ? mel(1.5, 7.5, k01(T, KO, CUVE)) : MI(T, 0.3)[0]; let e = 0, p: V3 = [0, 2, 1], c = FEU; for (const [t0, q] of CHOCS) if (t >= t0 && t < t0 + 0.4) { const k = (q.T === DB ? 0.8 : q.force) * 16 * Math.exp(-(t - t0) * 8); if (k > e) { e = k; p = add(q.p, [0, 0.2, 1.2]); c = q.qui === "mael" ? FEU : CIEL; } } const l: Lampe[] = e > 1 ? [{ p, c, i: Math.round(e), dd: 12 }] : []; const b = lumiereToit(x, l); return { ...b, lampes: b.lampes!.map((q, i) => (i === 0 ? { ...q, i: 150 } : i === 1 || i === 2 ? { ...q, i: 30 } : q)) };
 }
 /** Le membre qui frappe laisse une traînée. */
 export function rubans(T: number): Array<{ pts: V3[]; c: V3; o: number; l: number }> {

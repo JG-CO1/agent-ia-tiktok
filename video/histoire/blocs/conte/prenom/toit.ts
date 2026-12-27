@@ -59,10 +59,10 @@ export function citerne(L: ListeO, u: number, T: number, f = 0, bosse = 0): void
   }
   for (let i = 0; i < 22; i++) { const a = (i / 22) * 2 * PI, y = YC + 0.7 + 1.55 * (i % 2), q = 40 + i * 7, m = lance([x + RC * Math.cos(a), y, z + RC * Math.sin(a)], [4.5 * Math.cos(a) + 5.5 * alea(q) + 1, 2.2 + 3.8 * alea(q + 1), 4.6 * Math.sin(a) + 1.4 * alea(q + 3)], u, 0.06, 14), v = m.p[1] > 0.09, X = Math.min(m.p[0], BORD_D - 0.6); if (m.p[2] < PARAPET + 0.4) m.p[2] = PARAPET + 0.6; bx(L, [X, m.p[1], m.p[2]], [0.62, 0.05, 1.35], TOLES[i % 3], "tole", v ? [m.r * 6 * alea(q + 4), a, 1.5 - m.r * 5 * alea(q + 5)] : [0, a * 2, 0], null, undefined, false); }
 }
-/** Le linge qui sèche : il claque, et il se gonfle quand un coup passe (`k` 0..1). */
-export function linge(L: ListeO, T: number, k = 0): void {
+/** Le linge qui sèche : il claque, et il se gonfle quand un coup passe (`k` 0..1). `ton` < 1 : draps dans l'ombre, les personnages ressortent. */
+export function linge(L: ListeO, T: number, k = 0, ton = 1): void {
   tube(L, [-4.6, 3.3, -4.9], [1.9, 3.3, -4.9], 0.035, "#C9D6FF", "tissu"); const C = ["#FF6FA8", "#FFFFFF", "#35C6E8", "#FFD36A", "#F4F1EA", "#8E7BFF"], l = [0.9, 1.15, 0.8, 1.0, 1.2, 0.7]; let x = -4.25;
-  for (let i = 0; i < 6; i++) { const w = l[i], n = 6; for (let j = 0; j < n; j++) { const u = (j + 0.5) / n, a = (0.16 + 0.75 * k) * u * u * 1.5 * (0.7 + 0.3 * Math.sin(T * 5 + i * 1.7)) + 0.06 * Math.sin(T * 6 - u * 4 + i); bx(L, [x + w / 2, 3.28 - 1.45 * u * Math.cos(a * 0.9), -4.9 + 1.45 * u * Math.sin(a) * (k > 0.05 ? 1 : 0.6)], [w, 0.262, 0.035], j % 5 === 4 ? nuance(C[i], 0.86) : C[i], "tissu", [-a, 0, 0], null, undefined, false); } for (const s of [0.08, 0.92]) bx(L, [x + w * s, 3.33, -4.9], [0.05, 0.14, 0.07], "#E2A35E", "bois", undefined, null, undefined, false); x += w + 0.09; }
+  for (let i = 0; i < 6; i++) { const w = l[i], n = 6; for (let j = 0; j < n; j++) { const u = (j + 0.5) / n, a = (0.16 + 0.75 * k) * u * u * 1.5 * (0.7 + 0.3 * Math.sin(T * 5 + i * 1.7)) + 0.06 * Math.sin(T * 6 - u * 4 + i); bx(L, [x + w / 2, 3.28 - 1.45 * u * Math.cos(a * 0.9), -4.9 + 1.45 * u * Math.sin(a) * (k > 0.05 ? 1 : 0.6)], [w, 0.262, 0.035], j % 5 === 4 ? nuance(C[i], 0.86 * ton) : ton === 1 ? C[i] : nuance(C[i], ton), "tissu", [-a, 0, 0], null, undefined, false); } for (const s of [0.08, 0.92]) bx(L, [x + w * s, 3.33, -4.9], [0.05, 0.14, 0.07], "#E2A35E", "bois", undefined, null, undefined, false); x += w + 0.09; }
 }
 /** Un trait de craie en travers du bout de l'ombre d'un corps placé en `p`, avec sa mesure. `k` 0..1 : le trait se dessine. */
 export function trait(L: ListeO, p: V3, m: number, k: number, txt?: string, o: { c?: string; e?: number; t?: number } = {}): void {

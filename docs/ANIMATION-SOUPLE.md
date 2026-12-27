@@ -36,6 +36,7 @@ python3 scripts/longue/son_souple.py <musique.mp3>           # la musique n'est 
 - **Les pieds se replantent après les contacts** : les bras se recalent une dernière fois ensuite.
 - **Le corps touché s'éclaire à peine (0,14), il ne devient pas blanc** : un corps tout blanc cache la grimace. Sur le coup double, un seul jeu de rayons et une caméra qui bouge de haut en bas, sinon plus du quart de l'écran clignote.
 - **La caméra recule quand le personnage se relève** (distance réglée sur la hauteur de la tête) : il reste entier dans le cadre.
+- **Les draps du décor restent dans l'ombre** (`linge`, ton 0,6) : blancs, ils clignotaient à chaque mouvement de caméra et volaient l'œil aux personnages. Pas d'éclair sur les corps dans une rafale de coups serrés.
 - **Mesurer les éclats sur le film assemblé**, pas seulement partie par partie : une seconde à cheval sur deux parties échappe au contrôle.
 
 ## Captures de mouvement : source et droits
