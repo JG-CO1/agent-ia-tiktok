@@ -83,7 +83,7 @@ def coup(T, att, dfn, m, ou, clip, cles, dir=None, mir=False, force=1.0, decale=
 # ------------------------------------------------------------------ jambes et bras qui atteignent leur point
 def deux_os(D, P, a, b, c, but, k):
     """plie a-b-c pour que c arrive sur but (poids k), le coude ou le genou reste de son côté."""
-    pa, pb, pc = P[:, a], P[:, b], P[:, c]; but = pc + (but - pc) * k[:, None]; l1 = np.linalg.norm(pb - pa, axis=1); l2 = np.linalg.norm(pc - pb, axis=1); d = but - pa; L = np.clip(np.linalg.norm(d, axis=1), 0.12, (l1 + l2) * 0.998); e = unit(d); pole = pb - pa; pole = unit(pole - (pole * e).sum(1, keepdims=True) * e); x = (L * L + l1 * l1 - l2 * l2) / (2 * L); h = np.sqrt(np.maximum(l1 * l1 - x * x, 0)); nb = pa + e * x[:, None] + pole * h[:, None]; nc = pa + e * L[:, None]
+    pa, pb, pc = P[:, a], P[:, b], P[:, c]; but = pc + (but - pc) * k[:, None]; l1 = np.linalg.norm(pb - pa, axis=1); l2 = np.linalg.norm(pc - pb, axis=1); d = but - pa; L = np.clip(np.linalg.norm(d, axis=1), 0.2, (l1 + l2) * 0.998); e = unit(d); pole = pb - pa; pole = unit(pole - (pole * e).sum(1, keepdims=True) * e); x = (L * L + l1 * l1 - l2 * l2) / (2 * L); h = np.sqrt(np.maximum(l1 * l1 - x * x, 0)); nb = pa + e * x[:, None] + pole * h[:, None]; nc = pa + e * L[:, None]
     actif = k > 1e-4; R1 = vise(pb - pa, nb - pa); D[actif, a] = (R1 @ D[:, a])[actif]; R2 = vise(pc - pb, nc - nb); D[actif, b] = (R2 @ D[:, b])[actif]
 def plante(c, D, H):
     """un pied posé ne bouge plus, sauf quand un coup le fait glisser."""
@@ -99,21 +99,44 @@ def plante(c, D, H):
         fen = np.hanning(13); fen /= fen.sum(); o = (but - p) * k[:, None] * [1, 0, 1]; o = np.stack([np.convolve(np.pad(o[:, q], 6, mode="edge"), fen, "valid") for q in range(3)], 1); w = np.convolve(np.pad((c.w > 0.99).astype(float), 6, mode="edge"), fen, "valid"); but = p + o * w[:, None]; but[:, 1] = p[:, 1] + np.maximum(0.075 - p[:, 1], 0) * w
         k = (np.linalg.norm(but - p, axis=1) > 1e-5).astype(float); pd = D[:, I["pied" + g]].copy(); deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], but, k)
         D[:, I["pied" + g]] = pd
-def touche(c, D, H, autres):
-    """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant."""
-    t = np.arange(len(H)) * DT
-    for T, m, but, l, dfn, ou, u, co in c.ik:
-        i = int(round(T * FPS)); Do, Ho = autres[dfn]; but = cible((Do[i - 1:i], pose(Do[i - 1:i], Ho[i - 1:i])), T, ou, u) + but
-        if co is not None: co["p"] = [round(float(x), 3) for x in but]
-        if not l: continue
-        x = membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]; ec = but - x; k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.05) / (l * 0.9))) * (np.abs(t - T) < l * 1.6)
-        L = 0.3; kr = np.where(t < T, lisse(1 - (T - t) / L), lisse(1 - (t - T - 0.06) / 0.45)); part = max(0, 1 - 0.08 / max(np.linalg.norm(ec[[0, 2]]), 1e-6)); H += kr[:, None] * ec * [part, 0, part]; g = m[-1]; P = pose(D, H); x = membre(D[i:i + 1], P[i:i + 1], m)[0]; e2 = but - x
-        a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]
-        for tour in range(9):
-            if tour in (3, 6): H += kr[:, None] * e2 * [1.1, 0, 1.1]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0] # trop court : tout le corps avance encore
-            ext = D[:, d].copy(); P = pose(D, H); deux_os(D, P, a, b, d, P[:, d] + e2, k); D[:, d] = ext; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
-            if np.linalg.norm(e2) < 0.01: break
-        print(f"  {c.nom} {T:.2f}s {m} -> {ou} : écart {np.linalg.norm(ec):.2f} -> {np.linalg.norm(e2):.2f}")
+def ouvre(c, d, R, T, plein=0.595, l0=0.34, l1=0.5):
+    """coup double : les deux s'écartent juste assez pour que les deux bras se tendent."""
+    i = int(round(T * FPS)); t = np.arange(len(R[c.nom][1])) * DT; k = np.where(t < T, lisse(1 - (T - t) / l0), lisse(1 - (t - T - 0.03) / l1)); r = 9.0; E = {}
+    for x, y in ((c, d), (d, c)):
+        q = next(e for e in x.ik if e[0] == T); Do, Ho = R[y.nom]; but = cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, q[5], q[6]) + q[2]; D, H = R[x.nom]; e = pose(D[i:i + 1], H[i:i + 1])[0, I["bras" + q[1][-1]]]; E[x.nom] = float(np.linalg.norm(but - e)); lat = (but - e)[1:]; r = min(r, np.sqrt(max(plein ** 2 - (lat ** 2).sum(), 0)) - abs((but - e)[0]))
+    s_ = np.sign(R[d.nom][1][i, 0] - R[c.nom][1][i, 0]); R[c.nom][1][:, 0] -= s_ * r / 2 * k; R[d.nom][1][:, 0] += s_ * r / 2 * k; print(f"  coup double {T:.2f}s : épaule-visage {E}, écartés de {r:+.2f} m")
+def touche(c, coup_, R, racine=True):
+    """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant. racine : tout le corps avance, sinon le bras seul finit le geste."""
+    T, m, dec, l, dfn, ou, u, co = coup_; D, H = R[c.nom]; t = np.arange(len(H)) * DT; i = int(round(T * FPS)); Do, Ho = R[dfn]; but = cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, ou, u) + dec
+    if co is not None: co["p"] = [round(float(x), 3) for x in but]
+    if not l: return 0.0
+    ec = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]; k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.03) / (l * 0.9))) * (np.abs(t - T) < l * 1.6); g = m[-1]; a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]
+    L = 0.3; kr = np.where(t < T, lisse(1 - (T - t) / L), lisse(1 - (t - T - 0.06) / 0.45)); e2 = ec
+    if racine: part = max(0, 1 - 0.08 / max(np.linalg.norm(ec[[0, 2]]), 1e-6)); H += kr[:, None] * ec * [part, 0, part]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+    for tour in range(9):
+        if np.linalg.norm(e2) < 0.006: break
+        if tour in (3, 6) and racine: H += kr[:, None] * e2 * [1.1, 0, 1.1]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0] # trop court : tout le corps avance encore
+        ext = D[:, d].copy(); P = pose(D, H); deux_os(D, P, a, b, d, P[:, d] + e2, k); D[:, d] = ext; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+    return float(np.linalg.norm(ec))
+def contacts(cs, R):
+    """tous les coups dans l'ordre, chacun sur le corps tel que les échanges précédents l'ont laissé ; trois passes, le bras seul après la première."""
+    N = {c.nom: c for c in cs}; tous = sorted([(q[0], c.nom, n) for c in cs for n, q in enumerate(c.ik)]); doubles = {T for T, a, _ in tous for U, b, _ in tous if T == U and a != b}
+    for T in sorted(doubles): ouvre(cs[0], cs[1], R, T)
+    for passe in range(3):
+        for T, nom, n in tous: touche(N[nom], N[nom].ik[n], R, passe == 0 and T not in doubles)
+def _tors(D, p, e, suite):
+    """angle de torsion de l'os e autour de son axe, vu depuis son parent, et l'axe."""
+    a = unit(REPOS[I[suite]] - REPOS[I[e]]); rel = D[:, I[p]].transpose(0, 2, 1) @ D[:, I[e]]; q = quat(rel); return rel, a, q
+def detors(D):
+    """un os tourné de plus d'un quart de tour sur lui-même déchire la peau : la torsion se limite, la place des os ne change pas."""
+    for p, e, suite, lim in [(a + g, b + g, c + g, l) for g in "GD" for a, b, c, l in (("clav", "bras", "avb", 1.3), ("bras", "avb", "main", 1.3))] + [("bassin", "cuisse" + g, "jambe" + g, 1.0) for g in "GD"]:
+        rel, a, q = _tors(D, p, e, suite); w, v = q[:, 3], q[:, :3]; an = np.unwrap(2 * np.arctan2((v * a).sum(1), w)); an -= 2 * np.pi * np.round(np.median(an) / (2 * np.pi)); d0 = lim * 0.55; m = np.abs(an); nv = np.sign(an) * np.where(m < d0, m, d0 + (lim - d0) * np.tanh((m - d0) / (lim - d0)))
+        D[:, I[e]] = D[:, I[p]] @ rel @ de_vec((nv - an)[:, None] * a)
+def verifie(cs, R):
+    for T, c, q in sorted([(q[0], c, q) for c in cs for q in c.ik], key=lambda e: e[0]):
+        if not q[3]: continue
+        i = int(round(T * FPS)); D, H = R[c.nom]; Do, Ho = R[q[4]]; but = cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, q[5], q[6]) + q[2]; P = pose(D[i:i + 1], H[i:i + 1]); x = membre(D[i:i + 1], P, q[1])[0]; ep = P[0, I[("bras" if q[1].startswith("poing") else "cuisse") + q[1][-1]]]
+        print(f"  {T:.2f}s {c.nom} {q[1]} -> {q[5]} : à {100 * np.linalg.norm(but - x):.1f} cm du contact, membre tendu à {100 * np.linalg.norm(x - ep):.0f} cm")
 
 
 # ------------------------------------------------------------------ le corps encaisse
@@ -235,17 +258,19 @@ def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}):
     if len(cs) == 2:
         V = {n: pose(D, H) for n, (D, H, _) in R.items()}
         for c, o in (cs, cs[::-1]): c.w = R[c.nom][2]; regarde(c, R[c.nom][0], R[c.nom][1], V[o.nom], regards.get(c.nom, ()))
-    B = {n: (D.copy(), H.copy()) for n, (D, H, _) in R.items()}
-    for c in cs: D, H, c.w = R[c.nom]; touche(c, D, H, B); plante(c, D, H); R[c.nom] = (D, H)
+    for c in cs: c.w = R[c.nom][2]
+    R = {n: (D, H) for n, (D, H, _) in R.items()}; contacts(cs, R)
+    for c in cs: plante(c, *R[c.nom]); detors(R[c.nom][0])
+    verifie(cs, R)
     if demi_tour is not None:
         K = np.array([-1, 1, -1.0]); R = {n: (np.diag(K) @ D, H * K + [demi_tour, 0, 0]) for n, (D, H) in R.items()}
         for q in COUPS: q["p"] = [demi_tour - q["p"][0], q["p"][1], -q["p"][2]]; q["u"] = [-q["u"][0], q["u"][1], -q["u"][2]]
     if sortie:
         import base64
-        o = {"fps": 60, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "pistes": {}}
+        o = {"fps": FPS, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "pistes": {}}
         for n, (D, H) in R.items():
-            q = quat(D[::2]); 
+            q = quat(D)
             for i in range(1, len(q)): q[i] = np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -q[i], q[i])
-            o["pistes"][n] = {"n": len(q), "q": base64.b64encode(np.clip(np.round(q * 32767), -32767, 32767).astype("<i2").tobytes()).decode(), "h": base64.b64encode(np.round(H[::2] * 1000).astype("<i2").tobytes()).decode()}
+            o["pistes"][n] = {"n": len(q), "q": base64.b64encode(np.clip(np.round(q * 32767), -32767, 32767).astype("<i2").tobytes()).decode(), "h": base64.b64encode(np.round(H * 1000).astype("<i2").tobytes()).decode()}
         json.dump(o, open(sortie, "w")); print("cuit :", sortie)
     return R

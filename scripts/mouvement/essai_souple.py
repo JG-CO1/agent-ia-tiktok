@@ -32,8 +32,8 @@ u = coup(8.98, M, S, "poingD", "face", "14_03", [(8.68, 29.54), (8.98, 29.83), (
 u = coup(9.4, S, M, "poingG", "cotes", "14_01", [(9.12, 23.95), (9.4, 24.21), (9.6, 24.4)], dir=O, force=1.3, fondu=0.18); M.recule(9.4, (-0.15, 0), 0.12, 0.2); ventre(M, 9.4, u, 0.7, v=0.35)
 u = coup(9.78, M, S, "poingG", "face", "14_01", [(9.5, 36.81), (9.78, 37.09), (9.9, 37.21)], dir=E, force=1.4, fondu=0.16); S.recule(9.78, (0.15, 0), 0.12, 0.2); tete(S, 9.78, u, 0.95, v=-0.9)
 S.joue("14_02", [(10.0, 14.75), (10.32, 15.06), (10.7, 15.45)], vers=O, fondu=0.2)
-u = coup(10.32, M, S, "poingD", "face", "14_03", [(9.98, 11.68), (10.32, 12.02), (10.8, 12.5)], dir=E, force=2, fondu=0.3)
-co = {**COUPS[-1], "qui": "iris", "sur": "mael", "u": [-1.0, 0, 0]}; COUPS.append(co); S.ik.append((10.32, "poingD", np.zeros(3), 0.16, "mael", "face", -u, co))
+u = coup(10.32, M, S, "poingD", "face", "14_03", [(9.98, 11.68), (10.32, 12.02), (10.8, 12.5)], dir=E, force=2, fondu=0.3, decale=(0.07, 0.05, 0))
+co = {**COUPS[-1], "qui": "iris", "sur": "mael", "u": [-1.0, 0, 0]}; COUPS.append(co); S.ik.append((10.32, "poingD", np.array([0, -0.07, 0]), 0.16, "mael", "face", -u, co))
 S.recule(10.32, (1.5, 0.1), 0.3, 0.7); tete(S, 10.32, u, 1.35, v=1.0); M.recule(10.32, (-2.6, 0), 0.34, 0.8); tete(M, 10.32, -u, 1.35, v=1.0)
 # 5. Ils n'en peuvent plus. Ils se regardent. Ils repartent.
 M.joue("139_16", [(10.8, 4.3), (12.2, 5.7)], vers=E, fondu=0.7, ancre=(11.6, "bassin", (-0.9, 0.1))); S.joue("139_17", [(10.8, 5.4), (12.3, 6.9)], vers=O, fondu=0.7, ancre=(11.6, "bassin", (3.2, 0)))

@@ -32,9 +32,9 @@ export const demode = (j: number, p: V3): V3 => plus(REPOS[j], qv(qc(MODELE.q[j]
 type Json = { fps: number; coups: Coup[]; pistes: Record<string, { n: number; q: string; h: string }> };
 export type Coup = { T: number; qui: string; sur: string; m: string; ou: string; p: V3; u: V3; force: number; touche: boolean };
 const seize = (s: string): Int16Array => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Int16Array(u.buffer); };
-export function lire(d: Json): { coups: Coup[]; pose: (qui: string, T: number) => Pose } {
+export function lire(d: Json): { fps: number; coups: Coup[]; pose: (qui: string, T: number) => Pose } {
   const P = Object.fromEntries(Object.entries(d.pistes).map(([k, v]) => [k, { n: v.n, q: seize(v.q), h: seize(v.h) }])), memo = new Map<string, Pose>();
-  return { coups: d.coups, pose: (qui, T) => {
+  return { fps: d.fps, coups: d.coups, pose: (qui, T) => {
     const cle = `${qui}${T.toFixed(5)}`, vu = memo.get(cle); if (vu) return vu; const c = P[qui], f = Math.max(0, Math.min(c.n - 1.001, T * d.fps)), i = Math.floor(f), k = f - i;
     const q = OS.map((_, j) => { const a = (i * 22 + j) * 4, b = a + 88, r = (o: number): Q => [c.q[o], c.q[o + 1], c.q[o + 2], c.q[o + 3]].map((v) => v / 32767) as Q; return melQ(r(a), r(b), k); }), h = [0, 1, 2].map((j) => (c.h[i * 3 + j] + (c.h[i * 3 + 3 + j] - c.h[i * 3 + j]) * k) / 1000) as V3;
     const r = articuler(q, h); if (memo.size > 400) memo.clear(); memo.set(cle, r); return r;

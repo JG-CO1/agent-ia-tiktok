@@ -32,16 +32,18 @@ function onde(L: ListeO, u: number, c: V3, R0: number, D: number, h0: number, g:
 
 // ------------------------------------------------------------------ le temps
 const GEL = (c: Coup): number => (c.T === KO ? 0.5 : c.force >= 2 ? 0.15 : c.force >= 1.3 ? 0.085 : c.force >= 1 ? 0.06 : 0.03);
+/** L'image se tient PILE sur le contact : elle ralentit sur les derniers centimètres du poing et repart quand la tête part. */
+const TC = (c: Coup): number => Math.round(c.T * FILM.fps) / FILM.fps, LG = (c: Coup): number => (c.T === KO ? 0.01 : 0.003 + 0.0015 * c.force);
 const vitesse = (T: number): number => {
-  for (const c of TOUCHES) { const L = c.T === KO ? 0.016 : 0.004 + 0.003 * c.force; if (T >= c.T && T < c.T + L) return L / GEL(c); }
-  if (T > KO - 0.3 && T < KO) return mel(1, 0.2, k01(T, KO - 0.3, KO - 0.18)); if (T >= KO + 0.016 && T < KO + 0.5) return mel(0.25, 1, k01(T, KO + 0.016, KO + 0.36)); if (T > 12.95 && T < 13.4) return 0.62; if (T > 3.55 && T < 4.3) return 1.25; if (T > 15.35 && T < 17.3) return 1.45; return 1;
+  for (const c of TOUCHES) { const L = LG(c); if (T >= TC(c) - L && T < TC(c)) return L / GEL(c); }
+  if (T > KO - 0.3 && T < KO) return mel(1, 0.2, k01(T, KO - 0.3, KO - 0.18)); if (T >= KO && T < KO + 0.5) return mel(0.25, 1, k01(T, KO, KO + 0.36)); if (T > 12.95 && T < 13.4) return 0.62; if (T > 3.55 && T < 4.3) return 1.25; if (T > 15.35 && T < 17.3) return 1.45; return 1;
 };
 const PAS = 1 / 1920, TAB: number[] = [0]; for (let T = T0; T < T1; T += PAS) TAB.push(TAB[TAB.length - 1] + PAS / vitesse(T + PAS / 2));
 export const DUREE = TAB[TAB.length - 1];
 export const corpsA = (t: number): number => { let a = 0, b = TAB.length - 1; const x = borne(t, 0, DUREE); while (b - a > 1) { const m = (a + b) >> 1; if (TAB[m] <= x) a = m; else b = m; } return T0 + PAS * (a + (x - TAB[a]) / Math.max(1e-9, TAB[b] - TAB[a])); };
 export const sortieA = (T: number): number => TAB[Math.round(borne(T - T0, 0, T1 - T0) / PAS)] ?? DUREE;
 /** Tous les impacts, dans le temps de la vidéo : [instant, coup]. */
-export const CHOCS: Array<[number, Coup]> = TOUCHES.map((c) => [sortieA(c.T), c]);
+export const CHOCS: Array<[number, Coup]> = TOUCHES.map((c) => [sortieA(TC(c) - LG(c)), c]);
 
 // ------------------------------------------------------------------ ce que le corps encaisse
 export function creux(qui: string, t: number, T: number): Creux[] {
@@ -51,9 +53,9 @@ export const tremble = (qui: string, t: number): V3 => { for (const [t0, c] of C
 export const blanc = (qui: string, t: number): number => { for (const [t0, c] of CHOCS) if (c.sur === qui && c.force >= 1.3 && t >= t0 - 0.002 && t < t0 + 0.03) return 0; return 0; };
 export const etire = (t: number): number => { for (const [t0, c] of CHOCS) if (t >= t0 && t < t0 + GEL(c)) return 0.12; return 1; };
 export function mine(qui: string, T: number, t: number): Mine {
-  const recus = TOUCHES.filter((c) => c.sur === qui && c.ou !== "garde"), der = recus.filter((c) => T >= c.T - 0.004).pop(), marques = borne(recus.filter((c) => T > c.T).reduce((s, c) => s + c.force, 0) / 7), sien = COUPS.find((c) => c.qui === qui && T > c.T - 0.2 && T < c.T + 0.1), souffle = 0.5 + 0.5 * Math.sin(t * 5.2 + (qui === "mael" ? 0 : 1.7));
+  const recus = TOUCHES.filter((c) => c.sur === qui && c.ou !== "garde"), der = recus.filter((c) => T >= TC(c) - LG(c)).pop(), marques = borne(recus.filter((c) => T > c.T).reduce((s, c) => s + c.force, 0) / 7), sien = COUPS.find((c) => c.qui === qui && T > c.T - 0.2 && T < c.T + 0.1), souffle = 0.5 + 0.5 * Math.sin(t * 5.2 + (qui === "mael" ? 0 : 1.7));
   const cl = (Math.floor(t * 60) + (qui === "mael" ? 0 : 47)) % 190, clin = cl < 7 ? Math.abs(cl - 3) / 4 : 1, b = { marques, regard: [0, 0] as [number, number] };
-  if (qui === "iris" && T >= KO) return T < 17.3 ? { ...b, oeil: 0, sourcil: -0.6, bouche: T < KO + 0.3 ? "cri" : "o", ouv: T < KO + 0.3 ? 1 : 0.4 } : { ...b, oeil: 0.62 * k01(T, 17.35, 17.6) * clin, sourcil: 0.1, bouche: T > 17.9 ? "coin" : "ferme", regard: [0, 0.4] };
+  if (qui === "iris" && T >= KO - 0.01) return T < 17.3 ? { ...b, oeil: 0, sourcil: -0.6, bouche: T < KO + 0.3 ? "cri" : "o", ouv: T < KO + 0.3 ? 1 : 0.4 } : { ...b, oeil: 0.62 * k01(T, 17.35, 17.6) * clin, sourcil: 0.1, bouche: T > 17.9 ? "coin" : "ferme", regard: [0, 0.4] };
   if (der && T - der.T < 0.34) { const f = der.force; return { ...b, oeil: 0, oeil2: f > 1.4 ? 0 : 0.35, sourcil: -0.75, bouche: f >= 1.4 ? "cri" : "grimace", ouv: 0.9 }; }
   if (sien) { const k = k01(T, sien.T - 0.2, sien.T - 0.03); return { ...b, oeil: mel(0.75, 1.05, k), sourcil: 1, bouche: sien.force >= 1.3 ? "cri" : "dents", ouv: 0.35 + 0.65 * k, ombre: sien.force >= 2 ? 0.35 : 0, pupille: sien.force >= 2 ? 0.72 : 1 }; }
   if (T > 10.7 && T < 12.05) { const r = k01(T, 11.72, 11.9); return { ...b, oeil: mel(0.58, 0.95, r) * clin, sourcil: mel(0.25, 1, r), bouche: r > 0.5 ? "dents" : "o", ouv: 0.35 + 0.5 * souffle }; }
@@ -118,7 +120,7 @@ export function effets(t: number, cam: Cam3): ListeO {
   if (T > KO - 0.6 && T < KO) { const k = k01(T, KO - 0.6, KO - 0.05), p = bout("mael", "poingD", T); lueur(L, p, cam.pos, 0.35 + 0.8 * k, 0.75 * k, "#FF8A2A"); for (let j = 0; j < 12; j++) { const v = (t * 1.6 + alea(j * 3)) % 1, a = 2 * PI * alea(j * 5), r = 0.8 * (1 - v); goutte(L, add(p, [r * Math.cos(a), r * Math.sin(a), 0.4 * r * Math.sin(a * 3)]), [-Math.cos(a), -Math.sin(a), 0], 0.018 * k, v); } }
   for (const [t0, c] of CHOCS) {
     const v = t - t0; if (v < 0 || v > 1) continue; const f = c.force, col = c.qui === "mael" ? FEU : CIEL, p = c.p, g = Math.round(c.T * 100), ko = c.T === KO;
-    if (v < 0.055 && f >= 1) rayons(L, cam, p, { n: Math.round(9 + 6 * f), g, r: 0.2 + 0.05 * f, l: 0.12 + 0.15 * f, e: 0.004 + 0.0025 * f, c: "#FFFFFF", lum: 1.4 }); lueur(L, p, cam.pos, 0.6 + 0.5 * f, 1.05 * Math.exp(-v * (ko ? 5 : 11)), col); const u = Math.max(0, v - 0.6 * GEL(c));
+    if (v < 0.055 && f >= 1) rayons(L, cam, p, { n: Math.round(9 + 6 * f), g, r: 0.2 + 0.05 * f, l: 0.12 + 0.15 * f, e: 0.004 + 0.0025 * f, c: "#FFFFFF", lum: 1.4 }); const seul = TOUCHES.filter((q) => q.T === c.T).length > 1 ? 0.5 : 1; lueur(L, p, cam.pos, (0.5 + 0.35 * f) * (seul < 1 ? 0.7 : 1), 0.85 * seul * Math.exp(-v * (ko ? 5 : 11)), col); const u = Math.max(0, v - 0.6 * GEL(c));
     if (u > 0) { etincelles(L, p, t, t0 + 0.6 * GEL(c), col, Math.round(6 + 5 * f), 0.8 + 0.35 * f); }
     // la pluie accrochée au corps part d'un coup, dans le sens du coup
     const w = Math.max(0, T - c.T); if (w > 0.002 && w < 0.7) for (let i = 0; i < Math.round(16 * f); i++) { const a = 2 * PI * alea(g + i * 3), s = 0.4 + 1.5 * alea(g + i * 7), d: V3 = [c.u[0] * (1.5 + 4.2 * f * alea(g + i * 5)), 0.6 + 2.6 * alea(g + i * 11) + s * Math.sin(a), s * Math.cos(a) * 1.4], q: V3 = [p[0] + d[0] * w, p[1] + d[1] * w - 5 * w * w, p[2] + d[2] * w]; if (q[1] > 0.02) goutte(L, q, [d[0], d[1] - 10 * w, d[2]], 0.012 + 0.016 * alea(g + i), 1); }

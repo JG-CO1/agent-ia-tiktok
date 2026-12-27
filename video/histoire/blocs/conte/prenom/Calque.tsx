@@ -8,14 +8,16 @@ const poly = (p: Array<[number, number]>): string => p.map(([x, y]) => `${x.toFi
 /** Page de manga : 1920 × 1080, le doigt ganté contre le front, la tête part en arrière. */
 const Page: React.FC<{ k: number; v?: "boum" | "crac" | "iris" }> = ({ k, v = "boum" }) => {
   const f = Math.floor(k * 30), z = f < 1 ? 1.3 : f < 2 ? 1.14 : f < 3 ? 1.05 : 1 + 0.012 * (f - 3), s = Math.max(0, 1 - f / 4) * 26, dx = s * (2 * alea(f * 3) - 1), dy = s * (2 * alea(f * 5 + 1) - 1), C: [number, number] = [1010, 470];
-  const traits = Array.from({ length: 92 }, (_, i) => { const a = ((i + 0.8 * alea(i * 3)) / 92) * 2 * Math.PI, r0 = 270 + 250 * alea(i * 7) + (f < 3 ? 60 : 0), r1 = 1500, e = 0.006 + 0.022 * alea(i * 11); return poly([[C[0] + r0 * Math.cos(a), C[1] + r0 * Math.sin(a) * 0.82], [C[0] + r1 * Math.cos(a - e), C[1] + r1 * Math.sin(a - e)], [C[0] + r1 * Math.cos(a + e), C[1] + r1 * Math.sin(a + e)]]); });
+  // variante "iris" : tout grandit depuis le point d'impact, les traits y convergent donc ils restent en place ; aucun scintillement
+  const fixe = v === "iris", zi = 1 + 0.22 * Math.exp(-k * 26) + 0.12 * k;
+  const traits = Array.from({ length: 92 }, (_, i) => { const a = ((i + 0.8 * alea(i * 3)) / 92) * 2 * Math.PI, r0 = 270 + 250 * alea(i * 7) + (!fixe && f < 3 ? 60 : 0), r1 = 1500, e = 0.006 + 0.022 * alea(i * 11); return poly([[C[0] + r0 * Math.cos(a), C[1] + r0 * Math.sin(a) * 0.82], [C[0] + r1 * Math.cos(a - e), C[1] + r1 * Math.sin(a - e)], [C[0] + r1 * Math.cos(a + e), C[1] + r1 * Math.sin(a + e)]]); });
   const etoile = (n: number, R: number, r: number, g: number): string => poly(Array.from({ length: n * 2 }, (_, i): [number, number] => { const a = (i / (n * 2)) * 2 * Math.PI + g, q = i % 2 ? r * (0.85 + 0.3 * alea(i + g * 10)) : R * (0.7 + 0.6 * alea(i * 3 + g * 10)); return [C[0] + q * Math.cos(a), C[1] + q * Math.sin(a)]; }));
   const trame = (x0: number, y0: number, sx: number, sy: number) => Array.from({ length: 170 }, (_, i) => { const a = i % 17, b = Math.floor(i / 17), r = 13 - 0.62 * (a + b * 1.5); return r > 1 ? <circle key={i} cx={x0 + sx * (a * 34 + (b % 2) * 17)} cy={y0 + sy * b * 32} r={r} fill={ENCRE} /> : null; });
   const fissure = (a: number, g: number): string => { let x = C[0] + 150 * Math.cos(a), y = C[1] + 150 * Math.sin(a), d = `M${x} ${y}`; for (let i = 0; i < 5; i++) { const b = a + 1.1 * (alea(g + i) - 0.5), l = 60 + 70 * alea(g + i * 3); x += l * Math.cos(b); y += l * Math.sin(b); d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } return d; };
   const T = { stroke: ENCRE, strokeWidth: 16, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", background: PAPIER }}>
-      <g transform={`translate(${960 + dx} ${540 + dy}) scale(${z}) translate(-960 -540)`}>
+      <g transform={fixe ? `translate(${C[0]} ${C[1]}) scale(${zi}) translate(${-C[0]} ${-C[1]})` : `translate(${960 + dx} ${540 + dy}) scale(${z}) translate(-960 -540)`}>
         <rect x={-300} y={-300} width={2520} height={1680} fill={PAPIER} />
         {trame(-20, -10, 1, 1)}{trame(1950, 1090, -1, -1)}
         {traits.map((t, i) => <polygon key={i} points={t} fill={ENCRE} />)}

@@ -29,7 +29,7 @@ export const EssaiSouple: React.FC<PropsEssai> = ({ fiche, vue }) => {
   const etats: EtatCorps[] = fiche
     ? ([["mael", -1.75, 28, 1], ["mael", -0.6, 205, 1], ["iris", 0.6, -28, -1], ["iris", 1.75, 160, -1]] as const).map(([q, x, r, s]) => { const p = place(garde(s), x, r), m: Mine = { oeil: 0.9, sourcil: 0.8, regard: [0, 0], bouche: q === "mael" ? "dents" : "ferme" }; return { qui: q, pose: p, avant: p, dt, mine: m, feu: 0.8 }; })
     : ["mael", "iris"].map((q) => ({ qui: q, pose: FILM.pose(q, T), avant: FILM.pose(q, T - dt), dt, mine: mine(q, T, t), creux: creux(q, t, T), etire: etire(t), tremble: tremble(q, t), blanc: blanc(q, t), feu: feu(q, T, t) }));
-  const s = lu.soleil, ns = Math.hypot(...s.dir), foyer: V3 = [cam.look[0], 0.8, cam.look[2]], page = fiche ? -1 : (t - sortieA(KO) - 0.5) / 0.26, ciel = "#0B1440";
+  const s = lu.soleil, ns = Math.hypot(...s.dir), foyer: V3 = [cam.look[0], 0.8, cam.look[2]], page = fiche ? -1 : t - sortieA(KO) - 0.02, ciel = "#0B1440";
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
       <ThreeCanvas flat={false} shadows="percentage" width={width} height={height} camera={{ fov: cam.fov, position: cam.pos, near: 0.1, far: 950 }} gl={{ antialias: true, outputBufferType: THREE.HalfFloatType } as never} style={{ background: ciel }}>
@@ -47,7 +47,7 @@ export const EssaiSouple: React.FC<PropsEssai> = ({ fiche, vue }) => {
         </ContexteCinema.Provider>
         <PostCinema r={{ flou: gros ? 0.0045 : 0.0022, ouverture: 0.0002, ao: 0.55, bloom: 0.24, seuil: 1.25, vignette: 0.3, grain: 0.008, contraste: 1.08, sat: 1.12, chaud: 0 }} cam={cam} frame={frame} />
       </ThreeCanvas>
-      {page >= 0 && page < 1 && <Calque c={{ page: { k: page, v: "iris" } }} hauteur={height} />}
+      {page >= 0 && page < 0.3 && <Calque c={{ page: { k: page, v: "iris" } }} hauteur={height} />}
     </AbsoluteFill>
   );
 };

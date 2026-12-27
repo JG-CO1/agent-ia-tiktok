@@ -1,7 +1,7 @@
 /** Les instants du combat souple, pour le son : coups, appuis au sol, vol, chute. npx tsx scripts/mouvement/instants.ts > instants.json */
-import { COUPS, CUVE, DUREE, KO, P, T0, T1, sortieA } from "../../video/histoire/blocs/conte/souple/combat";
+import { CHOCS, COUPS, CUVE, DUREE, KO, P, T0, T1, sortieA } from "../../video/histoire/blocs/conte/souple/combat";
 const pas: Array<[number, string, number, number]> = [], D = 1 / 60;
 for (const q of ["mael", "iris"] as const) for (const o of ["piedG", "piedD"] as const) { let haut = false, der = -1; for (let T = T0 + D; T < T1; T += D) { const y = P(q, T, o)[1], v = (P(q, T - D, o)[1] - y) / D; if (y > 0.15) haut = true; if (haut && y < 0.115 && T - der > 0.16 && !(q === "iris" && T > KO)) { pas.push([+sortieA(T).toFixed(3), q, +P(q, T, o)[0].toFixed(2), +Math.min(3, Math.max(0.3, v)).toFixed(2)]); haut = false; der = T; } } }
 let sol = CUVE; for (let T = CUVE + 0.1; T < T1; T += D) if (P("iris", T, "bassin")[1] < 0.42) { sol = T; break; }
-const vus = new Set<number>(), coups = COUPS.filter((c) => !vus.has(c.T) && c.touche && vus.add(c.T)).map((c) => ({ t: +sortieA(c.T).toFixed(3), T: c.T, ou: c.ou, m: c.m, qui: c.qui, force: c.force, x: +c.p[0].toFixed(2) }));
-process.stdout.write(JSON.stringify({ fin: DUREE, ko: sortieA(KO), cuve: sortieA(CUVE), sol: sortieA(sol), saut: sortieA(12.95), passe: sortieA(13.1), retombe: sortieA(13.32), vide: sortieA(5.72), souffle: sortieA(11.0), coupe: sortieA(14.16), releve: sortieA(17.35), coups, pas: pas.sort((a, b) => a[0] - b[0]) }));
+const vus = new Set<number>(), coups = COUPS.filter((c) => !vus.has(c.T) && c.touche && vus.add(c.T)).map((c) => ({ t: +CHOCS.find(([, q]) => q === c)![0].toFixed(3), T: c.T, ou: c.ou, m: c.m, qui: c.qui, force: c.force, x: +c.p[0].toFixed(2) }));
+process.stdout.write(JSON.stringify({ fin: DUREE, ko: CHOCS.find(([, q]) => q.T === KO)![0], cuve: sortieA(CUVE), sol: sortieA(sol), saut: sortieA(12.95), passe: sortieA(13.1), retombe: sortieA(13.32), vide: sortieA(5.72), souffle: sortieA(11.0), coupe: sortieA(14.16), releve: sortieA(17.35), coups, pas: pas.sort((a, b) => a[0] - b[0]) }));
