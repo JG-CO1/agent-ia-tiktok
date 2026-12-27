@@ -13,10 +13,13 @@ toute publication.
 |---|---|
 | Texte | `histoires/monde-mer/texte.json` : `[id, "m" (Marin) ou "p" (papa), phrase]` |
 | Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
+| Dire chaque phrase (voix locale, gratuite) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
+| Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
 | Voix aiguë et rapide, minutage | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |
 | Vérifier qu'on comprend tout | `python scripts/mer/ecoute.py juge <modèle> histoires/sorties/monde-mer/voix.wav` |
 | Voir des images | `npx tsx scripts/mer/rendre.ts images <dossier> <échelle> <n,n,…>` |
-| Dessiner une tranche | `npx tsx scripts/mer/rendre.ts plage <sortie.mp4> 1 <de> <à>` |
+| Dessiner une tranche (la borne `à` est exclue) | `npx tsx scripts/mer/rendre.ts plage <NNNN.mp4> 1 <de> <à>` |
+| Recoller, encoder, poser les deux sons, contrôler | `python3 scripts/mer/assembler.py <dossier des tranches> <nombre d'images>` |
 | Bande son (avec et sans musique) | `python3 scripts/mer/son.py` |
 
 Le moteur est dans `video/mer/` : `glsl.ts` (matières, mer, lumière), `monde.ts` (la ville), `persos.ts` et `jeu.ts` (personnages, foule, poissons),
@@ -24,3 +27,9 @@ Le moteur est dans `video/mer/` : `glsl.ts` (matières, mer, lumière), `monde.t
 
 ## Loi du monde
 La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes, poissons, larmes de Marin.
+
+## Réglages du premier test (27 décembre 2026)
+- Voix : 37 phrases dites une par une avec la même voix de référence, puis vitesse × 1,75 et un peu moins aigu que la bande accélérée (-1,5 demi-ton).
+  Résultat : 533 mots en 2 min 05, hauteur médiane 367 Hz, 92 % des mots reconnus par l'écoute automatique (93 % à vitesse normale).
+- Voix locale pour l'essai seulement : une vidéo publiable passe par ElevenLabs (règle du dépôt), avec le même traitement `voix.py`.
+- Musique 11 dB sous la voix ; crêtes sous -3 dBFS.
