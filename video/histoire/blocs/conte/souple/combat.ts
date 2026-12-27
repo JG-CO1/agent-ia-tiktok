@@ -67,27 +67,29 @@ export const feu = (qui: string, T: number, t: number): number => { let k = qui 
 const moy = (f: (T: number) => V3, T: number, l = 0.14): V3 => { let r: V3 = [0, 0, 0]; for (let i = -3; i <= 3; i++) r = add(r, f(borne(T + (i * l) / 3, T0, T1)), 1 / 7); return r; };
 const M = (T: number, l?: number): V3 => moy((x) => P("mael", x, "bassin"), T, l), I = (T: number, l?: number): V3 => moy((x) => P("iris", x, "bassin"), T, l), MI = (T: number, l?: number): V3 => { const a = M(T, l), b = I(T, l); return [(a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2]; };
 const ecart = (T: number): number => Math.abs(M(T, 0.3)[0] - I(T, 0.3)[0]);
-type Plan = { a: number; b: number; c: (T: number, k: number) => Cam3 };
+type Plan = { a: number; b: number; /** gros plan : le fond se floute, pas de prénom */ gros?: true; noms?: true; c: (T: number, k: number) => Cam3 };
 const vue = (c: V3, az: number, d: number, y: number, h: number, fov = 32): Cam3 => ({ pos: [c[0] + d * Math.sin(az), y, c[2] + d * Math.cos(az)], look: [c[0], h, c[2]], fov });
 export const PLANS: Plan[] = [
   { a: T0, b: 1.16, c: (T, k) => vue(MI(T, 0.25), mel(-0.62, -0.42, k), mel(4.7, 4.3, k), 0.75, 1.06, 34) },
   { a: 1.16, b: 2.62, c: (T, k) => vue(add(MI(T, 0.3), [0.15 * k, 0, 0]), mel(0.52, 0.3, k), mel(4.4, 4.9, k), 1.2, 1.04, 33) },
   { a: 2.62, b: 3.72, c: (T, k) => vue(add(MI(T, 0.3), [0.2, 0, 0]), mel(0.02, -0.16, k), mel(4.8, 5.6, k), 0.55, 1.1, 35) },
-  { a: 3.72, b: 4.62, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 2.9 + 0.25 * k, 1.12, m[2] + 1.75], look: [m[0] - 0.1, 1.18, m[2]], fov: 33 }; } },
-  { a: 4.62, b: 5.58, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.6, 4.9, k), 0.8, 1.05, 34); } },
+  { a: 3.72, b: 4.62, c: (T, k) => { const m = M(T, 0.3); return { pos: [m[0] - 3.1 + 0.3 * k, 0.8, m[2] + 2.75 - 0.2 * k], look: [m[0] - 0.05, 1.14, m[2]], fov: 35 }; } },
+  { a: 4.62, b: 5.58, noms: true, c: (T, k) => { const m = M(T, 0.2), x = MI(T, 0.3); return vue([mel(m[0] - 0.7, x[0], k), 0, 0], 0.18, mel(4.8, 5.1, k), 0.8, 1.2, 34); } },
   { a: 5.58, b: 7.2, c: (T, k) => vue(MI(T, 0.3), mel(-0.72, -0.3, k), mel(4.5, 4.4, k), 1.1, 1.04, 33) },
   { a: 7.2, b: 8.28, c: (T, k) => vue(add(MI(T, 0.3), [-0.15 * k, 0, 0]), mel(0.42, 0.24, k), mel(4.4, 5.2, k), 0.5, mel(1.05, 1.2, k), 35) },
   { a: 8.28, b: 10.12, c: (T, k) => vue(MI(T, 0.35), mel(0.62, -0.5, k), mel(4.7, 4.4, k), mel(1.25, 1.0, k), 1.04, 33) },
-  { a: 10.12, b: 10.98, c: (T, k) => vue(MI(T, 0.35), 0, mel(3.9, 6.2, k ** 0.7), 0.95, 1.12, 33) },
-  { a: 10.98, b: 11.72, c: (T, k) => { const m = M(T, 0.4), i = I(T, 0.4); return { pos: [i[0] - 1.75, 1.5, i[2] + 1.35 - 0.1 * k], look: [m[0] - 0.7, 1.12, m[2]], fov: 33 - 1.5 * k }; } },
+  { a: 10.12, b: 10.24, c: (T) => vue(MI(T, 0.35), -0.1, 4.3, 0.95, 1.06, 33) },
+  { a: 10.24, b: 10.39, gros: true, c: (T, k) => { const a = P("mael", 10.32, "tete", [0, 1.8, 0]), b = P("iris", 10.32, "tete", [0, 1.8, 0]); return { pos: [(a[0] + b[0]) / 2 - 0.1 + 0.05 * k, 1.28, 2.15 - 0.1 * k], look: [(a[0] + b[0]) / 2, 1.56, (a[2] + b[2]) / 2], fov: 39 }; } },
+  { a: 10.39, b: 10.98, c: (T, k) => vue(MI(T, 0.35), 0, mel(3.9, 6.2, k ** 0.7), 0.95, 1.12, 33) },
+  { a: 10.98, b: 11.72, noms: true, c: (T, k) => { const m = M(T, 0.4), i = I(T, 0.4); return { pos: [i[0] - 1.75, 1.5, i[2] + 1.35 - 0.1 * k], look: [m[0] - 0.7, 1.12, m[2]], fov: 33 - 1.5 * k }; } },
   { a: 11.72, b: 12.22, c: (T, k) => { const i = I(T, 0.4); return { pos: [i[0] + 2.35 - 0.3 * k, 1.05, i[2] + 1.5], look: [i[0] + 0.16, 1.18, i[2]], fov: 33 }; } },
   { a: 12.22, b: 13.52, c: (T, k) => { const x = MI(T, 0.45); return { pos: [x[0] * 0.6 + 0.45, 0.32, 5.4 - 0.7 * k], look: [x[0] * 0.8 + 0.05, 1.18, 0], fov: 37 }; } },
   { a: 13.52, b: 13.94, c: (T, k) => { const m = M(T, 0.3), i = I(T, 0.3); return vue([(m[0] + i[0]) / 2, 0, (m[2] + i[2]) / 2], mel(-0.3, -0.12, k), mel(4.7, 4.3, k), 0.8, 1.06, 33); } },
-  { a: 13.94, b: KO - 0.16, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.1); return { pos: [h[0] + 1.55 - 0.1 * k, 1.42, h[2] + 1.35 - 0.1 * k], look: [h[0] + 0.12, h[1] - 0.2, h[2]], fov: 36 }; } },
-  { a: KO - 0.16, b: KO + 0.05, c: (T, k) => { const c = COUPS[COUPS.length - 1].p; return { pos: [c[0] - 0.8 + 0.06 * k, 1.44, 2.12 - 0.14 * k], look: [c[0] - 0.05, 1.5, 0], fov: 37 }; } },
+  { a: 13.94, b: KO - 0.16, gros: true, c: (T, k) => { const h = moy((x) => P("mael", x, "tete", [0, 1.8, 0]), T, 0.1); return { pos: [h[0] + 1.0 - 0.1 * k, 1.5, h[2] + 1.75 - 0.12 * k], look: [h[0] + 0.1, h[1] - 0.18, h[2]], fov: 36 }; } },
+  { a: KO - 0.16, b: KO + 0.05, gros: true, c: (T, k) => { const c = COUPS[COUPS.length - 1].p; return { pos: [c[0] - 0.8 + 0.06 * k, 1.44, 2.12 - 0.14 * k], look: [c[0] - 0.05, 1.5, 0], fov: 37 }; } },
   { a: KO + 0.05, b: 14.98, c: (T, k) => { const i = I(T, 0.12); return { pos: [i[0] - 1.7, 0.85, 5.6], look: [i[0] - 0.35, mel(1.3, 1.75, k), 0], fov: 36 }; } },
   { a: 14.98, b: 16.3, c: (T, k) => ({ pos: [mel(4.4, 4.1, k), 1.25, mel(6.6, 7.0, k)], look: [mel(7.9, 7.2, k), 1.4, -0.3], fov: 36 }) },
-  { a: 16.3, b: 17.35, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] + 2.7 - 0.25 * k, 0.95, m[2] + 2.6 - 0.25 * k], look: [m[0] + 0.12, 1.12, m[2]], fov: 33 }; } },
+  { a: 16.3, b: 17.35, c: (T, k) => { const m = M(T, 0.4); return { pos: [m[0] + 3.3 - 0.4 * k, 0.62, m[2] + 2.1 - 0.25 * k], look: [m[0] + 0.12, 1.1, m[2]], fov: 34 }; } },
   { a: 17.35, b: T1, c: (T, k) => ({ pos: [mel(5.35, 5.6, k), mel(0.5, 0.6, k), mel(2.75, 2.5, k)], look: [mel(8.05, 8.0, k), mel(0.42, 0.52, k), 0.3], fov: 33 }) },
 ];
 export const planA = (T: number): number => Math.max(0, PLANS.findIndex((p) => T < p.b) < 0 ? PLANS.length - 1 : PLANS.findIndex((p) => T < p.b));
@@ -106,7 +108,7 @@ export function effets(t: number, cam: Cam3): ListeO {
   // les ombres : petite ombre, grande force ; elles sont presque à égalité
   for (const [q, r, c] of [["mael", 0.36, "#FF8A2A"], ["iris", 0.32, CIEL]] as const) { const b = P(q, T, "bassin"), h = borne(1.25 - 0.35 * Math.max(0, b[1] - 0.95), 0.4, 1.1), al2 = b[1] < 0.5 ? 1.5 : 1; cy(L, [b[0], 0.022, b[2]], [2 * r * h * al2 + 0.07, 0.004, 1.5 * r * h + 0.07], c, "lum", undefined, null, 1.3, false); cy(L, [b[0], 0.027, b[2]], [2 * r * h * al2, 0.004, 1.5 * r * h], "#03040C", "lum", undefined, null, 1, false); }
   // les prénoms, hors des gros plans
-  if ([3, 4, 9].includes(n) && !(T > KO && T < 15.3)) for (const [q, txt, c] of [["mael", "MAËL", ORANGE_PRENOM], ["iris", "IRIS", CIEL]] as const) { const h = P(q, T, "tete", [0, 2.02, 0]), ko = q === "iris" && T > KO; prenom(L, [h[0], h[1] + (ko ? 0.34 : 0.34), h[2]], txt, T, cam, { c, taille: 0.17, etat: ko && T < 17.4 ? (j) => ({ k: alea(Math.floor(t * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined }); }
+  if (PLANS[n].noms) for (const [q, txt, c] of [["mael", "MAËL", ORANGE_PRENOM], ["iris", "IRIS", CIEL]] as const) { const h = P(q, T, "tete", [0, 2.02, 0]), ko = q === "iris" && T > KO; prenom(L, [h[0], h[1] + (ko ? 0.34 : 0.34), h[2]], txt, T, cam, { c, taille: 0.17, etat: ko && T < 17.4 ? (j) => ({ k: alea(Math.floor(t * 16) * 7 + j * 13) > 0.5 ? 0.9 : 0.1 }) : undefined }); }
   pluie(L, T * 1.0 + 40, cam, { n: 620, l: T > KO - 0.2 && T < KO + 0.1 ? 0.2 : 0.8, k: 0.9, vent: [-0.14, 0, 0.05], v: 24 });
   // l'eau du sol : chaque pas qui claque ou qui glisse
   for (const q of ["mael", "iris"] as const) for (const o of pieds) for (let k = 0; k < 9; k++) { const s = Math.floor(T / 0.045 - k) * 0.045; if (s < T0 + 0.05 || (q === "iris" && s > KO)) continue; const a = P(q, s, o), b = P(q, s - 0.045, o), v = Math.hypot(a[0] - b[0], a[2] - b[2]) / 0.045, y = (b[1] - a[1]) / 0.045; if (a[1] > 0.16 || (v < 1.7 && y < 1.4)) continue; eclabousse(L, [a[0], 0.02, a[2]], T - s, 4, 0.9 + 0.22 * Math.min(6, v), Math.round(s * 997) + (o === "piedG" ? 3 : 8)); }
@@ -126,14 +128,14 @@ export function effets(t: number, cam: Cam3): ListeO {
   if (T > KO) { etoile(L, tr(null, [-0.1, 0.02, 0.05], [-PI / 2, 0, 0]), 1.5, borne((T - KO) / 0.07), 271, { n: 10, e: 0.05 }); gravats(L, [-0.1, 0.1, 0.05], T - KO, { n: 18, v: 2.8, dir: [0.8, 2.8, 0.4], e: 0.12, g: 900, reste: 8, tons: TONS }); }
   if (T > KO + 0.05 && T < CUVE) { const i = P("iris", T, "torse"); lignes(L, i, [1, 0.05, 0], T, { n: 40, r0: 0.6, r: 1.8, v: 46, k: 0.9, l: 2.2, e: 0.012 }); for (let j = 0; j < 8; j++) { const s = T - 0.05 * j; if (s > KO + 0.05) { const q = P("iris", s, "bassin"); eclabousse(L, [q[0], 0.02, q[2] + 0.1], 0.05 * j + 0.02, 7, 1.7, 500 + Math.floor(s * 20) * 9); } } }
   if (uc > 0) { flot(L, uc, T); gravats(L, [CITERNE[0] - RC, 1.9, CITERNE[2]], uc, { n: 14, v: 2.6, dir: [-2.6, 1.8, 0.5], e: 0.13, g: 950, reste: 8, tons: ["#8EA6F0", "#5E7AD0", "#33459A"] }); }
-  if (uc > 0 && uc < 0.09) rayons(L, cam, [CITERNE[0] - RC, 1.8, CITERNE[2]], { n: 26, g: 77, r: 0.6, l: 0.5, e: 0.008, c: "#FFFFFF", lum: 1.4 }); if (uc > 0 && uc < 0.7) anneau(L, [CITERNE[0] - RC, 1.8, CITERNE[2]], [1, 0, 0], uc, { r: 2.4, d: 0.5, e: 0.07, c: "#FFFFFF" });
+  if (uc > 0 && uc < 0.09) rayons(L, cam, [CITERNE[0] - RC, 1.8, CITERNE[2]], { n: 26, g: 77, r: 0.6, l: 0.5, e: 0.008, c: "#FFFFFF", lum: 1.4 }); 
   return L;
 }
 /** La tôle s'ouvre : quatre jets, puis l'eau court sur le toit jusqu'à ses pieds. */
 function flot(L: ListeO, u: number, T: number): void {
   const x = CITERNE[0] - RC, z = CITERNE[2], F: Array<[number, number, number]> = [[1.75, -0.35, 1], [2.2, 0.3, 0.9], [1.4, 0.15, 1.1], [2.45, -0.1, 0.7]];
   F.forEach(([y, dz, f], j) => { const force = f * 3.4 * Math.exp(-u * 0.2); for (let i = 0; i < 60; i++) { const a = i * 0.016 + (T % 0.016); if (u < a) continue; const v0: V3 = [-force * (0.97 + 0.06 * alea(i * 3 + j)), 0.5 * f, (dz * 1.2 + 0.1 * (alea(i * 7 + j) - 0.5)) * f], p: V3 = [x + v0[0] * a, y + v0[1] * a - 4.9 * a * a, z + dz + v0[2] * a], v: V3 = [v0[0], v0[1] - 9.8 * a, v0[2]]; if (p[1] < 0.02) continue; const l = Math.hypot(...v), q = new THREE.Quaternion().setFromUnitVectors(AXE, new THREE.Vector3(v[0] / l, v[1] / l, v[2] / l)), r = (0.045 + 0.05 * a) * (0.8 + 0.4 * alea(i * 5 + j)); L.s.push({ m: new THREE.Matrix4().compose(new THREE.Vector3(...p), q, new THREE.Vector3(0.05 * l + 0.06, r, r)), c: i % 4 ? "#A9D6FF" : "#EAF7FF", k: "lum", lum: 0.75, nom: false } as ListeO["s"][number]); if (p[1] < 0.16) eclabousse(L, [p[0], 0.02, p[2]], 0.06 + (0.16 * ((T * 7 + i * 0.37) % 1)), 7, 1.5, i * 5 + j * 31 + Math.floor(T * 7 + i * 0.37)); } });
-  const R = 6.5 * (1 - Math.exp(-u * 0.75)); cy(L, [x - 0.9, 0.007, z + 0.5], [2 * R, 0.01, 2 * R * 0.62], "#6FA4F2", "mouille", undefined, null, undefined, false); cy(L, [x - 0.9, 0.003, z + 0.5], [2 * R + 0.09, 0.008, 2 * R * 0.62 + 0.09], "#CFE9FF", "lum", undefined, null, 0.7, false);
+  const R = 6.5 * (1 - Math.exp(-u * 0.75)); cy(L, [x - 0.9, 0.007, z + 0.5], [2 * R, 0.01, 2 * R * 0.62], "#3A5CC4", "mouille", undefined, null, undefined, false); cy(L, [x - 0.9, 0.003, z + 0.5], [2 * R + 0.09, 0.008, 2 * R * 0.62 + 0.09], "#9CC4FF", "lum", undefined, null, 0.6, false);
 }
 export function lumieres(t: number): Eclairage {
   const T = corpsA(t), x = T > KO ? mel(1.5, 7.5, k01(T, KO, CUVE)) : MI(T, 0.3)[0]; let e = 0, p: V3 = [0, 2, 1], c = FEU; for (const [t0, q] of CHOCS) if (t >= t0 && t < t0 + 0.4) { const k = q.force * 22 * Math.exp(-(t - t0) * 8); if (k > e) { e = k; p = add(q.p, [0, 0.2, 1.2]); c = q.qui === "mael" ? FEU : CIEL; } } const l: Lampe[] = e > 1 ? [{ p, c, i: Math.round(e), dd: 12 }] : []; const b = lumiereToit(x, l); return { ...b, lampes: b.lampes!.map((q, i) => (i === 0 ? { ...q, i: 150 } : i === 1 || i === 2 ? { ...q, i: 30 } : q)) };

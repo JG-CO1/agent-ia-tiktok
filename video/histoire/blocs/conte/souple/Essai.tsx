@@ -11,7 +11,7 @@ import { Calque } from "../prenom/Calque";
 import type { Cam3 } from "../prenom/neon";
 import { lumiereToit, toitFixe } from "../prenom/toit";
 import { CorpsSouple, Echarpe, Ruban, type EtatCorps, type Lumieres } from "./Corps";
-import { CHOCS, FILM, KO, blanc, camera, corpsA, creux, effets, etire, feu, lumieres, mine, planA, rubans, sortieA, tremble } from "./combat";
+import { CHOCS, FILM, KO, blanc, camera, corpsA, creux, effets, etire, feu, lumieres, mine, PLANS, planA, rubans, sortieA, tremble } from "./combat";
 import { articuler, axe, qm, type Pose, type Q } from "./squelette";
 import type { Mine } from "./visage";
 
@@ -25,7 +25,7 @@ const place = (p: Pose, x: number, ry: number): Pose => { const r = axe(0, 1, 0,
 export const EssaiSouple: React.FC<PropsEssai> = ({ fiche, vue }) => {
   const frame = useCurrentFrame(), { width, height, fps } = useVideoConfig(), t = vue?.T !== undefined ? sortieA(vue.T) : (vue?.t ?? frame / fps), T = corpsA(t);
   const cam = useMemo<Cam3>(() => vue?.cam ?? (fiche ? { pos: [0, 1.2, 6.4], look: [0, 1.08, 0], fov: 24 } : camera(t)), [t, fiche, vue]), fl = useMemo(() => toitFixe(), []), lu = useMemo(() => (fiche ? lumiereToit(0) : lumieres(t)), [t, fiche]), vie = useMemo(() => (fiche ? null : effets(t, cam)), [t, cam, fiche]);
-  const eclat = fiche ? 0 : Math.max(0, ...CHOCS.map(([t0, c]) => (t >= t0 && t < t0 + 0.3 ? 0.16 * c.force * Math.exp(-(t - t0) * 12) : 0))), l = eclaire(cam, eclat), n = fiche ? 0 : planA(T), gros = n === 13 || n === 14, px = gros ? 4.6 : 3.1, dt = 0.04;
+  const eclat = fiche ? 0 : Math.max(0, ...CHOCS.map(([t0, c]) => (t >= t0 && t < t0 + 0.3 ? 0.16 * c.force * Math.exp(-(t - t0) * 12) : 0))), l = eclaire(cam, eclat), n = fiche ? 0 : planA(T), gros = !fiche && !!PLANS[n].gros, px = gros ? 4.6 : 3.1, dt = 0.04;
   const etats: EtatCorps[] = fiche
     ? ([["mael", -1.75, 28, 1], ["mael", -0.6, 205, 1], ["iris", 0.6, -28, -1], ["iris", 1.75, 160, -1]] as const).map(([q, x, r, s]) => { const p = place(garde(s), x, r), m: Mine = { oeil: 0.9, sourcil: 0.8, regard: [0, 0], bouche: q === "mael" ? "dents" : "ferme" }; return { qui: q, pose: p, avant: p, dt, mine: m, feu: 0.8 }; })
     : ["mael", "iris"].map((q) => ({ qui: q, pose: FILM.pose(q, T), avant: FILM.pose(q, T - dt), dt, mine: mine(q, T, t), creux: creux(q, t, T), etire: etire(t), tremble: tremble(q, t), blanc: blanc(q, t), feu: feu(q, T, t) }));

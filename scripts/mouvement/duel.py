@@ -40,7 +40,7 @@ class Combattant:
         W = np.einsum("ij,nj->ni", R, (Hn - ref) * [1, 0, 1]) + but; W[:, 1] = Hn[:, 1]; t = np.maximum(Tx - T0, 0); psi = np.zeros(len(Tx))
         if prec:
             dps = float(tourne(devant(prec[0][1]) - devant(R @ Dn[1]))); dur = 0.45 if ancre is None else np.clip((ancre[0] - T0) * 0.9, 0.2, 0.6); psi = inertie(dps, 0, t, dur)
-            x0 = prec[1][1] - W[1]; v0 = np.clip(((prec[1][1] - prec[1][0]) - (W[1] - W[0])) / DT, -4, 4); dx = np.clip((ancre[0] - T0) * 1.0, 0.25, 0.9) if ancre else 0.3; W = W + inertie(x0, v0, t[:, None], dx) * [1, 0, 1] + inertie(x0, v0, t[:, None], 0.25) * [0, 1, 0]
+            x0 = prec[1][1] - W[1]; v0 = np.clip(((prec[1][1] - prec[1][0]) - (W[1] - W[0])) / DT, -7, 7); dx = np.clip((ancre[0] - T0) * 1.0, 0.25, 0.9) if ancre else 0.3; W = W + inertie(x0, v0, t[:, None], dx) * [1, 0, 1] + inertie(x0, v0, t[:, None], 0.25) * [0, 1, 0]
             if np.linalg.norm((x0 * [1, 0, 1])) > 0.7: print(f"  {s.nom} {T0:.2f}s {clip} : décalage x {-x0[0]:+.2f} z {-x0[2]:+.2f} ; de x = {prec[1][1][0]:.2f} vers {W[ia][0] - inertie(x0, v0, t[ia], dx)[0]:.2f}")
         Dn = np.einsum("nij,nkjl->nkil", ry(phi + psi), Dn)
         if prec: o0 = vers_vec(prec[0][1] @ Dn[1].transpose(0, 2, 1)); o1 = vers_vec(prec[0][0] @ Dn[0].transpose(0, 2, 1)); vo = np.clip((o0 - o1) / DT, -12, 12); Dn = de_vec(inertie(o0[None], vo[None], t[:, None, None], fondu)) @ Dn
@@ -95,7 +95,9 @@ def plante(c, D, H):
             while j < len(on) and on[j] and np.linalg.norm((p[j] - p[i]) * [1, 0, 1]) < 0.16: j += 1
             if j - i >= 5: m = np.median(p[i:j], 0); but[i:j] = m; r = min(7, (j - i) // 2); k[i:j] = np.minimum(1, np.minimum(np.arange(1, j - i + 1), np.arange(j - i, 0, -1)) / r)
             i = max(j, i + 1)
-        but[:, 1] = np.maximum(p[:, 1], 0.075); k = np.maximum(k, np.where((p[:, 1] < 0.075) & (c.w > 0.99), 1.0, 0)); but[k == 0] = p[k == 0]; k = np.convolve(np.pad(k, 2, mode="edge"), np.ones(5) / 5, "valid"); pd = D[:, I["pied" + g]].copy(); deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], but, k)
+        # l'ancrage se prend et se lâche en douceur ; le sol, lui, arrête toujours le pied, sans jamais le tirer de côté
+        fen = np.hanning(13); fen /= fen.sum(); o = (but - p) * k[:, None] * [1, 0, 1]; o = np.stack([np.convolve(np.pad(o[:, q], 6, mode="edge"), fen, "valid") for q in range(3)], 1); w = np.convolve(np.pad((c.w > 0.99).astype(float), 6, mode="edge"), fen, "valid"); but = p + o * w[:, None]; but[:, 1] = p[:, 1] + np.maximum(0.075 - p[:, 1], 0) * w
+        k = (np.linalg.norm(but - p, axis=1) > 1e-5).astype(float); pd = D[:, I["pied" + g]].copy(); deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], but, k)
         D[:, I["pied" + g]] = pd
 def touche(c, D, H, autres):
     """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant."""
@@ -169,6 +171,9 @@ def physique(c, D, H, obstacles=()):
     va = np.einsum("nij,j->ni", ref[:, I["tete"]], np.array(BOUTS["crane"][1]) - REPOS[I["tete"]]); Dn[:, I["tete"]] = vise(va, N1[:, 22] - N1[:, I["tete"]]) @ ref[:, I["tete"]]
     for g_ in "GD":
         for a, b in (("main", "avb"), ("pied", "jambe"), ("orteil", "jambe")): Dn[:, I[a + g_]] = Dn[:, I[b + g_]] @ D[:, I[b + g_]].transpose(0, 2, 1) @ D[:, I[a + g_]]
+    # la nuque a une limite : la tête part loin, elle ne se couche pas dans le dos
+    for a, lim in (("cou", 0.42), ("tete", 0.8)):
+        B0, B1 = D[:, I["torse"]].transpose(0, 2, 1) @ D[:, I[a]], Dn[:, I["torse"]].transpose(0, 2, 1) @ Dn[:, I[a]]; v = vers_vec(B1 @ B0.transpose(0, 2, 1)); m = np.linalg.norm(v, axis=1, keepdims=True); d0 = lim * 0.55; m2 = np.where(m < d0, m, d0 + (lim - d0) * np.tanh((m - d0) / (lim - d0))); Dn[:, I[a]] = Dn[:, I["torse"]] @ de_vec(v * m2 / np.maximum(m, 1e-6)) @ B0
     # la tête et le buste tournent sous le coup
     for T, vt, vb in c.vrilles:
         q = np.maximum(t - T, 0); k = np.where(t < T, 0, (1 - np.exp(-q * 42)) * np.exp(-np.maximum(q - 0.05, 0) * 6.5) * np.cos(np.minimum(q * 5, np.pi / 2) * 0.9))
@@ -214,12 +219,22 @@ def hors_du_sol(D, H, w):
     for g in "GD":
         for v in ([0, 0.0, 0.12], [0, 0.0, -0.04]): bas = np.minimum(bas, (P[:, I["orteil" + g]] + D[:, I["orteil" + g]] @ np.array(v))[:, 1] - 0.03)
     H[:, 1] += enveloppe(np.where(w < 0.99, np.maximum(-bas, 0), 0), 0.12)
-def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=()):
+def regarde(c, D, H, Pautre, fixes=()):
+    """chacun suit l'autre des yeux ; un coup reçu casse le regard, il revient ensuite. fixes [(T0, T1, force, limite)] : regard appuyé."""
+    P = pose(D, H); t = np.arange(len(H)) * DT; k = 0.75 * (c.w > 0.99); lim = np.full(len(H), 0.7)
+    for T, *_ in c.chocs: k = k * np.where(t < T - 0.02, 1, lisse((t - T - 0.32) / 0.4))
+    for T0, T1, f, L in fixes: w = lisse((t - T0) / 0.5) * lisse((T1 - t) / 0.4); k = k * (1 - w) + f * w; lim = lim * (1 - w) + L * w
+    k = np.convolve(np.pad(k, 8, mode="edge"), np.hanning(17) / np.hanning(17).sum(), "valid"); av = D[:, I["tete"]][:, :, 2]; d = unit(Pautre[:, I["tete"]] + [0, 0.1, 0] - P[:, I["tete"]] - [0, 0.1, 0]); d = np.stack([np.convolve(np.pad(d[:, i], 12, mode="edge"), np.hanning(25) / np.hanning(25).sum(), "valid") for i in range(3)], 1)
+    v = vers_vec(vise(av, unit(d))); m = np.linalg.norm(v, axis=1, keepdims=True); f = k[:, None] * np.minimum(1, lim[:, None] / np.maximum(m, 1e-6)) * lisse((2.6 - m) / 0.5); D[:, I["tete"]] = de_vec(v * f) @ D[:, I["tete"]]; D[:, I["cou"]] = de_vec(v * f * 0.45) @ D[:, I["cou"]]
+def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}):
     """demi_tour = dx : tout le combat tourne de 180° et se décale (x du décor = dx - x)."""
     import multiprocessing as mp
     with mp.get_context("fork").Pool(len(cs)) as p: R = {n: (D, H, w) for n, D, H, w in p.map(_un, [(c, obstacles.get(c.nom, ())) for c in cs])}
     for D, H, w in R.values(): hors_du_sol(D, H, w)
     if len(cs) == 2: ecarte({n: (D, H) for n, (D, H, _) in R.items()}, cs[0].nom, cs[1].nom, cote)
+    if len(cs) == 2:
+        V = {n: pose(D, H) for n, (D, H, _) in R.items()}
+        for c, o in (cs, cs[::-1]): c.w = R[c.nom][2]; regarde(c, R[c.nom][0], R[c.nom][1], V[o.nom], regards.get(c.nom, ()))
     B = {n: (D.copy(), H.copy()) for n, (D, H, _) in R.items()}
     for c in cs: D, H, c.w = R[c.nom]; touche(c, D, H, B); plante(c, D, H); R[c.nom] = (D, H)
     if demi_tour is not None:
