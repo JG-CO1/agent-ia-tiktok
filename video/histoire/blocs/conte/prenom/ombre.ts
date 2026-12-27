@@ -18,6 +18,6 @@ export function ombre(L: ListeO, a: ActeurM, T: number, m: number, o: { c?: stri
   const F = (h0: number): THREE.Matrix4 => tr(null, [p[0], 0, p[2]], undefined, [s, 1, s]).multiply(tr(null, [-p[0], 0, -p[2]])).multiply(new THREE.Matrix4().set(1, k * d[0], 0, 0, 0, 0.0006, 0, y + h0, 0, k * d[2], 1, 0, 0, 0, 0, 1)), A = F(0.03), B = F(0.02);
   for (const f of ["b", "c", "s"] as const) for (const x of G[f]) {
     if (x.k === "encre" || x.k === "verre") continue; const e = x.m.elements, sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]), sz = Math.hypot(e[8], e[9], e[10]); if (Math.max(sx, sy, sz) < 0.16) continue;
-    L[f].push({ m: x.m.clone().premultiply(A), c: NOIR, k: "lum", lum: 1, nom: false } as never); if (Math.max(sx, sy, sz) > 0.3) L[f].push({ m: x.m.clone().scale(V.set((sx + w) / sx, (sy + w) / sy, (sz + w) / sz)).premultiply(B), c: o.c ?? "#8FB4FF", k: "lum", lum: 1.5, nom: false } as never);
+    L[f].push({ m: x.m.clone().premultiply(A), c: NOIR, k: "lum", lum: 1, nom: false } as never); if (Math.max(sx, sy, sz) > 0.3) L[f].push({ m: x.m.clone().scale(V.set((sx + w) / Math.max(sx, 1e-3), (sy + w) / Math.max(sy, 1e-3), (sz + w) / Math.max(sz, 1e-3))).premultiply(B), c: o.c ?? "#8FB4FF", k: "lum", lum: 1.5, nom: false } as never);
   }
 }

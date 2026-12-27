@@ -15,7 +15,7 @@ export function contour(L: ListeO, de: ListeO, cam: Cam3, o: { k?: number; c?: s
     if (x.k === "lum" || x.k === "verre" || x.k === "encre") continue;
     const e = x.m.elements, sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]), sz = Math.hypot(e[8], e[9], e[10]); if (Math.max(sx, sy, sz) < (o.mini ?? 0.2)) continue;
     const d = Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]), w = 2 * borne(f * d, 0.004, 0.07);
-    L[g].push({ m: x.m.clone().scale(V.set((sx + w) / sx, (sy + w) / sy, (sz + w) / sz)), c, k: "encre", nom: false });
+    L[g].push({ m: x.m.clone().scale(V.set((sx + w) / Math.max(sx, 1e-3), (sy + w) / Math.max(sy, 1e-3), (sz + w) / Math.max(sz, 1e-3))), c, k: "encre", nom: false });
   }
 }
 const S = new THREE.Matrix4().makeScale(1, -1, 1);

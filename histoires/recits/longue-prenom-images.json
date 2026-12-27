@@ -1,0 +1,28 @@
+{
+ "mise_en_scene": "prenom",
+ "rendu": "cinema",
+ "sous_titres": "mots",
+ "episode": "longue-prenom-images",
+ "id": "longue-prenom-images",
+ "format": "longue",
+ "titre": "Le Dernier Prénom — toutes les images du film, scène par scène (ép. 1 : 300 à 370 s ; ép. 2 : 400 ; ép. 3 : 500 ; ép. 4 : 600)",
+ "cloture": "",
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 30,
+ "queue": 0,
+ "decalage_mots": 0,
+ "acceleration": 1.0,
+ "serie": {
+  "nom": "Le Dernier Prénom",
+  "publication": "NE PAS PUBLIER : images de travail, assemblées par scripts/longue/montage-prenom.py"
+ },
+ "scenes": [
+  {
+   "titre": "Le toit de Mamie Tonnerre",
+   "texte": "",
+   "repliques": []
+  }
+ ],
+ "version": 1
+}

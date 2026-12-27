@@ -1,7 +1,7 @@
 /** LE DERNIER PRÉNOM — ce qui se dessine PAR-DESSUS la 3D : la page de manga « BOUM », le nom d'un coup, le carton d'un personnage. PUR : `k` = secondes depuis l'apparition. */
 import React from "react";
 
-export type CalqueVu = { page?: { k: number; v?: "boum" | "crac" }; jour?: { n: number; k: number; D: number; m?: string; regle?: string; grand?: boolean }; titre?: { txt: string; k: number; D: number; c: string; /** en haut à gauche, pour ne pas couvrir les corps */ haut?: boolean }; /** la règle du monde, seule, en travers du bas */ regle?: string; carton?: { nom: string; sous?: string; k: number; D: number } };
+export type CalqueVu = { /** une mesure, en haut à gauche */ mesure?: { txt: string; k: number; D: number }; page?: { k: number; v?: "boum" | "crac" }; jour?: { n: number; k: number; D: number; m?: string; regle?: string; grand?: boolean }; titre?: { txt: string; k: number; D: number; c: string; /** en haut à gauche, pour ne pas couvrir les corps */ haut?: boolean }; /** la règle du monde, seule, en travers du bas */ regle?: string; carton?: { nom: string; sous?: string; k: number; D: number; /** en bas à droite */ droite?: boolean } };
 const POLICE = "Inter Display, Inter, sans-serif", ENCRE = "#0B0B10", PAPIER = "#F2EDE0", FEU = "#FF6A14", CYAN = "#19C4E6";
 const alea = (i: number): number => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const poly = (p: Array<[number, number]>): string => p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
@@ -67,7 +67,7 @@ const Page: React.FC<{ k: number; v?: "boum" | "crac" }> = ({ k, v = "boum" }) =
 const Titre: React.FC<{ t: NonNullable<CalqueVu["titre"]>; h: number }> = ({ t, h }) => {
   const e = 1 + 0.6 * Math.exp(-t.k * 22), o = Math.min(1, t.k * 20) * Math.min(1, Math.max(0, (t.D - t.k) * 14)), taille = h * (t.haut ? 0.17 : t.txt.length > 12 ? 0.155 : 0.19);
   return (
-    <div style={{ position: "absolute", ...(t.haut ? { left: -h * 0.04, width: h * 0.98, top: h * 0.06 } : { left: 0, right: 0, bottom: h * 0.1 }), opacity: o, transform: `rotate(-5deg) scale(${e}) translateX(${(1 - Math.min(1, t.k * 9)) * -h * 0.2}px)`, textAlign: "center" }}>
+    <div style={{ position: "absolute", ...(t.haut ? { left: t.txt.length > 10 ? h * 0.07 : -h * 0.04, width: h * (t.txt.length > 10 ? 1.16 : 0.98), top: h * 0.06 } : { left: 0, right: 0, bottom: h * 0.1 }), opacity: o, transform: `rotate(-5deg) scale(${e}) translateX(${(1 - Math.min(1, t.k * 9)) * -h * 0.2}px)`, textAlign: "center" }}>
       <div style={{ position: "absolute", left: "-10%", right: "-10%", top: "16%", height: "72%", background: "rgba(7,10,34,0.86)", clipPath: "polygon(0 22%, 100% 0, 100% 78%, 0 100%)", borderTop: `${h * 0.006}px solid ${t.c}` }} />
       <div style={{ position: "relative", fontFamily: POLICE, fontWeight: 900, fontStyle: "italic", fontSize: taille, lineHeight: 1.15, letterSpacing: -taille * 0.03, color: "#FFFFFF", WebkitTextStroke: `${taille * 0.13}px ${ENCRE}`, paintOrder: "stroke fill", textShadow: `0 0 ${taille * 0.25}px ${t.c}` } as React.CSSProperties}>{t.txt}</div>
     </div>
@@ -77,7 +77,7 @@ const Titre: React.FC<{ t: NonNullable<CalqueVu["titre"]>; h: number }> = ({ t, 
 const Carton: React.FC<{ c: NonNullable<CalqueVu["carton"]>; h: number }> = ({ c, h }) => {
   const x = 1 - (1 - Math.min(1, c.k * 5)) ** 4, o = Math.min(1, Math.max(0, (c.D - c.k) * 10));
   return (
-    <div style={{ position: "absolute", left: h * 0.07, bottom: h * 0.1, opacity: o, transform: `translateX(${(x - 1) * h * 0.9}px) rotate(-3deg)` }}>
+    <div style={{ position: "absolute", ...(c.droite ? { right: h * 0.07 } : { left: h * 0.07 }), bottom: h * (c.droite ? 0.14 : 0.1), opacity: o, transform: `translateX(${(c.droite ? 1 - x : x - 1) * h * 0.9}px) rotate(-3deg)` }}>
       <div style={{ background: "#0B0B14", borderLeft: `${h * 0.014}px solid #8E55FF`, padding: `${h * 0.012}px ${h * 0.05}px ${h * 0.016}px ${h * 0.03}px`, clipPath: "polygon(0 0, 100% 0, 95% 100%, 0 100%)" }}>
         <div style={{ fontFamily: POLICE, fontWeight: 900, fontSize: h * 0.092, lineHeight: 1.05, color: "#FFFFFF", letterSpacing: -h * 0.002 }}>{c.nom}</div>
         {c.sous ? <div style={{ fontFamily: POLICE, fontWeight: 700, fontSize: h * 0.036, color: "#C9A8FF" }}>{c.sous}</div> : null}
@@ -99,4 +99,5 @@ const Jour: React.FC<{ j: NonNullable<CalqueVu["jour"]>; h: number }> = ({ j, h 
   );
 };
 const Regle: React.FC<{ t: string; h: number }> = ({ t, h }) => <div style={{ position: "absolute", left: 0, right: 0, bottom: h * 0.075, textAlign: "center", color: "#FFFFFF", fontFamily: POLICE, fontWeight: 900, paintOrder: "stroke fill", fontSize: h * 0.076, wordSpacing: h * 0.012, textWrap: "balance", letterSpacing: -h * 0.001, WebkitTextStroke: `${h * 0.012}px ${ENCRE}` } as React.CSSProperties}>{t}</div>;
-export const Calque: React.FC<{ c: CalqueVu; hauteur: number }> = ({ c, hauteur }) => (<>{c.page ? <Page k={c.page.k} v={c.page.v} /> : null}{c.jour ? <Jour j={c.jour} h={hauteur} /> : null}{c.regle ? <Regle t={c.regle} h={hauteur} /> : null}{c.titre ? <Titre t={c.titre} h={hauteur} /> : null}{c.carton ? <Carton c={c.carton} h={hauteur} /> : null}</>);
+const Mesure: React.FC<{ m: NonNullable<CalqueVu["mesure"]>; h: number }> = ({ m, h }) => <div style={{ position: "absolute", left: h * 0.07, top: h * 0.06, opacity: Math.min(1, m.k * 12) * Math.min(1, Math.max(0, (m.D - m.k) * 12)), transform: `rotate(-3deg) scale(${1 + 0.3 * Math.exp(-m.k * 18)})`, transformOrigin: "0 50%", fontFamily: POLICE, fontWeight: 900, fontSize: h * 0.115, letterSpacing: -h * 0.003, color: "#FFD36A", fontVariantNumeric: "tabular-nums", WebkitTextStroke: `${h * 0.015}px ${ENCRE}`, paintOrder: "stroke fill" } as React.CSSProperties}>{m.txt}</div>;
+export const Calque: React.FC<{ c: CalqueVu; hauteur: number }> = ({ c, hauteur }) => (<>{c.page ? <Page k={c.page.k} v={c.page.v} /> : null}{c.jour ? <Jour j={c.jour} h={hauteur} /> : null}{c.mesure ? <Mesure m={c.mesure} h={hauteur} /> : null}{c.regle ? <Regle t={c.regle} h={hauteur} /> : null}{c.titre ? <Titre t={c.titre} h={hauteur} /> : null}{c.carton ? <Carton c={c.carton} h={hauteur} /> : null}</>);

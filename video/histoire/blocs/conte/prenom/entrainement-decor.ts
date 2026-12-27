@@ -39,11 +39,11 @@ function cageFixe(): ListeO {
 }
 // ------------------------------------------------------------------ Les seaux
 /** Un seau : `p` = le fond, posé ; `M` éventuel pour un seau qui tombe ; `eau` 0..1. */
-function seau(L: ListeO, M: M4, eau: number, T: number, anse: number): void {
+export function seau(L: ListeO, M: M4, eau: number, T: number, anse: number): void {
   for (let i = 0; i < 4; i++) cy(L, [0, 0.06 + 0.115 * i, 0], [0.4 + 0.035 * i, 0.12, 0.4 + 0.035 * i], i === 2 ? "#FFFFFF" : "#E2573F", "tole", undefined, M, undefined, false); cy(L, [0, 0.47, 0], [0.56, 0.045, 0.56], "#FFD36A", "metal", undefined, M, undefined, false);
   if (eau > 0.03) cy(L, [0, 0.12 + 0.35 * eau, 0], [0.47, 0.02, 0.47], "#9ADCFF", "lum", [0.05 * Math.sin(T * 9), 0, 0.05 * Math.cos(T * 8)], M, 0.8, false); for (let i = 0; i < 6; i++) { const a = (i / 6) * PI, b = ((i + 1) / 6) * PI; tube(L, pt(M, [0, 0.45 + anse * Math.sin(a), 0.26 * Math.cos(a)]), pt(M, [0, 0.45 + anse * Math.sin(b), 0.26 * Math.cos(b)]), 0.035, "#C9D6FF", "metal"); }
 }
-const aLaMain = (L: ListeO, a: ActeurM, q: "mainG" | "mainD", eau: number, T: number, roule = 0): void => { const p = ou(a, q); seau(L, tr(null, [p[0], p[1] - 0.86, p[2] + (q === "mainG" ? -0.08 : 0.08)], [0.04 * Math.sin(T * 9 + (q === "mainG" ? 1 : 0)), 0, roule]), eau, T, 0.4); };
+export const aLaMain = (L: ListeO, a: ActeurM, q: "mainG" | "mainD", eau: number, T: number, roule = 0): void => { const p = ou(a, q); seau(L, tr(null, [p[0], p[1] - 0.86, p[2] + (q === "mainG" ? -0.08 : 0.08)], [0.04 * Math.sin(T * 9 + (q === "mainG" ? 1 : 0)), 0, roule]), eau, T, 0.4); };
 function lesSeaux(L: ListeO, T: number): void {
   const m = mael(T);
   if (T < E.p9) { if (T < E.bute) { for (const q of ["mainG", "mainD"] as const) aLaMain(L, m, q, 0.9, T); return; } for (const [z, g] of [[-0.6, 1], [0.6, 2]] as const) { const v = T - E.bute, x = mel(3.4, -2.2 - 0.6 * g, k01(v, 0.02, 0.85 + 0.12 * g)), y = solEsc(Math.max(0, x)) + 0.26 + 0.55 * Math.abs(Math.sin(v * 9 + g)) * Math.max(0, 1 - v); seau(L, tr(null, [x, y, z], [PI / 2 * 0.15, 0, 1.6 + v * 9 * Math.max(0, 1 - 0.5 * v)]), 0, T, 0.18); } return; }
