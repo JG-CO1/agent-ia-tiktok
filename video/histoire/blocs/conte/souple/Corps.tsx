@@ -1,4 +1,5 @@
 /** SOUPLE — le corps à l'écran : trois tons francs de dessin animé, un liseré de néon, un contour à l'encre, le reflet dans le sol mouillé. Une fonction du temps, rien d'autre. */
+import { matiereAura, regleAura, type EtatAura } from "./Aura";
 import React, { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
@@ -8,7 +9,7 @@ import { J, peau, point, qv, type Creux, type Pose } from "./squelette";
 import { texVisage, type Mine } from "./visage";
 
 export type Lumieres = { /** d'où vient la grande lumière */ cle: V3; cleC: V3; ombreC: V3; /** liserés : direction, couleur */ l1: V3; c1: V3; l2: V3; c2: V3 };
-export type EtatCorps = { qui: string; pose: Pose; avant: Pose; dt: number; mine: Mine; creux?: Creux[]; etire?: number; /** 0..1 : tout devient blanc (image du choc) */ blanc?: number; tremble?: V3; /** le point chaud de la douleur (monde) */ brulures?: Array<{ p: V3; k: number; r: number }>; /** traces laissées (repère bras en croix) */ traces?: Array<{ p: V3; k: number }>; /** 0..1,5 : les braises des bandes, les liserés d'Iris */ feu?: number };
+export type EtatCorps = { qui: string; pose: Pose; avant: Pose; dt: number; mine: Mine; creux?: Creux[]; etire?: number; /** 0..1 : tout devient blanc (image du choc) */ blanc?: number; tremble?: V3; /** le point chaud de la douleur (monde) */ brulures?: Array<{ p: V3; k: number; r: number }>; /** traces laissées (repère bras en croix) */ traces?: Array<{ p: V3; k: number }>; /** 0..1,5 : les braises des bandes, les liserés d'Iris */ feu?: number; aura?: EtatAura };
 const VERT = `attribute vec3 aT; attribute vec3 aNT; attribute vec3 aC; varying vec3 vT; varying vec3 vNT; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec2 vU;
 void main() { vT = aT; vNT = aNT; vC = aC; vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FRAG = `precision highp float; varying vec3 vT; varying vec3 vNT; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec2 vU;
@@ -54,19 +55,19 @@ export const CorpsSouple: React.FC<{ e: EtatCorps; l: Lumieres; px?: number; ref
       const g = new THREE.BufferGeometry(), n = m.p.length / 3, pos = new THREE.BufferAttribute(new Float32Array(n * 3), 3), nor = new THREE.BufferAttribute(new Float32Array(n * 3), 3); g.setAttribute("position", pos); g.setAttribute("normal", nor); g.setAttribute("aT", new THREE.BufferAttribute(m.t, 3)); g.setAttribute("aNT", new THREE.BufferAttribute(m.nt, 3)); g.setAttribute("aC", new THREE.BufferAttribute(m.c, 3)); g.setAttribute("uv", new THREE.BufferAttribute((m as { uv?: Float32Array }).uv ?? new Float32Array(n * 2), 2)); g.setIndex(new THREE.BufferAttribute(m.i, 1));
       const v = m.motif === 9, u = (mir: number) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: v, polygonOffset: v, polygonOffsetFactor: -1, polygonOffsetUnits: -2, uniforms: { uM: { value: m.motif }, uTex: { value: null }, uCle: { value: new THREE.Vector3() }, uCleC: { value: new THREE.Vector3() }, uOmbre: { value: new THREE.Vector3() }, uL1: { value: new THREE.Vector3() }, uC1: { value: new THREE.Vector3() }, uL2: { value: new THREE.Vector3() }, uC2: { value: new THREE.Vector3() }, uBlanc: { value: 0 }, uFeu: { value: 0 }, uMir: { value: mir }, uBr: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] }, uBrR: { value: [1, 1] }, uTr: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) } } });
       const con = new THREE.ShaderMaterial({ vertexShader: VCON, fragmentShader: FCON, side: THREE.BackSide, uniforms: { uPx: { value: 3 }, uR: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3(0.004, 0.005, 0.018) } } });
-      const corps = new THREE.Mesh(g, u(0)), mir = new THREE.Mesh(g, u(1)), trait = v ? null : new THREE.Mesh(g, con); for (const x of [corps, mir, trait]) if (x) { x.frustumCulled = false; x.matrixAutoUpdate = true; } mir.scale.y = -1; if (v) { corps.renderOrder = 3; mir.renderOrder = -1; } return { m, g, pos, nor, corps, mir, trait };
+      const corps = new THREE.Mesh(g, u(0)), mir = new THREE.Mesh(g, u(1)), trait = v ? null : new THREE.Mesh(g, con), coques = v ? [] : [new THREE.Mesh(g, matiereAura(1, 1)), new THREE.Mesh(g, matiereAura(2.3, 0.42))]; for (const q of coques) { q.renderOrder = 5; q.frustumCulled = false; } for (const x of [corps, mir, trait]) if (x) { x.frustumCulled = false; x.matrixAutoUpdate = true; } mir.scale.y = -1; if (v) { corps.renderOrder = 3; mir.renderOrder = -1; } return { m, g, pos, nor, corps, mir, trait, coques };
     });
   }, [e.qui]);
-  useEffect(() => () => { for (const x of tout) { x.g.dispose(); (x.corps.material as THREE.Material).dispose(); (x.mir.material as THREE.Material).dispose(); (x.trait?.material as THREE.Material | undefined)?.dispose(); } }, [tout]);
+  useEffect(() => () => { for (const x of tout) { x.g.dispose(); (x.corps.material as THREE.Material).dispose(); (x.mir.material as THREE.Material).dispose(); (x.trait?.material as THREE.Material | undefined)?.dispose(); for (const q of x.coques) (q.material as THREE.Material).dispose(); } }, [tout]);
   useLayoutEffect(() => {
     const tex = texVisage(e.qui, e.mine);
     for (const x of tout) {
       peau(x.m, e.pose, e.avant, { creux: e.creux, etire: e.etire ?? 1, dt: e.dt, tremble: e.tremble }, x.pos.array as Float32Array, x.nor.array as Float32Array); x.pos.needsUpdate = true; x.nor.needsUpdate = true;
       for (const q of [x.corps, x.mir]) { const u = (q.material as THREE.ShaderMaterial).uniforms; u.uCle.value.set(...l.cle); u.uCleC.value.set(...l.cleC); u.uOmbre.value.set(...l.ombreC); u.uL1.value.set(...l.l1); u.uC1.value.set(...l.c1); u.uL2.value.set(...l.l2); u.uC2.value.set(...l.c2); u.uBlanc.value = e.blanc ?? 0; u.uFeu.value = e.feu ?? 0; for (let i = 0; i < 2; i++) { const z = e.brulures?.[i]; (u.uBr.value as THREE.Vector4[])[i].set(z?.p[0] ?? 0, (z?.p[1] ?? 0) * (q === x.mir ? -1 : 1), z?.p[2] ?? 0, z?.k ?? 0); (u.uBrR.value as number[])[i] = z?.r ?? 1; } for (let i = 0; i < 6; i++) { const z = e.traces?.[i]; (u.uTr.value as THREE.Vector4[])[i].set(z?.p[0] ?? 0, z?.p[1] ?? 0, z?.p[2] ?? 0, z?.k ?? 0); } if (x.m.motif === 9) u.uTex.value = tex; }
-      if (x.trait) { const u = (x.trait.material as THREE.ShaderMaterial).uniforms; u.uPx.value = px; u.uR.value.set(taille.width, taille.height); } x.mir.visible = reflet;
+      if (x.trait) { const u = (x.trait.material as THREE.ShaderMaterial).uniforms; u.uPx.value = px; u.uR.value.set(taille.width, taille.height); } x.mir.visible = reflet; for (const q of x.coques) { q.visible = !!e.aura && e.aura.k + e.aura.km > 0.02; if (e.aura) regleAura(q.material as THREE.ShaderMaterial, e.aura); }
     }
   });
-  return <>{tout.map((x) => <React.Fragment key={x.m.nom}><primitive object={x.corps} />{x.trait && <primitive object={x.trait} />}<primitive object={x.mir} /></React.Fragment>)}</>;
+  return <>{tout.map((x) => <React.Fragment key={x.m.nom}><primitive object={x.corps} />{x.trait && <primitive object={x.trait} />}<primitive object={x.mir} />{x.coques.map((q, i) => <primitive key={i} object={q} />)}</React.Fragment>)}</>;
 };
 
 /** Un ruban plein, lumineux, transparent aux bords : traînée d'un poing, d'un pied. Points du plus récent au plus ancien, largeur en mètres. */

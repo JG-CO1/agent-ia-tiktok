@@ -37,9 +37,11 @@ X1 = min(XS - 1.75, S.xz(DEB)[0] - 1.2); M.joue("105_26", [(UP + 0.62, 3.3), (DE
 M.joue("14_01", [(DEB - 0.5, 22.6), (DEB + 0.3, 23.3)], vers=E, fondu=0.3, ancre=(DEB + 0.1, "bassin", (X1, 0)))
 G1 = DEB + 0.28; u = coup(G1, S, M, "poingD", "face", "14_02", [(G1 - 0.32, 14.72), (G1, 15.05), (G1 + 0.28, 15.32)], dir=O, force=1.6, fondu=0.2); M.recule(G1, (-0.25, 0), 0.12, 0.2); tete(M, G1, u, 1.2, v=0.4); M.plie(G1 + 0.02, -6, 0.06, 0.1, 0.1, 0.3)
 G2 = G1 + 0.52; u = coup(G2, M, S, "poingD", "face", "14_03", [(G2 - 0.3, 29.54), (G2, 29.83), (G2 + 0.22, 30.05)], dir=E, force=1.6, fondu=0.2); S.recule(G2, (0.25, 0), 0.12, 0.2); tete(S, G2, u, 1.25, v=-0.75); S.plie(G2 + 0.02, -6, 0.06, 0.1, 0.1, 0.3)
-G3 = G2 + 0.48; u = coup(G3, S, M, "poingG", "cotes", "14_01", [(G3 - 0.28, 23.95), (G3, 24.21), (G3 + 0.2, 24.4)], dir=O, force=1.5, fondu=0.18); M.recule(G3, (-0.42, 0), 0.1, 0.24); ventre(M, G3, u, 0.95, v=0.35); M.plie(G3, 16, 0.12, 0.1, 0.12, 0.3, cote=16)
-G4 = G3 + 0.48; u = coup(G4, M, S, "poingG", "face", "14_01", [(G4 - 0.28, 36.81), (G4, 37.09), (G4 + 0.12, 37.21)], dir=E, force=1.6, fondu=0.16); S.recule(G4, (0.2, 0), 0.12, 0.2); tete(S, G4, u, 1.15, v=-0.75)
-DB = G4 + 0.6; S.joue("14_02", [(DB - 0.32, 14.75), (DB, 15.06), (DB + 0.38, 15.45)], vers=O, fondu=0.2)
+# elle répond d'un coup de pied tournant dans les côtes ; lui d'un coup de pied droit dans le ventre
+G3 = G2 + 0.66; u = coup(G3, S, M, "piedG", "cotes", "135_07", [(G3 - 0.48, 3.2), (G3 - 0.2, 3.46), (G3, 3.68), (G3 + 0.4, 4.1)], dir=O, force=1.8, fondu=0.2); M.recule(G3, (-0.42, 0), 0.12, 0.05); ventre(M, G3, u, 1.0, v=0.35); M.plie(G3, 18, 0.12, 0.1, 0.12, 0.3, cote=16)
+G4 = G3 + 0.78; u = coup(G4, M, S, "piedG", "ventre", "135_04", [(G4 - 0.42, 4.44), (G4 - 0.16, 4.70), (G4, 4.86), (G4 + 0.36, 5.24)], dir=E, force=1.8, fondu=0.22); S.recule(G4, (0.75, 0), 0.16, 0.05); ventre(S, G4, u, 1.15, v=-0.3); S.plie(G4, 24, 0.12, 0.1, 0.12, 0.3)
+M.joue("14_03", [(G4 + 0.34, 11.2), (G4 + 0.6, 11.46)], vers=E, fondu=0.2)
+DB = G4 + 0.82; S.joue("14_02", [(DB - 0.32, 14.75), (DB, 15.06), (DB + 0.38, 15.45)], vers=O, fondu=0.2)
 u = coup(DB, M, S, "poingD", "face", "14_03", [(DB - 0.34, 11.68), (DB, 12.02), (DB + 0.48, 12.5)], dir=E, force=2.2, fondu=0.3, decale=(0.02, 0.05, 0))
 co = {**COUPS[-1], "qui": "iris", "sur": "mael", "u": [-1.0, 0, 0]}; COUPS.append(co); S.ik.append((DB, "poingD", np.array([0, -0.07, 0]), 0.16, "mael", "face", -u, co))
 S.recule(DB, (1.5, 0.1), 0.3, 0.7); tete(S, DB, u, 1.5, v=-0.8); M.recule(DB, (-2.4, 0), 0.34, 0.8); tete(M, DB, -u, 1.5, v=0.8); S.plie(DB + 0.02, -8, 0.12, 0.1, 0.14, 0.4); M.plie(DB + 0.02, -8, 0.14, 0.1, 0.14, 0.4)
@@ -63,6 +65,9 @@ DT_ = 2.5 + 0.5 * round(2 * (X0 - 2.6))   # le combat a avancé : tout le décor
 print(f"  repères : genoux {K:.2f}, vide {VIDE:.2f}, uppercut {UP:.2f}, au sol {DOS:.2f} (x {XS:.2f}), debout {DEB:.2f}, double {DB:.2f}, saut {TC:.2f}, direct {KO:.2f} ; centre {X0:.2f}, décor {DT_}")
 # elle passe franchement au-dessus de lui
 t = np.arange(S.N) * DT; S.H[:, 1] += 0.16 * np.exp(-(((t - TC + 0.08) / 0.14) ** 2))
+# le jeu de jambes : partout où ils boxent
+for T0, T1 in ((0, K + 0.04), (VIDE - 0.24, UP - 0.4), (DEB - 0.45, G4 - 0.34), (G4 + 0.3, DB + 0.06)): M.danse(T0, T1)
+for T0, T1 in ((0, K - 0.62), (K + 0.8, UP - 0.02), (DEB - 0.05, G3 - 0.42), (G3 + 0.3, DB + 0.06), (13.72 + C, KO)): S.danse(T0, T1)
 def cuve(ts, x, va):
     """la citerne : un cylindre plein (x 9,4 ; z -0,6 ; rayon 1,75) à partir de 1,15 de haut ; dessous, ses pattes."""
     c = np.array([DT_ - 9.4, 0.6]); d = x[:, [0, 2]] - c; r = np.linalg.norm(d, axis=1); q = (r < 1.75 + RAY) & (x[:, 1] > 1.0)
@@ -72,5 +77,5 @@ def cuve(ts, x, va):
 if __name__ == "__main__":
     import os; ici = os.path.dirname(os.path.abspath(__file__)); R = cuire([M, S], ici + "/../../video/public/mouvement/essai-souple.json" if "--cuire" in sys.argv else None, {"iris": (cuve,)}, demi_tour=DT_, cote=[(TC - 0.46, TC + 0.24, 0, 1)], regards={"mael": [(KO + 1.28, KO + 4.7, 1.0, 0.95), (K + 0.1, K + 0.9, 0.0, 0.7)], "iris": [(KO + 3.23, KO + 4.9, 1.0, 1.25)]}, reperes=dict(K=K, VIDE=VIDE, UP=UP, DOS=DOS, DEB=DEB, DB=DB, TC=TC, KO=KO))
     if "--planche" in sys.argv:
-        d = sys.argv[sys.argv.index("--planche") + 1]; from planche import planche; planche(R, [K + i * 0.1 for i in range(24)], d + "/essai-a.jpg", 8, marques=COUPS); planche(R, [UP + i * 0.13 for i in range(32)], d + "/essai-c.jpg", 8, marques=COUPS); planche(R, [DB + i * 0.12 for i in range(48)], d + "/essai-d.jpg", 8, marques=COUPS)
+        d = sys.argv[sys.argv.index("--planche") + 1]; from planche import planche; planche(R, [0.05 + i * 0.07 for i in range(32)], d + "/essai-0.jpg", 8, marques=COUPS); planche(R, [G2 + 0.1 + i * 0.07 for i in range(32)], d + "/essai-1.jpg", 8, marques=COUPS); planche(R, [K + i * 0.1 for i in range(24)], d + "/essai-a.jpg", 8, marques=COUPS); planche(R, [UP + i * 0.13 for i in range(32)], d + "/essai-c.jpg", 8, marques=COUPS); planche(R, [DB + i * 0.12 for i in range(48)], d + "/essai-d.jpg", 8, marques=COUPS)
         planche(R, [t + k for t in sorted({c["T"] for c in COUPS if c["touche"]}) for k in (-0.1, -0.05, 0, 0.04, 0.08, 0.13, 0.2, 0.3)], d + "/essai-b.jpg", 8, marques=COUPS)

@@ -43,15 +43,16 @@ python3 scripts/longue/son_souple.py <musique.mp3>           # la musique n'est 
 Base de Carnegie Mellon University (mocap.cs.cmu.edu), version BVH de B. Hahne. Sa notice dit : « This data is free for use in research and commercial projects worldwide. » La base brute n'est pas dans le dépôt, seulement le combat cuit. Mention demandée par ses auteurs :
 > The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
-## Version 3 : plan de reprise (en pause depuis le 27 déc. 2026, 19 h 47)
-Demande de Gabriel sur la version 2 : une aura qui se dégage des coups, plus de rapidité, des jambes vivantes, plus rien au-dessus des
-têtes, musique et coups plus forts, drops calés sur les coups, décor plein qui casse quand il y a de la force. Rien n'est commencé dans le code.
-1. **Tempo** : musique à 176 BPM, grille d'un demi-temps (0,1705 s), drops aux mesures 12, 28, 34 et 36. Accélérer entre les coups pour poser
-   chaque impact sur la grille (dans `combat.ts`) ; arrêts sur impact plus courts ; musique coupée un demi-temps avant chaque gros coup, puis drop dessus.
-2. **Jambes** : jeu de jambes calculé (bassin plus bas de 3 à 8 cm, pas alternés, pivots) dans `duel.py`, à la place de `plante` pendant la boxe ;
-   plus de coups de pied (prises 135_04 à 3,12 / 4,86 / 6,77 s et 135_07 à 0,99 / 3,68 / 6,43 / 9,38 s).
-3. **Aura** : coque colorée autour du membre qui frappe, anneau et éclat à l'impact, en continu (pas de clignotement).
-4. **Noms** : retirer `noms` dans `PLANS` et `effets`.
-5. **Décor** : toit rempli (caisses, conduits, antennes, lampes, guirlandes, distributeur) ; le coup de pied casse les caisses, l'uppercut fend la
-   dalle, le double coup souffle les vitres, le K.-O. crève la citerne.
-6. **Son** : coups plus forts (saturation douce), crêtes à −3 dBFS au plus. Sortie dans `histoires/sorties/essai-aura/`.
+## Version 3 « aura » (27 déc. 2026, reprise à la demande de Gabriel)
+Sa demande : une aura qui se dégage des coups, plus de rapidité, des jambes qui bougent, plus rien au-dessus des têtes, musique et coups plus forts,
+drops calés sur les coups, décor plein que les gros coups abîment.
+1. **Tempo** (`combat.ts`, `RDV`) : funk à 176 à la minute ; chaque impact tombe sur un demi-temps (0,17 s), les gros sur le premier temps d'une mesure.
+   Entre deux coups le mouvement est accéléré (de 1 à 1,8 fois) pour arriver à l'heure ; arrêts sur image de 0,03 à 0,15 s (0,4 s pour le dernier).
+2. **Jambes** (`scripts/mouvement/jambes.py`, `c.danse(T0, T1)`) : bassin plus bas qui rebondit, petits pas alternés, pied avant qui claque avec le coup,
+   talon arrière qui pivote, pas de rattrapage quand on encaisse. Deux coups de pied de plus dans la rafale.
+3. **Aura** (`Aura.tsx`) : deux coques additives autour du corps, le membre qui part s'embrase 0,24 s avant le contact ; au contact un souffle s'ouvre
+   dans le sens du coup, DERRIÈRE le corps touché (le visage reste lisible), et une couronne court au sol.
+4. **Décor** (`terrain.ts`) : `meubles()` remplit le toit, `terrain()` casse, de plus en plus : cageots d'oranges, pots, dalles, bidons, cageots, verrière et
+   ampoules, puis une tranchée jusqu'à la citerne. Tout ce qui est debout tremble à chaque coup.
+5. **Son** (`scripts/longue/son_aura.py`) : la musique se tait un demi-temps avant chaque gros coup et repart pile dessus (mesures 12, 34, 36, 28).
+   Sonie -11,5 LUFS, crêtes sous -3 dBFS. Sorties : `histoires/sorties/essai-aura/` (hors dépôt).

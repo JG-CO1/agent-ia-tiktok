@@ -4,6 +4,7 @@
 import json
 import numpy as np
 from capture import *
+from jambes import pietine, poids, rebond
 
 DT = 1 / FPS; G = I["orteilG"], I["orteilD"]
 def lisse(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
@@ -20,7 +21,7 @@ def lis(X, f):
 
 class Combattant:
     def __init__(s, nom, xz, vers, duree):
-        s.nom, s.N = nom, int(duree * FPS) + 1; s.D = np.tile(np.eye(3), (s.N, 22, 1, 1)); s.H = np.zeros((s.N, 3)); s.pied = np.zeros((s.N, 2)); s.fin = None; s.depart = (np.array([xz[0], 0, xz[1]], float), vers); s.chocs = []; s.libre = []; s.glisse = np.zeros(s.N); s.vrilles = []; s.ik = []; s.plis = []; s.mains = []; s.vols = []
+        s.nom, s.N = nom, int(duree * FPS) + 1; s.D = np.tile(np.eye(3), (s.N, 22, 1, 1)); s.H = np.zeros((s.N, 3)); s.pied = np.zeros((s.N, 2)); s.fin = None; s.depart = (np.array([xz[0], 0, xz[1]], float), vers); s.chocs = []; s.libre = []; s.glisse = np.zeros(s.N); s.vrilles = []; s.ik = []; s.plis = []; s.mains = []; s.vols = []; s.danses = []
 
     def joue(s, clip, cles, vers=None, ancre=None, mir=False, fondu=0.24, yaw=None, sol=0.0, coupe=False, dos=False):
         """cles [(T, t du clip)] ; ancre (T, "poingD"|"poingG"|"piedD"|"piedG"|"tete"|"bassin", (x, z)) ; vers : direction (radians) du coup à l'ancre, sinon du corps."""
@@ -65,6 +66,9 @@ class Combattant:
         """la main va là où ça fait mal : "cotes", "ventre", "joue"."""
         s.mains.append((T0, T1, main, ou, fondu)); return s
     def tombe(s, T, retour=None, remonte=0.6, ton=None): s.libre.append((T, retour, remonte, ton)); return s
+    def danse(s, T0, T1, cadence=2.3, bas=0.075):
+        """le jeu de jambes entre T0 et T1 (voir jambes.py)."""
+        s.danses.append((T0, T1, cadence, bas)); return s
     def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
     def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]
 
@@ -115,9 +119,10 @@ def deux_os(D, P, a, b, c, but, k):
     pa, pb, pc = P[:, a], P[:, b], P[:, c]; but = pc + (but - pc) * k[:, None]; l1 = np.linalg.norm(pb - pa, axis=1); l2 = np.linalg.norm(pc - pb, axis=1); d = but - pa; L = np.clip(np.linalg.norm(d, axis=1), 0.2, (l1 + l2) * 0.998); e = unit(d); pole = pb - pa; pole = unit(pole - (pole * e).sum(1, keepdims=True) * e); x = (L * L + l1 * l1 - l2 * l2) / (2 * L); h = np.sqrt(np.maximum(l1 * l1 - x * x, 0)); nb = pa + e * x[:, None] + pole * h[:, None]; nc = pa + e * L[:, None]
     actif = k > 1e-4; R1 = vise(pb - pa, nb - pa); D[actif, a] = (R1 @ D[:, a])[actif]; R2 = vise(pc - pb, nc - nb); D[actif, b] = (R2 @ D[:, b])[actif]
 def plante(c, D, H):
-    """un pied posé ne bouge plus, sauf quand un coup le fait glisser."""
+    """un pied posé ne bouge plus, sauf quand un coup le fait glisser. Là où il danse, c'est pietine() qui commande."""
+    libre = poids(c, len(H)) < 0.5
     for cote, g in ((0, "G"), (1, "D")):
-        P = pose(D, H); p = P[:, I["pied" + g]].copy(); on = (c.pied[:, cote] > 0.5) & (c.glisse < 0.5) & (c.w > 0.99); but = p.copy(); k = np.zeros(len(H)); i = 0
+        P = pose(D, H); p = P[:, I["pied" + g]].copy(); on = (c.pied[:, cote] > 0.5) & (c.glisse < 0.5) & (c.w > 0.99) & libre; but = p.copy(); k = np.zeros(len(H)); i = 0
         while i < len(on):
             if not on[i]: i += 1; continue
             j = i
@@ -246,7 +251,7 @@ def cambre(D, b, a, lim):
 def _un(a):
     c, obs = a; c.w = np.ones(c.N)
     for T, r, m, _ in c.libre: t = np.arange(c.N) * DT; c.w = np.where((t >= T) & ((r is None) | (t < (r or 0) + m)), 0.0, c.w)
-    D, H = c.D.copy(), c.H.copy(); plante(c, D, H); D, H = physique(c, D, H, obs)
+    D, H = c.D.copy(), c.H.copy(); rebond(c, D, H); plante(c, D, H); D, H = physique(c, D, H, obs)
     for T, r, m, _ in c.libre: # il se relève : le mouvement capturé reprend là où le corps est tombé
         if not r: continue
         i = int(round(r * FPS)); Dt, Ht = c.D[i:], c.H[i:]; a0 = pose(Dt[:1], Ht[:1])[0] - Ht[0]; b0 = pose(D[i:i + 1], H[i:i + 1])[0] - H[i]; R = ry(np.arctan2((a0[:, 2] * b0[:, 0] - a0[:, 0] * b0[:, 2]).sum(), (a0[:, 0] * b0[:, 0] + a0[:, 2] * b0[:, 2]).sum())); o = vers_vec(D[i] @ (R @ Dt[0]).transpose(0, 2, 1)); t = np.arange(len(Dt)) * DT; Hr = (Ht - Ht[0]) @ R.T + [H[i, 0], Ht[0, 1], H[i, 2]]; print(f"  {c.nom} {r:.2f}s : relevé, poitrine {'au ciel' if D[i, I['torse']][1, 2] > 0 else 'au sol'}")
@@ -297,7 +302,7 @@ def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, re
         for c, o in (cs, cs[::-1]): c.w = R[c.nom][2]; regarde(c, R[c.nom][0], R[c.nom][1], V[o.nom], regards.get(c.nom, ()))
     for c in cs: c.w = R[c.nom][2]; mains(c, *R[c.nom][:2])
     R = {n: (D, H) for n, (D, H, _) in R.items()}; contacts(cs, R)
-    for c in cs: plante(c, *R[c.nom]); detors(R[c.nom][0])
+    for c in cs: plante(c, *R[c.nom]); pietine(c, *R[c.nom]); detors(R[c.nom][0])
     contacts(cs, R, seul=True)   # replanter les pieds a pu bouger un buste : les bras se recalent une dernière fois
     verifie(cs, R)
     if demi_tour is not None:
