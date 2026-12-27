@@ -2970,6 +2970,28 @@
         "permalien": "https://www.instagram.com/reel/DhcXmSKqSvX/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-27-2-claude-design-commerce-service",
+      "date": "2026-12-27T13:00:00+01:00",
+      "titre": "Des visuels pour un commerce avec Claude Design : idée à tester",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : préparer des visuels pour un commerce avec Claude Design, intégré à Claude, y compris avec l'offre gratuite",
+      "sources": [
+        "https://claude.com/changelog/claude-design-built-into-claude",
+        "https://claude.com/product/design"
+      ],
+      "youtube": {
+        "id": "DyjewPMgBgc",
+        "url": "https://youtube.com/shorts/DyjewPMgBgc",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "17902239570534747",
+        "permalien": "https://www.instagram.com/reel/DhdAu4zBX94/",
+        "statut": "publie"
+      }
     }
   ]
 }
