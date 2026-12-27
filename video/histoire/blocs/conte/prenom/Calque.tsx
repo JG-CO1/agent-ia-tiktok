@@ -1,12 +1,12 @@
 /** LE DERNIER PRÉNOM — ce qui se dessine PAR-DESSUS la 3D : la page de manga « BOUM », le nom d'un coup, le carton d'un personnage. PUR : `k` = secondes depuis l'apparition. */
 import React from "react";
 
-export type CalqueVu = { /** une mesure, en haut à gauche */ mesure?: { txt: string; k: number; D: number }; page?: { k: number; v?: "boum" | "crac" }; jour?: { n: number; k: number; D: number; m?: string; regle?: string; grand?: boolean }; titre?: { txt: string; k: number; D: number; c: string; /** en haut à gauche, pour ne pas couvrir les corps */ haut?: boolean }; /** la règle du monde, seule, en travers du bas */ regle?: string; carton?: { nom: string; sous?: string; k: number; D: number; /** en bas à droite */ droite?: boolean } };
+export type CalqueVu = { /** une mesure, en haut à gauche */ mesure?: { txt: string; k: number; D: number }; page?: { k: number; v?: "boum" | "crac" | "iris" }; jour?: { n: number; k: number; D: number; m?: string; regle?: string; grand?: boolean }; titre?: { txt: string; k: number; D: number; c: string; /** en haut à gauche, pour ne pas couvrir les corps */ haut?: boolean }; /** la règle du monde, seule, en travers du bas */ regle?: string; carton?: { nom: string; sous?: string; k: number; D: number; /** en bas à droite */ droite?: boolean } };
 const POLICE = "Inter Display, Inter, sans-serif", ENCRE = "#0B0B10", PAPIER = "#F2EDE0", FEU = "#FF6A14", CYAN = "#19C4E6";
 const alea = (i: number): number => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const poly = (p: Array<[number, number]>): string => p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 /** Page de manga : 1920 × 1080, le doigt ganté contre le front, la tête part en arrière. */
-const Page: React.FC<{ k: number; v?: "boum" | "crac" }> = ({ k, v = "boum" }) => {
+const Page: React.FC<{ k: number; v?: "boum" | "crac" | "iris" }> = ({ k, v = "boum" }) => {
   const f = Math.floor(k * 30), z = f < 1 ? 1.3 : f < 2 ? 1.14 : f < 3 ? 1.05 : 1 + 0.012 * (f - 3), s = Math.max(0, 1 - f / 4) * 26, dx = s * (2 * alea(f * 3) - 1), dy = s * (2 * alea(f * 5 + 1) - 1), C: [number, number] = [1010, 470];
   const traits = Array.from({ length: 92 }, (_, i) => { const a = ((i + 0.8 * alea(i * 3)) / 92) * 2 * Math.PI, r0 = 270 + 250 * alea(i * 7) + (f < 3 ? 60 : 0), r1 = 1500, e = 0.006 + 0.022 * alea(i * 11); return poly([[C[0] + r0 * Math.cos(a), C[1] + r0 * Math.sin(a) * 0.82], [C[0] + r1 * Math.cos(a - e), C[1] + r1 * Math.sin(a - e)], [C[0] + r1 * Math.cos(a + e), C[1] + r1 * Math.sin(a + e)]]); });
   const etoile = (n: number, R: number, r: number, g: number): string => poly(Array.from({ length: n * 2 }, (_, i): [number, number] => { const a = (i / (n * 2)) * 2 * Math.PI + g, q = i % 2 ? r * (0.85 + 0.3 * alea(i + g * 10)) : R * (0.7 + 0.6 * alea(i * 3 + g * 10)); return [C[0] + q * Math.cos(a), C[1] + q * Math.sin(a)]; }));
@@ -38,6 +38,21 @@ const Page: React.FC<{ k: number; v?: "boum" | "crac" }> = ({ k, v = "boum" }) =
           {[-10, 62, 134].map((y, i) => <rect key={i} x={-46 + 10 * i} y={y - 6} width={150} height={66} rx={30} fill="#FFFFFF" {...T} />)}
           <path d="M150 -120 V96 M210 -120 V96" stroke={ENCRE} strokeWidth={10} strokeLinecap="round" />
         </g>
+        </> : v === "iris" ? <>
+        {/* la tête d'Iris, de profil, qui part en arrière sous le poing de Maël */}
+        <polygon points={poly([[1500, 610], [1890, 420], [2010, 560], [1720, 640], [1960, 760], [1500, 800]])} fill="#FFFFFF" {...T} strokeWidth={12} />
+        <g transform="translate(1330 500) rotate(20)">
+          <polygon points={poly([[-110, 300], [190, 320], [340, 640], [-230, 620]])} fill={CYAN} {...T} /><polygon points={poly([[-130, 262], [200, 270], [214, 356], [-140, 350]])} fill="#FFFFFF" {...T} />
+          <rect x={-200} y={-200} width={390} height={430} rx={58} fill="#FFFFFF" {...T} />
+          <path d="M-214 -110 C-200 -290 60 -330 210 -236 C300 -170 318 40 372 250 L268 214 L250 300 L176 208 L128 262 C64 160 70 40 40 -46 L-30 -128 L-58 -38 L-104 -132 L-140 -52 L-168 -120 Z" fill={ENCRE} {...T} /><path d="M70 -40 C100 40 92 140 132 236 L92 214 C46 120 50 40 40 -46 Z" fill={CYAN} />
+          <path d="M-150 20 C-120 44 -76 44 -44 14" fill="none" stroke={ENCRE} strokeWidth={20} strokeLinecap="round" /><path d="M-160 14 L-186 -6 M-148 32 L-172 34" stroke={ENCRE} strokeWidth={12} strokeLinecap="round" /><path d="M-164 -44 L-52 -26" stroke={ENCRE} strokeWidth={20} strokeLinecap="round" />
+          <ellipse cx={-112} cy={146} rx={44} ry={52} fill={ENCRE} /><ellipse cx={-112} cy={166} rx={24} ry={20} fill={FEU} />
+        </g>
+        {/* le poing de Maël, dans ses bandes */}
+        <g transform="translate(690 470) rotate(-5)">
+          <polygon points={poly([[-900, -210], [-250, -150], [-250, 170], [-900, 250]])} fill="#FFFFFF" {...T} />{[-820, -690, -560, -430, -300].map((x, i) => <polygon key={i} points={poly([[x, -200 + i * 9], [x + 84, -194 + i * 9], [x + 58, 238 - i * 14], [x - 26, 244 - i * 14]])} fill={ENCRE} />)}
+          <rect x={-150} y={-186} width={380} height={372} rx={56} fill="#FFFFFF" {...T} />{[-168, -84, 0, 84].map((y, i) => <rect key={i} x={70} y={y} width={196} height={86} rx={38} fill="#FFFFFF" {...T} />)}<rect x={-60} y={40} width={210} height={92} rx={42} fill="#FFFFFF" {...T} transform="rotate(-16 40 80)" />
+        </g>
         </> : <>
         {/* Iris pliée en deux autour du poing : l'écharpe, les bras et les jambes restent en arrière */}
         <g transform="translate(60 -10)">
@@ -53,11 +68,11 @@ const Page: React.FC<{ k: number; v?: "boum" | "crac" }> = ({ k, v = "boum" }) =
           <rect x={-150} y={-186} width={380} height={372} rx={56} fill="#FFFFFF" {...T} />{[-168, -84, 0, 84].map((y, i) => <rect key={i} x={70} y={y} width={196} height={86} rx={38} fill="#FFFFFF" {...T} />)}<rect x={-60} y={40} width={210} height={92} rx={42} fill="#FFFFFF" {...T} transform="rotate(-16 40 80)" />
         </g>
         </>}
-        <polygon points={etoile(13, 250, 92, 0.2)} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} strokeLinejoin="round" /><polygon points={etoile(11, 128, 50, 0.5)} fill={v === "boum" ? FEU : CYAN} />
+        <polygon points={etoile(13, 250, 92, 0.2)} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} strokeLinejoin="round" /><polygon points={etoile(11, 128, 50, 0.5)} fill={v === "crac" ? CYAN : FEU} />
         {[0.7, 1.5, 2.3, 3.6, 4.4, 5.2].map((a, i) => <path key={i} d={fissure(a, i * 17)} fill="none" stroke={ENCRE} strokeWidth={11} strokeLinejoin="bevel" />)}
         <g transform={`translate(1010 960) rotate(-7) scale(${f < 1 ? 1.3 : f < 2 ? 1.15 : 1})`}>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">{v === "boum" ? "BOUM" : "CRAC"}</text>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">{v === "boum" ? "BOUM" : "CRAC"}</text>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">{v === "crac" ? "CRAC" : "BOUM"}</text>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">{v === "crac" ? "CRAC" : "BOUM"}</text>
         </g>
       </g>
     </svg>

@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "include": ["video/souple", "video/histoire/blocs/conte/souple"] }

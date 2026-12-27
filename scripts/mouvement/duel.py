@@ -1,0 +1,236 @@
+"""MOUVEMENT — compose un combat : des captures enchaînées sans saut, des pieds qui tiennent au sol, des coups qui touchent vraiment, des corps qui encaissent (physique) et qui volent (chute libre).
+ c = Combattant("mael", (x, z), angle) ; c.joue(clip, [(T, t dans le clip), …], vers=…, ancre=…) ; coup(T, attaquant, défenseur, …) ; cuire([...], fichier)
+ T = secondes du combat. Le montage (arrêts, ralentis) se fait après : cuire() ne connaît que le temps du combat."""
+import json
+import numpy as np
+from capture import *
+
+DT = 1 / FPS; G = I["orteilG"], I["orteilD"]
+def lisse(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+def u2(a): return np.array([np.sin(a), 0, np.cos(a)])            # angle -> direction (0 = +z, pi/2 = +x)
+def ang(v): return np.arctan2(v[..., 0], v[..., 2])
+def tourne(d): return (d + np.pi) % (2 * np.pi) - np.pi
+def devant(D): v = D[..., I["bassin"], :, 2] + D[..., I["torse"], :, 2]; return ang(v)
+def inertie(x0, v0, t, duree): w = 6 / duree; return (x0 + (v0 + w * x0) * t) * np.exp(-w * t)
+def lis(X, f):
+    f = np.clip(f, 0, len(X) - 1.001); i = f.astype(int); k = (f - i).reshape((-1,) + (1,) * (X.ndim - 1)); return X[i] * (1 - k) + X[i + 1] * k
+
+
+class Combattant:
+    def __init__(s, nom, xz, vers, duree):
+        s.nom, s.N = nom, int(duree * FPS) + 1; s.D = np.tile(np.eye(3), (s.N, 22, 1, 1)); s.H = np.zeros((s.N, 3)); s.pied = np.zeros((s.N, 2)); s.fin = None; s.depart = (np.array([xz[0], 0, xz[1]], float), vers); s.chocs = []; s.libre = []; s.glisse = np.zeros(s.N); s.vrilles = []; s.ik = []
+
+    def joue(s, clip, cles, vers=None, ancre=None, mir=False, fondu=0.24, yaw=None, sol=0.0, coupe=False):
+        """cles [(T, t du clip)] ; ancre (T, "poingD"|"poingG"|"piedD"|"piedG"|"tete"|"bassin", (x, z)) ; vers : direction (radians) du coup à l'ancre, sinon du corps."""
+        D, H = capture(clip)
+        if mir: D, H = miroir(D, H)
+        P0 = pose(D, H); vit = np.stack([np.linalg.norm(np.gradient(P0[:, g], DT, axis=0), axis=1) for g in G], 1); haut = np.stack([P0[:, g, 1] for g in G], 1); pose_au_sol = ((vit < 0.55) & (haut < 0.10)).astype(float)
+        T0, T1 = cles[0][0], cles[-1][0]; i0 = int(round(T0 * FPS)); Tx = np.arange(i0 - 1, s.N) * DT; cx = np.interp(Tx, [c[0] for c in cles], [c[1] for c in cles]); pas = (cles[-1][1] - cles[-2][1]) / (cles[-1][0] - cles[-2][0]); p0 = (cles[1][1] - cles[0][1]) / (cles[1][0] - cles[0][0]); cx = np.where(Tx > T1, cles[-1][1] + (Tx - T1) * min(pas, 1), cx); cx = np.where(Tx < T0, cles[0][1] + (Tx - T0) * p0, cx)
+        k = np.ones(7) / 7; cx = np.convolve(np.pad(cx, 3, mode="edge"), k, "valid"); f = cx * FPS; Q = quat(D); i = np.clip(f, 0, len(Q) - 1.001).astype(int); a = (np.clip(f, 0, len(Q) - 1.001) - i)[:, None, None]; qa, qb = Q[i], Q[i + 1]; qb = np.where((qa * qb).sum(-1, keepdims=True) < 0, -qb, qb); Dn = mat(qa * (1 - a) + qb * a); Hn = lis(H, f) + [0, sol, 0]; pn = lis(pose_au_sol, f)
+        ia = 0 if ancre is None else int(round(ancre[0] * FPS)) - (i0 - 1); lib = max(i0 - 1, 0)
+        prec = (s.D[max(i0 - 1, 0):i0 + 1], s.H[max(i0 - 1, 0):i0 + 1]) if s.fin is not None and i0 > 0 and not coupe else None
+        # orientation finale
+        if yaw is not None: phi = yaw
+        elif vers is None: phi = float(tourne(devant(prec[0][1]) - devant(Dn[1]))) if prec else s.depart[1] - float(devant(Dn[1]))
+        elif ancre and ancre[1] not in ("tete", "bassin", "torse"): pt = membre(Dn[ia:ia + 1], pose(Dn[ia:ia + 1], Hn[ia:ia + 1]), ancre[1])[0] - Hn[ia]; phi = vers - float(ang(pt))
+        else: phi = vers - float(devant(Dn[ia if ancre else min(len(Dn) - 1, 1 + int(0.25 * FPS))]))
+        R = ry(phi)
+        if ancre: pt = membre(Dn[ia:ia + 1], pose(Dn[ia:ia + 1], Hn[ia:ia + 1]), ancre[1])[0]; ref = pt; but = np.array([ancre[2][0], 0, ancre[2][1]])
+        else: ref = Hn[1]; but = prec[1][1] * [1, 0, 1] if prec else s.depart[0]
+        W = np.einsum("ij,nj->ni", R, (Hn - ref) * [1, 0, 1]) + but; W[:, 1] = Hn[:, 1]; t = np.maximum(Tx - T0, 0); psi = np.zeros(len(Tx))
+        if prec:
+            dps = float(tourne(devant(prec[0][1]) - devant(R @ Dn[1]))); dur = 0.45 if ancre is None else np.clip((ancre[0] - T0) * 0.9, 0.2, 0.6); psi = inertie(dps, 0, t, dur)
+            x0 = prec[1][1] - W[1]; v0 = np.clip(((prec[1][1] - prec[1][0]) - (W[1] - W[0])) / DT, -4, 4); dx = np.clip((ancre[0] - T0) * 1.0, 0.25, 0.9) if ancre else 0.3; W = W + inertie(x0, v0, t[:, None], dx) * [1, 0, 1] + inertie(x0, v0, t[:, None], 0.25) * [0, 1, 0]
+            if np.linalg.norm((x0 * [1, 0, 1])) > 0.7: print(f"  {s.nom} {T0:.2f}s {clip} : décalage x {-x0[0]:+.2f} z {-x0[2]:+.2f} ; de x = {prec[1][1][0]:.2f} vers {W[ia][0] - inertie(x0, v0, t[ia], dx)[0]:.2f}")
+        Dn = np.einsum("nij,nkjl->nkil", ry(phi + psi), Dn)
+        if prec: o0 = vers_vec(prec[0][1] @ Dn[1].transpose(0, 2, 1)); o1 = vers_vec(prec[0][0] @ Dn[0].transpose(0, 2, 1)); vo = np.clip((o0 - o1) / DT, -12, 12); Dn = de_vec(inertie(o0[None], vo[None], t[:, None, None], fondu)) @ Dn
+        s.D[i0:], s.H[i0:], s.pied[i0:] = Dn[1:], W[1:], pn[1:]; s.fin = i0; return s
+
+    def recule(s, T, v, tau=0.22, glisse=0.5):
+        """le coup le pousse : décalage v = (dx, dz), en freinant."""
+        i = int(T * FPS); t = np.arange(s.N - i) * DT; k = 1 - np.exp(-t / tau); s.H[i:] += np.array([v[0], 0, v[1]]) * k[:, None]; s.glisse[i:i + int(glisse * FPS)] = 1; return s
+    def choc(s, T, imp, souple=0.75, duree=0.45, vrille=0.0, torsion=0.0, monte=0.0):
+        """imp {articulation: vitesse (x, y, z)} ; souple 0..1 : le corps lâche ; vrille : la tête tourne ; torsion : le buste tourne"""
+        s.chocs.append((T, {a: np.array(b, float) for a, b in imp.items()}, souple, duree)); s.vrilles.append((T, vrille, torsion)); return s
+    def tombe(s, T, retour=None, remonte=0.6, ton=None): s.libre.append((T, retour, remonte, ton)); return s
+    def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
+    def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]
+
+
+def membre(D, P, m):
+    if m in ("tete", "bassin", "torse"): return P[:, I[m]]
+    k = m[-1]
+    if m.startswith("poing"): return P[:, I["main" + k]] + D[:, I["main" + k]] @ np.array([0.085 if k == "G" else -0.085, 0, 0])
+    if m.startswith("genou"): return P[:, I["jambe" + k]]
+    return P[:, I["pied" + k]] + D[:, I["pied" + k]] @ np.array([0, -0.03, 0.07])
+def cible(d, T, ou, u):
+    D, P = d if isinstance(d, tuple) else d.a(T); D, P = D[0], P[0]
+    if ou == "face": return P[I["tete"]] + D[I["tete"]] @ [0, 0.15, 0.02] - u * 0.235
+    if ou == "menton": return P[I["tete"]] + D[I["tete"]] @ [0, 0.06, 0.05] - u * 0.16 - np.array([0, 0.13, 0])
+    if ou == "ventre": return P[I["dos2"]] - u * 0.2
+    if ou == "cotes": return (P[I["dos2"]] + P[I["torse"]]) / 2 - u * 0.2
+    if ou == "garde": return (P[I["mainG"]] + P[I["mainD"]]) / 2 - u * 0.07
+    raise KeyError(ou)
+
+COUPS = []
+def coup(T, att, dfn, m, ou, clip, cles, dir=None, mir=False, force=1.0, decale=(0, 0, 0), touche=True, fondu=0.24, ik=0.13):
+    """m du clip atteint `ou` sur le défenseur à l'instant T (le défenseur doit déjà avoir sa piste). dir : direction du coup (radians)."""
+    if dir is None: a, b = np.array(att.xz(T - 0.3)), np.array(dfn.xz(T)); dir = float(np.arctan2(b[0] - a[0], b[1] - a[1]))
+    u = u2(dir); c = cible(dfn, T, ou, u) + decale; att.joue(clip, cles, vers=dir, ancre=(T, m, (c[0], c[2])), mir=mir, fondu=fondu)
+    co = dict(T=T, qui=att.nom, sur=dfn.nom, m=m, ou=ou, p=[round(float(x), 3) for x in c], u=[round(float(x), 3) for x in u], force=force, touche=touche); COUPS.append(co); att.ik.append((T, m, np.array(decale, float), ik if touche else 0, dfn.nom, ou, u, co)); return u
+
+
+# ------------------------------------------------------------------ jambes et bras qui atteignent leur point
+def deux_os(D, P, a, b, c, but, k):
+    """plie a-b-c pour que c arrive sur but (poids k), le coude ou le genou reste de son côté."""
+    pa, pb, pc = P[:, a], P[:, b], P[:, c]; but = pc + (but - pc) * k[:, None]; l1 = np.linalg.norm(pb - pa, axis=1); l2 = np.linalg.norm(pc - pb, axis=1); d = but - pa; L = np.clip(np.linalg.norm(d, axis=1), 0.12, (l1 + l2) * 0.998); e = unit(d); pole = pb - pa; pole = unit(pole - (pole * e).sum(1, keepdims=True) * e); x = (L * L + l1 * l1 - l2 * l2) / (2 * L); h = np.sqrt(np.maximum(l1 * l1 - x * x, 0)); nb = pa + e * x[:, None] + pole * h[:, None]; nc = pa + e * L[:, None]
+    actif = k > 1e-4; R1 = vise(pb - pa, nb - pa); D[actif, a] = (R1 @ D[:, a])[actif]; R2 = vise(pc - pb, nc - nb); D[actif, b] = (R2 @ D[:, b])[actif]
+def plante(c, D, H):
+    """un pied posé ne bouge plus, sauf quand un coup le fait glisser."""
+    for cote, g in ((0, "G"), (1, "D")):
+        P = pose(D, H); p = P[:, I["pied" + g]].copy(); on = (c.pied[:, cote] > 0.5) & (c.glisse < 0.5) & (c.w > 0.99); but = p.copy(); k = np.zeros(len(H)); i = 0
+        while i < len(on):
+            if not on[i]: i += 1; continue
+            j = i
+            while j < len(on) and on[j] and np.linalg.norm((p[j] - p[i]) * [1, 0, 1]) < 0.16: j += 1
+            if j - i >= 5: m = np.median(p[i:j], 0); but[i:j] = m; r = min(7, (j - i) // 2); k[i:j] = np.minimum(1, np.minimum(np.arange(1, j - i + 1), np.arange(j - i, 0, -1)) / r)
+            i = max(j, i + 1)
+        but[:, 1] = np.maximum(p[:, 1], 0.075); k = np.maximum(k, np.where((p[:, 1] < 0.075) & (c.w > 0.99), 1.0, 0)); but[k == 0] = p[k == 0]; k = np.convolve(np.pad(k, 2, mode="edge"), np.ones(5) / 5, "valid"); pd = D[:, I["pied" + g]].copy(); deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], but, k)
+        D[:, I["pied" + g]] = pd
+def touche(c, D, H, autres):
+    """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant."""
+    t = np.arange(len(H)) * DT
+    for T, m, but, l, dfn, ou, u, co in c.ik:
+        i = int(round(T * FPS)); Do, Ho = autres[dfn]; but = cible((Do[i - 1:i], pose(Do[i - 1:i], Ho[i - 1:i])), T, ou, u) + but
+        if co is not None: co["p"] = [round(float(x), 3) for x in but]
+        if not l: continue
+        x = membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]; ec = but - x; k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.05) / (l * 0.9))) * (np.abs(t - T) < l * 1.6)
+        L = 0.3; kr = np.where(t < T, lisse(1 - (T - t) / L), lisse(1 - (t - T - 0.06) / 0.45)); part = max(0, 1 - 0.08 / max(np.linalg.norm(ec[[0, 2]]), 1e-6)); H += kr[:, None] * ec * [part, 0, part]; g = m[-1]; P = pose(D, H); x = membre(D[i:i + 1], P[i:i + 1], m)[0]; e2 = but - x
+        a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]
+        for tour in range(9):
+            if tour in (3, 6): H += kr[:, None] * e2 * [1.1, 0, 1.1]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0] # trop court : tout le corps avance encore
+            ext = D[:, d].copy(); P = pose(D, H); deux_os(D, P, a, b, d, P[:, d] + e2, k); D[:, d] = ext; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+            if np.linalg.norm(e2) < 0.01: break
+        print(f"  {c.nom} {T:.2f}s {m} -> {ou} : écart {np.linalg.norm(ec):.2f} -> {np.linalg.norm(e2):.2f}")
+
+
+# ------------------------------------------------------------------ le corps encaisse
+NB = 27; EXT = list(BOUTS)
+ARETES = [(j, PAR[j]) for j in range(1, 22)] + [(22 + i, I[BOUTS[b][0]]) for i, b in enumerate(EXT)] + [(I[a], I[b]) for a, b in (("cuisseG", "cuisseD"), ("brasG", "brasD"), ("cuisseG", "dos1"), ("cuisseD", "dos1"), ("brasG", "torse"), ("brasD", "torse"), ("brasG", "cou"), ("brasD", "cou"), ("clavG", "cou"), ("clavD", "cou"), ("cuisseG", "torse"), ("cuisseD", "torse"), ("tete", "torse"))]
+MASSE = np.array([{"bassin": 5, "dos1": 4, "dos2": 4, "torse": 5}.get(n, {"cuis": 3, "jamb": 2, "bras": 1.6, "avbG": 1, "avbD": 1, "tete": 3, "cou": 2}.get(n[:4], 1)) for n in J] + [2, 0.6, 0.6, 0.5, 0.5]); INV = 1 / MASSE
+RAY = np.array([{"bassin": 0.15, "dos1": 0.14, "dos2": 0.15, "torse": 0.16, "cou": 0.1, "tete": 0.14}.get(n, {"cuis": 0.1, "jamb": 0.075, "pied": 0.06, "orte": 0.035, "bras": 0.09, "clav": 0.12}.get(n[:4], 0.06)) for n in J] + [0.16, 0.06, 0.06, 0.03, 0.03])
+OMEGA = np.array([{"bassin": 26, "dos1": 20, "dos2": 17, "torse": 15, "cou": 15, "tete": 14}.get(n, {"clav": 15, "bras": 14, "avbG": 11, "avbD": 11, "main": 10}.get(n[:4], 28)) for n in J] + [13, 10, 10, 28, 28], float)
+MIN = [(I["brasG"], I["mainG"], 0.2), (I["brasD"], I["mainD"], 0.2), (I["cuisseG"], I["piedG"], 0.3), (I["cuisseD"], I["piedD"], 0.3), (22, I["torse"], 0.5), (I["jambeG"], I["jambeD"], 0.14), (I["piedG"], I["piedD"], 0.12), (I["mainG"], I["dos2"], 0.17), (I["mainD"], I["dos2"], 0.17), (I["avbG"], I["dos2"], 0.17), (I["avbD"], I["dos2"], 0.17), (I["jambeG"], I["torse"], 0.34), (I["jambeD"], I["torse"], 0.34)]
+def repere(X):
+    y = unit(X[..., I["cou"], :] - X[..., I["bassin"], :]); x = X[..., I["brasG"], :] - X[..., I["brasD"], :] + X[..., I["cuisseG"], :] - X[..., I["cuisseD"], :]; x = unit(x - (x * y).sum(-1, keepdims=True) * y); return np.stack([x, y, np.cross(x, y)], -1)
+def physique(c, D, H, obstacles=()):
+    P = pose(D, H); B = bouts(D, P); X = np.concatenate([P] + [B[b][:, None] for b in EXT], 1); V = np.gradient(X, DT, axis=0); k = np.hanning(9); k /= k.sum(); Vs = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 4, mode="edge"), k, "valid"), 0, V); A = np.gradient(Vs, DT, axis=0)
+    A1 = np.array([a for a, _ in ARETES]); A2 = np.array([b for _, b in ARETES]); REP = np.concatenate([REPOS, np.array([BOUTS[b][1] for b in EXT])]); L0 = np.linalg.norm(REP[A1] - REP[A2], axis=1); fixe = [(a, b, l) for (a, b), l in zip(ARETES, L0)]
+    n = len(H); t = np.arange(n) * DT; w = np.ones(n)
+    for T, r, m, _ in c.libre: w = np.where(t < T, w, 0.0)
+    c.w = w; sortie = X.copy(); y = np.zeros((NB, 3)); vy = np.zeros((NB, 3)); actifs = sorted(c.chocs, key=lambda e: e[0]); fait = 0; h = DT / 2; ton = None; g = np.array([0, -11.5, 0])
+    for i in range(1, n):
+        for s in (0.5, 1.0):
+            ts = t[i - 1] + s * DT; ref = X[i - 1] * (1 - s) + X[i] * s; vr = V[i - 1] * (1 - s) + V[i] * s
+            while fait < len(actifs) and actifs[fait][0] <= ts:
+                for a, q in actifs[fait][1].items(): vy[22 if a == "crane" else I[a]] += q
+                fait += 1
+            lache = 0.0
+            for T, _, so, du in actifs:
+                if T <= ts < T + du * 1.8: lache = max(lache, so * (1 - lisse((ts - T - du * 0.35) / (du * 1.4))))
+            raide = np.where(np.arange(NB) < 22, 1 - lache, 1 - lache); jb = OMEGA > 24; raide = np.where(jb, 1 - 0.4 * lache, raide); om = OMEGA * np.sqrt(np.maximum(raide, 0.03)); wi = w[i]; ac = wi * (-om[:, None] ** 2 * y - 2 * 0.5 * om[:, None] * vy)
+            if wi < 1:
+                ac = ac + (1 - wi) * (g - A[i])
+                R = repere(ref + y); Rr = repere(ref); loc = (ref - ref[0]) @ Rr; ce = (ref + y)[0]; dz = ce + loc @ R.T - (ref + y); vm = ((vy + vr) * MASSE[:, None]).sum(0) / MASSE.sum(); ac = ac + (1 - wi) * (34 * dz - 1.6 * (vy + vr - vm)) * (np.arange(NB)[:, None] > 0)
+            vy = vy + ac * h; yn = y + vy * h; x = ref + yn
+            for _ in range(7):
+                for a, b, l in fixe:
+                    d = x[a] - x[b]; q = np.linalg.norm(d); e = (q - l) / max(q, 1e-6) / (INV[a] + INV[b]); x[a] -= d * e * INV[a]; x[b] += d * e * INV[b]
+                if wi < 0.999:
+                    for a, b, l in MIN:
+                        d = x[a] - x[b]; q = np.linalg.norm(d)
+                        if q < l: e = 0.5 * (q - l) / max(q, 1e-6); x[a] -= d * e; x[b] += d * e
+                bas = x[:, 1] < RAY
+                if wi < 0.999: x[bas, 1] = RAY[bas]
+            nv = (x - ref - y) / h
+            if wi < 0.999:
+                va = nv + vr; bas = x[:, 1] < RAY + 0.004; va[bas, 0] *= 0.965; va[bas, 2] *= 0.965; va[bas, 1] = np.maximum(va[bas, 1], 0) * 0.3
+                for ob in obstacles: x, va = ob(ts, x, va)
+                nv = va - vr
+            y = x - ref; vy = nv
+        sortie[i] = ref + y
+    # les rotations reviennent des positions
+    N0 = X; N1 = sortie; Dn = D.copy(); dl = lambda a, b, Z: Z[:, b] - Z[:, a]
+    Tn = repere(N1) @ repere(N0).transpose(0, 2, 1); ref = Tn[:, None] @ D
+    def triade(Z, g_, d_, bas_, haut_): x = unit(Z[:, I[g_]] - Z[:, I[d_]]); yv = Z[:, I[haut_]] - Z[:, I[bas_]]; yv = unit(yv - (yv * x).sum(1, keepdims=True) * x); return np.stack([x, yv, np.cross(x, yv)], -1)
+    b0 = triade(N0, "cuisseG", "cuisseD", "bassin", "dos2"); b1 = triade(N1, "cuisseG", "cuisseD", "bassin", "dos2"); Dn[:, 0] = b1 @ b0.transpose(0, 2, 1) @ D[:, 0]; t0 = triade(N0, "brasG", "brasD", "torse", "cou"); t1 = triade(N1, "brasG", "brasD", "torse", "cou"); Dn[:, I["torse"]] = t1 @ t0.transpose(0, 2, 1) @ D[:, I["torse"]]
+    suite = {"dos1": "dos2", "dos2": "torse", "cou": "tete", "clavG": "brasG", "clavD": "brasD", "brasG": "avbG", "avbG": "mainG", "brasD": "avbD", "avbD": "mainD", "cuisseG": "jambeG", "jambeG": "piedG", "cuisseD": "jambeD", "jambeD": "piedD"}
+    for a, b in suite.items(): va = np.einsum("nij,j->ni", ref[:, I[a]], REPOS[I[b]] - REPOS[I[a]]); Dn[:, I[a]] = vise(va, dl(I[a], I[b], N1)) @ ref[:, I[a]]
+    va = np.einsum("nij,j->ni", ref[:, I["tete"]], np.array(BOUTS["crane"][1]) - REPOS[I["tete"]]); Dn[:, I["tete"]] = vise(va, N1[:, 22] - N1[:, I["tete"]]) @ ref[:, I["tete"]]
+    for g_ in "GD":
+        for a, b in (("main", "avb"), ("pied", "jambe"), ("orteil", "jambe")): Dn[:, I[a + g_]] = Dn[:, I[b + g_]] @ D[:, I[b + g_]].transpose(0, 2, 1) @ D[:, I[a + g_]]
+    # la tête et le buste tournent sous le coup
+    for T, vt, vb in c.vrilles:
+        q = np.maximum(t - T, 0); k = np.where(t < T, 0, (1 - np.exp(-q * 42)) * np.exp(-np.maximum(q - 0.05, 0) * 6.5) * np.cos(np.minimum(q * 5, np.pi / 2) * 0.9))
+        for j, a in ((I["tete"], vt), (I["cou"], vt * 0.55), (I["torse"], vb)):
+            if not a: continue
+            R = ry(a * k); 
+            for q2 in ([j] if j != I["torse"] else [I[n] for n in ("torse", "cou", "tete", "clavG", "clavD", "brasG", "brasD", "avbG", "avbD", "mainG", "mainD")]): Dn[:, q2] = R @ Dn[:, q2]
+    return Dn, N1[:, 0]
+
+
+def _un(a):
+    c, obs = a; c.w = np.ones(c.N)
+    for T, r, m, _ in c.libre: t = np.arange(c.N) * DT; c.w = np.where((t >= T) & ((r is None) | (t < (r or 0) + m)), 0.0, c.w)
+    D, H = c.D.copy(), c.H.copy(); plante(c, D, H); D, H = physique(c, D, H, obs)
+    for T, r, m, _ in c.libre: # il se relève : le mouvement capturé reprend là où le corps est tombé
+        if not r: continue
+        i = int(round(r * FPS)); Dt, Ht = c.D[i:], c.H[i:]; a0 = pose(Dt[:1], Ht[:1])[0] - Ht[0]; b0 = pose(D[i:i + 1], H[i:i + 1])[0] - H[i]; R = ry(np.arctan2((a0[:, 2] * b0[:, 0] - a0[:, 0] * b0[:, 2]).sum(), (a0[:, 0] * b0[:, 0] + a0[:, 2] * b0[:, 2]).sum())); o = vers_vec(D[i] @ (R @ Dt[0]).transpose(0, 2, 1)); t = np.arange(len(Dt)) * DT; Hr = (Ht - Ht[0]) @ R.T + [H[i, 0], Ht[0, 1], H[i, 2]]; print(f"  {c.nom} {r:.2f}s : relevé, poitrine {'au ciel' if D[i, I['torse']][1, 2] > 0 else 'au sol'}")
+        D[i:] = de_vec(inertie(o[None], 0 * o[None], t[:, None, None], m)) @ (R @ Dt); H[i:] = Hr + inertie((H[i] - Hr[0])[None], np.zeros((1, 3)), t[:, None], m); c.w[i:] = 0.5
+    return c.nom, D, H, c.w
+def enveloppe(e, large=0.22):
+    """le plus grand besoin autour de chaque instant, puis adouci : on s'écarte avant, on revient après."""
+    n = int(large * FPS); m = np.lib.stride_tricks.sliding_window_view(np.pad(e, n), 2 * n + 1).max(1); k = np.hanning(2 * n + 1); return np.convolve(np.pad(m, n, mode="edge"), k / k.sum(), "valid")
+CORPS = [("bassin", 0.0, 0.14), ("dos2", 0.0, 0.14), ("torse", 0.04, 0.155), ("tete", 0.12, 0.2)]
+def ecarte(R, a, b, cote=()):
+    """deux troncs ne se traversent pas : chacun recule de la moitié. cote [(T0, T1, dx, dz)] : direction imposée pendant un croisement."""
+    Pa, Pb = pose(*R[a]), pose(*R[b]); n = len(Pa); t = np.arange(n) * DT; e = np.zeros(n); u = np.zeros((n, 2))
+    for i, hi, ri in CORPS:
+        for j, hj, rj in CORPS:
+            d = (Pa[:, I[i]] + R[a][0][:, I[i]] @ np.array([0, hi, 0])) - (Pb[:, I[j]] + R[b][0][:, I[j]] @ np.array([0, hj, 0])); h = np.linalg.norm(d[:, [0, 2]], axis=1); q = np.sqrt(np.maximum((ri + rj) ** 2 - d[:, 1] ** 2, 0)) - h; m = q > e; e[m] = q[m]; u[m] = (d[:, [0, 2]] / np.maximum(h, 1e-3)[:, None])[m]
+    on = np.where(e > 0.02)[0]; D = np.zeros((n, 2))
+    for g in np.split(on, np.where(np.diff(on) > int(0.12 * FPS))[0] + 1) if len(on) else []:
+        c = np.zeros(n); c[g] = e[g]; w = (u[g] * e[g][:, None]).sum(0)
+        for A, B_, dx, dz in cote:
+            if A <= t[g[0]] <= B_ or A <= t[g[-1]] <= B_: w = np.array([dx, dz], float); c[g] = np.max([ri for _, _, ri in CORPS]) * 2.3
+        w = w / max(np.linalg.norm(w), 1e-6); D += enveloppe(c)[:, None] * w; print(f"  s'écartent de {c.max() * 100:.0f} cm, {t[g[0]]:.2f}-{t[g[-1]]:.2f} s, vers {w.round(2)}")
+    R[a][1][:, [0, 2]] += D / 2; R[b][1][:, [0, 2]] -= D / 2
+def hors_du_sol(D, H, w):
+    """un corps qui se relève s'appuie sur le sol, il n'y entre pas."""
+    for g in "GD":
+        for a, b, c, r in (("bras", "avb", "main", 0.05), ("cuisse", "jambe", "pied", 0.07)):
+            P = pose(D, H); p = P[:, I[c + g]]; k = np.minimum(1, enveloppe(((p[:, 1] < r) & (w < 0.99)).astype(float), 0.1)); but = p * [1, 0, 1] + [0, r, 0] * np.ones((len(H), 1)); but[:, 1] = np.maximum(p[:, 1], r); ext = D[:, I[c + g]].copy(); deux_os(D, P, I[a + g], I[b + g], I[c + g], but, k); D[:, I[c + g]] = ext
+    P = pose(D, H); bas = np.minimum(P[:, [I[k] for k in ("mainG", "mainD")], 1].min(1) - 0.04, P[:, [I[k] for k in ("jambeG", "jambeD", "bassin", "torse")], 1].min(1) - 0.07)
+    for g in "GD":
+        for v in ([0, 0.0, 0.12], [0, 0.0, -0.04]): bas = np.minimum(bas, (P[:, I["orteil" + g]] + D[:, I["orteil" + g]] @ np.array(v))[:, 1] - 0.03)
+    H[:, 1] += enveloppe(np.where(w < 0.99, np.maximum(-bas, 0), 0), 0.12)
+def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=()):
+    """demi_tour = dx : tout le combat tourne de 180° et se décale (x du décor = dx - x)."""
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(len(cs)) as p: R = {n: (D, H, w) for n, D, H, w in p.map(_un, [(c, obstacles.get(c.nom, ())) for c in cs])}
+    for D, H, w in R.values(): hors_du_sol(D, H, w)
+    if len(cs) == 2: ecarte({n: (D, H) for n, (D, H, _) in R.items()}, cs[0].nom, cs[1].nom, cote)
+    B = {n: (D.copy(), H.copy()) for n, (D, H, _) in R.items()}
+    for c in cs: D, H, c.w = R[c.nom]; touche(c, D, H, B); plante(c, D, H); R[c.nom] = (D, H)
+    if demi_tour is not None:
+        K = np.array([-1, 1, -1.0]); R = {n: (np.diag(K) @ D, H * K + [demi_tour, 0, 0]) for n, (D, H) in R.items()}
+        for q in COUPS: q["p"] = [demi_tour - q["p"][0], q["p"][1], -q["p"][2]]; q["u"] = [-q["u"][0], q["u"][1], -q["u"][2]]
+    if sortie:
+        import base64
+        o = {"fps": 60, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "pistes": {}}
+        for n, (D, H) in R.items():
+            q = quat(D[::2]); 
+            for i in range(1, len(q)): q[i] = np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -q[i], q[i])
+            o["pistes"][n] = {"n": len(q), "q": base64.b64encode(np.clip(np.round(q * 32767), -32767, 32767).astype("<i2").tobytes()).decode(), "h": base64.b64encode(np.round(H[::2] * 1000).astype("<i2").tobytes()).decode()}
+        json.dump(o, open(sortie, "w")); print("cuit :", sortie)
+    return R
