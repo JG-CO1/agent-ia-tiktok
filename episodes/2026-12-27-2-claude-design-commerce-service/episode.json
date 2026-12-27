@@ -220,7 +220,7 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'un nouveau visuel ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 142,
@@ -230,9 +230,9 @@
     "youtube": {
       "id": "DyjewPMgBgc",
       "url": "https://youtube.com/shorts/DyjewPMgBgc",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-27T13:15:00Z",
-      "verifie_le": "2026-12-24T17:49:59.938Z"
+      "verifie_le": "2026-12-27T13:31:04.667Z"
     },
     "instagram": {
       "conteneur": "18184591048415126",
@@ -317,6 +317,11 @@
       "date": "2026-12-27T13:15:42.001Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-27T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhdAu4zBX94/"
+    },
+    {
+      "date": "2026-12-27T13:31:04.667Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

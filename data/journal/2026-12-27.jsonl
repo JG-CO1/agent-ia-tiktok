@@ -12,3 +12,7 @@
 {"date":"2026-12-27T13:15:42.667Z","niveau":"warn","etape":"publication","message":"2026-12-27-2-claude-design-commerce-service : YouTube : encore private (programmée 2026-12-27T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhdAu4zBX94/"}
 {"date":"2026-12-27T13:15:42.675Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-27T13:15:43.136Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-27T13:31:03.889Z","niveau":"erreur","etape":"validation","message":"episode.json invalide (2026-12-10-3-claude-code-2-1-337-skill-arriere-plan) :\n  - angle : Too small: expected string to have >=10 characters\n  - sources : Too small: expected array to have >=1 items\n  - scenes : Too small: expected array to have >=3 items\n  - publication.titre : Too small: expected string to have >=10 characters"}
+{"date":"2026-12-27T13:31:06.963Z","niveau":"ok","etape":"publication","message":"2026-12-27-2-claude-design-commerce-service : "}
+{"date":"2026-12-27T13:31:06.969Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-27T13:31:07.442Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
