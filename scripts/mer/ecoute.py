@@ -8,9 +8,17 @@ from transformers import pipeline
 mode, modele, son = sys.argv[1:4]; torch.set_num_threads(4)
 r = subprocess.run(["ffmpeg", "-v", "error", "-i", son, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, stdin=subprocess.DEVNULL).stdout; x = np.frombuffer(r, "<f4").copy()
 asr = pipeline("automatic-speech-recognition", model=modele, dtype=torch.float32, device="cpu")
-o = asr({"raw": x, "sampling_rate": 16000}, chunk_length_s=28, stride_length_s=4, batch_size=1, return_timestamps="word", generate_kwargs={"language": "french", "task": "transcribe"})
+# dater les mots demande les attentions du décodeur ; celles de l'encodeur (6 Go) ne servent à rien : on ne les garde pas
+enc = asr.model.model.encoder; vrai = enc.forward; enc.forward = lambda *a, **k: vrai(*a, **{**k, "output_attentions": False})
+# par morceaux coupés dans un silence : la mémoire est rendue entre deux (d'un seul tenant, deux minutes de voix prenaient 10 Go)
+mm = np.convolve(x ** 2, np.ones(3200) / 3200, "same"); C, a = [], 0
+while a < len(x): b = len(x) if len(x) - a < 26 * 16000 else a + 14 * 16000 + int(np.argmin(mm[a + 14 * 16000:a + 25 * 16000])); C.append((a, b)); a = b
+Q = []
+for a, b in C:
+    with torch.inference_mode(): o = asr({"raw": x[a:b].copy(), "sampling_rate": 16000}, return_timestamps="word", generate_kwargs={"language": "french", "task": "transcribe"})
+    Q += [(c["text"], c["timestamp"][0] + a / 16000, (c["timestamp"][1] or (b - a) / 16000) + a / 16000) for c in o["chunks"]]
 net = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower().replace("œ", "oe")).encode("ascii", "ignore").decode())
-E = [(net(c["text"]), c["timestamp"][0], c["timestamp"][1] or len(x) / 16000) for c in o["chunks"] if net(c["text"])]
+E = [(net(w), u, v) for w, u, v in Q if net(w)]
 
 
 def mots(s):
