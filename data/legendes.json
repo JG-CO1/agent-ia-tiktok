@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-25-3-claude-3d-builds-impression",
-      "titre": "Décris un objet, Claude le modélise pour ton imprimante 3D",
-      "format": "actu",
-      "heure_tiktok": "2026-12-25T17:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Tu décris un objet, Claude construit le modèle 3D que ton imprimante peut fabriquer (bêta, offres Pro, Max et Ultra). Tu fabriquerais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claude3dbuilds #apprendresurtiktok",
-      "commentaire_epingle": "Quel objet tu ferais modéliser en premier ?"
-    },
-    {
       "id": "2026-12-26-1-just-add-z-image-personnage-3d",
       "titre": "Ton image devient un personnage 3D animé avec Claude Code",
       "format": "decouverte",
