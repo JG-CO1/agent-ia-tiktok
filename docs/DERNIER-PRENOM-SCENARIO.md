@@ -53,7 +53,7 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 | Ép. 1 : la vieille dame du stand de nouilles regarde le combat, bol en main | Ép. 1, fin : c'est elle qui vient le chercher |
 | Ép. 1 : Maël fait tomber le chapeau. Une seule touche en tout le combat | C'est pour ça qu'elle le choisit |
 | Ép. 1 : les Douze Coups le font reculer de quarante mètres | Ép. 2 : il porte l'eau pour avoir des jambes. Ép. 4 : il ne recule plus |
-| Ép. 2 : de vieux traits de craie sur le toit, arrêtés au **jour 41** | Ép. 3 : un autre élève a abandonné. Ép. 4 : c'était Minuit |
+| Ép. 2 : de vieux traits de craie sur le toit, arrêtés au **jour 41** | Ép. 3 : un autre élève, trop pressé, a abandonné. Ép. 4 : c'était Minuit |
 | Ép. 2 : Iris le met par terre en quatre coups | Ép. 3 : les quatre mêmes coups, il les arrête un par un |
 | Ép. 3 : Maël gagne et refuse le prénom d'Iris | Ép. 4 : il refuse aussi celui de Minuit |
 | Ép. 1 : « le gagnant prend le prénom, et son ombre rétrécit » | Ép. 4 : chaque médaille arrachée **rend une ombre** à Minuit et l'affaiblit |
@@ -64,21 +64,21 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 
 | Temps | Image | Voix |
 |---|---|---|
-| 0:00 | **Rappel, déjà en mouvement.** Un homme tombe à genoux, un gant blanc attrape le prénom au-dessus de lui. L'ombre du gagnant rétrécit d'un coup | Maël : « Dans cette ville, tu perds un duel, on te prend ton prénom. Et plus ton ombre est petite, plus t'es fort. » |
-| 0:06 | Sous un lampadaire, Maël et Elma. Son ombre à lui couvre toute la façade. Il fait le malin. Elle fait un oiseau avec ses mains | « T'as vu la mienne ? Elle est géante ! » — « Ben justement. » |
-| 0:12 | *Ting.* La rue se tait. Derrière un manteau noir, une file de gens gris. Il passe sous le lampadaire : **rien au sol**. Carton **MONSIEUR MINUIT** | Elma : « Maël… il a pas d'ombre, lui. » |
-| 0:18 | Il est déjà parti en courant | « Hé, le manteau ! Bats-toi ! » |
+| 0:00 | **Rappel, déjà en mouvement.** Un homme tombe à genoux, un gant blanc attrape le prénom au-dessus de lui. L'ombre du gagnant rétrécit d'un coup | Maël : « Dans cette ville, tu perds, on te prend ton prénom. Plus ton ombre est petite, plus t'es fort. » |
+| 0:06 | Sous un lampadaire, Maël et Elma. Son ombre à lui couvre toute la façade. Il fait le malin. Elle fait un oiseau avec ses mains | « T'as vu mon ombre ? » — « Ben justement. » |
+| 0:12 | *Ting.* La rue se tait. Derrière un manteau noir, une file de gens gris. Il passe sous le lampadaire : **rien au sol**. Carton **MONSIEUR MINUIT** | Elma : « Il a pas d'ombre, lui. » |
+| 0:18 | Il est déjà parti en courant | « Hé, le manteau ! » |
 | 0:20 | **Coup 1.** Un seul doigt arrête le poing. L'onde vide les flaques. Au stand de nouilles, la vieille dame pose sa louche | |
 | 0:25 | **Douze frappes.** Les pieds de Minuit ne bougent pas. *Ting* | |
 | 0:29 | **UNE SECONDE.** Pichenette. Maël traverse la laverie, puis l'arrêt de tram. **Page manga BOUM** | |
 | 0:36 | Il se relève dans la mousse. Il remet la lettre qui pend d'un coup de paume | |
 | 0:41 | Il court sur le mur, plonge, uppercut : **le chapeau s'envole**. La pluie s'arrête. La vieille dame lève les yeux | |
 | 0:48 | **LES DOUZE COUPS.** Un *ting* avant chacun. Quarante mètres de rue ouverte. Le douzième au ralenti. L'horloge tombe | |
-| 1:04 | Maël à terre. Le gant descend vers son prénom. Deux bottes à pois se plantent devant lui | Elma : « Stop ! Prends le mien ! » |
+| 1:04 | Maël à terre. Le gant descend vers son prénom. Deux bottes à pois se plantent devant lui | Elma : « Prends le mien ! » |
 | 1:09 | Minuit la regarde longtemps. Les quatre lettres se posent dans sa main. Elle devient grise, elle garde les yeux sur son frère | Minuit : « Cent jours. » |
-| 1:14 | L'horloge brisée, au sol, se remet en marche : **100**. Elma s'éloigne dans la file. Dans son dos, ses mains font l'oiseau | Maël : « Dans cent jours, j'viens la chercher ! » |
+| 1:14 | L'horloge brisée, au sol, se remet en marche : **100**. Elma s'éloigne dans la file. Dans son dos, ses mains font l'oiseau | Maël : « J'arrive, Elma ! » |
 | 1:20 | Un bol fumant se pose devant lui, sur le bitume | Mamie : « T'as touché son chapeau. T'as mangé ? » |
-| 1:24 | **Sortie amenée** : il prend le bol, l'horloge passe à **99**, la fenêtre du toit s'allume tout en haut | Maël : « J'ai mangé. Le lendemain, elle a failli me tuer. C'est sur la chaîne. » |
+| 1:24 | **Sortie amenée** : il prend le bol, l'horloge passe à **99**, la fenêtre du toit s'allume tout en haut | Maël : « La suite m'a fait mal. C'est sur la chaîne. » |
 
 ## 6. Épisode 2 : « PORTE L'EAU » (environ 88 s) — il progresse, puis il perd
 
@@ -86,9 +86,9 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 
 | Temps | Image | Voix |
 |---|---|---|
-| 0:00 | **Rappel** : l'oiseau d'Elma, puis l'horloge à 99. Maël ouvre la porte du toit d'un coup d'épaule | Maël : « Dans cette ville, Minuit a pris ma sœur. J'ai cent jours pour être plus fort que lui. » |
-| 0:05 | **JOUR 1.** Mamie trace un trait de craie au bout de son ombre : **9 M**. À côté, de vieux traits effacés | Mamie : « Neuf mètres. T'es nul. Porte l'eau. » |
-| 0:11 | **Exercice 1, porter.** Deux seaux, douze étages. Il tombe au troisième, l'eau redescend sans lui | « Et les coups, c'est quand ? » — « Quand t'auras des jambes. » |
+| 0:00 | **Rappel** : l'oiseau d'Elma, puis l'horloge à 99. Maël ouvre la porte du toit d'un coup d'épaule | Maël : « Dans cette ville, Minuit a pris ma sœur. J'ai cent jours. » |
+| 0:05 | **JOUR 1.** Mamie trace un trait de craie au bout de son ombre : **9 M**. À côté, de vieux traits effacés | Mamie : « Neuf mètres. Porte l'eau. » |
+| 0:11 | **Exercice 1, porter.** Deux seaux, douze étages. Il tombe au troisième, l'eau redescend sans lui | « Et les coups ? » — « Quand t'auras des jambes. » |
 | 0:18 | **JOUR 9** : septième étage, il s'assoit et il tremble. **JOUR 20** : douzième étage. Il pose les seaux, il n'en a pas renversé une goutte. Trait de craie : **6 M** | |
 | 0:27 | **Exercice 2, frapper** la citerne. **JOUR 21** : « poc ». C'est la citerne qui gagne. Il souffle sur ses doigts | Mamie : « Encore. » |
 | 0:33 | **JOUR 26** : la tôle se creuse. **JOUR 30** : l'eau saute par-dessus bord. Trait de craie : **4 M**. Il lève les bras | |
@@ -98,7 +98,7 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 | 1:04 | **FIL DE PLUIE** : elle coupe la pluie en deux, il part en arrière à travers le linge et finit accroché au bord du toit | |
 | 1:10 | Le talon d'Iris au-dessus de ses doigts. Un doigt de Mamie se pose sur sa cheville. Sous Mamie, une ombre comme une soucoupe | Mamie : « Il a pas fini sa soupe. » |
 | 1:16 | Iris recule. À son poignet, un petit bracelet d'enfant. Elle le cache | |
-| 1:20 | **Sortie amenée** : il se hisse, il regarde son trait de craie, il l'efface du pied et se replace au départ | Maël : « Soixante-dix jours. La prochaine fois, elle tombe. Viens voir sur la chaîne. » |
+| 1:20 | **Sortie amenée** : il se hisse, il regarde son trait de craie, il l'efface du pied et se replace au départ | Maël : « Au jour 99, elle tombe. C'est sur la chaîne. » |
 
 ## 7. Épisode 3 : « LES YEUX FERMÉS » (environ 88 s) — la revanche, gagnée
 
@@ -106,12 +106,12 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 
 | Temps | Image | Voix |
 |---|---|---|
-| 0:00 | **Rappel** : les traits de craie filmés en courant, 9, 6, 4… jusqu'à **3 M** | Maël : « Dans cette ville, plus ton ombre est petite, plus t'es fort. Jour 1 : neuf mètres. Jour 40 : trois. » |
-| 0:06 | Mamie éteint la lampe du toit. Plus aucune ombre | Mamie : « Lui, y aura rien à regarder. T'as entendu quoi, ce soir-là ? » — « Ses médailles. » — « Ferme les yeux. » |
+| 0:00 | **Rappel** : les traits de craie filmés en courant, 9, 6, 4… jusqu'à **3 M** | Maël : « Dans cette ville, petite ombre, gros danger. La mienne rétrécit. » |
+| 0:06 | Mamie éteint la lampe du toit. Plus aucune ombre | Mamie : « Lui, y a rien à voir. T'as entendu quoi ? » — « Ses médailles. » — « Ferme les yeux. » |
 | 0:14 | **Exercice 3, écouter.** Bandeau. Elle frappe son bol avec la cuillère, *ting*, puis le touche avec un balai. **JOUR 45** : vingt coups reçus sur vingt | |
 | 0:20 | **JOUR 60** : il en évite un. Il est tellement content qu'il prend le suivant en pleine tête. **JOUR 80** : il en évite dix-neuf, il attrape le vingtième | |
 | 0:28 | Tout ensemble, **JOUR 95** : l'escalier en courant avec Mamie assise sur ses épaules, la citerne qui sonne comme une cloche, le bandeau. Trait de craie : une assiette | |
-| 0:34 | Il voit enfin les vieux traits, arrêtés à **41** | « C'était qui ? » — Mamie : « Un élève. Il a trouvé plus rapide. » |
+| 0:34 | Il voit enfin les vieux traits, arrêtés à **41** | « C'était qui ? » — Mamie : « Un élève trop pressé. » |
 | 0:39 | **JOUR 99.** Iris sur l'antenne, au même endroit. Même pluie | Iris : « Encore toi ? » |
 | 0:42 | **Le duel du jour 99.** Les quatre mêmes coups. Poignet : esquivé. Coude : bloqué. Balayage : **sa jambe ne bouge pas**. Le talon : attrapé en l'air. Elle regarde par terre. Son ombre est aussi petite que la sienne | |
 | 0:48 | Il répond. Crochet au corps, paume, genou. Elle recule de six mètres et sourit pour la première fois | |
@@ -119,8 +119,8 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 | 1:02 | **FIL DE PLUIE.** Il ferme les yeux, il entre dedans, la pluie se referme derrière lui | |
 | 1:07 | **Un direct. Un seul.** Grand ralenti, **page manga CRAC**. Elle traverse la citerne. L'eau lave tous les traits de craie | |
 | 1:14 | Elle est à genoux, son nom clignote. Il n'a qu'à tendre la main | Iris : « Vas-y. Prends-le. » — Maël : « J'en ai pas besoin. » |
-| 1:20 | Elle regarde son bracelet, puis la tour | Iris : « Alors frappe vite. Et ramène aussi mon frère. » |
-| 1:24 | **Sortie amenée** : l'horloge de la rue passe à **0**. *Ting*, très loin | Maël : « Demain, c'est lui. Viens, c'est sur la chaîne. » |
+| 1:20 | Elle regarde son bracelet, puis la tour | Iris : « Ramène aussi mon frère. » |
+| 1:24 | **Sortie amenée** : l'horloge de la rue passe à **0**. *Ting*, très loin | Maël : « Demain, c'est lui. Viens sur la chaîne. » |
 
 ## 8. Épisode 4 : « JOUR 100 » (environ 95 s) — le combat final
 
@@ -128,7 +128,7 @@ L'ombre sert de barre de progression : on la voit au sol à chaque plan, elle se
 
 | Temps | Image | Voix |
 |---|---|---|
-| 0:00 | **Rappel, en plein choc** : deux poings se rencontrent, toutes les vitres de la place partent. Aucun des deux ne recule | Maël : « Dans cette ville, un homme a volé mille prénoms. Il a plus d'ombre. Ce soir, je reprends celui de ma sœur. » |
+| 0:00 | **Rappel, en plein choc** : deux poings se rencontrent, toutes les vitres de la place partent. Aucun des deux ne recule | Maël : « Dans cette ville, il a volé mille prénoms. Ce soir, je reprends celui d'Elma. » |
 | 0:06 | **Phase 1 : à égalité.** *Ting*, il pare. *Ting*, il pare. Les yeux fermés. Ses pieds n'ont pas bougé. Dans le cercle, les têtes grises se relèvent | |
 | 0:16 | Maël le touche au torse. **Une médaille tombe.** Au premier rang, un gris reprend ses couleurs. Et sous Minuit, une tache noire de la taille d'une pièce | |
 | 0:21 | Minuit regarde la tache. Il a compris, nous aussi. **Il ouvre son manteau** : mille médailles sonnent en même temps. On n'entend plus rien venir | |
@@ -162,40 +162,40 @@ Pas de sang, pas d'arme. Un seul grand ralenti par combat, une page manga par é
 
 ## 10. Toutes les répliques
 
-Une seule prise par voix. Les jours, les mètres, les noms et les chiffres s'écrivent à l'écran.
+Une seule prise par voix, 1 000 signes au plus en tout. Les jours, les mètres, les noms et les chiffres s'écrivent à l'écran.
 
 | N° | Ép. | Qui | Réplique |
 |---|---|---|---|
-| 1 | 1 | Maël | Dans cette ville, tu perds un duel, on te prend ton prénom. Et plus ton ombre est petite, plus t'es fort. |
-| 2 | 1 | Maël | T'as vu la mienne ? Elle est géante ! |
+| 1 | 1 | Maël | Dans cette ville, tu perds, on te prend ton prénom. Plus ton ombre est petite, plus t'es fort. |
+| 2 | 1 | Maël | T'as vu mon ombre ? |
 | 3 | 1 | Elma | Ben justement. |
-| 4 | 1 | Elma | Maël… il a pas d'ombre, lui. |
-| 5 | 1 | Maël | Hé, le manteau ! Bats-toi ! |
-| 6 | 1 | Elma | Stop ! Prends le mien ! |
+| 4 | 1 | Elma | Il a pas d'ombre, lui. |
+| 5 | 1 | Maël | Hé, le manteau ! |
+| 6 | 1 | Elma | Prends le mien ! |
 | 7 | 1 | Minuit | Cent jours. |
-| 8 | 1 | Maël | Dans cent jours, j'viens la chercher ! |
+| 8 | 1 | Maël | J'arrive, Elma ! |
 | 9 | 1 | Mamie | T'as touché son chapeau. T'as mangé ? |
-| 10 | 1 | Maël | J'ai mangé. Le lendemain, elle a failli me tuer. C'est sur la chaîne. |
-| 11 | 2 | Maël | Dans cette ville, Minuit a pris ma sœur. J'ai cent jours pour être plus fort que lui. |
-| 12 | 2 | Mamie | Neuf mètres. T'es nul. Porte l'eau. |
-| 13 | 2 | Maël | Et les coups, c'est quand ? |
+| 10 | 1 | Maël | La suite m'a fait mal. C'est sur la chaîne. |
+| 11 | 2 | Maël | Dans cette ville, Minuit a pris ma sœur. J'ai cent jours. |
+| 12 | 2 | Mamie | Neuf mètres. Porte l'eau. |
+| 13 | 2 | Maël | Et les coups ? |
 | 14 | 2 | Mamie | Quand t'auras des jambes. |
 | 15 | 2 | Mamie | Encore. |
 | 16 | 2 | Iris | C'est ça, ton élève ? |
 | 17 | 2 | Mamie | Il a pas fini sa soupe. |
-| 18 | 2 | Maël | Soixante-dix jours. La prochaine fois, elle tombe. Viens voir sur la chaîne. |
-| 19 | 3 | Maël | Dans cette ville, plus ton ombre est petite, plus t'es fort. Jour un : neuf mètres. Jour quarante : trois. |
-| 20 | 3 | Mamie | Lui, y aura rien à regarder. T'as entendu quoi, ce soir-là ? |
+| 18 | 2 | Maël | Au jour 99, elle tombe. C'est sur la chaîne. |
+| 19 | 3 | Maël | Dans cette ville, petite ombre, gros danger. La mienne rétrécit. |
+| 20 | 3 | Mamie | Lui, y a rien à voir. T'as entendu quoi ? |
 | 21 | 3 | Maël | Ses médailles. |
 | 22 | 3 | Mamie | Ferme les yeux. |
 | 23 | 3 | Maël | C'était qui ? |
-| 24 | 3 | Mamie | Un élève. Il a trouvé plus rapide. |
+| 24 | 3 | Mamie | Un élève trop pressé. |
 | 25 | 3 | Iris | Encore toi ? |
 | 26 | 3 | Iris | Vas-y. Prends-le. |
 | 27 | 3 | Maël | J'en ai pas besoin. |
-| 28 | 3 | Iris | Alors frappe vite. Et ramène aussi mon frère. |
-| 29 | 3 | Maël | Demain, c'est lui. Viens, c'est sur la chaîne. |
-| 30 | 4 | Maël | Dans cette ville, un homme a volé mille prénoms. Il a plus d'ombre. Ce soir, je reprends celui de ma sœur. |
+| 28 | 3 | Iris | Ramène aussi mon frère. |
+| 29 | 3 | Maël | Demain, c'est lui. Viens sur la chaîne. |
+| 30 | 4 | Maël | Dans cette ville, il a volé mille prénoms. Ce soir, je reprends celui d'Elma. |
 | 31 | 4 | Minuit | Debout. |
 | 32 | 4 | Maël | Douze. |
 | 33 | 4 | Minuit | Ruben… mon prénom. |

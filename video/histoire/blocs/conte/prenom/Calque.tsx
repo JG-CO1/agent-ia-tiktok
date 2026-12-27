@@ -1,12 +1,12 @@
 /** LE DERNIER PRÉNOM — ce qui se dessine PAR-DESSUS la 3D : la page de manga « BOUM », le nom d'un coup, le carton d'un personnage. PUR : `k` = secondes depuis l'apparition. */
 import React from "react";
 
-export type CalqueVu = { page?: { k: number }; titre?: { txt: string; k: number; D: number; c: string }; carton?: { nom: string; sous?: string; k: number; D: number } };
-const POLICE = "Inter Display, Inter, sans-serif", ENCRE = "#0B0B10", PAPIER = "#F2EDE0", FEU = "#FF6A14";
+export type CalqueVu = { page?: { k: number; v?: "boum" | "crac" }; jour?: { n: number; k: number; D: number; m?: string; regle?: string; grand?: boolean }; titre?: { txt: string; k: number; D: number; c: string }; carton?: { nom: string; sous?: string; k: number; D: number } };
+const POLICE = "Inter Display, Inter, sans-serif", ENCRE = "#0B0B10", PAPIER = "#F2EDE0", FEU = "#FF6A14", CYAN = "#19C4E6";
 const alea = (i: number): number => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const poly = (p: Array<[number, number]>): string => p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 /** Page de manga : 1920 × 1080, le doigt ganté contre le front, la tête part en arrière. */
-const Page: React.FC<{ k: number }> = ({ k }) => {
+const Page: React.FC<{ k: number; v?: "boum" | "crac" }> = ({ k, v = "boum" }) => {
   const f = Math.floor(k * 30), z = f < 1 ? 1.3 : f < 2 ? 1.14 : f < 3 ? 1.05 : 1 + 0.012 * (f - 3), s = Math.max(0, 1 - f / 10) * 26, dx = s * (2 * alea(f * 3) - 1), dy = s * (2 * alea(f * 5 + 1) - 1), C: [number, number] = [1010, 470];
   const traits = Array.from({ length: 92 }, (_, i) => { const a = ((i + 0.8 * alea(i * 3)) / 92) * 2 * Math.PI, r0 = 270 + 250 * alea(i * 7) + (f < 3 ? 60 : 0), r1 = 1500, e = 0.006 + 0.022 * alea(i * 11); return poly([[C[0] + r0 * Math.cos(a), C[1] + r0 * Math.sin(a) * 0.82], [C[0] + r1 * Math.cos(a - e), C[1] + r1 * Math.sin(a - e)], [C[0] + r1 * Math.cos(a + e), C[1] + r1 * Math.sin(a + e)]]); });
   const etoile = (n: number, R: number, r: number, g: number): string => poly(Array.from({ length: n * 2 }, (_, i): [number, number] => { const a = (i / (n * 2)) * 2 * Math.PI + g, q = i % 2 ? r * (0.85 + 0.3 * alea(i + g * 10)) : R * (0.7 + 0.6 * alea(i * 3 + g * 10)); return [C[0] + q * Math.cos(a), C[1] + q * Math.sin(a)]; }));
@@ -19,6 +19,7 @@ const Page: React.FC<{ k: number }> = ({ k }) => {
         <rect x={-300} y={-300} width={2520} height={1680} fill={PAPIER} />
         {trame(-20, -10, 1, 1)}{trame(1950, 1090, -1, -1)}
         {traits.map((t, i) => <polygon key={i} points={t} fill={ENCRE} />)}
+        {v === "boum" ? <>
         {/* la tête de Maël, de profil, qui part en arrière */}
         <g transform="translate(640 560) rotate(-24)">
           <polygon points={poly([[-210, 330], [130, 300], [190, 560], [-330, 600]])} fill={FEU} {...T} />
@@ -37,11 +38,26 @@ const Page: React.FC<{ k: number }> = ({ k }) => {
           {[-10, 62, 134].map((y, i) => <rect key={i} x={-46 + 10 * i} y={y - 6} width={150} height={66} rx={30} fill="#FFFFFF" {...T} />)}
           <path d="M150 -120 V96 M210 -120 V96" stroke={ENCRE} strokeWidth={10} strokeLinecap="round" />
         </g>
-        <polygon points={etoile(13, 250, 92, 0.2)} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} strokeLinejoin="round" /><polygon points={etoile(11, 128, 50, 0.5)} fill={FEU} />
+        </> : <>
+        {/* Iris pliée en deux autour du poing : l'écharpe, les bras et les jambes restent en arrière */}
+        <g transform="translate(60 -10)">
+          <polygon points={poly([[1270, 300], [1010, 130], [700, 90], [960, 210], [760, 250], [1240, 380]])} fill="#FFFFFF" {...T} strokeWidth={12} />
+          <polygon points={poly([[1330, 560], [1450, 660], [1130, 830], [840, 860], [830, 770], [1080, 720]])} fill={ENCRE} {...T} /><polygon points={poly([[850, 750], [740, 742], [700, 880], [860, 884]])} fill={CYAN} {...T} />
+          <polygon points={poly([[1150, 300], [1330, 220], [1540, 330], [1580, 540], [1450, 690], [1290, 640], [1250, 520], [1210, 420]])} fill={CYAN} {...T} /><polygon points={poly([[1390, 262], [1540, 330], [1580, 540], [1450, 690], [1440, 520]])} fill={ENCRE} />
+          <polygon points={poly([[1290, 300], [1350, 380], [1010, 330], [860, 372], [840, 300], [1000, 250]])} fill={ENCRE} {...T} /><rect x={760} y={282} width={110} height={104} rx={26} fill="#FFFFFF" {...T} strokeWidth={13} />
+          <g transform="translate(1170 170) rotate(-16)"><rect x={-130} y={-120} width={260} height={262} rx={24} fill="#FFFFFF" {...T} /><polygon points={poly([[-150, -140], [150, -150], [158, 130], [92, 60], [84, -30], [-20, -70], [-70, 40], [-150, 92]])} fill={ENCRE} {...T} /><polygon points={poly([[-90, -60], [-52, -66], [-78, 46], [-112, 70]])} fill={CYAN} /><ellipse cx={26} cy={22} rx={30} ry={38} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} /><circle cx={16} cy={24} r={7} fill={ENCRE} /><ellipse cx={0} cy={98} rx={28} ry={20} fill={ENCRE} /></g>
+        </g>
+        {/* le poing de Maël */}
+        <g transform="translate(700 520) rotate(-5)">
+          <polygon points={poly([[-900, -210], [-250, -150], [-250, 170], [-900, 250]])} fill={FEU} {...T} /><polygon points={poly([[-900, 60], [-250, 60], [-250, 170], [-900, 250]])} fill={ENCRE} /><polygon points={poly([[-270, -168], [-150, -176], [-150, 190], [-270, 184]])} fill="#FFFFFF" {...T} />
+          <rect x={-150} y={-186} width={380} height={372} rx={56} fill="#FFFFFF" {...T} />{[-168, -84, 0, 84].map((y, i) => <rect key={i} x={70} y={y} width={196} height={86} rx={38} fill="#FFFFFF" {...T} />)}<rect x={-60} y={40} width={210} height={92} rx={42} fill="#FFFFFF" {...T} transform="rotate(-16 40 80)" />
+        </g>
+        </>}
+        <polygon points={etoile(13, 250, 92, 0.2)} fill="#FFFFFF" stroke={ENCRE} strokeWidth={12} strokeLinejoin="round" /><polygon points={etoile(11, 128, 50, 0.5)} fill={v === "boum" ? FEU : CYAN} />
         {[0.7, 1.5, 2.3, 3.6, 4.4, 5.2].map((a, i) => <path key={i} d={fissure(a, i * 17)} fill="none" stroke={ENCRE} strokeWidth={11} strokeLinejoin="bevel" />)}
         <g transform={`translate(1010 960) rotate(-7) scale(${f < 1 ? 1.3 : f < 2 ? 1.15 : 1})`}>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">BOUM</text>
-          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">BOUM</text>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={ENCRE} stroke={ENCRE} strokeWidth={76} strokeLinejoin="round" transform="translate(14 18)">{v === "boum" ? "BOUM" : "CRAC"}</text>
+          <text textAnchor="middle" fontFamily={POLICE} fontWeight={900} fontSize={350} letterSpacing={-8} fill={PAPIER} stroke={ENCRE} strokeWidth={44} strokeLinejoin="round" paintOrder="stroke">{v === "boum" ? "BOUM" : "CRAC"}</text>
         </g>
       </g>
     </svg>
@@ -69,4 +85,17 @@ const Carton: React.FC<{ c: NonNullable<CalqueVu["carton"]>; h: number }> = ({ c
     </div>
   );
 };
-export const Calque: React.FC<{ c: CalqueVu; hauteur: number }> = ({ c, hauteur }) => (<>{c.page ? <Page k={c.page.k} /> : null}{c.titre ? <Titre t={c.titre} h={hauteur} /> : null}{c.carton ? <Carton c={c.carton} h={hauteur} /> : null}</>);
+/** Le jour, en grand, et l'ombre mesurée ; `regle` : la règle du monde, en travers du bas. */
+const Jour: React.FC<{ j: NonNullable<CalqueVu["jour"]>; h: number }> = ({ j, h }) => {
+  const e = 1 + 0.35 * Math.exp(-j.k * 18), o = Math.min(1, j.k * 14) * Math.min(1, Math.max(0, (j.D - j.k) * 12)), t = h * (j.grand ? 0.2 : 0.15), S = { WebkitTextStroke: `${t * 0.13}px ${ENCRE}`, paintOrder: "stroke fill" } as React.CSSProperties;
+  return (
+    <div style={{ position: "absolute", inset: 0, fontFamily: POLICE, fontWeight: 900, color: "#FFFFFF" }}>
+      <div style={{ position: "absolute", left: h * 0.07, top: h * 0.05, opacity: o, transform: `rotate(-3deg) scale(${e})`, transformOrigin: "0 50%", lineHeight: 1 }}>
+        <div style={{ fontSize: t, letterSpacing: -t * 0.03, fontVariantNumeric: "tabular-nums", ...S }}>JOUR <span style={{ color: FEU }}>{j.n}</span></div>
+        {j.m ? <div style={{ fontSize: t * 0.42, marginTop: t * 0.04, color: "#FFD36A", ...S, WebkitTextStroke: `${t * 0.07}px ${ENCRE}` } as React.CSSProperties}>{j.m}</div> : null}
+      </div>
+      {j.regle ? <div style={{ position: "absolute", left: 0, right: 0, bottom: h * 0.075, textAlign: "center", opacity: o, fontSize: h * 0.076, letterSpacing: -h * 0.001, ...S, WebkitTextStroke: `${h * 0.012}px ${ENCRE}` } as React.CSSProperties}>{j.regle}</div> : null}
+    </div>
+  );
+};
+export const Calque: React.FC<{ c: CalqueVu; hauteur: number }> = ({ c, hauteur }) => (<>{c.page ? <Page k={c.page.k} v={c.page.v} /> : null}{c.jour ? <Jour j={c.jour} h={hauteur} /> : null}{c.titre ? <Titre t={c.titre} h={hauteur} /> : null}{c.carton ? <Carton c={c.carton} h={hauteur} /> : null}</>);

@@ -127,7 +127,7 @@ const iris: Piece = (L, sq, T, g, o) => {
     bx(L, [s * 0.215, -0.24, 0], [0.03, 0.46, 0.18], a, "lisse", undefined, j, undefined, false); bx(L, [0, -0.02, 0.2], [0.36, 0.18, 0.07], a, "lisse", undefined, gn, undefined, false); }
   bottes(L, sq, a, 0.32, c, 0);
   bx(L, [0, 1.04, 0], [0.76, 0.24, 0.72], "#F7F9FF", "laine", undefined, M, undefined, false); for (const s of [-1, 1]) ruban(L, M, [s * 0.16, 1.02, -0.36], [s * 0.35, 0, -0.94], T, h, { l: 1.75, w: 0.24, w1: 0.34, m: 9, c: "#F7F9FF", k: "laine", flotte: 0.42, ph: 1 + s * 1.4, ourlet: "#BFE9F5", prise: 1.5 }); // l'écharpe fendue
-  const po = g("#0E2436", 1); for (let i = 0; i < 6; i++) { const u = i / 5; bx(L, [-0.4 + 0.8 * u, 0.88 - 0.22 * u, 0.4 + 0.007 * i], [0.18, 0.16 + 0.34 * u, 0.12], i === 4 ? g("#17B9D6", 1) : i % 2 ? po : nuance(po, 1.4), "mat", [0, 0, 0.18], sq.tete, undefined, false); } bx(L, [0.45, 0.42, -0.02], [0.1, 0.66, 0.76], po, "mat", [0, 0, 0.05], sq.tete, undefined, false); bx(L, [-0.44, 0.68, -0.05], [0.06, 0.24, 0.7], nuance(po, 1.3), "mat", undefined, sq.tete, undefined, false); // coupés en biais : longs d'un côté, ras de l'autre
+  const po = g("#0E2436", 1); for (let i = 0; i < 6; i++) { const u = i / 5; bx(L, [0.4 - 0.8 * u, 0.88 - 0.22 * u, 0.4 + 0.007 * i], [0.18, 0.16 + 0.34 * u, 0.12], i === 4 ? g("#17B9D6", 1) : i % 2 ? po : nuance(po, 1.4), "mat", [0, 0, -0.18], sq.tete, undefined, false); } bx(L, [-0.45, 0.42, -0.02], [0.1, 0.66, 0.76], po, "mat", [0, 0, -0.05], sq.tete, undefined, false); bx(L, [0.44, 0.68, -0.05], [0.06, 0.24, 0.7], nuance(po, 1.3), "mat", undefined, sq.tete, undefined, false); // coupés en biais : longs d'un côté, ras de l'autre
 };
 
 // ------------------------------------------------------------------ Gros Silence
