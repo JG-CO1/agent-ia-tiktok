@@ -86,9 +86,15 @@ Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video
 
 ## Monter la 3D avant la voix
 `python3 tools/voix-estime.py ep007` écrit un minutage estimé (`"estime":true`) sans fabriquer de voix. `voix-importe.py` le remplace ensuite. Ne jamais lancer un rendu final sur un minutage estimé. Longue en chantier : `episodes/longueNNN/ETAT.md`.
+Décor de l'usine (ep007) : `src/lib/usine.tsx` (5 teintes, engrenages, cœur-machine, compteur à chiffres, roue, tapis, presse, frigo, compteur de pouls `Pouls`) ; souris et éléphant dans `betes.tsx`.
 Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphémère, larve, truite, nuée, cœur, chronomètre).
 
 ## Pièges déjà réglés
+- Recherche web : WebSearch ne rend que des titres et des liens, et WebFetch refuse une adresse qui n'est pas sortie d'une recherche (refus = 5 min perdues et un appel compté). Donc 1 recherche puis 2 pages ouvertes par sujet : 15 appels = 5 sujets, pas plus.
+- `mots.py` répondait « ok » sans rien lire dès qu'un plan avait un recul de caméra : réparé le 27 déc., il affiche le nombre de plans lus.
+- `mot("arrête")` ne trouve pas « s'arrête » : écrire le mot avec son apostrophe.
+- Compteur en haut de l'écran (`Pouls`, `Minuteur`) : garder les titres 3D nettement dessous en vertical, et jamais de texte rouge sur décor rouge.
+- `Artifice` proche de la caméra jaunit toute l'image : le mettre à z=-6 ou plus loin, v=4.
 - Image 0 : pas de `flash` ni de flou `zoom` fort à t=0, sinon la première image est blanche. Faire démarrer les gerbes avant 0 (`t+0.42`).
 - Yeux fermés : `Oeil` avec `cligne=1` laisse un trait blanc bizarre, dessiner une paupière à la place (voir `Ephemere`).
 - Erreur React 300 au rendu (pas visible sur les images seules) : un `use…()` placé après un `return null` ou dans un `?:`. Toujours appeler les hooks en haut du composant.

@@ -1,35 +1,65 @@
 {
- "statut": "recherche commencée le 26 déc. 2026 ; tout ce qui n'est pas « ok » doit être confirmé AVANT la voix",
+ "statut": "relu le 27 déc. 2026 : tout est confirmé SAUF les rythmes 600 et 30 coups/min (sources à lire avant la voix)",
  "faits": [
   [
-   "environ 1 milliard de battements par vie chez les mammifères ; humains un peu plus de 2 milliards ; eau propre, médecine, conservation des aliments",
-   "",
+   "environ 1 milliard de battements par vie chez les mammifères",
+   "ordre de grandeur : NPR (G. West) dit plutôt 1,5 milliard, donc garder « en gros » et « une moyenne »",
    "https://www.discovery.com/nature/almost-every-mammal-gets-about-1-billion-heartbeats",
-   "2e source à lire"
+   "ok, 2e source : https://engines.egr.uh.edu/episode/1834"
   ],
   [
-   "souris 600 coups/min, 3 ans",
-   "600 x 525 600 x 3 = 0,95 milliard",
+   "les humains dépassent 2 milliards",
+   "« a little bit more than two billion » ; l'université de Houston dit environ 3 milliards",
+   "https://www.discovery.com/nature/almost-every-mammal-gets-about-1-billion-heartbeats",
+   "ok, 2e source : https://engines.egr.uh.edu/episode/1834"
+  ],
+  [
+   "pourquoi : eau propre, médecine, conservation des aliments",
+   "NPR : médicaments, hygiène, eau propre",
+   "https://www.discovery.com/nature/almost-every-mammal-gets-about-1-billion-heartbeats",
+   "ok, 2e source : https://www.npr.org/transcripts/12877984"
+  ],
+  [
+   "la souris vit 2 ou 3 ans",
+   "« two or three years » ; le lapin, 3 ans chez Discovery",
+   "https://www.npr.org/transcripts/12877984",
+   "ok pour « trois ans » (haut de la fourchette), 2e source souhaitable"
+  ],
+  [
+   "l'éléphant vit 60 ans",
+   "« Elephants normally live for 60 years » ; peut dépasser 80 ans",
+   "https://www.npr.org/transcripts/12877984",
+   "ok"
+  ],
+  [
+   "souris 600 coups/min",
+   "600 x 525 600 x 3 = 946 millions",
    null,
-   "À VÉRIFIER"
+   "À VÉRIFIER (2 sources)"
   ],
   [
-   "éléphant 30 coups/min, 60 ans",
-   "30 x 525 600 x 60 = 0,95 milliard",
+   "éléphant 30 coups/min",
+   "30 x 525 600 x 60 = 946 millions",
    null,
-   "À VÉRIFIER"
+   "À VÉRIFIER (2 sources)"
   ],
   [
-   "1 milliard à 70 coups/min",
-   "27 ans",
-   "calcul",
-   "ok (rythme de 70 à sourcer)"
+   "rythme humain 72 coups/min",
+   "« might beat seventy-two times per minute »",
+   "https://engines.egr.uh.edu/episode/1834",
+   "ok"
   ],
   [
-   "80 battements pendant la vidéo",
-   "durée réelle x 75/60 : à recalculer avec la vraie voix",
+   "1 milliard à 72 coups/min",
+   "26,4 ans, donc « avant trente ans »",
    "calcul",
-   "À VÉRIFIER"
+   "ok"
+  ],
+  [
+   "compteur à l'écran et « environ 80 battements »",
+   "72 x durée / 60 = 80 à 67 s ; à recalculer avec la vraie voix",
+   "calcul",
+   "ok sur le minutage estimé"
   ]
  ]
 }
