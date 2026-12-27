@@ -19,7 +19,7 @@ if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_US
 import { chaine } from "./lib/config";
 import { listEpisodes, loadEpisode, readEpisodeRaw, readJson, saveEpisode, journal } from "./lib/episodes";
 import { DATA_DIR, episodeDir, episodeFile, ROOT } from "./lib/paths";
-import { EpisodeSchema, narration } from "./schema/episode";
+import { EpisodeSchema, narration, type Episode } from "./schema/episode";
 
 type Flags = Record<string, string | boolean>;
 function parseArgs(argv: string[]) {
@@ -240,7 +240,8 @@ async function main() {
       const [id, url, name] = args;
       if (!id || !url || !name) throw new FmError("Usage : capture <id> <url> <nom.png>");
       const { capturePage } = await import("./render/capture");
-      await capturePage(loadEpisode(id), url, name, { selector: flags.selecteur as string | undefined, height: flags.hauteur ? Number(flags.hauteur) : undefined });
+      // Lecture sans validation : la capture se fait souvent sur le squelette, avant l'écriture des scènes
+      await capturePage(readEpisodeRaw(id) as Episode, url, name, { selector: flags.selecteur as string | undefined, height: flags.hauteur ? Number(flags.hauteur) : undefined });
       return;
     }
 

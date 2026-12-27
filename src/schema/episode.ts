@@ -332,6 +332,7 @@ export const EpisodeSchema = z
       }
     }
     const first = ep.scenes[0];
+    if (!first) return; // squelette : « scenes » vide est déjà signalé par le schéma
     // Depuis le 2026-12-08 la 1re scène peut montrer directement le résultat (capture, chiffre, avant/après, terminal, code).
     if (!PREMIERES_SCENES.has(first.type))
       ctx.addIssue({ code: "custom", message: `la première scène doit être de type ${[...PREMIERES_SCENES].join(", ")}` });

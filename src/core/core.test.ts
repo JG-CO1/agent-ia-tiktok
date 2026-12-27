@@ -393,3 +393,10 @@ test("fumée devant Ecto : elle s'efface avant d'atteindre la zone des titres", 
   assert.equal(opaciteDevant(1000), 1);
   assert.ok(opaciteDevant(850) > 0 && opaciteDevant(850) < 1);
 });
+
+test("squelette sans scène : refusé avec un message clair, sans planter", () => {
+  // constaté les 25 et 26/12/2026 : « Cannot read properties of undefined (reading 'type') » pendant fm capture
+  const r = EpisodeSchema.safeParse({ ...structuredClone(demo), scenes: [] });
+  assert.equal(r.success, false);
+  assert.ok(r.error!.issues.some((i) => i.path[0] === "scenes"));
+});
