@@ -33,7 +33,7 @@ export const PLANS: PlanLong[] = [
   PA("A9", "une seule médaille tinte", I.ting - 0.12, (T, _t, p) => { const q = pt(minuit(T).sq.torse, [0.3, 0.59, 0.4]); return [vise(add(q, V([-1.0, 0.42, 1.5], [-0.85, 0.36, 1.25], p)), q, 27, 0.5, 0.5), q, { flou: 0.7, tr: 0 }]; }),
   PA("A10", "il se penche", 11.0, (_T, _t, p) => [vise(V([-1.6, 1.35, 5.3], [-1.5, 1.4, 4.7], lisse(p)), [1.15, 2.05, -1], 46, 0.5, 0.5), [1.2, 2, -1], { flou: 0.2 }]),
   PA("A11", "une seconde", 11.82, (T, _t, p) => [vise(V([-1.35, 1.75, 3.3], [-1.05, 1.8, 2.7], p), [0.95, 2.5, -1], 40, 0.5, 0.5), [0.8, 2.4, -1], { flou: 0.4, tr: 0, calque: T >= I.page ? { page: { k: T - I.page } } : nom(T, "UNE SECONDE", 11.95, 0.7, "#B48CFF") }]),
-  PA("A13", "à travers la laverie", I.vol, (T) => { const x = T0(T)[0]; return [vise([x + 2.6, 1.5, 6.2], [x - 0.3, 2.1, -1], 48, 0.5, 0.52), [x, 2, -1], { flou: 0.15 }]; }),
+  PA("A13", "à travers la laverie", I.vol, (T) => { const x = T0(T)[0]; return [vise([x + 2.6, 1.5, 6.2], [x - 0.3, 2.1, -1], 48, 0.5, 0.52), [x, 2, -1], { flou: 0.15, expo: 1 - 0.52 * k01(T, 13.2, 13.42) /* la laverie toute blanche ne doit pas éblouir */ }]; }),
   PA("A14", "l'arrêt de tram", I.v3 + 0.02, (T) => { const x = T0(T); return [vise([-58.5, 1.15, 2.2], [mel(-46, -52, k01(T, I.tram, I.sol + 0.1)), mel(2, 1.2, k01(T, I.tram, I.sol)), -1.2], 46, 0.5, 0.52), x, { flou: 0.2 }]; }),
   PA("A15", "il glisse dans la mousse", 14.42, (T) => [vise([-54.6, 1.0, 5.2], [mel(-54.4, -56.0, k01(T, 14.42, 15.1)), 1.0, -1], 46, 0.5, 0.55), [-55.6, 0.6, -1]]),
   PA("A16", "il se relève", 15.55, (_T, _t, p) => [vise(V([-52.4, 0.85, 3.8], [-52.9, 0.8, 3.4], p), [-56.3, 1.55, -1], 46, 0.5, 0.5), [-56.4, 1.3, -1]]),
