@@ -42,3 +42,16 @@ python3 scripts/longue/son_souple.py <musique.mp3>           # la musique n'est 
 ## Captures de mouvement : source et droits
 Base de Carnegie Mellon University (mocap.cs.cmu.edu), version BVH de B. Hahne. Sa notice dit : « This data is free for use in research and commercial projects worldwide. » La base brute n'est pas dans le dépôt, seulement le combat cuit. Mention demandée par ses auteurs :
 > The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+## Version 3 : plan de reprise (en pause depuis le 27 déc. 2026, 19 h 47)
+Demande de Gabriel sur la version 2 : une aura qui se dégage des coups, plus de rapidité, des jambes vivantes, plus rien au-dessus des
+têtes, musique et coups plus forts, drops calés sur les coups, décor plein qui casse quand il y a de la force. Rien n'est commencé dans le code.
+1. **Tempo** : musique à 176 BPM, grille d'un demi-temps (0,1705 s), drops aux mesures 12, 28, 34 et 36. Accélérer entre les coups pour poser
+   chaque impact sur la grille (dans `combat.ts`) ; arrêts sur impact plus courts ; musique coupée un demi-temps avant chaque gros coup, puis drop dessus.
+2. **Jambes** : jeu de jambes calculé (bassin plus bas de 3 à 8 cm, pas alternés, pivots) dans `duel.py`, à la place de `plante` pendant la boxe ;
+   plus de coups de pied (prises 135_04 à 3,12 / 4,86 / 6,77 s et 135_07 à 0,99 / 3,68 / 6,43 / 9,38 s).
+3. **Aura** : coque colorée autour du membre qui frappe, anneau et éclat à l'impact, en continu (pas de clignotement).
+4. **Noms** : retirer `noms` dans `PLANS` et `effets`.
+5. **Décor** : toit rempli (caisses, conduits, antennes, lampes, guirlandes, distributeur) ; le coup de pied casse les caisses, l'uppercut fend la
+   dalle, le double coup souffle les vitres, le K.-O. crève la citerne.
+6. **Son** : coups plus forts (saturation douce), crêtes à −3 dBFS au plus. Sortie dans `histoires/sorties/essai-aura/`.
