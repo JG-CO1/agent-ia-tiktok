@@ -5,7 +5,7 @@ toute publication.
 
 ## Ce que Gabriel a demandé
 - La recette est dans la skill `recette-mondes-impossibles`. On reprend une méthode, jamais une histoire, un personnage ou une image.
-- Voix du narrateur : très aiguë et accélérée (effet « x2 »), mais tout doit se comprendre. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
+- Voix du narrateur : accélérée (effet « x2 »), mais PAS trop aiguë (autour de 250 Hz de médiane), et tout doit se comprendre. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
 - Avec cette voix rapide, il faut environ 500 mots pour tenir 2 minutes.
 
 ## La fabrique
@@ -31,5 +31,7 @@ La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes,
 ## Réglages du premier test (27 décembre 2026)
 - Voix : 37 phrases dites une par une avec la même voix de référence, puis vitesse × 1,75 et un peu moins aigu que la bande accélérée (-1,5 demi-ton).
   Résultat : 533 mots en 2 min 05, hauteur médiane 367 Hz, 92 % des mots reconnus par l'écoute automatique (93 % à vitesse normale).
+- **Retour de Gabriel sur ce premier test : vitesse gardée (« ça rajoute un truc »), mais voix « beaucoup trop aiguë, insupportable limite ».**
+  Version 2 : même vitesse (× 1,75), hauteur ramenée à celle d'un vrai enfant, 252 Hz de médiane (`voix.py … 1.75 -8.04`). Le minutage ne change pas : seul le son est refait.
 - Voix locale pour l'essai seulement : une vidéo publiable passe par ElevenLabs (règle du dépôt), avec le même traitement `voix.py`.
 - Musique 11 dB sous la voix ; crêtes sous -3 dBFS.

@@ -1,9 +1,9 @@
 """Vidéo test « monde impossible » : recolle les tranches, encode, pose les deux sons, contrôle.
-   assembler.py <dossier des tranches> <nombre d'images> [fix <début>] …
+   assembler.py <dossier des tranches> <nombre d'images> [_V2 …] [encore]
    Tranches : NNNN.mp4 (NNNN = numéro de la première image) ; fix_NNNN.mp4 remplace les images de même numéro."""
 import subprocess, sys, glob, os, re, itertools
 from concurrent.futures import ThreadPoolExecutor
-D, N = sys.argv[1], int(sys.argv[2]); S = "histoires/sorties/monde-mer"; run = lambda *a: subprocess.run(a, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+D, N = sys.argv[1], int(sys.argv[2]); NOM = "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES" + next((a for a in sys.argv[3:] if a.startswith("_V")), ""); S = "histoires/sorties/monde-mer"; run = lambda *a: subprocess.run(a, stdin=subprocess.DEVNULL, capture_output=True, text=True)
 nb = lambda f: int(run("ffprobe", "-v", "error", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", f).stdout.strip().strip(","))
 T = sorted((int(os.path.basename(f)[:-4]), nb(f), f) for f in glob.glob(D + "/[0-9]*.mp4")); F = sorted((int(re.findall(r"\d+", os.path.basename(f))[0]), nb(f), f) for f in glob.glob(D + "/fix_*.mp4"))
 qui = [None] * N  # pour chaque image : (fichier, rang)
@@ -26,7 +26,7 @@ def essai(a):
     src, c, l = a; f = f"{D}/{src}_{c}_{l}.m4a"
     run("ffmpeg", "-y", "-v", "error", "-i", f"{S}/{src}.wav", "-af", f"alimiter=level=0:limit={l}:attack=3:release=50,aresample=48000:resampler=soxr", "-c:a", "aac", "-aac_coder", c, "-b:a", "256k", "-cutoff", "17000", f)
     t = run("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-").stderr[-600:]; return float(re.search(r"I:\s+(-?[\d.]+)", t)[1]), float(re.search(r"Peak:\s+(-?[\d.]+)", t)[1]), f
-for src, nom in (("mixe", "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES"), ("bruitages", "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES_SANS_MUSIQUE")):
+for src, nom in (("mixe", NOM), ("bruitages", NOM + "_SANS_MUSIQUE")):
     with ThreadPoolExecutor(3) as p: R = list(p.map(essai, itertools.product([src], ["twoloop", "fast"], ["0.70", "0.64", "0.58"])))
     ok = sorted(r for r in R if r[1] <= -3); assert ok, sorted(R, key=lambda r: r[1])[:3]
     run("ffmpeg", "-y", "-v", "error", "-i", img, "-i", ok[-1][2], "-map", "0:v", "-map", "1:a", "-c", "copy", "-t", f"{N / 30:.3f}", "-movflags", "+faststart", f"{S}/{nom}.mp4")
