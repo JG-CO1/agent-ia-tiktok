@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-25-2-small-business-factures-service",
-      "titre": "Qui te doit de l'argent ? Claude prépare les relances",
-      "format": "business",
-      "heure_tiktok": "2026-12-25T13:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Avec le plugin Small Business, Claude peut préparer tes relances de factures en retard, et rien ne part sans ton accord. Idée de service à tester : tu la proposerais à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #facturation #apprendresurtiktok",
-      "commentaire_epingle": "À qui tu proposerais ce service ?"
-    },
-    {
       "id": "2026-12-25-3-claude-3d-builds-impression",
       "titre": "Décris un objet, Claude le modélise pour ton imprimante 3D",
       "format": "actu",
