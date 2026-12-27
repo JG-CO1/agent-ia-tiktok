@@ -199,7 +199,7 @@
     ],
     "commentaire_epingle": "Quels deux projets tu ferais parler entre eux ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 143,
@@ -209,9 +209,9 @@
     "youtube": {
       "id": "6PAEGRb1x3Q",
       "url": "https://youtube.com/shorts/6PAEGRb1x3Q",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-27T17:15:00Z",
-      "verifie_le": "2026-12-24T17:51:00.614Z"
+      "verifie_le": "2026-12-27T18:01:18.678Z"
     },
     "instagram": {
       "conteneur": "18184639441415126",
@@ -286,6 +286,11 @@
       "date": "2026-12-27T17:16:02.853Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-27T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhdcO88JeEy/"
+    },
+    {
+      "date": "2026-12-27T18:01:18.678Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
