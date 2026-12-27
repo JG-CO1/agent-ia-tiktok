@@ -44,6 +44,7 @@ Base de Carnegie Mellon University (mocap.cs.cmu.edu), version BVH de B. Hahne. 
 > The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 ## Version 3 « aura » (27 déc. 2026, reprise à la demande de Gabriel)
+**VALIDÉE par Gabriel le 27 décembre au soir : « Parfait le combat ! ». C'est le modèle à suivre pour tous les combats des vidéos longues.**
 Sa demande : une aura qui se dégage des coups, plus de rapidité, des jambes qui bougent, plus rien au-dessus des têtes, musique et coups plus forts,
 drops calés sur les coups, décor plein que les gros coups abîment.
 1. **Tempo** (`combat.ts`, `RDV`) : funk à 176 à la minute ; chaque impact tombe sur un demi-temps (0,17 s), les gros sur le premier temps d'une mesure.
