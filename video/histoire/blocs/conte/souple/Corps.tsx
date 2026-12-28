@@ -9,7 +9,7 @@ import { J, peau, point, qv, type Creux, type Pose } from "./squelette";
 import { texVisage, type Mine } from "./visage";
 
 export type Lumieres = { /** d'où vient la grande lumière */ cle: V3; cleC: V3; ombreC: V3; /** liserés : direction, couleur */ l1: V3; c1: V3; l2: V3; c2: V3 };
-export type EtatCorps = { qui: string; pose: Pose; avant: Pose; dt: number; mine: Mine; creux?: Creux[]; etire?: number; /** 0..1 : tout devient blanc (image du choc) */ blanc?: number; tremble?: V3; /** le point chaud de la douleur (monde) */ brulures?: Array<{ p: V3; k: number; r: number }>; /** traces laissées (repère bras en croix) */ traces?: Array<{ p: V3; k: number }>; /** 0..1,5 : les braises des bandes, les liserés d'Iris */ feu?: number; aura?: EtatAura };
+export type EtatCorps = { qui: string; pose: Pose; avant: Pose; dt: number; mine: Mine; creux?: Creux[]; etire?: number; /** 0..1 : tout devient blanc (image du choc) */ blanc?: number; tremble?: V3; /** le point chaud de la douleur (monde) */ brulures?: Array<{ p: V3; k: number; r: number }>; /** traces laissées (repère bras en croix) */ traces?: Array<{ p: V3; k: number }>; /** 0..1,5 : les braises des bandes, les liserés d'Iris */ feu?: number; aura?: EtatAura; /** morceaux à cacher (le chapeau envolé) */ sans?: string[] };
 const VERT = `attribute vec3 aT; attribute vec3 aNT; attribute vec3 aC; varying vec3 vT; varying vec3 vNT; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec2 vU;
 void main() { vT = aT; vNT = aNT; vC = aC; vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FRAG = `precision highp float; varying vec3 vT; varying vec3 vNT; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec2 vU;
@@ -67,7 +67,7 @@ export const CorpsSouple: React.FC<{ e: EtatCorps; l: Lumieres; px?: number; ref
       if (x.trait) { const u = (x.trait.material as THREE.ShaderMaterial).uniforms; u.uPx.value = px; u.uR.value.set(taille.width, taille.height); } x.mir.visible = reflet; for (const q of x.coques) { q.visible = !!e.aura && e.aura.k + e.aura.km > 0.02; if (e.aura) regleAura(q.material as THREE.ShaderMaterial, e.aura); }
     }
   });
-  return <>{tout.map((x) => <React.Fragment key={x.m.nom}><primitive object={x.corps} />{x.trait && <primitive object={x.trait} />}<primitive object={x.mir} />{x.coques.map((q, i) => <primitive key={i} object={q} />)}</React.Fragment>)}</>;
+  return <>{tout.filter((x) => !e.sans?.includes(x.m.nom)).map((x) => <React.Fragment key={x.m.nom}><primitive object={x.corps} />{x.trait && <primitive object={x.trait} />}<primitive object={x.mir} />{x.coques.map((q, i) => <primitive key={i} object={q} />)}</React.Fragment>)}</>;
 };
 
 /** Un ruban plein, lumineux, transparent aux bords : traînée d'un poing, d'un pied. Points du plus récent au plus ancien, largeur en mètres. */

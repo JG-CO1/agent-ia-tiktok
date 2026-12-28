@@ -69,6 +69,26 @@ class Combattant:
     def danse(s, T0, T1, cadence=2.3, bas=0.075):
         """le jeu de jambes entre T0 et T1 (voir jambes.py)."""
         s.danses.append((T0, T1, cadence, bas)); return s
+    def pose_cles(s, cles, vers):
+        """la statue : un corps droit, posé par clés (jamais une capture). cles [(T, {x, z, bas, dos, tour, cote, tete, regard, G, D}, allure)] ;
+        G, D : où va la main, dans le repère du corps qui regarde +z ; allure > 1 : le geste part tard et claque."""
+        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
+        for k, v0 in etat.items():
+            v0 = np.atleast_1d(np.array(v0, float)); X = np.tile(v0, (s.N, 1)); T0, p = -1.0, v0
+            for T, d, al in cles:
+                if k not in d: continue
+                b = np.atleast_1d(np.array(d[k], float)); dep = max(T0, T - al); q = lisse((t - dep) / max(T - dep, 1e-3)) ** (1.0 if al > 0.4 else 1.5); m = t >= dep; X[m] = (X[m][:1] if m.any() else p) * (1 - q[m, None]) + b * q[m, None]; T0, p = T, b
+            n = np.hanning(9); n /= n.sum(); V[k] = np.stack([np.convolve(np.pad(X[:, i], 4, mode="edge"), n, "valid") for i in range(X.shape[1])], 1)
+        r = 0.6 * np.sin(t * 1.9); f = lambda k: V[k][:, 0]; ax = lambda a, i: de_vec(np.radians(a)[:, None] * np.eye(3)[i]); D = np.tile(np.eye(3), (s.N, 22, 1, 1)); Y = ry(np.full(s.N, float(vers)))
+        for o, kd in (("dos1", 0.3), ("dos2", 0.6), ("torse", 1.0), ("cou", 1.0), ("tete", 1.0), ("clavG", 1.0), ("clavD", 1.0)): D[:, I[o]] = ax(f("tour") * kd, 1) @ ax((f("dos") + r) * kd, 0) @ ax(f("cote") * kd, 2)
+        D[:, I["cou"]] = ax(f("tour") * 0.35, 1) @ ax(f("dos") * 0.7 + f("tete") * 0.4, 0); D[:, I["tete"]] = ax(f("regard"), 1) @ ax(f("dos") * 0.2 + f("tete"), 0) @ ax(f("cote") * 0.4, 2)
+        for g, q in (("G", 1), ("D", -1)):
+            D[:, I["bras" + g]] = D[:, I["torse"]] @ de_vec(np.radians(np.tile([[0, 0, -70.0 * q]], (s.N, 1)))); D[:, I["avb" + g]] = D[:, I["torse"]] @ ax(np.full(s.N, -25.0), 0) @ de_vec(np.radians(np.tile([[0, 0, -70.0 * q]], (s.N, 1)))); D[:, I["main" + g]] = D[:, I["avb" + g]]
+            for o, a in (("cuisse", -3.0), ("jambe", 4.0)): D[:, I[o + g]] = de_vec(np.radians(np.tile([[a, 0, 5.0 * q]], (s.N, 1))))
+        H = np.zeros((s.N, 3)); H[:, 1] = 1.005 - f("bas"); P = pose(D, H)
+        for g in "GD": deux_os(D, P, I["bras" + g], I["avb" + g], I["main" + g], V[g], np.ones(s.N)); D[:, I["main" + g]] = D[:, I["avb" + g]]; P = pose(D, H)
+        for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.tile([q * 0.17, 0.085, 0.03 * q], (s.N, 1)), np.ones(s.N))
+        s.D = Y[:, None] @ D; s.H = np.stack([s.depart[0][0] + f("x"), H[:, 1], s.depart[0][2] + f("z")], 1); s.pied[:] = 1; s.fin = 0; return s
     def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
     def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]
 
@@ -85,14 +105,19 @@ def cible(d, T, ou, u):
     if ou == "menton": return P[I["tete"]] + D[I["tete"]] @ [0, 0.06, 0.05] - u * 0.16 - np.array([0, 0.13, 0])
     if ou == "ventre": return P[I["dos2"]] - u * 0.2
     if ou == "cotes": return (P[I["dos2"]] + P[I["torse"]]) / 2 - u * 0.2
+    if ou == "nuque": return P[I["tete"]] + D[I["tete"]] @ [0, 0.36, -0.02] - u * 0.09
+    if ou.startswith("doigt"): g = ou[-1]; return P[I["main" + g]] + D[I["main" + g]] @ [0.28 if g == "G" else -0.28, 0, 0]   # le bout du doigt tendu
     if ou == "garde": return (P[I["mainG"]] + P[I["mainD"]]) / 2 - u * 0.07
     raise KeyError(ou)
 
+ECH, FIGE, BRAS_SEUL = {}, set(), set()   # taille à l'écran d'un combattant (Minuit : 1,32), et ceux qui frappent sans bouger les pieds
+def grand(n, h, p): e = ECH.get(n, 1.0); b = np.array([h[0], 0, h[2]]); return b + e * (p - b)   # du squelette au monde
+def petit(n, h, p): e = ECH.get(n, 1.0); b = np.array([h[0], 0, h[2]]); return b + (p - b) / e
 COUPS = []
 def coup(T, att, dfn, m, ou, clip, cles, dir=None, mir=False, force=1.0, decale=(0, 0, 0), touche=True, fondu=0.24, ik=0.13):
     """m du clip atteint `ou` sur le défenseur à l'instant T (le défenseur doit déjà avoir sa piste). dir : direction du coup (radians)."""
     if dir is None: a, b = np.array(att.xz(T - 0.3)), np.array(dfn.xz(T)); dir = float(np.arctan2(b[0] - a[0], b[1] - a[1]))
-    u = u2(dir); c = cible(dfn, T, ou, u) + decale; att.joue(clip, cles, vers=dir, ancre=(T, m, (c[0], c[2])), mir=mir, fondu=fondu)
+    u = u2(dir); c = grand(dfn.nom, np.array([dfn.xz(T)[0], 0, dfn.xz(T)[1]]), cible(dfn, T, ou, u)) + decale; att.joue(clip, cles, vers=dir, ancre=(T, m, (c[0], c[2])), mir=mir, fondu=fondu)
     co = dict(T=T, qui=att.nom, sur=dfn.nom, m=m, ou=ou, p=[round(float(x), 3) for x in c], u=[round(float(x), 3) for x in u], force=force, touche=touche); COUPS.append(co); att.ik.append((T, m, np.array(decale, float), ik if touche else 0, dfn.nom, ou, u, co)); return u
 
 
@@ -141,16 +166,17 @@ def ouvre(c, d, R, T, plein=0.47, l0=0.34, l1=0.5):
     s_ = np.sign(R[d.nom][1][i, 0] - R[c.nom][1][i, 0]); R[c.nom][1][:, 0] -= s_ * r / 2 * k; R[d.nom][1][:, 0] += s_ * r / 2 * k; print(f"  coup double {T:.2f}s : épaule-visage {E}, écartés de {r:+.2f} m")
 def touche(c, coup_, R, racine=True):
     """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant. racine : tout le corps avance, sinon le bras seul finit le geste."""
-    T, m, dec, l, dfn, ou, u, co = coup_; D, H = R[c.nom]; t = np.arange(len(H)) * DT; i = int(round(T * FPS)); Do, Ho = R[dfn]; but = cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, ou, u) + dec
+    T, m, dec, l, dfn, ou, u, co = coup_; D, H = R[c.nom]; t = np.arange(len(H)) * DT; i = int(round(T * FPS)); Do, Ho = R[dfn]; but = grand(dfn, Ho[i], cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, ou, u)) + dec; e_ = ECH.get(c.nom, 1.0); racine = racine and c.nom not in FIGE and co is not None and T not in BRAS_SEUL; loin = lambda: petit(c.nom, H[i], but) - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
     if co is not None: co["p"] = [round(float(x), 3) for x in but]
     if not l: return 0.0
-    ec = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]; k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.03) / (l * 0.9))) * (np.abs(t - T) < l * 1.6); g = m[-1]; a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]
+    ec = loin(); k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.03) / (l * 0.9))) * (np.abs(t - T) < l * 1.6); g = m[-1]; a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]
     L = 0.3; kr = np.where(t < T, lisse(1 - (T - t) / L), lisse(1 - (t - T - 0.06) / 0.45)); e2 = ec
-    if racine: part = max(0, 1 - 0.08 / max(np.linalg.norm(ec[[0, 2]]), 1e-6)); H += kr[:, None] * ec * [part, 0, part]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+    if racine: part = max(0, 1 - 0.08 / max(np.linalg.norm(ec[[0, 2]]), 1e-6)); H += kr[:, None] * ec * [part, 0, part] * e_; e2 = loin()
+    if ou.startswith("doigt"): D[:, d] = de_vec(vers_vec(D[:, b] @ D[:, d].transpose(0, 2, 1)) * np.clip(k * 1.6, 0, 1)[:, None]) @ D[:, d]; e2 = loin()   # contre un doigt, le poignet reste droit
     for tour in range(9):
         if np.linalg.norm(e2) < 0.006: break
-        if tour in (3, 6) and racine: H += kr[:, None] * e2 * [1.1, 0, 1.1]; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0] # trop court : tout le corps avance encore
-        ext = D[:, d].copy(); P = pose(D, H); deux_os(D, P, a, b, d, P[:, d] + e2, k); D[:, d] = ext; e2 = but - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+        if tour in (3, 6) and racine: H += kr[:, None] * e2 * [1.1, 0, 1.1] * e_; e2 = loin() # trop court : tout le corps avance encore
+        ext = D[:, d].copy(); P = pose(D, H); deux_os(D, P, a, b, d, P[:, d] + e2, k); D[:, d] = ext; e2 = loin()
     return float(np.linalg.norm(ec))
 def contacts(cs, R, seul=False):
     """tous les coups dans l'ordre, chacun sur le corps tel que les échanges précédents l'ont laissé ; trois passes, le bras seul après la première."""
@@ -169,7 +195,7 @@ def detors(D):
 def verifie(cs, R):
     for T, c, q in sorted([(q[0], c, q) for c in cs for q in c.ik], key=lambda e: e[0]):
         if not q[3]: continue
-        i = int(round(T * FPS)); D, H = R[c.nom]; Do, Ho = R[q[4]]; but = cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, q[5], q[6]) + q[2]; P = pose(D[i:i + 1], H[i:i + 1]); x = membre(D[i:i + 1], P, q[1])[0]; ep = P[0, I[("bras" if q[1].startswith("poing") else "cuisse") + q[1][-1]]]
+        i = int(round(T * FPS)); D, H = R[c.nom]; Do, Ho = R[q[4]]; but = petit(c.nom, H[i], grand(q[4], Ho[i], cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, q[5], q[6])) + q[2]); P = pose(D[i:i + 1], H[i:i + 1]); x = membre(D[i:i + 1], P, q[1])[0]; ep = P[0, I[("bras" if q[1].startswith("poing") else "cuisse") + q[1][-1]]]
         print(f"  {T:.2f}s {c.nom} {q[1]} -> {q[5]} : à {100 * np.linalg.norm(but - x):.1f} cm du contact, membre tendu à {100 * np.linalg.norm(x - ep):.0f} cm")
 
 
@@ -290,7 +316,7 @@ def regarde(c, D, H, Pautre, fixes=()):
     for T0, T1, f, L in [*fixes, *[(a - 0.3, b + 0.5, 0.0, 0.7) for a, b in c.vols]]: w = lisse((t - T0) / 0.5) * lisse((T1 - t) / 0.4); k = k * (1 - w) + f * w; lim = lim * (1 - w) + L * w
     k = np.convolve(np.pad(k, 8, mode="edge"), np.hanning(17) / np.hanning(17).sum(), "valid"); av = D[:, I["tete"]][:, :, 2]; d = unit(Pautre[:, I["tete"]] + [0, 0.1, 0] - P[:, I["tete"]] - [0, 0.1, 0]); d = np.stack([np.convolve(np.pad(d[:, i], 12, mode="edge"), np.hanning(25) / np.hanning(25).sum(), "valid") for i in range(3)], 1)
     v = vers_vec(vise(av, unit(d))); m = np.linalg.norm(v, axis=1, keepdims=True); f = k[:, None] * np.minimum(1, lim[:, None] / np.maximum(m, 1e-6)) * lisse((2.6 - m) / 0.5); D[:, I["tete"]] = de_vec(v * f) @ D[:, I["tete"]]; D[:, I["cou"]] = de_vec(v * f * 0.45) @ D[:, I["cou"]]
-def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, reperes=None):
+def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, reperes=None, place=None):
     """demi_tour = dx : tout le combat tourne de 180° et se décale (x du décor = dx - x)."""
     import multiprocessing as mp
     with mp.get_context("fork").Pool(len(cs)) as p: R = {n: (D, H, w) for n, D, H, w in p.map(_un, [(c, obstacles.get(c.nom, ())) for c in cs])}
@@ -308,6 +334,9 @@ def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, re
     if demi_tour is not None:
         K = np.array([-1, 1, -1.0]); R = {n: (np.diag(K) @ D, H * K + [demi_tour, 0, 0]) for n, (D, H) in R.items()}
         for q in COUPS: q["p"] = [demi_tour - q["p"][0], q["p"][1], -q["p"][2]]; q["u"] = [-q["u"][0], q["u"][1], -q["u"][2]]
+    if place is not None:   # tout le combat se pose à cet endroit du décor
+        R = {n: (D, H + np.array(place, float)) for n, (D, H) in R.items()}
+        for q in COUPS: q["p"] = [round(a + b, 3) for a, b in zip(q["p"], place)]
     if sortie:
         import base64
         o = {"fps": FPS, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "reperes": {k: round(float(v), 4) for k, v in (reperes or {}).items()}, "pistes": {}}
