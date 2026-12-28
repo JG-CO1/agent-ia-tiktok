@@ -8,6 +8,8 @@ import {Film005, D005} from "./ep005";
 import {Film006, D006} from "./ep006";
 import {Film007, D007} from "./ep007";
 import {Film008, D008} from "./ep008";
+import {Film009, D009} from "./ep009";
+import {Film010, D010} from "./ep010";
 import {Liens001, DL1} from "./liens001";
 import {Longue001, DL} from "./longue001";
 import {MiniLongue001} from "./longue001/Mini";
@@ -21,7 +23,9 @@ const Racine:React.FC=()=><>
   <Composition id="ep006" component={Film006} width={1080} height={1920} fps={30} durationInFrames={Math.round(D006*30)} defaultProps={{}}/>
   <Composition id="ep007" component={Film007} width={1080} height={1920} fps={30} durationInFrames={Math.round(D007*30)} defaultProps={{}}/>
   <Composition id="ep008" component={Film008} width={1080} height={1920} fps={30} durationInFrames={Math.round(D008*30)} defaultProps={{}}/>
-  {([["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{}}/>)}
+  <Composition id="ep009" component={Film009} width={1080} height={1920} fps={30} durationInFrames={Math.round(D009*30)} defaultProps={{}}/>
+  <Composition id="ep010" component={Film010} width={1080} height={1920} fps={30} durationInFrames={Math.round(D010*30)} defaultProps={{}}/>
+  {([["ep010-large",Film010,D010],["ep009-large",Film009,D009],["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{}}/>)}
   <Composition id="longue001" component={Longue001} width={1920} height={1080} fps={30} durationInFrames={DL}/>
   <Still id="mini-longue001" component={MiniLongue001} width={1920} height={1080}/>
   <Still id="mini-ep002" component={Mini002} width={1080} height={1920}/>

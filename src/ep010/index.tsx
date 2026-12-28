@@ -1,0 +1,10 @@
+import voix from "../../episodes/ep010/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {Date1} from "../lib/banquise";
+import {doux} from "../lib/marque";
+import {entre, lerp, pic} from "../lib/plan";
+import {pA,pB,pB2,pC,pC2,pD,pE,pE2,pF,pF2,pG,pH,pI,pI2,pI3,pJ,pK,pK2,pL,pL2,pM,pN,pO,pO2,pP,pP2,pQ,pQ2,pR,pR2} from "./actes";
+/** Le requin du Groenland. Compteur d'années : 2016 (l'étude) moins 272 ans = 1744. */
+export const {Film:Film010,DUREE:D010}=film(voix as Voix,({deb,mot})=>[[0,pA,"ne",1.25,-0.6],[deb("nage")-0.05,pB,"nage",1.25,-0.6],[mot("nage","Là")-0.08,pB2,"nage",1.25,-0.6],[deb("voici")-0.05,pC,"voici",1.25,-0.6],[mot("voici","Et")-0.08,pC2,"voici",1.25,-0.6],[deb("bougies")-0.05,pD,"bougies",1.25,-0.6],[deb("oeil")-0.05,pE,"oeil",1.25,-0.6],[mot("oeil","centre")-0.25,pE2,"oeil",1.25,-0.6],[deb("carbone")-0.05,pF,"carbone",1.25,-0.6],[mot("carbone","Et")-0.08,pF2,"carbone",1.25,-0.6],[deb("age")-0.05,pG,"age",1.25,-0.6],[deb("marge")-0.05,pH,"marge",1.25,-0.6],[deb("ampoule")-0.05,pI,"ampoule",1.25,-0.6],[mot("ampoule","train")-0.25,pI2,"ampoule",1.25,-0.6],[mot("ampoule","requin")-0.25,pI3,"ampoule",1.25,-0.6],[deb("napoleon")-0.05,pJ,"napoleon",1.25,-0.6],[deb("froid")-0.05,pK,"froid",1.25,-0.6],[mot("froid","Dans")-0.08,pK2,"froid",1.25,-0.6],[deb("grandit")-0.05,pL,"grandit",1.25,-0.6],[mot("grandit","Tes")-0.08,pL2,"grandit",1.25,-0.6],[deb("amour")-0.05,pM,"amour",1.25,-0.6],[deb("ado")-0.05,pN,"ado",1.25,-0.6],[deb("calme")-0.05,pO,"calme",1.25,-0.6],[mot("calme","avance")-0.25,pO2,"calme",1.25,-0.6],[deb("filet")-0.05,pP,"filet",1.25,-0.6],[mot("filet","filet")-0.25,pP2,"filet",1.25,-0.6],[deb("siecles")-0.05,pQ,"siecles",1.25,-0.6],[mot("siecles","Et")-0.08,pQ2,"siecles",1.25,-0.6],[deb("poli")-0.05,pR,"poli",1.25,-0.6],[mot("poli","connu")-0.3,pR2,"poli",1.25,-0.6]],pA,
+  (t,r)=>{const a=r.deb("ampoule")-0.05,b=r.mot("ampoule","téléphone")-0.1,c=r.mot("ampoule","requin")-0.2;if(t<a||t>r.fin("napoleon")+0.1)return null;return <Date1 v={t<b?lerp(2016,1870,doux(entre(t,a,b))):lerp(1870,1744,doux(entre(t,b,c)))} choc={pic(t,c,0.3)}/>;});
