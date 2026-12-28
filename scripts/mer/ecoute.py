@@ -71,4 +71,4 @@ if mode == "date" or len(sys.argv) > 4 or len(x) > 16000 * 60:
             if c: d[b][1] = c[0] / 100
             O.append([p, [[T[i][1], round(d[i][0], 3), round(max(d[i][1], d[i][0] + .04), 3)] for i in q]])
         json.dump(O, open(sys.argv[4], "w"), ensure_ascii=False)
-else: print(o["text"])
+else: print("texte entendu :", "".join(q[0] for q in Q))
