@@ -6,16 +6,17 @@ toute publication.
 ## Ce que Gabriel a demandé
 - La recette est dans la skill `recette-mondes-impossibles`. On reprend une méthode, jamais une histoire, un personnage ou une image.
 - Voix du narrateur : les voix ElevenLabs habituelles de la chaîne. La voix d'enfant accélérée a été essayée puis refusée par Gabriel. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
-- Avec cette voix rapide, il faut environ 500 mots pour tenir 2 minutes.
+- Avec les voix habituelles, 420 à 490 mots tiennent en 2 min 10 à 2 min 30.
 
 ## La fabrique
 | Étape | Commande |
 |---|---|
 | Texte | `histoires/monde-mer/texte.json` : `[id, "m" (Marin) ou "p" (papa), phrase]` |
+| La prise ElevenLabs, mots datés | `npx tsx scripts/mer/eleven.ts <dossier> 1.2` |
+| Voix à la bonne vitesse, minutage | `python3 scripts/mer/voix.py <dossier>/prise.wav <dossier>/mots.json 1.18 naturelle <dossier de travail>` |
+| Dire chaque phrase (voix locale, essai seulement) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
 | Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
-| Dire chaque phrase (voix locale, gratuite) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
-| Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
-| Voix aiguë et rapide, minutage | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |
+| (essai abandonné) voix aiguë et rapide | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |
 | Vérifier qu'on comprend tout | `python scripts/mer/ecoute.py juge <modèle> histoires/sorties/monde-mer/voix.wav` |
 | Voir des images | `npx tsx scripts/mer/rendre.ts images <dossier> <échelle> <n,n,…>` |
 | Dessiner une tranche (la borne `à` est exclue) | `npx tsx scripts/mer/rendre.ts plage <NNNN.mp4> 1 <de> <à>` |
@@ -34,8 +35,7 @@ La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes,
 - **Retour de Gabriel sur ce premier test : vitesse gardée (« ça rajoute un truc »), mais voix « beaucoup trop aiguë, insupportable limite ».**
   Version 2 : même vitesse (× 1,75), hauteur ramenée à celle d'un vrai enfant, 252 Hz de médiane (`voix.py … 1.75 -8.04`). Le minutage ne change pas : seul le son est refait.
 - **Retour sur la version 2 : la voix d'enfant accélérée reste « énervante, irritante ». Décision du 28 décembre : on revient aux voix d'avant, les narrateurs ElevenLabs des Shorts.**
-  Prévu pour ce film : « Jeunot » (jeune homme, déjà narrateur du phare), sans effet « x2 », avec « j'avais neuf ans » au lieu de « j'ai neuf ans ».
-  Le texte fait 2 840 signes, donc environ 2 840 crédits pour une prise ; solde du 28 décembre : 1 crédit, remise à zéro le 14 janvier 2027 à 18 h 08 UTC.
-  Avec la vraie voix : `voix.py` (vitesse proche de 1), nouveau minutage, puis tout le rendu à refaire.
-- Voix locale pour l'essai seulement : une vidéo publiable passe par ElevenLabs (règle du dépôt), avec le même traitement `voix.py`.
+- **Version 3 (28 décembre, crédits rechargés) : voix ElevenLabs habituelles.** Marin = le jeune narrateur du phare, papa = la voix de papa des Shorts, modèle de `config/chaine.json`.
+  `eleven.ts` à la vitesse 1.2, puis `voix.py … 1.18 naturelle` (plus vite, même voix). Texte passé au souvenir (« j'avais neuf ans ») et raccourci à 489 mots :
+  à ce débit (201 mots par minute, pauses comprises) le film dure 2 min 29. Une prise complète coûte environ 2 700 crédits.
 - Musique 11 dB sous la voix ; crêtes sous -3 dBFS.

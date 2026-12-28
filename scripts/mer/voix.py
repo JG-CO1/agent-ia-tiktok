@@ -1,13 +1,14 @@
-"""La voix du film : la prise naturelle est découpée phrase par phrase, puis rendue aiguë et rapide (l'effet « x2 »), et chaque mot est daté.
+"""La voix du film : la prise est découpée phrase par phrase, ses silences sont réglés, et chaque mot est daté.
    voix.py <prise.wav> <mots.json> <accéléré> <hauteur en plus> <dossier de travail>
-   accéléré = vitesse façon bande (la hauteur monte avec) ; hauteur en plus = demi-tons ajoutés sans toucher au temps."""
+   accéléré = vitesse façon bande (la hauteur monte avec) ; hauteur en plus = demi-tons ajoutés sans toucher au temps.
+   « naturelle » à la place de la hauteur : plus vite sans changer la voix (voix ElevenLabs habituelles, prise faite par eleven.ts)."""
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, "scripts/longue")
 from synthe import SR, ecrit
 
-prise, fm, V, H, tmp = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), Path(sys.argv[5]) / "phrase.wav"
+NAT = sys.argv[4] == "naturelle"; prise, fm, V, H, tmp = sys.argv[1], sys.argv[2], float(sys.argv[3]), 0. if NAT else float(sys.argv[4]), Path(sys.argv[5]) / "phrase.wav"
 T = json.load(open("histoires/monde-mer/texte.json"))["phrases"]
 W = json.load(open(fm))  # [[id, [[mot, début, fin], …]], …] dans le temps de la prise
 # les respirations du récit, en secondes : après une phrase, avant une phrase
@@ -33,8 +34,8 @@ for (i, q, _), (j, M) in zip(T, W):
     for c, d in coupes + [(len(y), len(y))]:
         p = y[p0:c]; p0 = d
         z = p if z is None else np.concatenate([z[:-fondu], z[-fondu:] * np.linspace(1, 0, fondu) + p[:fondu] * np.linspace(0, 1, fondu), p[fondu:]])
-    ecrit(tmp, z, None); h = 2 ** ((H - (2.0 if q == "p" else 0)) / 12)  # papa : la même voix, un peu plus basse
-    z = lit(f"asetrate={int(44100 * V)},aresample=44100:resampler=soxr" + (f",rubberband=pitch={h:.5f}:transients=crisp:formant=shifted" if abs(h - 1) > 1e-3 else ""), str(tmp))
+    ecrit(tmp, z, None); h = 2 ** (H / 12)
+    z = lit(f"rubberband=tempo={V}:transients=mixed:formant=preserved:pitchq=quality", str(tmp)) if NAT else lit(f"asetrate={int(44100 * V)},aresample=44100:resampler=soxr" + (f",rubberband=pitch={h:.5f}:transients=crisp:formant=shifted" if abs(h - 1) > 1e-3 else ""), str(tmp))
 
     def pos(u):
         n = [(d - c) / SR for c, d in coupes if (u - a) * SR >= d - 1]
@@ -44,7 +45,7 @@ for (i, q, _), (j, M) in zip(T, W):
     mots = [[m, round(t + pos(u), 3), round(t + pos(v), 3)] for m, u, v in M]
     E.append({"id": i, "qui": q, "t0": mots[0][1], "t1": mots[-1][2], "mots": mots}); t = mots[-1][2] + .11 + APRES.get(i, .02)
 
-D = round(E[-1]["t1"] + 3.0, 2); brut = "histoires/sorties/monde-mer/voix_brute.wav"; ecrit(brut, out[:int(D * SR)], .8)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=130,deesser=i=0.35:f=0.45,equalizer=f=3400:t=q:w=1.1:g=1.5,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=4,alimiter=limit=0.70:level=false", "-ar", "44100", "histoires/sorties/monde-mer/voix.wav"], stdin=subprocess.DEVNULL, check=True)
+D = round(E[-1]["t1"] + 2.8, 2); brut = "histoires/sorties/monde-mer/voix_brute.wav"; ecrit(brut, out[:int(D * SR)], .8)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=75,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=4,alimiter=limit=0.70:level=false", "-ar", "44100", "histoires/sorties/monde-mer/voix.wav"], stdin=subprocess.DEVNULL, check=True)
 json.dump({"duree": D, "vitesse": V, "demi_tons": H, "phrases": E}, open("histoires/monde-mer/minutage.json", "w"), ensure_ascii=False)
 n = sum(len(e["mots"]) for e in E); print("durée %.1f s, %d mots, %.0f mots par minute" % (D, n, n / (D - 3) * 60))

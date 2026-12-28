@@ -47,7 +47,7 @@ def souffle(a, d=.45, f=900, g=.16, pan=0): met(P.tissu(int(a * 97) % 900 + 1, d
 # — la mer au-dessus : deux houles larges, qui se taisent quand la larme la touche —
 S0, S1 = m("P14") + .9, m("P15") - .1; vit = courbe((0, 1), (S0 - .9, 1), (S0, 0), (S1, 0), (S1 + 1.5, 1), (D, 1))
 houle = lambda a, b, ph: .55 + .45 * np.sin(TAU * t / a + ph) * np.sin(TAU * t / b + 2 * ph)
-bas = courbe((0, 1), (m("P16"), 1), (m("P19"), 1.7), (m("P26"), 2.0), (m("P30", 11), 2.2), (fin("P30") + 1, 1), (m("P33"), 1), (m("P34") - .9, .5), (D, .3))
+bas = courbe((0, 1), (m("P17"), 1), (m("P19"), 1.7), (m("P26"), 2.0), (m("P30", 11), 2.2), (fin("P30") + 1, 1), (m("P33"), 1), (m("P34") - .9, .5), (D, .3))
 fuite = courbe((0, .5), (S0 - .9, .5), (S0, 0), (S1, 0), (S1 + 1, .4), (m("P18"), 1), (m("P20"), .8), (m("P21"), .15), (m("P22"), .5), (m("P28"), .35), (fin("P30"), .3), (m("P31"), .6), (m("P32"), .35), (m("P33"), .2), (m("P34") - 1, 0), (D, 0))
 for c in (0, 1):
     AMB[:, c] += (filtre(blanc(N, 11 + c), 90, 520) * houle(6.1, 3.7, c) * .55 + filtre(blanc(N, 21 + c), 700, 3600) * houle(4.3, 5.9, 1 + c) ** 2 * .10) * vit * bas * .16
@@ -63,7 +63,6 @@ a = m("P4", 3); met(C.claque(81, .1, 300, 2200, .02), a + .30, .30); met(partiel
 for i in range(16): met(P.goutte(520 + 95 * i), a + .35 + .085 * i, .10 + .05 * R.random(), .6 * R.random() - .3)
 met(monte(1.3, 300, 2400), m("P4", 11), .13)
 for i in range(22): met(P.goutte(700 + 1300 * R.random()), m("P5", 5) + 3.0 * R.random(), .05 + .07 * R.random(), 1.6 * R.random() - .8)
-for i in range(4): met(P.gerbe(101 + i, .6, 600), m("P5b") + .1 + .55 * i, .10, .8 * R.random() - .4)
 met(P.tissu(75, .3, 1300), m("P6") + .1, .10); larme(m("P7", 8), 1.0); larme(m("P7", 8) + .42, .7, 1975, .3); souffle(m("P8", 7), .4, 700, .10); met(C.claque(83, .08, 250, 1500, .02), m("P8", 11), .16)
 for i in range(3): met(P.tissu(131 + i, .18, 1500 + 300 * i), m("P10", 7) + .22 * i, .07, .6 - .5 * i)
 # le toit, la chute, le cœur
@@ -76,10 +75,10 @@ a = m("P13", 20); met(P.goutte(430, .3), a, .55); met(P.tinte(1046.5, 2.2), a, .
 met(balaye(1.2, 95, lambda u: 900 * (60 / 900) ** (u / 1.2), .6) * (1 - temps(1.2) / 1.2) ** .5, m("P14"), .16)
 
 # — acte 2 : la mer descend —
-met(boum(1.8), m("P15", 9), .40); met(loin(1.5, (60, 28), 800), m("P16") + .2, .45); met(P.mousse(1.5, 96), m("P16", 2), .16); met(C.tremble(2.4), m("P17"), .20); met(gong(1.8, 160, 260, 97), m("P17", 11), .36, .2)
+met(boum(1.8), m("P15", 9), .40); met(C.tremble(2.4), m("P17"), .20); met(gong(1.8, 160, 260, 97), m("P17", 11), .36, .2)
 d = m("P20") - m("P18") + 1.2; u = temps(d); sir = salle(filtre(osc(d, lambda z: 430 + 230 * np.sin(TAU * z / 3.4 - np.pi / 2), "scie"), 300, 1700), .9, 2.8, 1800, 1.0)[:len(u)] * np.interp(u, [0, .3, d - 2.2, d], [0, 1, .55, 0]); met(sir, m("P18"), .10, .35); met(sir, m("P18") + .21, .06, -.5)
 for i in range(90): met(C.claque(300 + i, .05, 180, 1400, .012), m("P18", 3) + 3.6 * R.random(), .04 + .06 * R.random(), 1.8 * R.random() - .9)
-met(loin(2.0, (54, 26)), m("P19"), .55); met(osc(2.4, lambda z: 38 + 9 * z) * cloche(temps(2.4), 2.4), m("P19", 5), .30); met(boum(1.4), m("P19", 9), .45)
+met(loin(2.0, (54, 26)), m("P19"), .55); met(osc(2.4, lambda z: 38 + 9 * z) * cloche(temps(2.4), 2.4), m("P19", 5), .30); met(boum(1.4), m("P19", 5), .45)
 # le souvenir
 met(monte(.5, 500, 1800, 98), m("P21") - .35, .10); a = m("P21", 7); met(corde(330, 1.2), a, .32, -.2); met(C.corde(.9), a + .1, .18, -.2); met(C.corde(1.1), m("P21", 9), .24, .2); met(P.grince(.9), m("P21", 10), .035); met(P.mousse(1.6, 99), m("P21", 15), .16)
 for i, n in enumerate((0, 4, 7, 12, 16)): met(P.tinte(1046.5 * 2 ** (n / 12), 1.4), m("P21", 22) + .17 * i, .05, .4 * (-1) ** i)
