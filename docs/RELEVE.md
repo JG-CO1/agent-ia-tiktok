@@ -5,7 +5,7 @@
 ## Où on en est
 | Travail | État |
 |---|---|
-| Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Titre proposé : « J'ai pleuré, et la mer est descendue du ciel ». Pas publiée. Gabriel : « Cette vidéo, on laisse comme ça » |
+| Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Livraison prête dans `output/video_S_mer/` (2 vidéos, 2 miniatures, titre, descriptions). Pas publiée : attend l'accord de Gabriel. Gabriel : « Cette vidéo, on laisse comme ça » |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |
@@ -30,10 +30,10 @@
 - Film de la mer : `histoires/monde-mer/` (texte, minutage), `histoires/voix/monde-mer/` (voix : à recopier dans le dossier donné à `eleven.ts`, rien n'est alors refacturé).
 - « Le Dernier Prénom » : `docs/DERNIER-PRENOM-SCENARIO.md`, `histoires/recits/longue-prenom.json`, `histoires/voix/longue-prenom/`.
 - Plan des lots : `output/plan-5-jours.md`.
-- **Pas dans le dépôt** : les vidéos du film de la mer (envoyées dans la conversation) et leurs images. Tout redessiner prend environ 45 minutes.
+- **Pas dans le dépôt** : les images du film de la mer et ses anciennes versions (la version finale est dans `output/video_S_mer/`). Tout redessiner prend environ 45 minutes.
 
 ## Ce qui reste, dans l'ordre
-1. Film de la mer : demander à Gabriel s'il veut le publier. Si oui : 2 miniatures, titre, description, puis son accord.
+1. Film de la mer : tout est prêt dans `output/video_S_mer/publication.txt`, il manque l'accord de Gabriel pour la mise en ligne. Prochaine vidéo « monde impossible » : une session neuve prépare les propositions (idée, accroches, texte, images).
 2. « Le Dernier Prénom », s'il donne son feu vert : épisode 1 d'abord, combat contre Minuit dans le style v3, et les 4 premières phrases à récrire (plus de « Dans cette ville… »).
 3. Après le 3 janvier : lots 52, 53 et 54, avec la nouvelle ouverture.
 4. À lui demander : 9 titres des Shorts déjà livrés pour le 3 au 8 janvier contiennent encore « Dans ma ville… ».
