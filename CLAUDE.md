@@ -87,9 +87,15 @@ Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video
 ## Monter la 3D avant la voix
 `python3 tools/voix-estime.py ep007` écrit un minutage estimé (`"estime":true`) sans fabriquer de voix. `voix-importe.py` le remplace ensuite. Ne jamais lancer un rendu final sur un minutage estimé. Longue en chantier : `episodes/longueNNN/ETAT.md`.
 Décor de l'usine (ep007) : `src/lib/usine.tsx` (5 teintes, engrenages, cœur-machine, compteur à chiffres, roue, tapis, presse, frigo, compteur de pouls `Pouls`) ; souris et éléphant dans `betes.tsx`.
+Décor du quartier (ep008) : `src/lib/quartier.tsx` (lumières `JOURS` : midi, matin, dore, labo, nuit, automne, hiver ; clôture, niche, barbecue, basket, fusée, hélice d'ADN, marches de l'âge, porte, skate, gâteau, tableau, calendrier). Bêtes `labrador`, `chiot`, `papi`, `chihuahua` ; `tete={…}` accroche un accessoire à la tête (cravate, lunettes, toque, casque, moustache).
 Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphémère, larve, truite, nuée, cœur, chronomètre).
 
 ## Pièges déjà réglés
+- Pastille du haut + grand nombre 3D : écrire le nombre sur UNE ligne (« 42 ANS », hauteur 0,98) et vers y=4,3, sinon ils se chevauchent en vertical.
+- Début de plan trop serré sur une bête : la tête est coupée en vertical. Commencer à 6 m au moins et regarder une image à 20 % ET à 80 % de chaque plan.
+- Un segment de plus de 3 s se coupe en deux plans : `[mot("seg","mot")-0.08,pX2,"seg",…]` dans `index.tsx` (voir ep008).
+- Grand mur : ne pas prendre `P g="cube"` (coins très arrondis quand il est grand), utiliser un `<boxGeometry>`.
+- Décor de plein jour : `vignette:0.55`, sinon les coins sont trop sombres.
 - Recherche web : WebSearch ne rend que des titres et des liens, et WebFetch refuse une adresse qui n'est pas sortie d'une recherche (refus = 5 min perdues et un appel compté). Donc 1 recherche puis 2 pages ouvertes par sujet : 15 appels = 5 sujets, pas plus.
 - `mots.py` répondait « ok » sans rien lire dès qu'un plan avait un recul de caméra : réparé le 27 déc., il affiche le nombre de plans lus.
 - `mot("arrête")` ne trouve pas « s'arrête » : écrire le mot avec son apostrophe.

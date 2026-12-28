@@ -1,14 +1,20 @@
 {
- "statut": "recherche commencée le 26 déc. 2026 ; tout ce qui n'est pas « ok » doit être confirmé AVANT la voix",
+ "statut": "relu le 28 déc. 2026 : presque tout confirmé ; reste « pas de cerveau »",
  "faits": [
   [
    "méduse Turritopsis dohrnii : 4,5 mm, redevient polype si blessée ou affamée, clones identiques",
    "",
    "https://www.amnh.org/explore/news-blogs/on-exhibit-posts/the-immortal-jellyfish",
-   "2e source à lire : discovermagazine.com ou smithsonianmag.com"
+   "ok, 2e source : https://nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html"
   ],
   [
-   "mangée par des poissons ; pas de cerveau ; répétable en théorie sans fin",
+   "mangée par des poissons ; tentacules réabsorbés, se pose au fond ; comparaison papillon-chenille",
+   "jusqu'à 10 fois en 2 ans en captivité",
+   "https://nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html",
+   "ok"
+  ],
+  [
+   "pas de cerveau ; en théorie sans fin",
    "",
    null,
    "À VÉRIFIER"
