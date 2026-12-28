@@ -228,7 +228,7 @@
     ],
     "commentaire_epingle": "Quel widget tu demanderais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 145,
@@ -238,9 +238,9 @@
     "youtube": {
       "id": "uVJOBsK5Ves",
       "url": "https://youtube.com/shorts/uVJOBsK5Ves",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-28T07:15:00Z",
-      "verifie_le": "2026-12-26T08:43:57.059Z"
+      "verifie_le": "2026-12-28T08:01:19.085Z"
     },
     "instagram": {
       "conteneur": "18184758814415126",
@@ -340,6 +340,11 @@
       "date": "2026-12-28T07:15:35.475Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-28T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dhe8URvPc-W/"
+    },
+    {
+      "date": "2026-12-28T08:01:19.085Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

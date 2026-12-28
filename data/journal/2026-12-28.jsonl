@@ -9,3 +9,7 @@
 {"date":"2026-12-28T07:15:36.142Z","niveau":"warn","etape":"publication","message":"2026-12-28-1-widget-ecran-accueil-claude : YouTube : encore private (programmée 2026-12-28T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dhe8URvPc-W/"}
 {"date":"2026-12-28T07:15:36.149Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-28T07:15:36.687Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-28T08:01:18.075Z","niveau":"erreur","etape":"validation","message":"episode.json invalide (2026-12-10-3-claude-code-2-1-337-skill-arriere-plan) :\n  - angle : Too small: expected string to have >=10 characters\n  - sources : Too small: expected array to have >=1 items\n  - scenes : Too small: expected array to have >=3 items\n  - publication.titre : Too small: expected string to have >=10 characters"}
+{"date":"2026-12-28T08:01:23.409Z","niveau":"ok","etape":"publication","message":"2026-12-28-1-widget-ecran-accueil-claude : "}
+{"date":"2026-12-28T08:01:23.414Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-28T08:01:23.888Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
