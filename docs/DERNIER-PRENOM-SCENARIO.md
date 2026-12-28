@@ -1,5 +1,7 @@
 # « Le Dernier Prénom » : scénario, version 2
 
+> **Ouverture : plus de « Dans cette ville… » / « Dans ma ville… ». Hook propre à l'histoire, caméra très large puis de plus en plus près, comme un drone** (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`). Elle prime sur ce qui suit.
+
 Réécrit dans la nuit du 26 au 27 décembre 2026, après les retours de Gabriel de 23 h 39 et 23 h 41 (fin de `docs/REGLES-SCENARIO-COMBATS.md`, branche main). Il remplace la première version, trop chargée.
 **Rien n'est publié avant que Gabriel ait vu.** État : scénario écrit, essais en cours, aucune voix enregistrée.
 

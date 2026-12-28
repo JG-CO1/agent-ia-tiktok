@@ -1,5 +1,7 @@
 # Longues de hits (ordre de Gabriel du 24 décembre 2026)
 
+> **Ouverture : plus de « Dans cette ville… » / « Dans ma ville… ». Hook propre à l'histoire, caméra très large puis de plus en plus près, comme un drone** (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`). Elle prime sur ce qui suit.
+
 Le format sportif et personnalités est arrêté (Ronaldo : 109 vues). Les vidéos longues reprennent désormais **nos meilleurs Shorts en version longue**.
 La production des lots continue sans changement ; une longue de hit entre chaque lot.
 

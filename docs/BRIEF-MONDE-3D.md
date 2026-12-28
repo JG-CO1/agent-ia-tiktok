@@ -1,5 +1,7 @@
 # Fabriquer le monde 3D d'un Short (consigne commune, lots 35 et suivants)
 
+> **Ouverture : plus de « Dans cette ville… » / « Dans ma ville… ». Hook propre à l'histoire, caméra très large puis de plus en plus près, comme un drone** (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`). Elle prime sur ce qui suit.
+
 Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/minutage.json`) existent déjà : **ne les modifie jamais**. Tu écris l'image, les plans, le son et les miniatures brutes.
 
 ## À lire, dans cet ordre, et rien de plus

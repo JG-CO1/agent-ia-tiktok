@@ -1,5 +1,7 @@
 # Lot 52 (9 janvier 2027) : direction des trois vidéos
 
+> **Ouverture : plus de « Dans cette ville… » / « Dans ma ville… ». Hook propre à l'histoire, caméra très large puis de plus en plus près, comme un drone** (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`). Elle prime sur ce qui suit.
+
 Lis d'abord `docs/BRIEF-MONDE-3D.md` (contrat commun), `docs/MISSION-MONDE-3D.md`, `docs/ORDRES-REEL-23-DEC.md`, les rappels en tête de `docs/lot47-regie.md` et de `docs/lot49-regie.md`, puis la section de TA vidéo. Aucun logo, aucune marque.
 Voix : à générer après la recharge ElevenLabs. Avant cela, minutage estimé (`python3 scripts/longue/estimer.py <id>`) : rien en secondes en dur, tout sur `mot(scène, k)`.
 Un bras montré seul sort toujours du bord du cadre. La caméra ne traverse ni mur, ni meuble, ni borne (`controle-camera.ts` avant de rendre).

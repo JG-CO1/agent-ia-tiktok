@@ -1,5 +1,7 @@
 # Studio « Histoires » — second compte TikTok (@tryhowww)
 
+> **Ouverture : plus de « Dans cette ville… » / « Dans ma ville… ». Hook propre à l'histoire, caméra très large puis de plus en plus près, comme un drone** (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`). Elle prime sur ce qui suit.
+
 Statut : conception (20/11/2026). Compte séparé de Studio Fantôme (Ecto / Claude) : autre public, autre pipeline.
 
 ## Ce qui marche (exemples fournis par le propriétaire, vérifiés le 20/11/2026)
