@@ -62,7 +62,7 @@ a = m("P1", 4) - .06; met(boum(1.9, (74, 28)), a, .60); met(P.gerbe(61, 2.2, 130
 a = m("P1b") - .08; souffle(a, .4, 700, .20); met(baleine(2.4), a + .1, .22); met(P.gerbe(64, 1.8, 200), a + .2, .18, .3); souffle(m("P2") - .1, .4, 1000, .14)
 # le drone : l'air qui siffle dans le plongeon, les façades qui passent, la remontée, le piqué sur le toit
 a = m("P1", 4); souffle(a - .1, 1.9, 420, .34); souffle(a, .5, 1300, .22)
-for i in range(6): souffle(a + .18 + .27 * i, .22, 700 + 130 * i, .13, .8 * (-1) ** i)
+for i in range(4): souffle(a + .18 + .27 * i, .22, 700 + 130 * i, .13, .8 * (-1) ** i)
 a = m("P1b"); souffle(a + .55, 1.0, 520, .24); a = m("P2") - .1; souffle(a + .62, 1.1, 480, .38); souffle(a + .95, .4, 1500, .20, -.3); met(loin(1.2, (80, 34), 800), a + 1.05, .34)
 a = m("P2", 4) - .1; met(P.tissu(71, .35, 1700), a, .30, .3); met(corde(620, .6), a + .25, .10, .3)
 met(baleine(2.8, (150, 260, 120)), m("P3") + .1, .26); met(gong(2.2, 260, 420, 72), m("P3", 7), .34, -.2); met(P.gerbe(73, 1.4, 240), m("P3", 8) + .3, .16, .3)
@@ -127,6 +127,11 @@ rms = lambda x, q=slice(None): 20 * np.log10(np.sqrt(np.mean(x[q] ** 2)) + 1e-9)
 V *= 10 ** ((-17 - rms(V, act)) / 20); MUS = MU * (1.75 - .75 * e)[:, None]; BR = (AMB * 1.5 + FX * .9) * (1 - .45 * e)[:, None]
 # sous la voix : la musique 11 dB plus bas, les bruitages 9 dB plus bas
 MUS *= 10 ** ((-28 - rms(MUS.mean(1), act & (np.abs(MU).sum(1) > 1e-5))) / 20); BR *= 10 ** ((-26 - rms(BR.mean(1), act)) / 20)
+# l'ouverture est la plus bruyante : sous chaque mot, les bruits s'effacent deux fois plus (la moyenne du film ne le montre pas)
+mot = np.zeros(N)
+for x in json.load(open("histoires/monde-mer/minutage.json"))["phrases"][:4]:
+    for _, a, b in x["mots"]: mot[int(max(0, a - .03) * SR):int((b + .02) * SR)] = 1
+k = np.hanning(int(.10 * SR)); mot = np.convolve(mot, k / k.sum(), "same"); BR *= (1 - .72 * mot)[:, None]; MUS *= (1 - .55 * mot * (t < m("P1b") - .02))[:, None]
 O = "histoires/sorties/monde-mer"; os.makedirs(O, exist_ok=True)
 for nom, x in (("mixe", MUS + BR + V[:, None]), ("bruitages", BR + V[:, None])):
     y = P.limite(x * 10 ** ((-14.5 - P.sonie(x)) / 20), .66); ecrit(f"{O}/{nom}.wav", y, None); print(nom, "sonie %.1f" % P.sonie(y), "crête %.1f" % (20 * np.log10(np.abs(y).max())))
