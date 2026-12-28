@@ -6,7 +6,7 @@
 | Travail | État |
 |---|---|
 | Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Livraison prête dans `output/video_S_mer/` (2 vidéos, 2 miniatures, titre, descriptions). **Accord de Gabriel donné le 28 décembre** (titre, description, miniature 1) : à programmer par l'agent de publication. Pas encore en ligne. Gabriel : « Cette vidéo, on laisse comme ça » |
-| Prochain « monde impossible » : « Le géant qui porte le ciel » | Propositions prêtes le 28 décembre dans `output/monde-ciel/` (3 idées, 5 accroches, titre, texte, 4 images ; décor dans `video/ciel/`). **Attend l'accord de Gabriel** : ni voix ni rendu avant |
+| « Le géant qui porte le ciel » (Short 3D, 2 min 08) | **Fabriqué le 28 décembre** après l'accord de Gabriel sur l'idée, livré dans `output/video_S_geant/` (2 vidéos, 2 miniatures, titre, descriptions, sous-titres). **Attend son avis ; ne rien publier.** Décor et plans : `video/ciel/`, scripts : `scripts/ciel/` (`rendre.ts`, `tranches.sh`, `son.py`, `recaler.py`, `sauts.py`), voix : `histoires/voix/monde-ciel/`. À chaque nouvelle prise ElevenLabs : `eleven.ts`, puis `recaler.py`, puis `voix.py` (sinon des fins de phrase sont mal coupées) |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |

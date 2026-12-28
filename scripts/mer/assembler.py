@@ -3,7 +3,7 @@
    Tranches : NNNN.mp4 (NNNN = numéro de la première image) ; fix_NNNN.mp4 remplace les images de même numéro."""
 import subprocess, sys, glob, os, re, itertools
 from concurrent.futures import ThreadPoolExecutor
-D, N = sys.argv[1], int(sys.argv[2]); NOM = "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES" + next((a for a in sys.argv[3:] if a.startswith("_V")), ""); S = "histoires/sorties/monde-mer"; run = lambda *a: subprocess.run(a, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+D, N = sys.argv[1], int(sys.argv[2]); MONDE = os.environ.get("MONDE", "monde-mer"); NOM = os.environ.get("NOM", "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES") + next((a for a in sys.argv[3:] if a.startswith("_V")), ""); S = "histoires/sorties/" + MONDE; run = lambda *a: subprocess.run(a, stdin=subprocess.DEVNULL, capture_output=True, text=True)
 nb = lambda f: int(run("ffprobe", "-v", "error", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", f).stdout.strip().strip(",") or 0)  # 0 : fichier incomplet, laissé par un assemblage arrêté
 T = sorted((int(os.path.basename(f)[:-4]), nb(f), f) for f in glob.glob(D + "/[0-9]*.mp4")); F = sorted((int(re.findall(r"\d+", os.path.basename(f))[0]), nb(f), f) for f in glob.glob(D + "/fix_*.mp4"))
 MAX = min(6000, int(99e6 * 8 / (N / 30) / 1000 - 270))  # le fichier doit rester sous 100 Mo

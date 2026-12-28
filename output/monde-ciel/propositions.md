@@ -1,6 +1,6 @@
 # Prochaine vidéo « monde impossible » : propositions (28 décembre 2026)
 
-**En attente de l'accord de Gabriel.** Aucune voix, aucun rendu vidéo, rien de publié.
+**Gabriel a choisi le géant le 28 décembre.** Film dans `output/video_S_geant/`. Rien de publié.
 
 ## Trois idées
 **Émotion : « Mon grand-père range la nuit dans une armoire »**
@@ -43,5 +43,5 @@ Voir `script.txt` (voix de Nino : Hugo ; père : Raphaël).
 | Elle va pouvoir rentrer | arrêter de pousser fait rapetisser |
 
 ## Images
-`1_ouverture.jpg`, `2_nino.jpg`, `3_le_visage.jpg`, `4_la_fin.jpg`. Pour les refaire : `npx tsx scripts/ciel/images.ts <dossier> 1 a,b,c,d`.
+`1_ouverture.jpg`, `2_nino.jpg`, `3_le_visage.jpg`, `4_la_fin.jpg`. 
 Le décor est dans `video/ciel/` ; il se sert de `video/mer/` sans le modifier.
