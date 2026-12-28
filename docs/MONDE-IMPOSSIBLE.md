@@ -9,7 +9,7 @@ toute publication.
 - Avec les voix habituelles, 420 à 490 mots tiennent en 2 min 10 à 2 min 30.
 
 - **Plus d'accroche « Dans cette ville… » / « Dans ma ville… »** : un hook puissant propre à chaque histoire, et une caméra qui part de très loin puis se rapproche comme un drone (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`).
-- Film de la mer, version 5 : seule l'ouverture (32 s) est refaite, avec l'accord de Gabriel ; tout le reste est celui de la version 4 validée.
+- Film de la mer, version 6 (la bonne) : ouverture en drone de course, avec l'accord de Gabriel ; tout le reste est celui de la version 4 validée.
 
 ## L'ordre de fabrication (consigne de Gabriel, 28 déc. 2026 : dépenser moins, sans perdre en qualité)
 1. Faire valider **l'idée, l'accroche, le texte et 3 ou 4 images** (`rendre.ts images`, quelques secondes chacune). Rien d'autre avant son accord.
