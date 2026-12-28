@@ -5,7 +5,7 @@
 ## Où on en est
 | Travail | État |
 |---|---|
-| Film « la mer » (Short 3D, 2 min 32) | Version 4 validée (« Parfait »). Version 5 : seule l'ouverture change (nouveau hook, caméra en drone). Envoyée le 28 décembre, **avis de Gabriel attendu**. Pas publiée |
+| Film « la mer » (Short 3D, 2 min 32) | Version 4 validée (« Parfait »). Version 5 : seule l'ouverture change (nouveau hook, caméra en drone). Jugée trop molle (« plus dynamique, le zoom »). Un extrait de 13 s de la nouvelle ouverture, en drone de course, est envoyé : **avis attendu**. S'il dit oui : redessiner les images 0 à 257 (déjà faites si le conteneur est encore là), recoller en `_V6`. Pas publiée |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |
@@ -32,7 +32,7 @@
 - **Pas dans le dépôt** : les vidéos du film de la mer (envoyées dans la conversation) et leurs images. Tout redessiner prend environ 45 minutes.
 
 ## Ce qui reste, dans l'ordre
-1. L'avis de Gabriel sur la version 5 du film de la mer. S'il veut la publier : 2 miniatures, titre, description, puis son accord.
+1. L'avis de Gabriel sur l'extrait « drone de course », puis le film complet (version 6). S'il veut la publier : 2 miniatures, titre, description, puis son accord.
 2. « Le Dernier Prénom », s'il donne son feu vert : épisode 1 d'abord, combat contre Minuit dans le style v3, et les 4 premières phrases à récrire (plus de « Dans cette ville… »).
 3. Après le 3 janvier : lots 52, 53 et 54, avec la nouvelle ouverture.
 4. À lui demander : 9 titres des Shorts déjà livrés pour le 3 au 8 janvier contiennent encore « Dans ma ville… ».
