@@ -6,6 +6,7 @@
 | Travail | État |
 |---|---|
 | Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Livraison prête dans `output/video_S_mer/` (2 vidéos, 2 miniatures, titre, descriptions). Pas publiée : attend l'accord de Gabriel. Gabriel : « Cette vidéo, on laisse comme ça » |
+| Prochain « monde impossible » : « Le géant qui porte le ciel » | Propositions prêtes le 28 décembre dans `output/monde-ciel/` (3 idées, 5 accroches, titre, texte, 4 images ; décor dans `video/ciel/`). **Attend l'accord de Gabriel** : ni voix ni rendu avant |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |
