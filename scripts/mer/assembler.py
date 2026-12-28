@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 D, N = sys.argv[1], int(sys.argv[2]); NOM = "TEST_LA_MER_AU_DESSUS_DE_NOS_TETES" + next((a for a in sys.argv[3:] if a.startswith("_V")), ""); S = "histoires/sorties/monde-mer"; run = lambda *a: subprocess.run(a, stdin=subprocess.DEVNULL, capture_output=True, text=True)
 nb = lambda f: int(run("ffprobe", "-v", "error", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", f).stdout.strip().strip(","))
 T = sorted((int(os.path.basename(f)[:-4]), nb(f), f) for f in glob.glob(D + "/[0-9]*.mp4")); F = sorted((int(re.findall(r"\d+", os.path.basename(f))[0]), nb(f), f) for f in glob.glob(D + "/fix_*.mp4"))
+MAX = min(6000, int(99e6 * 8 / (N / 30) / 1000 - 270))  # le fichier doit rester sous 100 Mo
 qui = [None] * N  # pour chaque image : (fichier, rang)
 for L in (T, F):
     for a, n, f in L:
@@ -20,7 +21,7 @@ e = []; g = ""
 for i, (f, a, b) in enumerate(B): e += ["-i", f]; g += f"[{i}:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[v{i}];"
 g += "".join(f"[v{i}]" for i in range(len(B))) + f"concat=n={len(B)}:v=1,settb=1/30,setpts=N[v]"; img = D + "/image.mp4"
 if not (os.path.exists(img) and nb(img) == N) or "encore" in sys.argv:
-    r = run("ffmpeg", "-y", "-v", "error", *e, "-filter_complex", g, "-map", "[v]", "-fps_mode", "passthrough", "-enc_time_base", "1:30", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", img); print(r.stderr[-400:])
+    r = run("ffmpeg", "-y", "-v", "error", *e, "-filter_complex", g, "-map", "[v]", "-fps_mode", "passthrough", "-enc_time_base", "1:30", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", f"{MAX}k", "-bufsize", f"{2 * MAX}k", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", img); print(r.stderr[-400:])
 print("images", nb(img), "sur", N, os.path.getsize(img), "octets,", len(B), "morceaux")
 def essai(a):
     src, c, l = a; f = f"{D}/{src}_{c}_{l}.m4a"
