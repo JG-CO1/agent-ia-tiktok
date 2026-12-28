@@ -90,7 +90,16 @@ Décor de l'usine (ep007) : `src/lib/usine.tsx` (5 teintes, engrenages, cœur-ma
 Décor du quartier (ep008) : `src/lib/quartier.tsx` (lumières `JOURS` : midi, matin, dore, labo, nuit, automne, hiver ; clôture, niche, barbecue, basket, fusée, hélice d'ADN, marches de l'âge, porte, skate, gâteau, tableau, calendrier). Bêtes `labrador`, `chiot`, `papi`, `chihuahua` ; `tete={…}` accroche un accessoire à la tête (cravate, lunettes, toque, casque, moustache).
 Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphémère, larve, truite, nuée, cœur, chronomètre).
 
+## Rendre une longue et ses shorts (28 déc. 2026, méthode à suivre)
+1. Un épisode par chapitre + `liensNNN`. `python3 tools/plans.py ep009 0.2` (puis 0.8) donne une image par plan à regarder, à passer à `images.mjs`, en vertical ET en `-large`.
+2. Images : `tools/passage.sh v1 ep006-large …` en DEUX files en même temps (un seul cœur sert par file). Environ 0,8 à 1,4 s par image : compter 7 h pour une longue de 8 min + 7 shorts. Les programmes s'arrêtent si la conversation se termine : attendre avec des `sleep`.
+3. `tools/longue.py`, puis `tools/longue-assemble.py longueNNN v1` (40 min si le rendu tourne à côté), puis `tools/controle.py`. Envoi limité à 400 Mo.
+4. `tools/short.sh ep006 v1` finit chaque short. Copies : garder l'image, refaire l'audio en 192k au moins (160k fait dépasser la crête).
+Décors neufs : `village.tsx` (saisons, `Mamie`), `banquise.tsx` (`Groenland`), `cretes.tsx` (`Pin`, `Souche`), `lagon.tsx` (`Meduse2`), `cubes.tsx` (`Boites` : des centaines de cubes en une pièce), bougies dans `src/liens002`.
+
 ## Pièges déjà réglés
+- Rochers ou arbres tirés au sort : jamais devant la caméra (forcer z négatif).
+- `LatheGeometry` : donner les points du bas vers le haut, sinon la forme est éclairée à l'envers.
 - Pastille du haut + grand nombre 3D : écrire le nombre sur UNE ligne (« 42 ANS », hauteur 0,98) et vers y=4,3, sinon ils se chevauchent en vertical.
 - Début de plan trop serré sur une bête : la tête est coupée en vertical. Commencer à 6 m au moins et regarder une image à 20 % ET à 80 % de chaque plan.
 - Un segment de plus de 3 s se coupe en deux plans : `[mot("seg","mot")-0.08,pX2,"seg",…]` dans `index.tsx` (voir ep008).
