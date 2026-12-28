@@ -25,3 +25,7 @@
 « il faut que tu fasses de nouvelles vidéos que du format longue et après tu découpes shorts »
 - Fini les shorts fabriqués seuls : longue neuve d'abord, shorts découpés ensuite (voir « Rythme voulu » dans CLAUDE.md). Remplace « 2 shorts par jour et longues à la demande » du 23 décembre, et lève le « pas de longue sans son accord ».
 - À DÉCIDER par Gabriel : la voix. Une longue neuve = 8 000 à 9 000 crédits ElevenLabs, son compte n'en a plus assez avant la remise à zéro du 14 janvier. Ne pas demander de voix avant sa réponse.
+
+## 28 déc. 2026 (réponse en direct)
+« Ta des crédits fais une vidéo et tu la coupes en shorts »
+- Accord pour la voix ElevenLabs de la longue 2 (« Sept vies »), dans la limite des crédits réellement restants. Vérifier le solde avant toute demande.
