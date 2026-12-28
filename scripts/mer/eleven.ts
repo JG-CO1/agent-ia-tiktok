@@ -1,6 +1,6 @@
 /**
  * La prise du film avec les voix ElevenLabs habituelles : les phrases qui se suivent chez le même personnage sont dites d'un seul souffle.
- * npx tsx scripts/mer/eleven.ts <dossier> <vitesse de Marin> -> prise.wav et mots.json, à donner à voix.py. Rien n'est refait si le texte n'a pas changé.
+ * npx tsx scripts/mer/eleven.ts <dossier> -> prise.wav et mots.json, à donner à voix.py. Rien n'est refait si le texte n'a pas changé.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -9,10 +9,11 @@ import { synthesize } from "../../src/voice/voice";
 import { chaine } from "../../src/lib/config";
 
 type Al = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
-const [dos, vit] = [process.argv[2], Number(process.argv[3] || 1.1)], modele = chaine().voix.modele;
-const VOIX: Record<string, { id: string; r: { vitesse: number; stabilite: number; style: number } }> = {
-  m: { id: "R89ZQJowZAEgiPNyC3dQ", r: { vitesse: vit, stabilite: 0.42, style: 0.4 } }, // le jeune narrateur du phare
-  p: { id: "OKpKhTrwN6S16IfQTHzZ", r: { vitesse: 1.0, stabilite: 0.42, style: 0.5 } }, // le papa habituel
+const dos = process.argv[2], modele = chaine().voix.modele;
+// les réglages de voix sont ceux de config/chaine.json, comme pour toutes les histoires de la chaîne : on n'y touche pas
+const VOIX: Record<string, string> = {
+  m: chaine().voix.voice_id, // Hugo, la voix de la chaîne
+  p: "OKpKhTrwN6S16IfQTHzZ", // le papa habituel (Raphaël)
 };
 const T: [string, string, string][] = JSON.parse(fs.readFileSync("histoires/monde-mer/texte.json", "utf8")).phrases;
 const blocs: { q: string; l: [string, string][] }[] = [];
@@ -20,9 +21,9 @@ for (const [id, q, t] of T) { const b = blocs[blocs.length - 1]; if (b && b.q ==
 (async () => {
   fs.mkdirSync(dos, { recursive: true });
   const faits = await Promise.all(blocs.map(async (b, i) => {
-    const texte = b.l.map((x) => x[1]).join("\n\n"), v = VOIX[b.q], cle = JSON.stringify([texte, v, modele]), mp3 = path.join(dos, `bloc${i}.mp3`), js = path.join(dos, `bloc${i}.json`);
+    const texte = b.l.map((x) => x[1]).join("\n\n"), v = VOIX[b.q], cle = JSON.stringify([texte, v, chaine().voix, modele]), mp3 = path.join(dos, `bloc${i}.mp3`), js = path.join(dos, `bloc${i}.json`);
     if (fs.existsSync(js)) { const c = JSON.parse(fs.readFileSync(js, "utf8")); if (c.cle === cle) return { b, mp3, al: c.al as Al }; }
-    const al = (await synthesize(texte, mp3, { voiceId: v.id, model: modele, timestamps: true, reglages: v.r } as never)) as Al;
+    const al = (await synthesize(texte, mp3, { voiceId: v, model: modele, timestamps: true })) as Al;
     fs.writeFileSync(js, JSON.stringify({ cle, al })); return { b, mp3, al };
   }));
   let t0 = 0; const S: [string, [string, number, number][]][] = [], wavs: string[] = [];

@@ -5,15 +5,15 @@ toute publication.
 
 ## Ce que Gabriel a demandé
 - La recette est dans la skill `recette-mondes-impossibles`. On reprend une méthode, jamais une histoire, un personnage ou une image.
-- Voix du narrateur : les voix ElevenLabs habituelles de la chaîne. La voix d'enfant accélérée a été essayée puis refusée par Gabriel. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
+- Voix du narrateur : Hugo, la voix ElevenLabs de la chaîne (`config/chaine.json`). La voix d'enfant accélérée a été essayée puis refusée par Gabriel. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
 - Avec les voix habituelles, 420 à 490 mots tiennent en 2 min 10 à 2 min 30.
 
 ## La fabrique
 | Étape | Commande |
 |---|---|
 | Texte | `histoires/monde-mer/texte.json` : `[id, "m" (Marin) ou "p" (papa), phrase]` |
-| La prise ElevenLabs, mots datés | `npx tsx scripts/mer/eleven.ts <dossier> 1.2` |
-| Voix à la bonne vitesse, minutage | `python3 scripts/mer/voix.py <dossier>/prise.wav <dossier>/mots.json 1.18 naturelle <dossier de travail>` |
+| La prise ElevenLabs, mots datés | `npx tsx scripts/mer/eleven.ts <dossier>` |
+| Voix à la bonne vitesse, minutage | `python3 scripts/mer/voix.py <dossier>/prise.wav <dossier>/mots.json 1.12 naturelle <dossier de travail>` |
 | Dire chaque phrase (voix locale, essai seulement) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
 | Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
 | (essai abandonné) voix aiguë et rapide | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |
@@ -35,7 +35,7 @@ La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes,
 - **Retour de Gabriel sur ce premier test : vitesse gardée (« ça rajoute un truc »), mais voix « beaucoup trop aiguë, insupportable limite ».**
   Version 2 : même vitesse (× 1,75), hauteur ramenée à celle d'un vrai enfant, 252 Hz de médiane (`voix.py … 1.75 -8.04`). Le minutage ne change pas : seul le son est refait.
 - **Retour sur la version 2 : la voix d'enfant accélérée reste « énervante, irritante ». Décision du 28 décembre : on revient aux voix d'avant, les narrateurs ElevenLabs des Shorts.**
-- **Version 3 (28 décembre, crédits rechargés) : voix ElevenLabs habituelles.** Marin = le jeune narrateur du phare, papa = la voix de papa des Shorts, modèle de `config/chaine.json`.
-  `eleven.ts` à la vitesse 1.2, puis `voix.py … 1.18 naturelle` (plus vite, même voix). Texte passé au souvenir (« j'avais neuf ans ») et raccourci à 489 mots :
-  à ce débit (201 mots par minute, pauses comprises) le film dure 2 min 29. Une prise complète coûte environ 2 700 crédits.
+- **Version 3 (28 décembre) refusée : « la voix est nulle, prends celle qu'on utilise avant ».** Marin était dit par « Jeunot », peu utilisé, et poussé en vitesse.
+- **Version 4 (28 décembre) : Hugo, LA voix de la chaîne** (`config/chaine.json`, 114 histoires), avec ses réglages habituels, sans les changer. Papa = Raphaël, comme dans la longue « Interdit de tourner le dos à la mer ».
+  `eleven.ts`, puis `voix.py … 1.12 naturelle` et le même traitement du son que les Shorts. 489 mots, 201 mots par minute, 2 min 29. Une prise complète coûte environ 2 700 crédits.
 - Musique 11 dB sous la voix ; crêtes sous -3 dBFS.

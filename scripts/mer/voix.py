@@ -35,7 +35,7 @@ for (i, q, _), (j, M) in zip(T, W):
         p = y[p0:c]; p0 = d
         z = p if z is None else np.concatenate([z[:-fondu], z[-fondu:] * np.linspace(1, 0, fondu) + p[:fondu] * np.linspace(0, 1, fondu), p[fondu:]])
     ecrit(tmp, z, None); h = 2 ** (H / 12)
-    z = lit(f"rubberband=tempo={V}:transients=mixed:formant=preserved:pitchq=quality", str(tmp)) if NAT else lit(f"asetrate={int(44100 * V)},aresample=44100:resampler=soxr" + (f",rubberband=pitch={h:.5f}:transients=crisp:formant=shifted" if abs(h - 1) > 1e-3 else ""), str(tmp))
+    z = lit(f"atempo={V}", str(tmp)) if NAT else lit(f"asetrate={int(44100 * V)},aresample=44100:resampler=soxr" + (f",rubberband=pitch={h:.5f}:transients=crisp:formant=shifted" if abs(h - 1) > 1e-3 else ""), str(tmp))
 
     def pos(u):
         n = [(d - c) / SR for c, d in coupes if (u - a) * SR >= d - 1]
@@ -46,6 +46,6 @@ for (i, q, _), (j, M) in zip(T, W):
     E.append({"id": i, "qui": q, "t0": mots[0][1], "t1": mots[-1][2], "mots": mots}); t = mots[-1][2] + .11 + APRES.get(i, .02)
 
 D = round(E[-1]["t1"] + 2.8, 2); brut = "histoires/sorties/monde-mer/voix_brute.wav"; ecrit(brut, out[:int(D * SR)], .8)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=75,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=4,alimiter=limit=0.70:level=false", "-ar", "44100", "histoires/sorties/monde-mer/voix.wav"], stdin=subprocess.DEVNULL, check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=140:makeup=2,loudnorm=I=-16:TP=-3:LRA=9", "-ar", "44100", "histoires/sorties/monde-mer/voix.wav"], stdin=subprocess.DEVNULL, check=True)
 json.dump({"duree": D, "vitesse": V, "demi_tons": H, "phrases": E}, open("histoires/monde-mer/minutage.json", "w"), ensure_ascii=False)
 n = sum(len(e["mots"]) for e in E); print("durée %.1f s, %d mots, %.0f mots par minute" % (D, n, n / (D - 3) * 60))
