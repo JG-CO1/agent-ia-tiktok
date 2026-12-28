@@ -16,18 +16,8 @@
 
 Durée estimée : 8 min 15. Voix : 8 895 lettres, soit environ 9 800 crédits ElevenLabs.
 
-## À faire, dans l'ordre
-1. Voix : attendre la réponse de Gabriel (retours.md). NE RIEN fabriquer avant.
-2. Confirmer les faits marqués « À VÉRIFIER » ou « 2e source » dans chaque `data.json` (15 appels web par passage). Corriger le script si un fait tombe.
-3. 3D : un chapitre par passage, dans l'ordre. **Prochain : ep009.** Modèles : `src/ep008` + `src/lib/quartier.tsx`, `src/ep006` + `src/lib/mare.tsx`, `src/ep007` + `src/lib/usine.tsx`. Se caler sur le minutage estimé (`python3 tools/voix-estime.py ep007`).
-4. Ensuite `son.json`, miniatures, bios. Après la vraie voix : `voix-importe.py` remplace le minutage, revoir une image par plan.
-
-## Pages déjà trouvées, à ouvrir au prochain passage (chercher d'abord, voir « Pièges » dans CLAUDE.md)
-- ep006 : dc.statelibrary.sc.gov (Dolania), bugswithmike.com (Dolania americana), entnemdept.ufl.edu chapitre 37.
-- ep009 : chercher la date d'ouverture de la tour Eiffel (1889).
-- ep010 : ox.ac.uk/node/510994, scientificamerican.com, pbs.org/nova ; vitesse : livescience.com/21987, scholar.uwindsor.ca/glierpub/385.
-- ep011 : adresse secrète : theweek.com/speedreads/620314 ; mammouths : nationalgeographic.com, earthsky.org.
-- ep012 : pas de cerveau : discovermagazine.com, utmsi.utexas.edu.
+## État au 28 déc. 2026
+Voix (Léo), 3D, sons, miniatures, textes et sources : TOUT est fait. Reste le rendu : `bash tools/passage.sh v1 liens002-large ep006-large … ep012-large ep006 … ep012` (reprend où il s'est arrêté), puis `python3 tools/longue.py longue002`, `python3 tools/longue-assemble.py longue002 v1`, `python3 tools/controle.py longue002`, et pour chaque short `bash tools/rendu.sh ep006 v1` puis `bash tools/livre.sh ep006`.
 
 ## Les 10 hooks du chapitre 1
 1. **Dans cinq minutes, elle est morte.** (gardé : danger, délai, on veut voir la suite)
