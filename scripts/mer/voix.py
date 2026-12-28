@@ -3,20 +3,21 @@
    accéléré = vitesse façon bande (la hauteur monte avec) ; hauteur en plus = demi-tons ajoutés sans toucher au temps.
    « naturelle » à la place de la hauteur : plus vite sans changer la voix (voix ElevenLabs habituelles, prise faite par eleven.ts).
    <minutage d'avant> <phrase> en plus : à partir de cette phrase, le film garde les mêmes images, décalées d'un nombre entier d'images."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 from math import ceil
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, "scripts/longue")
+sys.path.insert(0, "scripts/longue"); MONDE = os.environ.get("MONDE", "monde-mer")  # le film ; par défaut celui de la mer
 from synthe import SR, ecrit
 
 NAT = sys.argv[4] == "naturelle"; prise, fm, V, H, tmp = sys.argv[1], sys.argv[2], float(sys.argv[3]), 0. if NAT else float(sys.argv[4]), Path(sys.argv[5]) / "phrase.wav"
-T = json.load(open("histoires/monde-mer/texte.json"))["phrases"]
+T = json.load(open(f"histoires/{MONDE}/texte.json"))["phrases"]
 W = json.load(open(fm))  # [[id, [[mot, début, fin], …]], …] dans le temps de la prise
 CALE = sys.argv[7] if len(sys.argv) > 7 else None; DEJA = next(p["t0"] for p in json.load(open(sys.argv[6]))["phrases"] if p["id"] == CALE) if CALE else 0
 # les respirations du récit, en secondes : après une phrase, avant une phrase
 APRES = {"P8b": .22, "P12": .45, "P13": .30, "P14": .55, "P19": .12, "P21": .30, "P23": .15, "P24b": .15, "P25": .25, "P27": .25, "P28": .25, "P29": .55, "P30": .35, "P31": .35, "P32": .35}
 AVANT = {"P14": .55, "P15": .25, "P29": .25, "P34": 1.15}
+if MONDE != "monde-mer": R_ = json.load(open(f"histoires/{MONDE}/texte.json")); APRES, AVANT = R_["apres"], R_["avant"]
 
 
 def lit(af, src):
@@ -50,7 +51,7 @@ for (i, q, _), (j, M) in zip(T, W):
     mots = [[m, round(t + pos(u), 3), round(t + pos(v), 3)] for m, u, v in M]
     E.append({"id": i, "qui": q, "t0": mots[0][1], "t1": mots[-1][2], "mots": mots}); t = mots[-1][2] + .11 + APRES.get(i, .02)
 
-D = round(E[-1]["t1"] + 2.8, 2); brut = "histoires/sorties/monde-mer/voix_brute.wav"; ecrit(brut, out[:int(D * SR)], .8)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=140:makeup=2,loudnorm=I=-16:TP=-3:LRA=9", "-ar", "44100", "histoires/sorties/monde-mer/voix.wav"], stdin=subprocess.DEVNULL, check=True)
-json.dump({"duree": D, "vitesse": V, "demi_tons": H, "phrases": E}, open("histoires/monde-mer/minutage.json", "w"), ensure_ascii=False)
+D = round(E[-1]["t1"] + 2.8, 2); brut = f"histoires/sorties/{MONDE}/voix_brute.wav"; ecrit(brut, out[:int(D * SR)], .8)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=140:makeup=2,loudnorm=I=-16:TP=-3:LRA=9", "-ar", "44100", f"histoires/sorties/{MONDE}/voix.wav"], stdin=subprocess.DEVNULL, check=True)
+json.dump({"duree": D, "vitesse": V, "demi_tons": H, "phrases": E}, open(f"histoires/{MONDE}/minutage.json", "w"), ensure_ascii=False)
 n = sum(len(e["mots"]) for e in E); print("durée %.1f s, %d mots, %.0f mots par minute" % (D, n, n / (D - 3) * 60))

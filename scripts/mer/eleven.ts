@@ -15,7 +15,7 @@ const VOIX: Record<string, string> = {
   m: chaine().voix.voice_id, // Hugo, la voix de la chaîne
   p: "OKpKhTrwN6S16IfQTHzZ", // le papa habituel (Raphaël)
 };
-const T: [string, string, string][] = JSON.parse(fs.readFileSync("histoires/monde-mer/texte.json", "utf8")).phrases;
+const T: [string, string, string][] = JSON.parse(fs.readFileSync(`histoires/${process.env.MONDE ?? "monde-mer"}/texte.json`, "utf8")).phrases;
 const blocs: { q: string; l: [string, string][] }[] = [];
 for (const [id, q, t] of T) { const b = blocs[blocs.length - 1]; if (b && b.q === q) b.l.push([id, t]); else blocs.push({ q, l: [[id, t]] }); }
 (async () => {

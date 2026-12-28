@@ -1,0 +1,186 @@
+{
+ "titre": "Le géant qui porte le ciel vient de tomber à genoux",
+ "phrases": [
+  [
+   "C1",
+   "m",
+   "Le géant qui porte notre ciel vient de tomber à genoux."
+  ],
+  [
+   "C2",
+   "m",
+   "Chez nous, le ciel est un plafond. Immense, et très lourd."
+  ],
+  [
+   "C3",
+   "m",
+   "Les étoiles sont des ampoules. Quand l'une grille, quelqu'un monte la changer."
+  ],
+  [
+   "C4",
+   "m",
+   "Quand il pleut, c'est une fuite."
+  ],
+  [
+   "C5",
+   "m",
+   "Et celui qui pousse le ciel avec ses mains grandit un peu. S'il arrête, il rapetisse."
+  ],
+  [
+   "C6",
+   "m",
+   "Un géant le tient tout seul, les bras levés. Sa tête est dans les nuages. Personne n'a jamais vu son visage."
+  ],
+  [
+   "C7",
+   "m",
+   "On voit juste, à son poignet, un tissu rouge, long comme une rue."
+  ],
+  [
+   "C8",
+   "m",
+   "Moi, c'est Nino. Neuf ans, le plus petit de ma classe."
+  ],
+  [
+   "C9",
+   "m",
+   "Mon père est déménageur. Il répète toujours :"
+  ],
+  [
+   "C10",
+   "p",
+   "Un piano, tout seul, ça t'écrase. À dix, ça se porte en riant."
+  ],
+  [
+   "C11",
+   "m",
+   "Ma mère, elle, travaille très loin. C'est ce qu'il disait. Mais chaque soir, il regardait le géant, et il avait les yeux rouges."
+  ],
+  [
+   "C12",
+   "m",
+   "Et puis, les bras du géant ont commencé à trembler."
+  ],
+  [
+   "C13",
+   "m",
+   "Un soir, on a entendu un énorme craquement. Son genou a touché le sol, et le ciel est descendu d'un coup."
+  ],
+  [
+   "C14",
+   "m",
+   "Les antennes se pliaient. Les étoiles tombaient dans les rues. Tout le monde courait vers les caves."
+  ],
+  [
+   "C15",
+   "m",
+   "Moi, je suis resté sur le toit. Parce que le géant venait de sortir des nuages."
+  ],
+  [
+   "C16",
+   "m",
+   "C'était une femme. Elle m'a regardé. Et tout bas, elle a dit : Nino."
+  ],
+  [
+   "C17",
+   "m",
+   "Le tissu rouge, à son poignet… c'était l'écharpe de maman. Celle de la photo du salon."
+  ],
+  [
+   "C18",
+   "m",
+   "Papa est arrivé derrière moi."
+  ],
+  [
+   "C19",
+   "p",
+   "Il y a six ans, le ciel est tombé sur notre toit. Elle l'a poussé, toute seule. Elle a grandi, et il est remonté avec elle. Trop haut pour qu'on puisse l'aider."
+  ],
+  [
+   "C20",
+   "m",
+   "Pourquoi tu ne m'as rien dit ?"
+  ],
+  [
+   "C21",
+   "p",
+   "Parce que tu aurais voulu la rejoindre."
+  ],
+  [
+   "C22",
+   "m",
+   "Il avait raison. Le ciel était juste au-dessus de nous. J'ai levé les bras."
+  ],
+  [
+   "C23",
+   "m",
+   "C'était froid. Et beaucoup trop lourd. Mes genoux ont plié."
+  ],
+  [
+   "C24",
+   "m",
+   "Alors j'ai crié à toute la rue : montez ! Tout seul, ça écrase ! Tous ensemble, ça se porte !"
+  ],
+  [
+   "C25",
+   "m",
+   "Papa a levé les bras le premier. Puis la voisine. Puis ma maîtresse. Puis toute la ville."
+  ],
+  [
+   "C26",
+   "m",
+   "Et le ciel s'est arrêté de tomber."
+  ],
+  [
+   "C27",
+   "m",
+   "Pour la première fois depuis six ans, maman a baissé les bras."
+  ],
+  [
+   "C28",
+   "m",
+   "Depuis, chaque soir, elle descend le ciel jusqu'à nos toits, et on le porte tous ensemble. Pendant ce temps, elle dort, et elle rapetisse."
+  ],
+  [
+   "C29",
+   "m",
+   "Papa a calculé : pour mes douze ans, elle passera notre porte."
+  ],
+  [
+   "C30",
+   "m",
+   "Mais hier soir, pendant qu'elle dormait, j'ai senti trois coups dans mes mains."
+  ],
+  [
+   "C31",
+   "m",
+   "Quelqu'un frappait. De l'autre côté du ciel."
+  ]
+ ],
+ "apres": {
+  "C1": 0.1,
+  "C7": 0.1,
+  "C10": 0.2,
+  "C11": 0.2,
+  "C13": 0.3,
+  "C15": 0.2,
+  "C16": 0.55,
+  "C17": 0.3,
+  "C19": 0.35,
+  "C20": 0.25,
+  "C21": 0.4,
+  "C22": 0.25,
+  "C23": 0.3,
+  "C24": 0.25,
+  "C25": 0.15,
+  "C26": 0.45,
+  "C27": 0.55,
+  "C28": 0.2,
+  "C29": 0.45,
+  "C30": 0.6
+ },
+ "avant": {
+  "C13": 0.25,
+  "C31": 1.0
+ }
+}
