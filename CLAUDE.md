@@ -98,6 +98,7 @@ Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphém
 Décors neufs : `village.tsx` (saisons, `Mamie`), `banquise.tsx` (`Groenland`), `cretes.tsx` (`Pin`, `Souche`), `lagon.tsx` (`Meduse2`), `cubes.tsx` (`Boites` : des centaines de cubes en une pièce), bougies dans `src/liens002`.
 
 ## Pièges déjà réglés
+- Morceau de rendu refait et recollé avec ffmpeg : ajouter `-video_track_timescale 90000`, sinon la vidéo double de durée.
 - Rochers ou arbres tirés au sort : jamais devant la caméra (forcer z négatif).
 - `LatheGeometry` : donner les points du bas vers le haut, sinon la forme est éclairée à l'envers.
 - Pastille du haut + grand nombre 3D : écrire le nombre sur UNE ligne (« 42 ANS », hauteur 0,98) et vers y=4,3, sinon ils se chevauchent en vertical.
