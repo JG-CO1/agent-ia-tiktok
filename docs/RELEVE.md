@@ -46,3 +46,5 @@
 - Il a choisi la **miniature 1** (« Il porte le ciel »).
 - Univers 2 dessiné (bourg en gradins au soleil couchant, nouveaux personnages) : images dans `output/monde-ciel/univers-2/`, code `video/ciel/village.ts`, `persos2.ts`, `essai.ts`, commande `npx tsx scripts/ciel/essai.ts <dossier> 1 a,b,c,d`. **Réservé à une prochaine histoire** (Gabriel ne veut pas refaire le géant).
 - « Passe à la suivante et oublie pas le truc du combat » (28 déc.) : la suite doit tenir compte du combat (style v3 « aura »).
+
+- **Dernier Prénom, extrait du duel (28 déc.)** : `output/dernier-prenom-ep1/extrait_duel_SANS_MUSIQUE.mp4` envoyé à Gabriel, on attend son avis avant l'épisode entier ; la funk manque toujours.
