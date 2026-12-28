@@ -5,7 +5,7 @@ toute publication.
 
 ## Ce que Gabriel a demandé
 - La recette est dans la skill `recette-mondes-impossibles`. On reprend une méthode, jamais une histoire, un personnage ou une image.
-- Voix du narrateur : accélérée (effet « x2 »), mais PAS trop aiguë (autour de 250 Hz de médiane), et tout doit se comprendre. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
+- Voix du narrateur : les voix ElevenLabs habituelles de la chaîne. La voix d'enfant accélérée a été essayée puis refusée par Gabriel. Environ 2 minutes. Pas de « Abonne-toi » appuyé.
 - Avec cette voix rapide, il faut environ 500 mots pour tenir 2 minutes.
 
 ## La fabrique
@@ -33,5 +33,9 @@ La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes,
   Résultat : 533 mots en 2 min 05, hauteur médiane 367 Hz, 92 % des mots reconnus par l'écoute automatique (93 % à vitesse normale).
 - **Retour de Gabriel sur ce premier test : vitesse gardée (« ça rajoute un truc »), mais voix « beaucoup trop aiguë, insupportable limite ».**
   Version 2 : même vitesse (× 1,75), hauteur ramenée à celle d'un vrai enfant, 252 Hz de médiane (`voix.py … 1.75 -8.04`). Le minutage ne change pas : seul le son est refait.
+- **Retour sur la version 2 : la voix d'enfant accélérée reste « énervante, irritante ». Décision du 28 décembre : on revient aux voix d'avant, les narrateurs ElevenLabs des Shorts.**
+  Prévu pour ce film : « Jeunot » (jeune homme, déjà narrateur du phare), sans effet « x2 », avec « j'avais neuf ans » au lieu de « j'ai neuf ans ».
+  Le texte fait 2 840 signes, donc environ 2 840 crédits pour une prise ; solde du 28 décembre : 1 crédit, remise à zéro le 14 janvier 2027 à 18 h 08 UTC.
+  Avec la vraie voix : `voix.py` (vitesse proche de 1), nouveau minutage, puis tout le rendu à refaire.
 - Voix locale pour l'essai seulement : une vidéo publiable passe par ElevenLabs (règle du dépôt), avec le même traitement `voix.py`.
 - Musique 11 dB sous la voix ; crêtes sous -3 dBFS.
