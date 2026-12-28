@@ -13,3 +13,5 @@
 {"date":"2026-12-28T08:01:23.409Z","niveau":"ok","etape":"publication","message":"2026-12-28-1-widget-ecran-accueil-claude : "}
 {"date":"2026-12-28T08:01:23.414Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-28T08:01:23.888Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-28T08:04:04.526Z","niveau":"warn","etape":"acces","message":"1 point(s) à compléter (seuls les noms sont affichés, jamais les valeurs)"}
+{"date":"2026-12-28T08:04:05.251Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
