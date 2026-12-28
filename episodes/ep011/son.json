@@ -1,0 +1,496 @@
+{
+"bpm": 104,
+"graine": 1111,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+41,
+48,
+53,
+56
+],
+[
+37,
+44,
+49,
+53
+],
+[
+44,
+51,
+56,
+60
+],
+[
+39,
+46,
+51,
+55
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+10,
+14
+],
+"cloche": {
+"pas": [
+0,
+3,
+6,
+7,
+10,
+12,
+14
+],
+"notes": [
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60
+],
+[
+56,
+65,
+61,
+68,
+65,
+61,
+56
+],
+[
+63,
+72,
+68,
+75,
+72,
+68,
+63
+],
+[
+58,
+67,
+63,
+70,
+67,
+63,
+58
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "coupe:Un-0.1",
+"couches": "dkx"
+},
+{
+"de": "coupe:Un-0.08",
+"a": "rembobine-0.05",
+"couches": "mb"
+},
+{
+"de": "rembobine-0.05",
+"a": "pousse-0.05",
+"couches": "dkcxh",
+"ton": 2,
+"coupe": 0.1
+},
+{
+"de": "pousse-0.05",
+"a": "mammouth-0.05",
+"couches": "nm"
+},
+{
+"de": "mammouth-0.05",
+"a": "montagne-0.05",
+"couches": "pdkcx"
+},
+{
+"de": "montagne-0.05",
+"a": "lent-0.05",
+"couches": "mbkx"
+},
+{
+"de": "lent-0.05",
+"a": "pyramide-0.05",
+"couches": "pbkx"
+},
+{
+"de": "pyramide-0.05",
+"a": "age-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "age-0.05",
+"a": "rome-0.05",
+"couches": "mb"
+},
+{
+"de": "rome-0.05",
+"a": "rome:Il-0.1",
+"couches": "pdkcx",
+"coupe": 0.08
+},
+{
+"de": "rome:Il-0.05",
+"a": "avions-0.05",
+"couches": "n"
+},
+{
+"de": "avions-0.05",
+"a": "avions:Il-0.1",
+"couches": "pdkcxs",
+"ton": 2,
+"coupe": 0.08
+},
+{
+"de": "avions:Il-0.05",
+"a": "etudiant-0.05",
+"couches": "n",
+"ton": 2
+},
+{
+"de": "etudiant-0.05",
+"a": "anneau-0.05",
+"couches": "pbkx"
+},
+{
+"de": "anneau-0.05",
+"a": "compte-0.05",
+"couches": "m"
+},
+{
+"de": "compte-0.05",
+"a": "silence-0.12",
+"couches": "dkcxh",
+"ton": -2,
+"coupe": 0.2
+},
+{
+"de": "silence:Tu",
+"a": "record-0.05",
+"couches": "n",
+"ton": -6
+},
+{
+"de": "record-0.05",
+"a": "secret-0.05",
+"couches": "dkx",
+"ton": -2
+},
+{
+"de": "secret-0.05",
+"a": "touche-0.05",
+"couches": "mnb"
+},
+{
+"de": "touche-0.05",
+"a": "FIN-0.02",
+"couches": "pbkx"
+}
+],
+"bruitages": [
+{
+"s": "debris",
+"t": 0.0,
+"v": 1.2,
+"d": 0.9
+},
+{
+"s": "grondement",
+"t": 0.1,
+"d": 0.95,
+"v": 1.0
+},
+{
+"s": "boum",
+"t": 1.05,
+"v": 2.2
+},
+{
+"s": "debris",
+"t": 1.1,
+"v": 1.0,
+"d": 0.9
+},
+{
+"s": "impact",
+"t": "coupe:4",
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "coupe:Un",
+"v": 0.7,
+"d": 0.5
+},
+{
+"s": "impact",
+"t": "coupe:coupé",
+"v": 1.1
+},
+{
+"s": "boum",
+"t": "droit:l'autorisation+0.03",
+"v": 1.4
+},
+{
+"s": "tic",
+"t": "droit",
+"v": 1.0
+},
+{
+"s": "rembobine",
+"t": "rembobine",
+"d": 2.0,
+"v": 1.2
+},
+{
+"s": "whoosh",
+"t": "rembobine:Très",
+"d": 0.8,
+"v": 1.2
+},
+{
+"s": "pop",
+"t": "pousse:sort",
+"f": 700,
+"v": 1.3
+},
+{
+"s": "debris",
+"t": "pousse:sort",
+"d": 0.5,
+"v": 0.6
+},
+{
+"s": "ding",
+"t": "pousse:pyramide",
+"n": 80,
+"v": 0.5
+},
+{
+"s": "pop",
+"t": "pousse:existe",
+"f": 320,
+"v": 1.1
+},
+{
+"s": "boum",
+"t": "mammouth-0.03",
+"v": 1.0
+},
+{
+"s": "corne",
+"t": "mammouth:mammouths",
+"v": 1.1
+},
+{
+"s": "impact",
+"t": "mammouth:mammouths",
+"v": 1.3
+},
+{
+"s": "whoosh",
+"t": "montagne",
+"d": 1.2,
+"v": 0.5
+},
+{
+"s": "whoosh",
+"t": "montagne:Du",
+"d": 1.4,
+"v": 1.3
+},
+{
+"s": "debris",
+"t": "montagne:cailloux",
+"d": 0.7,
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "montagne:L'enfer",
+"v": 1.7
+},
+{
+"s": "montee",
+"t": "lent:super",
+"d": 0.6,
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "lent:super",
+"v": 1.1
+},
+{
+"s": "ding",
+"t": "lent:super+0.1",
+"n": 88,
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "lent:hyper",
+"v": 1.4
+},
+{
+"s": "ding",
+"t": "lent:hyper",
+"n": 92,
+"v": 1.0
+},
+{
+"s": "grondement",
+"t": "pyramide",
+"d": 1.0,
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "pyramide:arrive+0.25",
+"v": 1.7
+},
+{
+"s": "ding",
+"t": "pyramide:trois",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "corne",
+"t": "age",
+"v": 0.6
+},
+{
+"s": "impact",
+"t": "age:éternels",
+"v": 0.9
+},
+{
+"s": "ding",
+"t": "age:anneau",
+"n": 86,
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "rome:naît",
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "rome:tombe+0.2",
+"v": 1.9
+},
+{
+"s": "debris",
+"t": "rome:tombe+0.2",
+"v": 1.4,
+"d": 0.9
+},
+{
+"s": "impact",
+"t": "avions+0.35",
+"v": 1.1
+},
+{
+"s": "pop",
+"t": "avions:rois",
+"f": 500,
+"v": 1.2
+},
+{
+"s": "whoosh",
+"t": "avions:avions.-0.1",
+"d": 1.2,
+"v": 1.7
+},
+{
+"s": "pop",
+"t": "etudiant:étudiant",
+"f": 560
+},
+{
+"s": "whoosh",
+"t": "etudiant",
+"v": 0.7,
+"d": 0.5
+},
+{
+"s": "ding",
+"t": "etudiant:climat",
+"n": 86,
+"v": 0.6
+},
+{
+"s": "pop",
+"t": "anneau:année.",
+"f": 620
+},
+{
+"s": "impact",
+"t": "compte:coupe.",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "compte:coupe.+0.35",
+"v": 1.6
+},
+{
+"s": "defile",
+"t": "compte:compte.",
+"d": 1.0,
+"v": 1.5
+},
+{
+"s": "boum",
+"t": "compte:4+0.3",
+"v": 1.4
+},
+{
+"s": "tic",
+"t": "silence:bêtise",
+"v": 1.2
+},
+{
+"s": "descente",
+"t": "record",
+"d": 0.7,
+"v": 0.5
+},
+{
+"s": "impact",
+"t": "record:plus",
+"v": 1.4
+},
+{
+"s": "ding",
+"t": "secret:4",
+"n": 81,
+"v": 0.6
+},
+{
+"s": "boum",
+"t": "secret:secrète",
+"v": 1.4
+},
+{
+"s": "impact",
+"t": "touche:touche",
+"v": 1.3
+}
+]
+}

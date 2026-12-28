@@ -1,0 +1,575 @@
+{
+"bpm": 120,
+"graine": 808,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+43,
+50,
+55,
+59
+],
+[
+40,
+47,
+52,
+55
+],
+[
+48,
+55,
+60,
+64
+],
+[
+45,
+52,
+57,
+62
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+3,
+4,
+6,
+8,
+11,
+12,
+14
+],
+"notes": [
+[
+62,
+71,
+67,
+74,
+71,
+67,
+62,
+83
+],
+[
+59,
+67,
+64,
+71,
+67,
+64,
+59,
+79
+],
+[
+67,
+76,
+72,
+79,
+76,
+72,
+67,
+88
+],
+[
+64,
+74,
+69,
+76,
+74,
+69,
+64,
+86
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "dos-0.05",
+"couches": "pdkcx"
+},
+{
+"de": "dos-0.05",
+"a": "sept-0.05",
+"couches": "mb",
+"ton": -2
+},
+{
+"de": "sept-0.05",
+"a": "faux-0.05",
+"couches": "mbx"
+},
+{
+"de": "faux-0.05",
+"a": "adn-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "adn-0.05",
+"a": "fusee-0.05",
+"couches": "pnx",
+"ton": -3
+},
+{
+"de": "fusee-0.05",
+"a": "fusee:démarre-0.2",
+"couches": "mb"
+},
+{
+"de": "fusee:démarre-0.2",
+"a": "bebe-0.05",
+"couches": "pdkcxhs",
+"ton": 4
+},
+{
+"de": "bebe-0.05",
+"a": "deux-0.05",
+"couches": "pbkx",
+"ton": 5
+},
+{
+"de": "deux-0.05",
+"a": "frein-0.05",
+"couches": "pdkcx"
+},
+{
+"de": "frein-0.05",
+"a": "frein:freine.-0.06",
+"couches": "dkcxh",
+"ton": 2,
+"coupe": 0.1
+},
+{
+"de": "frein:freine.+0.2",
+"a": "quatre-0.05",
+"couches": "n"
+},
+{
+"de": "quatre-0.05",
+"a": "douze-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "douze-0.05",
+"a": "douze:Mais-0.08",
+"couches": "mn",
+"ton": -3
+},
+{
+"de": "douze:Mais-0.08",
+"a": "quinze-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "quinze-0.05",
+"a": "race-0.05",
+"couches": "pbkx"
+},
+{
+"de": "race-0.05",
+"a": "annee-0.05",
+"couches": "pbkcx",
+"ton": 2
+},
+{
+"de": "annee-0.05",
+"a": "matin-0.05",
+"couches": "mnb"
+},
+{
+"de": "matin-0.05",
+"a": "vie-0.05",
+"couches": "mb",
+"ton": -3
+},
+{
+"de": "vie-0.05",
+"a": "porte-0.05",
+"couches": "nm",
+"ton": -3
+},
+{
+"de": "porte-0.05",
+"a": "porte:comme-0.08",
+"couches": "n",
+"ton": -5
+},
+{
+"de": "porte:comme-0.08",
+"a": "balle-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "balle-0.05",
+"a": "FIN-0.02",
+"couches": "pdkcx"
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.0,
+"v": 1.4
+},
+{
+"s": "debris",
+"t": 0.02,
+"v": 1.2,
+"d": 0.9
+},
+{
+"s": "impact",
+"t": 0.62,
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "un:31-0.03",
+"v": 1.6
+},
+{
+"s": "foule",
+"t": "un:31",
+"d": 1.3,
+"v": 0.5
+},
+{
+"s": "impact",
+"t": "dos:dos",
+"v": 1.3
+},
+{
+"s": "tic",
+"t": "dos:dos",
+"v": 1.8
+},
+{
+"s": "whoosh",
+"t": "dos:crédit",
+"v": 0.8,
+"d": 0.5
+},
+{
+"s": "pop",
+"t": "sept:un",
+"f": 600
+},
+{
+"s": "ding",
+"t": "sept:sept",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "faux:faux-0.03",
+"v": 2.1
+},
+{
+"s": "debris",
+"t": "faux:faux",
+"v": 1.3,
+"d": 0.9
+},
+{
+"s": "impact",
+"t": "faux:pas",
+"v": 0.8
+},
+{
+"s": "montee",
+"t": "adn:l'ADN-0.05",
+"v": 0.8,
+"d": 0.7
+},
+{
+"s": "ding",
+"t": "adn:l'ADN",
+"n": 90,
+"v": 0.8
+},
+{
+"s": "bulles",
+"t": "adn:lu",
+"d": 1.2,
+"v": 0.5
+},
+{
+"s": "pop",
+"t": "adn:centaine-0.2",
+"f": 500
+},
+{
+"s": "pop",
+"t": "adn:centaine",
+"f": 580
+},
+{
+"s": "pop",
+"t": "adn:centaine+0.2",
+"f": 660
+},
+{
+"s": "ding",
+"t": "adn:labradors",
+"n": 86,
+"v": 0.6
+},
+{
+"s": "tic",
+"t": "fusee:vieillit",
+"v": 1.5
+},
+{
+"s": "grondement",
+"t": "fusee:pas",
+"d": 1.6,
+"v": 0.9
+},
+{
+"s": "boum",
+"t": "fusee:fusée-0.18",
+"v": 2.1
+},
+{
+"s": "whoosh",
+"t": "fusee:fusée-0.1",
+"d": 1.2,
+"v": 1.8
+},
+{
+"s": "pop",
+"t": "bebe+0.1",
+"f": 800
+},
+{
+"s": "ding",
+"t": "bebe:neuf",
+"n": 88,
+"v": 0.8
+},
+{
+"s": "defile",
+"t": "bebe:fait",
+"d": 1.6,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "bebe:baskets",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "deux:42",
+"v": 1.2
+},
+{
+"s": "ding",
+"t": "deux:42",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "whoosh",
+"t": "deux:barbecue",
+"v": 1.3,
+"d": 0.5
+},
+{
+"s": "whoosh",
+"t": "frein",
+"d": 1.0,
+"v": 1.4
+},
+{
+"s": "rembobine",
+"t": "frein:freine.-0.05",
+"d": 0.6,
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "frein:freine.",
+"v": 1.2
+},
+{
+"s": "pop",
+"t": "quatre+0.1",
+"f": 460
+},
+{
+"s": "impact",
+"t": "quatre:53",
+"v": 1.0
+},
+{
+"s": "pop",
+"t": "quatre:Sept",
+"f": 520
+},
+{
+"s": "impact",
+"t": "quatre:62",
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "quatre:pense",
+"n": 83,
+"v": 0.6
+},
+{
+"s": "impact",
+"t": "douze:70",
+"v": 0.9
+},
+{
+"s": "descente",
+"t": "douze:papi.",
+"d": 0.4,
+"v": 0.5
+},
+{
+"s": "whoosh",
+"t": "douze:Mais",
+"v": 1.2,
+"d": 0.5
+},
+{
+"s": "pop",
+"t": "douze:balle",
+"f": 400,
+"v": 1.3
+},
+{
+"s": "pop",
+"t": "quinze:chiot",
+"f": 780
+},
+{
+"s": "pop",
+"t": "quinze:ado",
+"f": 420
+},
+{
+"s": "defile",
+"t": "quinze:Cligne",
+"d": 1.0,
+"v": 1.2
+},
+{
+"s": "impact",
+"t": "quinze:yeux",
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "race",
+"v": 0.7,
+"d": 0.5
+},
+{
+"s": "impact",
+"t": "race:courbe",
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "race:chihuahua+0.2",
+"v": 1.3
+},
+{
+"s": "pop",
+"t": "race:change",
+"f": 380
+},
+{
+"s": "whoosh",
+"t": "annee:première-0.3",
+"d": 1.6,
+"v": 0.7
+},
+{
+"s": "ding",
+"t": "annee:jeunesse",
+"n": 86,
+"v": 0.7
+},
+{
+"s": "descente",
+"t": "matin:plus",
+"d": 0.6,
+"v": 0.6
+},
+{
+"s": "defile",
+"t": "matin:pour",
+"d": 1.2,
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "matin:mois-0.1",
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "vie:douze",
+"n": 81,
+"v": 0.6
+},
+{
+"s": "ding",
+"t": "vie:toute",
+"n": 86,
+"v": 0.7
+},
+{
+"s": "tic",
+"t": "porte",
+"v": 0.9
+},
+{
+"s": "boum",
+"t": "porte:comme+0.1",
+"v": 1.4
+},
+{
+"s": "foule",
+"t": "porte:dix",
+"d": 1.2,
+"v": 0.5
+},
+{
+"s": "whoosh",
+"t": "balle:téléphone.",
+"v": 1.1,
+"d": 0.5
+},
+{
+"s": "whoosh",
+"t": "balle:balle.-0.25",
+"v": 1.2,
+"d": 0.5
+},
+{
+"s": "pop",
+"t": "balle:balle.",
+"f": 420,
+"v": 1.2
+}
+]
+}
