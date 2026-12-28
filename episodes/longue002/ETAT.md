@@ -16,8 +16,8 @@
 
 Durée estimée : 8 min 15. Voix : 8 895 lettres, soit environ 9 800 crédits ElevenLabs.
 
-## État au 28 déc. 2026
-Voix (Léo), 3D, sons, miniatures, textes et sources : TOUT est fait. Reste le rendu : `bash tools/passage.sh v1 liens002-large ep006-large … ep012-large ep006 … ep012` (reprend où il s'est arrêté), puis `python3 tools/longue.py longue002`, `python3 tools/longue-assemble.py longue002 v1`, `python3 tools/controle.py longue002`, et pour chaque short `bash tools/rendu.sh ep006 v1` puis `bash tools/livre.sh ep006`.
+## TERMINÉE ET LIVRÉE le 28 déc. 2026
+Longue (8 min 16) + 7 shorts (ep006 à ep012), miniatures et textes envoyés à Gabriel. Il publie lui-même. Prochain passage : commencer la longue 3.
 
 ## Les 10 hooks du chapitre 1
 1. **Dans cinq minutes, elle est morte.** (gardé : danger, délai, on veut voir la suite)
