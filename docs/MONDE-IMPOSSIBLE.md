@@ -38,4 +38,6 @@ La mer est le plafond, à 95 m. Tout ce qui vient de la mer y remonte : gouttes,
 - **Version 3 (28 décembre) refusée : « la voix est nulle, prends celle qu'on utilise avant ».** Marin était dit par « Jeunot », peu utilisé, et poussé en vitesse.
 - **Version 4 (28 décembre) : Hugo, LA voix de la chaîne** (`config/chaine.json`, 114 histoires), avec ses réglages habituels, sans les changer. Papa = Raphaël, comme dans la longue « Interdit de tourner le dos à la mer ».
   `eleven.ts`, puis `voix.py … 1.12 naturelle` et le même traitement du son que les Shorts. 489 mots, 201 mots par minute, 2 min 29. Une prise complète coûte environ 2 700 crédits.
+  Gabriel a confirmé cette voix le 28 décembre (« Oui c'est Hugo ») : elle sert pour les prochains Shorts « Dans cette ville… ».
+  Quand la voix change, la foule bouge autrement dans chaque plan : relancer le contrôle des sauts (un passant proche disparaissait à 18 s, il contourne maintenant la caméra).
 - Musique 11 dB sous la voix ; crêtes sous -3 dBFS.
