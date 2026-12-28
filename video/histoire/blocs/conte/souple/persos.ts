@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -90,6 +90,40 @@ function iris(): Morceau[] {
   const cas = galet([0, 1.905, -0.02], [0.216, 0.2, 0.202], 0.03), nuq = galet([0, 1.78, -0.12], [0.205, 0.12, 0.102], 0.024), vis: Champ = (x, y, z) => Math.max(Math.abs(x) - 0.198, y - 1.97, 0.03 - z), base: Champ = (x, y, z) => creuse(somme(0.008, cas, nuq)(x, y, z), vis(x, y, z), 0.008);
   const mec: Champ[] = [base, galet([-0.206, 1.82, 0.075], [0.022, 0.185, 0.062], 0.012), galet([-0.206, 1.76, -0.02], [0.024, 0.13, 0.06], 0.012), galet([0.206, 1.88, 0.075], [0.022, 0.12, 0.062], 0.012), galet([0.206, 1.81, -0.02], [0.024, 0.13, 0.06], 0.012), galet([0.15, 1.985, 0.186], [0.054, 0.045, 0.03], 0.01), galet([0.06, 1.972, 0.19], [0.048, 0.06, 0.03], 0.01), galet([-0.035, 1.96, 0.192], [0.05, 0.07, 0.03], 0.01), galet([-0.14, 1.94, 0.188], [0.062, 0.09, 0.03], 0.01)];
   const nuit = lin("#12263F"), cya = lin("#22D3EE"); f.push(faire("cheveux", 5, somme(0.005, ...mec), [-0.27, 1.6, -0.27], [0.27, 2.14, 0.28], 0.0115, TETE, (p) => melC(nuit, cya, lis(-0.182, -0.186, p[0]) * lis(0.082, 0.09, p[2]) * lis(1.93, 1.9, p[1])), (p) => 0.5 * lis(1.84, 1.64, p[1])));
+  return f;
+}
+/** Monsieur Minuit : haut-de-forme, long manteau noir doublé de violet, gants blancs, et sur lui les prénoms volés, en médailles d'or. */
+function minuit(): Morceau[] {
+  const f: Morceau[] = [], peau = uni("#E9E4EC"), noir = uni("#17131F"), noir2 = uni("#221B30"), violet = uni("#7A2BE0"), blanc = uni("#F7F7FB"), or = uni("#FFC23A");
+  f.push(faire("tete", 0, somme(0.006, crane, oreilles), [-0.25, 1.62, -0.21], [0.25, 2.1, 0.22], 0.0115, TETE, peau));
+  f.push(faire("col", 0, (x, y, z) => creuse(galet([0, 1.63, -0.012], [0.15, 0.092, 0.135], 0.02)(x, y, z), galet([0, 1.67, 0.05], [0.095, 0.2, 0.13], 0.02)(x, y, z), 0.01), [-0.2, 1.48, -0.2], [0.2, 1.78, 0.2], 0.0125, [TRONC[3], TRONC[4]], noir2));
+  const bas = (x: number, y: number, z: number): number => { const k = Math.max(0, Math.min(1, (1.04 - y) / 0.74)), l = 0.185 + 0.11 * k, p = 0.125 + 0.09 * k, u = Math.max(Math.abs(x) - l, Math.abs(z) - p, y - 1.06, 0.29 - y); return u; };
+  const fente = galet([0, 0.5, 0.3], [0.05, 0.42, 0.26], 0.01), pans: Champ = (x, y, z) => creuse(somme(0.03, tronc(0.205, 0.182, 0.13), bas)(x, y, z), fente(x, y, z), 0.01);
+  const jambes: Os[] = [...TRONC, ...JAMBE(1).slice(0, 2), ...JAMBE(-1).slice(0, 2)];
+  f.push(faire("manteau", 0, pans, [-0.42, 0.24, -0.34], [0.42, 1.64, 0.36], 0.0145, [...jambes, ...EPAULES], (p) => (p[1] < 0.325 ? lin("#7A2BE0") : lin("#17131F")), (p) => 0.75 * lis(1.0, 0.3, p[1])));
+  for (const s of S) f.push(faire(`manche${s}`, 0, bras(s, 0.02), BA, BB, 0.0125, [...BRAS(s), TRONC[3]], noir), faire(`parement${s}`, 0, B(cote("avb", s), [s * 0.7, 1.5, -0.01], [0.032, 0.098, 0.098], 0.012), BA, BB, 0.0125, BRAS(s).slice(2), violet), faire(`poing${s}`, 0, poing(s, 1.12), BA, BB, 0.0095, [BRAS(s)[3], { ...BRAS(s)[2], r: 0.035 }], blanc), faire(`epaulette${s}`, 0, B(cote("bras", s), [s * 0.235, 1.575, -0.01], [0.085, 0.03, 0.105], 0.014), BA, BB, 0.0125, [BRAS(s)[1]], noir2));
+  for (const s of S) f.push(faire(`pantalon${s}`, 0, jambe(s, -0.006), [-0.4, 0, -0.32], [0.4, 1.05, 0.32], 0.0135, JAMBE(s).slice(0, 3), noir2), chaussure(s, 0, uni("#0D0A12")));
+  const med: Champ[] = []; for (const s of S) for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) med.push(galet([s * (0.062 + 0.078 * k), 1.5 - 0.092 * r, 0.132], [0.031, 0.034, 0.012], 0.011));
+  f.push(faire("medailles", 0, somme(0.002, ...med), [-0.24, 1.14, 0.08], [0.24, 1.58, 0.18], 0.0085, [TRONC[1], TRONC[2], TRONC[3]], or));
+  const rang: Champ[] = []; for (const s of S) for (let r = 0; r < 5; r++) { const y = 0.93 - 0.115 * r, k = (1.04 - y) / 0.74; rang.push(galet([s * (0.1 + 0.03 * k), y, 0.126 + 0.09 * k], [0.032, 0.035, 0.012], 0.011), galet([s * (0.185 + 0.06 * k), y, 0.126 + 0.09 * k], [0.032, 0.035, 0.012], 0.011)); }
+  f.push(faire("medailles2", 0, somme(0.002, ...rang), [-0.34, 0.4, 0.08], [0.34, 1.0, 0.26], 0.0085, jambes, or, (p) => 0.75 * lis(1.0, 0.3, p[1])));
+  const bord: Champ = (x, y, z) => Math.max(Math.hypot(x, z + 0.01) - 0.33, Math.abs(y - 2.02) - 0.017), tuyau: Champ = (x, y, z) => Math.max(Math.hypot(x, z + 0.01) - (0.205 + 0.05 * (y - 2.02)), Math.abs(y - 2.2) - 0.19), ruban_: Champ = (x, y, z) => Math.max(Math.hypot(x, z + 0.01) - 0.222, Math.abs(y - 2.075) - 0.036);
+  f.push(faire("chapeau", 0, somme(0.01, bord, tuyau), [-0.38, 1.96, -0.38], [0.38, 2.44, 0.38], 0.0135, TETE, noir), faire("ruban", 0, ruban_, [-0.26, 2.0, -0.26], [0.26, 2.14, 0.26], 0.0125, TETE, violet));
+  return f;
+}
+/** Elma : huit ans, un ciré jaune trop grand, deux couettes, des bottes à pois. */
+function elma(): Morceau[] {
+  const f: Morceau[] = [], peau = uni("#E8A476"), ja = lin("#FFC91F"), ja2 = lin("#E39A12"), ch = lin("#4A2A1C");
+  f.push(faire("tete", 0, somme(0.006, crane, oreilles), [-0.25, 1.62, -0.21], [0.25, 2.1, 0.22], 0.0115, TETE, peau));
+  f.push(faire("cou", 0, galet([0, 1.61, -0.004], [0.07, 0.1, 0.066], R0), [-0.12, 1.48, -0.12], [0.12, 1.74, 0.12], 0.013, [TRONC[3], TRONC[4], ...TETE], peau));
+  const evase: Champ = (x, y, z) => { const k = Math.max(0, Math.min(1, (1.2 - y) / 0.5)); return Math.max(Math.abs(x) - 0.19 - 0.07 * k, Math.abs(z) - 0.13 - 0.05 * k, y - 1.2, 0.7 - y); };
+  f.push(faire("cire", 0, somme(0.03, tronc(0.2, 0.18, 0.13), evase), [-0.36, 0.64, -0.3], [0.36, 1.64, 0.3], 0.0145, [...TRONC, ...EPAULES, JAMBE(1)[0], JAMBE(-1)[0]], (p) => (Math.abs(p[0]) < 0.012 && p[2] > 0.05 ? ja2 : p[1] < 0.735 ? ja2 : ja), (p) => 0.5 * lis(1.0, 0.7, p[1])));
+  f.push(faire("capuche", 0, (x, y, z) => creuse(galet([0, 1.62, -0.05], [0.2, 0.085, 0.16], 0.03)(x, y, z), galet([0, 1.68, 0.03], [0.13, 0.1, 0.15], 0.03)(x, y, z), 0.01), [-0.26, 1.48, -0.26], [0.26, 1.76, 0.2], 0.0125, [TRONC[3], TRONC[4]], uni("#FFC91F")));
+  for (const s of S) f.push(faire(`manche${s}`, 0, bras(s, 0.018), BA, BB, 0.0125, [...BRAS(s), TRONC[3]], (p) => (Math.abs(p[0]) > 0.69 ? ja2 : ja)), faire(`poing${s}`, 0, poing(s, 0.95), BA, BB, 0.0095, [BRAS(s)[3], { ...BRAS(s)[2], r: 0.035 }], peau), faire(`jambe${s}`, 0, jambe(s, -0.01), [-0.4, 0, -0.32], [0.4, 1.05, 0.32], 0.0135, JAMBE(s).slice(0, 3), uni("#2B4C86")), faire(`botte${s}`, 0, B(cote("jambe", s), [s * 0.097, 0.24, 0], [0.098, 0.15, 0.1], 0.016), [-0.42, 0, -0.34], [0.42, 0.56, 0.32], 0.0125, JAMBE(s).slice(0, 3), (p) => { const u = ((p[1] * 11) % 1) - 0.5, v = (((Math.abs(p[2]) + Math.abs(p[0] - s * 0.097)) * 11) % 1) - 0.5; return u * u + v * v < 0.07 ? lin("#FFFFFF") : lin("#E8364A"); }), chaussure(s, 0, uni("#E8364A")));
+  const cas = galet([0, 1.92, -0.02], [0.214, 0.17, 0.2], 0.04), nuq = galet([0, 1.8, -0.13], [0.205, 0.12, 0.09], 0.03), vis: Champ = (x, y, z) => Math.max(Math.abs(x) - 0.196, y - 1.965, 0.05 - z), base: Champ = (x, y, z) => creuse(somme(0.01, cas, nuq)(x, y, z), vis(x, y, z), 0.008);
+  const me: Champ[] = [base, ...[-0.14, -0.05, 0.04, 0.13].map((x, i) => galet([x, 1.965 - 0.008 * i, 0.187], [0.045, 0.05 + 0.006 * (i % 2), 0.03], 0.012))]; for (const s of S) me.push(galet([s * 0.262, 1.86, -0.04], [0.05, 0.05, 0.05], 0.02), galet([s * 0.295, 1.75, -0.04], [0.055, 0.1, 0.052], 0.025), galet([s * 0.305, 1.63, -0.04], [0.036, 0.06, 0.036], 0.018));
+  f.push(faire("cheveux", 5, somme(0.006, ...me), [-0.38, 1.54, -0.27], [0.38, 2.14, 0.28], 0.0115, TETE, () => ch, (p) => 0.6 * lis(1.84, 1.6, p[1])));
+  f.push(faire("elastiques", 0, somme(0.002, ...S.map((s) => galet([s * 0.232, 1.875, -0.04], [0.02, 0.04, 0.04], 0.012))), [-0.28, 1.8, -0.12], [0.28, 1.95, 0.04], 0.0095, TETE, uni("#E8364A")));
   return f;
 }
 /** Le visage : une peau fine posée sur l'avant du cube ; `uv` couvre le dessin. */

@@ -1,0 +1,41 @@
+# Le Dernier Prénom, épisode 1 : « Cent jours » (proposition du 28 décembre 2026)
+
+**En attente de l'accord de Gabriel.** Aucune voix, aucun rendu vidéo, rien de publié. Remplace les premières secondes du scénario (`docs/DERNIER-PRENOM-SCENARIO.md`).
+
+## Cinq accroches
+1. **Ce soir, j'ai provoqué un homme qui n'a pas d'ombre.** (conseillée)
+2. Un seul doigt. C'est tout ce qu'il a utilisé contre moi.
+3. J'ai cent jours pour battre un homme que personne n'a touché.
+4. Cet homme n'a pas d'ombre. Et moi, je l'ai appelé « le manteau ».
+5. Il m'a mis douze coups. Le pire, c'est ce qu'a fait ma sœur.
+
+## Titre
+Il n'a pas d'ombre… et je l'ai provoqué (Le Dernier Prénom, épisode 1)
+
+## Le déroulé (1 min 40, dont environ une minute de combat)
+| Moment | On voit | On entend |
+|---|---|---|
+| Ouverture | Drone de course : du ciel, la caméra plonge dans la rue des Néons, frôle les enseignes et fond sur Minuit, seul dans son rond violet : rien au sol sous lui | MAËL : Ce soir, j'ai provoqué un homme qui n'a pas d'ombre. |
+| La règle | Un homme tombe à genoux. Son prénom, écrit dans son ombre, s'éteint. L'ombre du gagnant rétrécit | MAËL : Ici, tu perds, on te prend ton prénom. Plus ton ombre est petite, plus t'es fort. |
+| Maël et Elma | L'ombre de Maël couvre la façade, il en est fier. Elma fait l'oiseau avec ses mains | MAËL : T'as vu mon ombre ? ELMA : Ben justement. |
+| Il arrive | *Ting.* Une file de gens gris derrière un manteau noir | ELMA : Il a pas d'ombre, lui. MAËL : Hé, le manteau ! |
+| Combat 1 | Un seul doigt arrête son poing | (musique) |
+| Combat 2 | Douze frappes à pleine vitesse. Minuit ne bouge pas les pieds | |
+| Combat 3 | Une pichenette : Maël traverse la laverie, puis l'arrêt de tram. Page « BOUM » | |
+| Combat 4 | Il se relève, il court sur le mur, uppercut : le chapeau s'envole. La seule touche du combat | |
+| Combat 5 | LES DOUZE COUPS, un *ting* avant chacun, la rue s'ouvre un peu plus à chaque fois | |
+| Le choix | Le gant descend vers l'ombre de Maël. Elma se met devant | ELMA : Prends le mien ! |
+| Le prix | Le prénom d'Elma s'éteint, elle devient grise | MINUIT : Cent jours. MAËL : J'arrive, Elma ! |
+| La suite | Un bol de nouilles se pose devant lui, l'horloge passe à 99 | MAMIE : T'as touché son chapeau. T'as mangé ? MAËL : La suite m'a fait mal. C'est sur la chaîne. |
+
+## Ce qui change par rapport à l'ancien essai
+- Corps, coups, aura et décor qui casse : le style du combat validé le 27 décembre (v3 « aura »).
+- **Plus rien au-dessus des têtes : le prénom est écrit dans l'ombre, au sol.** Quand il s'éteint, on a perdu.
+- Minuit refait : haut-de-forme, manteau doublé de violet, gants blancs, prénoms volés en médailles d'or, visage froid.
+
+## Ce qu'il faut
+- Une seule réplique à enregistrer (la première, environ 130 signes). Les autres voix de l'épisode sont prêtes.
+- La musique funk « Impacto Mandalão » : elle n'est pas dans le dépôt (public), Gabriel doit la renvoyer.
+- D'abord un extrait du duel de 15 à 20 s à lui montrer (sa règle), puis l'épisode entier.
+
+Images : `npx tsx scripts/mouvement/rendre.ts paquet <p>` puis `npx tsx scripts/mouvement/episode1.ts <p> <dossier> 1 a,b,c,d` (personnages dans `souple/persos.ts`, scènes dans `souple/Episode1.tsx`). Captures de mouvement : dépôt public `una-dinosauria/cmu-mocap`, à cloner dans le dossier donné par `BASE_CMU`.
