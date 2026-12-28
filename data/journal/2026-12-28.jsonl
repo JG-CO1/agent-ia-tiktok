@@ -5,5 +5,7 @@
 {"date":"2026-12-28T03:16:16.945Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/crie-vieillit-a.md"}
 {"date":"2026-12-28T03:16:17.437Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/vote-depart-a.md"}
 {"date":"2026-12-28T03:16:17.929Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/objet-de-naissance-a.md"}
-{"date":"2026-12-28T07:15:09.004Z","niveau":"warn","etape":"acces","message":"1 point(s) à compléter (seuls les noms sont affichés, jamais les valeurs)"}
-{"date":"2026-12-28T07:15:09.587Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-28T07:14:47.615Z","niveau":"erreur","etape":"validation","message":"episode.json invalide (2026-12-10-3-claude-code-2-1-337-skill-arriere-plan) :\n  - angle : Too small: expected string to have >=10 characters\n  - sources : Too small: expected array to have >=1 items\n  - scenes : Too small: expected array to have >=3 items\n  - publication.titre : Too small: expected string to have >=10 characters"}
+{"date":"2026-12-28T07:15:36.142Z","niveau":"warn","etape":"publication","message":"2026-12-28-1-widget-ecran-accueil-claude : YouTube : encore private (programmée 2026-12-28T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/Dhe8URvPc-W/"}
+{"date":"2026-12-28T07:15:36.149Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-28T07:15:36.687Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier"}

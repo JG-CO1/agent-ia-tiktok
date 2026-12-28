@@ -3013,6 +3013,28 @@
         "permalien": "https://www.instagram.com/reel/DhdcO88JeEy/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-28-1-widget-ecran-accueil-claude",
+      "date": "2026-12-28T09:00:00+01:00",
+      "titre": "Demande un widget à Claude pour ton écran d'accueil",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Demander à Claude un widget pour son écran d'accueil (bêta iPhone, iPad, Android)",
+      "sources": [
+        "https://claude.com/changelog/home-screen-widgets-from-claude",
+        "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"
+      ],
+      "youtube": {
+        "id": "uVJOBsK5Ves",
+        "url": "https://youtube.com/shorts/uVJOBsK5Ves",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18153748798568553",
+        "permalien": "https://www.instagram.com/reel/Dhe8URvPc-W/",
+        "statut": "publie"
+      }
     }
   ]
 }
