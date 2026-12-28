@@ -6,7 +6,7 @@
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte, type DonneesConte } from "../lib";
 
-export type Donnees = DonneesConte & { mots: Minutage["mots"]; dec: number; mw: Array<Array<[number, number]>>; rep: Array<{ scene: number; perso: string; debut: number; fin: number }> };
+export type Donnees = DonneesConte & { mots: Minutage["mots"]; dec: number; mw: Array<Array<[number, number]>>; rep: Array<{ scene: number; perso: string; debut: number; fin: number }>; bouche?: { ips: number; o: string } };
 export const N = (c: { data: unknown }): Donnees => c.data as Donnees;
 /** À exporter dans `mise.ts` : `export const preparer = preparerAtelier;` */
 export function preparerAtelier(r: RecitBlocs, m: Minutage): Donnees {
@@ -15,7 +15,7 @@ export function preparerAtelier(r: RecitBlocs, m: Minutage): Donnees {
   const mw: Donnees["mw"] = m.scenes.map(() => []);
   for (const w of m.mots) (mw[w.scene] ??= []).push([w.debut + dec, w.fin + dec]);
   const rep = ((m as unknown as { repliques?: Array<Record<string, unknown>> }).repliques ?? []).map((q) => ({ scene: Number(q.scene ?? 0), perso: String(q.perso ?? q.qui ?? ""), debut: Number(q.debut) + dec, fin: Number(q.fin) + dec }));
-  return { ...base, mots: m.mots, dec, mw, rep };
+  return { ...base, mots: m.mots, dec, mw, rep, bouche: (m as unknown as { bouche?: Donnees["bouche"] }).bouche };
 }
 export const t = (d: Donnees, s: number, k: number): number => d.mw[s]?.[Math.min(k, (d.mw[s]?.length ?? 1) - 1)]?.[0] ?? 0;
 export const f = (d: Donnees, s: number, k: number): number => d.mw[s]?.[Math.min(k, (d.mw[s]?.length ?? 1) - 1)]?.[1] ?? 0;
@@ -36,8 +36,14 @@ function tu(d: Donnees, s: number, k: number): boolean {
   }
   return m[s]?.[Math.min(k, (m[s]?.length ?? 1) - 1)] ?? false;
 }
-/** Bouche calée sur les mots de la scène `s`, de `k0` à `k1` : ouverte pendant les mots, fermée entre eux. */
+/** Bouche calée sur les mots de la scène `s`, de `k0` à `k1`. Si `scripts/bouche.py` a écrit « bouche » dans le minutage, elle suit le vrai son de la voix (à faire pour toute nouvelle vidéo) ; sinon, mouvement automatique pendant les mots. */
 export function dit(d: Donnees, T: number, s: number, k0: number, k1: number): 0 | 1 | 2 {
+  if (d.bouche) {
+    if (T < t(d, s, k0) - 0.1 || T > f(d, s, k1) + 0.15) return 0;
+    for (let k = k0; k <= k1; k++) if (tu(d, s, k) && T >= t(d, s, k) && T <= f(d, s, k)) return 0;
+    const v = Number(d.bouche.o[Math.max(0, Math.round((T - d.dec) * d.bouche.ips))] ?? 0);
+    return v < 2 ? 0 : v < 6 ? 1 : 2;
+  }
   for (let k = k0; k <= k1; k++) if (T >= t(d, s, k) && T <= f(d, s, k) && !tu(d, s, k)) return bavarde(T, t(d, s, k), f(d, s, k), k) || 1;
   return 0;
 }

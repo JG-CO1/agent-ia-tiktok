@@ -70,3 +70,4 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 
 ## Ouverture de TOUTES les vidéos (Gabriel, 28 déc. 2026)
 - Shorts, reels, longues, séries, sans exception : lire `docs/OUVERTURE-HOOK-ET-CAMERA.md`. Hook propre à l'histoire (jamais « Dans cette ville… »), puis caméra « drone de course » : très large, elle plonge vite et se rapproche jusqu'au héros en 8 à 9 secondes.
+- **Bouche calée sur la voix**, dans toutes les vidéos : `scripts/bouche.py` après chaque voix, puis son contrôle `juge` avant tout rendu (la bouche suit le vrai son, fermée dans les silences).

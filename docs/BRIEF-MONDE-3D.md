@@ -21,7 +21,7 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 - Visages entre 15 % et 60 % de la hauteur : les sous-titres occupent la bande y ≈ 62 à 78 % (centre 1344 px). Rien d'important dessous.
 - **Trois profondeurs** dans chaque plan : avant-plan flou, action nette, fond vivant. Au moins 3 détails de vie par lieu. Lumière différente selon l'émotion (chaud / froid / contre-jour), jamais de visage noir ni brûlé.
 - **Un effet spectaculaire** à l'instant indiqué dans la direction du récit : c'est le clou de la vidéo, il occupe tout l'écran, avec réaction des corps (recul, bras devant le visage).
-- Jeu d'acteur : anticipation, regard AVANT le geste, respiration, réaction de celui qui écoute. Bouche animée seulement quand le personnage parle à l'image (`dit`). Le narrateur en voix off ne parle pas à l'écran.
+- Jeu d'acteur : anticipation, regard AVANT le geste, respiration, réaction de celui qui écoute. Bouche animée seulement quand le personnage parle à l'image, toujours avec `dit` (jamais un mouvement automatique écrit à la main). La bouche bouge en même temps que les mots (Gabriel, 28 déc.) : dès que la voix est prête, `python3 scripts/bouche.py <voix seule> <minutage.json>`, puis la même commande avec `juge` à la fin. À refaire à chaque changement de voix ; ne pas rendre si `juge` refuse. Le narrateur en voix off ne parle pas à l'écran.
 - Aucun logo, aucune marque, aucun jeu existant. Textes affichés en français correct, lisibles, peu nombreux.
 - Physique : `npx tsx scripts/controle-physique.ts <id>` doit finir à **0 grave** ; les moyennes : regarde chacune et corrige ce qui se voit.
 

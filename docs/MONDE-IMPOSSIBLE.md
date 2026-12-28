@@ -26,6 +26,7 @@ toute publication.
 | Dire chaque phrase (voix locale, essai seulement) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
 | Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
 | (essai abandonné) voix aiguë et rapide | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |
+| Caler la bouche sur la voix, puis contrôler | `python3 scripts/bouche.py histoires/sorties/monde-mer/voix.wav histoires/monde-mer/minutage.json`, puis avec `juge` à la fin (pas pour le film de la mer : il est validé tel quel) |
 | Vérifier qu'on comprend tout | `python scripts/mer/ecoute.py juge <modèle> histoires/sorties/monde-mer/voix.wav` |
 | Voir des images | `npx tsx scripts/mer/rendre.ts images <dossier> <échelle> <n,n,…>` |
 | Dessiner une tranche (la borne `à` est exclue) | `npx tsx scripts/mer/rendre.ts plage <NNNN.mp4> 1 <de> <à>` |

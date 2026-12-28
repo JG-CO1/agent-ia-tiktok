@@ -5,7 +5,7 @@
 ## Où on en est
 | Travail | État |
 |---|---|
-| Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Titre proposé : « J'ai pleuré, et la mer est descendue du ciel ». Pas publiée |
+| Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Titre proposé : « J'ai pleuré, et la mer est descendue du ciel ». Pas publiée. Gabriel : « Cette vidéo, on laisse comme ça » |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |
@@ -19,6 +19,7 @@
 ## Consignes en vigueur
 - **Ouverture** (`docs/OUVERTURE-HOOK-ET-CAMERA.md`), pour absolument toutes les vidéos : plus de « Dans cette ville… » ni « Dans ma ville… » ; un hook propre à l'histoire ; caméra « drone de course » (validée : « Excellent »).
 - **Voix** : Hugo, la voix par défaut de `config/chaine.json`. Jamais aiguë. Aucun achat de crédits.
+- **Bouche** : La bouche bouge en même temps que les mots (Gabriel, 28 déc.) : dès que la voix est prête, `python3 scripts/bouche.py <voix seule> <minutage.json>`, puis la même commande avec `juge` à la fin. À refaire à chaque changement de voix ; ne pas rendre si `juge` refuse.
 - **Son** : deux versions de chaque Short, avec musique et `_SANS_MUSIQUE` ; la voix 10 dB au-dessus de la musique ; crêtes à -3 dBFS au plus.
 - **Images** : personnages entiers, gros plans 1 sur 4 au plus ; fichiers sous 100 Mo ; 3 éclairs par seconde au plus.
 - **Histoires et combats** : `git show origin/main:docs/REGLES-SCENARIO-COMBATS.md`, `docs/ORDRES-REEL-23-DEC.md`, skill `combat-anime`.
