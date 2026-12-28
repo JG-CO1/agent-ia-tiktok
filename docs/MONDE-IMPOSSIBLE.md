@@ -9,7 +9,12 @@ toute publication.
 - Avec les voix habituelles, 420 à 490 mots tiennent en 2 min 10 à 2 min 30.
 
 - **Plus d'accroche « Dans cette ville… » / « Dans ma ville… »** : un hook puissant propre à chaque histoire, et une caméra qui part de très loin puis se rapproche comme un drone (consigne de Gabriel, 28 déc. 2026 : `docs/OUVERTURE-HOOK-ET-CAMERA.md`).
-- Le film de la mer garde sa version 4 : ne pas le refaire sans accord.
+- Film de la mer, version 5 : seule l'ouverture (32 s) est refaite, avec l'accord de Gabriel ; tout le reste est celui de la version 4 validée.
+
+## L'ordre de fabrication (consigne de Gabriel, 28 déc. 2026 : dépenser moins, sans perdre en qualité)
+1. Faire valider **l'idée, l'accroche, le texte et 3 ou 4 images** (`rendre.ts images`, quelques secondes chacune). Rien d'autre avant son accord.
+2. Seulement ensuite : la voix, puis le rendu complet.
+3. Ne pas refaire ce qui est validé : la voix est gardée bloc par bloc, l'image plan par plan. Les contrôles restent tous.
 
 ## La fabrique
 | Étape | Commande |
@@ -17,6 +22,7 @@ toute publication.
 | Texte | `histoires/monde-mer/texte.json` : `[id, "m" (Marin) ou "p" (papa), phrase]` |
 | La prise ElevenLabs, mots datés | `npx tsx scripts/mer/eleven.ts <dossier>` |
 | Voix à la bonne vitesse, minutage | `python3 scripts/mer/voix.py <dossier>/prise.wav <dossier>/mots.json 1.12 naturelle <dossier de travail>` |
+| Refaire un seul passage : à partir de `<phrase>`, le film garde ses images, décalées d'un nombre entier d'images | la même commande, avec `<minutage d'avant> <phrase>` à la fin |
 | Dire chaque phrase (voix locale, essai seulement) | `python scripts/mer/dire.py <modèle> <réf.wav> "<texte de la réf>" <dossier> [graine]` |
 | Dater les mots de la prise | `python scripts/mer/ecoute.py date <modèle> <prise.wav> <mots.json>` |
 | (essai abandonné) voix aiguë et rapide | `python3 scripts/mer/voix.py <prise.wav> <mots.json> <vitesse> <demi-tons> <dossier de travail>` |

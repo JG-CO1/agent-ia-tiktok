@@ -35,4 +35,4 @@ Valable pour toutes les prochaines vidéos (Shorts, séries, longues). Elle remp
 | Longues L2 à L6 | déjà de vrais hooks | titres de Bakoutoubo, masques, objets trouvés et statue ; ouverture en drone |
 | Le Dernier Prénom | les 4 épisodes ouvrent par « Dans cette ville… » | 4 répliques à redire (292 caractères) ; ouverture en drone |
 
-Le film de la mer (version 4, validée) n'est pas refait sans l'accord de Gabriel.
+Premier exemple : l'ouverture du film de la mer, version 5 (`video/mer/plans.ts`, les quatre premiers plans).

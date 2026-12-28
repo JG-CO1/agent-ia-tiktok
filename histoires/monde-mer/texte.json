@@ -1,8 +1,9 @@
 {
-  "titre": "Dans cette ville, la mer est au-dessus de nos têtes",
+  "titre": "J'ai pleuré, et la mer est descendue du ciel",
   "phrases": [
-    ["P1", "m", "Dans cette ville, la mer est au-dessus de nos têtes."],
-    ["P2", "m", "Les pêcheurs lancent leurs lignes vers le ciel, et leurs barques sont accrochées à des ballons."],
+    ["P1", "m", "Un soir, j'ai pleuré. Et la mer est descendue du ciel."],
+    ["P1b", "m", "Chez nous, elle est là-haut, au-dessus de nos têtes."],
+    ["P2", "m", "Les pêcheurs lancent leurs lignes vers le ciel."],
     ["P3", "m", "Quand une baleine saute, elle frôle nos immeubles. Et toute la rue s'arrête."],
     ["P4", "m", "Et quand on renverse de l'eau de mer, elle ne tombe pas. Elle remonte."],
     ["P5", "m", "C'est la seule règle, ici : ce qui vient de la mer retourne toujours à la mer."],

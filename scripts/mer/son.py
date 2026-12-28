@@ -48,7 +48,8 @@ def souffle(a, d=.45, f=900, g=.16, pan=0): met(P.tissu(int(a * 97) % 900 + 1, d
 S0, S1 = m("P14") + .9, m("P15") - .1; vit = courbe((0, 1), (S0 - .9, 1), (S0, 0), (S1, 0), (S1 + 1.5, 1), (D, 1))
 houle = lambda a, b, ph: .55 + .45 * np.sin(TAU * t / a + ph) * np.sin(TAU * t / b + 2 * ph)
 bas = courbe((0, 1), (m("P17"), 1), (m("P19"), 1.7), (m("P26"), 2.0), (m("P30", 11), 2.2), (fin("P30") + 1, 1), (m("P33"), 1), (m("P34") - .9, .5), (D, .3))
-fuite = courbe((0, .5), (S0 - .9, .5), (S0, 0), (S1, 0), (S1 + 1, .4), (m("P18"), 1), (m("P20"), .8), (m("P21"), .15), (m("P22"), .5), (m("P28"), .35), (fin("P30"), .3), (m("P31"), .6), (m("P32"), .35), (m("P33"), .2), (m("P34") - 1, 0), (D, 0))
+bas *= courbe((0, 1.9), (m("P1b") - .15, 2.3), (m("P1b") + .5, 1), (D, 1))  # l'accroche : la mer est déjà sur la ville
+fuite = courbe((0, 1), (m("P1b") - .1, 1), (m("P1b") + .6, .5), (S0 - .9, .5), (S0, 0), (S1, 0), (S1 + 1, .4), (m("P18"), 1), (m("P20"), .8), (m("P21"), .15), (m("P22"), .5), (m("P28"), .35), (fin("P30"), .3), (m("P31"), .6), (m("P32"), .35), (m("P33"), .2), (m("P34") - 1, 0), (D, 0))
 for c in (0, 1):
     AMB[:, c] += (filtre(blanc(N, 11 + c), 90, 520) * houle(6.1, 3.7, c) * .55 + filtre(blanc(N, 21 + c), 700, 3600) * houle(4.3, 5.9, 1 + c) ** 2 * .10) * vit * bas * .16
     q = np.arange(0, D + 1, .13); AMB[:, c] += filtre(blanc(N, 41 + c), 280, 1250) * np.interp(t, q, .4 + .6 * np.random.default_rng(31 + c).random(len(q))) * fuite * .030  # la rumeur de la ville
@@ -56,8 +57,10 @@ for a, b in ((m("P30", 6), m("P30", 11)), (m("P32", 10), m("P32", 20)), (m("P34"
     AMB += (filtre(blanc(N, 51), 40, 260) * np.clip((t - a) / .25, 0, 1) * np.clip((b - t) / .3, 0, 1) * .10)[:, None]; met(P.mousse(max(.6, min(2.4, b - a)), 52), a + .1, .08)
 
 # — acte 1 : la règle —
-met(boum(), 0, .55); met(P.gerbe(61, 2.0, 160), 0, .34, -.3); met(baleine(2.4), .15, .20); souffle(m("P1", 6), .5, 700)
-a = m("P2", 4) - .1; met(P.tissu(71, .35, 1700), a - .1, .30, .3); met(corde(620, .6), a + .15, .10, .3); met(P.goutte(700), a + .95, .20); souffle(m("P2", 8), .4, 1200, .12)
+met(boum(), 0, .55); met(loin(1.8, (62, 28)), 0, .45); larme(m("P1", 3), 1.1, 1568); met(monte(1.5, 420, 60, 60), m("P1", 4) - 1.4, .16)
+a = m("P1", 4) - .06; met(boum(1.9, (74, 28)), a, .60); met(P.gerbe(61, 2.2, 130), a, .40, -.3); met(P.gerbe(62, 1.8, 180), a + .55, .30, .3); met(C.tremble(1.9), a, .22); met(baleine(2.2, (150, 250, 120)), a + .15, .26); met(gong(1.8, 160, 260, 63), a + .2, .30)
+a = m("P1b") - .08; souffle(a, .4, 700, .20); met(baleine(2.4), a + .1, .22); met(P.gerbe(64, 1.8, 200), a + .2, .18, .3); souffle(m("P2") - .1, .4, 1000, .14)
+a = m("P2", 4) - .1; met(P.tissu(71, .35, 1700), a, .30, .3); met(corde(620, .6), a + .25, .10, .3)
 met(baleine(2.8, (150, 260, 120)), m("P3") + .1, .26); met(gong(2.2, 260, 420, 72), m("P3", 7), .34, -.2); met(P.gerbe(73, 1.4, 240), m("P3", 8) + .3, .16, .3)
 a = m("P4", 3); met(C.claque(81, .1, 300, 2200, .02), a + .30, .30); met(partiels(310, .5, [(1, 1, 1), (2.7, .5, .6), (5.1, .3, .3)], .07), a + .30, .14); met(P.mousse(1.6, 82), a + .2, .26)
 for i in range(16): met(P.goutte(520 + 95 * i), a + .35 + .085 * i, .10 + .05 * R.random(), .6 * R.random() - .3)
