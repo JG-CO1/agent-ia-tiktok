@@ -1301,5 +1301,331 @@
     ],
     "cree_le": "2026-12-25",
     "statut": "propose"
+  },
+  "crie-vieillit-a": {
+    "id": "crie-vieillit-a",
+    "source_cle": "yt:8YxKoSQk_CE",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, crier « maman » la vieillit d'un an… la mienne a déjà les cheveux blancs",
+    "accroche": "Dans ma ville, chaque fois que tu cries « maman », elle vieillit d'un an.",
+    "deroulement": [
+      "Tous les enfants chuchotent ; les cours de récré sont muettes.",
+      "Je n'ai jamais crié, pourtant ma mère blanchit un peu plus chaque matin.",
+      "Une nuit, j'entends quelqu'un d'autre crier « maman » sous le plancher."
+    ],
+    "chute": "C'est mon grand frère, celui qu'on m'a dit n'avoir jamais existé : elle vieillit pour qu'il ne soit jamais seul.",
+    "question_finale": "Tu crierais encore, toi ?",
+    "mecanisme_viral": "Mot du quotidien au prix visible, parent sacrifié et secret de famille.",
+    "sons_suggeres": [
+      {
+        "description": "Cri étouffé puis craquement de plancher, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "La règle dite dès la première seconde avec la mère à l'image",
+      "Une mèche blanche de plus à chaque plan",
+      "Silence avant le cri sous le plancher"
+    ],
+    "ne_pas_reprendre": [
+      "la maîtresse et la salle de classe de Hélio",
+      "son titre, son déroulement et ses personnages"
+    ],
+    "mecanismes": [
+      "cout_de_la_parole",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/crie-vieillit-a.md"
+  },
+  "crie-vieillit-b": {
+    "id": "crie-vieillit-b",
+    "source_cle": "yt:8YxKoSQk_CE",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : appeler quelqu'un le rajeunit d'un an… papa a maintenant mon âge",
+    "accroche": "Règle de la ville : chaque fois que tu appelles quelqu'un, il rajeunit d'un an.",
+    "deroulement": [
+      "Les gens évitent les prénoms et se désignent du doigt.",
+      "Petit, j'appelais mon père sans arrêt pour qu'il vienne jouer.",
+      "Aujourd'hui il a mon âge et ne me reconnaît presque plus."
+    ],
+    "chute": "Je découvre son carnet : il me demandait de continuer, pour pouvoir grandir une deuxième fois avec moi.",
+    "question_finale": "Tu arrêterais de l'appeler ?",
+    "mecanisme_viral": "Inversion du vieillissement, culpabilité tendre et voix d'un proche.",
+    "sons_suggeres": [
+      {
+        "description": "Appel d'enfant qui résonne de plus en plus aigu, original"
+      }
+    ],
+    "montage": [
+      "Le père rapetisse à chaque appel",
+      "Arrêt net quand les deux ont la même taille"
+    ],
+    "ne_pas_reprendre": [
+      "la maîtresse de la source",
+      "le titre et les dialogues de Hélio"
+    ],
+    "mecanismes": [
+      "cout_de_la_parole",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
+  },
+  "crie-vieillit-c": {
+    "id": "crie-vieillit-c",
+    "source_cle": "yt:8YxKoSQk_CE",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, dire « bravo » au maire le vieillit d'un an… il adore les compliments",
+    "accroche": "Dans cette ville, chaque « bravo » vieillit le maire d'un an, et il adore ça.",
+    "deroulement": [
+      "Le maire coupe un ruban et réclame des applaudissements.",
+      "Sa barbe pousse jusqu'à la fontaine.",
+      "La ville essaie de le huer pour le sauver, il pleure."
+    ],
+    "chute": "Il demande un dernier « bravo », devient fossile, et le musée applaudit l'exposition.",
+    "question_finale": "Tu lui dirais bravo ?",
+    "mecanisme_viral": "Vanité contre règle absurde, escalade et chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "« Bravo » de foule et grincement de vieillesse, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Coupe sèche à chaque bravo, barbe plus longue",
+      "Silence avant le dernier"
+    ],
+    "ne_pas_reprendre": [
+      "la maîtresse et le titre de Hélio"
+    ],
+    "mecanismes": [
+      "cout_de_la_parole",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
+  },
+  "vote-depart-a": {
+    "id": "vote-depart-a",
+    "source_cle": "yt:Wb8K0GH5L1k",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, on vote qui doit partir… maman a écrit son propre nom",
+    "accroche": "Dans ma ville, chaque 31 décembre, une famille doit choisir qui s'en va.",
+    "deroulement": [
+      "Quatre prénoms sur l'ardoise : papa, maman, ma sœur et moi.",
+      "Je vote en cachette pour moi, pour les protéger.",
+      "Au dépouillement, il y a trois voix pour maman."
+    ],
+    "chute": "Une voix est la sienne, une autre celle de papa, et la troisième devait être la mienne : elle avait échangé mon bulletin pendant la nuit.",
+    "question_finale": "Toi, tu aurais écrit quel nom ?",
+    "mecanisme_viral": "Choix impossible qui force le spectateur à voter, puis sacrifice d'un parent.",
+    "sons_suggeres": [
+      {
+        "description": "Craie sur ardoise et bulletins froissés, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Les quatre prénoms à l'écran dès la 2e seconde",
+      "Un bulletin déplié par temps fort"
+    ],
+    "ne_pas_reprendre": [
+      "les mèmes et personnages de Paftis",
+      "son titre et son ordre d'élimination"
+    ],
+    "mecanismes": [
+      "elimination_vote",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/vote-depart-a.md"
+  },
+  "vote-depart-b": {
+    "id": "vote-depart-b",
+    "source_cle": "yt:Wb8K0GH5L1k",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : quatre places à table, pas une de plus… et ce soir on est cinq",
+    "accroche": "Règle de la ville : une table n'a jamais plus de quatre places, et ce soir nous sommes cinq.",
+    "deroulement": [
+      "On frappe : une petite fille s'assoit à côté de moi.",
+      "Chacun doit prouver qu'il fait partie de la famille.",
+      "Je suis le seul à n'avoir aucune photo de bébé."
+    ],
+    "chute": "La petite fille est leur vraie enfant, et ma mère choisit quand même de me garder ma chaise.",
+    "question_finale": "Qui aurait dû se lever, selon toi ?",
+    "mecanisme_viral": "Place en trop, enquête à table et choix d'une mère.",
+    "sons_suggeres": [
+      {
+        "description": "Chaise qui racle et horloge, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Cinq visages pour quatre chaises dès l'ouverture",
+      "Plan fixe sur la chaise à la chute"
+    ],
+    "ne_pas_reprendre": [
+      "les quatre mèmes de la source",
+      "titre de Paftis"
+    ],
+    "mecanismes": [
+      "elimination_vote",
+      "parent_present",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
+  },
+  "vote-depart-c": {
+    "id": "vote-depart-c",
+    "source_cle": "yt:Wb8K0GH5L1k",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, quatre légumes passent au vote… et le brocoli a triché",
+    "accroche": "Dans cette ville, ce soir, un légume sur quatre est banni à vie.",
+    "deroulement": [
+      "La carotte, le poireau, la patate et le brocoli font campagne.",
+      "Le brocoli distribue des bonbons aux électeurs.",
+      "L'urne tousse : elle est pleine de miettes de brocoli."
+    ],
+    "chute": "Le brocoli est banni, mais il revient maire avec une moustache en persil.",
+    "question_finale": "Tu bannis lequel : A, B, C ou D ?",
+    "mecanisme_viral": "Vote absurde que le spectateur refait en commentaire, triche visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Huées de foule et roulement comique, originaux"
+      }
+    ],
+    "montage": [
+      "Quatre candidats étiquetés A à D",
+      "Zoom sur la moustache à la fin"
+    ],
+    "ne_pas_reprendre": [
+      "les mèmes de la source",
+      "titre de Paftis"
+    ],
+    "mecanismes": [
+      "elimination_vote",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
+  },
+  "objet-de-naissance-a": {
+    "id": "objet-de-naissance-a",
+    "source_cle": "yt:6F8eKsDgUrE",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, à 7 ans on reçoit son objet pour la vie… le mien a déjà un prénom gravé",
+    "accroche": "Dans ma ville, à 7 ans, la mairie te remet le seul objet que tu garderas toute ta vie.",
+    "deroulement": [
+      "Mes amis reçoivent des boussoles et des cloches neuves.",
+      "Moi, une petite lampe rayée, avec un prénom gravé qui n'est pas le mien.",
+      "Ma mère lâche son assiette en la voyant."
+    ],
+    "chute": "C'est le prénom de mon frère parti avant ma naissance, et la lampe ne s'allume que quand il est dans la pièce.",
+    "question_finale": "Tu l'allumerais ?",
+    "mecanisme_viral": "Rite d'âge, objet d'un autre et présence d'un proche disparu.",
+    "sons_suggeres": [
+      {
+        "description": "Clic de lampe puis silence, original"
+      }
+    ],
+    "montage": [
+      "L'objet en gros plan dès la règle",
+      "La lampe s'allume sur le dernier plan"
+    ],
+    "ne_pas_reprendre": [
+      "le sabre et l'âge de dix ans de Story en blocs",
+      "son titre et ses personnages"
+    ],
+    "mecanismes": [
+      "attribution_destin",
+      "objet_souvenir",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/objet-de-naissance-a.md"
+  },
+  "objet-de-naissance-b": {
+    "id": "objet-de-naissance-b",
+    "source_cle": "yt:6F8eKsDgUrE",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : chaque enfant a une cloche qui sonne si sa mère ment",
+    "accroche": "Règle de la ville : chaque enfant porte une cloche qui sonne quand sa mère ment.",
+    "deroulement": [
+      "Les mères parlent peu et choisissent leurs mots.",
+      "La mienne n'a jamais fait tinter la cloche.",
+      "Un soir elle dit « je vais bien » et la cloche ne s'arrête plus."
+    ],
+    "chute": "Ma cloche était bourrée de coton depuis toujours : c'est elle qui l'avait mis, et il vient de tomber.",
+    "question_finale": "Tu aurais voulu cette cloche ?",
+    "mecanisme_viral": "Détecteur de mensonge familial, silence rompu et secret.",
+    "sons_suggeres": [
+      {
+        "description": "Clochette qui enfle, bruitage original"
+      }
+    ],
+    "montage": [
+      "Coton qui tombe en très gros plan",
+      "La cloche couvre les voix puis coupe nette"
+    ],
+    "ne_pas_reprendre": [
+      "le sabre de la source",
+      "titre de Story en blocs"
+    ],
+    "mecanismes": [
+      "attribution_destin",
+      "parent_present",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
+  },
+  "objet-de-naissance-c": {
+    "id": "objet-de-naissance-c",
+    "source_cle": "yt:6F8eKsDgUrE",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, tout le monde reçoit un pouvoir à 10 ans… moi, une passoire",
+    "accroche": "Dans cette ville, à dix ans tout le monde reçoit un objet magique, et moi une passoire.",
+    "deroulement": [
+      "Les autres font voler des chaises et pousser des arbres.",
+      "J'essaie la passoire en casque, en bouclier, en antenne.",
+      "Une tempête de soupe géante arrive sur la ville."
+    ],
+    "chute": "Je suis le seul qui peut sauver les vermicelles, et la ville me sacre roi des pâtes.",
+    "question_finale": "Ton objet à toi, ce serait quoi ?",
+    "mecanisme_viral": "Cadeau raté qui devient indispensable, escalade et chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Fanfare ratée puis glouglou de soupe, originaux"
+      }
+    ],
+    "montage": [
+      "Un essai raté par coupe",
+      "Plan large sur la vague de soupe"
+    ],
+    "ne_pas_reprendre": [
+      "le sabre et le titre de Story en blocs"
+    ],
+    "mecanismes": [
+      "attribution_destin",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-28",
+    "statut": "propose"
   }
 }

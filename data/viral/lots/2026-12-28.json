@@ -1,0 +1,347 @@
+{
+  "elements": [
+    {
+      "cle": "yt:8YxKoSQk_CE",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "Si tu cries « Maîtresse ! », elle vieillit d'un an 👵",
+      "url": "https://www.youtube.com/shorts/8YxKoSQk_CE",
+      "plateforme": "youtube",
+      "createur": "Hélio",
+      "date_publication": "2026-12-25",
+      "langue": "fr",
+      "pays": "FR",
+      "releves": [
+        { "date": "2026-12-27T02:23:13.968Z", "source": "https://www.youtube.com/shorts/8YxKoSQk_CE", "vues": 1314271, "likes": 16795, "commentaires": 22 },
+        { "date": "2026-12-28T03:13:10.343Z", "source": "https://www.youtube.com/shorts/8YxKoSQk_CE", "vues": 1628608, "likes": 20607, "commentaires": 25 }
+      ],
+      "analyse": {
+        "sujet": "Un cri adressé à la maîtresse la fait vieillir d'un an (d'après le titre).",
+        "accroche": "Si tu cries « Maîtresse ! », elle vieillit d'un an",
+        "deroulement": "Contenu non lu : seuls le titre et les compteurs de l'API sont connus, la page ne livre ni description ni transcription.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Un geste banal a un coût irréversible sur quelqu'un de proche : on attend le premier qui craque.",
+        "raisons_succes": ["Hypothèse : la règle tient en une phrase et se comprend dès la première image.", "Hypothèse : chaque cri promet un vieillissement visible, donc une escalade."],
+        "potentiel_roblox": "Fort : avec un parent à la place de la maîtresse, on rejoint nos mécanismes les mieux classés.",
+        "faits": ["Short français : 1 314 271 vues le 2026-12-27 puis 1 628 608 le 2026-12-28 (API YouTube).", "Publié le 2026-12-25."],
+        "indisponible": ["Déroulement, chute, montage et sons non lus."],
+        "mecanismes": ["cout_de_la_parole", "vieillissement", "interdit_mot"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "Plus 314 000 vues en environ 25 h entre deux relevés API." },
+        "retention": { "note": 7, "pourquoi": "Le vieillissement à chaque cri crée une attente ; contenu non lu." },
+        "partage": { "note": 6, "pourquoi": "On imagine le camarade qui crie tout le temps (hypothèse)." },
+        "compatibilite": { "note": 9, "pourquoi": "Règle de ville, proche touché et retournement : notre grammaire." },
+        "production": { "note": 8, "pourquoi": "Deux personnages et des cheveux qui blanchissent suffisent." },
+        "originalite": { "note": 7, "pourquoi": "À distinguer de nos mèches blanches (règle n°15) par le cri." },
+        "timing": { "note": 7, "pourquoi": "Publiée il y a 3 jours, toujours en hausse." }
+      }
+    },
+    {
+      "cle": "yt:Wb8K0GH5L1k",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "Dans cette ville, il y a quatre mèmes. Et l'un d'eux va partir 🍟 #shorts",
+      "url": "https://www.youtube.com/shorts/Wb8K0GH5L1k",
+      "plateforme": "youtube",
+      "createur": "Paftis",
+      "date_publication": "2026-12-25",
+      "langue": "fr",
+      "pays": "FR",
+      "releves": [
+        { "date": "2026-12-27T02:23:13.968Z", "source": "https://www.youtube.com/shorts/Wb8K0GH5L1k", "vues": 1040310, "likes": 16814, "commentaires": 2091 },
+        { "date": "2026-12-28T03:13:10.343Z", "source": "https://www.youtube.com/shorts/Wb8K0GH5L1k", "vues": 1124784, "likes": 18164, "commentaires": 2188 }
+      ],
+      "analyse": {
+        "sujet": "Quatre habitants en jeu, l'un doit partir (d'après le titre).",
+        "accroche": "Dans cette ville, il y a quatre mèmes. Et l'un d'eux va partir",
+        "deroulement": "Contenu non lu : seuls le titre et les compteurs de l'API sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Élimination annoncée : le spectateur choisit son favori, craint de le perdre et le défend en commentaire.",
+        "raisons_succes": ["Hypothèse : le choix du partant appelle un commentaire.", "Hypothèse : quatre choix se retiennent sans effort."],
+        "potentiel_roblox": "Bon : un vote de ville avec quatre habitants à nous et une question finale à choix.",
+        "faits": ["1 124 784 vues et 2 188 commentaires le 2026-12-28 (API YouTube), publié le 2026-12-25.", "Commentaires nettement plus nombreux que sur la vidéo Hélio (25) relevée le même jour."],
+        "indisponible": ["Contenu, ordre d'élimination et montage non lus."],
+        "mecanismes": ["elimination_vote", "choix_commentaire"]
+      },
+      "notes": {
+        "dynamique": { "note": 6, "pourquoi": "Plus 84 000 vues en environ 25 h : la courbe s'aplatit." },
+        "retention": { "note": 7, "pourquoi": "On reste pour savoir qui part (hypothèse, contenu non lu)." },
+        "partage": { "note": 8, "pourquoi": "2 188 commentaires relevés : le vote fait réagir." },
+        "compatibilite": { "note": 8, "pourquoi": "Un conseil de ville qui vote entre dans notre univers." },
+        "production": { "note": 8, "pourquoi": "Quatre personnages existants et un panneau de vote." },
+        "originalite": { "note": 7, "pourquoi": "Nous n'avons pas trouvé de vote d'élimination dans nos titres relus." },
+        "timing": { "note": 6, "pourquoi": "Récente mais sans date particulière." }
+      }
+    },
+    {
+      "cle": "yt:6F8eKsDgUrE",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "Dans cette ville, à dix ans, tu reçois un sabre",
+      "url": "https://www.youtube.com/shorts/6F8eKsDgUrE",
+      "plateforme": "youtube",
+      "createur": "Story en blocs",
+      "date_publication": "2026-12-26",
+      "langue": "fr",
+      "pays": "FR",
+      "releves": [
+        { "date": "2026-12-28T03:13:10.343Z", "source": "https://www.youtube.com/shorts/6F8eKsDgUrE", "vues": 913505, "likes": 19494, "commentaires": 209 }
+      ],
+      "analyse": {
+        "sujet": "À un âge fixé, la ville remet à chaque enfant un objet qui le définit (d'après le titre).",
+        "accroche": "Dans cette ville, à dix ans, tu reçois un sabre",
+        "deroulement": "Contenu non lu : seuls le titre, la durée et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Attribution par la ville : chacun se demande ce qu'il aurait reçu à cet âge.",
+        "raisons_succes": ["Hypothèse : le rite d'âge se comprend immédiatement.", "Hypothèse : la série de la même chaîne (naissance, animal géant) entretient la curiosité."],
+        "potentiel_roblox": "Bon : objet ou gardien remis à la naissance, avec un secret de famille.",
+        "faits": ["913 505 vues le 2026-12-28 (API YouTube), publié le 2026-12-26.", "Même chaîne : « un animal géant s'occupe de toi » 753 692 vues et « la météo de ta naissance choisit ton pouvoir » 642 980 vues le 2026-12-28."],
+        "indisponible": ["Déroulement, chute et montage non lus.", "Un seul relevé : vitesse entre deux relevés non mesurée."],
+        "mecanismes": ["attribution_destin", "rite_passage"]
+      },
+      "notes": {
+        "dynamique": { "note": 7, "pourquoi": "913 505 vues en environ 2 jours (un seul relevé API)." },
+        "retention": { "note": 7, "pourquoi": "On attend de voir ce que l'objet provoque (hypothèse)." },
+        "partage": { "note": 6, "pourquoi": "« Toi tu aurais reçu quoi » s'envoie à un ami (hypothèse)." },
+        "compatibilite": { "note": 8, "pourquoi": "Règle de ville liée à l'âge, déjà testée chez nous (n°4)." },
+        "production": { "note": 8, "pourquoi": "Un objet et nos personnages suffisent." },
+        "originalite": { "note": 5, "pourquoi": "Proche de nos concepts « à 12 ans » : il faut un secret neuf." },
+        "timing": { "note": 6, "pourquoi": "Très récente, sans lien avec une date." }
+      }
+    },
+    {
+      "cle": "nom:recap-rien-fait-cette-annee",
+      "type": "tendance",
+      "univers": "meme",
+      "titre": "« J'ai l'impression que j'ai rien fait cette année » : un plan par mois",
+      "url": "https://katall.fr/trend-tiktok",
+      "plateforme": "web",
+      "langue": "fr",
+      "pays": "FR",
+      "resume": "Phrase de doute à l'écran, puis un plan par mois qui la dément. Signal français : média Katall (page datée du 2026-12-01) avec exemple https://www.tiktok.com/@rainbow_salt2910/video/7709175687348800788 ; reprise par l'agence Takema (2026-12-03), fenêtre du 15 au 31. Voisine de notre concept bilan-ville, déjà proposé.",
+      "etiquettes": ["fin_annee"]
+    },
+    {
+      "cle": "nom:montage-un-plan-par-mois",
+      "type": "montage",
+      "univers": "montage",
+      "titre": "Phrase de doute, puis un plan de 1 à 2 s par mois avec le mois à l'écran",
+      "url": "https://www.takema-studio.com/marques/trends-tiktok-decembre-2026",
+      "plateforme": "web",
+      "resume": "D'après la description de l'agence (vidéos non visionnées) : douze plans courts, mois affiché. Chez nous : une règle appliquée mois par mois, le dernier mois renverse tout."
+    },
+    {
+      "cle": "nom:son-iconic-fr",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — ICONIC (TikTok FR)",
+      "url": "https://tokchart.com/trending/FR",
+      "plateforme": "web",
+      "pays": "FR",
+      "releves": [{ "date": "2026-12-27", "source": "https://tokchart.com/trending/FR", "utilisations": 167000, "utilisations_jour": 19367 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Plus forte hausse quotidienne du top 10 FR ; contenu non écouté, on ignore si c'est une voix ou de la musique.",
+      "usage_autorise": "Écouter dans l'appli TikTok ; à n'utiliser que s'il s'agit d'une voix ou d'un bruitage (pas de musique). Ne pas télécharger."
+    },
+    {
+      "cle": "nom:son-mahrez-sadaoui-fr",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — mahrez sadaoui (TikTok FR)",
+      "url": "https://www.tiktok.com/music/-7720534299899939623",
+      "plateforme": "tiktok",
+      "pays": "FR",
+      "releves": [{ "date": "2026-12-27", "source": "https://tokchart.com/trending/FR", "utilisations": 23000, "utilisations_jour": 2667 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Petit son entré au top 10 FR ; contenu non écouté, usage à déterminer.",
+      "usage_autorise": "Écouter dans l'appli TikTok ; seulement si ce n'est pas de la musique. Ne pas télécharger."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "crie-vieillit-a",
+      "source_cle": "yt:8YxKoSQk_CE",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, crier « maman » la vieillit d'un an… la mienne a déjà les cheveux blancs",
+      "accroche": "Dans ma ville, chaque fois que tu cries « maman », elle vieillit d'un an.",
+      "deroulement": [
+        "Tous les enfants chuchotent ; les cours de récré sont muettes.",
+        "Je n'ai jamais crié, pourtant ma mère blanchit un peu plus chaque matin.",
+        "Une nuit, j'entends quelqu'un d'autre crier « maman » sous le plancher."
+      ],
+      "chute": "C'est mon grand frère, celui qu'on m'a dit n'avoir jamais existé : elle vieillit pour qu'il ne soit jamais seul.",
+      "question_finale": "Tu crierais encore, toi ?",
+      "mecanisme_viral": "Mot du quotidien au prix visible, parent sacrifié et secret de famille.",
+      "sons_suggeres": [{ "description": "Cri étouffé puis craquement de plancher, bruitages originaux" }],
+      "montage": ["La règle dite dès la première seconde avec la mère à l'image", "Une mèche blanche de plus à chaque plan", "Silence avant le cri sous le plancher"],
+      "ne_pas_reprendre": ["la maîtresse et la salle de classe de Hélio", "son titre, son déroulement et ses personnages"],
+      "mecanismes": ["cout_de_la_parole", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "crie-vieillit-b",
+      "source_cle": "yt:8YxKoSQk_CE",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : appeler quelqu'un le rajeunit d'un an… papa a maintenant mon âge",
+      "accroche": "Règle de la ville : chaque fois que tu appelles quelqu'un, il rajeunit d'un an.",
+      "deroulement": [
+        "Les gens évitent les prénoms et se désignent du doigt.",
+        "Petit, j'appelais mon père sans arrêt pour qu'il vienne jouer.",
+        "Aujourd'hui il a mon âge et ne me reconnaît presque plus."
+      ],
+      "chute": "Je découvre son carnet : il me demandait de continuer, pour pouvoir grandir une deuxième fois avec moi.",
+      "question_finale": "Tu arrêterais de l'appeler ?",
+      "mecanisme_viral": "Inversion du vieillissement, culpabilité tendre et voix d'un proche.",
+      "sons_suggeres": [{ "description": "Appel d'enfant qui résonne de plus en plus aigu, original" }],
+      "montage": ["Le père rapetisse à chaque appel", "Arrêt net quand les deux ont la même taille"],
+      "ne_pas_reprendre": ["la maîtresse de la source", "le titre et les dialogues de Hélio"],
+      "mecanismes": ["cout_de_la_parole", "voix_retrouvee", "retournement_personnel"]
+    },
+    {
+      "id": "crie-vieillit-c",
+      "source_cle": "yt:8YxKoSQk_CE",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, dire « bravo » au maire le vieillit d'un an… il adore les compliments",
+      "accroche": "Dans cette ville, chaque « bravo » vieillit le maire d'un an, et il adore ça.",
+      "deroulement": [
+        "Le maire coupe un ruban et réclame des applaudissements.",
+        "Sa barbe pousse jusqu'à la fontaine.",
+        "La ville essaie de le huer pour le sauver, il pleure."
+      ],
+      "chute": "Il demande un dernier « bravo », devient fossile, et le musée applaudit l'exposition.",
+      "question_finale": "Tu lui dirais bravo ?",
+      "mecanisme_viral": "Vanité contre règle absurde, escalade et chute visuelle.",
+      "sons_suggeres": [{ "description": "« Bravo » de foule et grincement de vieillesse, bruitages originaux" }],
+      "montage": ["Coupe sèche à chaque bravo, barbe plus longue", "Silence avant le dernier"],
+      "ne_pas_reprendre": ["la maîtresse et le titre de Hélio"],
+      "mecanismes": ["cout_de_la_parole", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "vote-depart-a",
+      "source_cle": "yt:Wb8K0GH5L1k",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, on vote qui doit partir… maman a écrit son propre nom",
+      "accroche": "Dans ma ville, chaque 31 décembre, une famille doit choisir qui s'en va.",
+      "deroulement": [
+        "Quatre prénoms sur l'ardoise : papa, maman, ma sœur et moi.",
+        "Je vote en cachette pour moi, pour les protéger.",
+        "Au dépouillement, il y a trois voix pour maman."
+      ],
+      "chute": "Une voix est la sienne, une autre celle de papa, et la troisième devait être la mienne : elle avait échangé mon bulletin pendant la nuit.",
+      "question_finale": "Toi, tu aurais écrit quel nom ?",
+      "mecanisme_viral": "Choix impossible qui force le spectateur à voter, puis sacrifice d'un parent.",
+      "sons_suggeres": [{ "description": "Craie sur ardoise et bulletins froissés, bruitages originaux" }],
+      "montage": ["Les quatre prénoms à l'écran dès la 2e seconde", "Un bulletin déplié par temps fort"],
+      "ne_pas_reprendre": ["les mèmes et personnages de Paftis", "son titre et son ordre d'élimination"],
+      "mecanismes": ["elimination_vote", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "vote-depart-b",
+      "source_cle": "yt:Wb8K0GH5L1k",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : quatre places à table, pas une de plus… et ce soir on est cinq",
+      "accroche": "Règle de la ville : une table n'a jamais plus de quatre places, et ce soir nous sommes cinq.",
+      "deroulement": [
+        "On frappe : une petite fille s'assoit à côté de moi.",
+        "Chacun doit prouver qu'il fait partie de la famille.",
+        "Je suis le seul à n'avoir aucune photo de bébé."
+      ],
+      "chute": "La petite fille est leur vraie enfant, et ma mère choisit quand même de me garder ma chaise.",
+      "question_finale": "Qui aurait dû se lever, selon toi ?",
+      "mecanisme_viral": "Place en trop, enquête à table et choix d'une mère.",
+      "sons_suggeres": [{ "description": "Chaise qui racle et horloge, bruitages originaux" }],
+      "montage": ["Cinq visages pour quatre chaises dès l'ouverture", "Plan fixe sur la chaise à la chute"],
+      "ne_pas_reprendre": ["les quatre mèmes de la source", "titre de Paftis"],
+      "mecanismes": ["elimination_vote", "parent_present", "retournement_personnel"]
+    },
+    {
+      "id": "vote-depart-c",
+      "source_cle": "yt:Wb8K0GH5L1k",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, quatre légumes passent au vote… et le brocoli a triché",
+      "accroche": "Dans cette ville, ce soir, un légume sur quatre est banni à vie.",
+      "deroulement": [
+        "La carotte, le poireau, la patate et le brocoli font campagne.",
+        "Le brocoli distribue des bonbons aux électeurs.",
+        "L'urne tousse : elle est pleine de miettes de brocoli."
+      ],
+      "chute": "Le brocoli est banni, mais il revient maire avec une moustache en persil.",
+      "question_finale": "Tu bannis lequel : A, B, C ou D ?",
+      "mecanisme_viral": "Vote absurde que le spectateur refait en commentaire, triche visuelle.",
+      "sons_suggeres": [{ "description": "Huées de foule et roulement comique, originaux" }],
+      "montage": ["Quatre candidats étiquetés A à D", "Zoom sur la moustache à la fin"],
+      "ne_pas_reprendre": ["les mèmes de la source", "titre de Paftis"],
+      "mecanismes": ["elimination_vote", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "objet-de-naissance-a",
+      "source_cle": "yt:6F8eKsDgUrE",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, à 7 ans on reçoit son objet pour la vie… le mien a déjà un prénom gravé",
+      "accroche": "Dans ma ville, à 7 ans, la mairie te remet le seul objet que tu garderas toute ta vie.",
+      "deroulement": [
+        "Mes amis reçoivent des boussoles et des cloches neuves.",
+        "Moi, une petite lampe rayée, avec un prénom gravé qui n'est pas le mien.",
+        "Ma mère lâche son assiette en la voyant."
+      ],
+      "chute": "C'est le prénom de mon frère parti avant ma naissance, et la lampe ne s'allume que quand il est dans la pièce.",
+      "question_finale": "Tu l'allumerais ?",
+      "mecanisme_viral": "Rite d'âge, objet d'un autre et présence d'un proche disparu.",
+      "sons_suggeres": [{ "description": "Clic de lampe puis silence, original" }],
+      "montage": ["L'objet en gros plan dès la règle", "La lampe s'allume sur le dernier plan"],
+      "ne_pas_reprendre": ["le sabre et l'âge de dix ans de Story en blocs", "son titre et ses personnages"],
+      "mecanismes": ["attribution_destin", "objet_souvenir", "parent_disparu"]
+    },
+    {
+      "id": "objet-de-naissance-b",
+      "source_cle": "yt:6F8eKsDgUrE",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : chaque enfant a une cloche qui sonne si sa mère ment",
+      "accroche": "Règle de la ville : chaque enfant porte une cloche qui sonne quand sa mère ment.",
+      "deroulement": [
+        "Les mères parlent peu et choisissent leurs mots.",
+        "La mienne n'a jamais fait tinter la cloche.",
+        "Un soir elle dit « je vais bien » et la cloche ne s'arrête plus."
+      ],
+      "chute": "Ma cloche était bourrée de coton depuis toujours : c'est elle qui l'avait mis, et il vient de tomber.",
+      "question_finale": "Tu aurais voulu cette cloche ?",
+      "mecanisme_viral": "Détecteur de mensonge familial, silence rompu et secret.",
+      "sons_suggeres": [{ "description": "Clochette qui enfle, bruitage original" }],
+      "montage": ["Coton qui tombe en très gros plan", "La cloche couvre les voix puis coupe nette"],
+      "ne_pas_reprendre": ["le sabre de la source", "titre de Story en blocs"],
+      "mecanismes": ["attribution_destin", "parent_present", "retournement_personnel"]
+    },
+    {
+      "id": "objet-de-naissance-c",
+      "source_cle": "yt:6F8eKsDgUrE",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, tout le monde reçoit un pouvoir à 10 ans… moi, une passoire",
+      "accroche": "Dans cette ville, à dix ans tout le monde reçoit un objet magique, et moi une passoire.",
+      "deroulement": [
+        "Les autres font voler des chaises et pousser des arbres.",
+        "J'essaie la passoire en casque, en bouclier, en antenne.",
+        "Une tempête de soupe géante arrive sur la ville."
+      ],
+      "chute": "Je suis le seul qui peut sauver les vermicelles, et la ville me sacre roi des pâtes.",
+      "question_finale": "Ton objet à toi, ce serait quoi ?",
+      "mecanisme_viral": "Cadeau raté qui devient indispensable, escalade et chute visuelle.",
+      "sons_suggeres": [{ "description": "Fanfare ratée puis glouglou de soupe, originaux" }],
+      "montage": ["Un essai raté par coupe", "Plan large sur la vague de soupe"],
+      "ne_pas_reprendre": ["le sabre et le titre de Story en blocs"],
+      "mecanismes": ["attribution_destin", "gag_escalade", "humour_absurde"]
+    }
+  ],
+  "performances": []
+}
