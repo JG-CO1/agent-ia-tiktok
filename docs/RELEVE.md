@@ -6,7 +6,7 @@
 | Travail | État |
 |---|---|
 | Film « la mer » (Short 3D, 2 min 32) | **Version 6 terminée et envoyée le 28 décembre** : ouverture en drone de course (extrait validé : « Excellent »), le reste est celui de la version 4 validée. Livraison prête dans `output/video_S_mer/` (2 vidéos, 2 miniatures, titre, descriptions). **Accord de Gabriel donné le 28 décembre** (titre, description, miniature 1) : à programmer par l'agent de publication. Pas encore en ligne. Gabriel : « Cette vidéo, on laisse comme ça » |
-| « Le géant qui porte le ciel » (Short 3D, 2 min 08) | **Fabriqué le 28 décembre** après l'accord de Gabriel sur l'idée, livré dans `output/video_S_geant/` (2 vidéos, 2 miniatures, titre, descriptions, sous-titres). **Attend son avis ; ne rien publier.** Décor et plans : `video/ciel/`, scripts : `scripts/ciel/` (`rendre.ts`, `tranches.sh`, `son.py`, `recaler.py`, `sauts.py`), voix : `histoires/voix/monde-ciel/`. À chaque nouvelle prise ElevenLabs : `eleven.ts`, puis `recaler.py`, puis `voix.py` (sinon des fins de phrase sont mal coupées) |
+| « Le géant qui porte le ciel » (Short 3D, 2 min 08) | **Fabriqué le 28 décembre** après l'accord de Gabriel sur l'idée, livré dans `output/video_S_geant/` (2 vidéos, 2 miniatures, titre, descriptions, sous-titres). **Gabriel la garde telle quelle, avec la miniature 1** (« Nan refait pas, passe à la suivante », 28 déc.). Mise en ligne : attendre son accord écrit. Décor et plans : `video/ciel/`, scripts : `scripts/ciel/` (`rendre.ts`, `tranches.sh`, `son.py`, `recaler.py`, `sauts.py`), voix : `histoires/voix/monde-ciel/`. À chaque nouvelle prise ElevenLabs : `eleven.ts`, puis `recaler.py`, puis `voix.py` (sinon des fins de phrase sont mal coupées) |
 | Style des combats | Essai v3 validé (« Parfait le combat ! ») : aura, rapide, jambes vivantes, drops sur les coups, décor qui casse, rien au-dessus des têtes. Modèle pour toutes les vidéos longues de combat |
 | « Le Dernier Prénom » | Arrêté depuis le 27 décembre, **attendre son feu vert**. Scénario et 75 fichiers de voix prêts |
 | Shorts | Livrés jusqu'au 8 janvier (lot 51). Lots 52 à 54 en pause jusqu'après le 3 janvier |
@@ -42,6 +42,7 @@
 ## Retour de Gabriel sur « Le géant » (28 décembre)
 « C'est pas mal mais ça reprend exactement la même recette que la mer, il faut des petits changements quand même, genre la ville, le perso, les plans… c'est bien mais peut mieux faire. »
 - **Pour chaque nouveau « monde impossible » : changer la ville, l'heure et les couleurs, la forme des personnages et la façon de filmer.** Réutiliser le moteur, pas le décor.
-- La première version du géant n'est donc pas validée. Texte et voix gardés ; nouvel univers à lui montrer en images avant tout rendu.
+- Décision finale : la version 1 du géant est gardée, on ne la refait pas. La remarque vaut pour les vidéos suivantes.
 - Il a choisi la **miniature 1** (« Il porte le ciel »).
-- Univers 2 dessiné (bourg en gradins au soleil couchant, nouveaux personnages) : images dans `output/monde-ciel/univers-2/`, code `video/ciel/village.ts`, `persos2.ts`, `essai.ts`, commande `npx tsx scripts/ciel/essai.ts <dossier> 1 a,b,c,d`. **À lui demander : refaire le film du géant dans cet univers, ou garder la version 1 et s'en servir pour la prochaine histoire.** Rien n'est publié.
+- Univers 2 dessiné (bourg en gradins au soleil couchant, nouveaux personnages) : images dans `output/monde-ciel/univers-2/`, code `video/ciel/village.ts`, `persos2.ts`, `essai.ts`, commande `npx tsx scripts/ciel/essai.ts <dossier> 1 a,b,c,d`. **Réservé à une prochaine histoire** (Gabriel ne veut pas refaire le géant).
+- « Passe à la suivante et oublie pas le truc du combat » (28 déc.) : la suite doit tenir compte du combat (style v3 « aura »).
