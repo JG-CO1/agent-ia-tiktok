@@ -36,3 +36,6 @@ Valable pour toutes les prochaines vidéos (Shorts, séries, longues). Elle remp
 | Le Dernier Prénom | les 4 épisodes ouvrent par « Dans cette ville… » | 4 répliques à redire (292 caractères) ; ouverture en drone |
 
 Premier exemple : l'ouverture du film de la mer, version 5 (`video/mer/plans.ts`, les quatre premiers plans).
+
+## Retour de Gabriel (28 déc., sur la version 5) : « Plus dynamique, le zoom »
+La descente lente et droite ennuie. Un drone de course : il fonce dès la première image, accélère, s'incline dans les virages, passe au ras des façades, ne freine pas aux coupes, puis fond sur le héros. Flou de vitesse (`flou: 6` dans un plan de `video/mer/plans.ts`) et souffles d'air calés sur les virages. À la fin du plongeon, les personnages restent entiers et la caméra continue de bouger.

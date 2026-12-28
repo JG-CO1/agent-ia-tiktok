@@ -60,6 +60,10 @@ for a, b in ((m("P30", 6), m("P30", 11)), (m("P32", 10), m("P32", 20)), (m("P34"
 met(boum(), 0, .55); met(loin(1.8, (62, 28)), 0, .45); larme(m("P1", 3), 1.1, 1568); met(monte(1.5, 420, 60, 60), m("P1", 4) - 1.4, .16)
 a = m("P1", 4) - .06; met(boum(1.9, (74, 28)), a, .60); met(P.gerbe(61, 2.2, 130), a, .40, -.3); met(P.gerbe(62, 1.8, 180), a + .55, .30, .3); met(C.tremble(1.9), a, .22); met(baleine(2.2, (150, 250, 120)), a + .15, .26); met(gong(1.8, 160, 260, 63), a + .2, .30)
 a = m("P1b") - .08; souffle(a, .4, 700, .20); met(baleine(2.4), a + .1, .22); met(P.gerbe(64, 1.8, 200), a + .2, .18, .3); souffle(m("P2") - .1, .4, 1000, .14)
+# le drone : l'air qui siffle dans le plongeon, les façades qui passent, la remontée, le piqué sur le toit
+a = m("P1", 4); souffle(a - .1, 1.9, 420, .34); souffle(a, .5, 1300, .22)
+for i in range(6): souffle(a + .18 + .27 * i, .22, 700 + 130 * i, .13, .8 * (-1) ** i)
+a = m("P1b"); souffle(a + .55, 1.0, 520, .24); a = m("P2") - .1; souffle(a + .62, 1.1, 480, .38); souffle(a + .95, .4, 1500, .20, -.3); met(loin(1.2, (80, 34), 800), a + 1.05, .34)
 a = m("P2", 4) - .1; met(P.tissu(71, .35, 1700), a, .30, .3); met(corde(620, .6), a + .25, .10, .3)
 met(baleine(2.8, (150, 260, 120)), m("P3") + .1, .26); met(gong(2.2, 260, 420, 72), m("P3", 7), .34, -.2); met(P.gerbe(73, 1.4, 240), m("P3", 8) + .3, .16, .3)
 a = m("P4", 3); met(C.claque(81, .1, 300, 2200, .02), a + .30, .30); met(partiels(310, .5, [(1, 1, 1), (2.7, .5, .6), (5.1, .3, .3)], .07), a + .30, .14); met(P.mousse(1.6, 82), a + .2, .26)
