@@ -38,3 +38,10 @@
 2. « Le Dernier Prénom », s'il donne son feu vert : épisode 1 d'abord, combat contre Minuit dans le style v3, et les 4 premières phrases à récrire (plus de « Dans cette ville… »).
 3. Après le 3 janvier : lots 52, 53 et 54, avec la nouvelle ouverture.
 4. À lui demander : 9 titres des Shorts déjà livrés pour le 3 au 8 janvier contiennent encore « Dans ma ville… ».
+
+## Retour de Gabriel sur « Le géant » (28 décembre)
+« C'est pas mal mais ça reprend exactement la même recette que la mer, il faut des petits changements quand même, genre la ville, le perso, les plans… c'est bien mais peut mieux faire. »
+- **Pour chaque nouveau « monde impossible » : changer la ville, l'heure et les couleurs, la forme des personnages et la façon de filmer.** Réutiliser le moteur, pas le décor.
+- La première version du géant n'est donc pas validée. Texte et voix gardés ; nouvel univers à lui montrer en images avant tout rendu.
+- Il a choisi la **miniature 1** (« Il porte le ciel »).
+- Univers 2 dessiné (bourg en gradins au soleil couchant, nouveaux personnages) : images dans `output/monde-ciel/univers-2/`, code `video/ciel/village.ts`, `persos2.ts`, `essai.ts`, commande `npx tsx scripts/ciel/essai.ts <dossier> 1 a,b,c,d`. **À lui demander : refaire le film du géant dans cet univers, ou garder la version 1 et s'en servir pour la prochaine histoire.** Rien n'est publié.
