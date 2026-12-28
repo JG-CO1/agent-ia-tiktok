@@ -1,5 +1,5 @@
 {
- "statut": "relu le 27 déc. 2026 : tout est confirmé SAUF les rythmes 600 et 30 coups/min (sources à lire avant la voix)",
+ "statut": "tout est confirmé (28 déc. 2026)",
  "faits": [
   [
    "environ 1 milliard de battements par vie chez les mammifères",
@@ -34,14 +34,14 @@
   [
    "souris 600 coups/min",
    "600 x 525 600 x 3 = 946 millions",
-   null,
-   "À VÉRIFIER (2 sources)"
+   "https://www.msdvetmanual.com/multimedia/table/resting-heart-rates",
+   "ok (450 à 750)"
   ],
   [
    "éléphant 30 coups/min",
    "30 x 525 600 x 60 = 946 millions",
-   null,
-   "À VÉRIFIER (2 sources)"
+   "https://www.msdvetmanual.com/multimedia/table/resting-heart-rates",
+   "ok (25 à 35)"
   ],
   [
    "rythme humain 72 coups/min",

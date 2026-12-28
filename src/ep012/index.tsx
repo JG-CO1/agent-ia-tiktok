@@ -1,0 +1,8 @@
+import voix from "../../episodes/ep012/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {Vies} from "../lib/lagon";
+import {pA,pB,pB2,pC,pC2,pD,pE,pF,pF2,pG,pH,pH2,pI,pJ,pJ2,pK,pL,pM,pN,pN2,pO,pO2,pP,pP2,pQ,pR,pR2,pS,pS2} from "./actes";
+/** La méduse qui recommence. */
+export const {Film:Film012,DUREE:D012}=film(voix as Voix,({deb,mot})=>[[0,pA,"bouton",1.25,-0.6],[deb("bebe")-0.05,pB,"bebe",1.25,-0.6],[mot("bebe","redevient")-0.3,pB2,"bebe",1.25,-0.6],[deb("taille")-0.05,pC,"taille",1.25,-0.6],[mot("taille","Plus")-0.08,pC2,"taille",1.25,-0.6],[deb("normal")-0.05,pD,"normal",1.25,-0.6],[deb("demi")-0.05,pE,"demi",1.25,-0.6],[deb("fond")-0.05,pF,"fond",1.25,-0.6],[mot("fond","repart")-0.4,pF2,"fond",1.25,-0.6],[deb("papillon")-0.05,pG,"papillon",1.25,-0.6],[deb("neuve")-0.05,pH,"neuve",1.25,-0.6],[mot("neuve","Avec")-0.08,pH2,"neuve",1.25,-0.6],[deb("encore")-0.05,pI,"encore",1.25,-0.6],[deb("jeu")-0.05,pJ,"jeu",1.25,-0.6],[mot("jeu","Bah")-0.08,pJ2,"jeu",1.25,-0.6],[deb("donc")-0.05,pK,"donc",1.25,-0.6],[deb("gloups")-0.05,pL,"gloups",1.25,-0.6],[deb("fin")-0.05,pM,"fin",1.25,-0.6],[deb("cinq")-0.05,pN,"cinq",1.25,-0.6],[mot("cinq","Et")-0.08,pN2,"cinq",1.25,-0.6],[deb("cerveau")-0.05,pO,"cerveau",1.25,-0.6],[mot("cerveau","pas")-0.5,pO2,"cerveau",1.25,-0.6],[deb("souvenir")-0.05,pP,"souvenir",1.25,-0.6],[mot("souvenir","blague")-0.7,pP2,"souvenir",1.25,-0.6],[deb("toi")-0.05,pQ,"toi",1.25,-0.6],[deb("garde")-0.05,pR,"garde",1.25,-0.6],[mot("garde","sauf")-0.3,pR2,"garde",1.25,-0.6],[deb("choix")-0.05,pS,"choix",1.25,-0.6],[mot("choix","Sa")-0.08,pS2,"choix",1.25,-0.6]],pA,
+  (t,r)=>t>r.deb("jeu")-0.05&&t<r.fin("jeu")+0.15?<Vies/>:null);

@@ -1,5 +1,5 @@
 {
- "statut": "relu le 28 déc. 2026 : presque tout confirmé ; reste « pas de cerveau »",
+ "statut": "tout est confirmé (28 déc. 2026)",
  "faits": [
   [
    "méduse Turritopsis dohrnii : 4,5 mm, redevient polype si blessée ou affamée, clones identiques",
@@ -16,8 +16,8 @@
   [
    "pas de cerveau ; en théorie sans fin",
    "",
-   null,
-   "À VÉRIFIER"
+   "https://www.nationalgeographic.com/magazine/article/jellyfish-species-reproduction-feeding-ocean",
+   "ok (« They don't have a brain »)"
   ]
  ]
 }

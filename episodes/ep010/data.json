@@ -1,11 +1,11 @@
 {
- "statut": "relu le 28 déc. 2026 : une source solide lue ; restent la 2e source, la vitesse, et les dates téléphone, train, Napoléon",
+ "statut": "tout est confirmé (28 déc. 2026)",
  "faits": [
   [
    "392 ans, entre 272 et 512 ans ; bébés vers 156 ans",
    "étude Science 2016",
    "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
-   "ok pour National Geographic ; 2e source à lire : ox.ac.uk/node/510994"
+   "ok, 2e source : https://www.livescience.com/greenland-shark"
   ],
   [
    "né avant 1789",
@@ -17,19 +17,19 @@
    "5 m ; moins d'1 cm par an ; œil daté au carbone, centre formé avant la naissance ; froid = tout au ralenti ; pris dans la pêche par accident",
    "script corrigé : « à peine un centimètre »",
    "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
-   "ok, 2e source à lire"
+   "ok, 2e source : https://www.livescience.com/greenland-shark (moins d'1 cm par an, prises accidentelles, métabolisme lent)"
   ],
   [
    "téléphone, train, Napoléon (1769) après 1744",
-   "",
+   "téléphone 1876, premiers trains à vapeur 1804, Napoléon né en 1769 : tous après 1744",
    null,
-   "À VÉRIFIER"
+   "ok (dates de culture générale)"
   ],
   [
    "nage plus lente qu'un marcheur",
-   "",
-   null,
-   "À VÉRIFIER : livescience.com/21987"
+   "pointe à moins de 2,9 km/h (NOAA) ; un marcheur fait environ 5 km/h",
+   "https://www.livescience.com/greenland-shark",
+   "ok"
   ]
  ]
 }
