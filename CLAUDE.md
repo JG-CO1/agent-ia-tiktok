@@ -67,3 +67,6 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 
 ## Ordres de Gabriel du 23 déc. 2026 (reel de comparaison)
 - Lire `docs/ORDRES-REEL-23-DEC.md` : 5 améliorations (h à l) à appliquer dès le prochain lot non rendu et aux longues, contrôle de fluidité, et une vidéo test courte (`output/test-reel/`) à rendre entre deux lots. **Correction de Gabriel (23 déc.) : les personnages doivent rentrer ENTIERS dans le cadre (plans moyens par défaut, gros plans 1 sur 4 au plus), elle prime sur « plans plus serrés » ; contrôle de cadrage à ajouter.** **Langage familier DOSÉ (pas en spam) : 4 expressions maximum en C, 1 au plus en A et B, aucune dans les longues ; elle remplace l'ordre (b).** **Premiers plans : mouvement dès la 1re image, action en cours, question visuelle, 2 à 3 coupes en 4 s, 3 idées d'accroche écrites avant de rendre (voir le doc).** **PAUSE ordonnée par Gabriel (23 déc. soir, limites d'usage) : finir Ali, Curie et Zidane seulement, puis ne plus rien lancer (voir la fin du doc).**
+
+## Ouverture de TOUTES les vidéos (Gabriel, 28 déc. 2026)
+- Shorts, reels, longues, séries, sans exception : lire `docs/OUVERTURE-HOOK-ET-CAMERA.md`. Hook propre à l'histoire (jamais « Dans cette ville… »), puis caméra « drone de course » : très large, elle plonge vite et se rapproche jusqu'au héros en 8 à 9 secondes.

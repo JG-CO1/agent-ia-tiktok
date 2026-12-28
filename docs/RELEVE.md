@@ -17,7 +17,7 @@
 3. Ne pas refaire ce qui est validé. Garder tous les contrôles.
 
 ## Consignes en vigueur
-- **Ouverture** (`docs/OUVERTURE-HOOK-ET-CAMERA.md`) : plus de « Dans cette ville… » ni « Dans ma ville… » ; un hook propre à l'histoire ; caméra très large puis de plus en plus près, comme un drone.
+- **Ouverture** (`docs/OUVERTURE-HOOK-ET-CAMERA.md`), pour absolument toutes les vidéos : plus de « Dans cette ville… » ni « Dans ma ville… » ; un hook propre à l'histoire ; caméra « drone de course » (validée : « Excellent »).
 - **Voix** : Hugo, la voix par défaut de `config/chaine.json`. Jamais aiguë. Aucun achat de crédits.
 - **Son** : deux versions de chaque Short, avec musique et `_SANS_MUSIQUE` ; la voix 10 dB au-dessus de la musique ; crêtes à -3 dBFS au plus.
 - **Images** : personnages entiers, gros plans 1 sur 4 au plus ; fichiers sous 100 Mo ; 3 éclairs par seconde au plus.
