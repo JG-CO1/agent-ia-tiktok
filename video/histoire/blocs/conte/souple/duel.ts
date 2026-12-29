@@ -5,6 +5,7 @@
  */
 import * as THREE from "three";
 import donnees from "../../../../public/mouvement/duel-minuit.json";
+import { nuance } from "../atelier/decors";
 import { bx, cy, liste, type ListeO } from "../atelier/dessin";
 import type { Eclairage } from "../atelier/Scene";
 import { PI, alea, borne, k01, mel, tr, type V3 } from "../fleurs/poses";
@@ -129,9 +130,8 @@ export const PLANS: Plan[] = [
   { a: 13.6, b: 21.9, c: (_T, k) => vue([mel(-15.75, -15, Math.min(1, k * 4)), 0, Z], mel(-0.42, -0.2, k), mel(5.0, 4.6, k), 0.8, 1.42, 49) }, // un seul plan : on le voit disparaître et ressortir de l'autre côté
   { a: 21.9, b: 26.2, c: (_T, k) => vue([-15.5, 0, Z], mel(0.5, 0.34, k), mel(4.5, 4.0, k), 0.8, 1.42, 48) },
   { a: 26.2, b: 30.25, gros: true, c: (T, k) => vue(add(MQ(T, 0.3), [-0.1, 0, 0]), mel(0.42, 0.34, k), mel(3.9, 3.4, k), 1.4, 1.55, 45) },
-  { a: 30.25, b: 33.5, c: (_T, k) => ({ pos: [mel(-13.5, -13.9, k), 1.35, mel(4.5, 4.2, k)], look: [mel(-19.6, -19.9, k), 1.35, -1.2], fov: 52 }) }, // une caméra presque immobile : un décor blanc qui défile clignoterait
-  { a: 33.5, b: 36.6, c: (T, k) => { const m = M(T, 0.4); return { pos: [mel(-20.0, -20.6, k), mel(0.75, 0.62, k), mel(0.9, 0.7, k)], look: [m[0] + 0.3, 0.6, m[2]], fov: 50 }; } },
-  { a: 36.6, b: 41.8, c: (T, k) => { const m = M(Math.min(T, B(41)), 0.3), h = moy((x) => P("mael", Math.min(x, B(41)), "tete", [0, 1.9, 0]), T, 0.3)[1]; return { pos: [m[0] + 2.3 + 0.6 * h, 0.35 + 0.2 * h, m[2] + 1.15], look: [m[0] + 0.12, 0.6 * h, m[2]], fov: mel(47, 52, k) }; } },
+  { a: 30.25, b: 34.4, c: (_T, k) => ({ pos: [mel(-13.5, -13.9, k), 1.35, mel(4.5, 4.2, k)], look: [mel(-19.6, -19.9, k), 1.35, -1.2], fov: 52 }) }, // une caméra presque immobile : un décor blanc qui défile clignoterait
+  { a: 34.4, b: 41.8, c: (T, k) => { const m = M(Math.min(T, B(41)), 0.3), h = moy((x) => P("mael", Math.min(x, B(41)), "tete", [0, 1.9, 0]), T, 0.3)[1]; return { pos: [m[0] + 2.3 + 0.6 * h, 0.35 + 0.2 * h, m[2] + 1.15], look: [m[0] + 0.12, 0.6 * h, m[2]], fov: mel(47, 52, k) }; } },
   { a: 41.8, b: 46.0, c: (_T, k) => vue([mel(-15.5, -15.2, k), 0, Z], mel(-0.3, -0.45, k), mel(4.7, 4.3, k), 0.75, 1.36, 49) },
   { a: 46.0, b: 52.6, c: (T, k) => vue(add(MQ(Math.max(T, B(46.4)), 0.25, 0.5), [0, 0, 0]), mel(-0.4, -0.1, doux(k)), mel(4.7, 6.3, doux(Math.min(1, k * 2.5))), 0.4, mel(1.5, 2.05, doux(Math.min(1, k * 3))), 55) },
   { a: 52.6, b: 56.2, gros: true, c: (T, k) => { const h = moy((x) => P("minuit", Math.min(x, B(56.5)), "tete", [0, 1.85, 0]), T, 0.2); return { pos: [h[0] - mel(2.0, 1.6, k), 2.0, h[2] + mel(2.0, 1.7, k)], look: [h[0], 2.25, h[2]], fov: 40 }; } },
@@ -160,7 +160,7 @@ export function camera(t: number): Cam3 {
 
 // ------------------------------------------------------------------ le décor
 const fixes = new Map<number, ListeO>(), TONS = ["#4A55B8", "#6A78DC", "#5663C6"], VERRE = ["#D8F1FF", "#A9DCFF", "#FFFFFF"];
-export function decor(t: number): ListeO { const c = t >= T_VITRE ? 1 : 0, vu = fixes.get(c); if (vu) return vu; const L = liste(), A = liste(), R = liste(), V = quartier(c === 1), F = rueFixe("avant-casse"); laverie(A, c); miroir(R, A, { seulLum: true, haut: 22, lum: 0.3 }); for (const k of ["b", "c", "s"] as const) L[k].push(...F[k], ...V[k], ...A[k], ...R[k]); for (const k of Object.keys(F) as Array<keyof ListeO>) if (!["b", "c", "s"].includes(k as string)) (L as Record<string, unknown>)[k as string] = Array.isArray(F[k]) ? [...(F[k] as unknown[]), ...((A[k] as unknown[] | undefined) ?? [])] : F[k]; fixes.set(c, L); return L; }
+export function decor(t: number): ListeO { const c = t >= T_VITRE ? 1 : 0, noir = t >= T_PIC + 0.04, vu = fixes.get(c + (noir ? 2 : 0)); if (vu) return vu; const L = liste(), A = liste(), R = liste(), V = quartier(c === 1, noir), F = rueFixe("avant-casse"); laverie(A, c); if (noir) for (const k of ["b", "c", "s"] as const) A[k] = A[k].map((x) => ({ ...x, c: nuance(x.c, 0.42), ...(x.lum !== undefined ? { lum: x.lum * 0.4 } : {}) })) as never; /* le choc fait sauter le courant : la laverie tombe dans la pénombre */ miroir(R, A, { seulLum: true, haut: 22, lum: 0.3 }); for (const k of ["b", "c", "s"] as const) L[k].push(...F[k], ...V[k], ...A[k], ...R[k]); for (const k of Object.keys(F) as Array<keyof ListeO>) if (!["b", "c", "s"].includes(k as string)) (L as Record<string, unknown>)[k as string] = Array.isArray(F[k]) ? [...(F[k] as unknown[]), ...((A[k] as unknown[] | undefined) ?? [])] : F[k]; fixes.set(c + (noir ? 2 : 0), L); return L; }
 export const lumieres = (t: number): Eclairage => { const T = corpsA(t), x = t < seconde(11) ? -15.4 : MQ(T, 0.6)[0]; return eclaireRue(x, 0, 1); };
 /** Le chapeau : l'uppercut l'envoie haut dans la rue, il retombe tout seul sur la chaussée. */
 export function chapeau(L: ListeO, t: number): void {

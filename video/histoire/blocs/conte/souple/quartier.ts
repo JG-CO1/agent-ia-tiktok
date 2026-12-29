@@ -39,10 +39,10 @@ const XM = -44, YM = 9.6;
 function viaduc(L: ListeO): void { bx(L, [XM, YM, 0], [4.2, 0.7, 90], "#3A4690", "beton", undefined, null, undefined, "viaduc"); for (const s of [-1, 1]) { bx(L, [XM + 2.1 * s, YM + 0.65, 0], [0.12, 0.6, 90], "#5A68B4", "sans", undefined, null, undefined, N); bx(L, [XM + 2.13 * s, YM - 0.1, 0], [0.05, 0.08, 90], CYAN, "lum", undefined, null, 0.9, N); } for (let i = -4; i <= 4; i++) { const z = i * 9.4 + 1; if (Math.abs(z - 1) < 5) continue; bx(L, [XM, YM / 2, z], [1.5, YM, 1.3], "#2E3978", "beton", undefined, null, undefined, "pile"); bx(L, [XM, YM - 0.8, z], [3.6, 0.9, 1.5], "#3A4690", "beton", undefined, null, undefined, N); } for (let i = -9; i <= 9; i++) { bx(L, [XM - 1.7, YM + 2.6, i * 4.6], [0.1, 4.2, 0.1], "#5A68B4", "sans", undefined, null, undefined, N); bx(L, [XM - 0.8, YM + 4.6, i * 4.6], [1.9, 0.08, 0.08], "#5A68B4", "sans", undefined, null, undefined, N); } }
 
 // ------------------------------------------------------------------ la laverie, meublée
-function meuble(L: ListeO, casse: boolean): void {
+function meuble(L: ListeO, casse: boolean, noir: boolean): void {
   const { x0, x1, z0, z1, h } = LAVERIE, b = boite(L, null), r = rond(L, null); void x0;
-  for (let i = 0; i < 12; i++) for (let j = 0; j < 11; j++) if ((i + j) % 2) b([x0 + 0.5 + i, 0.049, z0 + 0.5 + j], [0.98, 0.006, 0.98], "#A9D8F2");   // le damier du carrelage
-  for (let i = 0; i < 3; i++) { b([x0 + 2 + i * 4, h - 0.18, -1], [2.8, 0.08, 0.22], "#FFFFFF", "lum", undefined, 1.0); b([x0 + 2 + i * 4, h - 0.11, -1], [3.0, 0.06, 0.42], "#5F74C4"); }
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 11; j++) if ((i + j) % 2) b([x0 + 0.5 + i, 0.049, z0 + 0.5 + j], [0.98, 0.006, 0.98], noir ? "#46568C" : "#A9D8F2");   // le damier du carrelage
+  for (let i = 0; i < 3; i++) { b([x0 + 2 + i * 4, h - 0.18, -1], [2.8, 0.08, 0.22], "#FFFFFF", "lum", undefined, noir ? 0.12 : 1.0); b([x0 + 2 + i * 4, h - 0.11, -1], [3.0, 0.06, 0.42], "#5F74C4"); }
   b([(x0 + x1) / 2, 3.72, z0 + 0.2], [11.6, 0.2, 0.06], ROSE, "lum", undefined, 0.8); for (let i = 0; i < 9; i++) { const x = x0 + 1.1 + 1.25 * i, c = TISSUS[i % 8]; b([x, 4.35, z0 + 0.19], [0.82, 0.9, 0.04], "#FFFFFF"); b([x, 4.42, z0 + 0.215], [0.7, 0.62, 0.02], c); r([x, 4.45, z0 + 0.23], [0.34, 0.02, 0.34], TISSUS[(i + 3) % 8], "sans", [PI / 2, 0, 0]); b([x, 4.03, z0 + 0.215], [0.5, 0.07, 0.02], "#2B3670"); }
   for (let i = 0; i < 6; i++) { const x = x0 + 1.9 + 1.95 * i, z = z0 + 2.05 + 0.25 * (i % 2); if (casse && x > -26.5) continue; panier(L, tr(null, [x, 0.05, z], [0, i, 0]), i); }   // les paniers pleins, devant les machines
   // la table à plier et ses piles, le portant, le distributeur de lessive, les chaises, les plantes
@@ -59,8 +59,8 @@ function panier(L: ListeO, M: M4, g: number): void { const b = boite(L, M), c = 
 // ------------------------------------------------------------------ tout ce qui ne bouge pas
 const memo = new Map<number, ListeO>();
 const LANT: Array<[number, number]> = [[-28, 0], [-19.5, 1], [-13.2, 2], [-6.5, 3]];   // les guirlandes de lanternes : x, graine
-export function quartier(casse: boolean): ListeO {
-  const vu = memo.get(+casse); if (vu) return vu; const L = liste(), b = boite(L, null), r = rond(L, null);
+export function quartier(casse: boolean, noir = casse): ListeO {
+  const vu = memo.get(+casse + 2 * +noir); if (vu) return vu; const L = liste(), b = boite(L, null), r = rond(L, null);
   // la ville continue des deux côtés, jusqu'au viaduc et derrière
   let x = -18.6, g = 211; while (x > -72) { const l = 6.2 + 3.2 * alea(g); immeuble(L, x - l / 2, l, 18 + 13 * alea(g + 1), 1, g * 17); x -= l; g++; } x = -18.6; g = 331; while (x > -72) { const l = 6.2 + 3.2 * alea(g); immeuble(L, x - l / 2, l, 15 + 11 * alea(g + 1), -1, g * 17); x -= l; g++; }
   for (let i = 0; i < 7; i++) { const z = -26 + 9 * i, h = 21 + 15 * alea(i * 7); bx(L, [-82, h / 2, z], [9, h, 8.4], ["#26348A", "#312D80", "#22307C"][i % 3], "beton", undefined, null, undefined, N); for (let j = 0; j < 26; j++) if (alea(i * 40 + j) > 0.42) b([-77.4, 3 + 2.6 * Math.floor(j / 4), z - 3 + 2 * (j % 4)], [0.1, 1.5, 1.1], ["#FFD9A0", "#8FD0FF", "#FFB0D8"][j % 3], "lum", undefined, 0.6); }
@@ -83,8 +83,8 @@ export function quartier(casse: boolean): ListeO {
   etal(L, tr(null, [-16.2, 0, -6.2]));
   // les fils des guirlandes, d'une façade à l'autre
   for (const [X, q] of LANT) cable(L, [X, 7.0, Z0 + 0.3], [X + 1.2 * (q % 2 ? 1 : -1), 7.4, Z1 - 0.3], 1.5, 0.035, "#0A0F2C", 14); for (const X of [-31, -22.6, -16.4, -9.8]) cable(L, [X, 9.6, Z0 + 0.3], [X + 3, 10.4, Z1 - 0.3], 1.2, 0.045, "#0A0F2C");
-  meuble(L, casse);
-  const R = liste(); miroir(R, L, { seulLum: true, haut: 12, lum: 0.45 }); for (const k of ["b", "c", "s"] as const) L[k].push(...R[k]); memo.set(+casse, L); return L;
+  meuble(L, casse, noir);
+  const R = liste(); miroir(R, L, { seulLum: true, haut: 12, lum: 0.45 }); for (const k of ["b", "c", "s"] as const) L[k].push(...R[k]); memo.set(+casse + 2 * +noir, L); return L;
 }
 function camion(L: ListeO, M: M4): void { const b = boite(L, M), r = rond(L, M); b([-0.5, 1.45, 0], [3.2, 2.1, 1.9], "#EFF3FF", "tole", undefined, undefined, "camion"); b([1.65, 1.1, 0], [1.1, 1.4, 1.8], "#FF7A1E", "lisse", undefined, undefined, "cabine"); for (const s of [-1, 1]) { b([1.7, 1.4, 0.91 * s], [0.75, 0.55, 0.02], "#9FD4FF", "lum", undefined, 0.42); b([-0.5, 1.5, 0.96 * s], [2.6, 1.1, 0.02], "#FF7A1E"); r([-0.5, 1.5, 0.98 * s], [0.85, 0.02, 0.85], "#FFF1DC", "sans", [PI / 2, 0, 0]); r([-0.5, 1.5, 1.0 * s], [0.5, 0.02, 0.5], "#E23E4B", "sans", [PI / 2, 0, 0]); for (const x of [-1.4, 1.5]) r([x, 0.38, 0.84 * s], [0.76, 0.26, 0.76], "#0C1028", "sans", [PI / 2, 0, 0]); b([2.21, 0.75, 0.62 * s], [0.04, 0.2, 0.34], "#FFF2CC", "lum", undefined, 1.4); } b([2.2, 1.4, 0], [0.04, 0.6, 1.5], "#9FD4FF", "lum", undefined, 0.42); }
 
