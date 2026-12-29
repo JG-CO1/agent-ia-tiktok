@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rinto contre Brik : la bande-son du combat, sans voix. Chaque coup tombe sur la funk (176 à la minute) ; les temps sont en mesures, comme dans video/rinto/combat.ts.
-  python3 scripts/rinto/son_combat.py <musique.mp3> <dossier>   → <dossier>/{bruitages,mixe}.{wav,m4a}
+"""Rinto contre Brik : la bande-son du combat, avec les voix des personnages. Chaque coup tombe sur la funk (176 à la minute) ; les temps sont en mesures, comme dans video/rinto/combat.ts.
+  python3 scripts/rinto/son_combat.py <musique.mp3> <dossier> <voix.wav de pose_voix.py>   → <dossier>/{bruitages,mixe}.{wav,m4a}
 Le MP3 n'est pas dans le dépôt (il est public), les pistes seules non plus. Aucune crête au-dessus de -3 dBFS."""
-import subprocess, sys
+import json, subprocess, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "longue"))
@@ -58,7 +58,7 @@ for i, (d, g) in enumerate(((.55, .5), (.8, .4), (1.3, .34))): pose("fins", C.de
 for i, (u, g) in enumerate(((9.68, .5), (9.82, .45))): pose("coups", pas(321 + 2 * i), u, g, -.1)
 pose("fins", balaye(.7, 331, lambda x: 2600 * np.exp(-x / .5), .35) * (temps(.7) / .7) ** 1.5, BOULE, .55, -.3, -.7); pose("coups", C.claque(332, .05, 400, 2600, .012), BOULE, .75, -.3); pose("coups", goutte(420, .3), BOULE, 1.0, -.3); pose("fins", tinte(2637, 1.4, 1.0), BOULE, .8, -.3, .03)
 # Brik cherche son souffle ; Rinto s'en va, s'arrête, et repart
-for i, u in enumerate((10.98, 11.5)): pose("coups", C.souffle(341 + i, .34, (520, 1080, 2300)), u, .3, .3)
+for i, u in enumerate((10.80, 11.74)): pose("coups", C.souffle(341 + i, .34, (520, 1080, 2300)), u, .3, .3)
 for i, u in enumerate((11.70, 11.90, 12.12, 12.32)): pose("coups", pas(351 + 2 * i), u, .75 - .06 * i, -.05)
 pose("coups", C.basse(.9, 110, 38, .06, .3, 2.4), MOI, .35); pose("fins", tinte(1760, 1.6, 1.0), MOI, .5)
 # la funk : montée, drop sur le premier poing ; elle se tait un demi-temps avant chaque gros coup et repart pile dessus
@@ -68,6 +68,11 @@ for c in (0, 1): piste["air"][:, c] = pluie(D + .01, 1200 + 10 * c, c)[:N] * .06
 sfx = (piste["coups"] + piste["fins"]) * np.interp(T, [ONDE * MES - .07, ONDE * MES - .064, ONDE * MES - .003, ONDE * MES], [1, 0, 0, 1])[:, None]
 bruit = (np.tanh(sfx * .72) / .92 + piste["air"]) * fin[:, None]; d = np.ones(N)
 for u, p in (*((c, .4) for c in COUPS), (STOP, .6), (SOL, .55), (ONDE, .58), (PAN, .5), (RAIL, .45), (BOULE, .45), (MOI, .3)): d *= 1 - p * np.where(U >= u - .003, np.exp(-np.maximum((U - u) * MES, 0) / .085), 0)
+V = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[3], "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "<f4").astype(float); V = np.pad(V, (0, max(0, N - len(V))))[:N]
+# la voix passe devant : la musique et les bruits s'effacent dessous (le creux arrive 60 ms avant le premier mot)
+large = lambda s: np.convolve(np.pad(s, (0, 0)), np.hanning(int(.12 * SR)) / np.hanning(int(.12 * SR)).sum(), "same"); creux = np.zeros(N)
+for q in json.load(open(Path(__file__).resolve().parents[2] / "video/rinto/combat_voix.json"))["repliques"]: creux[int((q["de"] - .06) * SR):int((q["a"] + .08) * SR)] = 1
+creux = large(creux); bruit = bruit * (1 - .62 * creux)[:, None] + salle(V, .10, .5, 5200, .02)[:N, None] * 4.1; M *= (1 - .86 * creux)[:, None]
 mus = M * (d * fin)[:, None] * 2.4; mix = bruit + mus; CIBLE = -11.5
 def presse(x):
     for _ in range(4): x = limite(x * 10 ** ((CIBLE - sonie(x)) / 20))
@@ -86,3 +91,5 @@ def encode(nom, x):
     w.unlink(); assert v <= -3, (nom, v); print(f"{nom}.m4a : vraie crête {v:.2f} dBFS, sonie {sonie(limite(x, c)):.1f} LUFS")
 encode("mixe", mix); encode("bruitages", bruit)
 for n, u in (*((f"coup {i + 1}", c) for i, c in enumerate(COUPS)), ("arrêt", STOP), ("sol", SOL), ("onde", ONDE), ("panneau", PAN), ("boule", BOULE), ("Personne", MOI)): a = int(u * MES * SR); print(f"  {n:9s}{u * MES:6.2f} s : avant {f(mix[a - 2600:a - 300]):4.0f}, dessus {f(mix[a:a + 3500]):4.0f} dB ; sans musique {f(bruit[a - 2600:a - 300]):4.0f}, {f(bruit[a:a + 3500]):4.0f}")
+vo = V * 4.1 * G
+for q in json.load(open(Path(__file__).resolve().parents[2] / "video/rinto/combat_voix.json"))["repliques"]: a, b = int(q["de"] * SR), int(q["a"] * SR); print(f"  {q['qui']:6s}{q['de']:6.2f} s : voix {f(vo[a:b]):4.0f} dB, musique {f(mus[a:b] * G):4.0f}, bruits {f((bruit[a:b] - (salle(V, .10, .5, 5200, .02)[a:b, None] * 4.1 * G))):4.0f}")
