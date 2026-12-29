@@ -1,5 +1,7 @@
 # « Le Dernier Prénom » : scénario, version 3
 
+> **Remplacé par `DERNIER-PRENOM-SCENARIO-V4.md` (29 déc. 2026, demandes de Gabriel).**
+
 Écrit le 29 décembre 2026, après les retours de Gabriel sur l'essai d'épisode 1 de 60 s. Il remplace `DERNIER-PRENOM-SCENARIO.md`. **Rien n'est enregistré ni publié avant que Gabriel ait lu.**
 
 ## 1. L'histoire en 8 phrases
