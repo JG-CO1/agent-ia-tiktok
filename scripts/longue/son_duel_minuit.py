@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from synthe import SR, ajoute, balaye, blanc, ecrit, filtre, osc, partiels, temps
 import sons_combat as C
 from sons_prenom import coeur, gerbe, limite, medailles, mousse, pas, pluie, sonie, tinte, tissu, verre, zero
-R = Path(sys.argv[1]); I = json.load(open(R / "instants.json")); D = I["fin"]; N = int(round(D * SR)); T = np.arange(N) / SR; H = 30 / 176; S = lambda n: n * H; KO, UP = I["ko"], I["up"]; K = I["coups"]
+R = Path(sys.argv[1]); I = json.load(open(R / "instants.json")); D = I["fin"]; N = int(round(D * SR)); T = np.arange(N) / SR; H = 30 / 176; S = lambda n: float(np.interp(n, np.arange(96), I["vb"])); KO, UP = I["ko"], I["up"]; K = I["coups"]
 piste = {k: np.zeros((N, 2)) for k in ("coups", "fins")}
 def pose(k, x, t, g=1.0, pan=0.0):
     a = (np.clip(pan, -.8, .8) + 1) * np.pi / 4
@@ -29,7 +29,8 @@ for i, c in enumerate(K):
     if c["ou"] in ("cotes", "ventre"): pose("coups", C.ventre(), t, .55 + .25 * f)
     k = 1 + .04 * serie; serie += d
     pose("coups", C.coup(g + 2), t, (.55 + .3 * f) * k); pose("coups", C.claque(g + 4, .1, 900, 6200, .022), t, .45 + .24 * f); pose("coups", C.basse(.45, 140, 42, .04, .14, 2.6), t, (.4 + .28 * f) * k); pose("coups", C.chair(150, .2, .05), t + .008, .4)
-    if f >= 1.9: pose("coups", C.coup_geant(g + 7), t, .3 + .28 * f); pose("fins", C.onde(.8), t + .03, .5)
+    pose("coups", C.casse(.7, g + 13, 12, 62), t + .03, .5); pose("coups", C.basse(.6, 95, 30, .06, .2, 2.8), t, .55 * f)
+    if f >= 1.9 or m is False: pose("coups", C.coup_geant(g + 7), t, .35 + .3 * f); pose("fins", C.onde(.8), t + .03, .5)
     if d: pose("fins", C.debris(.5, 6 + serie, g + 5, 400, 1900, 1.5), t + .03, .25 + .035 * serie); pose("fins", C.souffle(g + 10, .22, (640, 1240, 2500)), t + .04, .22)
 # la vitrine, le carrelage, la mousse ; il se relève
 pose("coups", verre(661, 1.9, 130), I["vitre"], 1.5, -.3); pose("coups", C.mur_geant(), I["vitre"], .55, -.3); pose("coups", C.chute(), I["sol"], 1.1, -.2); pose("coups", C.pilier(611), I["sol"], .7, -.2); pose("fins", mousse(1.8, 581), I["sol"] + .1, .45); pose("coups", C.toux(), I["sol"] + .55, .4)

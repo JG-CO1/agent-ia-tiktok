@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "maelF" ? maelF() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -92,6 +92,54 @@ function iris(): Morceau[] {
   const nuit = lin("#12263F"), cya = lin("#22D3EE"); f.push(faire("cheveux", 5, somme(0.005, ...mec), [-0.27, 1.6, -0.27], [0.27, 2.14, 0.28], 0.0115, TETE, (p) => melC(nuit, cya, lis(-0.182, -0.186, p[0]) * lis(0.082, 0.09, p[2]) * lis(1.93, 1.9, p[1])), (p) => 0.5 * lis(1.84, 1.64, p[1])));
   return f;
 }
+/** Un manteau long : buste, pans évasés jusqu'à `y0`, fendus devant, ourlet déchiré en dents. */
+const manteauLong = (y0: number, l0: number, dents: number, n: number): Champ => { const fente = galet([0, 0.5, 0.32], [0.075, 0.5, 0.3], 0.01); return (x, y, z) => { const k = Math.max(0, Math.min(1, (1.04 - y) / 0.8)), a = Math.atan2(x, -z), d = Math.abs((((a * n) / Math.PI + 40) % 1) - 0.5) * 2, l = 0.182 + l0 * k, p = 0.125 + l0 * 0.8 * k, bas = Math.max(Math.abs(x) - l, Math.abs(z) - p, y - 1.06, y0 + dents * d - y); return creuse(somme(0.03, tronc(0.2, 0.178, 0.13), () => 9)(x, y, z) < bas ? somme(0.03, tronc(0.2, 0.178, 0.13), (X, Y, Z_) => { void X; void Y; void Z_; return bas; })(x, y, z) : bas, fente(x, y, z), 0.01); }; };
+/** Monsieur Minuit, le vrai (Gabriel, 29 déc. : « faut un mec qui fasse peur ») : une ombre sans visage, deux yeux qui brûlent, un col en lames, des griffes, une horloge arrêtée à minuit dans la poitrine. */
+function spectre(): Morceau[] {
+  const f: Morceau[] = [], nuit = uni("#0B0812"), noir = uni("#15101F"), acier = uni("#2A2140"), arg = lin("#E9E2F7"), vio = lin("#8E3CFF"), feuV: [number, number, number] = [1.1, 0.32, 2.6];
+  f.push(faire("tete", 0, somme(0.006, crane, pointe([0, 1.7, 0.1], [0, 1.6, 0.13], 0.085, 0.03, 0.7)), [-0.25, 1.56, -0.21], [0.25, 2.1, 0.24], 0.0115, TETE, nuit));
+  f.push(faire("cou", 0, galet([0, 1.6, -0.01], [0.09, 0.1, 0.085], R0), [-0.14, 1.46, -0.14], [0.14, 1.74, 0.14], 0.013, [TRONC[3], TRONC[4]], nuit));
+  // le col : quatre lames qui montent plus haut que les joues
+  const lames: Champ[] = []; for (const s of S) lames.push(pointe([s * 0.13, 1.5, -0.06], [s * 0.4, 2.04, -0.2], 0.15, 0.012, 0.3), pointe([s * 0.1, 1.5, 0.06], [s * 0.3, 1.8, 0.1], 0.085, 0.01, 0.35));
+  f.push(faire("col", 0, somme(0.012, ...lames), [-0.5, 1.38, -0.34], [0.5, 2.12, 0.26], 0.0135, [TRONC[3]], noir));
+  // les épaules : des pointes, comme des ailes repliées
+  for (const s of S) f.push(faire(`epaule${s}`, 0, somme(0.01, pointe([s * 0.16, 1.56, -0.02], [s * 0.56, 1.8, -0.1], 0.1, 0.008, 0.6), pointe([s * 0.18, 1.53, 0.05], [s * 0.5, 1.62, 0.06], 0.08, 0.008, 0.6), pointe([s * 0.14, 1.54, -0.1], [s * 0.44, 1.72, -0.32], 0.09, 0.008, 0.6)), [-0.66, 1.4, -0.42], [0.66, 1.9, 0.2], 0.0135, [TRONC[3], BRAS(s)[0]], acier));
+  f.push(faire("manteau", 0, manteauLong(0.1, 0.2, 0.2, 7), [-0.5, 0.06, -0.42], [0.5, 1.66, 0.42], 0.0145, [...TRONC, ...JAMBE(1).slice(0, 2), ...JAMBE(-1).slice(0, 2), ...EPAULES], (p) => { const k = lis(0.62, 0.14, p[1]); return melC(lin("#15101F"), [0.32, 0.06, 0.95], k * k); }, (p) => 0.95 * lis(1.0, 0.25, p[1])));
+  // l'horloge arrêtée, et sa chaîne de prénoms volés
+  const M0: V3 = [0, 1.36, 0.136], rond_ = (r: number, e: number, z: number): Champ => (x, y, zz) => Math.max(Math.hypot(x - M0[0], y - M0[1]) - r, Math.abs(zz - M0[2] - z) - e);
+  f.push(faire("cadran", 0, rond_(0.118, 0.016, 0), [-0.16, 1.2, 0.08], [0.16, 1.52, 0.2], 0.0085, [TRONC[2], TRONC[3]], uni("#C99A3A")), faire("verre", 10, rond_(0.096, 0.012, 0.012), [-0.14, 1.22, 0.1], [0.14, 1.5, 0.2], 0.0085, [TRONC[2], TRONC[3]], () => [0.34, 0.07, 0.95]));
+  f.push(faire("aiguilles", 0, somme(0.002, galet([0, 1.4, 0.166], [0.011, 0.046, 0.008], 0.004), galet([0.012, 1.392, 0.168], [0.008, 0.034, 0.008], 0.004), galet([0, 1.36, 0.168], [0.015, 0.015, 0.009], 0.006)), [-0.05, 1.32, 0.13], [0.06, 1.48, 0.2], 0.006, [TRONC[2], TRONC[3]], nuit));
+  for (const s of S) {
+    f.push(faire(`manche${s}`, 0, somme(0.01, bras(s, 0.012), dans(cote("avb", s), (x, y, z) => pointe([s * 0.6, 1.47, -0.02], [s * 0.42, 1.28, -0.1], 0.07, 0.006, 0.6)(x, y, z))), [Math.min(BA[0], -0.9), BA[1] - 0.3, BA[2] - 0.2], [Math.max(BB[0], 0.9), BB[1] + 0.05, BB[2] + 0.2], 0.0125, [...BRAS(s), TRONC[3]], noir), faire(`parement${s}`, 10, B(cote("avb", s), [s * 0.715, 1.5, -0.01], [0.012, 0.08, 0.08], 0.008), BA, BB, 0.0115, BRAS(s).slice(2), () => [0.55, 0.12, 1.5]));
+    const gr: Champ[] = [poing(s, 0.95)]; for (let i = 0; i < 4; i++) gr.push(dans(cote("main", s), pointe([s * 0.8, 1.528 - 0.006 * i, 0.045 - 0.032 * i], [s * (0.955 - 0.012 * Math.abs(i - 1.5)), 1.47, 0.06 - 0.04 * i], 0.02, 0.003))); gr.push(dans(cote("main", s), pointe([s * 0.77, 1.49, 0.06], [s * 0.86, 1.45, 0.12], 0.02, 0.003)));
+    f.push(faire(`griffe${s}`, 0, somme(0.004, ...gr), [BA[0] - 0.12, BA[1] - 0.12, BA[2] - 0.14], [BB[0] + 0.12, BB[1] + 0.05, BB[2] + 0.14], 0.0085, [BRAS(s)[3], { ...BRAS(s)[2], r: 0.035 }], (p) => melC(lin("#1D172B"), arg, lis(0.86, 0.94, Math.abs(p[0])))));
+    f.push(faire(`pantalon${s}`, 0, jambe(s, -0.014), [-0.4, 0, -0.32], [0.4, 1.05, 0.32], 0.0135, JAMBE(s).slice(0, 3), noir), chaussure(s, 0, uni("#0A0710")));
+  }
+  // les cheveux d'argent : toujours là, sous le chapeau ; la couronne ne se montre que quand il l'a perdu
+  const cal: Champ = (x, y, z) => Math.max(galet([0, 1.93, -0.03], [0.212, 0.17, 0.19], 0.03)(x, y, z), 0.9 * (2.02 - y + 1.3 * Math.max(-0.35, z + 0.02))), meche: Champ[] = [cal]; for (const s of S) meche.push(pointe([s * 0.2, 1.97, 0.03], [s * 0.3, 1.56, -0.04], 0.05, 0.006), pointe([s * 0.2, 1.95, -0.06], [s * 0.33, 1.44, -0.14], 0.06, 0.006), pointe([s * 0.17, 1.92, -0.12], [s * 0.27, 1.36, -0.26], 0.075, 0.006), pointe([s * 0.07, 1.92, -0.17], [s * 0.1, 1.24, -0.36], 0.08, 0.006));
+  f.push(faire("cheveux", 5, somme(0.006, ...meche), [-0.42, 1.18, -0.46], [0.42, 2.14, 0.3], 0.0115, [...TETE, TRONC[3]].slice(0, 1), (p) => melC(arg, vio, 0.8 * lis(1.7, 1.3, p[1])), (p) => 0.8 * lis(1.8, 1.35, p[1])));
+  const cour: Champ[] = []; for (const [a, b, r] of [[[0.09, 2.04, 0.08], [0.2, 2.44, 0.02], 0.075], [[-0.1, 2.04, 0.07], [-0.23, 2.38, 0.0], 0.072], [[0, 2.05, 0.02], [-0.02, 2.56, -0.08], 0.085], [[0.1, 2.02, -0.08], [0.24, 2.4, -0.26], 0.08], [[-0.1, 2.02, -0.08], [-0.22, 2.44, -0.26], 0.08], [[0, 2.0, -0.14], [0.02, 2.32, -0.42], 0.08], [[0.17, 1.98, -0.02], [0.4, 2.2, -0.14], 0.065], [[-0.17, 1.98, -0.02], [-0.4, 2.18, -0.14], 0.065]] as Array<[V3, V3, number]>) cour.push(pointe(a, b, r, 0.006));
+  f.push(faire("couronne", 5, somme(0.006, ...cour), [-0.46, 1.86, -0.48], [0.46, 2.62, 0.2], 0.0125, TETE, (p) => melC(arg, feuV, 0.75 * lis(2.18, 2.5, p[1] + 0.3 * Math.max(0, Math.abs(p[0]) - 0.15))), (p) => 0.7 * lis(2.1, 2.5, p[1])));
+  // le chapeau : plus haut, cassé, le bord en lame
+  const pen = (y: number): number => 0.07 * Math.max(0, y - 2.25), bord: Champ = (x, y, z) => { const r = Math.hypot(x, z + 0.01), q = 2.035 + 0.05 * (x / 0.4) ** 2 * 2 - 0.03; return Math.max(r - 0.4, Math.abs(y - q) - 0.014); }, tuyau: Champ = (x, y, z) => Math.max(Math.hypot(x - pen(y) * 1.4, z + 0.01 + pen(y)) - (0.2 + 0.07 * (y - 2.02) + 0.012 * Math.sin((y - 2.02) * 26)), Math.abs(y - 2.31) - 0.3), rub: Champ = (x, y, z) => Math.max(Math.hypot(x, z + 0.01) - 0.218, Math.abs(y - 2.085) - 0.032);
+  f.push(faire("chapeau", 0, somme(0.01, bord, tuyau), [-0.46, 1.96, -0.46], [0.46, 2.66, 0.46], 0.0135, TETE, uni("#0F0B18")), faire("ruban", 10, rub, [-0.26, 2.0, -0.26], [0.26, 2.16, 0.26], 0.0115, TETE, () => [0.7, 0.16, 1.9]));
+  return f;
+}
+/** Maël, fin d'arc (Gabriel, 29 déc. : « il a changé, un mec qui a de l'aura ») : cheveux plus longs aux pointes de braise, long manteau blanc à l'ourlet de feu, le bras bandé jusqu'à l'épaule. L'écharpe orange est à part (Echarpe). */
+function maelF(): Morceau[] {
+  const garde = ["tete", "cou", "bras1", "bras-1", "poing1", "poing-1", "tee", "pantalon", "revers1", "revers-1", "pied1", "pied-1", "bande-1"], f = mael().filter((m) => garde.includes(m.nom)), blanc = lin("#F4EEE4"), braise: [number, number, number] = [1.15, 0.24, 0.02];
+  for (const m of f) if (m.nom === "tee") m.c = m.c.map((_, i) => lin("#1A1B26")[i % 3]) as Float32Array; else if (m.nom === "pantalon") m.c = m.c.map((_, i) => lin("#1C2030")[i % 3]) as Float32Array; else if (m.nom.startsWith("pied")) m.c = m.c.map((_, i) => lin("#23222E")[i % 3]) as Float32Array;
+  f.push(faire("bandeG", 3, somme(0.01, B("avbG", [0.6, 1.5, -0.01], [0.155, 0.07, 0.07]), B("brasG", [0.35, 1.5, -0.01], [0.13, 0.072, 0.072]), B("mainG", [0.752, 1.5, -0.009], [0.03, 0.073, 0.073], 0.014)), BA, BB, 0.0125, BRAS(1), uni("#1B1A22")));
+  f.push(faire("manteau", 0, manteauLong(0.44, 0.15, 0.13, 6), [-0.5, 0.36, -0.42], [0.5, 1.66, 0.42], 0.0145, [...TRONC, { ...TRONC[0], a: mode(J.bassin, [0, 0.4, -0.1]), r: 0.34 }, JAMBE(1)[0], JAMBE(-1)[0], ...EPAULES], (p) => { const fl = lis(0.9, 0.5, p[1] - 0.07 * Math.sin(p[0] * 34) - 0.05 * Math.sin(p[2] * 41 + 1)); return Math.abs(p[0]) < 0.045 && p[2] > 0.05 && p[1] > 1.02 ? lin("#1A1B26") : melC(blanc, braise, fl); }, (p) => 0.95 * lis(1.0, 0.35, p[1])));
+  f.push(faire("mancheD", 0, somme(0.01, B("brasD", [-0.3, 1.5, -0.01], [0.15, 0.084, 0.084]), dans("brasD", (x, y, z) => pointe([-0.4, 1.46, -0.03], [-0.52, 1.36, -0.08], 0.07, 0.008, 0.7)(x, y, z))), [BA[0], BA[1] - 0.2, BA[2] - 0.1], [BB[0], BB[1] + 0.05, BB[2] + 0.1], 0.0125, [...BRAS(-1).slice(0, 2), TRONC[3]], uni("#F4EEE4")), faire("mancheG", 0, somme(0.01, B("brasG", [0.235, 1.5, -0.01], [0.07, 0.084, 0.084]), dans("brasG", (x, y, z) => pointe([0.25, 1.47, 0.02], [0.36, 1.38, 0.05], 0.06, 0.008, 0.7)(x, y, z))), [BA[0], BA[1] - 0.2, BA[2] - 0.1], [BB[0], BB[1] + 0.05, BB[2] + 0.1], 0.0125, [...BRAS(1).slice(0, 2), TRONC[3]], uni("#F4EEE4")));
+  const col: Champ[] = []; for (const s of S) col.push(pointe([s * 0.11, 1.5, -0.04], [s * 0.24, 1.76, -0.1], 0.1, 0.02, 0.35), pointe([s * 0.08, 1.52, 0.07], [s * 0.19, 1.62, 0.13], 0.06, 0.012, 0.4)); f.push(faire("col", 0, somme(0.012, ...col), [-0.34, 1.4, -0.24], [0.34, 1.84, 0.24], 0.0125, [TRONC[3]], uni("#F4EEE4")));
+  f.push(faire("ceinture", 0, galet([0, 1.06, 0], [0.19, 0.03, 0.14], 0.01), [-0.24, 1.0, -0.2], [0.24, 1.12, 0.2], 0.0125, [TRONC[0], TRONC[1]], uni("#FF6A1E")));
+  const cal: Champ = (x, y, z) => Math.max(galet([0, 1.895, -0.014], [0.212, 0.205, 0.196], 0.03)(x, y, z), 0.93 * (1.985 - y + 0.95 * Math.max(-0.4, z - 0.12) * (z < 0.12 ? 1 : 0.2)));
+  const M_: Array<[V3, V3, number]> = [[[0.1, 2.04, 0.1], [0.24, 2.42, 0.02], 0.08], [[-0.02, 2.05, 0.1], [-0.04, 2.54, -0.02], 0.09], [[-0.13, 2.04, 0.08], [-0.3, 2.36, 0.0], 0.078], [[0.09, 2.04, -0.05], [0.2, 2.5, -0.22], 0.09], [[-0.08, 2.04, -0.05], [-0.18, 2.52, -0.24], 0.09], [[0.02, 2.0, -0.14], [0.03, 2.36, -0.46], 0.09], [[0.17, 1.98, -0.04], [0.43, 2.2, -0.18], 0.076], [[-0.17, 1.98, -0.04], [-0.43, 2.16, -0.2], 0.076], [[0.1, 1.87, -0.16], [0.24, 1.84, -0.48], 0.082], [[-0.1, 1.87, -0.16], [-0.22, 1.8, -0.5], 0.082], [[0, 1.8, -0.16], [0.02, 1.52, -0.46], 0.085], [[0.13, 2.02, 0.15], [0.07, 1.87, 0.235], 0.045], [[-0.02, 2.03, 0.16], [-0.1, 1.89, 0.235], 0.045], [[-0.15, 2.0, 0.14], [-0.225, 1.79, 0.19], 0.045], [[0.19, 1.98, 0.09], [0.235, 1.74, 0.12], 0.042]];
+  const brun = lin("#241715"), tif: Champ[] = [cal, ...M_.map(([a, b, r]) => pointe(a, b, r, 0.007))];
+  f.push(faire("cheveux", 5, somme(0.006, ...tif), [-0.5, 1.46, -0.56], [0.5, 2.6, 0.3], 0.0115, TETE, (p) => { let k = 0; for (const [, b, r] of M_) if (r > 0.05) k = Math.max(k, lis(0.26, 0.03, Math.hypot(p[0] - b[0], p[1] - b[1], p[2] - b[2]))); return melC(brun, braise, k); }, (p) => 0.75 * lis(0.03, 0.3, Math.max(0, crane(p[0], p[1], p[2])))));
+  return f;
+}
 /** Monsieur Minuit : haut-de-forme, long manteau noir doublé de violet, gants blancs, et sur lui les prénoms volés, en médailles d'or. */
 function minuit(): Morceau[] {
   const f: Morceau[] = [], peau = uni("#E9E4EC"), noir = uni("#17131F"), noir2 = uni("#221B30"), violet = uni("#7A2BE0"), blanc = uni("#F7F7FB"), or = uni("#FFC23A");
@@ -128,9 +176,9 @@ function elma(): Morceau[] {
   return f;
 }
 /** Le visage : une peau fine posée sur l'avant du cube ; `uv` couvre le dessin. */
-export function masque(_qui: string): Morceau {
+export function masque(qui: string): Morceau {
   const n = 30, p: number[] = [], i: number[] = [], uv: number[] = [];
   for (let b = 0; b <= n; b++) for (let a = 0; a <= n; a++) { const u = a / n, v = b / n, x = -0.178 + 0.356 * u, y = 1.66 + 0.356 * v; let lo = 0.0, hi = 0.3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (crane(x, y, m) < 0) lo = m; else hi = m; } p.push(x, y, lo + 0.0022); uv.push(u, v); }
   for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const q = a + b * (n + 1); i.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); }
-  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
+  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: qui === "spectre" ? 11 : 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
 }

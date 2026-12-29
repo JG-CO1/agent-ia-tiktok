@@ -72,7 +72,7 @@ class Combattant:
     def pose_cles(s, cles, vers):
         """la statue : un corps droit, posé par clés (jamais une capture). cles [(T, {x, z, bas, dos, tour, cote, tete, regard, G, D}, allure)] ;
         G, D : où va la main, dans le repère du corps qui regarde +z ; allure > 1 : le geste part tard et claque."""
-        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, cap=0.0, haut=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
+        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, cap=0.0, haut=0.0, pli=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
         for k, v0 in etat.items():
             v0 = np.atleast_1d(np.array(v0, float)); X = np.tile(v0, (s.N, 1)); T0, p = -1.0, v0
             for T, d, al in cles:
@@ -87,7 +87,7 @@ class Combattant:
             for o, a in (("cuisse", -3.0), ("jambe", 4.0)): D[:, I[o + g]] = de_vec(np.radians(np.tile([[a, 0, 5.0 * q]], (s.N, 1))))
         H = np.zeros((s.N, 3)); H[:, 1] = 1.005 - f("bas"); P = pose(D, H)
         for g in "GD": deux_os(D, P, I["bras" + g], I["avb" + g], I["main" + g], V[g], np.ones(s.N)); D[:, I["main" + g]] = D[:, I["avb" + g]]; P = pose(D, H)
-        for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.tile([q * 0.17, 0.085, 0.03 * q], (s.N, 1)), np.ones(s.N))
+        for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.array([q * 0.17, 0.085, 0.03 * q]) + f("pli")[:, None] * np.array([q * 0.10, 0.42 if g == "G" else 0.20, 0.30 if g == "G" else -0.28]), np.ones(s.N))
         s.D = Y[:, None] @ D; s.H = np.stack([s.depart[0][0] + f("x"), H[:, 1] + f("haut"), s.depart[0][2] + f("z")], 1); s.pied[:] = (f("haut") < 0.02)[:, None]; s.fin = 0; return s
     def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
     def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]
@@ -110,7 +110,7 @@ def cible(d, T, ou, u):
     if ou == "garde": return (P[I["mainG"]] + P[I["mainD"]]) / 2 - u * 0.07
     raise KeyError(ou)
 
-ECH, FIGE, BRAS_SEUL = {}, set(), set()   # taille à l'écran d'un combattant (Minuit : 1,32), et ceux qui frappent sans bouger les pieds
+ECH, FIGE, BRAS_SEUL, LIBRE = {}, set(), set(), [1e9]   # taille à l'écran d'un combattant (Minuit : 1,32), et ceux qui frappent sans bouger les pieds
 def grand(n, h, p): e = ECH.get(n, 1.0); b = np.array([h[0], 0, h[2]]); return b + e * (p - b)   # du squelette au monde
 def petit(n, h, p): e = ECH.get(n, 1.0); b = np.array([h[0], 0, h[2]]); return b + (p - b) / e
 COUPS = []
@@ -166,7 +166,7 @@ def ouvre(c, d, R, T, plein=0.47, l0=0.34, l1=0.5):
     s_ = np.sign(R[d.nom][1][i, 0] - R[c.nom][1][i, 0]); R[c.nom][1][:, 0] -= s_ * r / 2 * k; R[d.nom][1][:, 0] += s_ * r / 2 * k; print(f"  coup double {T:.2f}s : épaule-visage {E}, écartés de {r:+.2f} m")
 def touche(c, coup_, R, racine=True):
     """le poing (ou le pied) arrive pile sur l'autre, là où il est vraiment à cet instant. racine : tout le corps avance, sinon le bras seul finit le geste."""
-    T, m, dec, l, dfn, ou, u, co = coup_; D, H = R[c.nom]; t = np.arange(len(H)) * DT; i = int(round(T * FPS)); Do, Ho = R[dfn]; but = grand(dfn, Ho[i], cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, ou, u)) + dec; e_ = ECH.get(c.nom, 1.0); racine = racine and c.nom not in FIGE and co is not None and T not in BRAS_SEUL; loin = lambda: petit(c.nom, H[i], but) - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
+    T, m, dec, l, dfn, ou, u, co = coup_; D, H = R[c.nom]; t = np.arange(len(H)) * DT; i = int(round(T * FPS)); Do, Ho = R[dfn]; but = grand(dfn, Ho[i], cible((Do[i:i + 1], pose(Do[i:i + 1], Ho[i:i + 1])), T, ou, u)) + dec; e_ = ECH.get(c.nom, 1.0); racine = racine and (c.nom not in FIGE or T > LIBRE[0]) and co is not None and T not in BRAS_SEUL; loin = lambda: petit(c.nom, H[i], but) - membre(D[i:i + 1], pose(D[i:i + 1], H[i:i + 1]), m)[0]
     if co is not None: co["p"] = [round(float(x), 3) for x in but]
     if not l: return 0.0
     ec = loin(); k = np.where(t < T, lisse(1 - (T - t) / l), lisse(1 - (t - T - 0.03) / (l * 0.9))) * (np.abs(t - T) < l * 1.6); g = m[-1]; a, b, d = [I[n + g] for n in (("bras", "avb", "main") if m.startswith("poing") else ("cuisse", "jambe", "pied"))]

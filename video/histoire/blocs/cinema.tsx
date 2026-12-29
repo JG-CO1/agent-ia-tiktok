@@ -324,7 +324,7 @@ const EtalonnageShader = {
  * Chaîne d'effets du mode cinéma, à placer DANS le canvas. Ordre (lumière linéaire) : occlusion ambiante → réparation des pixels invalides → personnages flous (rares) → bloom →
  * profondeur de champ → étalonnage ; le moteur applique ensuite le tone mapping et la conversion sRVB.
  */
-export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Cam; frame: number }> = ({ r, base, cam, frame }) => {
+export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Cam; frame: number; /** passes en plus, tout à la fin (le mode BD des combats) */ apres?: readonly unknown[] }> = ({ r, base, cam, frame, apres }) => {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -339,7 +339,7 @@ export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Ca
     const corps = new FlousCorps();
     corps.enabled = false;
     const etalonnage = new ShaderPass(EtalonnageShader);
-    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, reparation, corps, bloom, flou, etalonnage]);
+    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, reparation, corps, bloom, flou, etalonnage, ...(apres ?? [])]);
     return { ao, reparation, corps, bloom, flou, etalonnage };
   }, [gl, scene, camera]);
 
