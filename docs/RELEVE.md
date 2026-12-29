@@ -51,3 +51,5 @@
 
 - **Gabriel, 29 déc. 2026** : décors jamais vides (trois épaisseurs derrière le combat, des gens, des objets qui cassent) ; aucun ralenti visible ; déplacements par téléportation, à garder dans le même plan pour qu'on les voie.
 - Extrait du duel v2 envoyé le 29 déc., avis attendu ; la funk manque toujours.
+
+- **Gabriel, 29 déc. (suite)** : celui qui prend un coup doit être projeté, plié, décollé, jamais intact ; effet manga = l'image elle-même passe en BD à l'impact (`souple/Manga.ts`), jamais une page blanche ; Minuit = `spectre`, Maël = `maelF`.
