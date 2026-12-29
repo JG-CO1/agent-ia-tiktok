@@ -37,7 +37,7 @@ for i, (a, z, q) in enumerate(Q["teles"]): m = q == "minuit"; g = 800 + 9 * i; p
 def coup(t, k, g, clair=False):
     pose(aura(g + 9, .2, 320, 2600), t - .2, .3 * k); pose(C.coup(g + 2), t, .8 * k); pose(C.claque(g + 4, .1, 900, 6200, .022), t, .6 * k); pose(C.basse(.5, 140, 40, .04, .15, 2.6), t, .7 * k); pose(C.chair(150, .2, .05), t + .008, .4 * k); pose(C.casse(.7, g + 13, 12, 62), t + .03, .4 * k)
     if clair: pose(C.gants(), t, .7 * k); pose(partiels(1180, .8, C.PIERRE, .12), t, .5 * k)
-for i, m in enumerate((4, 4.7, 5.4, 6, 8.3, 8.9, 9.5, 10, 12.2, 12.9)): coup(p2 + float(np.interp(m, np.arange(len(Q["vb"])), Q["vb"])), .5, 900 + 17 * i, True)
+for i, m in enumerate((4, 4.7, 5.4, 6, 8.3, 8.9, 9.5, 10)): coup(p2 + float(np.interp(m, np.arange(len(Q["vb"])), Q["vb"])), .5, 900 + 17 * i, True)
 for i, c in enumerate(Q["coups"]):
     k = 1.45 if c["force"] > 1.9 else .72 + .03 * i; coup(p2 + c["t"], k, 1100 + 13 * i, c["ou"].startswith("doigt"))
     if c["force"] > 1.9: pose(C.coup_geant(1300 + i), p2 + c["t"], .9); pose(C.onde(.9), p2 + c["t"] + .03, .8); pose(C.debris(1.0, 22, 1310 + i, 400, 1900, 1.4), p2 + c["t"] + .06, .6)
@@ -55,7 +55,7 @@ BR = lit(R / "bruitages.wav")
 def raccord(nom):
     a, de, n = SC[nom]; i, j, m = int(a * SR), int(de * SR), int((n if nom == "duelA" else n + .18) * SR); y = BR[j:j + m].copy(); q = int(.02 * SR); y[:q] *= np.linspace(0, 1, q)[:, None]; k = int((.03 if nom == "duelA" else .3) * SR); y[-k:] *= np.linspace(1, 0, k)[:, None]; X[i:i + len(y)] += y[: N - i] * 1.0
 sonD = zero(1); fight = np.interp(T, [SC["duelA"][0] - .02, SC["duelA"][0], SC["duelA"][0] + SC["duelA"][2], SC["duelA"][0] + SC["duelA"][2] + .02, SC["duelB"][0], SC["duelB"][0] + .02, s3, s3 + .2], [1, 0, 0, 1, 1, 0, 0, 1])
-X = np.tanh(X * .62) / .92
+X = np.tanh(X * .62) / .92 * np.interp(T, [p2 - .05, p2, SC["duelB"][0], SC["duelB"][0] + .05, s3, s3 + .1], [.6, .40, .40, .6, .6, .6])[:, None]   # la phase 2 au niveau du duel
 for c in (0, 1): X[:, c] += (pluie(D + .01, 1200 + 10 * c, c)[:N] * .045 + filtre(blanc(N, 1230), 40, 160) * .03) * fight
 grave = sum(osc(D + .01, q)[:N] * a for q, a in ((55, .035), (82.4, .018), (110, .012), (130.8, .009))) * np.interp(T, [0, 2, SC["duelA"][0], SC["duelA"][0] + 1, s3 - 1, s3 + 1.5, D - .4, D], [.4, 1, 1, 0, 0, 1.2, 1.2, .2]) * (1 + .25 * np.sin(2 * np.pi * .4 * T)); X += grave[:, None]
 raccord("duelA"); raccord("duelB")
@@ -77,4 +77,4 @@ if len(sys.argv) > 2:
     morceau(s3 + 17.0, D, 12, (1, .5), (.45, .7), fin=.06)              # l'horloge passe à 99 : elle revient, étouffée
     pomp = np.ones(N)
     for t in [p2 + c["t"] for c in Q["coups"]] + [d0 + c["t"] for d0, n in ((dA, "duelA"), (dB, "duelB")) for c in json.load(open(R / "instants.json"))["coups"] if SC[n][1] <= c["t"] < SC[n][1] + SC[n][2]]: pomp *= 1 - .42 * np.where(T >= t - .004, np.exp(-np.maximum(T - t, 0) / .075), 0)
-    M *= pomp[:, None] * (1 - .72 * duc[:, None]); print(f"bruitages {f(X):.1f} dB, voix {f(VX):.1f} dB, musique {f(M):.1f} dB"); finit(X + VX + M * 1.5, -12.5, "avec_musique.wav")
+    M *= pomp[:, None] * (1 - .72 * duc[:, None]); print(f"bruitages {f(X):.1f} dB, voix {f(VX):.1f} dB, musique {f(M):.1f} dB"); finit(X + VX + M * 1.75, -12.5, "avec_musique.wav")
