@@ -97,7 +97,13 @@ Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphém
 4. `tools/short.sh ep006 v1` finit chaque short. Copies : garder l'image, refaire l'audio en 192k au moins (160k fait dépasser la crête).
 Décors neufs : `village.tsx` (saisons, `Mamie`), `banquise.tsx` (`Groenland`), `cretes.tsx` (`Pin`, `Souche`), `lagon.tsx` (`Meduse2`), `cubes.tsx` (`Boites` : des centaines de cubes en une pièce), bougies dans `src/liens002`.
 
+## Longue 3, « le bruit » (chantier ouvert le 29 déc. 2026)
+Avancement : `episodes/longue003/ETAT.md`. Décors neufs : `silence.tsx` (`Chambre` 5 teintes, `PorteLourde`, `Couloir`, `Oreille`, `Voix3D` ondes de voix, `Cadran` à décibels = fil rouge des six chapitres), `western.tsx` (`FarWest` 4 teintes, `Crevette`, `Pince`, `PetitPoisson`, `BulleG`, `Stetson`, `Facade`, `Cactus`).
+
 ## Pièges déjà réglés
+- `Texte3D` n'a que les majuscules, les chiffres et quelques signes : ni minuscule, ni `/`, ni `:`, ni `*` (ils deviennent « ? »). Écrire « 20 DB » ; pour « KM/H », passer par `noms` (texte à plat).
+- `images.mjs` est très bavard : envoyer sa sortie dans un fichier et ne garder que les lignes ERREURS, Error et sorties/.
+- Lancer `python3 tools/mots.py <id>` AVANT les images : un mot introuvable arrête tout le rendu.
 - Morceau de rendu refait et recollé avec ffmpeg : ajouter `-video_track_timescale 90000`, sinon la vidéo double de durée.
 - Rochers ou arbres tirés au sort : jamais devant la caméra (forcer z négatif).
 - `LatheGeometry` : donner les points du bas vers le haut, sinon la forme est éclairée à l'envers.

@@ -15,5 +15,5 @@ Changer de monde 3D à chaque fois. Remplacer un sujet si la source n'est pas so
 - [ ] Ce que gagne une heure de travail en Europe · escalier roulant géant
 - [x] Les animaux les plus dangereux pour l'homme · balance géante (surprise : le moustique)
 - [ ] La vitesse d'internet depuis 1995 · tuyaux et toboggans
-- [ ] Le bruit, du murmure à la fusée · vagues sonores qui secouent le décor
+- [ ] EN CHANTIER, longue003 (ep013 à ep018) · Le bruit, du silence au volcan · six crans de volume, voir episodes/longue003/ETAT.md
 - [ ] Les pays les plus chauds et les plus froids · thermomètre géant, glace et lave
