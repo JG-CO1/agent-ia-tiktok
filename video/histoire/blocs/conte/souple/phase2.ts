@@ -43,7 +43,7 @@ export const PHASE2 = moteur({
       for (let j = 0; j < 22; j++) { const a = (j / 22) * 2 * PI, r = 0.3 + 2.0 * (1 - Math.exp(-u * 9)), e = 0.05 * Math.max(0, 1 - u / 0.4); if (e > 0.003) bx(L, [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a), p[2]], [0.34, e, e], j % 3 ? "#FFFFFF" : c, "lum", [0, 0, a + PI / 2], null, 1, false); } });
     // le taxi se plie autour de lui ; plus tard, il s'embrase et la rue s'éclaire en orange
     const u = t - seconde(TAXI); if (u > 0) gravats(L, [-11.4, 0.9, -5.0], u, { n: 26, v: 3.6, dir: [0, 3.6, 2.2], e: 0.13, g: 4400, reste: 30, tons: ["#FFC21F", "#D99A10", "#C8D4F2"] });
-    const f = k01(n, 22.8, 24) * (1 - k01(n, 26.4, 27.2)); if (f > 0) { const m = P("mael", corpsA(t), "bassin"); for (let i = 0; i < 70; i++) { const v = (t * (1.1 + alea(i)) + alea(i * 3)) % 1, a = 2 * PI * alea(i * 5) + t, r = 0.5 + 0.9 * alea(i * 7); bx(L, [m[0] + r * Math.cos(a), 0.1 + 4.6 * v, m[2] + r * Math.sin(a)], [0.02, (0.25 + 0.6 * alea(i * 11)) * f, 0.02], i % 3 ? "#FF8A2A" : "#FFE3A8", "lum", undefined, null, 1.1, false); } for (let k = 0; k < 3; k++) onde(L, (t - seconde(22.8 + k * 1.2)), [m[0], 0, m[2]], 3.0, 0.7, 0.3, 700 + k); void borne; }
+    const f = k01(n, 22.8, 24) * (1 - k01(n, 26.4, 27.2)); if (f > 0) { const m = P("mael", corpsA(t), "bassin"); for (let i = 0; i < 38; i++) { const v = (t * (1.1 + alea(i)) + alea(i * 3)) % 1, a = 2 * PI * alea(i * 5) + t, r = 0.5 + 0.9 * alea(i * 7); bx(L, [m[0] + r * Math.cos(a), 0.1 + 4.6 * v, m[2] + r * Math.sin(a)], [0.013, (0.2 + 0.45 * alea(i * 11)) * f, 0.013], i % 4 ? "#FF8A2A" : "#FFC070", "lum", undefined, null, 0.8, false); } for (let k = 0; k < 3; k++) onde(L, (t - seconde(22.8 + k * 1.2)), [m[0], 0, m[2]], 3.0, 0.7, 0.3, 700 + k); void borne; }
     void B;
   },
 });
