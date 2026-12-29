@@ -74,6 +74,7 @@ large = lambda s: np.convolve(np.pad(s, (0, 0)), np.hanning(int(.12 * SR)) / np.
 for q in json.load(open(Path(__file__).resolve().parents[2] / "video/rinto/combat_voix.json"))["repliques"]: creux[int((q["de"] - .06) * SR):int((q["a"] + .08) * SR)] = 1
 creux = large(creux); bruit = bruit * (1 - .62 * creux)[:, None] + salle(V, .10, .5, 5200, .02)[:N, None] * 4.1; M *= (1 - .86 * creux)[:, None]
 mus = M * (d * fin)[:, None] * 2.4; mix = bruit + mus; CIBLE = -11.5
+if len(sys.argv) > 4: np.savez(sys.argv[4], bruit=bruit.astype("f4"), mus=mus.astype("f4"), gain=10 ** ((CIBLE - sonie(mix)) / 20)); sys.exit()  # les pistes seules, pour l'épisode 1 (son_ep1.py)
 def presse(x):
     for _ in range(4): x = limite(x * 10 ** ((CIBLE - sonie(x)) / 20))
     return x
