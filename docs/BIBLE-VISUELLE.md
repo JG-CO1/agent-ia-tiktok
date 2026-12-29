@@ -65,6 +65,15 @@ contre-jour chaud à gauche. Pré-calculé en matcaps : ne jamais changer une lu
 - Placements (`video/ghost/performance.ts > ANCHORS`) : `centre` (accroche, appel à l'action), `bas` (scènes
   explicatives, sous le visuel), `bas-gauche` / `bas-droite`, `haut-droite`, `gauche` / `droite`.
 - Déplacements en ressort avec léger écrasement à l'arrivée ; flottement permanent ; il n'est jamais figé.
+- **Ouverture (1re scène)**, depuis le 26/12/2026 (ligne éditoriale du 08/12 : le résultat d'abord) :
+  - sur un **tableau** (comparaison, chiffre, capture, terminal, code…) : le tableau est déjà en place à la 1re image
+    (les deux colonnes d'une comparaison comprises), Ecto démarre **déjà en `bas`** sans trajet depuis le centre,
+    pas de geste `attrape` ni de plongée vers la caméra, cadrage fixe qui se resserre à peine (`zoom-lent`, jamais de
+    travelling qui couperait le bord) ;
+  - sur une **`accroche`** plein écran : Ecto au `centre`, puis il fonce vers la caméra (`attrape`) sur « scroller »
+    ou, à défaut, sur le premier mot mis en valeur.
+  - Code : `ouvreSurTableau` et `OUVERTURE_AVANCE` (`src/core/timeline.ts`), `resolveGhost` (`video/ghost/performance.ts`),
+    `preferred` (`video/camera/camera.ts`).
 
 ![Angles](bible/angles.png)
 
