@@ -5,7 +5,7 @@
   a.attrape("D", points, poids)   la main va vraiment sur un point du monde (la main d'un autre, une épaule)
   controle(acteurs)               pire enfoncement des mains et des bras dans son corps et dans celui des autres, écart entre les troncs, glissement des pieds
   cuire(acteurs, fichier)         même format que duel.py"""
-import base64, json
+import base64, json, os
 import numpy as np
 from capture import FPS, J, PAR, REPOS, I
 from duel import DT, de_vec, detors, vise, deux_os, pose, quat, ry, unit, lisse
@@ -17,10 +17,20 @@ def boites(nom):
     tete = [("tete", 1.66, 2.12, .20, .20, .185, .185, 0)]
     return tete + {"mael": [("torse", 1.10, 1.62, .195, .20, .135, .135, 0), ("bassin", .92, 1.10, .185, .19, .125, .13, 0)], "elma": [("torse", 1.20, 1.62, .20, .20, .14, .14, 0), ("bassin", .72, 1.20, .255, .20, .18, .14, 0)],
         "minuit": [("torse", 1.06, 1.62, .19, .21, .135, .17, .02), ("bassin", .35, 1.06, .32, .19, .24, .14, 0)], "maman": [("torse", 1.10, 1.60, .185, .185, .125, .12, 0), ("bassin", .55, 1.10, .25, .19, .18, .13, 0)], "plume": [("torse", 1.15, 1.60, .21, .20, .16, .14, .01), ("bassin", .64, 1.15, .21, .21, .17, .17, .01)]}[nom]
+# la vie : gestes humains (Universal Animation Library de Quaternius, CC0) rangés par Blender, voir scripts/blender/gestes.py ; VIE=0 les coupe
+GESTES = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gestes.npz")); VIE = float(os.environ.get("VIE", "1"))
+MARCHES = {"mael": ("Walk_Loop", "Sprint_Loop"), "elma": ("Walk_Loop", "Jog_Fwd_Loop"), "plume": ("Walk_Loop", "Walk_Loop"), "minuit": ("Walk_Formal_Loop", "Walk_Formal_Loop"), "maman": ("Walk_Formal_Loop", "Walk_Formal_Loop")}
+nq = lambda q: q / np.linalg.norm(q, axis=-1, keepdims=True)
+def melq(a, b, k): b = np.where((a * b).sum(-1, keepdims=True) < 0, -b, b); return nq(a * (1 - k) + b * k)
+def mat(q): x, y, z, w = np.moveaxis(q, -1, 0); return np.moveaxis(np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]), (0, 1), (-2, -1))
+def geste(n, u):
+    """le geste n en boucle, u en tours : rotations [N, 22, 4] et bassin [N, 3]"""
+    q, h = GESTES[n + ".q"].astype(float), GESTES[n + ".h"].astype(float); k = len(q) - 1; x = (u % 1) * k; i = np.minimum(x.astype(int), k - 1); f = x - i; return melq(q[i], q[i + 1], f[:, None, None]), h[i] * (1 - f[:, None]) + h[i + 1] * f[:, None]
+def flou(x, n): w = np.hanning(n + 2); w /= w.sum(); return np.convolve(np.pad(x, (n + 1) // 2, mode="edge"), w, "same")[(n + 1) // 2:][:len(x)]
 REPOS_MAIN = {"mael": .335, "elma": .40, "minuit": .47, "maman": .37, "plume": .36}
 
 class Acteur:
-    def __init__(s, nom, N, cles, ech=1.0, marche=1.0):
+    def __init__(s, nom, N, cles, ech=1.0, marche=1.0, parle=()):
         s.nom, s.N, s.e, s.B = nom, N, ech, boites(nom); s.manche = .115 if nom == "elma" else .075; t = s.t = np.arange(N) * DT; r = REPOS_MAIN[nom]; s.libre = np.zeros(N, bool)
         etat = dict(x=0., z=0., bas=0., dos=1.5, tour=0., cote=0., tete=0., regard=0., cap=0., haut=0., gen=0., assis=0., G=(r, .80, .03), D=(-r, .80, .03)); V = s.V = {}
         for k, v0 in etat.items():
@@ -32,14 +42,14 @@ class Acteur:
                 q = lisse((t - dep) / max(T - dep, 1e-3)); X[m] = X[m][:1] * (1 - q[m, None]) + b * q[m, None]; T0 = T
             n = np.hanning(17); n /= n.sum(); V[k] = np.stack([np.convolve(np.pad(X[:, i], 8, mode="edge"), n, "valid") for i in range(X.shape[1])], 1)
         g = sum(map(ord, nom)); bruit = lambda f, p: .6 * np.sin(2 * np.pi * f * t + p + g) + .4 * np.sin(2 * np.pi * f * 1.73 * t + 2.1 * p + g)
-        f = s.f = {k: v[:, 0] for k, v in V.items() if k not in "GD"}; f["dos"] = f["dos"] + .7 * np.sin(2 * np.pi * .27 * t + g); f["tete"] = f["tete"] + .9 * bruit(.21, 1); f["regard"] = f["regard"] + 1.6 * bruit(.16, 2); f["cote"] = f["cote"] + .7 * bruit(.12, 3); s.marche = marche; s.resout()
+        f = s.f = {k: v[:, 0] for k, v in V.items() if k not in "GD"}; f["dos"] = f["dos"] + .7 * np.sin(2 * np.pi * .27 * t + g); f["tete"] = f["tete"] + .9 * bruit(.21, 1); f["regard"] = f["regard"] + 1.6 * bruit(.16, 2); f["cote"] = f["cote"] + .7 * bruit(.12, 3); s.marche = marche; s.parle = parle; s.resout()
     def monde(s, p): b = s.base[:, None] if p.ndim == 3 else s.base; return b + s.e * (p - b)
     def local(s, p): b = s.base; return b + (p - b) / s.e
     def pas(s):
         """où est chaque pied, dans le monde ; hauteur, et tangage du pied"""
         f, e, N = s.f, s.e, s.N; h = np.stack([f["x"], f["z"]], 1); v = np.gradient(h, DT, axis=0); y = np.radians(f["cap"]); sp = np.linalg.norm(v, axis=1); c, si = np.cos(y), np.sin(y); d = .105 * e
         maison = {g: h + np.stack([c * d * q, -si * d * q], 1) for g, q in S.items()}; W = {g: np.zeros((N, 2)) for g in S}; Y = {g: np.zeros(N) for g in S}; A = {g: np.zeros(N) for g in S}; K = {g: np.zeros(N) for g in S}
-        pos = {g: maison[g][0].copy() for g in S}; ang = {g: y[0] for g in S}; vol = {g: None for g in S}; der = "D"; repos = 0
+        pos = {g: maison[g][0].copy() for g in S}; ang = {g: y[0] for g in S}; s.poses = []; vol = {g: None for g in S}; der = "D"; repos = 0
         for i in range(N):
             for g in S:
                 if vol[g]:
@@ -55,17 +65,29 @@ class Acteur:
             if V_ > .35 and D_["G"] > .1 and D_["D"] > .1: g = "G" if der == "D" else "D"
             if D_[g] > seuil or dy[g] > .42:
                 dur = float(np.clip(.40 - .065 * V_, .17, .40)); i1 = min(N - 1, i + max(2, int(dur * FPS))); av = v[i1] * dur * .55; n_ = np.linalg.norm(av); av = av * min(1, .30 * e / n_) if n_ > 1e-6 else av
-                vol[g] = (i, i1, pos[g].copy(), maison[g][i1] + av, ang[g], y[i1], e * (.045 + .035 * min(2.5, V_))); der = g
+                vol[g] = (i, i1, pos[g].copy(), maison[g][i1] + av, ang[g], y[i1], e * (.045 + .035 * min(2.5, V_) + .09 * VIE * float(lisse((V_ - 2) / 1.5)))); s.poses.append((i1, g)); der = g
         s.stance = {g: Y[g] < 1e-4 for g in S}; return W, Y, A, K
+    def vie(s):
+        """un humain dessous : la marche et la course suivent les pas déjà posés, à l'arrêt le corps respire, change d'appui, et parle avec les épaules"""
+        f, N, t = s.f, s.N, s.t; g = sum(map(ord, s.nom)); c = np.radians(f["cap"]); v = (np.gradient(f["x"], DT) * np.sin(c) + np.gradient(f["z"], DT) * np.cos(c)) / s.e; bas = (1 - np.clip(f["gen"] * 2, 0, 1)) * (1 - np.clip(f["assis"] * 2, 0, 1)) * (f["haut"] < .02)
+        va = flou(lisse((v - .3) / .6) * bas, 25) * VIE; phi, T, P = 0.0, [], []
+        for k, (i, q) in enumerate(s.poses): d = 0.0 if q == "G" else .5; phi = d if not k else phi + ((d - phi) % 1 or 1.0); T.append(i * DT); P.append(phi)
+        u = np.interp(t, T, P) if T else np.zeros(N); lent, vite = MARCHES[s.nom]; m = lisse((v - 1.7) / .9)[:, None]; a, b = geste(lent, u), geste(vite, u); pas = melq(a[0], b[0], m[:, None]); hp = (a[1] - GESTES[lent + ".h"].mean(0)) * (1 - m) + (b[1] - GESTES[vite + ".h"].mean(0)) * m
+        cause = flou(np.clip(sum((lisse((t - x + .25) / .3) * (1 - lisse((t - y) / .4)) for x, y in s.parle), np.zeros(N)), 0, 1), 15); QI, HI = [], []
+        for n in ("Idle_Loop", "Idle_Talking_Loop"):
+            q, h = geste(n, (t + .37 * g) / (len(GESTES[n + ".q"]) / 30)); mo = mat(nq(GESTES[n + ".q"].astype(float).mean(0))); QI.append(quat(np.einsum("nkij,klj->nkil", mat(q), mo))); HI.append(h - GESTES[n + ".h"].mean(0))
+        q = melq(QI[0], QI[1], cause[:, None, None]); h = HI[0] + (HI[1] - HI[0]) * cause[:, None]; k = (1 - va)[:, None, None] * VIE
+        return va, cause * (1 - va) * VIE, mat(melq(np.broadcast_to([0, 0, 0, 1.], q.shape), q, k)) @ mat(melq(np.broadcast_to([0, 0, 0, 1.], pas.shape), pas, va[:, None, None])), hp[:, 1] * va + h[:, 1] * (1 - va) * VIE * bas
     def resout(s):
-        f, N = s.f, s.N; W, Yp, Ap, Kp = s.pas(); D = np.tile(np.eye(3), (N, 22, 1, 1)); cap = np.radians(f["cap"]); R = ry(cap)
+        f, N = s.f, s.N; W, Yp, Ap, Kp = s.pas(); va, cause, VI, dh = s.vie(); D = np.tile(np.eye(3), (N, 22, 1, 1)); cap = np.radians(f["cap"]); R = ry(cap)
         av = {g: ((W[g] - np.stack([f["x"], f["z"]], 1)) * np.stack([np.sin(cap), np.cos(cap)], 1)).sum(1) / s.e for g in S}; ec = np.clip(av["G"] - av["D"], -.7, .7) * (1 - f["gen"])
-        for o, kd in (("dos1", .3), ("dos2", .6), ("torse", 1.), ("cou", 1.), ("tete", 1.), ("clavG", 1.), ("clavD", 1.)): D[:, I[o]] = ax((f["tour"] - 9 * ec) * kd, 1) @ ax(f["dos"] * kd, 0) @ ax(f["cote"] * kd, 2)
+        for o, kd in (("dos1", .3), ("dos2", .6), ("torse", 1.), ("cou", 1.), ("tete", 1.), ("clavG", 1.), ("clavD", 1.)): D[:, I[o]] = ax((f["tour"] - 9 * ec * (1 - va)) * kd, 1) @ ax(f["dos"] * kd, 0) @ ax(f["cote"] * kd, 2)
         D[:, I["cou"]] = ax(f["tour"] * .35, 1) @ ax(f["dos"] * .7 + f["tete"] * .4, 0); D[:, I["tete"]] = ax(f["regard"], 1) @ ax(f["dos"] * .2 + f["tete"], 0) @ ax(f["cote"] * .4, 2)
+        for o in ("bassin", "dos1", "dos2", "torse", "cou", "tete", "clavG", "clavD"): D[:, I[o]] = D[:, I[o]] @ (VI[:, I[o]] if o != "tete" else mat(melq(np.broadcast_to([0, 0, 0, 1.], (N, 4)), quat(VI[:, I[o]]), np.full((N, 1), .7))))
         for g, q in S.items():
             D[:, I["bras" + g]] = D[:, I["torse"]] @ de_vec(np.radians(np.tile([[0, 0, -72. * q]], (N, 1)))); D[:, I["avb" + g]] = D[:, I["torse"]] @ ax(np.full(N, -30.), 0) @ de_vec(np.radians(np.tile([[0, 0, -72. * q]], (N, 1)))); D[:, I["main" + g]] = D[:, I["avb" + g]]
             for o, a in (("cuisse", -4.), ("jambe", 5.)): D[:, I[o + g]] = de_vec(np.radians(np.tile([[a, 0, 0.]], (N, 1))))
-        s.base = np.stack([f["x"], np.zeros(N), f["z"]], 1); H = s.base.copy(); H[:, 1] = 1.02 - f["bas"] + f["haut"]
+        s.base = np.stack([f["x"], np.zeros(N), f["z"]], 1); H = s.base.copy(); H[:, 1] = 1.02 - f["bas"] + f["haut"] + dh
         # les pieds dans le repère du corps (qui regarde +z), à genoux ou assis ils se replient
         Ri = R.transpose(0, 2, 1); but = {}
         for g, q in S.items():
@@ -79,7 +101,10 @@ class Acteur:
         for g in S: P = pose(D, L0); deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], but[g], np.ones(N)); a = Ap[g] - cap; w = np.clip(f["gen"], 0, 1); D[:, I["pied" + g]] = ry(a * (1 - w)) @ ax(Kp[g] * (1 - w) + 72 * w, 0); D[:, I["orteil" + g]] = D[:, I["pied" + g]]
         s.D, s.L0, s.H, s.R = D, L0, H, R
         for g, q in S.items():
-            c = s.V[g].copy(); pres = np.clip(1 - np.linalg.norm(c - [q * REPOS_MAIN[s.nom], .80, .03], axis=1) / .15, 0, 1); c[:, 1] -= .85 * f["bas"] * pres; c[:, 2] += .16 * np.clip(f["gen"], 0, 1) * pres; bas_ = np.clip((1.02 - c[:, 1]) / .15, 0, 1) * (1 - np.clip(f["gen"], 0, 1)) * (1 - np.clip(f["assis"], 0, 1)); c[:, 2] -= q * .42 * ec * bas_; s.bras(g, c)
+            c = s.V[g].copy(); pres = np.clip(1 - np.linalg.norm(c - [q * REPOS_MAIN[s.nom], .80, .03], axis=1) / .15, 0, 1); c[:, 1] -= .85 * f["bas"] * pres; c[:, 2] += .16 * np.clip(f["gen"], 0, 1) * pres; bas_ = np.clip((1.02 - c[:, 1]) / .15, 0, 1) * (1 - np.clip(f["gen"], 0, 1)) * (1 - np.clip(f["assis"], 0, 1)); c[:, 2] -= q * .42 * ec * bas_ * (1 - va)
+            # la main que le geste humain donnerait, portée par notre torse ; elle ne sert que si les clés n'ont rien demandé à cette main
+            M = D[:, I["torse"]] @ VI[:, I["torse"]].transpose(0, 2, 1); os_ = lambda A: np.einsum("nij,nj->ni", M, np.einsum("nij,j->ni", A[:, I["bras" + g]], REPOS[I["avb" + g]] - REPOS[I["bras" + g]]) + np.einsum("nij,j->ni", A[:, I["avb" + g]], REPOS[I["main" + g]] - REPOS[I["avb" + g]]))
+            hu = pose(D, L0)[:, I["bras" + g]] + os_(VI); c += (hu - c) * (va * pres)[:, None]; s.bras(g, c)
         s.finit()
     def droit(s):
         """les bras sans vrille : le bras part du torse, l'avant-bras plie comme une charnière. La place des os ne change pas, la manche ne se tord plus."""
