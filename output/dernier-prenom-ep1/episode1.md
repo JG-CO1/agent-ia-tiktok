@@ -49,3 +49,18 @@ Appliqué : `souple/quartier.ts` (étal, taxi, passants, arbres, enseignes, mét
 
 **Retours de Gabriel, suite (29 déc.)** : les coups « n'ont aucun impact réel, il faut vraiment que ça tape » ; Minuit « est nul, faut un mec qui fasse peur » ; Maël « fin d'arc, un mec qui a de l'aura, cheveux et style un peu changés, un truc qui bouge » ; les effets manga « spawnent de nulle part, plus incrusté : à l'impact, l'image se transforme en mode BD ».
 Appliqué : corps projetés, pliés, écrasés, Minuit compris ; `spectre()` et `maelF()` dans `souple/persos.ts` ; `souple/Manga.ts` (l'image bascule en BD depuis le point de contact, le mot est planté dans le décor). Plus jamais de page blanche. Limite tenue : 3 flashs par seconde au plus.
+
+## Épisode 1 entier (29 déc. 2026)
+Gabriel, sur l'extrait du duel v3 : « Exceptionnel ». L'épisode entier garde ce style. Durée : 1 min 00. **Rien n'est publié sans son accord.**
+
+| Temps | Scène | Fichiers |
+|---|---|---|
+| 0 à 8,6 s | Drone vers Minuit, le prénom d'Hugo arraché, l'ombre d'Iris qui rétrécit | `souple/dialogues.ts` (S1) |
+| 8,6 à 18,8 s | L'ombre de Maël, l'oiseau d'Elma, le ting, « MONSIEUR MINUIT » | S2 |
+| 18,8 à 25,9 s | Le duel validé, jusqu'à l'uppercut | `souple/duel.ts` |
+| 25,9 à 34,5 s | Deuxième phase : ils disparaissent, le taxi, la rafale de Maël | `souple/phase2.ts` |
+| 34,5 à 40,0 s | Les Douze Coups | `souple/duel.ts` |
+| 40,0 à 60,3 s | « Prends le mien ! », « Cent jours. », les nouilles, 100 puis 99 jours | S3 |
+
+Fabrication : `scripts/mouvement/scenes_prenom.py --cuire` et `duel_minuit2.py --cuire` (poses), `scripts/longue/voix_prenom.py` (voix, puis `bouche.py` écrit et juge), `scripts/longue/son_prenom1.py` (bruitages, voix, funk), composition `EpisodeUn` avec `rendre.ts`.
+La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Elle ne va jamais seule dans le dépôt.
