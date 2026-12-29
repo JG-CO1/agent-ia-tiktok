@@ -1,0 +1,9 @@
+/** Rinto et sa glace, pièce par pièce, pour Blender : npx tsx scripts/blender/export_perso.ts <sortie.json> */
+import * as T from "three"; import fs from "node:fs"; import { glace, rinto } from "../../video/rinto/persos";
+const mat = new T.MeshStandardMaterial(), q = rinto(mat), noms = new Map(Object.entries(q.b).map(([k, v]) => [v as T.Object3D, k])); q.racine.updateMatrixWorld(true);
+const pieces: Record<string, unknown>[] = [], ajoute = (o: T.Mesh, joint: T.Object3D, nom: string) => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, m = new T.Matrix4().copy(joint.matrixWorld).invert().multiply(o.matrixWorld), v = new T.Vector3(), a = g.attributes, P: number[] = []; for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position as T.BufferAttribute, i).applyMatrix4(m); P.push(...v.toArray().map((x) => +x.toFixed(5))); }
+  pieces.push({ joint: nom, meme: o.material === mat, visible: o.visible, couleur: (o.material as T.MeshBasicMaterial).color?.toArray(), p: P, c: a.aC && [...(a.aC.array as Float32Array)].map((x) => +x.toFixed(4)), e: a.aE && [...(a.aE.array as Float32Array)].map((x) => +x.toFixed(3)) }); };
+q.racine.traverse((o) => { if (!(o instanceof T.Mesh)) return; let j: T.Object3D | null = o; while (j && !noms.has(j)) j = j.parent; ajoute(o, j ?? q.racine, j ? noms.get(j)! : "racine"); });
+const G = glace(mat); G.updateMatrixWorld(true); ajoute(G, G, "glace");
+const joints = Object.fromEntries([...noms].map(([o, n]) => { let j = o.parent; while (j && !noms.has(j)) j = j.parent; const v = new T.Vector3().setFromMatrixPosition(o.matrixWorld); return [n, { parent: j ? noms.get(j) : null, p: v.toArray() }]; }));
+fs.writeFileSync(process.argv[2], JSON.stringify({ joints, pieces })); console.log(joints, pieces.map((p) => [p.joint, p.meme, p.visible, (p.p as number[]).length / 9, !!p.c].join(" ")));
