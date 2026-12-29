@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -142,8 +142,8 @@ function mamie(): Morceau[] {
 /** Leur mère : une robe simple, les mêmes cheveux bruns qu'Elma, longs. */
 function maman(): Morceau[] {
   const t = (n: string): string => (n === "tete" || n === "cou" || n.startsWith("gant") ? "#E8A476" : n.startsWith("botte") || n.startsWith("pied") ? "#7A4A34" : n === "cheveux" || n === "natte" ? "#4A2A1C" : n === "tour" ? "#F2D6A0" : "#B4553C"), f = iris().filter((m) => !m.nom.startsWith("epaule") && !m.nom.startsWith("genou"));
-  f.push(faire("robe", 0, (x, y, z) => { const k = Math.max(0, Math.min(1, (1.2 - y) / 0.75)); return Math.max(Math.abs(x) - 0.18 - 0.09 * k, Math.abs(z) - 0.12 - 0.07 * k, y - 1.2, 0.42 - y); }, [-0.34, 0.36, -0.28], [0.34, 1.26, 0.28], 0.0145, [...TRONC, JAMBE(1)[0], JAMBE(-1)[0]], uni("#B4553C"), (p) => 0.6 * lis(1.0, 0.5, p[1])), faire("natte", 5, galet([0, 1.6, -0.17], [0.17, 0.26, 0.05], 0.03), [-0.24, 1.28, -0.26], [0.24, 1.92, -0.08], 0.0125, [TRONC[3], ...TETE], uni("#4A2A1C")));
-  return f.map((m) => ({ ...m, c: m.c.map((_, i) => lin(t(m.nom))[i % 3]) as Float32Array }));
+  f.push(faire("robe", 0, (x, y, z) => { const k = Math.max(0, Math.min(1, (1.2 - y) / 0.75)); return Math.max(Math.abs(x) - 0.18 - 0.09 * k, Math.abs(z) - 0.12 - 0.07 * k, y - 1.2, 0.42 - y); }, [-0.34, 0.36, -0.28], [0.34, 1.26, 0.28], 0.0145, [...TRONC, JAMBE(1)[0], JAMBE(-1)[0]], uni("#B4553C"), (p) => 0.6 * lis(1.0, 0.5, p[1])), faire("natte", 5, galet([0, 1.6, -0.17], [0.17, 0.26, 0.05], 0.03), [-0.24, 1.28, -0.26], [0.24, 1.92, -0.08], 0.0125, [TRONC[3], ...TETE], uni("#4A2A1C")), tourDeCou());
+  return f.map((m) => ({ ...m, ...(m.nom === "combinaison" ? { motif: 0 } : {}), c: m.c.map((_, i) => lin(m.nom === "echarpe" ? "#F2701C" : t(m.nom))[i % 3]) as Float32Array }));
 }
 /** Monsieur Plume, le vieux vendeur de nouilles que personne n'arrive à toucher : chapeau de paille, barbe blanche, veste verte. */
 function plume(): Morceau[] {
@@ -186,6 +186,7 @@ function minuit(): Morceau[] {
   f.push(faire("chapeau", 0, somme(0.01, bord, tuyau), [-0.38, 1.96, -0.38], [0.38, 2.44, 0.38], 0.0135, TETE, noir), faire("ruban", 0, ruban_, [-0.26, 2.0, -0.26], [0.26, 2.14, 0.26], 0.0125, TETE, violet));
   return f;
 }
+const tourDeCou = (): Morceau => faire("echarpe", 0, somme(0.02, (x, y, z) => creuse(galet([0, 1.6, 0], [0.165, 0.06, 0.15], 0.04)(x, y, z), galet([0, 1.62, 0], [0.085, 0.2, 0.08], 0.02)(x, y, z), 0.01), galet([0.05, 1.56, 0.15], [0.05, 0.05, 0.035], 0.02)), [-0.24, 1.46, -0.22], [0.24, 1.72, 0.24], 0.0115, [TRONC[3], TRONC[4]], uni("#F2701C"));
 /** Elma : huit ans, un ciré jaune trop grand, deux couettes, des bottes à pois. */
 function elma(): Morceau[] {
   const f: Morceau[] = [], peau = uni("#E8A476"), ja = lin("#FFC91F"), ja2 = lin("#E39A12"), ch = lin("#4A2A1C");
@@ -195,6 +196,7 @@ function elma(): Morceau[] {
   f.push(faire("cire", 0, somme(0.03, tronc(0.2, 0.18, 0.13), evase), [-0.36, 0.64, -0.3], [0.36, 1.64, 0.3], 0.0145, [...TRONC, ...EPAULES, JAMBE(1)[0], JAMBE(-1)[0]], (p) => (Math.abs(p[0]) < 0.012 && p[2] > 0.05 ? ja2 : p[1] < 0.735 ? ja2 : ja), (p) => 0.5 * lis(1.0, 0.7, p[1])));
   f.push(faire("capuche", 0, (x, y, z) => creuse(galet([0, 1.62, -0.05], [0.2, 0.085, 0.16], 0.03)(x, y, z), galet([0, 1.68, 0.03], [0.13, 0.1, 0.15], 0.03)(x, y, z), 0.01), [-0.26, 1.48, -0.26], [0.26, 1.76, 0.2], 0.0125, [TRONC[3], TRONC[4]], uni("#FFC91F")));
   for (const s of S) f.push(faire(`manche${s}`, 0, bras(s, 0.018), BA, BB, 0.0125, [...BRAS(s), TRONC[3]], (p) => (Math.abs(p[0]) > 0.69 ? ja2 : ja)), faire(`poing${s}`, 0, poing(s, 0.95), BA, BB, 0.0095, [BRAS(s)[3], { ...BRAS(s)[2], r: 0.035 }], peau), faire(`jambe${s}`, 0, jambe(s, -0.01), [-0.4, 0, -0.32], [0.4, 1.05, 0.32], 0.0135, JAMBE(s).slice(0, 3), uni("#2B4C86")), faire(`botte${s}`, 0, B(cote("jambe", s), [s * 0.097, 0.24, 0], [0.098, 0.15, 0.1], 0.016), [-0.42, 0, -0.34], [0.42, 0.56, 0.32], 0.0125, JAMBE(s).slice(0, 3), (p) => { const u = ((p[1] * 11) % 1) - 0.5, v = (((Math.abs(p[2]) + Math.abs(p[0] - s * 0.097)) * 11) % 1) - 0.5; return u * u + v * v < 0.07 ? lin("#FFFFFF") : lin("#E8364A"); }), chaussure(s, 0, uni("#E8364A")));
+  f.push(tourDeCou());
   const cas = galet([0, 1.92, -0.02], [0.214, 0.17, 0.2], 0.04), nuq = galet([0, 1.8, -0.13], [0.205, 0.12, 0.09], 0.03), vis: Champ = (x, y, z) => Math.max(Math.abs(x) - 0.196, y - 1.965, 0.05 - z), base: Champ = (x, y, z) => creuse(somme(0.01, cas, nuq)(x, y, z), vis(x, y, z), 0.008);
   const me: Champ[] = [base, ...[-0.14, -0.05, 0.04, 0.13].map((x, i) => galet([x, 1.965 - 0.008 * i, 0.187], [0.045, 0.05 + 0.006 * (i % 2), 0.03], 0.012))]; for (const s of S) me.push(galet([s * 0.262, 1.86, -0.04], [0.05, 0.05, 0.05], 0.02), galet([s * 0.295, 1.75, -0.04], [0.055, 0.1, 0.052], 0.025), galet([s * 0.305, 1.63, -0.04], [0.036, 0.06, 0.036], 0.018));
   f.push(faire("cheveux", 5, somme(0.006, ...me), [-0.38, 1.54, -0.27], [0.38, 2.14, 0.28], 0.0115, TETE, () => ch, (p) => 0.6 * lis(1.84, 1.6, p[1])));
@@ -206,5 +208,5 @@ export function masque(qui: string): Morceau {
   const n = 30, p: number[] = [], i: number[] = [], uv: number[] = [];
   for (let b = 0; b <= n; b++) for (let a = 0; a <= n; a++) { const u = a / n, v = b / n, x = -0.178 + 0.356 * u, y = 1.66 + 0.356 * v; let lo = 0.0, hi = 0.3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (crane(x, y, m) < 0) lo = m; else hi = m; } p.push(x, y, lo + 0.0022); uv.push(u, v); }
   for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const q = a + b * (n + 1); i.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); }
-  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: qui === "spectre" ? 11 : 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
+  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: qui.startsWith("spectre") ? 11 : 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
 }
