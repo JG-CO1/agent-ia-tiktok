@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rinto contre Brik : la bande-son du combat, sans voix. Chaque coup tombe sur la funk (176 à la minute) ; les temps sont en mesures, comme dans video/rinto/combat.ts.
-  python3 scripts/rinto/son_combat.py <musique.mp3> <dossier>   → <dossier>/{bruitages,mixe}.wav
+  python3 scripts/rinto/son_combat.py <musique.mp3> <dossier>   → <dossier>/{bruitages,mixe}.{wav,m4a}
 Le MP3 n'est pas dans le dépôt (il est public), les pistes seules non plus. Aucune crête au-dessus de -3 dBFS."""
 import subprocess, sys
 from pathlib import Path
@@ -70,4 +70,14 @@ def presse(x):
 f = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f"bruitages {f(bruit):.1f} dB, musique {f(mus):.1f} dB avant réglage"); G = 10 ** ((CIBLE - sonie(mix)) / 20)
 mix = presse(mix); bruit = limite(bruit * G); ecrit(R / "bruitages.wav", bruit, None); ecrit(R / "mixe.wav", mix, None)
 crete = lambda x: 20 * np.log10(np.abs(x).max()); print(f"{D:.2f} s, sonie {sonie(mix):.1f} LUFS (sans musique {sonie(bruit):.1f}), crêtes {crete(mix):.2f} et {crete(bruit):.2f} dBFS"); assert crete(mix) <= -3 and crete(bruit) <= -3
+def encode(nom, x):
+    """L'encodeur AAC ajoute des crêtes : on les mesure sur le fichier décodé (vraie crête, suréchantillonnée) et on baisse le limiteur jusqu'à -3 dBFS."""
+    c, w, m = .70, R / f"_{nom}.wav", R / f"{nom}.m4a"
+    for _ in range(6):
+        ecrit(w, limite(x, c), None); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-c:a", "aac", "-aac_coder", "fast", "-b:a", "320k", "-ar", "48000", m], check=True)
+        y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", m, "-ar", "192000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "<f4"); v = crete(y)
+        if v <= -3: break
+        c *= 10 ** ((-3.1 - v) / 20)
+    w.unlink(); assert v <= -3, (nom, v); print(f"{nom}.m4a : vraie crête {v:.2f} dBFS, sonie {sonie(limite(x, c)):.1f} LUFS")
+encode("mixe", mix); encode("bruitages", bruit)
 for n, u in (("poing", C1), ("crochet", C2), ("uppercut", C3), ("pied", C4), ("sol", SOL), ("onde", ONDE), ("panneau", PAN), ("boule", BOULE), ("Personne", MOI)): a = int(u * MES * SR); print(f"  {n:9s}{u * MES:6.2f} s : avant {f(mix[a - 2600:a - 300]):4.0f}, dessus {f(mix[a:a + 3500]):4.0f} dB ; sans musique {f(bruit[a - 2600:a - 300]):4.0f}, {f(bruit[a:a + 3500]):4.0f}")
