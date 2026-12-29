@@ -64,3 +64,9 @@ Gabriel, sur l'extrait du duel v3 : « Exceptionnel ». L'épisode entier garde 
 
 Fabrication : `scripts/mouvement/scenes_prenom.py --cuire` et `duel_minuit2.py --cuire` (poses), `scripts/longue/voix_prenom.py` (voix, puis `bouche.py` écrit et juge), `scripts/longue/son_prenom1.py` (bruitages, voix, funk), composition `EpisodeUn` avec `rendre.ts`.
 La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Elle ne va jamais seule dans le dépôt.
+
+## Retour de Gabriel sur l'épisode entier (29 déc. 2026) : refusé comme épisode 1
+« Il faut des émotions dans la voix, qu'il y ait un scénario » ; Maël doit crier quand sa sœur est emmenée ; le grand combat est « un boss final » ; à l'épisode 1, Maël n'est pas entraîné et tombe en un coup.
+- `episode1_SANS_MUSIQUE.mp4` devient la matière du **duel final** de la série, plus l'épisode 1. Le look final de Maël est gardé pour ce moment.
+- Nouveau scénario de la série : `docs/DERNIER-PRENOM-SCENARIO-V3.md` (6 épisodes). En attente de l'accord de Gabriel.
+- Nouvel épisode 1 joué en audio, sans image : `episode1_volet_AUDIO.mp4` (`scripts/longue/audio_volet.py`, prises dans `histoires/voix/longue-prenom-v3/`). **Aucune image avant son accord sur l'histoire et les voix.**
