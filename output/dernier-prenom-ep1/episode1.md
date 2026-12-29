@@ -73,3 +73,10 @@ La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Ell
 
 ## Scénario V4 validé, fin B (29 déc. 2026)
 `docs/DERNIER-PRENOM-SCENARIO-V4.md`. L'audio de l'épisode 1 est refait dans ce sens (3 min 13) : `episode1_volet_AUDIO.mp4`, prises dans `histoires/voix/longue-prenom-v4/`. Prochaine étape après l'accord de Gabriel sur les voix : les images.
+
+## Épisode 1 « Le volet » en images (29 déc. 2026), en attente de l'avis de Gabriel
+`EPISODE_1_LE_VOLET.mp4` : 3 min 13, 1080×1920, 30 i/s. Voix validées par Gabriel (« très très bien »). Rien n'est publié.
+- Poses : `BASE_CMU=<captures> python3 scripts/mouvement/scenes_volet.py --cuire`
+- Son, voix seule et minutage : `scripts/longue/audio_volet.py <prises> <mixage.wav> <dossier>`, puis `scripts/bouche.py` (écrit, juge)
+- Scènes : `souple/volet.ts`, composition `EpisodeVolet` (`COMPO=EpisodeVolet` avec `rendre.ts`)
+- Visages : `larmes` et bouche `triste` dans `souple/visage.ts`
