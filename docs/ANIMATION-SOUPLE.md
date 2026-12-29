@@ -57,3 +57,9 @@ drops calés sur les coups, décor plein que les gros coups abîment.
    ampoules, puis une tranchée jusqu'à la citerne. Tout ce qui est debout tremble à chaque coup.
 5. **Son** (`scripts/longue/son_aura.py`) : la musique se tait un demi-temps avant chaque gros coup et repart pile dessus (mesures 12, 34, 36, 28).
    Sonie -11,5 LUFS, crêtes sous -3 dBFS. Sorties : `histoires/sorties/essai-aura/` (hors dépôt).
+
+## Un adversaire rapide sur les corps en blocs (Rinto contre Brik, 29 déc. 2026, version 2, pas encore validée)
+1. `scripts/rinto/mouvement_brik.py` compose l'attaquant avec les captures (`Combattant.joue`), puis convertit le squelette en canaux du personnage en blocs.
+2. Un attaquant très grand frappe trop haut : au contact, tendre le bras et régler la HAUTEUR du poing, puis décaler tout le corps pour que le poing arrive au bon endroit (`VISE`).
+3. Main posée sur un gant ou un torse : coller la main par cinématique inverse (`Piste.colle`) et vérifier avec `npx tsx scripts/rinto/combat.ts mesure x 0.2 1 <mesures>`.
+4. Arrêt d'une main : l'attaquant se bloque net avec un tremblement, la musique se tait, le vent part derrière le héros, puis la phrase.
