@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -208,5 +208,5 @@ export function masque(qui: string): Morceau {
   const n = 30, p: number[] = [], i: number[] = [], uv: number[] = [];
   for (let b = 0; b <= n; b++) for (let a = 0; a <= n; a++) { const u = a / n, v = b / n, x = -0.178 + 0.356 * u, y = 1.66 + 0.356 * v; let lo = 0.0, hi = 0.3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (crane(x, y, m) < 0) lo = m; else hi = m; } p.push(x, y, lo + 0.0022); uv.push(u, v); }
   for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const q = a + b * (n + 1); i.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); }
-  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: qui === "spectre" ? 11 : 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
+  const h = habiller({ p, i }, crane, TETE, () => [1, 1, 1], () => 0), t = h.p.slice(), nt = h.n.slice(); return { ...h, nom: "visage", motif: qui.startsWith("spectre") ? 11 : 9, t, nt, c: h.c, uv: Float32Array.from(uv) } as Morceau & { uv: Float32Array };
 }

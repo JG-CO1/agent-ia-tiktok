@@ -18,7 +18,7 @@ function spectre(m: Mine): THREE.CanvasTexture {
 const mel_ = (a: number, b: number, k: number): number => a + (b - a) * k;
 export function texVisage(qui: string, m: Mine): THREE.CanvasTexture {
   const r = (v: number, p = 20): number => Math.round(v * p) / p, cle = [qui, r(m.oeil), r(m.oeil2 ?? m.oeil), r(m.sourcil, 10), r(m.regard[0], 10), r(m.regard[1], 10), m.bouche, r(m.ouv ?? 1, 10), r(m.ombre ?? 0, 10), r(m.marques ?? 0, 4), r(m.pupille ?? 1, 10), m.serre ? 1 : 0, r(m.sueur ?? 0, 4), r(m.larmes ?? 0, 4), m.larmes ? m.coule ?? 0 : 0].join("|"), vu = cache.get(cle); if (vu) return vu;
-  if (qui === "spectre") { const vu = cache.get(cle); if (vu) return vu; const t = spectre(m); cache.set(cle, t); return t; }
+  if (qui.startsWith("spectre")) { const vu = cache.get(cle); if (vu) return vu; const t = spectre(m); cache.set(cle, t); return t; }
   const cv = document.createElement("canvas"); cv.width = cv.height = N; const c = cv.getContext("2d")!, fille = qui === "iris" || qui === "elma" || qui === "maman", mm = qui === "minuit", ENCRE = qui === "iris" ? "#0B1626" : mm ? "#120A1E" : "#1C100E", peau = qui === "iris" ? "#A86F4A" : mm ? "#C9C0D6" : "#D08E66", creux = qui === "iris" ? "#8E5638" : mm ? "#A79BBE" : "#B9714C"; c.lineCap = "round"; c.lineJoin = "round";
   if (m.ombre) { const g = c.createLinearGradient(0, Y(1990), 0, Y(1830)); g.addColorStop(0, `rgba(10,12,40,${0.75 * m.ombre})`); g.addColorStop(1, "rgba(10,12,40,0)"); c.fillStyle = g; c.fillRect(0, 0, N, Y(1830)); }
   // les joues
