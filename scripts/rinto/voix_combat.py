@@ -4,22 +4,24 @@
 import base64, json, sys, urllib.request
 from pathlib import Path
 VOIX = {"maxime": "5Qfm4RqcAer0xoyWtoHC", "leo": "jsScnYkNNda9Q1NES5nn", "raphael": "OKpKhTrwN6S16IfQTHzZ", "hugo": "3Tp5mYhT9wrfnry9pzvV", "adina": "FvmvwvObRqIHojkEGh5N", "jeanne": "txtf1EDouKke753vN8SL"}
-LIGNES = {"rate": "[calm, bored] Raté.", "mange": "[calm, bored] Je mange, là.", "lent": "[calm, cold] Beaucoup trop lent.", "doigts": "[calm, low voice] Deux doigts suffisent.", "personne": "[calm, quiet] Personne.", "quiestu": "[breathless, scared] T'es qui… ?"}
+# Règle de Gabriel (29 déc.) : Rinto (leo) est TOUJOURS nonchalant ; les autres ont une voix très humaine, une émotion précise par réplique (stabilité 0 = jeu le plus libre).
+# Les prises de histoires/voix/ datent d'avant cette règle.
+LIGNES = {"rate": "[nonchalant, unbothered, lazy drawl] Raté.", "mange": "[nonchalant, unbothered, lazy drawl] Je mange, là.", "lent": "[nonchalant, unbothered, lazy drawl] Beaucoup trop lent.", "doigts": "[nonchalant, unbothered, lazy drawl] Deux doigts suffisent.", "personne": "[nonchalant, unbothered, lazy drawl] Personne.", "quiestu": "[breathless, voice shaking, scared] T'es qui… ?"}
 EP1 = {"n1": "Il arrête ce coup de poing d'une seule main. L'autre tient sa glace.",
  "n2": "Le chiffre, c'est le nombre de gens qui connaissent ton prénom. Moins il y en a, plus tu es fort.",
  "n3": "Brik : trois cent douze. Rinto : un seul.",
  "n4": "Et ce un, c'est elle. Lila. Sa petite sœur.",
- "l1": "[playful, mouth full] Quoi ? Elle fondait.",
+ "l1": "[playful, giggling, mouth full] Quoi ? Elle fondait.",
  "n5": "Avant, il avait deux. Leur père les emmenait manger une glace tous les dimanches.",
  "n6": "Et puis un soir, un accident. Le chiffre est descendu tout seul.",
- "l2": "[soft, sad, tender] Moi, je l'oublierai jamais, ton prénom.",
+ "l2": "[whispering, voice trembling, tender] [sighs] Moi, je l'oublierai jamais, ton prénom.",
  "n7": "Depuis, il ne l'a plus dit à personne. Et il a toujours une glace à la main.",
  "n8": "Mais ce soir, Lila rentre de l'école sans parler. Et son dessin est déchiré.",
- "r1": "[calm, cold, low] Qui ?",
- "l3": "[small voice, about to cry] Brik. Et toute sa bande.",
- "r2": "[calm, low, reassuring] Bouge pas. J'en ai pour une glace.",
- "l4": "[teasing] T'as mis longtemps.",
- "r3": "[calm, deadpan] Y avait la queue.",
+ "r1": "[nonchalant, unbothered, lazy drawl] Qui ?",
+ "l3": "[sniffles] [holding back tears, voice breaking] Brik. Et toute sa bande.",
+ "r2": "[nonchalant, unbothered, lazy drawl] Bouge pas. J'en ai pour une glace.",
+ "l4": "[relieved, teasing, smiling] T'as mis longtemps.",
+ "r3": "[nonchalant, unbothered, lazy drawl] Y avait la queue.",
  "l5": "[laughing warmly] Ha ha ha !",
  "n9": "Il lui a rendu son dessin. Presque entier. Il manque juste un morceau. Celui où elle avait écrit son prénom."}
 # la version « vraie ville » de l'épisode 1 (accord de Gabriel, 29 déc. : 800 crédits au plus pour ces six phrases)
@@ -27,8 +29,8 @@ VILLE = {"v1": "Si quelqu'un lit ce papier, il perd toute sa force.",
  "v2": "Lui, il en a un. Un seul.",
  "v3": "Aujourd'hui, à l'école, Lila a dessiné son frère. Et dessous, elle a écrit son prénom.",
  "v4": "À chaque coin de rue, il retrouve un morceau du dessin. Mais pas celui du prénom.",
- "b1": "[mocking, amused] Oh, c'est mignon. Donne.",
- "l6": "[upset, pleading] Rends-le-moi !"}
+ "b1": "[snickering, mocking] Oh, c'est mignon. Donne.",
+ "l6": "[crying out, desperate, voice cracking] Rends-le-moi !"}
 LIGNES.update(EP1); LIGNES.update(VILLE)
 if __name__ == "__main__":
     D = Path(sys.argv[1]); D.mkdir(parents=True, exist_ok=True); total = 0
@@ -37,7 +39,7 @@ if __name__ == "__main__":
         for n in range(int(sys.argv[3])):
             f = D / f"{l}_{v}_{n}.mp3"
             if f.exists(): continue
-            q = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOIX[v]}/with-timestamps?output_format=mp3_44100_128", json.dumps({"text": LIGNES[l], "model_id": "eleven_v4" if v == "hugo" else "eleven_v3", "language_code": "fr", "seed": 100 + n, "voice_settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.3, "speed": 1.06} if v == "hugo" else {"stability": 0.5, "similarity_boost": 0.8}}).encode(), {"xi-api-key": "dummy", "content-type": "application/json"})
+            q = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOIX[v]}/with-timestamps?output_format=mp3_44100_128", json.dumps({"text": LIGNES[l], "model_id": "eleven_v4" if v == "hugo" else "eleven_v3", "language_code": "fr", "seed": 100 + n, "voice_settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.3, "speed": 1.06} if v == "hugo" else {"stability": 0.5 if v == "leo" else 0.0, "similarity_boost": 0.8}}).encode(), {"xi-api-key": "dummy", "content-type": "application/json"})
             with urllib.request.urlopen(q, timeout=120) as r: cout = int(r.headers.get("character-cost") or 0); d = json.load(r)
             f.write_bytes(base64.b64decode(d["audio_base64"])); f.with_suffix(".json").write_text(json.dumps(d["alignment"], ensure_ascii=False)); total += cout; print(f.name, cout)
     print("crédits :", total)
