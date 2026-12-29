@@ -5,11 +5,12 @@ import numpy as np
 from acteur import Acteur, controle, cuire, fenetre, FPS, DT, I, lisse, unit
 from capture import REPOS
 ici = os.path.dirname(os.path.abspath(__file__)) + "/../../video/public/mouvement/"; Q = json.load(open(ici + "paroles-volet.json"))["reperes"]; L = lambda k: Q["L" + k]; F = lambda k: Q["F" + k]; E = dict(mael=1.0, elma=.68, minuit=1.65, maman=.97, plume=.88); bon = True; veut = sys.argv[1:]
-def troupe(t0, t1, roles): N = int((t1 - t0 + .5) * FPS); return {n: Acteur(n, N, [(T - t0, d, a) for T, d, a in cles], E[n]) for n, cles in roles.items()}
+def troupe(t0, t1, roles): N = int((t1 - t0 + .5) * FPS); return {n: Acteur(n, N, [(T - t0, d, a) for T, d, a in cles], E[n], parle=[(L(i) - t0, F(i) - t0) for i, q, _ in DITS if q == n and "L" + i in Q]) for n, cles in roles.items()}
 def pts(a, p): return np.tile(np.array(p, float), (a.N, 1))
 def fini(nom, t0, A, **k):
     global bon; print(nom); bon &= controle(list(A.values()), t0, k.pop("visible", None)); cuire(list(A.values()), f"{ici}volet-{nom}.json", **k)
 def bat(a, b, pas, k, x, v): return [(a + i * pas, {k: x + (v if i % 2 else -v)}, pas * .9) for i in range(int((b - a) / pas))]
+DITS = json.load(open(ici + "../../../histoires/voix/longue-prenom-v4/lignes.json"))
 def oui(n): return not veut or n in veut
 R = "repos"; BASM = dict(G=(.09, .90, .44), D=(-.09, .90, .44)); POUCE = dict(G=(.09, 1.36, .44), D=(-.09, 1.36, .44))
 # ================================================================== le soir : il rentre ; leurs deux ombres
