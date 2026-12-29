@@ -1,0 +1,104 @@
+{
+ "id": "ep016",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "voix",
+   "t": "Dans le noir, y'a une bête qui voit avec sa voix.",
+   "apres": 0.24
+  },
+  {
+   "id": "forte",
+   "t": "Et cette voix, c'est la plus puissante du règne animal.",
+   "apres": 0.24
+  },
+  {
+   "id": "scene",
+   "t": "Imagine. Mille mètres sous l'eau. Zéro lumière. Toi, t'es aveugle.",
+   "apres": 0.24
+  },
+  {
+   "id": "lui",
+   "t": "Et lui, il arrive. Un cachalot. En apnée, tranquille.",
+   "apres": 0.24
+  },
+  {
+   "id": "clic",
+   "t": "Il allume pas de lampe. Il fait clic.",
+   "apres": 0.24
+  },
+  {
+   "id": "phare",
+   "t": "Le clic part tout droit, comme un phare. Il tape un truc. Il revient.",
+   "apres": 0.24
+  },
+  {
+   "id": "dessin",
+   "t": "Et dans sa tête, le noir se dessine. Là, un rocher. Là, un calamar.",
+   "apres": 0.24
+  },
+  {
+   "id": "vite",
+   "t": "Clic. Clic, clic. Plus il s'approche, plus ça va vite.",
+   "apres": 0.24
+  },
+  {
+   "id": "scotch",
+   "t": "À la fin, on dirait du scotch qu'on déroule. Et c'est trop tard pour le calamar.",
+   "apres": 0.24
+  },
+  {
+   "id": "compteur",
+   "t": "Le compteur, lui, il affiche [236|deux cent trente-six] décibels.",
+   "apres": 0.24
+  },
+  {
+   "id": "faux",
+   "t": "Donc plus fort qu'une fusée ? On lit ça partout. Et c'est un piège.",
+   "apres": 0.24
+  },
+  {
+   "id": "eau",
+   "t": "Sous l'eau, on compte pas pareil. Faut enlever [61,5.|soixante et un et demi.]",
+   "apres": 0.24
+  },
+  {
+   "id": "trone",
+   "t": "Ça donne environ [174.|cent soixante-quatorze.] La fusée garde son trône.",
+   "apres": 0.24
+  },
+  {
+   "id": "honte",
+   "t": "Y'a pas de honte. Perdre contre une fusée, ça passe.",
+   "apres": 0.24
+  },
+  {
+   "id": "nez",
+   "t": "Mais cent soixante-quatorze, avec un nez ! Toi, avec le tien, tu ronfles.",
+   "apres": 0.24
+  },
+  {
+   "id": "loin",
+   "t": "Et ses copains l'entendent à des dizaines de kilomètres.",
+   "apres": 0.24
+  },
+  {
+   "id": "mere",
+   "t": "Toi, t'entends même pas ta mère depuis ta chambre.",
+   "apres": 0.24
+  },
+  {
+   "id": "bande",
+   "t": "Ils se voient pas. Ils s'entendent. Toute une bande, dans le noir.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Et toi, si on éteint tout, qui t'entend ?",
+   "apres": 0.0
+  }
+ ]
+}

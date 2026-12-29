@@ -1,0 +1,94 @@
+{
+ "id": "ep018",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "canon",
+   "t": "Un homme entend un coup de canon. C'était une île, à [4 800|quatre mille huit cents] kilomètres.",
+   "apres": 0.24
+  },
+  {
+   "id": "dublin",
+   "t": "C'est comme si Boston explosait, et que tu l'entendais depuis l'Irlande.",
+   "apres": 0.24
+  },
+  {
+   "id": "date",
+   "t": "Vingt-sept août [1883.|mille huit cent quatre-vingt-trois.] Indonésie. Le volcan s'appelle Krakatoa.",
+   "apres": 0.24
+  },
+  {
+   "id": "heure",
+   "t": "Dix heures deux, le matin. L'île s'ouvre.",
+   "apres": 0.24
+  },
+  {
+   "id": "bateau",
+   "t": "À soixante-quatre kilomètres, un bateau. Plus de la moitié de l'équipage a les tympans crevés.",
+   "apres": 0.24
+  },
+  {
+   "id": "mesure",
+   "t": "À cent soixante kilomètres, on mesure encore [172|cent soixante-douze] décibels.",
+   "apres": 0.24
+  },
+  {
+   "id": "moteur",
+   "t": "Un moteur d'avion, c'est cent cinquante. Et là, t'es à deux heures de route.",
+   "apres": 0.24
+  },
+  {
+   "id": "ocean",
+   "t": "Et le son continue. Il traverse l'océan. Ça lui prend quatre heures.",
+   "apres": 0.24
+  },
+  {
+   "id": "ile",
+   "t": "De l'autre côté, sur une petite île, on croit que des bateaux tirent.",
+   "apres": 0.24
+  },
+  {
+   "id": "personne",
+   "t": "Après, plus personne l'entend. Mais il est toujours là.",
+   "apres": 0.24
+  },
+  {
+   "id": "paris",
+   "t": "Douze heures plus tard, il passe sur Paris. Les baromètres sautent.",
+   "apres": 0.24
+  },
+  {
+   "id": "repasse",
+   "t": "Et environ trente-quatre heures après… il repasse.",
+   "apres": 0.24
+  },
+  {
+   "id": "tour",
+   "t": "Il fait le tour de la Terre. Une fois. Deux fois. Trois fois.",
+   "apres": 0.24
+  },
+  {
+   "id": "cloche",
+   "t": "Pendant cinq jours, la planète sonne comme une cloche.",
+   "apres": 0.24
+  },
+  {
+   "id": "morts",
+   "t": "Sur place, les vagues dépassent trente mètres. Plus de [36 000|trente-six mille] morts.",
+   "apres": 0.24
+  },
+  {
+   "id": "histoire",
+   "t": "C'est souvent appelé le bruit le plus fort de l'histoire.",
+   "apres": 0.24
+  },
+  {
+   "id": "boucle",
+   "t": "Et à l'autre bout de l'océan, un homme a juste cru à un canon.",
+   "apres": 0.0
+  }
+ ]
+}

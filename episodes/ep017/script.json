@@ -1,0 +1,104 @@
+{
+ "id": "ep017",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "ennemi",
+   "t": "Cette fusée, son pire ennemi, c'est son propre bruit.",
+   "apres": 0.24
+  },
+  {
+   "id": "crie",
+   "t": "Elle crie si fort qu'elle peut abîmer ce qu'elle transporte.",
+   "apres": 0.24
+  },
+  {
+   "id": "lune",
+   "t": "La fusée de la Lune. Cent dix mètres de haut.",
+   "apres": 0.24
+  },
+  {
+   "id": "compteur",
+   "t": "Au compteur : [203|deux cent trois] décibels.",
+   "apres": 0.24
+  },
+  {
+   "id": "tympan",
+   "t": "À ce niveau-là, ton tympan, il démissionne.",
+   "apres": 0.24
+  },
+  {
+   "id": "moteurs",
+   "t": "À deux cents, c'est déjà dix mille moteurs d'avion. Au même endroit. En même temps.",
+   "apres": 0.24
+  },
+  {
+   "id": "ambulance",
+   "t": "À côté, une sirène d'ambulance, c'est cent vingt. Une berceuse.",
+   "apres": 0.24
+  },
+  {
+   "id": "foule",
+   "t": "Alors la foule, on la met à plus de cinq kilomètres. Et c'est pas pour la vue.",
+   "apres": 0.24
+  },
+  {
+   "id": "legende",
+   "t": "Et là, une légende démarre. Le bruit aurait fait fondre le béton.",
+   "apres": 0.24
+  },
+  {
+   "id": "herbe",
+   "t": "Et mis le feu à l'herbe, à plus d'un kilomètre et demi.",
+   "apres": 0.24
+  },
+  {
+   "id": "calcul",
+   "t": "T'y as cru ? Normal. Sauf que des chercheurs ont refait le calcul.",
+   "apres": 0.24
+  },
+  {
+   "id": "verdict",
+   "t": "Verdict : faux. Ce bruit-là, il fait pas fondre du béton.",
+   "apres": 0.24
+  },
+  {
+   "id": "coupable",
+   "t": "Le vrai suspect, c'est la chaleur des flammes. Ou des débris qui retombent.",
+   "apres": 0.24
+  },
+  {
+   "id": "parade",
+   "t": "Mais le bruit reste dangereux. Alors pour la grosse fusée d'après, y'a une parade.",
+   "apres": 0.24
+  },
+  {
+   "id": "eau",
+   "t": "Au décollage, on balance de l'eau. Plus d'un million et demi de litres.",
+   "apres": 0.24
+  },
+  {
+   "id": "piscine",
+   "t": "Plus de la moitié d'une piscine olympique. D'un coup.",
+   "apres": 0.24
+  },
+  {
+   "id": "douche",
+   "t": "Pas pour éteindre le feu. Pour calmer le bruit.",
+   "apres": 0.24
+  },
+  {
+   "id": "oreilles",
+   "t": "Une fusée qui prend une douche pour protéger les oreilles.",
+   "apres": 0.24
+  },
+  {
+   "id": "voisin",
+   "t": "Penses-y, la prochaine fois que ton voisin perce à huit heures.",
+   "apres": 0.0
+  }
+ ]
+}

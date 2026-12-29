@@ -1,0 +1,54 @@
+{
+ "id": "liens003",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "bouton",
+   "t": "Ce bouton, il a six crans. Au premier, t'entends ton cœur. Au dernier, le son fait le tour de la Terre.",
+   "apres": 0.24
+  },
+  {
+   "id": "piege",
+   "t": "Et je te préviens : au milieu, y'a un piège. Allez, on tourne.",
+   "apres": 0.24
+  },
+  {
+   "id": "v2",
+   "t": "Cran deux. On plonge. Et on se méfie de la plus petite.",
+   "apres": 0.24
+  },
+  {
+   "id": "v3",
+   "t": "Cran trois. Des milliers d'humains, une seule consigne : crier.",
+   "apres": 0.24
+  },
+  {
+   "id": "v4",
+   "t": "Cran quatre. C'est lui, le piège. Regarde bien le compteur.",
+   "apres": 0.24
+  },
+  {
+   "id": "v5",
+   "t": "Cran cinq. On remonte à l'air libre. Et on allume les moteurs.",
+   "apres": 0.24
+  },
+  {
+   "id": "v6",
+   "t": "Dernier cran. Celui-là, personne l'a tourné exprès.",
+   "apres": 0.24
+  },
+  {
+   "id": "bilan",
+   "t": "D'un cœur qui bat à une planète qui sonne. Maintenant, coupe le son. Écoute.",
+   "apres": 0.24
+  },
+  {
+   "id": "fin",
+   "t": "Tu vois ? Y'a encore quelqu'un. C'est toi.",
+   "apres": 0.0
+  }
+ ]
+}

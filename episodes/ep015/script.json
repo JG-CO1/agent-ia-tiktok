@@ -1,0 +1,99 @@
+{
+ "id": "ep015",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "avion",
+   "t": "Ils ont crié plus fort qu'un avion.",
+   "apres": 0.24
+  },
+  {
+   "id": "bouche",
+   "t": "Pas avec des machines. Avec leur bouche.",
+   "apres": 0.24
+  },
+  {
+   "id": "guerre",
+   "t": "Deux stades américains. Et une guerre débile : qui hurle le plus fort ?",
+   "apres": 0.24
+  },
+  {
+   "id": "turc",
+   "t": "Au départ, le record est turc. Presque cent trente-deux décibels.",
+   "apres": 0.24
+  },
+  {
+   "id": "bleus",
+   "t": "Septembre [2013.|deux mille treize.] Les bleus explosent tout. [136,6.|Cent trente-six virgule six.]",
+   "apres": 0.24
+  },
+  {
+   "id": "rouges",
+   "t": "Les rouges le prennent mal. Vingt-huit jours après : [137,5.|cent trente-sept virgule cinq.]",
+   "apres": 0.24
+  },
+  {
+   "id": "dixieme",
+   "t": "Décembre, réponse des bleus. [137,6.|Cent trente-sept virgule six.] Un dixième de plus. La mesquinerie.",
+   "apres": 0.24
+  },
+  {
+   "id": "vicieux",
+   "t": "Tu te dis : un dixième, c'est rien. Attends, les décibels, c'est vicieux.",
+   "apres": 0.24
+  },
+  {
+   "id": "dix",
+   "t": "Dix de plus au compteur, c'est pas dix pour cent. C'est dix fois plus de puissance.",
+   "apres": 0.24
+  },
+  {
+   "id": "sirene",
+   "t": "Une sirène d'ambulance, c'est cent vingt. Un avion qui décolle, à peu près cent quarante.",
+   "apres": 0.24
+  },
+  {
+   "id": "oreille",
+   "t": "Et cent quarante, une seule fois, ça suffit pour abîmer une oreille.",
+   "apres": 0.24
+  },
+  {
+   "id": "souffle",
+   "t": "Septembre [2014.|deux mille quatorze.] Les rouges reviennent. Tout le stade prend son souffle.",
+   "apres": 0.24
+  },
+  {
+   "id": "trois",
+   "t": "Trois. Deux. Un.",
+   "apres": 0.24
+  },
+  {
+   "id": "record",
+   "t": "[142,2 !|Cent quarante-deux virgule deux !]",
+   "apres": 0.24
+  },
+  {
+   "id": "passe",
+   "t": "La foule vient de doubler l'avion.",
+   "apres": 0.24
+  },
+  {
+   "id": "gars",
+   "t": "Et y'a toujours un gars qui crie « allez » tout seul, deux secondes trop tard.",
+   "apres": 0.24
+  },
+  {
+   "id": "seisme",
+   "t": "Et les bleus ? Un jour, ils ont fait la fête si fort que les sismographes ont bougé.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Tout seul, tu fais rien. Ensemble, on bat un réacteur. Il fait combien, ton stade ?",
+   "apres": 0.0
+  }
+ ]
+}

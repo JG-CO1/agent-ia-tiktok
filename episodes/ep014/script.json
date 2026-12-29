@@ -1,0 +1,104 @@
+{
+ "id": "ep014",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "clac",
+   "t": "Elle claque des doigts. Et l'autre, en face, il tombe raide.",
+   "apres": 0.24
+  },
+  {
+   "id": "taille",
+   "t": "C'est une crevette. Longue comme ton doigt.",
+   "apres": 0.24
+  },
+  {
+   "id": "arme",
+   "t": "Et elle se balade avec un pistolet. Enfin… une pince.",
+   "apres": 0.24
+  },
+  {
+   "id": "gant",
+   "t": "Une toute petite, et une énorme. On dirait un gant de boxe.",
+   "apres": 0.24
+  },
+  {
+   "id": "western",
+   "t": "Genre un western. Mais avec un cow-boy de quelques centimètres.",
+   "apres": 0.24
+  },
+  {
+   "id": "attend",
+   "t": "Elle l'ouvre. Elle attend. Et clac.",
+   "apres": 0.24
+  },
+  {
+   "id": "jet",
+   "t": "Ça se ferme si vite qu'un jet d'eau part à presque cent à l'heure.",
+   "apres": 0.24
+  },
+  {
+   "id": "bulle",
+   "t": "Mais le plus fou, c'est pas le jet. C'est ce qu'il laisse derrière : une bulle.",
+   "apres": 0.24
+  },
+  {
+   "id": "ecrase",
+   "t": "Une bulle presque vide. Et l'océan l'écrase d'un coup.",
+   "apres": 0.24
+  },
+  {
+   "id": "soleil",
+   "t": "Quand elle éclate, c'est presque aussi chaud que la surface du Soleil.",
+   "apres": 0.24
+  },
+  {
+   "id": "pizza",
+   "t": "Pendant un instant minuscule. Oublie la pizza.",
+   "apres": 0.24
+  },
+  {
+   "id": "eclair",
+   "t": "Y'a même un éclair. Trop faible pour tes yeux.",
+   "apres": 0.24
+  },
+  {
+   "id": "resume",
+   "t": "Donc un jet, un éclair, une explosion. Et elle, elle est tranquille.",
+   "apres": 0.24
+  },
+  {
+   "id": "bruit",
+   "t": "Et le bruit ? Jusqu'à [210|deux cent dix] décibels. Mais mesurés sous l'eau.",
+   "apres": 0.24
+  },
+  {
+   "id": "echelle",
+   "t": "Et sous l'eau, on compte pas pareil. Pour comparer avec l'air, t'enlèves environ soixante.",
+   "apres": 0.24
+  },
+  {
+   "id": "reste",
+   "t": "Il en reste presque cent cinquante. Dans un truc qui tient dans ta main.",
+   "apres": 0.24
+  },
+  {
+   "id": "poisson",
+   "t": "Le petit poisson, lui, il fait pas le calcul. Il est déjà assommé.",
+   "apres": 0.24
+  },
+  {
+   "id": "voisin",
+   "t": "Et entre elles, elles claquent aussi pour se parler. Sympa, les voisines.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "La plus petite du quartier, et personne l'embête. Alors, tu lui piques sa place ?",
+   "apres": 0.0
+  }
+ ]
+}

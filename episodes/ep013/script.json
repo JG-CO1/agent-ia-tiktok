@@ -1,0 +1,104 @@
+{
+ "id": "ep013",
+ "voix": "adina",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "porte",
+   "t": "Cette pièce, y'en a qui la quittent en quelques secondes.",
+   "apres": 0.24
+  },
+  {
+   "id": "rien",
+   "t": "Et dedans, y'a quoi ? Rien. C'est ça, le problème.",
+   "apres": 0.24
+  },
+  {
+   "id": "calme",
+   "t": "C'est une des pièces les plus silencieuses du monde.",
+   "apres": 0.24
+  },
+  {
+   "id": "moins",
+   "t": "Moins [20|vingt] décibels. Oui, en dessous de zéro.",
+   "apres": 0.24
+  },
+  {
+   "id": "zero",
+   "t": "Zéro, c'est la limite de ton oreille. Là, t'es encore vingt en dessous.",
+   "apres": 0.24
+  },
+  {
+   "id": "respire",
+   "t": "À côté, ta respiration, c'est un vacarme : dix décibels.",
+   "apres": 0.24
+  },
+  {
+   "id": "boites",
+   "t": "Pour ça, ils ont emboîté six couches de béton et d'acier. Posées sur des ressorts.",
+   "apres": 0.24
+  },
+  {
+   "id": "pics",
+   "t": "Dedans, des pics partout. Aux murs, au plafond, et même sous tes pieds.",
+   "apres": 0.24
+  },
+  {
+   "id": "filet",
+   "t": "Du coup, tu marches sur un filet de câbles. Normal.",
+   "apres": 0.24
+  },
+  {
+   "id": "chantier",
+   "t": "Un an et demi de boulot. Pour une pièce où il se passe rien.",
+   "apres": 0.24
+  },
+  {
+   "id": "crie",
+   "t": "Tu cries ? Les pics avalent tout. Zéro écho.",
+   "apres": 0.24
+  },
+  {
+   "id": "cherche",
+   "t": "Alors ton oreille cherche autre chose. Et elle trouve… toi.",
+   "apres": 0.24
+  },
+  {
+   "id": "coeur",
+   "t": "Ton cœur. Boum. Boum. Boum.",
+   "apres": 0.24
+  },
+  {
+   "id": "os",
+   "t": "Tu bouges ? T'entends tes articulations qui grincent.",
+   "apres": 0.24
+  },
+  {
+   "id": "tete",
+   "t": "Même ta tête qui tourne, tu l'entends. Flippant.",
+   "apres": 0.24
+  },
+  {
+   "id": "tombe",
+   "t": "Et au bout d'un moment, tu perds l'équilibre. Sans écho, ton corps sait plus trop où il est.",
+   "apres": 0.24
+  },
+  {
+   "id": "record",
+   "t": "Le plus long séjour dans celle-là ? Environ [55|cinquante-cinq] minutes.",
+   "apres": 0.24
+  },
+  {
+   "id": "silence",
+   "t": "En fait, le vrai silence, tu l'entendras jamais. Quand tout se tait, c'est toi qui fais du bruit.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Et toi, tu tiendrais combien de temps, avant de taper à la porte ?",
+   "apres": 0.0
+  }
+ ]
+}

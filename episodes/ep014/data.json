@@ -1,0 +1,35 @@
+{
+ "statut": "confirmé, sauf une précision",
+ "faits": [
+  [
+   "longue comme un doigt ; pince en gant de boxe ; bulle ; éclair très faible ; étourdit ou tue",
+   "jet : 60 mph (97 km/h), 90 km/h ou plus de 100 km/h selon la source",
+   "https://utmsi.utexas.edu/science-and-the-sea/radio-program/snapping-shrimp/",
+   "ok, 2e source : https://www.discoverwildlife.com/animal-facts/marine-animals/snapping-shrimp-facts"
+  ],
+  [
+   "bulle presque aussi chaude que le Soleil",
+   "la source dit « the Sun » ; le script dit « la surface »",
+   "https://utmsi.utexas.edu/science-and-the-sea/radio-program/snapping-shrimp/",
+   "2e source à ouvrir : https://www.scientificamerican.com/article/snapping-shrimp/"
+  ],
+  [
+   "183 à 210 dB sous l'eau",
+   "plus de 200 dB",
+   "https://www.sciencefocus.com/nature/loudest-ocean-animals",
+   "ok, 2e source : https://www.discoverwildlife.com/animal-facts/marine-animals/snapping-shrimp-facts"
+  ],
+  [
+   "écart eau/air 61,5 dB ; 210 - 61,5 = 148,5",
+   "calcul",
+   "https://guinnessworldrecords.com/world-records/70669-loudest-animal-sound",
+   "ok"
+  ],
+  [
+   "claque pour communiquer avec ses voisines",
+   "",
+   "https://www.discoverwildlife.com/animal-facts/marine-animals/snapping-shrimp-facts",
+   "ok"
+  ]
+ ]
+}
