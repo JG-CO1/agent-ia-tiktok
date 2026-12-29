@@ -24,34 +24,70 @@ def morceau(a, z, mesure, porte=0.0, v=1.0, deb=.002, fin=.012):
     M[i:i + n] += (F[j:j + n] * (1 - p) + FS[j:j + n] * p * 1.1) * v * 2.4 * (np.minimum(1, t / deb) * np.clip((z - a - t) / fin, 0, 1))[:, None]
 lisse = lambda a, b: np.clip((T - a) / (b - a), 0, 1)
 
-# ———— l'accroche : le drone plonge, le poing s'arrête, et le temps se fige
-IMP = 1.85; pose(balaye(1.8, 11, lambda x: 260 + 1500 * (x / 1.8) ** 2, .7) * (temps(1.8) / 1.8) ** .8, 0, .9); pose(C.fuse(12, .7, 1800, 420), .15, .4, -.5); pose(C.fuse(13, .6, 700, 2600), .95, .45, .5); pose(C.pas_geant(14), 1.30, .5, .5); pose(C.pas_geant(16), 1.58, .6, .3)
-for x, g, q in ((C.fuse(152, .2, 380, 3000), .9, -.18), (C.claque(153, .10, 420, 5200, .02), 1.25, 0), (C.gants(), 1.0, 0), (C.basse(.9, 150, 34, .05, .30, 2.8), 1.15, 0), (C.onde(.8), .5, .02), (C.fuse(154, .5, 2600, 260), .7, .03), (C.debris(1.0, 22, 155, 500, 2600, 1.4), .6, .06), (tinte(2349, 1.6, 1.0), .5, .22)): pose(x, IMP + q, g)
-for t, g in ((3.05, .5), (4.45, .55), (9.36, .5), (11.08, .5)): pose(balaye(.55, int(t * 100), lambda x: 380 + 1700 * np.sin(np.pi * min(1, 1) * x / .55), .6) * np.sin(np.pi * temps(.55) / .55) ** 1.4, t, g, .4 if t in (4.45, 11.08) else -.4)
-for t in (3.6, 4.15, 6.25, 11.95): pose(mousse(.14, int(t * 10)) * np.hanning(int(round(.14 * SR))), t, .5, -.1)
-pose(coeur(), 5.4, .35); pose(coeur(), 7.6, .35); pose(tinte(1760, 1.2, .7), 9.62, .28, .3); pose(tinte(2637, 1.5, .8), 11.95, .4, -.2)
-morceau(0, IMP - .11, 11 - (IMP - .11) / MES + 1, (.8, .1), .75, deb=.02); morceau(IMP, IMP + .95, 12, (0, .25), .95, fin=.25); morceau(IMP + .70, R["rampe"] + .25, 12 + .70 / MES, .97, .60, deb=.25, fin=.8)
+def pluie_de_voix(a, z, g, grain=(420, 900, 2300), n=9, seed=0, pan=.7, dur=(.12, .34)):
+    """Une foule : des dizaines de petits souffles de voyelles, sans un mot."""
+    r = np.random.default_rng(9000 + seed)
+    for k in range(int((z - a) * n)): h = r.uniform(.82, 1.30); pose(C.souffle(int(9100 + 17 * seed + k), r.uniform(*dur), tuple(h * x for x in grain)), r.uniform(a, z - .2), g * r.uniform(.4, 1), r.uniform(-pan, pan))
+def fuit(t, d, g, f0=380, f1=1700, pan=0.0, k=0): pose(balaye(d, 700 + int(t * 100) + k, lambda x: f0 + f1 * np.sin(np.pi * x / d), .65) * np.sin(np.pi * temps(d) / d) ** 1.4, t, g, pan)
+def rame(t, d, g, pan=0.0):
+    """La rame du métro aérien : un grondement et ses joints de rails."""
+    pose(balaye(d, int(t * 10), lambda x: 170 + 60 * np.sin(np.pi * x / d), .9) * np.sin(np.pi * temps(d) / d) ** 1.2, t, g, pan)
+    for k in range(int(d / .62)):
+        for q in (0, .13): pose(mousse(.07, 800 + k), t + .3 + .62 * k + q, g * .5 * np.sin(np.pi * min(1, (.3 + .62 * k) / d)), pan)
+mot = lambda p, m: VX["phrases"][p]["mots"][m][1]
 
-# ———— en haut de la rampe, puis le dimanche avec leur père
-pose(C.fuse(31, .8, 900, 300), R["rampe"], .5); pose(mousse(.2, 32), 15.92, .9, .2); pose(C.claque(33, .05, 700, 3800, .012), 15.95, .55, .2)
-for i in range(3): pose(mousse(.10, 34 + i), 16.3 + .18 * i, .45, .25)
-pose(balaye(.5, 41, lambda x: 900 + 3600 * x, .5) * np.hanning(int(round(.5 * SR))), R["dimanche"] - .3, .35)
-for i, m in enumerate((84, 88, 91, 88)): pose(tinte(440 * 2 ** ((m - 69) / 12), .9, .7), R["dimanche"] + .15 + .17 * i, .20, .4)
-for i in range(7): pose(tissu(45 + i, .10, 900), R["dimanche"] + .4 + i * .561, .22, .5)
-for t in (20.4, 22.3): pose(mousse(.14, int(t * 9)), t, .35, .2)
-# ———— le banc : il s'en va, la pluie arrive ; le néon grésille et passe de deux à un
-for i in range(6): pose(pas(51 + 2 * i, False), 24.75 + .37 * (i + .92), .55 - .06 * i, .1 + .07 * i)
-pose(C.basse(1.8, 90, 34, .2, .7, 1.8), R["pluie"] - .1, .75); pose(balaye(1.6, 55, lambda x: 900 * np.exp(-x / .5) + 90, .8) * np.exp(-temps(1.6) / .5), R["pluie"] - .1, .5)
-for i, t in enumerate((27.08, 27.21, 27.50)): pose(etincelle(61 + i, .16), t, .40, 0)
-pose(partiels(196, 1.8, [(1, 1, 1), (2.01, .5, .7), (3.02, .25, .5)], .6), 27.72, .7); pose(C.basse(1.2, 130, 40, .1, .5, 2), 27.72, .7); pose(tinte(1568, 2.0, .9), 27.75, .4)
-for i, t in enumerate((28.7, 29.25, 31.95, 32.5, 34.6)): pose(goutte(560 + 70 * (i % 3), .16), t, .5, .4)
-# ———— des années plus tard : Lila rentre, le dessin déchiré
-for t in (35.7, 36.4): pose(mousse(.14, int(t * 7)), t, .45, -.2)
-for i in range(8): pose(pas(71 + 2 * i), 37.45 + .319 * (i + .92), .30 + .03 * i, .7 - .07 * i)
-pose(papier(), 40.98, .6, .2); pose(tissu(75, .4, 700), 40.95, .55, -.3); pose(C.basse(.5, 105, 50, .04, .14, 1.8), 41.0, .45, -.2)
-for t in (45.95, 46.35): pose(coeur(), t, .55)
-pose(tissu(77, .3, 1000), 47.4, .5, .2); pose(tissu(78, .4, 700), 48.35, .6, -.2)
-for i in range(4): pose(pas(81 + 2 * i), 48.5 + .4 * (i + .92), .55, -.1)
+# ———— l'accroche : le drone plonge derrière le papier, il saute du toit, il atterrit ; la caméra file dans la foule
+SAUT, SOL = 1.42, 3.72
+pose(balaye(1.9, 11, lambda x: 260 + 1500 * (x / 1.9) ** 2, .7) * (temps(1.9) / 1.9) ** .7, 0, .9); rame(.2, 3.4, .5, .5)
+for t in (.1, .55, 1.0, 1.9, 2.4, 2.9): pose(tissu(int(t * 50), .22, 1500), t, .38, .3)
+for k in range(5): pose(pas(20 + 2 * k), .12 + .28 * k, .45, -.4)
+pose(C.pas_geant(12), SAUT - .02, .6, -.4); fuit(SAUT, 1.0, .75, pan=-.2); pose(C.fuse(13, .35, 700, 2600), 2.62, .55, .2); pose(balaye(1.0, 14, lambda x: 900 * np.exp(-x / .5) + 160, .7) * (temps(1.0)) ** .8, SOL - 1.0, .7)
+for x, g in ((C.pas_geant(15), 1.0), (C.basse(.9, 140, 34, .05, .30, 2.6), 1.0), (gerbe(16, .7, 300), .7), (C.onde(.7), .35)): pose(x, SOL, g)
+for k in range(13): pose(pas(30 + 2 * k), 4.30 + .273 * k, .34 - .008 * k, -.35 + .02 * k)
+fuit(4.0, .8, .75, pan=.4); fuit(5.6, .7, .45, pan=.5); fuit(6.55, .7, .65, pan=-.2); fuit(7.5, .7, .55, pan=.2); pluie_de_voix(4.1, 11, .16, seed=1, n=10)
+for k in range(26): pose(pas(60 + 2 * k), 4.3 + .26 * k + .05 * (k % 3), .16, .7 * (-1) ** k)
+pose(C.basse(1.3, 95, 34, .08, .5, 2.2), 8.62, .9); pose(partiels(196, 1.4, [(1, 1, 1), (2.01, .5, .7), (3.02, .25, .5)], .5), 9.72, .5); pose(tinte(1760, 1.2, .7), 9.74, .3, .3); pose(mousse(.14, 90) * np.hanning(int(round(.14 * SR))), 9.95, .5, -.1)
+morceau(0, SOL - .11, 12 - (SOL - .11) / MES, (.95, .25), .70, deb=.02); morceau(SOL, 8.62, 12, (.10, .55), .85, fin=.05); morceau(8.62, R["glacier"] + .3, 12 + (8.62 - SOL) / MES, .95, .60, deb=.05, fin=.9)
+
+# ———— le glacier, puis le même un dimanche avec leur père
+fuit(R["glacier"] - .15, .8, .5); pluie_de_voix(R["glacier"], R["dimanche"], .10, seed=2, n=7); pose(tinte(2093, .9, .8), R["glacier"] + .5, .22, .4); pose(tinte(2637, .9, .8), R["glacier"] + .62, .18, .4)
+pose(mousse(.2, 32), 13.95, .9, .2); pose(C.claque(33, .05, 700, 3800, .012), 13.98, .5, .2)
+for k in range(3): pose(mousse(.10, 34 + k), 14.35 + .18 * k, .4, .25)
+pose(balaye(.5, 41, lambda x: 900 + 3600 * x, .5) * np.hanning(int(round(.5 * SR))), R["dimanche"] - .3, .35); fuit(R["dimanche"] + .1, 1.3, .5); pluie_de_voix(R["dimanche"], R["appart"], .10, seed=3, n=7)
+for k, m in enumerate((84, 88, 91, 88)): pose(tinte(440 * 2 ** ((m - 69) / 12), .9, .7), R["dimanche"] + .15 + .17 * k, .20, .4)
+for k in range(7): pose(tissu(45 + k, .10, 900), R["dimanche"] + .4 + k * .561, .22, .5)
+# ———— l'appartement : la pendule, la glace qui goutte, le néon passe de deux à un
+pose(C.basse(1.6, 90, 34, .2, .7, 1.8), R["appart"] - .1, .6); UN = mot(6, 9)
+for k in range(10): pose(mousse(.03, 300 + k), R["appart"] + .5 + k, .22, -.5)
+for t in (22.6, 24.0, 26.8, 28.9, 29.8, 30.5): pose(goutte(560 + 70 * (int(t) % 3), .16), t, .34, -.1)
+for k, t in enumerate((UN - .40, UN - .28, UN + .05)): pose(etincelle(61 + k, .16), t, .40)
+pose(partiels(196, 1.6, [(1, 1, 1), (2.01, .5, .7), (3.02, .25, .5)], .5), UN + .25, .55); pose(C.basse(1.2, 130, 40, .1, .5, 2), UN + .25, .55); pose(tissu(64, .3, 800), 30.95, .5)
+fuit(R["grand"] - .1, .5, .5); rame(R["grand"], 2.3, .4, .4); pluie_de_voix(R["grand"], R["ecole"], .10, seed=4, n=8)
+for k in range(6): pose(pas(71 + 2 * k), R["grand"] + .1 + .40 * k, .5)
+# ———— l'école : la cour, la cloche, le dessin arraché puis déchiré, le vent
+fuit(R["ecole"] - .1, 1.3, .6); pluie_de_voix(R["ecole"], R["soir"], .14, (900, 1700, 3300), 8, 5)
+for k in range(7): pose(tinte(1318.5 if k % 2 else 1568, .5, .5), R["ecole"] + .15 + .11 * k, .16, .5)
+pose(papier(), 36.05, .3, .1); PR, DE = mot(10, 3), 43.45
+pose(C.pas_geant(75), R["brik"] - .05, .55, -.3); pose(C.basse(.9, 95, 38, .06, .3, 2), R["brik"], .7); fuit(PR - .02, .34, .9, 700, 2600); pose(papier(), PR + .04, .8, -.1)
+for k in range(5): pose(tissu(76 + k, .16, 1000), 42.0 + .24 * k, .4, .3); pose(mousse(.10, 82 + k), 42.20 + .476 * k, .35, .3) if k < 3 else None
+for q, g in ((-.02, 1.2), (.05, .9), (.11, .7)): pose(papier(), DE + q, g)
+r = np.random.default_rng(77); pose(balaye(.28, 78, lambda x: 2600 + 1800 * x, .9) * (r.random(int(round(.28 * SR))) ** 3) * np.linspace(1, .3, int(round(.28 * SR))), DE - .03, 2.0); pose(C.basse(1.3, 110, 32, .03, .45, 2), DE, .7)
+for k in range(5): pose(C.souffle(400 + k, .16, (520, 1000, 2300)), DE + .28 + .19 * k, .40, -.4)
+fuit(DE + .1, 1.6, .9, 420, 1100)
+for k in range(6): pose(tissu(410 + k, .20, 1700), DE + .15 + .2 * k, .30, .3 * (-1) ** k)
+# ———— le soir : « Qui ? »
+for t in (48.95, 49.35): pose(coeur(), t, .55)
+pose(tissu(77, .3, 1000), 50.4, .5, .2); pose(tissu(78, .4, 700), 51.3, .6, -.2); pose(papier(), R["soir"] + .15, .2, .1)
+# ———— le marché, les toits : il court, il attrape un morceau, il saute
+AT = mot(15, 9); fuit(R["marche"] - .1, .6, .7); pluie_de_voix(R["marche"], R["toits"], .13, seed=6, n=9)
+for k in range(11): pose(pas(420 + 2 * k), R["marche"] + .08 + .266 * k, .55)
+for k in range(5): pose(tinte(1760 * (1, 1.125, 1.33)[k % 3], .8, .5), R["marche"] + .3 + .5 * k, .10, .6 * (-1) ** k)
+fuit(AT - .12, .3, .7, 700, 2400); pose(papier(), AT, .7, .2); fuit(R["toits"] - .15, .9, .8)
+pose(C.pas_geant(441), 55.05, .85); pose(C.basse(.5, 105, 45, .03, .16, 2), 55.05, .6); pose(papier(), 55.6, .5, .2); pose(balaye(2.6, 442, lambda x: 330 + 120 * np.sin(3 * x), .5) * np.hanning(int(round(2.6 * SR))), 55.0, .35); pose(coeur(), 56.95, .5); rame(55.6, 2.0, .25, -.5)
+# ———— chez Brik : on tombe du ciel sur la foule
+AR = R["arrivee"]; pose(balaye(1.4, 451, lambda x: 1700 * np.exp(-x / .6) + 200, .7) * np.sin(np.pi * temps(1.4) / 1.4) ** .7, AR - .1, 1.5); rame(AR, 2.6, .55, .5); pluie_de_voix(AR, R["combat"], .60, (480, 1000, 2500), 15, 7)
+pluie_de_voix(R["combat"], RET - .1, .16, (480, 1000, 2500), 11, 8); pose(C.basse(1.0, 100, 34, .05, .4, 2.2), AR + 1.35, .7)
+for t, n in ((U(.5), 26), (U(1.0), 22), (U(7.4), 34), (RET - 3.2, 40)): pluie_de_voix(t + .06, t + 1.15, .34, (620, 1250, 2700), n, int(t * 3), dur=(.25, .6))
 # ———— la bande : un qui trébuche, un qui prend une pichenette
 for i in range(4): pose(pas(91 + 2 * i), U(-2.5 + .3 * (i + .92)), .4, -.4)
 for i in range(6): pose(C.pas_geant(101 + 2 * i), U(-2.45 + .222 * (i + .92)), .22 + .05 * i, .6 - .1 * i)
@@ -61,13 +97,15 @@ for i in range(6): pose(C.pas_geant(121 + 2 * i), U(-1.6 + .237 * (i + .92)), .1
 pose(C.claque(131, .07, 300, 2600, .02), U(-.10), .7); pose(C.gants(), U(-.10), .4)
 for i in range(8): pose(tissu(132 + i, .10, 800 + 60 * (i % 3)), U(-.06 + .066 * i), .42, .15)
 pose(C.claque(141, .05, 1400, 8000, .008), U(.5), 1.0); pose(C.coup_geant(142), U(.5), .75); pose(C.onde(.7), U(.5), .5, .3); pose(C.fuse(143, .45, 2600, 400), U(.52), .6, .5); pose(C.pilier(144), U(.99), .55, .7)
-trou = .115; morceau(U(-2.5), U(-1) - trou, 9.0, (.95, .35), .55, deb=.25); morceau(U(-1), U(.5) - trou, 20, 0, .85); morceau(U(.5), U(1) + .06, 21.5, (0, .4), .85, fin=.06)
+trou = .115; morceau(R["marche"], AR, 9.0 - (U(-2.5) - R["marche"]) / MES, .90, .95, deb=.5, fin=.02); morceau(AR, U(-2.5), 9.0 - (U(-2.5) - AR) / MES, (.7, .4), 1.0, deb=.02, fin=.002); morceau(U(-2.5), U(-1) - trou, 9.0, (.5, .2), .65); morceau(U(-1), U(.5) - trou, 20, 0, .85); morceau(U(.5), U(1) + .06, 21.5, (0, .4), .85, fin=.06)
 # ———— le retour, le dessin rendu, puis le petit morceau de papier
 for i in range(6): pose(pas(151 + 2 * i), RET - .9 + .392 * (i + .92), .5, -.6 + .08 * i)
-pose(mousse(.14, 161), RET + 3.9, .45, -.2); pose(papier(), RET + 4.8, .45, .2)
-Q = R["morceau"]; pose(balaye(1.0, 171, lambda x: 700 * np.exp(-x / .4) + 120, .7) * np.exp(-temps(1.0) / .35), Q, .35)
-for i, t in enumerate((.35, .75, 1.1, 1.5, 1.85)): pose(tissu(172 + i, .22, 1500), Q + t, .30, .3 * (-1) ** i)
-pose(papier(), Q + 2.12, .35, .1); pose(coeur(), Q + 2.6, .5); pose(C.basse(1.6, 80, 30, .1, .6, 2), R["noir"], .9); pose(tinte(1318.5, 1.4, .9), R["noir"] + .05, .5)
+pose(mousse(.14, 161), RET + 3.9, .45, -.2); fuit(RET + 4.45, .4, .3); pose(papier(), RET + 4.75, .40, -.1); pose(tinte(3136, .3, .5), RET + 5.0, .25, -.1)
+Q = R["papier"]; pose(balaye(2.2, 171, lambda x: 1500 * np.exp(-x / .9) + 160, .7) * np.sin(np.pi * temps(2.2) / 2.2) ** .7, Q - .1, 1.4); rame(Q + .2, 3.2, .4, .4); pluie_de_voix(Q + .6, R["noir"], .12, seed=11, n=9)
+for i, t in enumerate((.1, .5, .9, 1.3, 1.7, 2.1)): pose(tissu(172 + i, .22, 1500), Q + t, .38, .3 * (-1) ** i)
+pose(papier(), Q + 2.72, .9, .1); pose(C.basse(1.0, 95, 34, .05, .4, 2.2), Q + 2.75, .8)
+for t in (3.15, 3.6, 4.05): pose(coeur(), Q + t, .6)
+pose(balaye(1.0, 181, lambda x: 300 + 2200 * x ** 2, .6) * temps(1.0) ** 1.5, R["noir"] - 1.0, .5); pose(C.basse(1.6, 80, 30, .1, .6, 2), R["noir"], .5); pose(tinte(1318.5, 1.4, .9), R["noir"] + .05, .5)
 
 # ———— le combat : ses bruits et ses voix tels quels, à partir de la charge
 K = np.load(sys.argv[4]); G = float(K["gain"]); i0, j0 = int(R["combat"] * SR), int(MES * SR); n = min(N - i0, len(K["bruit"]) - j0); env = np.ones(n); env[-int(.45 * SR):] *= np.linspace(1, .5, int(.45 * SR)); env[-600:] *= np.linspace(1, 0, 600); env[:240] *= np.linspace(0, 1, 240); COMBAT = np.zeros((N, 2)); COMBAT[i0:i0 + n] = K["bruit"][j0:j0 + n] * env[:, None]; M[i0:i0 + n] += K["mus"][j0:j0 + n] * env[:, None]
@@ -80,17 +118,19 @@ def air(t, basses, v=1.0, motif=(76, 79, 84, 83, 79, 76, 74, 72)):
     for k, (b, ms) in enumerate(basses): note(b, t + k * 2 * B, .8 * v, -.2); [note(m, t + k * 2 * B + (q + 1) * B / 2, .42 * v, .2) for q, m in enumerate(ms)]
     for k, m in enumerate(motif): note(m, t + k * B, .9 * v, .1)
 am, fa, do, sol = (45, (64, 60, 64)), (41, (60, 57, 60)), (48, (64, 67, 64)), (43, (62, 59, 62))
-t = R["rampe"] + .3; accord((57, 60, 64), t, 3.6); accord((53, 57, 60), t + 3.2, 3.4); air(t, (am, fa, do, sol), .8)
+t = R["glacier"] + .3; accord((57, 60, 64), t, 3.6); accord((53, 57, 60), t + 3.2, 3.4); air(t, (am, fa, do, sol), .8)
 t = R["dimanche"] + .1; accord((60, 64, 67), t, 3.6, .6, 1500); accord((53, 57, 60), t + 3.2, 3.6, .55, 1300); air(t, (do, sol, fa, do), 1.0, (84, 83, 79, 76, 77, 79, 84)); [note(m, t + k * B / 2, .28, .4) for k, m in enumerate((88, 91, 88, 84, 86, 91, 86, 83, 84, 88, 84, 81))]
-t = 28.1; accord((45, 52, 57), t, 7.0, .55, 500); [note(m, t + d, v) for m, d, v in ((57, 0, .8), (76, 1.0, .5), (72, 3.9, .7), (71, 4.7, .7), (69, 5.5, .8), (64, 6.5, .6))]
-t = R["grand"] + .2; accord((45, 52, 60), t, 5.6, .45, 600); [note(m, t + d, v) for m, d, v in ((45, 0, .7), (76, .8, .5), (79, 1.6, .5), (41, 2.6, .7), (74, 3.4, .4), (72, 4.2, .4))]
-accord((45, 46, 52), 41.2, 7.6, .5, 420); note(33, 43.1, 1.0); note(33, 45.7, 1.0)
+t = R["appart"] + .3; accord((45, 52, 57), t, 5.4, .55, 500); accord((41, 48, 57), t + 4.9, 5.2, .5, 520); [note(m, t + d, v) for m, d, v in ((57, 0, .8), (76, .9, .5), (72, 2.2, .6), (69, UN + .3 - t, .9), (45, UN + .3 - t, .9), (76, 5.2, .5), (72, 6.2, .6), (71, 7.4, .6), (69, 8.4, .7), (72, 9.4, .5))]
+t = R["grand"]; accord((48, 55, 64), t, 2.5, .5, 800); [note(m, t + d, v) for m, d, v in ((48, 0, .8), (76, .3, .6), (79, .9, .6), (84, 1.5, .6))]
+t = R["ecole"] + .1; accord((60, 64, 67), t, 2.9, .5, 1500); accord((57, 60, 65), t + 2.6, 2.6, .5, 1300); [note(m, t + k * .4, .6, .2) for k, m in enumerate((84, 88, 91, 88, 84, 86, 88, 84, 81, 84, 86, 84))]
+accord((45, 46, 52), R["brik"], DE - R["brik"] + .2, .5, 420); note(33, R["brik"], .9); note(33, DE, 1.1); note(45, DE + .02, .8)
+t = R["soir"]; accord((45, 52, 60), t, 4.2, .5, 500); accord((41, 48, 57), t + 3.8, 3.4, .5, 460); [note(m, t + d, v) for m, d, v in ((45, 0, .7), (72, .9, .5), (71, 2.0, .5), (69, 3.6, .6), (33, 4.1, .9), (64, 5.6, .5))]
 t = RET + .3; accord((53, 57, 60), t, 3.6, .55); accord((48, 55, 64), t + 3.2, 4.6, .55); air(t, (fa, do, sol, do), .85, (72, 76, 79, 84, 83, 79, 76))
-der = next(m for q in VX["phrases"] for m in q["mots"] if m[0] == "Celui")[1]; P *= (1 - lisse(der - 1.0, der - .75) * (1 - lisse(R["noir"] - .02, R["noir"])))[:, None]; note(45, R["noir"], 1.0); note(76, R["noir"] + .35, .6)
-P *= (1 - lisse(R["combat"] - 8.2, R["combat"] - 5.2) * (1 - lisse(RET - .02, RET)))[:, None]
+der = next(m for q in VX["phrases"] for m in q["mots"] if m[0] == "Celui")[1]; P *= (1 - lisse(der - 1.0, der - .75) * (1 - lisse(R["noir"] - .02, R["noir"])))[:, None]; note(45, R["noir"], .6); note(76, R["noir"] + .35, .6)
+P *= (1 - lisse(R["marche"] - .5, R["marche"] + .4) * (1 - lisse(RET - .02, RET)))[:, None]
 
 # ———— la pluie, scène par scène
-eau = np.interp(T, [0, 2, 3, 12.8, 13, 19.2, 19.4, 25, 26.4, 26.6, 35, 50, 54.6, 54.8, RET - .02, RET, 81, 82, D - 1.4, D - .3], [.9, .8, .5, .5, .8, .8, .0, .0, .5, 1.1, .8, .9, .9, 0, 0, .7, .7, .9, .8, 0])
+PL = [(0, .8), (3.7, .8), (4.2, .45), (11, .5), (16.8, .5), (17.0, 0), (21.7, 0), (22.1, .30), (32.0, .30), (32.2, .55), (34.3, .55), (34.5, 0), (44.8, 0), (45.0, .30), (51.8, .30), (51.95, .4), (54.7, .4), (54.9, .8), (57.5, .8), (57.7, .9), (63.65, .9), (63.75, 0), (RET - .02, 0), (RET, .30), (91.4, .30), (91.5, .75), (D - 1.4, .6), (D - .3, 0)]; eau = np.interp(T, *zip(*PL))
 for c in (0, 1): S[:, c] += pluie(D + .01, 1200 + 10 * c, c)[:N] * .065 * eau
 fin = np.interp(T, [D - .25, D - .02], [1, 0])[:, None]
 
@@ -116,4 +156,5 @@ def encode(nom, x):
     w.unlink(); assert v <= -3, (nom, v); print(f"{nom}.m4a : vraie crête {v:.2f} dBFS, sonie {sonie(limite(x, c)):.1f} LUFS")
 encode("mixe", mix); encode("bruitages", bruit)
 for q in VX["phrases"]: a, b = int(q["de"] * SR), int(q["a"] * SR); v, m, s = f(voix[a:b] * G * g), f(mus[a:b] * g), f(sfx[a:b] * G * g); print(f"  {q['qui']:6s}{q['de']:6.2f} s : voix {v:4.0f} dB, musique {m:4.0f}, bruits {s:4.0f}", "" if v - m >= 10 and v - s >= 6 else "  <<< trop couverte")
-for nom, a, b in (("accroche", 0, 12.9), ("rampe", 12.9, 19.3), ("dimanche", 19.3, 24), ("banc", 24, 35.4), ("école", 35.4, 41), ("dessin", 41, 48.7), ("bande", 50, 54.7), ("combat", 54.8, 71.5), ("retour", 71.6, 81.3), ("fin", 81.4, 86.2)): print(f"  {nom:9s} {f(mix[int(a * SR):int(b * SR)]):5.1f} dB")
+L = [k for k in R]
+for a, b in zip(L, L[1:]): print(f"  {a:9s} {f(mix[int(R[a] * SR):int(R[b] * SR)]):5.1f} dB")
