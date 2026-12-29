@@ -15,13 +15,13 @@
 
 Durée estimée : 7 min 10. Voix : environ 7 600 lettres, soit 8 400 crédits. Voix prévue : Adina (la longue 2 était avec Léo).
 
-## CE QUI BLOQUE : la voix
-L'accord du 28 déc. dans retours.md ne vaut que pour la longue 2. Ne rien demander à ElevenLabs avant une réponse de Gabriel écrite dans retours.md. `voix.json` = minutage ESTIMÉ, jamais de rendu final dessus.
+## Voix : ACCORD de Gabriel le 29 déc. 2026 (retours.md)
+Adina, environ 8 400 crédits, une seule prise. À lancer dès que les 2e sources sont lues et les scripts corrigés. `voix.json` = minutage ESTIMÉ en attendant, jamais de rendu final dessus.
 
 ## Prochains passages, dans l'ordre
-1. 3D d'ep015, puis ep016, ep017, ep018, liens003 (deux par passage).
-2. Ouvrir les 2e sources (adresses dans chaque data.json, 15 appels web au maximum) et corriger le script AVANT la voix.
-3. Voix si accord, puis son, rendu, miniatures, bios.
+1. Ouvrir les 2e sources (adresses dans chaque data.json, 15 appels web au maximum) et corriger les scripts AVANT la voix.
+2. 3D d'ep015, puis ep016, ep017, ep018, liens003 (deux par passage au moins).
+3. Voix (accord donné), puis son, rendu, miniatures, bios.
 
 ## Les 10 hooks du chapitre 1
 1. **Cette pièce, y'en a qui la quittent en quelques secondes.** (gardé : fuite visible à l'image 1, on veut savoir pourquoi)

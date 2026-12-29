@@ -30,3 +30,8 @@
 « Ta des crédits fais une vidéo et tu la coupes en shorts »
 - Il avait raison : au moins 105 000 crédits restaient (limite passée à 286 000). TOUJOURS relire le solde avant d'annoncer qu'il en manque.
 - Accord pour la voix ElevenLabs de la longue 2 (« Sept vies »), dans la limite des crédits réellement restants. Vérifier le solde avant toute demande.
+
+## 29 déc. 2026 (réponse en direct)
+Question posée : « Tu es d'accord pour que je fasse la voix de la longue 3 avec ElevenLabs (voix d'Adina) ? » Réponse : « Ok ».
+- Accord pour la voix ElevenLabs (Adina) de la longue 3 (ep013 à ep018 et liens003), environ 8 400 crédits. Ne vaut PAS pour les longues suivantes.
+- Relire le solde avant la demande, ouvrir les 2e sources et corriger les scripts AVANT : une seule prise.
