@@ -1,6 +1,6 @@
 # « Le Dernier Prénom » : scénario, version 4 (courte)
 
-29 décembre 2026, d'après les demandes de Gabriel. Prime sur la V3 (`DERNIER-PRENOM-SCENARIO-V3.md`), dont on garde ce qui colle. **En attente de son accord : ni image, ni voix, ni publication avant son oui.** Personnages originaux, ni sang ni armes.
+29 décembre 2026, d'après les demandes de Gabriel. Prime sur la V3 (`DERNIER-PRENOM-SCENARIO-V3.md`), dont on garde ce qui colle. **Validé par Gabriel le 29 décembre 2026, avec la fin B.** Rien n'est publié sans son accord. Personnages originaux, ni sang ni armes.
 
 ## La règle des ombres
 - **Plus l'ombre est grande, plus on est fort.** Quand on perd un duel, elle rétrécit. Le prénom est écrit dedans, au sol.
@@ -51,8 +51,7 @@ Iris le fait entrer dans le territoire de Minuit, une ville sans lumière. Il re
 
 **6. « Le dernier prénom » (jour 100)**
 Look final, écharpe en feu, **le grand combat déjà animé**. Minuit avale l'ombre de Maël morceau par morceau : le M, le A, le Ë. Il reste le L. Maël à terre, Elma s'avance… mais elle **ne donne pas** son ombre : elle fait l'oiseau. Il s'envole, entre dans l'ombre de Minuit et l'ouvre de l'intérieur. Maël comprend la leçon de Plume : il jette ce qui lui reste d'ombre dans la brèche et frappe **sans ombre**. Minuit éclate, les ombres rentrent chez elles, les gris reprennent leurs couleurs.
-- *Dernière image, option A (conseillée)* : ils rentrent. Au sol, deux toutes petites ombres se rejoignent et font un oiseau.
-- *Option B* : la même image, puis très loin une ombre inconnue ouvre les yeux. Saison 2.
+- *Dernière image* : ils rentrent. Au sol, deux toutes petites ombres se rejoignent et font un oiseau. Puis, très loin, une ombre inconnue ouvre les yeux (fin B, choisie par Gabriel : saison 2).
 
 ## Ce que ça change dans le travail déjà fait
 - **Audio de l'épisode 1** : le début reste bon. À refaire après accord : l'arrivée de Minuit et la fin (Elma reste vivante et en couleurs, les 100 jours sont annoncés par Minuit).

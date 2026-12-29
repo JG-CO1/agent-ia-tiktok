@@ -70,3 +70,6 @@ La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Ell
 - `episode1_SANS_MUSIQUE.mp4` devient la matière du **duel final** de la série, plus l'épisode 1. Le look final de Maël est gardé pour ce moment.
 - Nouveau scénario de la série : `docs/DERNIER-PRENOM-SCENARIO-V3.md` (6 épisodes). En attente de l'accord de Gabriel.
 - Nouvel épisode 1 joué en audio, sans image : `episode1_volet_AUDIO.mp4` (`scripts/longue/audio_volet.py`, prises dans `histoires/voix/longue-prenom-v3/`). **Aucune image avant son accord sur l'histoire et les voix.**
+
+## Scénario V4 validé, fin B (29 déc. 2026)
+`docs/DERNIER-PRENOM-SCENARIO-V4.md`. L'audio de l'épisode 1 est refait dans ce sens (3 min 13) : `episode1_volet_AUDIO.mp4`, prises dans `histoires/voix/longue-prenom-v4/`. Prochaine étape après l'accord de Gabriel sur les voix : les images.
