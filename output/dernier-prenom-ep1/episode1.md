@@ -41,5 +41,8 @@ Il n'a pas d'ombre… et je l'ai provoqué (Le Dernier Prénom, épisode 1)
 Images : `npx tsx scripts/mouvement/rendre.ts paquet <p>` puis `npx tsx scripts/mouvement/episode1.ts <p> <dossier> 1 a,b,c,d` (personnages dans `souple/persos.ts`, scènes dans `souple/Episode1.tsx`). Captures de mouvement : dépôt public `una-dinosauria/cmu-mocap`, à cloner dans le dossier donné par `BASE_CMU`.
 
 ## Extrait du duel (28 déc. 2026), à valider par Gabriel
-`extrait_duel_SANS_MUSIQUE.mp4` : 20 s, 1080×1920, 60 i/s, bruitages seuls. Tous les coups tombent déjà sur les demi-temps de la funk (176 à la minute) : il suffira de poser le MP3.
+`extrait_duel_SANS_MUSIQUE.mp4` : version 2, 16 s, 1080×1920, 60 i/s, bruitages seuls. Tous les coups tombent déjà sur les demi-temps de la funk (176 à la minute) : il suffira de poser le MP3.
 Chorégraphie `scripts/mouvement/duel_minuit.py`, scène `souple/duel.ts` et `DuelMinuit.tsx` (composition `DuelMinuit`, `COMPO=DuelMinuit` avec `rendre.ts`), son `scripts/longue/son_duel_minuit.py`.
+
+**Retours de Gabriel (29 déc.)** : « les décors, c'est beaucoup trop vide » ; « plus d'énergie dans les déplacements, on voit le slow-mo, faut que ça se téléporte à la limite, faut que ça envoie ».
+Appliqué : `souple/quartier.ts` (étal, taxi, passants, arbres, enseignes, métro aérien, laverie meublée ; tout tremble et casse), plus aucun ralenti, téléportations (`TELES`), coups devant et derrière, douzième coup tombé du ciel. À garder pour tout l'épisode.

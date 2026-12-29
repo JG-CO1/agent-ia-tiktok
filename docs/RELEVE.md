@@ -48,3 +48,6 @@
 - « Passe à la suivante et oublie pas le truc du combat » (28 déc.) : la suite doit tenir compte du combat (style v3 « aura »).
 
 - **Dernier Prénom, extrait du duel (28 déc.)** : `output/dernier-prenom-ep1/extrait_duel_SANS_MUSIQUE.mp4` envoyé à Gabriel, on attend son avis avant l'épisode entier ; la funk manque toujours.
+
+- **Gabriel, 29 déc. 2026** : décors jamais vides (trois épaisseurs derrière le combat, des gens, des objets qui cassent) ; aucun ralenti visible ; déplacements par téléportation, à garder dans le même plan pour qu'on les voie.
+- Extrait du duel v2 envoyé le 29 déc., avis attendu ; la funk manque toujours.
