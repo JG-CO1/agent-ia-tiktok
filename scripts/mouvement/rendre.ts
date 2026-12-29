@@ -12,7 +12,7 @@ async function main(): Promise<void> {
   if (mode === "paquet") { await bundle({ entryPoint: path.resolve("video/souple/index.tsx"), publicDir: path.resolve("video/public/mouvement"), outDir: path.resolve(a), rspack: true }); return; }
   const serveUrl = path.resolve(a), nav = await openBrowser("chrome", { browserExecutable, chromiumOptions });
   if (mode === "images") {
-    const l = d.startsWith("cam:") ? [JSON.parse(d.slice(4))] : d === "fiche" ? [{ fiche: true }] : d.split(",").map((x) => ID === "Une" ? { s: process.env.SCENE, t: Number(x) } : ID === "DuelMinuit" || ID === "EpisodeUn" ? { t: Number(x) } : ({ vue: e === "t" ? { t: Number(x) } : { T: Number(x) } }));
+    const l = d.startsWith("cam:") ? [JSON.parse(d.slice(4))] : d === "fiche" ? [{ fiche: true }] : d.split(",").map((x) => ID === "Une" ? { s: process.env.SCENE, t: Number(x) } : ID === "DuelMinuit" || ID.startsWith("Episode") && ID !== "Episode1" ? { t: Number(x) } : ({ vue: e === "t" ? { t: Number(x) } : { T: Number(x) } }));
     for (const [i, inputProps] of l.entries()) { const composition = await selectComposition({ serveUrl, id: ID, inputProps, puppeteerInstance: nav, ...commun }), nom = d.startsWith("cam:") ? (e ?? "cam") : d === "fiche" ? "fiche" : `i-${Number(d.split(",")[i]).toFixed(2)}`; await renderStill({ composition, serveUrl, inputProps, output: path.join(b, `${nom}.jpg`), imageFormat: "jpeg", jpegQuality: 88, scale: Number(c), puppeteerInstance: nav, ...commun, logLevel: "error", onBrowserLog: (m) => { if (m.type === "error") console.log(m.text.slice(0, 600)); } }); }
   } else {
     const composition = await selectComposition({ serveUrl, id: ID, inputProps: {}, puppeteerInstance: nav, ...commun }), t0 = Date.now(); let vu = 0;

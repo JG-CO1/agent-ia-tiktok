@@ -18,7 +18,7 @@ import type { Mine } from "./visage";
 const ORANGE = "#FF7A1C", JAUNE = "#FFD534", CYAN = "#35D6FF", VERT = "#59E08A", lisse = (k: number): number => k * k * (3 - 2 * k);
 /** Une caméra qui vole d'un repère à l'autre sans jamais s'arrêter net : [instant, position, regard, champ]. */
 type Cle = [number, V3, V3, number];
-function vol(K: Cle[]): (T: number) => Cam3 {
+export function vol(K: Cle[]): (T: number) => Cam3 {
   const v = (i: number): number[] => [...K[i][1], ...K[i][2], K[i][3]], pente = (i: number): number[] => { if (i === 0 || i === K.length - 1) { const a = i ? i - 1 : 0, b = a + 1; return v(a).map((x, j) => (0.8 * (v(b)[j] - x)) / (K[b][0] - K[a][0])); } return v(i).map((x, j) => { const p = (x - v(i - 1)[j]) / (K[i][0] - K[i - 1][0]), q = (v(i + 1)[j] - x) / (K[i + 1][0] - K[i][0]); return p * q <= 0 ? 0 : (2 * p * q) / (p + q); }); };
   return (T) => { let i = 0; while (i < K.length - 2 && T > K[i + 1][0]) i++; const h = K[i + 1][0] - K[i][0], s = borne((T - K[i][0]) / h), a = v(i), b = v(i + 1), m = pente(i), n = pente(i + 1), r = a.map((x, j) => (2 * s ** 3 - 3 * s * s + 1) * x + (s ** 3 - 2 * s * s + s) * h * m[j] + (3 * s * s - 2 * s ** 3) * b[j] + (s ** 3 - s * s) * h * n[j]); return { pos: [r[0], r[1], r[2]], look: [r[3], r[4], r[5]], fov: r[6] }; };
 }
@@ -32,7 +32,7 @@ function arrache(L: ListeO, mot: string, sol: V3, main: V3, k: number, cam: Cam3
   for (let i = 0; i < 26; i++) { const u = (t * 1.3 + alea(i)) % 1, q = e * u, x: V3 = [mel(sol[0], main[0], q) + 0.7 * (alea(i * 3) - 0.5) * (1 - q), mel(sol[1], main[1], q) + 0.05, mel(sol[2], main[2], q) + 0.5 * (alea(i * 7) - 0.5) * (1 - q)]; bx(L, x, [0.018, 0.08 + 0.12 * alea(i * 5), 0.018], i % 3 ? c : "#FFFFFF", "lum", undefined, null, 1.0 * a, false); }
 }
 /** Un point devant la caméra : à droite, en haut. */
-function devant(c: Cam3, d: number, x: number, y: number): V3 { const f: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], l = Math.hypot(...f), h = Math.hypot(f[0], f[2]), u = f.map((v) => v / l) as V3, r: V3 = [-f[2] / h, 0, f[0] / h], v: V3 = [-u[1] * f[0] / h, h / l, -u[1] * f[2] / h]; return [0, 1, 2].map((i) => c.pos[i] + d * u[i] + x * r[i] + y * v[i]) as V3; }
+export function devant(c: Cam3, d: number, x: number, y: number): V3 { const f: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], l = Math.hypot(...f), h = Math.hypot(f[0], f[2]), u = f.map((v) => v / l) as V3, r: V3 = [-f[2] / h, 0, f[0] / h], v: V3 = [-u[1] * f[0] / h, h / l, -u[1] * f[2] / h]; return [0, 1, 2].map((i) => c.pos[i] + d * u[i] + x * r[i] + y * v[i]) as V3; }
 /** La file des gens sans prénom, tout gris, derrière lui. */
 const file = (L: ListeO, x: number, z: number, n: number, sens: number, t: number, ry: number, m = 1): void => { for (let i = 0; i < n; i++) passant(L, x + sens * (1.25 + 0.92 * i), z - 0.75 + 0.42 * (i % 2), ry, 300 + i * 17, 0, 0.035 * m * Math.abs(Math.sin(t * 4.2 + i * 1.9)), 1); };
 
@@ -104,3 +104,4 @@ export const S3 = moteur({
     }
   },
 });
+
