@@ -37,12 +37,12 @@ function devant(c: Cam3, d: number, x: number, y: number): V3 { const f: V3 = [c
 const file = (L: ListeO, x: number, z: number, n: number, sens: number, t: number, ry: number, m = 1): void => { for (let i = 0; i < n; i++) passant(L, x + sens * (1.25 + 0.92 * i), z - 0.75 + 0.42 * (i % 2), ry, 300 + i * 17, 0, 0.035 * m * Math.abs(Math.sin(t * 4.2 + i * 1.9)), 1); };
 
 // ------------------------------------------------------------------ 1. du ciel jusqu'à celui qui n'a pas d'ombre
-const cam1 = vol([[0, [-29, 27, 3.5], [-13, 2, -1.5], 62], [1.1, [-19.5, 9.0, 5.6], [-9.6, 1.8, -1.2], 60], [2.4, [-12.6, 1.5, 3.7], [-8.75, 1.75, -1], 52], [3.3, [-12.7, 1.15, 3.3], [-9.1, 1.5, -1], 54], [5.6, [-12.2, 1.3, 3.5], [-9.15, 1.5, -1], 53], [6.6, [-13.6, 2.6, 6.0], [-14.3, 0.9, 0.8], 54], [8.6, [-14.2, 1.7, 5.0], [-14.75, 0.95, 0.5], 50]]);
+const cam1 = vol([[0, [-29, 27, 3.5], [-13, 2, -1.5], 62], [1.1, [-19.5, 9.0, 5.6], [-9.6, 1.8, -1.2], 60], [2.4, [-12.6, 1.5, 3.7], [-8.75, 1.75, -1], 52], [3.3, [-12.7, 1.15, 3.3], [-9.1, 1.5, -1], 54], [6.05, [-12.0, 1.35, 3.1], [-9.25, 1.5, -1], 52]]), cam1b = vol([[6.0, [-13.9, 3.3, 6.6], [-14.6, 0.7, 1.0], 54], [7.0, [-14.0, 2.2, 5.6], [-14.7, 0.9, 0.7], 52], [8.6, [-14.2, 1.6, 4.9], [-14.75, 0.95, 0.5], 50]]);
 export const S1 = moteur({
   donnees: d1, acteurs: ["minuit", "homme", "iris"], ech: { minuit: 1.32, homme: 1, iris: 1 }, look: (q) => (q === "minuit" ? "spectre" : q), fin: 8.6, u: 1, serre: [[0, 0], [8.6, 8.6 * (176 / 30)]],
-  aura: (q, n) => (q === "minuit" ? 0.35 + 0.35 * k01(n, 4.2, 5.0) : 0), gris: (q, n) => (q === "homme" ? k01(n, 5.0, 5.9) : 0), lampe: (n) => mel(-9.5, -14.5, k01(n, 5.6, 6.8)),
+  aura: (q, n) => (q === "minuit" ? 0.35 + 0.35 * k01(n, 4.2, 5.0) : 0), gris: (q, n) => (q === "homme" ? k01(n, 5.0, 5.9) : 0), lampe: (n) => mel(-9.5, -14.5, k01(n, 5.99, 6.0)),
   mine: (q, n, t) => { if (q === "minuit") return { oeil: 0.75 + 0.25 * k01(n, 4.6, 5), sourcil: 0.9, regard: [0, n > 2.6 && n < 5.2 ? -0.7 : -0.1], bouche: n > 4.7 ? "coin" : "ferme", ombre: 0.7 }; if (q === "homme") return n < 5.2 ? { oeil: 1.2, pupille: 0.55, sourcil: -1, regard: [0, n > 4.4 ? 0.7 : 0.2], bouche: n > 4.4 ? "o" : "grimace", ouv: 0.9, sueur: 1, marques: 0.6 } : { oeil: 0.45, sourcil: -0.7, regard: [0, -0.5], bouche: "ferme" }; return n < 7.0 ? { oeil: 0.95, sourcil: 0.6, regard: [0, 0], bouche: "ferme" } : { oeil: cil(t, 0.7), sourcil: 0.9, regard: [0, 0], bouche: "coin" }; },
-  plans: () => [{ a: 0, b: 8.6, c: (T) => cam1(T) }],
+  plans: () => [{ a: 0, b: 6.0, c: (T) => cam1(T) }, { a: 6.0, b: 8.7, c: (T) => cam1b(T) }],
   ombres: (n) => { const k = 1 - k01(n, 4.75, 5.0), r = lisse(k01(n, 6.75, 7.7)); return [...(n > 1.6 && n < 6.4 ? [{ x: -10.35, z: -0.85, l: 2.6 * (0.35 + 0.65 * (1 - k01(n, 5.1, 5.9))), dx: -0.25, dz: 1, e: 0.85, mot: k > 0.5 ? "HUGO" : "", c: VERT }] : []), ...(n > 5.4 ? [{ x: -14.9, z: 0.35, l: mel(4.6, 0.95, r), dx: 0.22, dz: 1, e: mel(1.0, 0.42, r), mot: "IRIS", c: CYAN }] : [])]; },
   special: (L, t, cam, n, { P }) => { const g = P("minuit", n, "mainG", [0.83, 1.5, 0]); arrache(L, "HUGO", [-10.55, 0.06, 0.45], [g[0] - 0.3, g[1] + 0.02, g[2] + 0.2], k01(n, 4.75, 5.35), cam, VERT, t, 1 - k01(n, 6.0, 6.4)); onde(L, t - 6.85, [-14.9, 0, 0.2], 2.4, 0.6, 0.22, 55); etincelles(L, [-14.9, 0.4, 0.3], t, 6.85, CYAN, 22, 1.4); if (n > 5.3 && n < 6.4) file(L, -7.6, -1.6, 4, 1, t, -0.4, 0); },
 });
@@ -52,7 +52,7 @@ const FIN2 = 108 * (30 / 176) + 0.35 - 8.6;
 const c2a = vol([[0, [-15.6, 9.4, 5.8], [-17.4, 0, 1.0], 60], [0.9, [-16.0, 6.4, 5.4], [-17.8, 0.4, -0.2], 58], [2.0, [-17.2, 1.4, 3.4], [-18.15, 1.12, -1.8], 52]]);
 export const S2 = moteur({
   donnees: d2, acteurs: ["mael", "elma", "minuit"], ech: { mael: 1, elma: 0.68, minuit: 1.32 }, look: (q) => (q === "mael" ? "maelF" : q === "minuit" ? "spectre" : q), fin: FIN2, u: 1, serre: [[0, 0], [FIN2, FIN2 * (176 / 30)]], tings: [4.45, 8.05],
-  encres: [[5.05, 6.2, [-8.7, 0.35, 0.2], "minuit", 0.24]], aura: (q, n) => (q === "mael" ? 0.25 + 0.6 * k01(n, 9.0, 9.6) : q === "minuit" ? 0.5 : 0), lampe: (n) => (n > 4.4 && n < 6.4 ? -9.5 : -18), brume: (n) => (n < 1.2 ? 0 : 0.34),
+  encres: [[5.05, 6.2, (c) => devant(c, 2.5, 0.02, -0.72), "minuit", 0.24]], aura: (q, n) => (q === "mael" ? 0.25 + 0.6 * k01(n, 9.0, 9.6) : q === "minuit" ? 0.5 : 0), lampe: (n) => (n > 4.4 && n < 6.4 ? -9.5 : -18), brume: (n) => (n < 1.2 ? 0 : 0.34),
   cache: (q, n) => q === "minuit" && n < 4.2,
   mine: (q, n, t) => { if (q === "minuit") return { oeil: 0.78, sourcil: 0.9, regard: [0, -0.2], bouche: n > 5.4 ? "coin" : "ferme", ombre: 0.7 }; if (q === "elma") return parle("s2", "elma", t, n < 4.4 ? { oeil: cil(t, 1.1) * 0.95, sourcil: -0.2, regard: [0, 0.3], bouche: "coin" } : { oeil: 1.15, pupille: 0.7, sourcil: -0.9, regard: [0, 0.2], bouche: n > 9.7 ? "o" : "grimace", ouv: 0.8 }); return parle("s2", "mael", t, n < 4.4 ? { oeil: cil(t, 0.3) * 0.9, sourcil: 0.5, regard: [0, 0], bouche: "coin" } : n < 8.1 ? { oeil: 1.1, pupille: 0.75, sourcil: -0.3, regard: [0, 0.1], bouche: "ferme" } : { oeil: 0.95, sourcil: 1, regard: [0, 0.1], bouche: "dents" }); },
   plans: ({ P }) => [
@@ -92,7 +92,7 @@ export const S3 = moteur({
     { a: 12.2, b: 16.35, c: (_T, k) => ({ pos: [mel(-18.9, -19.1, k), 1.2, mel(3.7, 3.3, k)], look: [-19.25, 0.95, -0.8], fov: 50 }) },
     { a: 16.35, b: 20.4, c: (_T, k) => ({ pos: [mel(-19.2, -19.4, k), mel(0.9, 0.8, k), mel(3.6, 4.9, lisse(k))], look: [-19.5, mel(1.5, 1.9, lisse(k)), -1], fov: mel(54, 58, k) }) },
   ],
-  ombres: (n) => [{ x: -19.75, z: -0.7, l: 2.6, dx: 0.12, dz: 1, e: 0.8, mot: "MAËL", c: ORANGE }, ...(n > 2.5 && n < 9.0 ? [{ x: -18.75, z: -0.65, l: 1.9 * (1 - 0.7 * k01(n, 5.6, 6.8)), dx: 0.3, dz: 1, e: 0.62, mot: n < 5.2 ? "ELMA" : "", c: JAUNE }] : [])],
+  ombres: (n) => [{ x: -19.75, z: -0.7, l: 2.6, dx: 0.12, dz: 1, e: 0.8, mot: "MAËL", c: ORANGE }, ...(n > 2.5 && n < 9.0 ? [{ x: -18.75, z: -0.65, l: 1.9 * (1 - 0.7 * k01(n, 5.99, 6.0)), dx: 0.3, dz: 1, e: 0.62, mot: n < 5.2 ? "ELMA" : "", c: JAUNE }] : [])],
   special: (L, t, cam, n, { P }) => {
     cratere(L, 60, [-21.9, 0, -2.6]); chapeau(L, 60);
     if (n < 12.2) { const m = P("minuit", n, "bassin"), g = P("minuit", n, "mainG", [0.83, 1.5, 0]); file(L, n < 8.5 ? -16.6 : m[0] + 0.6, -1.9, 7, 1, t, n < 8.5 ? -1.2 : 1.45, n < 8.5 ? 0 : 1); arrache(L, "ELMA", SOL, [g[0] - 0.05, g[1] + 0.12, g[2] + 0.2], k01(n, 5.2, 6.05), cam, JAUNE, t, 1 - k01(n, 8.3, 8.7)); }

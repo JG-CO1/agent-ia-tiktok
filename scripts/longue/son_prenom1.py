@@ -45,7 +45,7 @@ from sons_prenom import verre
 pose(C.mur_geant(), taxi, .9, .3); pose(partiels(140, 1.1, [(1, 1, 1), (1.52, .8, .8), (2.31, .6, .6), (3.7, .4, .4), (5.1, .3, .3)], .3), taxi, .9, .3); pose(verre(661, 1.5, 110), taxi + .03, 1.1, .3); pose(C.chute(), taxi + .25, .7, .2)
 pose(aura(1400, 1.0, 120, 3400), V(24) - 1.05, 1.2); pose(C.coup_geant(1401), V(24), .8); pose(C.onde(1.0), V(24), .9); pose(gerbe(1402, 1.0, 240), V(24), .6); [ting(p2 + t, .9) for t in Q["tings"]]
 # ---------------------------------------------------------------- 4. le prix
-[pose(pas(500 + i), s3 + 2.16 + .13 * i, .4, .2) for i in range(4)]; ting(s3 + .45, .8); pose(tissu(51, .5, 500), s3 + .5, .4); pose(C.fuse(52, .25, 500, 2400), s3 + 2.2, .6, .3); pose(C.claque(53, .08, 600, 4200, .02), s3 + 2.42, .5); pose(coeur(), s3 + 3.5, .8)
+[pose(pas(500 + i), s3 + 2.16 + .13 * i, .4, .2) for i in range(4)]; ting(s3 + .45, .8); pose(tissu(51, .5, 500), s3 + .5, .4); pose(C.fuse(52, .25, 500, 2400), s3 + 2.2, .6, .3); pose(C.claque(53, .08, 600, 4200, .02), s3 + 2.36, .22); pose(coeur(), s3 + 3.5, .8)
 prenom(s3 + 5.2, .85, 1.1); pose(C.fuse(54, 1.0, 1800, 260), s3 + 6.0, .4)
 [pose(pas(520 + i), s3 + 8.8 + .4 * i, .34 - .025 * i, .3 + .04 * i) for i in range(9)]; [ting(s3 + 8.9 + .9 * i, .32 - .06 * i) for i in range(3)]
 pose(partiels(620, .5, C.PIERRE, .07), s3 + 13.3, .7, .1); pose(C.basse(.2, 160, 90, .02, .05, 1.6), s3 + 13.3, .5)
