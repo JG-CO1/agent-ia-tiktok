@@ -42,7 +42,7 @@ for t in (20.4, 22.3): pose(mousse(.14, int(t * 9)), t, .35, .2)
 # ———— le banc : il s'en va, la pluie arrive ; le néon grésille et passe de deux à un
 for i in range(6): pose(pas(51 + 2 * i, False), 24.75 + .37 * (i + .92), .55 - .06 * i, .1 + .07 * i)
 pose(C.basse(1.8, 90, 34, .2, .7, 1.8), R["pluie"] - .1, .75); pose(balaye(1.6, 55, lambda x: 900 * np.exp(-x / .5) + 90, .8) * np.exp(-temps(1.6) / .5), R["pluie"] - .1, .5)
-for i, t in enumerate((27.06, 27.22, 27.38, 27.52, 27.63)): pose(etincelle(61 + i, .16), t, .40, 0)
+for i, t in enumerate((27.08, 27.21, 27.50)): pose(etincelle(61 + i, .16), t, .40, 0)
 pose(partiels(196, 1.8, [(1, 1, 1), (2.01, .5, .7), (3.02, .25, .5)], .6), 27.72, .7); pose(C.basse(1.2, 130, 40, .1, .5, 2), 27.72, .7); pose(tinte(1568, 2.0, .9), 27.75, .4)
 for i, t in enumerate((28.7, 29.25, 31.95, 32.5, 34.6)): pose(goutte(560 + 70 * (i % 3), .16), t, .5, .4)
 # ———— des années plus tard : Lila rentre, le dessin déchiré
