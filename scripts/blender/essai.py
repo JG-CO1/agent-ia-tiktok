@@ -22,7 +22,7 @@ def perso(chemin):
         for n, v in (("c", C), ("e", E)): me.color_attributes.new(n, "FLOAT_COLOR", "CORNER").data.foreach_set("color", v[g].ravel())
         me.materials.append(m); me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(38)); x = bpy.data.objects.new("p%d" % i, me); bpy.context.collection.objects.link(x); x.parent = ob[p["joint"]]
     # la bouche : l'export la donne fermée (épaisseur nulle), on pose un petit trait souple
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12); x = bpy.context.object; x.scale = (.048, .010, .0125); x.location = (0, -.211, .083); x.parent = ob["tete"]; bpy.ops.object.shade_smooth(); x.data.materials.append(ville.mat("bouche", (.30, .055, .12), .5, brume=0))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12); x = bpy.context.object; x.scale = (.042, .010, .0075); x.location = (0, -.211, .083); x.parent = ob["tete"]; bpy.ops.object.shade_smooth(); x.data.materials.append(ville.mat("bouche", (.16, .055, .045), .6, brume=0))
     return ob, {n: Vector(vb(j["p"])) for n, j in J["joints"].items()}
 
 CAM, VU = [], {}
@@ -45,7 +45,7 @@ def camera(cles, de=0, a=N, diaph=16):
 
 def reglages(larg, ech):
     addon_utils.enable("cycles"); s = bpy.context.scene; s.render.engine = "CYCLES"; s.render.fps = FPS; s.frame_start, s.frame_end = 0, N - 1; s.render.resolution_x, s.render.resolution_y = larg, larg * 16 // 9; s.render.threads_mode = "AUTO"
-    k = s.cycles; k.device = "CPU"; k.samples = ech; k.use_adaptive_sampling = True; k.adaptive_threshold = .04; k.use_denoising = True; k.denoiser = "OPENIMAGEDENOISE"; k.denoising_prefilter = "FAST"; k.max_bounces = 3; k.diffuse_bounces = 2; k.glossy_bounces = 2; k.transmission_bounces = 0; k.caustics_reflective = k.caustics_refractive = False; k.sample_clamp_indirect = 4; k.use_light_tree = True
+    k = s.cycles; k.device = "CPU"; k.samples = ech; k.use_adaptive_sampling = True; k.adaptive_threshold = .04; k.use_denoising = True; k.denoiser = "OPENIMAGEDENOISE"; k.max_bounces = 3; k.diffuse_bounces = 2; k.glossy_bounces = 2; k.transmission_bounces = 0; k.caustics_reflective = k.caustics_refractive = False; k.sample_clamp_indirect = 4; k.use_light_tree = True
     s.render.use_motion_blur = True; s.render.motion_blur_shutter = .45; s.render.use_persistent_data = True; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Punchy"; s.view_settings.exposure = .55; s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; return s
 
 if __name__ == "__main__":
