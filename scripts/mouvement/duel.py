@@ -55,10 +55,10 @@ class Combattant:
     def choc(s, T, imp, souple=0.75, duree=0.45, vrille=0.0, torsion=0.0, monte=0.0):
         """imp {articulation: vitesse (x, y, z)} ; souple 0..1 : le corps lâche ; vrille : la tête tourne ; torsion : le buste tourne"""
         s.chocs.append((T, {a: np.array(b, float) for a, b in imp.items()}, souple, duree)); s.vrilles.append((T, vrille, torsion)); return s
-    def vole(s, T, T2, V, vrille=0.0):
+    def vole(s, T, T2, V, vrille=0.0, obs=()):
         """décollé du sol : la chute est calculée tout de suite, la suite du combat repart de là où le corps est tombé."""
         i0, it, i1 = int(round((T - 0.25) * FPS)), int(round(T * FPS)), int(round(T2 * FPS)) + 2; c = Combattant(s.nom, (0, 0), 0, 1); c.N = i1 - i0; q = T - i0 * DT; c.libre = [(q, None, 0, None)]; c.chocs = [(q, {a: np.array(b, float) for a, b in V.items()}, 0.9, 1.0)]; c.vrilles = [(q, vrille, 0)]
-        D, H = physique(c, s.D[i0:i1].copy(), s.H[i0:i1].copy()); s.D[it:i1], s.H[it:i1] = D[it - i0:], H[it - i0:]; s.D[i1:], s.H[i1:] = D[-1], H[-1]; s.pied[it:] = 0; s.fin = it; s.vols.append((T, T2)); print(f"  {s.nom} décolle {T:.2f}s, monte à {H[it - i0:, 1].max():.2f} m, retombe en x = {H[-1, 0]:.2f} (parti de {H[it - i0, 0]:.2f}), poitrine {'au ciel' if D[-1, I['torse']][1, 2] > 0 else 'au sol'}"); return s
+        D, H = physique(c, s.D[i0:i1].copy(), s.H[i0:i1].copy(), obs); s.D[it:i1], s.H[it:i1] = D[it - i0:], H[it - i0:]; s.D[i1:], s.H[i1:] = D[-1], H[-1]; s.pied[it:] = 0; s.fin = it; s.vols.append((T, T2)); print(f"  {s.nom} décolle {T:.2f}s, monte à {H[it - i0:, 1].max():.2f} m, retombe en x = {H[-1, 0]:.2f} (parti de {H[it - i0, 0]:.2f}), poitrine {'au ciel' if D[-1, I['torse']][1, 2] > 0 else 'au sol'}"); return s
     def plie(s, T, deg, bas=0.0, monte=0.12, garde=0.3, lache=0.45, cote=0.0):
         """il se plie de `deg` degrés sur la douleur, les genoux cèdent de `bas` mètres ; cote : penche vers sa gauche (+) ou sa droite (−)."""
         s.plis.append((T, np.radians(deg), bas, monte, garde, lache, np.radians(cote))); return s
@@ -72,7 +72,7 @@ class Combattant:
     def pose_cles(s, cles, vers):
         """la statue : un corps droit, posé par clés (jamais une capture). cles [(T, {x, z, bas, dos, tour, cote, tete, regard, G, D}, allure)] ;
         G, D : où va la main, dans le repère du corps qui regarde +z ; allure > 1 : le geste part tard et claque."""
-        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, cap=0.0, haut=0.0, pli=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
+        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, cap=0.0, haut=0.0, pli=0.0, gen=0.0, pas=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
         for k, v0 in etat.items():
             v0 = np.atleast_1d(np.array(v0, float)); X = np.tile(v0, (s.N, 1)); T0, p = -1.0, v0
             for T, d, al in cles:
@@ -87,7 +87,7 @@ class Combattant:
             for o, a in (("cuisse", -3.0), ("jambe", 4.0)): D[:, I[o + g]] = de_vec(np.radians(np.tile([[a, 0, 5.0 * q]], (s.N, 1))))
         H = np.zeros((s.N, 3)); H[:, 1] = 1.005 - f("bas"); P = pose(D, H)
         for g in "GD": deux_os(D, P, I["bras" + g], I["avb" + g], I["main" + g], V[g], np.ones(s.N)); D[:, I["main" + g]] = D[:, I["avb" + g]]; P = pose(D, H)
-        for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.array([q * 0.17, 0.085, 0.03 * q]) + f("pli")[:, None] * np.array([q * 0.10, 0.42 if g == "G" else 0.20, 0.30 if g == "G" else -0.28]), np.ones(s.N))
+        for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.array([q * 0.17, 0.085, 0.03 * q]) + f("pli")[:, None] * np.array([q * 0.10, 0.42 if g == "G" else 0.20, 0.30 if g == "G" else -0.28]) + f("gen")[:, None] * np.array([0, 0.03, -0.42]) + np.stack([0 * t, 0.07 * np.maximum(0, np.sin(f("pas") * 2 * np.pi + (0 if g == "G" else np.pi))), 0.2 * np.cos(f("pas") * 2 * np.pi + (0 if g == "G" else np.pi)) * np.clip(np.abs(np.gradient(f("pas"), DT)) / 0.8, 0, 1)], 1), np.ones(s.N))
         s.D = Y[:, None] @ D; s.H = np.stack([s.depart[0][0] + f("x"), H[:, 1] + f("haut"), s.depart[0][2] + f("z")], 1); s.pied[:] = (f("haut") < 0.02)[:, None]; s.fin = 0; return s
     def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
     def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]

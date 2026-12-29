@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "maelF" ? maelF() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -124,6 +124,20 @@ function spectre(): Morceau[] {
   const pen = (y: number): number => 0.07 * Math.max(0, y - 2.25), bord: Champ = (x, y, z) => { const r = Math.hypot(x, z + 0.01), q = 2.035 + 0.05 * (x / 0.4) ** 2 * 2 - 0.03; return Math.max(r - 0.4, Math.abs(y - q) - 0.014); }, tuyau: Champ = (x, y, z) => Math.max(Math.hypot(x - pen(y) * 1.4, z + 0.01 + pen(y)) - (0.2 + 0.07 * (y - 2.02) + 0.012 * Math.sin((y - 2.02) * 26)), Math.abs(y - 2.31) - 0.3), rub: Champ = (x, y, z) => Math.max(Math.hypot(x, z + 0.01) - 0.218, Math.abs(y - 2.085) - 0.032);
   f.push(faire("chapeau", 0, somme(0.01, bord, tuyau), [-0.46, 1.96, -0.46], [0.46, 2.66, 0.46], 0.0135, TETE, uni("#0F0B18")), faire("ruban", 10, rub, [-0.26, 2.0, -0.26], [0.26, 2.16, 0.26], 0.0115, TETE, () => [0.7, 0.16, 1.9]));
   return f;
+}
+/** L'homme de la règle : celui qui perd son prénom. L'ancien manteau de Minuit, recoloré, et des cheveux courts. */
+function homme(): Morceau[] {
+  const f = minuit().filter((m) => !["chapeau", "ruban", "medailles", "medailles2"].includes(m.nom)), t = (n: string): string => (n === "tete" || n.startsWith("poing") ? "#D9966A" : n === "manteau" ? "#2F7F8A" : n.startsWith("manche") || n.startsWith("epaulette") ? "#2F7F8A" : n.startsWith("parement") || n === "col" ? "#F2D6A0" : n === "cheveux" ? "#3A2418" : n.startsWith("pantalon") ? "#2A3252" : "#1E1A26");
+  return f.map((m) => ({ ...m, c: m.c.map((_, i) => lin(t(m.nom))[i % 3]) as Float32Array }));
+}
+/** Mamie Tonnerre : soixante-douze ans, un chignon gris, un kimono court, un tablier rouge avec un éclair, des manches retroussées. Elle a l'air de rien. */
+function mamie(): Morceau[] {
+  const f: Morceau[] = [], peau = uni("#D9A27C"), gris = uni("#C9CCD8"), kim = uni("#3B4C8A");
+  f.push(faire("tete", 0, somme(0.006, crane, oreilles), [-0.25, 1.62, -0.21], [0.25, 2.1, 0.22], 0.0115, TETE, peau), faire("cou", 0, galet([0, 1.61, -0.004], [0.072, 0.1, 0.068], R0), [-0.12, 1.48, -0.12], [0.12, 1.74, 0.12], 0.013, [TRONC[3], TRONC[4], ...TETE], peau));
+  f.push(faire("kimono", 0, somme(0.03, tronc(0.2, 0.19, 0.135), (x, y, z) => Math.max(Math.abs(x) - 0.21, Math.abs(z) - 0.15, y - 1.1, 0.62 - y)), [-0.36, 0.56, -0.3], [0.36, 1.64, 0.3], 0.0145, [...TRONC, ...EPAULES, JAMBE(1)[0], JAMBE(-1)[0]], (p) => (Math.abs(Math.abs(p[0]) - 0.42 * (1.6 - p[1])) < 0.02 && p[2] > 0.04 && p[1] > 1.2 ? lin("#F2E6D0") : lin("#3B4C8A")), (p) => 0.4 * lis(1.0, 0.65, p[1])));
+  f.push(faire("tablier", 0, somme(0.01, galet([0, 0.98, 0.158], [0.175, 0.32, 0.012], 0.01), galet([0, 1.17, 0], [0.216, 0.034, 0.162], 0.01)), [-0.26, 0.6, -0.2], [0.26, 1.34, 0.24], 0.0115, [TRONC[0], TRONC[1], TRONC[2], JAMBE(1)[0], JAMBE(-1)[0]], (p) => { const y = p[1] - 0.96, x = p[0]; return p[2] > 0.15 && Math.abs(y) < 0.13 && Math.abs(x - (y > 0.02 ? 0.05 - 0.4 * (y - 0.02) : y > -0.02 ? 0.0 : -0.02 - 0.4 * (y + 0.02)) * -1) < 0.028 + (Math.abs(y) < 0.025 ? 0.05 : 0) ? lin("#FFD534") : lin("#D93A3F"); }));
+  for (const s of S) f.push(faire(`bras${s}`, 0, bras(s, -0.006), BA, BB, 0.0125, [...BRAS(s), TRONC[3]], peau), faire(`manche${s}`, 0, B(cote("bras", s), [s * 0.31, 1.5, -0.01], [0.15, 0.09, 0.09], 0.016), BA, BB, 0.0125, [...BRAS(s).slice(0, 2), TRONC[3]], kim), faire(`poing${s}`, 0, poing(s, 0.98), BA, BB, 0.0095, [BRAS(s)[3], { ...BRAS(s)[2], r: 0.035 }], peau), faire(`pantalon${s}`, 0, jambe(s, 0.004), [-0.4, 0, -0.32], [0.4, 1.05, 0.32], 0.0135, JAMBE(s).slice(0, 3), uni("#2A2F4E")), chaussure(s, 0, uni("#8A4A2E")));
+  const cal: Champ = (x, y, z) => Math.max(galet([0, 1.91, -0.016], [0.21, 0.185, 0.196], 0.04)(x, y, z), 0.93 * (1.99 - y + 0.95 * Math.max(-0.4, z - 0.1) * (z < 0.1 ? 1 : 0.2))); f.push(faire("cheveux", 5, somme(0.02, cal, galet([0, 2.17, -0.07], [0.1, 0.085, 0.1], 0.05), pointe([-0.17, 2.24, -0.07], [0.19, 2.1, -0.05], 0.014, 0.01)), [-0.3, 1.6, -0.3], [0.3, 2.34, 0.26], 0.0115, TETE, gris)); return f;
 }
 /** Maël, fin d'arc (Gabriel, 29 déc. : « il a changé, un mec qui a de l'aura ») : cheveux plus longs aux pointes de braise, long manteau blanc à l'ourlet de feu, le bras bandé jusqu'à l'épaule. L'écharpe orange est à part (Echarpe). */
 function maelF(): Morceau[] {

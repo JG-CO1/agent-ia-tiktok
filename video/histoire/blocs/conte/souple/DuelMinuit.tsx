@@ -8,13 +8,14 @@ import { Ciel, Dessin, EnvCiel } from "../atelier/dessin";
 import type { V3 } from "../fleurs/poses";
 import { Souffle } from "./Aura";
 import { CorpsSouple, Echarpe, type EtatCorps } from "./Corps";
-import { CHOCS, ECH, PLANS, T_UP, TEINTE, absent, aura, blanc, brume, brulures, camera, corpsA, creux, decor, ecrase, effets, etire, fantomes, lumieres, manga, mine, ombreMael, origine, planA, poseLocale, souffles, traces, tremble } from "./duel";
+import { CHOCS, CHOCS_RUE, ECH, PLANS, T_UP, TEINTE, absent, aura, blanc, brume, brulures, camera, corpsA, creux, decor, ecrase, effets, etire, fantomes, lumieres, manga, mine, ombreMael, origine, planA, poseLocale, souffles, traces, tremble } from "./duel";
 import { RegleCam, eclaire } from "./Essai";
 import { ecran, passeManga } from "./Manga";
 import { ombre } from "./Episode1";
 
 export const LOOK: Record<string, string> = { mael: "maelF", minuit: "spectre" };
-export const DuelMinuit: React.FC<{ t?: number }> = ({ t: fixe }) => {
+export const DuelMinuit: React.FC<{ t?: number; /** le taxi a déjà été percuté (épisode entier) */ taxi?: boolean }> = ({ t: fixe, taxi }) => {
+  if (taxi) CHOCS_RUE.taxi = -9; else delete CHOCS_RUE.taxi;
   const echelle = window.devicePixelRatio || 1, frame = useCurrentFrame(), { width, height, fps } = useVideoConfig(), t = fixe ?? frame / fps, T = corpsA(t), cam = useMemo(() => camera(t), [t]), fl = decor(t), lu = useMemo(() => lumieres(t), [t]), so = useMemo(() => souffles(t), [t]), gros = !!PLANS[planA(t)].gros, dt = 0.04;
   const vie = useMemo(() => { const L = effets(t, cam), o = ombreMael(t); if (o.vu) ombre(L, o.x, o.z, o.l, -0.55, 1, 0.8, "MAËL"); return L; }, [t, cam]);
   const encre = useMemo(() => passeManga(), []); { const m = manga(t), u = encre.uniforms; u.uR.value = m?.r ?? 0; encre.enabled = !!m; if (m) { (u.uC.value as THREE.Vector2).set(...ecran(m.p, cam, width / height)); u.uP.value.set(width * echelle, height * echelle); (u.uA.value as THREE.Vector3).set(...m.c); u.uG.value = m.g; } }
