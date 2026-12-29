@@ -72,14 +72,14 @@ class Combattant:
     def pose_cles(s, cles, vers):
         """la statue : un corps droit, posé par clés (jamais une capture). cles [(T, {x, z, bas, dos, tour, cote, tete, regard, G, D}, allure)] ;
         G, D : où va la main, dans le repère du corps qui regarde +z ; allure > 1 : le geste part tard et claque."""
-        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
+        t = np.arange(s.N) * DT; V = {}; etat = dict(x=0.0, z=0.0, bas=0.0, dos=0.0, tour=0.0, cote=0.0, tete=0.0, regard=0.0, cap=0.0, haut=0.0, G=(0.27, 0.80, 0.05), D=(-0.27, 0.80, 0.05))
         for k, v0 in etat.items():
             v0 = np.atleast_1d(np.array(v0, float)); X = np.tile(v0, (s.N, 1)); T0, p = -1.0, v0
             for T, d, al in cles:
                 if k not in d: continue
                 b = np.atleast_1d(np.array(d[k], float)); dep = max(T0, T - al); q = lisse((t - dep) / max(T - dep, 1e-3)) ** (1.0 if al > 0.4 else 1.5); m = t >= dep; X[m] = (X[m][:1] if m.any() else p) * (1 - q[m, None]) + b * q[m, None]; T0, p = T, b
             n = np.hanning(9); n /= n.sum(); V[k] = np.stack([np.convolve(np.pad(X[:, i], 4, mode="edge"), n, "valid") for i in range(X.shape[1])], 1)
-        r = 0.6 * np.sin(t * 1.9); f = lambda k: V[k][:, 0]; ax = lambda a, i: de_vec(np.radians(a)[:, None] * np.eye(3)[i]); D = np.tile(np.eye(3), (s.N, 22, 1, 1)); Y = ry(np.full(s.N, float(vers)))
+        r = 0.6 * np.sin(t * 1.9); f = lambda k: V[k][:, 0]; ax = lambda a, i: de_vec(np.radians(a)[:, None] * np.eye(3)[i]); D = np.tile(np.eye(3), (s.N, 22, 1, 1)); Y = ry(float(vers) + np.radians(f("cap")))
         for o, kd in (("dos1", 0.3), ("dos2", 0.6), ("torse", 1.0), ("cou", 1.0), ("tete", 1.0), ("clavG", 1.0), ("clavD", 1.0)): D[:, I[o]] = ax(f("tour") * kd, 1) @ ax((f("dos") + r) * kd, 0) @ ax(f("cote") * kd, 2)
         D[:, I["cou"]] = ax(f("tour") * 0.35, 1) @ ax(f("dos") * 0.7 + f("tete") * 0.4, 0); D[:, I["tete"]] = ax(f("regard"), 1) @ ax(f("dos") * 0.2 + f("tete"), 0) @ ax(f("cote") * 0.4, 2)
         for g, q in (("G", 1), ("D", -1)):
@@ -88,7 +88,7 @@ class Combattant:
         H = np.zeros((s.N, 3)); H[:, 1] = 1.005 - f("bas"); P = pose(D, H)
         for g in "GD": deux_os(D, P, I["bras" + g], I["avb" + g], I["main" + g], V[g], np.ones(s.N)); D[:, I["main" + g]] = D[:, I["avb" + g]]; P = pose(D, H)
         for g, q in (("G", 1), ("D", -1)): deux_os(D, P, I["cuisse" + g], I["jambe" + g], I["pied" + g], np.tile([q * 0.17, 0.085, 0.03 * q], (s.N, 1)), np.ones(s.N))
-        s.D = Y[:, None] @ D; s.H = np.stack([s.depart[0][0] + f("x"), H[:, 1], s.depart[0][2] + f("z")], 1); s.pied[:] = 1; s.fin = 0; return s
+        s.D = Y[:, None] @ D; s.H = np.stack([s.depart[0][0] + f("x"), H[:, 1] + f("haut"), s.depart[0][2] + f("z")], 1); s.pied[:] = (f("haut") < 0.02)[:, None]; s.fin = 0; return s
     def a(s, T): i = min(int(round(T * FPS)), s.N - 1); D, H = s.D[i:i + 1], s.H[i:i + 1]; return D, pose(D, H)
     def xz(s, T): h = s.H[min(int(round(T * FPS)), s.N - 1)]; return h[0], h[2]
 
@@ -316,7 +316,7 @@ def regarde(c, D, H, Pautre, fixes=()):
     for T0, T1, f, L in [*fixes, *[(a - 0.3, b + 0.5, 0.0, 0.7) for a, b in c.vols]]: w = lisse((t - T0) / 0.5) * lisse((T1 - t) / 0.4); k = k * (1 - w) + f * w; lim = lim * (1 - w) + L * w
     k = np.convolve(np.pad(k, 8, mode="edge"), np.hanning(17) / np.hanning(17).sum(), "valid"); av = D[:, I["tete"]][:, :, 2]; d = unit(Pautre[:, I["tete"]] + [0, 0.1, 0] - P[:, I["tete"]] - [0, 0.1, 0]); d = np.stack([np.convolve(np.pad(d[:, i], 12, mode="edge"), np.hanning(25) / np.hanning(25).sum(), "valid") for i in range(3)], 1)
     v = vers_vec(vise(av, unit(d))); m = np.linalg.norm(v, axis=1, keepdims=True); f = k[:, None] * np.minimum(1, lim[:, None] / np.maximum(m, 1e-6)) * lisse((2.6 - m) / 0.5); D[:, I["tete"]] = de_vec(v * f) @ D[:, I["tete"]]; D[:, I["cou"]] = de_vec(v * f * 0.45) @ D[:, I["cou"]]
-def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, reperes=None, place=None):
+def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, reperes=None, place=None, plus=None):
     """demi_tour = dx : tout le combat tourne de 180° et se décale (x du décor = dx - x)."""
     import multiprocessing as mp
     with mp.get_context("fork").Pool(len(cs)) as p: R = {n: (D, H, w) for n, D, H, w in p.map(_un, [(c, obstacles.get(c.nom, ())) for c in cs])}
@@ -339,7 +339,7 @@ def cuire(cs, sortie=None, obstacles={}, demi_tour=None, cote=(), regards={}, re
         for q in COUPS: q["p"] = [round(a + b, 3) for a, b in zip(q["p"], place)]
     if sortie:
         import base64
-        o = {"fps": FPS, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "reperes": {k: round(float(v), 4) for k, v in (reperes or {}).items()}, "pistes": {}}
+        o = {"fps": FPS, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": COUPS, "reperes": {k: round(float(v), 4) for k, v in (reperes or {}).items()}, "pistes": {}, **(plus or {})}
         for n, (D, H) in R.items():
             q = quat(D)
             for i in range(1, len(q)): q[i] = np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -q[i], q[i])

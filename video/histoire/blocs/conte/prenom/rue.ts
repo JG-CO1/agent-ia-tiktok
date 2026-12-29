@@ -19,7 +19,7 @@ export const LAVERIE = { x0: -34, x1: -22, z0: -6.5, z1: 4.5, h: 5.2 }, TRAM = {
 export const HORLOGE: V3 = [45, 10.6, -3.4];
 const TONS = ["#1C2C6E", "#262A72", "#17245C", "#2B2466", "#1A3474", "#221F5A"], VITRES = ["#FFD9A0", "#8FD0FF", "#FFB0D8", "#FFE7B8", "#6FB0FF"];
 /** Un immeuble : `c` = son côté rue (1 : regarde vers +z, −1 : vers −z). */
-function immeuble(L: ListeO, x: number, l: number, h: number, c: 1 | -1, g: number): void {
+export function immeuble(L: ListeO, x: number, l: number, h: number, c: 1 | -1, g: number): void {
   const z = c > 0 ? Z0 : Z1, M = tr(null, [x, 0, z], [0, c > 0 ? 0 : PI, 0]), t = TONS[Math.floor(alea(g) * TONS.length)], B = (p: V3, s: V3, k = t, f: "beton" | "sans" | "lum" | "tole" | "brique" | "lisse" = "beton", lum?: number, n: string | false = false, r?: V3) => bx(L, p, s, k, f, r, M, lum, n);
   B([0, h / 2, -3.05], [l - 0.12, h, 6], t, c > 0 ? "beton" : "sans", undefined, "immeuble"); B([0, h + 0.25, -2.9], [l + 0.1, 0.5, 6.3], nuance(t, 0.7)); B([0, 4.5, 0.12], [l - 0.1, 0.35, 0.5], nuance(t, 1.35));
   const n = Math.max(2, Math.floor(l / 2.1)), e = Math.floor((h - 6) / 2.7);

@@ -8,7 +8,7 @@ import { Ciel, Dessin, EnvCiel } from "../atelier/dessin";
 import { alea, type V3 } from "../fleurs/poses";
 import { Souffle } from "./Aura";
 import { CorpsSouple, type EtatCorps } from "./Corps";
-import { CHOCS, ECH, PLANS, T_KO, T_UP, aura, blanc, brulures, camera, corpsA, creux, decor, effets, etire, lumieres, mine, ombreMael, origine, planA, poseLocale, souffles, traces, tremble } from "./duel";
+import { CHOCS, ECH, PLANS, T_KO, T_UP, TEINTE, absent, aura, blanc, brume, brulures, camera, corpsA, creux, decor, effets, etire, fantomes, lumieres, mine, ombreMael, origine, planA, poseLocale, souffles, traces, tremble } from "./duel";
 import { RegleCam, eclaire } from "./Essai";
 import { ombre } from "./Episode1";
 
@@ -38,7 +38,9 @@ export const DuelMinuit: React.FC<{ t?: number }> = ({ t: fixe }) => {
           <SoleilCine pos={[foyer[0] + (s.dir[0] / ns) * 60, foyer[1] + (s.dir[1] / ns) * 60, foyer[2] + (s.dir[2] / ns) * 60]} cible={foyer} couleur={s.c} i={s.i} zone={14} portee={140} ombre={0} sansOmbre />
           {Array.from({ length: 6 }, (_, i) => lu.lampes?.[i] ?? { p: [0, -80, 0] as V3, c: "#000", i: 0, dd: 1 }).map((q, i) => <pointLight key={i} position={q.p} color={q.c} intensity={q.i} distance={q.dd} decay={2} />)}
           <EnvCiel s={lu.ciel} i={lu.envI} /><Ciel s={lu.ciel} cam={cam.pos} /><Dessin l={fl} /><Dessin l={vie} />
-          {["mael", "minuit"].map((q) => { const o = origine(q, T), e: EtatCorps = { qui: q, pose: poseLocale(q, T), avant: poseLocale(q, Math.max(0.02, T - dt), T), dt, mine: mine(q, t), creux: creux(q, t, T), etire: etire(t), tremble: tremble(q, t), blanc: blanc(q, t), brulures: brulures(q, t, T), traces: traces(q, T), feu: aura(q, t).k, aura: aura(q, t), ...(q === "minuit" && t >= T_UP + 0.02 ? { sans: ["chapeau", "ruban"] } : {}) }; return <group key={q} position={o} scale={ECH[q]}><CorpsSouple e={e} l={l} px={gros ? 4.2 : 3.1} /></group>; })}
+          {brume(t) > 0.01 && <mesh position={[1.6, 14, -4.72]} renderOrder={1}><planeGeometry args={[46, 40]} /><meshBasicMaterial color="#0A1250" transparent opacity={brume(t)} depthWrite={false} /></mesh>}
+          {fantomes(t).map((f, i) => { const p = poseLocale(f.q, f.T), e: EtatCorps = { qui: f.q, pose: p, avant: p, dt, mine: mine(f.q, t), fantome: true, aura: { k: 0.5 * f.k, c: TEINTE[f.q], m: [0, 1.2, 0], km: 0.16 * f.k, r: 1.2, t } }; return <group key={`f${f.q}${i}`} position={f.o} scale={ECH[f.q]}><CorpsSouple e={e} l={l} px={3} reflet={false} /></group>; })}
+          {["mael", "minuit"].filter((q) => !absent(q, t)).map((q) => { const o = origine(q, T), e: EtatCorps = { qui: q, pose: poseLocale(q, T), avant: poseLocale(q, Math.max(0.02, T - dt), T), dt, mine: mine(q, t), creux: creux(q, t, T), etire: etire(t), tremble: tremble(q, t), blanc: blanc(q, t), brulures: brulures(q, t, T), traces: traces(q, T), feu: aura(q, t).k, aura: aura(q, t), ...(q === "minuit" && t >= T_UP + 0.02 ? { sans: ["chapeau", "ruban"] } : {}) }; return <group key={q} position={o} scale={ECH[q]}><CorpsSouple e={e} l={l} px={gros ? 4.2 : 3.1} /></group>; })}
           {so.map((e, i) => <Souffle key={i} e={e} cam={cam} />)}
         </ContexteCinema.Provider>
         <PostCinema r={{ flou: gros ? 0.005 : 0.003, ouverture: 0.0002, ao: 0.55, bloom: 0.24, seuil: 1.25, vignette: 0.3, grain: 0.008, contraste: 1.08, sat: 1.12, chaud: 0 }} cam={cam} frame={frame} />
