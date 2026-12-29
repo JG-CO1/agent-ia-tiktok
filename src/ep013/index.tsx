@@ -1,0 +1,6 @@
+import voix from "../../episodes/ep013/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {pA,pB,pC,pD,pE,pE2,pF,pG,pG2,pH,pH2,pI,pI2,pJ,pK,pL,pM,pN,pO,pO2,pP,pQ,pQ2,pR} from "./actes";
+/** La pièce la plus silencieuse. */
+export const {Film:Film013,DUREE:D013}=film(voix as Voix,({deb,mot})=>[[0,pA,"porte",1.25,-0.6],[deb("rien")-0.05,pB,"rien",1.25,-0.6],[deb("calme")-0.05,pC,"calme",1.25,-0.6],[deb("moins")-0.05,pD,"moins",1.25,-0.6],[deb("zero")-0.05,pE,"zero",1.25,-0.6],[mot("zero","Là")-0.08,pE2,"zero",1.25,-0.6],[deb("respire")-0.05,pF,"respire",1.25,-0.6],[deb("boites")-0.05,pG,"boites",1.35,-0.6],[mot("boites","Posées")-0.08,pG2,"boites",1.25,-0.6],[deb("pics")-0.05,pH,"pics",1.2,-0.6],[mot("pics","et")-0.08,pH2,"pics",1.05,-0.2],[deb("filet")-0.05,pI,"filet",1.2,-0.4],[deb("chantier")-0.05,pI2,"chantier",1.25,-0.6],[deb("crie")-0.05,pJ,"crie",1.25,-0.6],[deb("cherche")-0.05,pK,"cherche",1.25,-0.4],[deb("coeur")-0.05,pL,"coeur",1.25,-0.6],[deb("os")-0.05,pM,"os",1.25,-0.6],[deb("tete")-0.05,pN,"tete",1.25,-0.4],[deb("tombe")-0.05,pO,"tombe",1.2,-0.4],[mot("tombe","Sans")-0.08,pO2,"tombe",1.25,-0.4],[deb("record")-0.05,pP,"record",1.25,-0.6],[deb("silence")-0.05,pQ,"silence",1.2,-0.6],[mot("silence","Quand")-0.08,pQ2,"silence",1.2,-0.6],[deb("toi")-0.05,pR,"toi",1.25,-0.6]],pA);

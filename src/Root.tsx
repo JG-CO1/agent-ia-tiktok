@@ -12,6 +12,7 @@ import {Film009, D009} from "./ep009";
 import {Film010, D010} from "./ep010";
 import {Film011, D011} from "./ep011";
 import {Film012, D012} from "./ep012";
+import {Film013, D013} from "./ep013";
 import {Liens002, DL2} from "./liens002";
 import {Liens001, DL1} from "./liens001";
 import {Longue001, DL} from "./longue001";
@@ -31,7 +32,8 @@ const Racine:React.FC=()=><>
   <Composition id="ep010" component={Film010} width={1080} height={1920} fps={30} durationInFrames={Math.round(D010*30)} defaultProps={{}}/>
   <Composition id="ep011" component={Film011} width={1080} height={1920} fps={30} durationInFrames={Math.round(D011*30)} defaultProps={{}}/>
   <Composition id="ep012" component={Film012} width={1080} height={1920} fps={30} durationInFrames={Math.round(D012*30)} defaultProps={{}}/>
-  {([["liens002-large",Liens002,DL2],["ep012-large",Film012,D012],["ep011-large",Film011,D011],["ep010-large",Film010,D010],["ep009-large",Film009,D009],["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{suite:true}}/>)}
+  <Composition id="ep013" component={Film013} width={1080} height={1920} fps={30} durationInFrames={Math.round(D013*30)} defaultProps={{}}/>
+  {([["ep013-large",Film013,D013],["liens002-large",Liens002,DL2],["ep012-large",Film012,D012],["ep011-large",Film011,D011],["ep010-large",Film010,D010],["ep009-large",Film009,D009],["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{suite:true}}/>)}
   <Composition id="longue001" component={Longue001} width={1920} height={1080} fps={30} durationInFrames={DL}/>
   <Still id="mini-longue001" component={MiniLongue001} width={1920} height={1080}/>
   <Still id="mini-longue002" component={MiniLongue002} width={1920} height={1080}/>
