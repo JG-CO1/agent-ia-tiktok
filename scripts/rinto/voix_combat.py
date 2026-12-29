@@ -22,7 +22,14 @@ EP1 = {"n1": "Il arrête ce coup de poing d'une seule main. L'autre tient sa gla
  "r3": "[calm, deadpan] Y avait la queue.",
  "l5": "[laughing warmly] Ha ha ha !",
  "n9": "Il lui a rendu son dessin. Presque entier. Il manque juste un morceau. Celui où elle avait écrit son prénom."}
-LIGNES.update(EP1)
+# la version « vraie ville » de l'épisode 1 (accord de Gabriel, 29 déc. : 800 crédits au plus pour ces six phrases)
+VILLE = {"v1": "Si quelqu'un lit ce papier, il perd toute sa force.",
+ "v2": "Lui, il en a un. Un seul.",
+ "v3": "Aujourd'hui, à l'école, Lila a dessiné son frère. Et dessous, elle a écrit son prénom.",
+ "v4": "À chaque coin de rue, il retrouve un morceau du dessin. Mais pas celui du prénom.",
+ "b1": "[mocking, amused] Oh, c'est mignon. Donne.",
+ "l6": "[upset, pleading] Rends-le-moi !"}
+LIGNES.update(EP1); LIGNES.update(VILLE)
 if __name__ == "__main__":
     D = Path(sys.argv[1]); D.mkdir(parents=True, exist_ok=True); total = 0
     for c in sys.argv[2].split(","):
