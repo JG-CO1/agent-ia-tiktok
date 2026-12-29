@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Le Dernier Prénom, épisode 1 « Le volet » : l'épisode joué en audio, pour juger les voix et l'histoire avant toute image.
   audio_volet.py <dossier des prises NN_k.mp3> <sortie.wav>      (script : docs/DERNIER-PRENOM-SCENARIO-V4.md)"""
-import subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
@@ -12,13 +12,21 @@ P = Path(sys.argv[1]); X = np.zeros((SR * 240, 2)); BASE = 0.0
 def pose(x, t, g=1.0, pan=0.0):
     a = (pan + 1) * np.pi / 4
     for c, v in ((0, np.cos(a)), (1, np.sin(a))): ajoute(X[:, c], x, max(t, 0), g * v * 1.414)
-t, REP, NOTE = 0.0, [], []
+VX = np.zeros(SR * 240); t, REP, NOTE, MOTS = 0.0, [], [], []; LIG = {k: (q, x) for k, q, x in json.load(open(P / "lignes.json"))}
+def mots(prise, d):
+    al = json.load(open(P / f"{prise}.json")); r, m, u, bal = [], "", 0, False
+    for c, a, b in zip(al["characters"] + [" "], al["character_start_times_seconds"] + [0], al["character_end_times_seconds"] + [0]):
+        bal = bal or c == "["
+        if not bal and not c.isspace(): u = u if m else a; m += c; v = b
+        elif m: (r[-1].__setitem__(0, r[-1][0] + " " + m) if r and re.fullmatch(r"[?!.…]+", m) else r.append([m, round(u + d, 3), round(v + d, 3)])); m = ""
+        if c == "]": bal = False
+    return r
 def dit(prise, avant, db, pan=0.0, loin=0.0):
     """La réplique après `avant` secondes de silence. db : niveau voulu ; un cri reste un cri, un murmure reste un murmure."""
     global t; y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(P / f"{prise}.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "<f4").astype(float)
-    e = np.sqrt(np.convolve(y ** 2, np.ones(1920) / 1920, "same")); k = np.flatnonzero(e > e.max() * .05); y = y[max(0, k[0] - 1500):k[-1] + 5000].copy(); y[-3000:] *= np.linspace(1, 0, 3000); e = np.sqrt(np.convolve(y ** 2, np.ones(1920) / 1920, "same")); y *= 10 ** (db / 20) / np.sqrt((y[e > e.max() * .15] ** 2).mean())
+    e = np.sqrt(np.convolve(y ** 2, np.ones(1920) / 1920, "same")); k = np.flatnonzero(e > e.max() * .05); d0 = max(0, k[0] - 1500); y = y[d0:k[-1] + 5000].copy(); y[-3000:] *= np.linspace(1, 0, 3000); e = np.sqrt(np.convolve(y ** 2, np.ones(1920) / 1920, "same")); y *= 10 ** (db / 20) / np.sqrt((y[e > e.max() * .15] ** 2).mean())
     if loin: y = salle(filtre(y, 180, 7000 - 3500 * loin), .12 + .3 * loin, 1.4, 4200, .2)
-    t += avant; pose(y, t, 1, pan); a = t; t += len(y) / SR - (1.0 if loin else 0); REP.append((a, t)); NOTE.append((prise, round(a, 2), round(t, 2))); return a
+    t += avant; pose(y, t, 1, pan); a = t; i = int(t * SR); VX[i:i + len(y)] += y / (abs(y).max() + 1e-9) * .5; MOTS.append({"qui": LIG[prise[:2]][0], "cle": prise[:2], "a": round(a, 3), "mots": mots(prise, a - d0 / SR)}); t += len(y) / SR - (1.0 if loin else 0); REP.append((a, t)); NOTE.append((prise, round(a, 2), round(t, 2))); return a
 def ting(u, g=.5): pose(tinte(2349.3, 1.8), u, g, .15); pose(medailles(4, .4, int(u * 9)), u + .03, .2, .2)
 def clac(u, g, pan): pose(C.claque(int(u * 90), .08, 300, 2600, .018), u, g, pan); pose(partiels(210, .3, C.BOIS, .05), u, g * .7, pan); pose(C.basse(.2, 130, 70, .02, .05, 1.6), u, g * .6, pan)
 # --- la rue se ferme ; la confidence
@@ -63,3 +71,5 @@ sif = osc(D + .1, 5200)[:N] * .006 * np.interp(T, [coup + .1, coup + .3, coup + 
 for _ in range(3): X = limite(X * 10 ** ((-16 - sonie(X)) / 20))
 X *= .89
 ecrit(sys.argv[2], X, None); print(f"{D:.1f} s, sonie {sonie(X):.1f} LUFS, crête {20 * np.log10(abs(X).max()):.1f} dBFS"); print(NOTE)
+if len(sys.argv) > 3:   # la bouche et les sous-titres : <dossier> voix.wav + minutage.json, puis scripts/bouche.py
+    O = Path(sys.argv[3]); ecrit(O / "voix.wav", np.stack([VX[:N]] * 2, 1), None); json.dump({"duree": D, "phrases": MOTS}, open(O / "minutage.json", "w"), ensure_ascii=False)

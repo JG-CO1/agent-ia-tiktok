@@ -9,10 +9,11 @@ import { SCENES } from "./episode";
 type Mot = [string, number, number];
 const M = paroles.mots as Mot[], ORDRE = paroles.scenes as Array<[string, number, number, number]>;
 /** trois mots au plus à l'écran, jamais à cheval sur deux phrases */
-const GROUPES: Mot[][] = []; { let g: Mot[] = []; M.forEach((m, i) => { g.push(m); const s = M[i + 1], fin = /[.?!,]$/.test(m[0]); if (!s || fin || g.length >= 3 || s[1] - m[2] > 0.35 || g.map((x) => x[0]).join(" ").length + s[0].length > 15) { GROUPES.push(g); g = []; } }); }
+export const grouper = (M: Mot[]): Mot[][] => { const r: Mot[][] = []; let g: Mot[] = []; M.forEach((m, i) => { g.push(m); const s = M[i + 1], fin = /[.?!,…]$/.test(m[0]); if (!s || fin || g.length >= 3 || s[1] - m[2] > 0.35 || g.map((x) => x[0]).join(" ").length + s[0].length > 15) { r.push(g); g = []; } }); return r; };
+const GROUPES = grouper(M);
 export const DUREE_UN = paroles.duree;
-const SousTitres: React.FC<{ t: number }> = ({ t }) => {
-  const i = GROUPES.findIndex((g, k) => t >= g[0][1] - 0.04 && t < Math.min(g[g.length - 1][2] + 0.18, GROUPES[k + 1]?.[0][1] ?? 1e9)); if (i < 0) return null; const g = GROUPES[i], u = t - g[0][1] + 0.04, e = u < 0.1 ? 0.86 + 1.4 * u : 1;
+export const SousTitres: React.FC<{ t: number; groupes?: Mot[][] }> = ({ t, groupes: G = GROUPES }) => {
+  const i = G.findIndex((g, k) => t >= g[0][1] - 0.04 && t < Math.min(g[g.length - 1][2] + 0.18, G[k + 1]?.[0][1] ?? 1e9)); if (i < 0) return null; const g = G[i], u = t - g[0][1] + 0.04, e = u < 0.1 ? 0.86 + 1.4 * u : 1;
   return <AbsoluteFill style={{ alignItems: "center", top: "69%", height: "auto" }}><div style={{ transform: `scale(${e})`, fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 82, lineHeight: 1.08, textAlign: "center", maxWidth: 940, whiteSpace: "nowrap", WebkitTextStroke: "16px #0A0B22", paintOrder: "stroke fill", letterSpacing: -1 }}>{g.map((m, k) => <span key={k} style={{ color: t >= m[1] - 0.03 && (k === g.length - 1 || t < g[k + 1][1] - 0.03) ? "#FF9A2E" : "#FFFFFF" }}>{(k ? " " : "") + m[0].replace(/ ([?!])/g, "\u00a0$1").replace(/[.,]$/, "")}</span>)}</div></AbsoluteFill>;
 };
 export const EpisodeUn: React.FC<{ t?: number }> = ({ t: fixe }) => {
