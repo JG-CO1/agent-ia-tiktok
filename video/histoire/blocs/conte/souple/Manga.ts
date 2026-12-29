@@ -26,7 +26,7 @@ void main() { vec4 o = texture2D(tDiffuse, vUv); gl_FragColor = o; if (uR <= 0.0
   // les traits de vitesse, au bord du cadre, qui filent vers le coup
   float s = floor(a * 38.0), w = h1(s), loin = smoothstep(0.20 + 0.16 * w, 0.42 + 0.22 * w, r), f = abs(fract(a * 38.0) - 0.5); if (w > 0.45) m = mix(m, w > 0.74 ? papier : vec3(0.0), loin * step(f, 0.10 + 0.32 * h1(s + 7.0) * smoothstep(0.3, 1.0, r)));
   if (bord < 0.012) m = vec3(0.0); else if (bord < 0.022) m = papier;
-  gl_FragColor = vec4(m * m * 1.9, o.a); }`;
+  gl_FragColor = vec4(m * m * 1.25, o.a); }`;
 export const passeManga = (): ShaderPass => new ShaderPass({ uniforms: { tDiffuse: { value: null }, uC: { value: new THREE.Vector2(0.5, 0.5) }, uP: { value: new THREE.Vector2(1, 1) }, uR: { value: 0 }, uG: { value: 1 }, uA: { value: new THREE.Vector3(1, 0.5, 0.1) } }, vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: FRAG });
 export type EtatManga = { /** point de contact (monde) */ p: V3; /** 0 : rien ; 1 : la hauteur de l'écran */ r: number; c: V3; g: number };
 /** Où tombe un point du monde à l'écran (0..1, y vers le haut). */
