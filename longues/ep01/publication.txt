@@ -24,4 +24,4 @@ Vrai ou faux ? Les personnages sont inventés, mais les coutumes viennent d'un v
 #Histoire #Égypte #EtSiTuVivais #Animation3D #Storytime
 
 À COCHER : contenu généré ou modifié par IA. Langue : français. Aucun lien ni mention de jeu.
-MINIATURES : miniatures/miniature_1.jpg (à utiliser), miniatures/miniature_2.jpg (en réserve ou pour un test A/B). Style demandé par Gabriel : gros rond rouge, flèches, texte énorme.
+MINIATURES : miniatures/miniature_3.jpg (à utiliser : avant / après), miniature_1.jpg et miniature_2.jpg en réserve ou pour un test A/B.
