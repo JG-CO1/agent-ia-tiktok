@@ -42,6 +42,9 @@ a = m("G2")
 while a < m("H1") - 1: met(C.claque(int(a * 100), .04, 900, 6500, .007), a, .05 + .10 * R.random() ** 2, 1.6 * R.random() - .8); a += .05 + .22 * R.random()
 
 # — A. l'accroche —
+DEC, SOL = 1.55, 2.95  # mêmes instants que dans plans.ts : le sourcil se décroche, puis touche le sol
+[met(C.claque(300 + i, .16, 900, 5200, .05), .5 + .17 * i, .12 + .02 * i, .3) for i in range(6)]; met(C.claque(310, .2, 500, 6000, .03), DEC, .34); met(balaye(1.35, 92, lambda z: 1500 * (.16 ** (z / 1.35)), .5) * temps(1.35) / 1.35, DEC + .04, .26)
+met(boum(1.8, (70, 26)), SOL - .02, .85); met(C.claque(311, .5, 120, 1800, .12), SOL, .50); met(oh(1.0, 12, 380), SOL + .05, .16)
 met(boum(), 0, .50); souffle(1.0, 2.0, 420, .34); [souffle(1.6 + .34 * i, .26, 700 + 120 * i, .14, .8 * (-1) ** i) for i in range(4)]; met(monte(1.2, 300, 1900), m("A2") - 1.3, .16); met(boum(1.2, (80, 34)), m("A2") - .02, .42)
 for k in (0, 2, 4): met(C.claque(80 + k, .1, 300, 2200, .02), m("A3", k) - .06, .30); met(boum(.7, (110, 45)), m("A3", k) - .05, .30)
 met(P.tinte(1568, 1.2), m("A3", 7), .10); souffle(m("A6") - .1, .8, 520, .30); met(monte(1.6, 200, 1400), fin("A7") - .9, .16); a = fin("A7") + .25; met(boum(1.8), a, .50); [met(corde(f, 1.4), a + .07 * i, .16, .4 * (-1) ** i) for i, f in enumerate((293.7, 311.1, 370, 440, 587.3))]; met(tambour(), a + .30, .4); met(tambour(110), a + .45, .3)
