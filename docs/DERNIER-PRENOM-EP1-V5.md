@@ -1,6 +1,6 @@
 # Épisode 1, nouvelle histoire (31 décembre 2026)
 
-**Validée par Gabriel le 31 décembre 2026.** Voix et scènes faites, rendu en cours ; rien n'est publié sans son accord. Remplace le déroulé de l'épisode 1 de la V4 ; les épisodes 2 à 6 et la fin B ne changent pas. Durée visée : 1 min 55 (au lieu de 2 min 38).
+**Validée par Gabriel le 31 décembre 2026.** Voix et scènes faites, rendu terminé ; rien n'est publié sans son accord. Remplace le déroulé de l'épisode 1 de la V4 ; les épisodes 2 à 6 et la fin B ne changent pas. Durée visée : 1 min 55 (au lieu de 2 min 38).
 
 Demandes de Gabriel : premier plan super impactant, commencer par la fin puis revenir en arrière ; une question au début dont la réponse n'arrive qu'à la fin ; Minuit arrive de façon épique, il sort de l'ombre ; chambre, arrivée et coup à revoir.
 
