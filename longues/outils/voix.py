@@ -28,6 +28,7 @@ else:
         for c, d in co + [(len(y), len(y))]:
             p = y[p0:c]; p0 = d; z = p if z is None else np.concatenate([z[:-fo], z[-fo:] * np.linspace(1, 0, fo) + p[:fo] * np.linspace(0, 1, fo), p[fo:]])
         ecrit(tmp, z, None); z = lit(tmp, f"atempo={VIT}")
+        f = z[np.abs(z) > .02]; z *= min(2.0, max(.5, .11 / (np.sqrt(np.mean(f ** 2)) + 1e-9)))   # tous les personnages au même volume
         def pos(u): n = [(d - c) / SR for c, d in co if (u - a) * SR >= d - 1]; return (u - a - sum(n) - fo / SR * len(n)) / VIT
         t += AV.get(i, 0); out[int(t * SR):int(t * SR) + len(z)] += z; m = [[w, round(t + pos(u), 3), round(t + pos(v), 3)] for w, u, v in M]
         E.append({"id": i, "qui": q, "t0": m[0][1], "t1": m[-1][2], "mots": m}); t = m[-1][2] + .16 + AP.get(i, 0)
