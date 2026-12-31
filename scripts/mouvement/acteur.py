@@ -74,7 +74,7 @@ class Acteur:
     def vie(s):
         """un humain dessous : la marche et la course suivent les pas déjà posés, à l'arrêt le corps respire, change d'appui, et parle avec les épaules"""
         f, N, t = s.f, s.N, s.t; g = sum(map(ord, s.nom)); c = np.radians(f["cap"]); v = (np.gradient(f["x"], DT) * np.sin(c) + np.gradient(f["z"], DT) * np.cos(c)) / s.e; bas = (1 - np.clip(f["gen"] * 2, 0, 1)) * (1 - np.clip(f["assis"] * 2, 0, 1)) * (f["haut"] < .02)
-        va = flou(lisse((v - .3) / .5) * bas * (1 - lisse((np.abs(np.gradient(f["cap"], DT)) - 110) / 90)), 25) * VIE; lent, vite = MARCHES[s.nom]; m = lisse((v - 1.1) / 2.4) * (lent != vite); amp = 1 - .24 * m
+        va = flou(lisse((np.minimum(v, flou(v, 61)) - .3) / .5) * bas * (1 - lisse((np.abs(np.gradient(f["cap"], DT)) - 110) / 90)), 25) * VIE * s.marche; lent, vite = MARCHES[s.nom]; m = lisse((v - 1.1) / 2.4) * (lent != vite); amp = 1 - .24 * m
         u = np.cumsum(np.maximum(v, 0) / (amp * (FOULEE[lent] * (1 - m) + FOULEE[vite] * m))) * DT; a, b = geste(lent, u), geste(vite, u); pas = melq(a[0], b[0], m[:, None, None]); hp = (a[1] - GESTES[lent + ".h"].mean(0)) * (1 - m)[:, None] + (b[1] - GESTES[vite + ".h"].mean(0)) * m[:, None]
         # hauteur du pied le plus bas : le temps de vol de la course ; et quel pied porte
         pi = lambda n: (lambda y, x: np.stack([np.interp(x, np.arange(len(y)), y[:, q]) - y.min() for q in (0, 1)], 1))(GESTES[n + ".p"][..., 1].astype(float), (u % 1) * (len(GESTES[n + ".p"]) - 1))
