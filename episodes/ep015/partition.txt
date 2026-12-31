@@ -1,0 +1,96 @@
+140 15 45 0,-4,3,-2
+Z 0.0 pdkcxs
+Z bouche-0.05 mb 0 0.05
+Z bouche:Avec-0.05 dkcx
+Z guerre-0.05 dkcx
+Z guerre:qui-0.05 pdkcxs
+Z turc-0.05 mbkx
+Z bleus-0.05 pbkcx 3
+Z bleus:136,6-0.05 pdkcxs 3
+Z rouges-0.05 dkx -2
+Z rouges:Vingt-huit-0.05 dkcxh -2
+Z dixieme-0.05 pbkx 3
+Z dixieme:Un-0.05 mb 3
+Z vicieux-0.05 m
+Z vicieux:Attends-0.05 dkx -3
+Z dix-0.05 pbkx
+Z dix:fois-0.7 pdkcxs 2
+Z sirene-0.05 mbkx
+Z sirene:avion-0.05 dkcx
+Z oreille-0.05 dx -3
+Z souffle-0.05 dkcx -2
+Z souffle:Tout-0.05 n -2 0.1
+Z trois-0.05 -
+Z record-0.02 pdkcxs 4
+Z passe-0.05 pdkcxs 4
+Z gars-0.05 mb 0 0.1
+Z gars:tout-0.02 -
+Z seisme-0.05 pdkcxs 3
+Z toi-0.05 m
+Z toi:Ensemble-0.05 pdkcxs 2
+Z toi:Il-0.05 pbkcx
+boum 0.05 v=1.7
+foule 0.0 d=2.2 v=1.3
+moteur 0.0 d=1.8 v=1.0
+whoosh bouche:machines d=0.6 v=0.9
+foule bouche:bouche d=0.7 v=1.1
+impact bouche:bouche v=1.0
+impact guerre:guerre v=1.3
+foule guerre:qui d=1.6 v=1.0
+montee turc:Presque+0.5 d=0.6 v=0.5
+impact turc:Presque+0.5 v=0.9
+impact bleus:2013 v=0.9
+boum bleus:explosent v=1.7
+foule bleus:explosent d=1.6 v=1.2
+ding bleus:136,6 n=88 v=1.0
+impact rouges:mal v=1.0
+whoosh rouges:mal d=0.6 v=0.9
+defile rouges:Vingt-huit d=0.9 v=1.0
+foule rouges:137,5 d=1.2 v=1.2
+ding rouges:137,5 n=88 v=1.0
+gel dixieme:Décembre v=0.7 d=0.9
+foule dixieme:137,6 d=1.5 v=1.1
+ding dixieme:137,6 n=90 v=1.0
+pop dixieme:dixième f=900 v=1.2
+descente dixieme:mesquinerie d=0.6 v=0.6
+pop vicieux:dixième f=800
+pop vicieux:rien f=300
+impact vicieux:vicieux v=1.2
+grondement vicieux:Attends d=1.8 v=0.6
+ding dix:plus n=80 v=0.6
+impact dix:pas v=0.8
+impact dix:fois v=1.1
+foule dix:puissance d=0.7 v=1.2
+boum dix:puissance v=1.4
+corne sirene:sirène v=0.4
+impact sirene:cent v=0.7
+moteur sirene:décolle d=1.6 v=1.3
+impact sirene:quarante v=0.9
+impact oreille:quarante v=0.8
+splat oreille:abîmer v=0.9
+descente oreille:oreille d=0.7 v=0.7
+impact souffle:2014 v=1.1
+impact souffle:rouges v=0.8
+impact souffle:rouges+0.5 v=0.8
+whoosh souffle:prend d=1.1 v=1.3
+boum trois:Trois v=1.0
+boum trois:Deux v=1.2
+boum trois:Un. v=1.4
+boum record:142,2 v=2.2
+foule record:142,2 d=3.6 v=1.7
+ding record:142,2+0.1 n=92 v=1.0
+whoosh passe:doubler d=0.8 v=1.1
+foule gars:allez d=0.3 v=0.7
+tic gars:deux v=0.8
+pop gars:trop f=280 v=0.8
+foule seisme:fête d=1.6 v=1.2
+impact seisme:fête v=1.2
+impact seisme:fête+0.45 v=1.2
+defile seisme:sismographes d=0.8 v=0.8
+grondement seisme:sismographes d=1.6 v=1.0
+pop toi:rien f=300 v=0.8
+foule toi:Ensemble d=2.0 v=1.5
+boum toi:bat v=1.7
+descente toi:réacteur d=0.8 v=0.8
+ding toi:combien n=84 v=0.7
+foule toi:stade d=0.9 v=0.8

@@ -1,0 +1,88 @@
+96 18 41 0,-4,-2,3
+Z 0.0 n
+Z canon:C'était-0.05 dkx
+Z dublin-0.05 mb 3
+Z dublin:explosait-0.05 dkcx 3
+Z date-0.05 mbx 0
+Z date:Le-0.05 dkx -2
+Z heure-0.05 m 0 0.1
+Z heure:L'île-0.05 -
+Z heure:s'ouvre pdkcxs 0
+Z bateau-0.05 dkx
+Z bateau:Plus-0.05 n -2
+Z mesure-0.05 dkcx 0
+Z moteur-0.05 pdkcx 2
+Z moteur:Et-0.05 dkx -2
+Z ocean-0.05 pbkcx 3
+Z ocean:Ça-0.05 mbkx 3
+Z ile-0.05 pbx 0
+Z personne-0.05 n -2
+Z personne:Mais-0.05 d -2
+Z paris-0.05 mbkx 0
+Z paris:Les-0.05 pdkcx 2
+Z repasse-0.05 n 0 0.05
+Z repasse:repasse-0.1 dkcx 2
+Z tour-0.05 pbkcx 3
+Z tour:Une-0.05 pdkcxs 3
+Z cloche-0.05 pn 3 0.3
+Z morts-0.05 n -4
+Z histoire-0.05 n -4
+Z boucle-0.05 nm 0
+boum 0.0 v=1.3
+boum canon:canon v=1.0
+tonnerre canon:canon+0.1 v=0.7
+boum canon:île v=1.6
+tonnerre canon:île+0.1 v=1.0
+impact canon:4 v=1.0
+ding dublin:Boston n=80 v=0.6
+boum dublin:explosait v=1.7
+whoosh dublin:que d=1.2 v=0.7
+pop dublin:l'Irlande f=640
+corne date v=0.5
+impact date:1883 v=1.0
+grondement date:Le d=2.0 v=0.9
+impact date:Krakatoa v=1.2
+tic heure+0.1 v=1.0
+tic heure+0.5 v=1.0
+tic heure+0.9 v=1.0
+tic heure+1.3 v=1.0
+boum heure:s'ouvre v=2.6
+tonnerre heure:s'ouvre+0.2 v=1.8
+debris heure:s'ouvre+0.2 d=1.4 v=1.1
+corne bateau:bateau v=0.5
+boum bateau:bateau+0.35 v=1.5
+whoosh bateau:bateau+0.3 d=0.9 v=1.1
+montee mesure:172+0.05 d=0.8 v=0.7
+boum mesure:172+0.08 v=1.6
+moteur moteur d=1.8 v=1.4
+impact moteur:cent v=1.0
+moteur moteur:Et d=1.2 v=0.7
+ding moteur:deux n=78 v=0.7
+whoosh ocean d=1.4 v=0.8
+whoosh ocean:traverse d=1.6 v=1.2
+plouf ocean:l'océan v=0.6
+ding ocean:quatre n=84 v=0.8
+boum ile:canons v=1.0
+boum ile:canons+0.35 v=0.8
+whoosh personne:toujours d=1.0 v=0.5
+whoosh paris:arrive d=1.0 v=0.7
+ding paris:Europe n=83 v=0.7
+impact paris:sautent v=1.3
+pop paris:sautent f=700 v=1.2
+defile repasse:trente-quatre d=1.0 v=0.7
+whoosh repasse:repasse-0.4 d=0.9 v=1.5
+impact repasse:repasse v=1.1
+whoosh tour d=1.4 v=0.7
+whoosh tour:Une d=0.8 v=1.0
+ding tour:Une n=80 v=0.9
+whoosh tour:Deux d=0.8 v=1.0
+ding tour:Deux n=84 v=0.9
+whoosh tour:Trois d=0.8 v=1.0
+ding tour:Trois n=87 v=1.0
+ding cloche:cinq n=60 v=1.4
+ding cloche:sonne n=60 v=1.8
+ding cloche:sonne+0.75 n=60 v=1.4
+grondement morts d=3.0 v=1.0
+whoosh morts:vagues d=1.8 v=0.8
+grondement histoire d=2.4 v=0.4
+boum boucle:canon v=0.7

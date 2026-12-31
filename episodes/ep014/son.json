@@ -1,0 +1,463 @@
+{
+"bpm": 126,
+"graine": 14,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+43,
+50,
+55,
+58
+],
+[
+41,
+48,
+53,
+57
+],
+[
+39,
+46,
+51,
+55
+],
+[
+46,
+53,
+58,
+62
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+62,
+70,
+67,
+74,
+70,
+67,
+62,
+79
+],
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+],
+[
+58,
+66,
+63,
+70,
+66,
+63,
+58,
+75
+],
+[
+65,
+73,
+70,
+77,
+73,
+70,
+65,
+82
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "taille-0.05",
+"couches": "dkcx"
+},
+{
+"de": "taille-0.05",
+"a": "arme-0.05",
+"couches": "mbkx"
+},
+{
+"de": "arme-0.05",
+"a": "gant-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "gant-0.05",
+"a": "western-0.05",
+"couches": "dkcx"
+},
+{
+"de": "western-0.05",
+"a": "attend-0.05",
+"couches": "mbkx",
+"ton": -2
+},
+{
+"de": "attend-0.05",
+"a": "attend:Et-0.1",
+"couches": "n",
+"ton": -2,
+"coupe": 0.1
+},
+{
+"de": "jet-0.05",
+"a": "bulle-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "bulle-0.05",
+"a": "ecrase-0.05",
+"couches": "mbx"
+},
+{
+"de": "ecrase-0.05",
+"a": "soleil-0.05",
+"couches": "dkx",
+"ton": -3,
+"coupe": 0.12
+},
+{
+"de": "soleil-0.05",
+"a": "pizza-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "pizza-0.05",
+"a": "eclair-0.05",
+"couches": "pbkx"
+},
+{
+"de": "eclair-0.05",
+"a": "resume-0.05",
+"couches": "mb"
+},
+{
+"de": "resume-0.05",
+"a": "resume:Et-0.05",
+"couches": "pdkcx"
+},
+{
+"de": "resume:Et-0.05",
+"a": "bruit-0.05",
+"couches": "m"
+},
+{
+"de": "bruit-0.05",
+"a": "bruit:Mais-0.05",
+"couches": "dkcx"
+},
+{
+"de": "bruit:Mais-0.05",
+"a": "echelle-0.05",
+"couches": "mb"
+},
+{
+"de": "echelle-0.05",
+"a": "reste-0.05",
+"couches": "pbkx"
+},
+{
+"de": "reste-0.05",
+"a": "poisson-0.05",
+"couches": "pdkcx",
+"ton": 2
+},
+{
+"de": "poisson-0.05",
+"a": "voisin-0.05",
+"couches": "mbx"
+},
+{
+"de": "voisin-0.05",
+"a": "toi-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "toi-0.05",
+"a": "FIN-0.02",
+"couches": "dkcx"
+}
+],
+"bruitages": [
+{
+"s": "clic",
+"t": 0.1,
+"v": 2.2
+},
+{
+"s": "boum",
+"t": 0.1,
+"v": 1.7
+},
+{
+"s": "bulles",
+"t": 0.2,
+"d": 1.2,
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "clac:raide",
+"v": 1.1
+},
+{
+"s": "pop",
+"t": "taille:doigt",
+"f": 560.0
+},
+{
+"s": "ding",
+"t": "arme:pistolet",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "arme:pince",
+"f": 420.0,
+"v": 1.2
+},
+{
+"s": "pop",
+"t": "gant:petite",
+"f": 900.0
+},
+{
+"s": "impact",
+"t": "gant:énorme",
+"v": 1.3
+},
+{
+"s": "impact",
+"t": "gant:boxe",
+"v": 1.4
+},
+{
+"s": "whoosh",
+"t": "western",
+"d": 1.0,
+"v": 0.6
+},
+{
+"s": "montee",
+"t": "attend:Elle+1.6",
+"d": 1.2,
+"v": 0.6
+},
+{
+"s": "clic",
+"t": "attend:clac",
+"v": 2.4
+},
+{
+"s": "boum",
+"t": "attend:clac",
+"v": 2.1
+},
+{
+"s": "whoosh",
+"t": "jet:jet",
+"d": 0.7,
+"v": 1.2
+},
+{
+"s": "defile",
+"t": "jet:presque",
+"d": 0.6,
+"v": 0.6
+},
+{
+"s": "bulles",
+"t": "bulle:derrière",
+"d": 1.0,
+"v": 0.9
+},
+{
+"s": "pop",
+"t": "bulle:bulle",
+"f": 300.0,
+"v": 1.4
+},
+{
+"s": "montee",
+"t": "ecrase:l'écrase+0.7",
+"d": 0.8,
+"v": 0.7
+},
+{
+"s": "splat",
+"t": "ecrase:coup",
+"v": 1.2
+},
+{
+"s": "boum",
+"t": "soleil:éclate",
+"v": 2.0
+},
+{
+"s": "whoosh",
+"t": "soleil:Soleil",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "pop",
+"t": "pizza:pizza",
+"f": 600.0
+},
+{
+"s": "tonnerre",
+"t": "eclair:éclair",
+"v": 0.7
+},
+{
+"s": "whoosh",
+"t": "resume:jet",
+"d": 0.35,
+"v": 0.8
+},
+{
+"s": "ding",
+"t": "resume:éclair",
+"n": 92,
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "resume:explosion",
+"v": 1.3
+},
+{
+"s": "bulles",
+"t": "resume:tranquille",
+"d": 0.9,
+"v": 0.5
+},
+{
+"s": "montee",
+"t": "bruit:210",
+"d": 0.6,
+"v": 0.25
+},
+{
+"s": "impact",
+"t": "bruit:210+0.25",
+"v": 1.3
+},
+{
+"s": "plouf",
+"t": "bruit:sous",
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "echelle:sous",
+"f": 420.0
+},
+{
+"s": "pop",
+"t": "echelle:compte",
+"f": 560.0
+},
+{
+"s": "descente",
+"t": "echelle:t'enlèves",
+"d": 0.6,
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "echelle:soixante",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "reste:cent",
+"v": 1.0
+},
+{
+"s": "clic",
+"t": "reste:main",
+"v": 1.5
+},
+{
+"s": "clic",
+"t": "reste:main+0.3",
+"v": 1.5
+},
+{
+"s": "tic",
+"t": "poisson:calcul",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "poisson:assommé",
+"v": 1.1
+},
+{
+"s": "clic",
+"t": "voisin:claquent",
+"v": 1.6
+},
+{
+"s": "clic",
+"t": "voisin:claquent+0.35",
+"v": 1.6
+},
+{
+"s": "clic",
+"t": "voisin:claquent+0.7",
+"v": 1.6
+},
+{
+"s": "clic",
+"t": "voisin:claquent+1.05",
+"v": 1.6
+},
+{
+"s": "pop",
+"t": "toi:personne",
+"f": 380.0
+},
+{
+"s": "whoosh",
+"t": "toi:piques",
+"d": 0.5,
+"v": 0.8
+},
+{
+"s": "clic",
+"t": "toi$-0.02",
+"v": 2.2
+}
+]
+}

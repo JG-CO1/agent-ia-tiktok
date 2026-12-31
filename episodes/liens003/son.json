@@ -1,0 +1,368 @@
+{
+"bpm": 120,
+"graine": 3,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+45,
+52,
+57,
+60
+],
+[
+41,
+48,
+53,
+57
+],
+[
+48,
+55,
+60,
+64
+],
+[
+43,
+50,
+55,
+59
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+64,
+72,
+69,
+76,
+72,
+69,
+64,
+81
+],
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+],
+[
+67,
+75,
+72,
+79,
+75,
+72,
+67,
+84
+],
+[
+62,
+70,
+67,
+74,
+70,
+67,
+62,
+79
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "bouton:Au-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "bouton:dernier-0.2",
+"a": "piege-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "piege-0.05",
+"a": "piege:piège-0.05",
+"couches": "mbkx"
+},
+{
+"de": "piege:piège-0.05",
+"a": "piege:Allez-0.05",
+"couches": "d",
+"ton": -3,
+"coupe": 0.1
+},
+{
+"de": "piege:Allez-0.05",
+"a": "v2-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "v2-0.05",
+"a": "v3-0.05",
+"couches": "pbkcx"
+},
+{
+"de": "v3-0.05",
+"a": "v4-0.05",
+"couches": "pdkcx",
+"ton": 2
+},
+{
+"de": "v4-0.05",
+"a": "v5-0.05",
+"couches": "dkx",
+"ton": -5
+},
+{
+"de": "v5-0.05",
+"a": "v6-0.05",
+"couches": "pdkcx",
+"ton": 3
+},
+{
+"de": "v6-0.05",
+"a": "bilan-0.05",
+"couches": "dkcxh",
+"ton": -2
+},
+{
+"de": "bilan-0.05",
+"a": "bilan:coupe+0.55",
+"couches": "pbkcx",
+"coupe": 0.6
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.0,
+"v": 1.6
+},
+{
+"s": "defile",
+"t": 0.05,
+"d": 1.6,
+"v": 0.7
+},
+{
+"s": "ding",
+"t": "bouton:six",
+"n": 88,
+"v": 0.8
+},
+{
+"s": "coeur",
+"t": "bouton:premier",
+"v": 1.8
+},
+{
+"s": "coeur",
+"t": "bouton:premier+0.9",
+"v": 1.8
+},
+{
+"s": "montee",
+"t": "bouton:dernier+0.15",
+"d": 0.4,
+"v": 0.8
+},
+{
+"s": "boum",
+"t": "bouton:dernier+0.15",
+"v": 1.8
+},
+{
+"s": "whoosh",
+"t": "bouton:tour",
+"d": 1.2,
+"v": 1.0
+},
+{
+"s": "defile",
+"t": "piege:milieu",
+"d": 0.4,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "piege:piège",
+"v": 1.4
+},
+{
+"s": "defile",
+"t": "piege:tourne-0.3",
+"d": 0.5,
+"v": 0.9
+},
+{
+"s": "tic",
+"t": "v2+0.42",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "v2+0.42",
+"v": 1.4
+},
+{
+"s": "plouf",
+"t": "v2:plonge",
+"v": 0.9
+},
+{
+"s": "clic",
+"t": "v2:méfie",
+"v": 1.6
+},
+{
+"s": "clic",
+"t": "v2:méfie+0.5",
+"v": 1.6
+},
+{
+"s": "tic",
+"t": "v3+0.42",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "v3+0.42",
+"v": 1.4
+},
+{
+"s": "foule",
+"t": "v3:crier-0.05",
+"d": 0.6,
+"v": 1.8
+},
+{
+"s": "tic",
+"t": "v4+0.42",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "v4+0.42",
+"v": 1.4
+},
+{
+"s": "clic",
+"t": "v4:piège",
+"v": 2.2
+},
+{
+"s": "clic",
+"t": "v4:piège+0.9",
+"v": 1.8
+},
+{
+"s": "tic",
+"t": "v5+0.42",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "v5+0.42",
+"v": 1.4
+},
+{
+"s": "moteur",
+"t": "v5:moteurs",
+"d": 0.9,
+"v": 1.6
+},
+{
+"s": "grondement",
+"t": "v5:moteurs",
+"d": 0.9,
+"v": 1.2
+},
+{
+"s": "tic",
+"t": "v6+0.42",
+"v": 1.6
+},
+{
+"s": "boum",
+"t": "v6+0.42",
+"v": 1.5
+},
+{
+"s": "tonnerre",
+"t": "v6:personne",
+"v": 1.4
+},
+{
+"s": "grondement",
+"t": "v6:personne",
+"d": 1.4,
+"v": 1.0
+},
+{
+"s": "coeur",
+"t": "bilan:cœur",
+"v": 1.6
+},
+{
+"s": "ding",
+"t": "bilan:sonne",
+"n": 60,
+"v": 1.4
+},
+{
+"s": "defile",
+"t": "bilan:coupe",
+"d": 0.5,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "bilan:coupe+0.55",
+"v": 0.9
+},
+{
+"s": "coeur",
+"t": "fin",
+"v": 1.7
+},
+{
+"s": "coeur",
+"t": "fin+0.85",
+"v": 1.7
+},
+{
+"s": "coeur",
+"t": "fin+1.7",
+"v": 1.9
+},
+{
+"s": "coeur",
+"t": "fin:toi+0.1",
+"v": 2.2
+}
+]
+}

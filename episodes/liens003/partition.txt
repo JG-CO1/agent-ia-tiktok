@@ -1,0 +1,53 @@
+120 3 45 0,-4,3,-2
+Z 0.0 pbkcx
+Z bouton:Au-0.05 -
+Z bouton:dernier-0.2 pdkcxs 2
+Z piege-0.05 mbkx
+Z piege:piège-0.05 d -3 0.1
+Z piege:Allez-0.05 pbkcx
+Z v2-0.05 pbkcx
+Z v3-0.05 pdkcx 2
+Z v4-0.05 dkx -5
+Z v5-0.05 pdkcx 3
+Z v6-0.05 dkcxh -2
+Z bilan-0.05 pbkcx 0 0.6
+Z bilan:coupe+0.55 -
+boum 0.0 v=1.6
+defile 0.05 d=1.6 v=0.7
+ding bouton:six n=88 v=0.8
+coeur bouton:premier v=1.8
+coeur bouton:premier+0.9 v=1.8
+montee bouton:dernier+0.15 d=0.4 v=0.8
+boum bouton:dernier+0.15 v=1.8
+whoosh bouton:tour d=1.2 v=1.0
+defile piege:milieu d=0.4 v=0.9
+impact piege:piège v=1.4
+defile piege:tourne-0.3 d=0.5 v=0.9
+tic v2+0.42 v=1.6
+boum v2+0.42 v=1.4
+plouf v2:plonge v=0.9
+clic v2:méfie v=1.6
+clic v2:méfie+0.5 v=1.6
+tic v3+0.42 v=1.6
+boum v3+0.42 v=1.4
+foule v3:crier-0.05 d=0.6 v=1.8
+tic v4+0.42 v=1.6
+boum v4+0.42 v=1.4
+clic v4:piège v=2.2
+clic v4:piège+0.9 v=1.8
+tic v5+0.42 v=1.6
+boum v5+0.42 v=1.4
+moteur v5:moteurs d=0.9 v=1.6
+grondement v5:moteurs d=0.9 v=1.2
+tic v6+0.42 v=1.6
+boum v6+0.42 v=1.5
+tonnerre v6:personne v=1.4
+grondement v6:personne d=1.4 v=1.0
+coeur bilan:cœur v=1.6
+ding bilan:sonne n=60 v=1.4
+defile bilan:coupe d=0.5 v=0.9
+impact bilan:coupe+0.55 v=0.9
+coeur fin v=1.7
+coeur fin+0.85 v=1.7
+coeur fin+1.7 v=1.9
+coeur fin:toi+0.1 v=2.2

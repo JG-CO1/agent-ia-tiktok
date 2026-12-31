@@ -1,0 +1,424 @@
+{
+"bpm": 92,
+"graine": 13,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+45,
+52,
+57,
+60
+],
+[
+41,
+48,
+53,
+57
+],
+[
+48,
+55,
+60,
+64
+],
+[
+43,
+50,
+55,
+59
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+64,
+72,
+69,
+76,
+72,
+69,
+64,
+81
+],
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+],
+[
+67,
+75,
+72,
+79,
+75,
+72,
+67,
+84
+],
+[
+62,
+70,
+67,
+74,
+70,
+67,
+62,
+79
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "rien-0.05",
+"couches": "dkx",
+"coupe": 0.12
+},
+{
+"de": "calme-0.05",
+"a": "moins-0.05",
+"couches": "n"
+},
+{
+"de": "moins-0.05",
+"a": "zero-0.05",
+"couches": "mb"
+},
+{
+"de": "zero-0.05",
+"a": "respire-0.05",
+"couches": "mbx"
+},
+{
+"de": "respire-0.05",
+"a": "boites-0.05",
+"couches": "pbkx"
+},
+{
+"de": "boites-0.05",
+"a": "pics-0.05",
+"couches": "dkcx"
+},
+{
+"de": "pics-0.05",
+"a": "filet-0.05",
+"couches": "pdkcx",
+"ton": 2
+},
+{
+"de": "filet-0.05",
+"a": "chantier-0.05",
+"couches": "mbkx"
+},
+{
+"de": "chantier-0.05",
+"a": "crie-0.05",
+"couches": "pbkcx",
+"coupe": 0.15
+},
+{
+"de": "cherche-0.05",
+"a": "coeur-0.05",
+"couches": "n",
+"ton": -3
+},
+{
+"de": "os-0.05",
+"a": "tete-0.05",
+"couches": "mb",
+"ton": -3
+},
+{
+"de": "tete-0.05",
+"a": "tombe-0.05",
+"couches": "n",
+"ton": -3
+},
+{
+"de": "tombe-0.05",
+"a": "record-0.05",
+"couches": "dkx",
+"ton": -5
+},
+{
+"de": "record-0.05",
+"a": "silence-0.05",
+"couches": "pbkcx",
+"coupe": 0.2
+},
+{
+"de": "silence:Quand-0.05",
+"a": "toi-0.05",
+"couches": "n"
+},
+{
+"de": "toi-0.05",
+"a": "FIN-0.02",
+"couches": "mbkx"
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.0,
+"v": 1.5
+},
+{
+"s": "impact",
+"t": "porte:quittent",
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "porte:quelques",
+"v": 0.8,
+"d": 0.6
+},
+{
+"s": "descente",
+"t": "rien:Rien",
+"d": 0.5,
+"v": 0.6
+},
+{
+"s": "tic",
+"t": "calme:silencieuses",
+"v": 0.6
+},
+{
+"s": "descente",
+"t": "moins:20-0.1",
+"d": 0.6,
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "moins:20+0.3",
+"v": 0.9
+},
+{
+"s": "ding",
+"t": "zero:Zéro",
+"n": 80,
+"v": 0.6
+},
+{
+"s": "descente",
+"t": "zero:Là",
+"d": 0.7,
+"v": 0.6
+},
+{
+"s": "whoosh",
+"t": "respire+0.1",
+"d": 0.9,
+"v": 0.9
+},
+{
+"s": "whoosh",
+"t": "respire:vacarme",
+"d": 0.8,
+"v": 1.1
+},
+{
+"s": "pop",
+"t": "boites:emboîté",
+"f": 300.0
+},
+{
+"s": "pop",
+"t": "boites:six",
+"f": 340.0
+},
+{
+"s": "pop",
+"t": "boites:couches",
+"f": 390.0
+},
+{
+"s": "pop",
+"t": "boites:de",
+"f": 440.0
+},
+{
+"s": "impact",
+"t": "boites:béton",
+"v": 1.0
+},
+{
+"s": "pop",
+"t": "boites:ressorts",
+"f": 620.0,
+"v": 1.3
+},
+{
+"s": "impact",
+"t": "pics:pics",
+"v": 0.9
+},
+{
+"s": "whoosh",
+"t": "pics:même",
+"d": 0.6,
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "filet:marches",
+"f": 520.0
+},
+{
+"s": "pop",
+"t": "filet:marches+0.4",
+"f": 560.0
+},
+{
+"s": "ding",
+"t": "chantier:Un",
+"n": 84,
+"v": 0.6
+},
+{
+"s": "debris",
+"t": "chantier:boulot",
+"d": 0.9,
+"v": 0.7
+},
+{
+"s": "foule",
+"t": "crie:cries",
+"d": 0.35,
+"v": 0.9
+},
+{
+"s": "tic",
+"t": "crie:avalent",
+"v": 0.8
+},
+{
+"s": "ding",
+"t": "cherche:toi",
+"n": 76,
+"v": 0.5
+},
+{
+"s": "coeur",
+"t": "coeur:cœur",
+"v": 1.6
+},
+{
+"s": "coeur",
+"t": "coeur:Boum.-0.02",
+"v": 2.2
+},
+{
+"s": "coeur",
+"t": "coeur:Boum.+0.72",
+"v": 2.2
+},
+{
+"s": "coeur",
+"t": "coeur$-0.45",
+"v": 2.2
+},
+{
+"s": "rembobine",
+"t": "os:articulations",
+"d": 0.7,
+"v": 0.7
+},
+{
+"s": "tic",
+"t": "os:grincent",
+"v": 1.2
+},
+{
+"s": "tic",
+"t": "os:grincent+0.12",
+"v": 1.2
+},
+{
+"s": "whoosh",
+"t": "tete:tourne",
+"d": 0.8,
+"v": 0.6
+},
+{
+"s": "descente",
+"t": "tombe:perds",
+"d": 0.7,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "tombe:l'équilibre+0.35",
+"v": 1.3
+},
+{
+"s": "ding",
+"t": "record:55",
+"n": 88,
+"v": 0.8
+},
+{
+"s": "defile",
+"t": "record+0.3",
+"d": 1.2,
+"v": 0.6
+},
+{
+"s": "coeur",
+"t": "silence:Quand",
+"v": 1.4
+},
+{
+"s": "coeur",
+"t": "silence:Quand+0.9",
+"v": 1.4
+},
+{
+"s": "coeur",
+"t": "silence:Quand+1.8",
+"v": 1.6
+},
+{
+"s": "impact",
+"t": "toi:taper",
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "toi:taper+0.22",
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "toi:taper+0.44",
+"v": 0.8
+}
+]
+}

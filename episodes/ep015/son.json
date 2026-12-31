@@ -1,0 +1,617 @@
+{
+"bpm": 140,
+"graine": 15,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+45,
+52,
+57,
+60
+],
+[
+41,
+48,
+53,
+57
+],
+[
+48,
+55,
+60,
+64
+],
+[
+43,
+50,
+55,
+59
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+64,
+72,
+69,
+76,
+72,
+69,
+64,
+81
+],
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+],
+[
+67,
+75,
+72,
+79,
+75,
+72,
+67,
+84
+],
+[
+62,
+70,
+67,
+74,
+70,
+67,
+62,
+79
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "bouche-0.05",
+"couches": "pdkcxs"
+},
+{
+"de": "bouche-0.05",
+"a": "bouche:Avec-0.05",
+"couches": "mb",
+"coupe": 0.05
+},
+{
+"de": "bouche:Avec-0.05",
+"a": "guerre-0.05",
+"couches": "dkcx"
+},
+{
+"de": "guerre-0.05",
+"a": "guerre:qui-0.05",
+"couches": "dkcx"
+},
+{
+"de": "guerre:qui-0.05",
+"a": "turc-0.05",
+"couches": "pdkcxs"
+},
+{
+"de": "turc-0.05",
+"a": "bleus-0.05",
+"couches": "mbkx"
+},
+{
+"de": "bleus-0.05",
+"a": "bleus:136,6-0.05",
+"couches": "pbkcx",
+"ton": 3
+},
+{
+"de": "bleus:136,6-0.05",
+"a": "rouges-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "rouges-0.05",
+"a": "rouges:Vingt-huit-0.05",
+"couches": "dkx",
+"ton": -2
+},
+{
+"de": "rouges:Vingt-huit-0.05",
+"a": "dixieme-0.05",
+"couches": "dkcxh",
+"ton": -2
+},
+{
+"de": "dixieme-0.05",
+"a": "dixieme:Un-0.05",
+"couches": "pbkx",
+"ton": 3
+},
+{
+"de": "dixieme:Un-0.05",
+"a": "vicieux-0.05",
+"couches": "mb",
+"ton": 3
+},
+{
+"de": "vicieux-0.05",
+"a": "vicieux:Attends-0.05",
+"couches": "m"
+},
+{
+"de": "vicieux:Attends-0.05",
+"a": "dix-0.05",
+"couches": "dkx",
+"ton": -3
+},
+{
+"de": "dix-0.05",
+"a": "dix:fois-0.7",
+"couches": "pbkx"
+},
+{
+"de": "dix:fois-0.7",
+"a": "sirene-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "sirene-0.05",
+"a": "sirene:avion-0.05",
+"couches": "mbkx"
+},
+{
+"de": "sirene:avion-0.05",
+"a": "oreille-0.05",
+"couches": "dkcx"
+},
+{
+"de": "oreille-0.05",
+"a": "souffle-0.05",
+"couches": "dx",
+"ton": -3
+},
+{
+"de": "souffle-0.05",
+"a": "souffle:Tout-0.05",
+"couches": "dkcx",
+"ton": -2
+},
+{
+"de": "souffle:Tout-0.05",
+"a": "trois-0.05",
+"couches": "n",
+"ton": -2,
+"coupe": 0.1
+},
+{
+"de": "record-0.02",
+"a": "passe-0.05",
+"couches": "pdkcxs",
+"ton": 4
+},
+{
+"de": "passe-0.05",
+"a": "gars-0.05",
+"couches": "pdkcxs",
+"ton": 4
+},
+{
+"de": "gars-0.05",
+"a": "gars:tout-0.02",
+"couches": "mb",
+"coupe": 0.1
+},
+{
+"de": "seisme-0.05",
+"a": "toi-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "toi-0.05",
+"a": "toi:Ensemble-0.05",
+"couches": "m"
+},
+{
+"de": "toi:Ensemble-0.05",
+"a": "toi:Il-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "toi:Il-0.05",
+"a": "FIN-0.02",
+"couches": "pbkcx"
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.05,
+"v": 1.7
+},
+{
+"s": "foule",
+"t": 0.0,
+"d": 2.2,
+"v": 1.3
+},
+{
+"s": "moteur",
+"t": 0.0,
+"d": 1.8,
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "bouche:machines",
+"d": 0.6,
+"v": 0.9
+},
+{
+"s": "foule",
+"t": "bouche:bouche",
+"d": 0.7,
+"v": 1.1
+},
+{
+"s": "impact",
+"t": "bouche:bouche",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "guerre:guerre",
+"v": 1.3
+},
+{
+"s": "foule",
+"t": "guerre:qui",
+"d": 1.6,
+"v": 1.0
+},
+{
+"s": "montee",
+"t": "turc:Presque+0.5",
+"d": 0.6,
+"v": 0.5
+},
+{
+"s": "impact",
+"t": "turc:Presque+0.5",
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "bleus:2013",
+"v": 0.9
+},
+{
+"s": "boum",
+"t": "bleus:explosent",
+"v": 1.7
+},
+{
+"s": "foule",
+"t": "bleus:explosent",
+"d": 1.6,
+"v": 1.2
+},
+{
+"s": "ding",
+"t": "bleus:136,6",
+"n": 88,
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "rouges:mal",
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "rouges:mal",
+"d": 0.6,
+"v": 0.9
+},
+{
+"s": "defile",
+"t": "rouges:Vingt-huit",
+"d": 0.9,
+"v": 1.0
+},
+{
+"s": "foule",
+"t": "rouges:137,5",
+"d": 1.2,
+"v": 1.2
+},
+{
+"s": "ding",
+"t": "rouges:137,5",
+"n": 88,
+"v": 1.0
+},
+{
+"s": "gel",
+"t": "dixieme:Décembre",
+"v": 0.7,
+"d": 0.9
+},
+{
+"s": "foule",
+"t": "dixieme:137,6",
+"d": 1.5,
+"v": 1.1
+},
+{
+"s": "ding",
+"t": "dixieme:137,6",
+"n": 90,
+"v": 1.0
+},
+{
+"s": "pop",
+"t": "dixieme:dixième",
+"f": 900.0,
+"v": 1.2
+},
+{
+"s": "descente",
+"t": "dixieme:mesquinerie",
+"d": 0.6,
+"v": 0.6
+},
+{
+"s": "pop",
+"t": "vicieux:dixième",
+"f": 800.0
+},
+{
+"s": "pop",
+"t": "vicieux:rien",
+"f": 300.0
+},
+{
+"s": "impact",
+"t": "vicieux:vicieux",
+"v": 1.2
+},
+{
+"s": "grondement",
+"t": "vicieux:Attends",
+"d": 1.8,
+"v": 0.6
+},
+{
+"s": "ding",
+"t": "dix:plus",
+"n": 80,
+"v": 0.6
+},
+{
+"s": "impact",
+"t": "dix:pas",
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "dix:fois",
+"v": 1.1
+},
+{
+"s": "foule",
+"t": "dix:puissance",
+"d": 0.7,
+"v": 1.2
+},
+{
+"s": "boum",
+"t": "dix:puissance",
+"v": 1.4
+},
+{
+"s": "corne",
+"t": "sirene:sirène",
+"v": 0.4
+},
+{
+"s": "impact",
+"t": "sirene:cent",
+"v": 0.7
+},
+{
+"s": "moteur",
+"t": "sirene:décolle",
+"d": 1.6,
+"v": 1.3
+},
+{
+"s": "impact",
+"t": "sirene:quarante",
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "oreille:quarante",
+"v": 0.8
+},
+{
+"s": "splat",
+"t": "oreille:abîmer",
+"v": 0.9
+},
+{
+"s": "descente",
+"t": "oreille:oreille",
+"d": 0.7,
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "souffle:2014",
+"v": 1.1
+},
+{
+"s": "impact",
+"t": "souffle:rouges",
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "souffle:rouges+0.5",
+"v": 0.8
+},
+{
+"s": "whoosh",
+"t": "souffle:prend",
+"d": 1.1,
+"v": 1.3
+},
+{
+"s": "boum",
+"t": "trois:Trois",
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "trois:Deux",
+"v": 1.2
+},
+{
+"s": "boum",
+"t": "trois:Un.",
+"v": 1.4
+},
+{
+"s": "boum",
+"t": "record:142,2",
+"v": 2.2
+},
+{
+"s": "foule",
+"t": "record:142,2",
+"d": 3.6,
+"v": 1.7
+},
+{
+"s": "ding",
+"t": "record:142,2+0.1",
+"n": 92,
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "passe:doubler",
+"d": 0.8,
+"v": 1.1
+},
+{
+"s": "foule",
+"t": "gars:allez",
+"d": 0.3,
+"v": 0.7
+},
+{
+"s": "tic",
+"t": "gars:deux",
+"v": 0.8
+},
+{
+"s": "pop",
+"t": "gars:trop",
+"f": 280.0,
+"v": 0.8
+},
+{
+"s": "foule",
+"t": "seisme:fête",
+"d": 1.6,
+"v": 1.2
+},
+{
+"s": "impact",
+"t": "seisme:fête",
+"v": 1.2
+},
+{
+"s": "impact",
+"t": "seisme:fête+0.45",
+"v": 1.2
+},
+{
+"s": "defile",
+"t": "seisme:sismographes",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "grondement",
+"t": "seisme:sismographes",
+"d": 1.6,
+"v": 1.0
+},
+{
+"s": "pop",
+"t": "toi:rien",
+"f": 300.0,
+"v": 0.8
+},
+{
+"s": "foule",
+"t": "toi:Ensemble",
+"d": 2.0,
+"v": 1.5
+},
+{
+"s": "boum",
+"t": "toi:bat",
+"v": 1.7
+},
+{
+"s": "descente",
+"t": "toi:réacteur",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "ding",
+"t": "toi:combien",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "foule",
+"t": "toi:stade",
+"d": 0.9,
+"v": 0.8
+}
+]
+}

@@ -1,0 +1,65 @@
+92 13 45 0,-4,3,-2
+Z 0.0 dkx 0 0.12
+Z rien-0.05 -
+Z calme-0.05 n
+Z moins-0.05 mb
+Z zero-0.05 mbx
+Z respire-0.05 pbkx
+Z boites-0.05 dkcx
+Z pics-0.05 pdkcx 2
+Z filet-0.05 mbkx
+Z chantier-0.05 pbkcx 0 0.15
+Z crie-0.05 -
+Z cherche-0.05 n -3
+Z coeur-0.05 -
+Z os-0.05 mb -3
+Z tete-0.05 n -3
+Z tombe-0.05 dkx -5
+Z record-0.05 pbkcx 0 0.2
+Z silence-0.05 -
+Z silence:Quand-0.05 n
+Z toi-0.05 mbkx
+boum 0.0 v=1.5
+impact porte:quittent v=1.0
+whoosh porte:quelques v=0.8 d=0.6
+descente rien:Rien d=0.5 v=0.6
+tic calme:silencieuses v=0.6
+descente moins:20-0.1 d=0.6 v=0.7
+impact moins:20+0.3 v=0.9
+ding zero:Zéro n=80 v=0.6
+descente zero:Là d=0.7 v=0.6
+whoosh respire+0.1 d=0.9 v=0.9
+whoosh respire:vacarme d=0.8 v=1.1
+pop boites:emboîté f=300
+pop boites:six f=340
+pop boites:couches f=390
+pop boites:de f=440
+impact boites:béton v=1.0
+pop boites:ressorts f=620 v=1.3
+impact pics:pics v=0.9
+whoosh pics:même d=0.6 v=0.7
+pop filet:marches f=520
+pop filet:marches+0.4 f=560
+ding chantier:Un n=84 v=0.6
+debris chantier:boulot d=0.9 v=0.7
+foule crie:cries d=0.35 v=0.9
+tic crie:avalent v=0.8
+ding cherche:toi n=76 v=0.5
+coeur coeur:cœur v=1.6
+coeur coeur:Boum.-0.02 v=2.2
+coeur coeur:Boum.+0.72 v=2.2
+coeur coeur$-0.45 v=2.2
+rembobine os:articulations d=0.7 v=0.7
+tic os:grincent v=1.2
+tic os:grincent+0.12 v=1.2
+whoosh tete:tourne d=0.8 v=0.6
+descente tombe:perds d=0.7 v=0.9
+impact tombe:l'équilibre+0.35 v=1.3
+ding record:55 n=88 v=0.8
+defile record+0.3 d=1.2 v=0.6
+coeur silence:Quand v=1.4
+coeur silence:Quand+0.9 v=1.4
+coeur silence:Quand+1.8 v=1.6
+impact toi:taper v=0.7
+impact toi:taper+0.22 v=0.7
+impact toi:taper+0.44 v=0.8

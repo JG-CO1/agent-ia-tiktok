@@ -1,0 +1,70 @@
+126 14 43 0,-2,-4,3
+Z 0.0 dkcx
+Z taille-0.05 mbkx
+Z arme-0.05 pbkcx
+Z gant-0.05 dkcx 0
+Z western-0.05 mbkx -2
+Z attend-0.05 n -2 0.1
+Z attend:Et-0.1 -
+Z jet-0.05 pdkcxs 2
+Z bulle-0.05 mbx
+Z ecrase-0.05 dkx -3 0.12
+Z soleil-0.05 pdkcxs 2
+Z pizza-0.05 pbkx
+Z eclair-0.05 mb
+Z resume-0.05 pdkcx
+Z resume:Et-0.05 m
+Z bruit-0.05 dkcx 0
+Z bruit:Mais-0.05 mb
+Z echelle-0.05 pbkx
+Z reste-0.05 pdkcx 2
+Z poisson-0.05 mbx
+Z voisin-0.05 pbkcx
+Z toi-0.05 dkcx
+clic 0.1 v=2.2
+boum 0.1 v=1.7
+bulles 0.2 d=1.2 v=0.8
+impact clac:raide v=1.1
+pop taille:doigt f=560
+ding arme:pistolet n=84 v=0.7
+pop arme:pince f=420 v=1.2
+pop gant:petite f=900
+impact gant:énorme v=1.3
+impact gant:boxe v=1.4
+whoosh western d=1.0 v=0.6
+montee attend:Elle+1.6 d=1.2 v=0.6
+clic attend:clac v=2.4
+boum attend:clac v=2.1
+whoosh jet:jet d=0.7 v=1.2
+defile jet:presque d=0.6 v=0.6
+bulles bulle:derrière d=1.0 v=0.9
+pop bulle:bulle f=300 v=1.4
+montee ecrase:l'écrase+0.7 d=0.8 v=0.7
+splat ecrase:coup v=1.2
+boum soleil:éclate v=2.0
+whoosh soleil:Soleil d=0.8 v=0.8
+pop pizza:pizza f=600
+tonnerre eclair:éclair v=0.7
+whoosh resume:jet d=0.35 v=0.8
+ding resume:éclair n=92 v=0.8
+impact resume:explosion v=1.3
+bulles resume:tranquille d=0.9 v=0.5
+montee bruit:210 d=0.6 v=0.25
+impact bruit:210+0.25 v=1.3
+plouf bruit:sous v=0.7
+pop echelle:sous f=420
+pop echelle:compte f=560
+descente echelle:t'enlèves d=0.6 v=0.8
+impact echelle:soixante v=1.0
+impact reste:cent v=1.0
+clic reste:main v=1.5
+clic reste:main+0.3 v=1.5
+tic poisson:calcul v=1.0
+impact poisson:assommé v=1.1
+clic voisin:claquent v=1.6
+clic voisin:claquent+0.35 v=1.6
+clic voisin:claquent+0.7 v=1.6
+clic voisin:claquent+1.05 v=1.6
+pop toi:personne f=380
+whoosh toi:piques d=0.5 v=0.8
+clic toi$-0.02 v=2.2

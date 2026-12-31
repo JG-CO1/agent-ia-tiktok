@@ -1,0 +1,638 @@
+{
+"bpm": 134,
+"graine": 17,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+43,
+50,
+55,
+58
+],
+[
+46,
+53,
+58,
+62
+],
+[
+39,
+46,
+51,
+55
+],
+[
+41,
+48,
+53,
+57
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+62,
+70,
+67,
+74,
+70,
+67,
+62,
+79
+],
+[
+65,
+73,
+70,
+77,
+73,
+70,
+65,
+82
+],
+[
+58,
+66,
+63,
+70,
+66,
+63,
+58,
+75
+],
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "crie-0.05",
+"couches": "pdkcxs"
+},
+{
+"de": "crie-0.05",
+"a": "lune-0.05",
+"couches": "dkcxh",
+"ton": 2
+},
+{
+"de": "lune-0.05",
+"a": "lune:Un-0.05",
+"couches": "pnb"
+},
+{
+"de": "lune:Un-0.05",
+"a": "compteur-0.05",
+"couches": "pbkcx",
+"ton": 2
+},
+{
+"de": "compteur-0.05",
+"a": "compteur:203-0.05",
+"couches": "dx"
+},
+{
+"de": "compteur:203-0.05",
+"a": "tympan-0.05",
+"couches": "pdkcxs",
+"ton": 2
+},
+{
+"de": "tympan-0.05",
+"a": "moteurs-0.05",
+"couches": "mbkx",
+"ton": 5
+},
+{
+"de": "moteurs-0.05",
+"a": "moteurs:Au-0.05",
+"couches": "dkcx"
+},
+{
+"de": "moteurs:Au-0.05",
+"a": "moteurs:En-0.05",
+"couches": "dx",
+"coupe": 0.08
+},
+{
+"de": "moteurs:En-0.05",
+"a": "ambulance-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "ambulance-0.05",
+"a": "foule-0.05",
+"couches": "pb",
+"ton": 5
+},
+{
+"de": "foule-0.05",
+"a": "foule:Et-0.05",
+"couches": "pbkx"
+},
+{
+"de": "foule:Et-0.05",
+"a": "legende-0.05",
+"couches": "mb"
+},
+{
+"de": "legende-0.05",
+"a": "legende:Le-0.05",
+"couches": "pn"
+},
+{
+"de": "legende:Le-0.05",
+"a": "herbe-0.05",
+"couches": "dkcx",
+"ton": -2
+},
+{
+"de": "herbe-0.05",
+"a": "calcul-0.05",
+"couches": "dkcxh"
+},
+{
+"de": "calcul-0.05",
+"a": "calcul:Sauf-0.05",
+"couches": "mb",
+"ton": 5
+},
+{
+"de": "calcul:Sauf-0.05",
+"a": "verdict-0.05",
+"couches": "pbkx",
+"ton": 5
+},
+{
+"de": "verdict-0.05",
+"a": "verdict:faux-0.03",
+"couches": "d",
+"coupe": 0.1
+},
+{
+"de": "verdict:faux-0.03",
+"a": "verdict:Ce-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "verdict:Ce-0.05",
+"a": "coupable-0.05",
+"couches": "mbkx",
+"ton": 5
+},
+{
+"de": "coupable-0.05",
+"a": "coupable:Ou-0.05",
+"couches": "dkx",
+"ton": -2
+},
+{
+"de": "coupable:Ou-0.05",
+"a": "parade-0.05",
+"couches": "dkcxh",
+"ton": -2
+},
+{
+"de": "parade-0.05",
+"a": "parade:Alors-0.05",
+"couches": "dkx"
+},
+{
+"de": "parade:Alors-0.05",
+"a": "eau-0.05",
+"couches": "pdkcx",
+"ton": 3
+},
+{
+"de": "eau-0.05",
+"a": "piscine-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "piscine-0.05",
+"a": "douche-0.05",
+"couches": "pbkcx",
+"ton": 5
+},
+{
+"de": "douche-0.05",
+"a": "oreilles-0.05",
+"couches": "mb",
+"ton": 5
+},
+{
+"de": "oreilles-0.05",
+"a": "voisin-0.05",
+"couches": "pbkcx",
+"ton": 7
+},
+{
+"de": "voisin-0.05",
+"a": "voisin:perce-0.03",
+"couches": "m",
+"ton": 5,
+"coupe": 0.05
+},
+{
+"de": "voisin:perce-0.03",
+"a": "FIN-0.02",
+"couches": "pdkcxs"
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.0,
+"v": 1.8
+},
+{
+"s": "moteur",
+"t": 0.0,
+"d": 2.6,
+"v": 1.3
+},
+{
+"s": "grondement",
+"t": 0.0,
+"d": 2.8,
+"v": 1.3
+},
+{
+"s": "impact",
+"t": "ennemi:bruit",
+"v": 1.2
+},
+{
+"s": "foule",
+"t": "crie:crie",
+"d": 0.9,
+"v": 1.0
+},
+{
+"s": "splat",
+"t": "crie:abîmer",
+"v": 0.9
+},
+{
+"s": "debris",
+"t": "crie:abîmer",
+"d": 1.0,
+"v": 0.9
+},
+{
+"s": "whoosh",
+"t": "lune:emmené",
+"d": 1.4,
+"v": 0.8
+},
+{
+"s": "ding",
+"t": "lune:Lune",
+"n": 88,
+"v": 0.8
+},
+{
+"s": "pop",
+"t": "lune:immeuble",
+"f": 420.0
+},
+{
+"s": "boum",
+"t": "lune:moteurs",
+"v": 1.5
+},
+{
+"s": "moteur",
+"t": "lune:moteurs",
+"d": 0.8,
+"v": 1.1
+},
+{
+"s": "montee",
+"t": "compteur:203+0.05",
+"d": 0.8,
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "compteur:203+0.08",
+"v": 1.7
+},
+{
+"s": "pop",
+"t": "tympan:tympan",
+"f": 700.0
+},
+{
+"s": "pop",
+"t": "tympan:il",
+"f": 360.0
+},
+{
+"s": "pop",
+"t": "tympan:il+0.24",
+"f": 400.0
+},
+{
+"s": "pop",
+"t": "tympan:il+0.48",
+"f": 360.0
+},
+{
+"s": "impact",
+"t": "moteurs:dix",
+"v": 1.3
+},
+{
+"s": "defile",
+"t": "moteurs:dix",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "moteur",
+"t": "moteurs:même",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "boum",
+"t": "moteurs:En",
+"v": 1.8
+},
+{
+"s": "moteur",
+"t": "moteurs:En",
+"d": 1.0,
+"v": 1.6
+},
+{
+"s": "corne",
+"t": "ambulance:sirène",
+"v": 0.3
+},
+{
+"s": "ding",
+"t": "ambulance:berceuse",
+"n": 84,
+"v": 0.7
+},
+{
+"s": "ding",
+"t": "ambulance:berceuse+0.25",
+"n": 81,
+"v": 0.6
+},
+{
+"s": "impact",
+"t": "foule:cinq",
+"v": 0.8
+},
+{
+"s": "whoosh",
+"t": "foule:vue",
+"d": 0.6,
+"v": 0.5
+},
+{
+"s": "montee",
+"t": "legende:légende",
+"d": 0.6,
+"v": 0.5
+},
+{
+"s": "ding",
+"t": "legende:légende",
+"n": 90,
+"v": 0.9
+},
+{
+"s": "foule",
+"t": "legende:bruit",
+"d": 0.8,
+"v": 0.7
+},
+{
+"s": "splat",
+"t": "legende:fondre",
+"v": 1.0
+},
+{
+"s": "bulles",
+"t": "legende:fondre",
+"d": 0.8,
+"v": 0.6
+},
+{
+"s": "whoosh",
+"t": "herbe:feu",
+"d": 0.8,
+"v": 1.1
+},
+{
+"s": "impact",
+"t": "herbe:kilomètre",
+"v": 0.8
+},
+{
+"s": "pop",
+"t": "calcul:as+0.12",
+"f": 520.0
+},
+{
+"s": "ding",
+"t": "calcul:Normal",
+"n": 80,
+"v": 0.5
+},
+{
+"s": "tic",
+"t": "calcul:refait",
+"v": 1.0
+},
+{
+"s": "tic",
+"t": "calcul:refait+0.15",
+"v": 1.0
+},
+{
+"s": "tic",
+"t": "calcul:refait+0.3",
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "verdict:faux",
+"v": 1.8
+},
+{
+"s": "ding",
+"t": "verdict:pas",
+"n": 88,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "verdict:pas",
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "coupable:suspect",
+"v": 0.8
+},
+{
+"s": "whoosh",
+"t": "coupable:chaleur",
+"d": 0.8,
+"v": 1.1
+},
+{
+"s": "debris",
+"t": "coupable:débris",
+"d": 1.2,
+"v": 1.2
+},
+{
+"s": "impact",
+"t": "coupable:débris",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "coupable:retombent",
+"v": 1.2
+},
+{
+"s": "impact",
+"t": "parade:dangereux",
+"v": 1.1
+},
+{
+"s": "ding",
+"t": "parade:parade",
+"n": 88,
+"v": 0.9
+},
+{
+"s": "plouf",
+"t": "eau:balance",
+"v": 1.2
+},
+{
+"s": "whoosh",
+"t": "eau:l'eau",
+"d": 0.8,
+"v": 0.8
+},
+{
+"s": "impact",
+"t": "eau:million",
+"v": 1.1
+},
+{
+"s": "bulles",
+"t": "eau:litres",
+"d": 0.9,
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "piscine:demi-piscine",
+"f": 460.0,
+"v": 1.1
+},
+{
+"s": "plouf",
+"t": "piscine:D'un+0.15",
+"v": 1.5
+},
+{
+"s": "impact",
+"t": "douche:pas",
+"v": 0.6
+},
+{
+"s": "splat",
+"t": "douche:éteindre",
+"v": 0.6
+},
+{
+"s": "whoosh",
+"t": "douche:calmer",
+"d": 0.7,
+"v": 0.8
+},
+{
+"s": "descente",
+"t": "douche:bruit",
+"d": 0.5,
+"v": 0.6
+},
+{
+"s": "bulles",
+"t": "oreilles:douche",
+"d": 1.4,
+"v": 0.9
+},
+{
+"s": "ding",
+"t": "oreilles:oreilles",
+"n": 86,
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "oreilles$",
+"f": 900.0
+},
+{
+"s": "rembobine",
+"t": "voisin:perce",
+"d": 0.8,
+"v": 0.6
+},
+{
+"s": "debris",
+"t": "voisin:perce",
+"d": 0.8,
+"v": 0.6
+},
+{
+"s": "impact",
+"t": "voisin:perce",
+"v": 1.3
+}
+]
+}

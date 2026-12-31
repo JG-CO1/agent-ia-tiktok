@@ -1,0 +1,105 @@
+100 16 38 0,-2,3,-4
+Z 0.0 nx
+Z forte-0.05 pbkcx 5
+Z scene-0.05 n 0
+Z scene:Zéro-0.05 -
+Z lui-0.05 dkx
+Z lui:En-0.05 mb 5
+Z clic-0.05 mbx 5 0.1
+Z clic:fait-0.05 -
+Z phare-0.05 dkx 0
+Z phare:tape-0.4 dx
+Z dessin-0.05 pn 5
+Z vite-0.05 d 0
+Z vite:Plus-0.05 dkcxh 0
+Z scotch-0.05 pbkcx 5
+Z scotch:Et-0.05 dkx 0
+Z compteur-0.05 dkcx 2
+Z faux-0.05 pdkcxs 5 0.1
+Z faux:Et-0.05 d -3
+Z eau-0.05 mbkx 5
+Z trone-0.05 mb 5
+Z trone:La-0.05 pdkcxs 7
+Z honte-0.05 pbkcx 7
+Z nez-0.05 dkcx 0
+Z nez:Toi-0.05 m 5
+Z loin-0.05 pn 5
+Z mere-0.05 pbkcx 7
+Z bande-0.05 n 0
+Z bande:Toute-0.05 pbkx 5
+Z toi-0.05 n 0
+clic 0.0 v=2.0
+clic 0.95 v=1.6
+clic voix:voit v=2.0
+grondement 0.0 d=2.4 v=0.6
+boum forte:puissante v=1.8
+whoosh forte:animal d=0.6 v=0.8
+bulles scene:Mille d=1.4 v=0.8
+descente scene:Mille d=1.2 v=0.5
+descente scene:lumière d=0.6 v=0.8
+clic lui v=1.4
+clic lui:arrive v=1.8
+grondement lui:arrive d=1.6 v=0.7
+bulles lui:apnée d=1.0 v=0.5
+ding lui:tranquille n=81 v=0.6
+impact clic:pas+0.15 v=1.0
+clic clic:clic v=2.8
+boum clic:clic v=1.4
+clic phare:part v=2.0
+whoosh phare:tout d=0.8 v=0.7
+impact phare:tape v=1.3
+clic phare:tape v=1.6
+rembobine phare:revient d=0.5 v=0.6
+clic dessin v=1.2
+clic dessin:dessine-0.6 v=1.5
+ding dessin:rocher n=76 v=0.6
+ding dessin:calamar n=83 v=0.8
+pop dessin:calamar f=640 v=1.2
+clic vite:Clic v=2.0
+clic vite:Clic+0.76 v=2.0
+clic vite:Clic+1.02 v=2.0
+clic vite:Clic+1.7 v=1.5
+clic vite:Clic+2.2 v=1.5
+clic vite:Clic+2.55 v=1.5
+clic vite:Clic+2.85 v=1.5
+clic vite:Clic+3.05 v=1.5
+clic vite:Clic+3.2 v=1.5
+clic vite:Clic+3.33 v=1.5
+clic vite:Clic+3.45 v=1.5
+clic vite:Clic+3.55 v=1.5
+rembobine scotch:déroule-0.1 d=0.7 v=1.0
+whoosh scotch:trop d=0.6 v=0.8
+splat scotch:calamar+0.1 v=1.4
+bulles scotch:calamar+0.15 d=0.6 v=1.0
+montee compteur:236+0.1 d=0.7 v=0.6
+impact compteur:236+0.15 v=1.4
+moteur faux:fusée d=0.9 v=0.8
+pop faux:lit f=520
+pop faux:lit+0.1 f=580
+pop faux:lit+0.2 f=640
+pop faux:lit+0.3 f=700
+impact faux:piège v=1.6
+tic faux:piège v=1.4
+whoosh eau:61,5 d=0.5 v=0.9
+debris eau:61,5+0.4 d=0.6 v=0.8
+descente trone:174 d=0.6 v=0.8
+impact trone:174+0.3 v=0.8
+ding trone:trône n=88 v=1.0
+ding trone:trône+0.12 n=92 v=0.8
+foule honte:passe d=0.8 v=0.8
+impact nez:nez v=1.2
+clic nez:nez v=2.0
+grondement nez:ronfles-0.2 d=0.6 v=1.1
+clic loin v=1.6
+clic loin+0.9 v=1.2
+clic loin+1.8 v=0.9
+pop mere:mère f=500 v=0.9
+clic bande:s'entendent v=1.8
+clic bande:s'entendent+0.5 v=1.6
+clic bande:Toute v=1.3
+clic bande:Toute+0.22 v=1.3
+clic bande:Toute+0.44 v=1.3
+clic bande:Toute+0.66 v=1.3
+clic bande:Toute+0.88 v=1.3
+descente toi:éteint d=0.5 v=0.7
+clic toi:t'entend v=2.4

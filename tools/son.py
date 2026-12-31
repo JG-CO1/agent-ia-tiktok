@@ -72,7 +72,10 @@ def gel(d=1.1,v=1):
 def corne(v=1): t=t_(1.6);return v*bas(sum(np.sign(np.sin(2*np.pi*f*t))*g for f,g in((92,.5),(116,.35),(138,.25))),700)*np.minimum(1,t/.12)*np.minimum(1,(1.6-t)/.3)*.8
 def foule(d=2.5,v=1): t=t_(d);x=rg.standard_normal(len(t));return v*(bande(x,500,1400)+.7*bande(x,1800,3200))*np.minimum(1,t/.25)*np.minimum(1,(d-t)/.6)*(1+.3*np.sin(2*np.pi*3.1*t))*.7
 def moteur(d=1.2,v=1): t=t_(d);f=70+80*np.sin(np.pi*t/d);p=2*np.pi*np.cumsum(f)/sr;return v*bas(np.sign(np.sin(p))+.5*np.sign(np.sin(1.5*p)),1100)*np.sin(np.pi*t/d)**1.5*.6
-S=dict(boum=boum,splat=splat,rembobine=rembobine,plouf=plouf,tonnerre=tonnerre,gel=gel,corne=corne,foule=foule,moteur=moteur,whoosh=whoosh,impact=impact,pop=popp,ding=ding,montee=montee,descente=descente,grondement=grondement,debris=debris,tic=tic,bulles=bulles,defile=defile)
+def clic(v=1): t=t_(.16);return v*(bande(rg.standard_normal(len(t)),1800,9000)*np.exp(-190*t)*2.2+np.sin(2*np.pi*1250*t)*np.exp(-60*t)*.5+np.sin(2*np.pi*140*t)*np.exp(-34*t)*.8)
+def coeur(v=1):
+    t=t_(.62);h=lambda d,g:g*np.where(t>d,np.sin(2*np.pi*(46*(t-d)+16*(1-np.exp(-24*(t-d)))/24*3))*np.exp(-15*np.maximum(t-d,0)),0);return v*(h(0,1.7)+h(.2,1.2))
+S=dict(clic=clic,coeur=coeur,boum=boum,splat=splat,rembobine=rembobine,plouf=plouf,tonnerre=tonnerre,gel=gel,corne=corne,foule=foule,moteur=moteur,whoosh=whoosh,impact=impact,pop=popp,ding=ding,montee=montee,descente=descente,grondement=grondement,debris=debris,tic=tic,bulles=bulles,defile=defile)
 def pose(b,x,t):
     i=int(t*sr);
     if i<0: x=x[-i:];i=0

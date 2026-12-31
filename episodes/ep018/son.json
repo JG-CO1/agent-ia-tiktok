@@ -1,0 +1,579 @@
+{
+"bpm": 96,
+"graine": 18,
+"effets": 1.12,
+"musique": 1.05,
+"accords": [
+[
+41,
+48,
+53,
+56
+],
+[
+37,
+44,
+49,
+53
+],
+[
+39,
+46,
+51,
+55
+],
+[
+44,
+51,
+56,
+60
+]
+],
+"motif": [
+0,
+3,
+6,
+8,
+11,
+14
+],
+"cloche": {
+"pas": [
+0,
+2,
+3,
+6,
+8,
+10,
+11,
+14
+],
+"notes": [
+[
+60,
+68,
+65,
+72,
+68,
+65,
+60,
+77
+],
+[
+56,
+64,
+61,
+68,
+64,
+61,
+56,
+73
+],
+[
+58,
+66,
+63,
+70,
+66,
+63,
+58,
+75
+],
+[
+63,
+71,
+68,
+75,
+71,
+68,
+63,
+80
+]
+]
+},
+"zones": [
+{
+"de": 0.0,
+"a": "canon:C'était-0.05",
+"couches": "n"
+},
+{
+"de": "canon:C'était-0.05",
+"a": "dublin-0.05",
+"couches": "dkx"
+},
+{
+"de": "dublin-0.05",
+"a": "dublin:explosait-0.05",
+"couches": "mb",
+"ton": 3
+},
+{
+"de": "dublin:explosait-0.05",
+"a": "date-0.05",
+"couches": "dkcx",
+"ton": 3
+},
+{
+"de": "date-0.05",
+"a": "date:Le-0.05",
+"couches": "mbx"
+},
+{
+"de": "date:Le-0.05",
+"a": "heure-0.05",
+"couches": "dkx",
+"ton": -2
+},
+{
+"de": "heure-0.05",
+"a": "heure:L'île-0.05",
+"couches": "m",
+"coupe": 0.1
+},
+{
+"de": "heure:s'ouvre",
+"a": "bateau-0.05",
+"couches": "pdkcxs"
+},
+{
+"de": "bateau-0.05",
+"a": "bateau:Plus-0.05",
+"couches": "dkx"
+},
+{
+"de": "bateau:Plus-0.05",
+"a": "mesure-0.05",
+"couches": "n",
+"ton": -2
+},
+{
+"de": "mesure-0.05",
+"a": "moteur-0.05",
+"couches": "dkcx"
+},
+{
+"de": "moteur-0.05",
+"a": "moteur:Et-0.05",
+"couches": "pdkcx",
+"ton": 2
+},
+{
+"de": "moteur:Et-0.05",
+"a": "ocean-0.05",
+"couches": "dkx",
+"ton": -2
+},
+{
+"de": "ocean-0.05",
+"a": "ocean:Ça-0.05",
+"couches": "pbkcx",
+"ton": 3
+},
+{
+"de": "ocean:Ça-0.05",
+"a": "ile-0.05",
+"couches": "mbkx",
+"ton": 3
+},
+{
+"de": "ile-0.05",
+"a": "personne-0.05",
+"couches": "pbx"
+},
+{
+"de": "personne-0.05",
+"a": "personne:Mais-0.05",
+"couches": "n",
+"ton": -2
+},
+{
+"de": "personne:Mais-0.05",
+"a": "paris-0.05",
+"couches": "d",
+"ton": -2
+},
+{
+"de": "paris-0.05",
+"a": "paris:Les-0.05",
+"couches": "mbkx"
+},
+{
+"de": "paris:Les-0.05",
+"a": "repasse-0.05",
+"couches": "pdkcx",
+"ton": 2
+},
+{
+"de": "repasse-0.05",
+"a": "repasse:repasse-0.1",
+"couches": "n",
+"coupe": 0.05
+},
+{
+"de": "repasse:repasse-0.1",
+"a": "tour-0.05",
+"couches": "dkcx",
+"ton": 2
+},
+{
+"de": "tour-0.05",
+"a": "tour:Une-0.05",
+"couches": "pbkcx",
+"ton": 3
+},
+{
+"de": "tour:Une-0.05",
+"a": "cloche-0.05",
+"couches": "pdkcxs",
+"ton": 3
+},
+{
+"de": "cloche-0.05",
+"a": "morts-0.05",
+"couches": "pn",
+"ton": 3,
+"coupe": 0.3
+},
+{
+"de": "morts-0.05",
+"a": "histoire-0.05",
+"couches": "n",
+"ton": -4
+},
+{
+"de": "histoire-0.05",
+"a": "boucle-0.05",
+"couches": "n",
+"ton": -4
+},
+{
+"de": "boucle-0.05",
+"a": "FIN-0.02",
+"couches": "nm"
+}
+],
+"bruitages": [
+{
+"s": "boum",
+"t": 0.0,
+"v": 1.3
+},
+{
+"s": "boum",
+"t": "canon:canon",
+"v": 1.0
+},
+{
+"s": "tonnerre",
+"t": "canon:canon+0.1",
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "canon:île",
+"v": 1.6
+},
+{
+"s": "tonnerre",
+"t": "canon:île+0.1",
+"v": 1.0
+},
+{
+"s": "impact",
+"t": "canon:4",
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "dublin:Boston",
+"n": 80,
+"v": 0.6
+},
+{
+"s": "boum",
+"t": "dublin:explosait",
+"v": 1.7
+},
+{
+"s": "whoosh",
+"t": "dublin:que",
+"d": 1.2,
+"v": 0.7
+},
+{
+"s": "pop",
+"t": "dublin:l'Irlande",
+"f": 640.0
+},
+{
+"s": "corne",
+"t": "date",
+"v": 0.5
+},
+{
+"s": "impact",
+"t": "date:1883",
+"v": 1.0
+},
+{
+"s": "grondement",
+"t": "date:Le",
+"d": 2.0,
+"v": 0.9
+},
+{
+"s": "impact",
+"t": "date:Krakatoa",
+"v": 1.2
+},
+{
+"s": "tic",
+"t": "heure+0.1",
+"v": 1.0
+},
+{
+"s": "tic",
+"t": "heure+0.5",
+"v": 1.0
+},
+{
+"s": "tic",
+"t": "heure+0.9",
+"v": 1.0
+},
+{
+"s": "tic",
+"t": "heure+1.3",
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "heure:s'ouvre",
+"v": 2.6
+},
+{
+"s": "tonnerre",
+"t": "heure:s'ouvre+0.2",
+"v": 1.8
+},
+{
+"s": "debris",
+"t": "heure:s'ouvre+0.2",
+"d": 1.4,
+"v": 1.1
+},
+{
+"s": "corne",
+"t": "bateau:bateau",
+"v": 0.5
+},
+{
+"s": "boum",
+"t": "bateau:bateau+0.35",
+"v": 1.5
+},
+{
+"s": "whoosh",
+"t": "bateau:bateau+0.3",
+"d": 0.9,
+"v": 1.1
+},
+{
+"s": "montee",
+"t": "mesure:172+0.05",
+"d": 0.8,
+"v": 0.7
+},
+{
+"s": "boum",
+"t": "mesure:172+0.08",
+"v": 1.6
+},
+{
+"s": "moteur",
+"t": "moteur",
+"d": 1.8,
+"v": 1.4
+},
+{
+"s": "impact",
+"t": "moteur:cent",
+"v": 1.0
+},
+{
+"s": "moteur",
+"t": "moteur:Et",
+"d": 1.2,
+"v": 0.7
+},
+{
+"s": "ding",
+"t": "moteur:deux",
+"n": 78,
+"v": 0.7
+},
+{
+"s": "whoosh",
+"t": "ocean",
+"d": 1.4,
+"v": 0.8
+},
+{
+"s": "whoosh",
+"t": "ocean:traverse",
+"d": 1.6,
+"v": 1.2
+},
+{
+"s": "plouf",
+"t": "ocean:l'océan",
+"v": 0.6
+},
+{
+"s": "ding",
+"t": "ocean:quatre",
+"n": 84,
+"v": 0.8
+},
+{
+"s": "boum",
+"t": "ile:canons",
+"v": 1.0
+},
+{
+"s": "boum",
+"t": "ile:canons+0.35",
+"v": 0.8
+},
+{
+"s": "whoosh",
+"t": "personne:toujours",
+"d": 1.0,
+"v": 0.5
+},
+{
+"s": "whoosh",
+"t": "paris:arrive",
+"d": 1.0,
+"v": 0.7
+},
+{
+"s": "ding",
+"t": "paris:Europe",
+"n": 83,
+"v": 0.7
+},
+{
+"s": "impact",
+"t": "paris:sautent",
+"v": 1.3
+},
+{
+"s": "pop",
+"t": "paris:sautent",
+"f": 700.0,
+"v": 1.2
+},
+{
+"s": "defile",
+"t": "repasse:trente-quatre",
+"d": 1.0,
+"v": 0.7
+},
+{
+"s": "whoosh",
+"t": "repasse:repasse-0.4",
+"d": 0.9,
+"v": 1.5
+},
+{
+"s": "impact",
+"t": "repasse:repasse",
+"v": 1.1
+},
+{
+"s": "whoosh",
+"t": "tour",
+"d": 1.4,
+"v": 0.7
+},
+{
+"s": "whoosh",
+"t": "tour:Une",
+"d": 0.8,
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "tour:Une",
+"n": 80,
+"v": 0.9
+},
+{
+"s": "whoosh",
+"t": "tour:Deux",
+"d": 0.8,
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "tour:Deux",
+"n": 84,
+"v": 0.9
+},
+{
+"s": "whoosh",
+"t": "tour:Trois",
+"d": 0.8,
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "tour:Trois",
+"n": 87,
+"v": 1.0
+},
+{
+"s": "ding",
+"t": "cloche:cinq",
+"n": 60,
+"v": 1.4
+},
+{
+"s": "ding",
+"t": "cloche:sonne",
+"n": 60,
+"v": 1.8
+},
+{
+"s": "ding",
+"t": "cloche:sonne+0.75",
+"n": 60,
+"v": 1.4
+},
+{
+"s": "grondement",
+"t": "morts",
+"d": 3.0,
+"v": 1.0
+},
+{
+"s": "whoosh",
+"t": "morts:vagues",
+"d": 1.8,
+"v": 0.8
+},
+{
+"s": "grondement",
+"t": "histoire",
+"d": 2.4,
+"v": 0.4
+},
+{
+"s": "boum",
+"t": "boucle:canon",
+"v": 0.7
+}
+]
+}
