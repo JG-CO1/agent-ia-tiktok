@@ -71,3 +71,7 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 ## Ouverture de TOUTES les vidéos (Gabriel, 28 déc. 2026)
 - Shorts, reels, longues, séries, sans exception : lire `docs/OUVERTURE-HOOK-ET-CAMERA.md`. Hook propre à l'histoire (jamais « Dans cette ville… »), puis caméra « drone de course » : très large, elle plonge vite et se rapproche jusqu'au héros en 8 à 9 secondes.
 - **Bouche calée sur la voix**, dans toutes les vidéos : `scripts/bouche.py` après chaque voix, puis son contrôle `juge` avant tout rendu (la bouche suit le vrai son, fermée dans les silences).
+
+## Le Dernier Prénom : la même construction à chaque épisode (Gabriel, 31 déc. 2026)
+- Recette validée avec l'épisode 1, à garder pour tous : (1) première image = le moment le plus fort de la fin, déjà en cours ; (2) une question en une phrase, posée dans les 7 premières secondes ; (3) retour en arrière avec le carton « … plus tôt » ; (4) scènes courtes, un retournement et une entrée épique au milieu ; (5) on rejoint la première image ; (6) la réponse à la question seulement dans la dernière scène ; (7) dernière image = un nouveau mystère. Entre 1 min 40 et 2 min.
+- Mouvements : gestes humains (`scripts/mouvement/acteur.py`), déjà validés. Modèle : `docs/DERNIER-PRENOM-EP1-V5.md`.
