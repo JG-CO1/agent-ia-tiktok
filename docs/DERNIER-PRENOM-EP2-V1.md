@@ -1,6 +1,6 @@
 # Épisode 2, « Celui qu'on ne touche pas » (31 décembre 2026)
 
-**Validée par Gabriel le 31 décembre 2026.** Fabrication en cours ; rien n'est publié sans son accord. Durée visée : environ 2 min. Suit la V4 (`DERNIER-PRENOM-SCENARIO-V4.md`) et la recette validée à l'épisode 1 : ouvrir sur un moment fort de la fin, une question dont la réponse n'arrive qu'à la fin, jamais de début lent.
+**Validée par Gabriel le 31 décembre 2026.** Vidéo terminée (`output/dernier-prenom-ep2/`), en attente de son avis ; rien n'est publié sans son accord. Durée visée : environ 2 min. Suit la V4 (`DERNIER-PRENOM-SCENARIO-V4.md`) et la recette validée à l'épisode 1 : ouvrir sur un moment fort de la fin, une question dont la réponse n'arrive qu'à la fin, jamais de début lent.
 
 - **La question** : « Il a presque pas d'ombre. Alors pourquoi personne arrive à le toucher ? »
 - **La réponse** : « Ton ombre bouge avant toi. Moi, c'est elle que je regarde. »
