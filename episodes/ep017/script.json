@@ -17,7 +17,7 @@
   },
   {
    "id": "lune",
-   "t": "La fusée de la Lune. Cent dix mètres de haut.",
+   "t": "C'est celle qui a emmené des hommes sur la Lune. Un immeuble, avec des moteurs.",
    "apres": 0.24
   },
   {
@@ -82,7 +82,7 @@
   },
   {
    "id": "piscine",
-   "t": "Plus de la moitié d'une piscine olympique. D'un coup.",
+   "t": "En gros, une demi-piscine olympique. D'un coup.",
    "apres": 0.24
   },
   {

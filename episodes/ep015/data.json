@@ -1,5 +1,5 @@
 {
- "statut": "presque : reste le séisme",
+ "statut": "confirmé",
  "faits": [
   [
    "131,76 (mars 2011, Turquie) ; 136,6 (15 sept. 2013) ; 137,5 (28 jours après) ; 137,6 (2 déc. 2013) ; 142,2 dBA (fin sept. 2014)",
@@ -31,5 +31,9 @@
    "",
    "règle"
   ]
+ ],
+ "verif_31_dec_2026": [
+  "https://www.npr.org/sections/thetwo-way/2013/12/03/248566190/seahawks-fans-cause-earthquake-set-noise-record : 137,6 après 137,5, séisme capté par un sismomètre",
+  "https://www.si.com/nfl/2014/09/29/chiefs-break-seahawks-noise-record : 142,2 le 29 sept. 2014, 137,5 et 137,6 avant"
  ]
 }

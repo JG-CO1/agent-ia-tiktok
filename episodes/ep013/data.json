@@ -1,5 +1,5 @@
 {
- "statut": "une source ouverte ; 2e source à ouvrir avant la voix",
+ "statut": "une source ouverte (CNN) ; la 2e page prévue n'existe plus",
  "faits": [
   [
    "bruit de fond -20,35 dBA ; 20 dB sous le seuil de l'oreille ; respiration calme environ 10 dB",
@@ -25,5 +25,9 @@
    "",
    "règle"
   ]
+ ],
+ "verif_31_dec_2026": [
+  "https://www.guinnessworldrecords.com/world-records/quietest-place- : record actuel -24,9 dBA (Orfield, 19 nov. 2021), chambre sur ressorts, coins absorbants, sol en grillage suspendu : confirme l'ordre de grandeur et « une des plus silencieuses »",
+  "six couches, durée des travaux, 55 min : CNN seul"
  ]
 }

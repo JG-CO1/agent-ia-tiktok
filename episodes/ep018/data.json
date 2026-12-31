@@ -1,5 +1,5 @@
 {
- "statut": "une source ouverte ; 2e source à ouvrir avant la voix",
+ "statut": "confirmé",
  "faits": [
   [
    "27 août 1883, 10 h 02 ; entendu à 3 000 miles (4 800 km) sur l'île Rodrigues ; comme Boston entendu de Dublin, environ 4 h de trajet",
@@ -43,5 +43,10 @@
    "",
    "règle"
   ]
+ ],
+ "verif_31_dec_2026": [
+  "https://nautil.us/the-sound-so-loud-that-it-circled-the-earth-four-times-2-236014/ relu : 10 h 02, « like the distant roar of heavy guns », plus de la moitié de l'équipage à 40 miles, 172 dB à 100 miles, 34 h, 5 jours, 3 à 4 tours, 36 417 morts, vagues de plus de 30 m",
+  "4 800 km : titre de futura-sciences.com",
+  "150 dB = à côté d'un moteur (nautil) ; 140 dB au décollage dans ep015 (space.com) : les deux sont dits différemment"
  ]
 }

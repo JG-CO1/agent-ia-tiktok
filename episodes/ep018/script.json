@@ -7,7 +7,7 @@
  "segments": [
   {
    "id": "canon",
-   "t": "Un homme entend un coup de canon. C'était une île, à [4 800|quatre mille huit cents] kilomètres.",
+   "t": "Un homme entend des coups de canon, au loin. C'était une île, à [4 800|quatre mille huit cents] kilomètres.",
    "apres": 0.24
   },
   {
@@ -37,7 +37,7 @@
   },
   {
    "id": "moteur",
-   "t": "Un moteur d'avion, c'est cent cinquante. Et là, t'es à deux heures de route.",
+   "t": "Collé à un moteur d'avion, c'est cent cinquante. Et là, t'es à deux heures de route.",
    "apres": 0.24
   },
   {
@@ -47,7 +47,7 @@
   },
   {
    "id": "ile",
-   "t": "De l'autre côté, sur une petite île, on croit que des bateaux tirent.",
+   "t": "De l'autre côté, sur une petite île, on croit entendre des canons.",
    "apres": 0.24
   },
   {
@@ -57,7 +57,7 @@
   },
   {
    "id": "paris",
-   "t": "Douze heures plus tard, il passe sur Paris. Les baromètres sautent.",
+   "t": "Une douzaine d'heures plus tard, il arrive en Europe. Les baromètres sautent.",
    "apres": 0.24
   },
   {

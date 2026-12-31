@@ -1,5 +1,5 @@
 {
- "statut": "une source ouverte ; 2e source à ouvrir avant la voix",
+ "statut": "confirmé, hauteur retirée du script",
  "faits": [
   [
    "203 dB (modèle), 204 dB mesurés à l'essai ; 200 dB = 10 000 moteurs d'avion ; tympan ; foule à 3,5 miles = 5,6 km",
@@ -37,5 +37,10 @@
    "",
    "À OUVRIR avant la voix"
   ]
+ ],
+ "verif_31_dec_2026": [
+  "https://news.byu.edu/byu-research-debunks-widespread-spaceflight-lore : 203 dB, cause probable = chaleur rayonnée",
+  "https://gizmodo.com/nasa-artemis-1-sls-noise-levels-decibels-1850112883 : 450 000 gallons (1,7 million de litres) juste avant l'allumage, 203 dB pour la fusée de la Lune",
+  "piscine : 50 x 25 m, 2 à 3 m de fond = 2,5 à 3,75 millions de litres, donc 45 à 68 % : « en gros la moitié »"
  ]
 }

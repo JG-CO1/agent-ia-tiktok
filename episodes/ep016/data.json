@@ -1,5 +1,5 @@
 {
- "statut": "chiffres confirmés, comportement à confirmer",
+ "statut": "confirmé",
  "faits": [
   [
    "clic jusqu'à 236 dB (référence sous l'eau) ; écart eau/air 61,5 dB ; 236 - 61,5 = 174,5 ; clic dirigé, sert à chasser dans le noir ; entendu à plusieurs dizaines de km",
@@ -25,5 +25,9 @@
    "https://space.com/saturn-v-rocket-sound-myth-debunked",
    "ok"
   ]
+ ],
+ "verif_31_dec_2026": [
+  "clics accélérés à la capture (« creaks », « buzzing ») : titres de deux études, https://research-portal.st-andrews.ac.uk/en/publications/sperm-whale-behaviour-indicates-the-use-of-echolocation-click-buz/ et https://pmc.ncbi.nlm.nih.gov/articles/PMC4919788/ (pages non ouvertes)",
+  "calamar : fait connu, aucun chiffre dit"
  ]
 }
