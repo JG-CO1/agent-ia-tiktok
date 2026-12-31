@@ -1,0 +1,7 @@
+/** La page : elle dessine l'image demandée, avec ses sous-titres, et la rend en JPEG. */
+import { creerRendu } from "./rendu"; import * as EP from "EPISODE";
+declare global { interface Window { demarrer: (e: number, m: unknown) => Promise<string>; image: (n: number, q?: number) => string; plans: () => unknown } }
+const W = 1920, H = 1080; let R: ReturnType<typeof creerRendu>, x: CanvasRenderingContext2D, e = 1;
+window.demarrer = async (ech, m) => { e = ech; for (const f of ["800 60px InterD", "900 60px InterN"]) await document.fonts.load(f); R = creerRendu(W, H, ech); const d = document.createElement("canvas"); d.width = R.w; d.height = R.h; x = d.getContext("2d", { willReadFrequently: true })!; return EP.preparer(R, m as never); };
+window.image = (n, q = 0.95) => { if (n < 0) { x.setTransform(1, 0, 0, 1, 0, 0); EP.affiche(-n, () => { x.filter = "saturate(1.3) contrast(1.08)"; x.drawImage(R.el, 0, 0); x.filter = "none"; x.setTransform(e, 0, 0, e, 0, 0); return x; }); return x.canvas.toDataURL("image/jpeg", 0.97).slice(23); } const f = EP.flou(n / 30); x.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < f; i++) { EP.dessiner(n / 30 + (i / f) * (0.55 / 30)); x.globalAlpha = 1 / (i + 1); x.drawImage(R.el, 0, 0); } x.globalAlpha = 1; x.setTransform(e, 0, 0, e, 0, 0); EP.habillage(x, n / 30, W, H); return x.canvas.toDataURL("image/jpeg", q).slice(23); };
+window.plans = () => EP.liste();
