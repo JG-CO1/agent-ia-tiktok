@@ -97,10 +97,19 @@ Décor de la mare (ep006) : `src/lib/mare.tsx` (heure du jour de 0 à 1, éphém
 4. `tools/short.sh ep006 v1` finit chaque short. Copies : garder l'image, refaire l'audio en 192k au moins (160k fait dépasser la crête).
 Décors neufs : `village.tsx` (saisons, `Mamie`), `banquise.tsx` (`Groenland`), `cretes.tsx` (`Pin`, `Souche`), `lagon.tsx` (`Meduse2`), `cubes.tsx` (`Boites` : des centaines de cubes en une pièce), bougies dans `src/liens002`.
 
-## Longue 3, « le bruit » (chantier ouvert le 29 déc. 2026)
-Avancement : `episodes/longue003/ETAT.md`. Décors neufs : `silence.tsx` (`Chambre` 5 teintes, `PorteLourde`, `Couloir`, `Oreille`, `Voix3D` ondes de voix, `Cadran` à décibels = fil rouge des six chapitres), `western.tsx` (`FarWest` 4 teintes, `Crevette`, `Pince`, `PetitPoisson`, `BulleG`, `Stetson`, `Facade`, `Cactus`).
+## Longue 3, « le bruit » (LIVRÉE le 31 déc. 2026)
+Bilan : `episodes/longue003/ETAT.md`. Décors neufs : `silence.tsx` (`Chambre` 5 teintes, `PorteLourde`, `Couloir`, `Oreille`, `Voix3D` ondes de voix, `Cadran` à décibels = fil rouge des six chapitres), `western.tsx` (`FarWest` 4 teintes, `Crevette`, `Pince`, `PetitPoisson`, `BulleG`, `Stetson`, `Facade`, `Cactus`).
+
+Autres décors : `tribunes.tsx` (grand stade, foule), `noir.tsx` (`Sonar` : décor en points allumé par les clics, cachalot, calamar, fusée), `pasdetir.tsx` (aube, panache, trombes d'eau), `volcan.tsx` (mer, volcan, navire, île, `TerreOnde`, baromètre). Raccourcis : `regie.tsx` (`cam`, `T3`).
+Outils neufs : `tools/montage.py` écrit `index.tsx` depuis une liste courte ; `tools/partition.py` écrit `son.json` depuis `partition.txt` (bruitages `clic` et `coeur` en plus).
 
 ## Pièges déjà réglés
+- Session redémarrée pendant un rendu : les morceaux finis restent. Effacer les dossiers `verrou` et `.paquet-p*`, relancer `passage.sh`.
+- Finir un short pendant que deux rendus tournent prend 8 à 10 min : le lancer en arrière-plan.
+- Longue de 7 min 48 et 6 shorts : environ 3 h 30 de rendu avec deux files.
+- Regarder aussi la TOUTE fin de chaque plan (95 %) : un titre peut sortir du cadre quand la caméra avance.
+- Mur de décor : au moins 44 de large, sinon on voit ses bords en 16:9.
+- `Voix3D` face à la caméra cache le personnage : l'orienter de côté.
 - `Texte3D` n'a que les majuscules, les chiffres et quelques signes : ni minuscule, ni `/`, ni `:`, ni `*` (ils deviennent « ? »). Écrire « 20 DB » ; pour « KM/H », passer par `noms` (texte à plat).
 - `images.mjs` est très bavard : envoyer sa sortie dans un fichier et ne garder que les lignes ERREURS, Error et sorties/.
 - Lancer `python3 tools/mots.py <id>` AVANT les images : un mot introuvable arrête tout le rendu.

@@ -8,7 +8,7 @@ Ouverture `liens003`, six crans = six chapitres = six shorts (ep013 à ep018). D
 - [x] 3D des sept passages, images regardées en vertical et en large
 - [x] Musique et bruitages (`partition.txt` puis `tools/partition.py` et `tools/son.py`), contrôle du son au vert
 - [x] Miniatures (`src/minis/bruit.tsx`), titres et bios
-- [ ] Rendu : `tools/passage.sh v1` sur les 13 vidéos (environ 8 h), puis `tools/longue-assemble.py longue003 v1` et `tools/short.sh epNNN v1`
-- [ ] Contrôle des vidéos finales, livraison
+- [x] Rendu : `tools/passage.sh v1` sur les 13 vidéos (environ 8 h), puis `tools/longue-assemble.py longue003 v1` et `tools/short.sh epNNN v1`
+- [x] Contrôle au vert (longue et six shorts), LIVRÉE le 31 décembre 2026
 
 Pour reprendre dans une session neuve : `voix-importe.py` pour les sept passages (audio dans `voix/`), `partition.py` et `son.py` pour chacun, `longue.py longue003`, puis le rendu. Aucune nouvelle voix à demander.
