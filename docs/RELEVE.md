@@ -2,6 +2,9 @@
 
 À lire en premier dans une session neuve. Branche de travail : `claude/gifted-mendel-tvisys` (elle n'a pas d'ancêtre commun avec `main` : lire les fichiers de `main` avec `git show origin/main:<chemin>`, ne pas fusionner). Répondre en français. **Ne rien publier sans l'accord de Gabriel.**
 
+**Shorts Sunblock Studio : nouvelles règles de Gabriel du 31 décembre dans `docs/REGLES-SHORTS-2027.md` (elles priment), avec 3 idées qui attendent son choix. Rinto et Maël iront sur une autre chaîne.**
+**Essai Blender terminé et envoyé (`output/essai-blender/`) : 26 s de calcul par image mesurées, contre 1,7 s avec le moteur actuel ; un Short d'une minute demanderait environ 10 h ici. Il faut alléger la scène avant d'en faire 3 par jour.** Images de l'épisode 1 de Rinto relancées le 31 décembre avec la voix de l'acteur B.
+
 ## Où on en est
 | Travail | État |
 |---|---|
