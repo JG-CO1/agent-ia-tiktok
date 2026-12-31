@@ -48,6 +48,9 @@ for c in (0, 1):
     AMB[:, c] += filtre(blanc(N, 21 + c), 4200, 4700) * (np.sin(TAU * 17 * t) > 0) * (np.sin(TAU * t * (.62 + .1 * c)) > -.2) * nuit * .018
 
 # — A. l'accroche —
+# les maisons géantes retombent deux fois par seconde (même rythme que maisonDanse) ; le drone passe sous l'une d'elles vers 2,7 s
+for i in range(8): a = .25 + .5 * i; met(boum(.9, (74, 30)), a - .02, 1.5 if i < 5 else .9, .3 * (-1) ** i); met(C.claque(500 + i, .3, 140, 1700, .07), a, .7 if i < 5 else .4, .3 * (-1) ** i)
+souffle(2.75, .6, 700, .5)
 met(boum(), 0, .50); souffle(1.0, 2.0, 420, .34); [souffle(1.6 + .34 * i, .26, 700 + 120 * i, .14, .8 * (-1) ** i) for i in range(4)]; met(monte(1.2, 300, 1900), m("A2") - 1.2, .16); met(boum(1.2, (80, 34)), m("A2", 3) - .02, .46)
 coups(.4, m("A5") - .1, .30); pas_foule(m("A2"), m("A5"), .05)
 for k in (0, 2, 4): met(boum(.7, (110, 45)), m("A3", k) - .05, .30)
