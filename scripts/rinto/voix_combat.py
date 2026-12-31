@@ -3,8 +3,8 @@
   python3 scripts/rinto/voix_combat.py <dossier> <ligne:voix,…> <nombre de prises>"""
 import base64, json, sys, urllib.request
 from pathlib import Path
-VOIX = {"serieux": "DbbNuBL7lf62XwY7arQb", "kenzy": "xclXfpLYbMIBNgiHTm8S", "maxime": "5Qfm4RqcAer0xoyWtoHC", "leo": "jsScnYkNNda9Q1NES5nn", "raphael": "OKpKhTrwN6S16IfQTHzZ", "hugo": "3Tp5mYhT9wrfnry9pzvV", "adina": "FvmvwvObRqIHojkEGh5N", "jeanne": "txtf1EDouKke753vN8SL"}
-# Règle de Gabriel (29 déc.) : Rinto (leo) est très calme et SÛR DE LUI (il a de l'aura), phrases nettes, jamais traînantes ; les autres ont une voix très humaine, une émotion précise par réplique (stabilité 0 = jeu le plus libre).
+VOIX = {"adrien": "TTtB1x9U8PF0Vgf20IAP", "serieux": "DbbNuBL7lf62XwY7arQb", "kenzy": "xclXfpLYbMIBNgiHTm8S", "maxime": "5Qfm4RqcAer0xoyWtoHC", "leo": "jsScnYkNNda9Q1NES5nn", "raphael": "OKpKhTrwN6S16IfQTHzZ", "hugo": "3Tp5mYhT9wrfnry9pzvV", "adina": "FvmvwvObRqIHojkEGh5N", "jeanne": "txtf1EDouKke753vN8SL"}
+# Règle de Gabriel (29 déc.) : Rinto (adrien, l'acteur choisi par Gabriel le 30 déc.) est très calme et SÛR DE LUI (il a de l'aura), phrases nettes, jamais traînantes ; les autres ont une voix très humaine, une émotion précise par réplique (stabilité 0 = jeu le plus libre).
 # Les prises de histoires/voix/ datent d'avant cette règle.
 LIGNES = {"choix": "[deep low voice, very calm, self-assured] Beaucoup trop lent. Deux doigts suffisent.", "rate": "[deep low voice, very calm, self-assured] Raté.", "mange": "[deep low voice, very calm, self-assured] Je mange, là.", "lent": "[deep low voice, very calm, self-assured] Beaucoup trop lent.", "doigts": "[deep low voice, very calm, self-assured] Deux doigts suffisent.", "personne": "[deep low voice, very calm, self-assured] Personne.", "quiestu": "[breathless, voice shaking, scared] T'es qui… ?"}
 EP1 = {"n1": "Il arrête ce coup de poing d'une seule main. L'autre tient sa glace.",
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         for n in ([int(sys.argv[3][1:])] if sys.argv[3][0] == "n" else range(int(sys.argv[3]))):  # « n5 » : la prise 5 seulement
             f = D / f"{l}_{v}_{n}.mp3"
             if f.exists(): continue
-            q = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOIX[v]}/with-timestamps?output_format=mp3_44100_128", json.dumps({"text": LIGNES[l], "model_id": "eleven_v4" if v in ("hugo", "leo", "serieux", "kenzy", "maxime") else "eleven_v3", "language_code": "fr", "seed": 100 + n, "voice_settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.3, "speed": 1.06} if v == "hugo" else {"stability": 0.5, "similarity_boost": 0.8, "speed": 0.93} if v in ("leo", "serieux", "kenzy", "maxime") else {"stability": 0.0, "similarity_boost": 0.8}}).encode(), {"xi-api-key": "dummy", "content-type": "application/json"})
+            q = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOIX[v]}/with-timestamps?output_format=mp3_44100_128", json.dumps({"text": LIGNES[l], "model_id": "eleven_v4" if v in ("hugo", "leo", "adrien", "serieux", "kenzy", "maxime") else "eleven_v3", "language_code": "fr", "seed": 100 + n, "voice_settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.3, "speed": 1.06} if v == "hugo" else {"stability": 0.5, "similarity_boost": 0.8, "speed": 0.93} if v in ("leo", "adrien", "serieux", "kenzy", "maxime") else {"stability": 0.0, "similarity_boost": 0.8}}).encode(), {"xi-api-key": "dummy", "content-type": "application/json"})
             with urllib.request.urlopen(q, timeout=120) as r: cout = int(r.headers.get("character-cost") or 0); d = json.load(r)
             f.write_bytes(base64.b64decode(d["audio_base64"])); f.with_suffix(".json").write_text(json.dumps(d["alignment"], ensure_ascii=False)); total += cout; print(f.name, cout)
     print("crédits :", total)

@@ -26,7 +26,8 @@ for m, a, b in W:
             # la fermeture tombe sur le creux du son le plus proche de la lettre
             u, v = max(0, i - 3), min(n, j + 3); z = u + int(np.argmin(db[u:v] + .8 * np.abs(np.arange(u, v) - t * IPS))); o[max(0, z - 1):z + 2] *= .08
         if q in "ou" and not (q == "o" and l[k + 1:k + 2] in ("i", "n")) and not (q == "u" and l[k - 1:k] in ("a", "e", "q", "g")): r[max(0, i):j] = 1
-o = np.convolve(np.pad(o, 1, "edge"), [.25, .5, .25], "valid"); o = np.r_[o[AVANCE:], np.zeros(AVANCE)]; r = np.r_[r[AVANCE:], np.zeros(AVANCE)]; o[o < .10] = 0
+o = np.convolve(np.pad(o, 1, "edge"), [.25, .5, .25], "valid"); o[son < .02] = np.minimum(o[son < .02], .16)  # le lissage ne rouvre pas la bouche dans un silence
+o = np.r_[o[AVANCE:], np.zeros(AVANCE)]; r = np.r_[r[AVANCE:], np.zeros(AVANCE)]; o[o < .10] = 0
 O = np.round(o * 9).astype(int)
 if mode == "ecrit":
     M["bouche"] = {"ips": IPS, "o": "".join(map(str, O)), "r": "".join(str(int(v)) for v in r)}
