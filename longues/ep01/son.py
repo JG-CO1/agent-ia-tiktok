@@ -43,8 +43,8 @@ while a < m("H1") - 1: met(C.claque(int(a * 100), .04, 900, 6500, .007), a, .05 
 
 # — A. l'accroche —
 DEC, SOL = 1.55, 2.95  # mêmes instants que dans plans.ts : le sourcil se décroche, puis touche le sol
-[met(C.claque(300 + i, .16, 900, 5200, .05), .5 + .17 * i, .12 + .02 * i, .3) for i in range(6)]; met(C.claque(310, .2, 500, 6000, .03), DEC, .34); met(balaye(1.35, 92, lambda z: 1500 * (.16 ** (z / 1.35)), .5) * temps(1.35) / 1.35, DEC + .04, .26)
-met(boum(1.8, (70, 26)), SOL - .02, .85); met(C.claque(311, .5, 120, 1800, .12), SOL, .50); met(oh(1.0, 12, 380), SOL + .05, .16)
+[met(C.claque(300 + i, .16, 900, 5200, .05), .5 + .17 * i, .26 + .04 * i, .3) for i in range(6)]; met(C.claque(310, .2, 500, 6000, .03), DEC, .75); met(balaye(1.35, 92, lambda z: 1500 * (.16 ** (z / 1.35)), .5) * temps(1.35) / 1.35, DEC + .04, .5)
+met(boum(1.8, (70, 26)), SOL - .02, 2.4); met(C.claque(311, .5, 120, 1800, .12), SOL, 1.5); met(oh(1.0, 12, 380), SOL + .05, .45)
 met(boum(), 0, .50); souffle(1.0, 2.0, 420, .34); [souffle(1.6 + .34 * i, .26, 700 + 120 * i, .14, .8 * (-1) ** i) for i in range(4)]; met(monte(1.2, 300, 1900), m("A2") - 1.3, .16); met(boum(1.2, (80, 34)), m("A2") - .02, .42)
 for k in (0, 2, 4): met(C.claque(80 + k, .1, 300, 2200, .02), m("A3", k) - .06, .30); met(boum(.7, (110, 45)), m("A3", k) - .05, .30)
 met(P.tinte(1568, 1.2), m("A3", 7), .10); souffle(m("A6") - .1, .8, 520, .30); met(monte(1.6, 200, 1400), fin("A7") - .9, .16); a = fin("A7") + .25; met(boum(1.8), a, .50); [met(corde(f, 1.4), a + .07 * i, .16, .4 * (-1) ** i) for i, f in enumerate((293.7, 311.1, 370, 440, 587.3))]; met(tambour(), a + .30, .4); met(tambour(110), a + .45, .3)
@@ -129,7 +129,7 @@ act = mot > .5; e = uniform_filter1d(uniform_filter1d(mot, int(.12 * SR)), int(.
 if not muette: V *= 10 ** ((-17 - rms(V, act)) / 20)
 MX = MU * (1.6 - .6 * e)[:, None]; BR = (AMB * 1.4 + FX) * (1 - .5 * e)[:, None]; ou = act & (np.abs(MU).sum(1) > 1e-5)
 MX *= 10 ** ((-28.0 - rms(MX.mean(1), ou)) / 20); BR *= 10 ** ((-27.0 - rms(BR.mean(1), act)) / 20)
-# deux effets recouverts ne doivent jamais couvrir un mot : plafond doux des bruits sous la voix
-h = int(.05 * SR); en = np.sqrt(np.maximum(uniform_filter1d((BR ** 2).mean(1), h), 0)); BR *= np.minimum(1, (10 ** ((-24 + 14 * (1 - e)) / 20)) / (en + 1e-9))[:, None]
+# deux effets recouverts ne doivent jamais couvrir un mot : plafond doux des bruits sous la voix (sauf à la chute du sourcil géant : la voix vient de se taire)
+h = int(.05 * SR); en = np.sqrt(np.maximum(uniform_filter1d((BR ** 2).mean(1), h), 0)); BR *= np.minimum(1, (10 ** ((-24 + 14 * (1 - e) + 7.5 * zone(SOL - .04, 3.6, .03, .25)) / 20)) / (en + 1e-9))[:, None]
 y = MX + BR + V[:, None]; y *= np.clip((D - t) / 1.2, 0, 1)[:, None]; y = P.limite(y * 10 ** ((-14.5 - P.sonie(y)) / 20), .66); ecrit(f"{O}/mixe.wav", y, None)
 print("sonie %.1f LUFS, crête %.1f dBFS%s" % (P.sonie(y), 20 * np.log10(np.abs(y).max()), " (sans voix)" if muette else ""), "| voix au-dessus de la musique %.1f dB, des bruits %.1f dB" % (-17 - rms(MX.mean(1), ou), -17 - rms(BR.mean(1), act)))
