@@ -4,6 +4,7 @@
 
 **Shorts Sunblock Studio : nouvelles règles de Gabriel du 31 décembre dans `docs/REGLES-SHORTS-2027.md` (elles priment), avec 3 idées qui attendent son choix. Rinto et Maël iront sur une autre chaîne.**
 **Essai Blender terminé et envoyé (`output/essai-blender/`) : 26 s de calcul par image mesurées, contre 1,7 s avec le moteur actuel ; un Short d'une minute demanderait environ 10 h ici. Il faut alléger la scène avant d'en faire 3 par jour.** Images de l'épisode 1 de Rinto relancées le 31 décembre avec la voix de l'acteur B.
+**Gabriel adore l'essai Blender (31 décembre : « tout est trop bien ») : il devient l'ouverture de l'épisode 1 de Rinto, avec sa voix et le prénom bipé (`scripts/blender/voix_intro.py`, `output/essai-blender/OUVERTURE_RINTO.mp4`, envoyée).** Reste à la coller devant l'épisode : elle est à 24 images par seconde, l'épisode à 30 ; refaire l'ouverture à 30 (600 images, environ 4 h) pour éviter les saccades. Voix : 272 crédits dépensés sur les 400 accordés. Clone partiel : ne jamais lancer `git grep` sur tout le dépôt, il télécharge tout et remplit le disque.
 
 ## Où on en est
 | Travail | État |
