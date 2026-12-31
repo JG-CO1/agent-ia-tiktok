@@ -1,0 +1,510 @@
+{
+ "titre": "Impossible d'arrêter !",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "pere": "OKpKhTrwN6S16IfQTHzZ",
+  "voisine": "t8BrjWUT5Z23DLLBzbuY",
+  "docteur": "5Qfm4RqcAer0xoyWtoHC",
+  "maire": "TTtB1x9U8PF0Vgf20IAP",
+  "boulanger": "xclXfpLYbMIBNgiHTm8S",
+  "lison": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {
+  "A6": 0.25,
+  "B1": 2.4,
+  "B3": 0.6,
+  "C1": 0.7,
+  "C3": 0.3,
+  "C7": 0.4,
+  "D1": 0.7,
+  "D3": 0.2,
+  "D6": 0.4,
+  "D8": 0.4,
+  "E1": 0.7,
+  "E4": 0.5,
+  "E6": 1.1,
+  "E7": 0.7,
+  "F1": 0.8,
+  "F5": 0.4,
+  "G1": 0.6,
+  "G5": 0.3,
+  "G8": 0.3,
+  "G10": 0.4,
+  "G11": 0.6,
+  "H1": 1.2,
+  "H3": 0.3,
+  "H6": 0.9,
+  "H7": 0.8,
+  "H9": 0.7,
+  "I1": 1.0,
+  "I5": 0.5,
+  "J1": 0.8,
+  "J3": 0.4,
+  "J4": 1.0,
+  "J5": 1.2,
+  "J6": 0.7,
+  "J7": 0.8,
+  "K1": 1.2
+ },
+ "apres": {
+  "A2": 0.35,
+  "A5": 0.3,
+  "B8": 0.3,
+  "C3": 0.3,
+  "C9": 0.3,
+  "D5": 0.3,
+  "D9": 0.4,
+  "E5": 0.3,
+  "E6": 0.4,
+  "E9": 0.3,
+  "F4": 0.2,
+  "F9": 0.5,
+  "G2": 0.3,
+  "G11": 1.0,
+  "H5": 0.4,
+  "H6": 0.6,
+  "H9": 1.0,
+  "I2": 0.2,
+  "I5": 0.4,
+  "J4": 0.6,
+  "J7": 0.6
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Toute cette ville danse. Et personne n'arrive à s'arrêter."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Le boulanger. La voisine. Même la mamie. Ils ont mal aux pieds. Ils veulent dormir. Et ils dansent encore."
+  ],
+  [
+   "A4",
+   "n",
+   "Mais le plus fou, c'est que la ville paie pour que tu continues."
+  ],
+  [
+   "A5",
+   "n",
+   "Alors, qu'est-ce que tu leur as fait ? Et pourquoi personne ne t'arrête ?"
+  ],
+  [
+   "A6",
+   "n",
+   "Pour le savoir, tu vas vivre quelques jours à Strasbourg, en mille cinq cent dix-huit."
+  ],
+  [
+   "A7",
+   "n",
+   "Et ouvre bien les yeux : la réponse est déjà passée devant toi."
+  ],
+  [
+   "B1",
+   "n",
+   "Il fait noir. Tu es sous une couverture. Et tu as le ventre vide."
+  ],
+  [
+   "B2",
+   "n",
+   "C'est normal. Cette année, presque tout le monde a le ventre vide. Le pain coûte trop cher."
+  ],
+  [
+   "B3",
+   "lison",
+   "Debout, là-dedans ! Il fait jour !"
+  ],
+  [
+   "B4",
+   "n",
+   "Elle, c'est Lison. Elle a dix ans, et elle ne va jamais nulle part sans toi."
+  ],
+  [
+   "B5",
+   "n",
+   "Elle enlève la couverture. Et elle te donne deux petites tapes, pour te dire bonjour."
+  ],
+  [
+   "B6",
+   "pere",
+   "Dépêchez-vous ! Et attention à lui dans l'escalier, il est fragile !"
+  ],
+  [
+   "B7",
+   "n",
+   "Fragile, toi ? Tu ne réponds pas. Tu ne parles jamais le premier."
+  ],
+  [
+   "B8",
+   "n",
+   "Première chose bizarre : dès que tu fais un bruit, toute la rue se retourne."
+  ],
+  [
+   "C1",
+   "n",
+   "Dehors, c'est Strasbourg. Des maisons de travers, des cigognes sur les toits, et une cathédrale si haute qu'elle touche les nuages."
+  ],
+  [
+   "C2",
+   "n",
+   "Au milieu de la rue, il y a une femme. Elle s'appelle madame Troffea. Et elle danse."
+  ],
+  [
+   "C3",
+   "n",
+   "Toute seule. Sans musique. Et sans sourire."
+  ],
+  [
+   "C4",
+   "boulanger",
+   "Elle tombe de fatigue, elle dort un peu, et elle recommence !"
+  ],
+  [
+   "C5",
+   "n",
+   "Retiens bien ça. Elle dansait déjà avant de te rencontrer."
+  ],
+  [
+   "C6",
+   "n",
+   "Les gens s'approchent. Ils regardent. Ils rigolent."
+  ],
+  [
+   "C7",
+   "n",
+   "Et puis, le pied du boulanger se met à bouger. Tout seul."
+  ],
+  [
+   "C8",
+   "boulanger",
+   "Hé ! Mais je ne fais pas exprès, moi !"
+  ],
+  [
+   "C9",
+   "n",
+   "Un danseur. Puis cinq. Et bientôt, plus de trente."
+  ],
+  [
+   "D1",
+   "n",
+   "À la mairie, c'est la panique. On appelle les meilleurs médecins de la ville."
+  ],
+  [
+   "D2",
+   "n",
+   "Ils réfléchissent. Ils se disputent. Et ils trouvent un coupable."
+  ],
+  [
+   "D3",
+   "docteur",
+   "C'est leur sang ! Il est beaucoup trop chaud !"
+  ],
+  [
+   "D4",
+   "maire",
+   "Et le remède, docteur ?"
+  ],
+  [
+   "D5",
+   "docteur",
+   "Le remède ? Qu'ils dansent encore plus !"
+  ],
+  [
+   "D6",
+   "n",
+   "Tu as bien entendu. Pour soigner des gens qui dansent trop, il faut les faire danser encore plus."
+  ],
+  [
+   "D7",
+   "n",
+   "Mais pour ça, il leur manque quelque chose. Il leur manque toi."
+  ],
+  [
+   "D8",
+   "n",
+   "Et toute la salle se tourne vers toi."
+  ],
+  [
+   "D9",
+   "n",
+   "Deuxième chose bizarre : une ville entière compte sur toi. Et personne ne te demande ton avis."
+  ],
+  [
+   "E1",
+   "n",
+   "On vide le marché aux grains. On construit une grande estrade. On fait venir des musiciens. Et au milieu, il y a toi."
+  ],
+  [
+   "E2",
+   "n",
+   "Lison tremble. Elle te serre fort contre elle."
+  ],
+  [
+   "E3",
+   "lison",
+   "Fais de ton mieux, d'accord ?"
+  ],
+  [
+   "E4",
+   "n",
+   "Plus un bruit. Des centaines d'yeux te regardent."
+  ],
+  [
+   "E5",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "E6",
+   "n",
+   "Boum."
+  ],
+  [
+   "E7",
+   "n",
+   "D'un coup, toute la place se met à bouger."
+  ],
+  [
+   "E8",
+   "n",
+   "Boum, un bras. Boum, un pied. Boum, une rue entière."
+  ],
+  [
+   "E9",
+   "n",
+   "Troisième chose bizarre : plus tu continues, moins ils s'arrêtent."
+  ],
+  [
+   "F1",
+   "n",
+   "Le lendemain, ils sont cent. Puis deux cents. Certains récits parlent de quatre cents danseurs."
+  ],
+  [
+   "F2",
+   "n",
+   "Ils dansent sur le marché. Ils dansent dans les ruelles. Ils dansent le jour, ils dansent la nuit."
+  ],
+  [
+   "F3",
+   "n",
+   "La mamie de Lison passe avec son panier. Elle regarde une minute. Une seule."
+  ],
+  [
+   "F4",
+   "mamie",
+   "Oh non. Pas mes genoux !"
+  ],
+  [
+   "F5",
+   "n",
+   "Trop tard."
+  ],
+  [
+   "F6",
+   "voisine",
+   "Pitié ! Faites-le taire !"
+  ],
+  [
+   "F7",
+   "n",
+   "Elle parle de toi. Et toi, tu voudrais bien arrêter. Mais ce n'est pas toi qui décides."
+  ],
+  [
+   "F8",
+   "maire",
+   "Plus fort ! C'est un ordre de la ville !"
+  ],
+  [
+   "F9",
+   "n",
+   "Alors tu recommences. Boum. Boum. Boum."
+  ],
+  [
+   "F10",
+   "n",
+   "Et cette nuit-là, Lison voit quelque chose. Quelque chose que les grands médecins n'ont pas vu."
+  ],
+  [
+   "G1",
+   "n",
+   "Dans un coin, il y a un homme qui dort. Lui, il ne danse pas."
+  ],
+  [
+   "G2",
+   "n",
+   "Il se réveille. Il regarde les danseurs. Il t'entend. Et son pied commence à bouger."
+  ],
+  [
+   "G3",
+   "lison",
+   "Ce n'est pas leur sang ! C'est de voir les autres ! C'est de l'entendre, lui !"
+  ],
+  [
+   "G4",
+   "maire",
+   "Silence, petite ! Les médecins savent mieux que toi !"
+  ],
+  [
+   "G5",
+   "n",
+   "Personne n'écoute une fille de dix ans."
+  ],
+  [
+   "G6",
+   "n",
+   "Alors, elle monte sur l'estrade. Devant tout le monde. Elle te prend dans ses bras. Et elle court."
+  ],
+  [
+   "G7",
+   "maire",
+   "Rattrapez-la !"
+  ],
+  [
+   "G8",
+   "n",
+   "Une ruelle. Un pont. Un escalier. Et derrière vous, toute une ville qui danse."
+  ],
+  [
+   "G9",
+   "n",
+   "Elle te cache au fond d'une barque. Elle remet la couverture. Il fait noir."
+  ],
+  [
+   "G10",
+   "lison",
+   "Chut. Plus un bruit. S'il te plaît."
+  ],
+  [
+   "G11",
+   "n",
+   "Et pour la première fois depuis des jours, tu te tais."
+  ],
+  [
+   "H1",
+   "n",
+   "Sur la place, les danseurs ne s'arrêtent pas d'un coup. Mais plus personne ne vient danser avec eux."
+  ],
+  [
+   "H2",
+   "n",
+   "Alors, au début du mois d'août, la ville change d'avis. Et elle écrit une loi."
+  ],
+  [
+   "H3",
+   "maire",
+   "Interdit de danser ! Interdit de jouer de la musique !"
+  ],
+  [
+   "H4",
+   "n",
+   "Il y a une exception : les mariages. Là, les instruments à cordes ont encore le droit."
+  ],
+  [
+   "H5",
+   "n",
+   "Mais il y en a un qui reste interdit. Même pour un mariage."
+  ],
+  [
+   "H6",
+   "n",
+   "Toi."
+  ],
+  [
+   "H7",
+   "n",
+   "Tu croyais être le garçon à côté de Lison ? Lui, c'est Jost, son petit frère."
+  ],
+  [
+   "H8",
+   "n",
+   "Repense à tout. Ton ventre est vide. Ta peau est tendue. Et tu ne parles que quand on te tape dessus."
+  ],
+  [
+   "H9",
+   "n",
+   "Tu es le tambour."
+  ],
+  [
+   "I1",
+   "n",
+   "Voilà pourquoi la ville payait. Tu étais le médicament. Et le médicament a tout empiré."
+  ],
+  [
+   "I2",
+   "n",
+   "Mais pourquoi ces gens dansaient sans le vouloir ? Personne n'en est totalement sûr."
+  ],
+  [
+   "I3",
+   "n",
+   "Un historien, John Waller, a une idée. Ces gens avaient faim. Ils avaient peur. Et ils croyaient qu'un saint en colère pouvait punir les gens en les faisant danser."
+  ],
+  [
+   "I4",
+   "n",
+   "Alors, en voyant une femme danser, ils ont cru que c'était leur tour. Et la peur est passée de l'un à l'autre. Comme un bâillement."
+  ],
+  [
+   "I5",
+   "n",
+   "Attention. Tu vas peut-être bâiller, maintenant."
+  ],
+  [
+   "I6",
+   "n",
+   "Les derniers danseurs sont partis en charrette, vers une chapelle dans la montagne. On leur a donné des chaussures rouges. Et peu à peu, ils se sont arrêtés."
+  ],
+  [
+   "I7",
+   "n",
+   "Lison, je l'ai inventée. Mais la danse, les médecins, l'estrade et la loi, c'est vraiment arrivé."
+  ],
+  [
+   "J1",
+   "n",
+   "Et toi ? Lison t'a gardé sous la couverture. Longtemps."
+  ],
+  [
+   "J2",
+   "n",
+   "Jusqu'à un soir d'automne. La ville est calme. Elle enlève la couverture."
+  ],
+  [
+   "J3",
+   "lison",
+   "Juste une fois. Tout doucement."
+  ],
+  [
+   "J4",
+   "n",
+   "Boum."
+  ],
+  [
+   "J5",
+   "n",
+   "Rien. Personne ne bouge. Lison sourit. C'est fini."
+  ],
+  [
+   "J6",
+   "n",
+   "Et derrière elle, sur la dernière marche, il y a un pied."
+  ],
+  [
+   "J7",
+   "mamie",
+   "Oh non."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, ton pied a bougé pendant la vidéo ? Dis-le-moi en commentaire."
+  ]
+ ]
+}
