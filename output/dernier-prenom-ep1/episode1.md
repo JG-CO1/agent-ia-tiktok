@@ -75,8 +75,13 @@ La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Ell
 `docs/DERNIER-PRENOM-SCENARIO-V4.md`. L'audio de l'épisode 1 est refait dans ce sens (3 min 13) : `episode1_volet_AUDIO.mp4`, prises dans `histoires/voix/longue-prenom-v4/`. Prochaine étape après l'accord de Gabriel sur les voix : les images.
 
 ## Épisode 1 « Le volet » en images (29 déc. 2026), en attente de l'avis de Gabriel
-`EPISODE_1_LE_VOLET.mp4` : 3 min 13, 1080×1920, 30 i/s. Voix validées par Gabriel (« très très bien »). Rien n'est publié.
+`EPISODE_1_LE_VOLET.mp4` : 2 min 38 (version retouchée du 31 déc.), 1080×1920, 30 i/s. Voix validées par Gabriel (« très très bien »). Rien n'est publié.
 - Poses : `BASE_CMU=<captures> python3 scripts/mouvement/scenes_volet.py --cuire`
 - Son, voix seule et minutage : `scripts/longue/audio_volet.py <prises> <mixage.wav> <dossier>`, puis `scripts/bouche.py` (écrit, juge)
 - Scènes : `souple/volet.ts`, composition `EpisodeVolet` (`COMPO=EpisodeVolet` avec `rendre.ts`)
 - Visages : `larmes` et bouche `triste` dans `souple/visage.ts`
+
+## Version retouchée (31 déc. 2026), en attente de l'avis de Gabriel
+- Retours appliqués : plan final qui donne envie (l'ombre d'Elma ouvre les yeux), souvenir de la mère, Minuit annoncé, plus grand et plus grave, départ d'Elma refait, 2 min 38 au lieu de 3 min 13, écharpe immobile dans la chambre.
+- **Mouvements validés par Gabriel** : vrais gestes humains lus par Blender (`scripts/blender/gestes.py`, bibliothèque CC0), posés par `scripts/mouvement/acteur.py`. À garder pour toute la série.
+- Contrôles : corps qui ne se traversent pas (`scenes_volet.py`), 1 flash par seconde au plus, son à -17,5 LUFS et -3,6 dBFS.
