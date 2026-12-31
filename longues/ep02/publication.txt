@@ -1,4 +1,4 @@
-PAS PUBLIABLE : textes et images à valider par Gabriel, voix et rendu pas encore faits.
+PAS PUBLIABLE : le rendu de la vidéo n'est pas encore fait (voix, son et miniatures prêts).
 
 TITRE (22 caractères) : Impossible d'arrêter !
 
@@ -7,7 +7,17 @@ Toute cette ville danse, et personne n'arrive à s'arrêter. Même la mamie. À 
 
 Et si tu vivais à Strasbourg, en 1518 ? Des cigognes sur les toits, des médecins très sûrs d'eux, une estrade géante… et une réponse qui est passée devant toi dès le début.
 
-[chapitres à remplir après les voix]
+0:00 Toute la ville danse…
+0:32 Tu te réveilles dans le noir
+1:06 Une dame danse, sans musique
+1:46 Panique à la mairie
+2:20 L'estrade géante
+2:56 La foule grandit
+3:36 L'homme qui dormait
+3:57 La fuite dans la nuit
+4:25 Interdit de danser !
+5:06 Pourquoi ils dansaient
+5:54 Un soir d'automne
 
 Vrai ou faux ? Lison et sa famille sont inventées. La danse, les médecins, l'estrade et la loi, c'est vraiment arrivé. La cause reste discutée : l'explication de la vidéo est celle de l'historien John Waller.
 
@@ -16,4 +26,4 @@ Ton pied a bougé pendant la vidéo ? Dis-le-moi en commentaire, sans gâcher la
 #Histoire #Strasbourg #EtSiTuVivais #Animation3D #Storytime
 
 À COCHER : contenu généré ou modifié par IA. Langue : français. Aucun lien ni mention de jeu.
-MINIATURE : miniatures/miniature_1.jpg (la deuxième sera faite avec le rendu).
+MINIATURES : miniatures/miniature_1.jpg (à utiliser), miniatures/miniature_2.jpg (en réserve ou pour un test A/B).
