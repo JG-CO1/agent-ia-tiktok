@@ -1,0 +1,21 @@
+{"plafond": 900,
+ "voix": {"hugo": "3Tp5mYhT9wrfnry9pzvV", "david": "fEtpdogpDkBrq53KdupV", "jeunot": "R89ZQJowZAEgiPNyC3dQ"},
+ "lignes": [
+  ["n1", "hugo", "Mille soldats. Quarante chars. Et au milieu… un canard en plastique. Pourquoi toute une armée a peur de ça ?"],
+  ["g1", "david", "[shouting, panicked] PERSONNE NE BOUGE !"],
+  ["n2", "hugo", "Le général transpire. Le canard, lui, sourit."],
+  ["n3", "hugo", "Un soldat éternue."],
+  ["s0", "jeunot", "[sneezes loudly] Atchoum !"],
+  ["n3b", "hugo", "Tout le monde se couche."],
+  ["s1", "jeunot", "[whispering, nervous] Mon général… c'est un jouet."],
+  ["g2", "david", "[low voice, grave, haunted] C'est ce qu'on a dit, la dernière fois."],
+  ["s2", "jeunot", "[worried, hesitant] Et… il s'est passé quoi ?"],
+  ["g3", "david", "[deadpan, grave] Tu te souviens de la tour Nord ?"],
+  ["s3", "jeunot", "[confused] On n'a pas de tour Nord."],
+  ["g4", "david", "[deadpan, grim] Voilà."],
+  ["n4", "hugo", "Un petit coup de vent. Le canard penche… Il penche…"],
+  ["n5", "hugo", "Silence."],
+  ["s4", "jeunot", "[relieved, nervous little laugh] C'est tout ?"],
+  ["n6", "hugo", "Le sol tremble. Une ombre recouvre toute la ville."],
+  ["g5", "david", "[whispering, terrified, voice trembling] C'est pas de lui qu'on a peur… C'est de sa mère."]
+ ]}
