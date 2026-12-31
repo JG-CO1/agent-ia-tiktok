@@ -116,7 +116,7 @@ def pas_de_lui(t):
     P.g.joue(t, plus(p, tete=(v * .8, v * .6, 0)), regard=(0, 1.0), froncer=-18, sourcils=1.0, ouvert=.08)
     if t > 43.33:  # la casquette quitte la tête en restant droite, puis pend sous la main, le dessus vers nous
         bpy.context.view_layer.update(); inv = P.g.r.matrix_world.inverted(); h = (inv @ P.g.b["md"].matrix_world).translation; m = inv @ P.g.b["tete"].matrix_world; k, w = rampe(t, 43.33, 43.6), rampe(t, 43.55, 44.2)
-        q = m.to_quaternion().slerp(Quaternion((1, 0, 0), rad(90 * w)), k); bord = V((-.26, -.05, .43)).lerp(V((0, .27, .43)), w); P.g.casq.parent = P.g.r; P.g.casq.rotation_euler = q.to_euler(); P.g.casq.location = m.translation.lerp(h - q @ bord, k)
+        q = m.to_quaternion().slerp(Quaternion((1, 0, 0), rad(40 * w)), k); bord = V((-.26, -.05, .43)).lerp(V((0, .27, .43)), w); P.g.casq.parent = P.g.r; P.g.casq.rotation_euler = q.to_euler(); P.g.casq.location = m.translation.lerp(h - q @ bord, k)
     eclaire(P.l1, (.6, -1.6, 3.4), (0, 1.6, 1.4), 60); P.l1.data.color = (1, .62, .30); eclaire(P.l3, (-2.0, 2.8, 2.6), (0, 1.6, 1.4), 60)
     cadre(t, [(42.7, (.45, -1.65, .95), (0, 1.6, 1.08), 26, 0), (45.45, (.28, -1.10, .92), (0, 1.6, 1.18), 26, -2)], 3.2, (0, 1.35, 1.5), .012)
 
