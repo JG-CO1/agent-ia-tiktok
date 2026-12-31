@@ -56,8 +56,9 @@ if __name__ == "__main__":
             for k in fc.keyframe_points: k.interpolation = "LINEAR"
     print(jeu.joue(ob, rep, camera, clips, VU)[4])
     print("scène prête en %.1f s" % (time.time() - t), flush=True); os.makedirs(dos, exist_ok=True)
+    IPS = int(os.environ.get("IPS", FPS))  # cadence de sortie : IPS=30 calcule 600 images pour les mêmes 20 s
     L = range(*map(int, im.split("-")), int(os.environ.get("PAS", 1))) if "-" in im else map(int, im.split(","))
     for f in L:
         q = os.path.join(dos, "%04d.jpg" % f)
         if os.path.exists(q): continue
-        t = time.time(); s.camera = [o for d, z, o in CAM if d <= f <= z][0]; s.frame_set(f); s.render.filepath = q + ".part.jpg"; bpy.ops.render.render(write_still=True); os.replace(q + ".part.jpg", q); print("image %d : %.1f s" % (f, time.time() - t), flush=True)
+        t = time.time(); g = f * FPS / IPS; i = int(g + 1e-6); s.camera = [o for d, z, o in CAM if d <= i <= z][0]; s.frame_set(i, subframe=max(0, g - i)); s.render.filepath = q + ".part.jpg"; bpy.ops.render.render(write_still=True); os.replace(q + ".part.jpg", q); print("image %d : %.1f s" % (f, time.time() - t), flush=True)

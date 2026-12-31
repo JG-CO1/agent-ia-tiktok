@@ -2,7 +2,7 @@
 <python de bpy> scripts/blender/idees.py <dossier> <largeur> <échantillons> [lune1 lune2 … coin3]   puis finition.py. Unités : mètres, les personnages regardent -Y."""
 import math, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy, numpy as np
+import bpy, bmesh, numpy as np
 from mathutils import Euler, Quaternion, Vector as V
 import ville
 from essai import reglages
@@ -74,15 +74,16 @@ class Gens:
             j = B["j" + c] = vide((.122 * x, 0, -.04), q("j" + c), B["bassin"]); bloc(j, (0, 0, -.18), (.215, .24, .42), ba, arr=.05); g = B["g" + c] = vide((0, 0, -.38), q("g" + c), j); bloc(g, (0, 0, -.15), (.205, .23, .36), ba, arr=.05); f = vide((0, 0, -.38), q("p" + c), g); bloc(f, (0, -.045, .03), (.225, .35, .14), pi, arr=.05)
             a = B["b" + c] = vide((.335 * x, 0, .52), q("b" + c), B["buste"]); bloc(a, (0, 0, -.12), (.175, .20, .36), mc, arr=.06); k = B["c" + c] = vide((0, 0, -.28), q("c" + c), a); bloc(k, (0, 0, -.10), (.165, .185, .28), mc, arr=.05); m = B["m" + c] = vide((0, 0, -.28), q("m" + c), k); bloc(m, (0, 0, -.02), (.16, .17, .15), pe, arr=.06)
         t = B["tete"]; bloc(t, (0, 0, .24), (.47, .44, .48), pe, arr=.10); ch = M(cheveux, .55)
+        s.oeil, s.sourcil = {-1: [], 1: []}, {}  # pièces à bouger pour cligner et froncer
         for x in (-1, 1):
             bloc(t, (.24 * x, .01, .22), (.05, .10, .12), pe, arr=.02); u = regard[0] * .018; w = regard[1] * .022
-            bloc(t, (.108 * x, -.219, .235), (.112, .02, .145), M((.95, .95, .97), .25), arr=.03); bloc(t, (.108 * x + u, -.227, .228 + w), (.076, .02, .108), M(yeux, .2), arr=.03); bloc(t, (.108 * x + u, -.231, .230 + w), (.044, .02, .066), M((.01, .01, .015), .15), arr=.02); boule(t, (.108 * x + u + .018, -.243, .258 + w), (.011, .004, .013), M((1, 1, 1), .3, 3.0), n=12)
-            bloc(t, (.108 * x, -.226, .345), (.125, .022, .026), ch, (0, sourcil * x, 0), arr=.01)
+            s.oeil[x] = [bloc(t, (.108 * x, -.219, .235), (.112, .02, .145), M((.95, .95, .97), .25), arr=.03), bloc(t, (.108 * x + u, -.227, .228 + w), (.076, .02, .108), M(yeux, .2), arr=.03), bloc(t, (.108 * x + u, -.231, .230 + w), (.044, .02, .066), M((.01, .01, .015), .15), arr=.02), boule(t, (.108 * x + u + .018, -.243, .258 + w), (.011, .004, .013), M((1, 1, 1), .3, 3.0), n=12)]
+            s.sourcil[x] = bloc(t, (.108 * x, -.226, .345), (.125, .022, .026), ch, (0, sourcil * x, 0), arr=.01)
         bloc(t, (0, -.228, .155), (.05, .035, .045), pe, arr=.02)
         P = {"sourire": [(.075 * u, -.224, .085 + .035 * u * u) for u in np.linspace(-1, 1, 9)], "triste": [(.06 * u, -.224, .098 - .028 * u * u) for u in np.linspace(-1, 1, 9)], "ferme": [(-.045, -.224, .088), (.045, -.224, .088)]}
         if bouche == "o": boule(t, (0, -.219, .078), (.052, .012, .058), M((.16, .02, .03), .5));
         elif bouche == "rire": bloc(t, (0, -.219, .082), (.15, .016, .075), M((.16, .02, .03), .5), arr=.03); bloc(t, (0, -.224, .108), (.12, .012, .022), M(BLANC, .3), arr=.006)
-        else: fil(t, P[bouche], .009, M((.20, .06, .05), .6))
+        elif bouche: fil(t, P[bouche], .009, M((.20, .06, .05), .6))
         if coupe != "chauve":
             bloc(t, (0, .03, .455), (.52, .47, .14), ch, arr=.06); bloc(t, (0, .20, .30), (.51, .12, .40), ch, arr=.05)
             for x in (-1, 1): bloc(t, (.245 * x, .06, .34), (.06, .30, .26), ch, arr=.03)
@@ -96,7 +97,7 @@ class Gens:
     def lunettes(s):
         for x in (-1, 1): fil(s.b["tete"], [(.108 * x + .082 * math.cos(a), -.246, .232 + .086 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)], .009, M((.12, .10, .10), .3), True)
         fil(s.b["tete"], [(-.03, -.246, .24), (.03, -.246, .24)], .009, M((.12, .10, .10), .3))
-    def casque(s, c=(.10, .16, .07)): t = s.b["tete"]; boule(t, (0, .01, .33), (.30, .30, .25), M(c, .5)); cyl(t, (0, .01, .335), .325, .315, .035, M(c, .5))
+    def casque(s, c=(.10, .16, .07)): t = s.b["tete"]; o = boule(t, (0, .01, .385), (.30, .30, .20), M(c, .5)); cyl(t, (0, .01, .385), .335, .315, .035, M(c, .5), r=(5, 0, 0)); o.data = o.data.copy(); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -.02], context="VERTS"); bm.to_mesh(o.data); bm.free()  # demi-bol : ne cache plus les yeux
 
 # ---------- le décor ----------
 def cite(libre=lambda x, y: False, haut=lambda d, a: a.uniform(14, 30) + a.random() ** 3 * 46, R=9, graine=4, sol=True):

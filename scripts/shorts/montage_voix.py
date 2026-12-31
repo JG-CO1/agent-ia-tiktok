@@ -71,5 +71,5 @@ for l, blanc in J["ordre"]:
     z = y[a:b] * 10 ** ((-14.5 if l == "g1" else -17) / 20) / np.sqrt((e[e > .2 * e.max()] ** 2).mean()); z[:400] *= np.linspace(0, 1, 400); z[-2400:] *= np.linspace(1, 0, 2400); fin = t + len(z) / SR
     V.append((t, np.tanh(z * 1.1) / 1.1)); M.append({"ligne": l, "voix": qui[l], "a": round(t, 3), "b": round(fin, 3), "mots": mots(json.loads(f.with_suffix(".json").read_text()), t, a / SR, fin)}); t = fin
 N = int((t + .3) * SR); ecrit(V, "voix.wav", N); ecrit(X, "effets.wav", N)
-(D / "minutage.json").write_text(json.dumps({"duree": round(N / SR, 3), "lignes": M}, ensure_ascii=False, indent=1))
+(D / "minutage.json").write_text(json.dumps({"duree": round(N / SR, 3), "lignes": M, "phrases": [{"mots": q["mots"]} for q in M if "mots" in q]}, ensure_ascii=False, indent=1))
 for q in M: print("%6.2f %6.2f  %-5s %s" % (q["a"], q["b"], q["ligne"], " ".join(w[0] for w in q.get("mots", []))))
