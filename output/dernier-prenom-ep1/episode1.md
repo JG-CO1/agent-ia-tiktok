@@ -86,7 +86,7 @@ La funk « Impacto Mandalão » a été fournie par Gabriel le 29 décembre. Ell
 - **Mouvements validés par Gabriel** : vrais gestes humains lus par Blender (`scripts/blender/gestes.py`, bibliothèque CC0), posés par `scripts/mouvement/acteur.py`. À garder pour toute la série.
 - Contrôles : corps qui ne se traversent pas (`scenes_volet.py`), 1 flash par seconde au plus, son à -17,5 LUFS et -3,6 dBFS.
 
-## Nouvelle histoire (31 déc. 2026), en attente de l'avis de Gabriel
+## Nouvelle histoire (31 déc. 2026) : **épisode 1 validé par Gabriel**, publication pas encore demandée
 Il a refusé l'ancienne : « mauvaise histoire », premier plan pas assez fort, pas de question tenue jusqu'à la fin, arrivée de Minuit pas assez épique. Scénario validé (« Vas-y go ») : `docs/DERNIER-PRENOM-EP1-V5.md`.
 - `EPISODE_1_LE_VOLET.mp4` : 1 min 53. On ouvre sur la fin (le volet explose), retour en arrière, Minuit sort de l'ombre de Maël, la réponse arrive dans la dernière scène.
 - Scènes : `souple/volet.ts` (CHUTE_A et OUV pour l'ouverture, R4 pour Minuit) ; retour en arrière et « Dix minutes plus tôt » : `EpisodeVolet.tsx` ; poses `r1 r2 souv r4 chute d2` ; son `scripts/longue/audio_volet.py`.
