@@ -35,3 +35,12 @@ Gabriel : « on sait pas où ils vont », « qu'ils rentrent dans une tour », �
 
 **À garder pour la suite :** montrer où ils vont avant d'y aller, et changer de lieu au moins toutes les 10 secondes environ.
 - **Ouverture (Gabriel) :** le tout premier plan est la tour, en drone. On arrive de très loin, on passe du haut au bas, puis on remonte jusqu'à l'horloge d'Elma pour montrer que c'est immense. La question de Maël est dite par-dessus, puis on coupe sur la vitre frappée (scène `drone`).
+
+## Version 3 (orchestrée)
+Gabriel : « c'est trop long », « les musiques sont mal coupées, un peu trop fort parfois », « ça se coupe direct, on ne comprend rien, il faut que ça soit orchestré », et le premier plan « donne pas envie ».
+
+- 1 min 31 au lieu de 2 min, 37 plans au lieu de 74, l'histoire dans l'ordre (plus de retour en arrière ni de carton).
+- Premier plan refait : lune géante, tour gothique aux fenêtres d'or, avenues de lumière.
+- Chaque lieu mène au suivant : ils passent la porte, courent à l'escalier, arrivent sur le pont ; Iris s'arrête, Maël sort par la porte du fond ; Plume entre par une porte.
+- Retirés : la course de huit coups, trois des cinq coups devant la vitre, les répliques 03 et 04.
+- Musique : six morceaux fondus, 3 dB plus bas.

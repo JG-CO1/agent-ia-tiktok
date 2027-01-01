@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from orchestre import *
 from sons_prenom import limite, sonie
 MES = 240 / 176; BASSE, REPRISE, FIN_F = 12 * MES, 28 * MES, 39 * MES   # la funk : la basse entre à 12 mesures, le grand retour à 28
-NIVEAU = dict(combat=-18.5, emotion=-21.5, tendre=-23, drole=-22.5, entrainement=-21, tension=-22.5, mystere=-23, espoir=-21)   # LUFS, avant de faire la place à la voix
+NIVEAU = dict(combat=-22, emotion=-24, tendre=-25, drole=-25, entrainement=-24, tension=-25, mystere=-25, espoir=-24)   # LUFS, avant de faire la place à la voix
 
 class Piste:
     """de la musique en stéréo, posée à la seconde"""
@@ -85,7 +85,7 @@ def scenes(ep, Q):
     if ep == 1: return [("tension", 0, Q["rew"]), ("mystere", Q["passe"] if "passe" in Q else Q["facade"], Q["dedans"]), ("drole", Q["dedans"], Q["lit"] - .2), ("tendre", Q["lit"], L("70") - .2), ("mystere", L("70") - .2, Q["fuite"]), ("tension", Q["fuite"], Q["coup"] - .15), ("emotion", Q["rue"], L("59") - .3), ("tension", L("59") - .3, L("26") - .3), ("sommet", L("26") - .3, Q["seul"] - .4), ("mystere", Q["seul"] + .4, Q["retour"]), ("espoir", Q["retour"], Q["fin"] - .1), ("mystere", Q["fin"] - .1, Q["duree"])]
     if ep == 2: return [("combat", 0, Q["rew"], .3), ("combat", Q["passe"], Q["poub"] - .1, Q["gris1"]), ("drole", Q["plume"] - .5, Q["coups"][0] - 1.0), ("combat", Q["coups"][0] - 1.0, Q["dernier"] + .9, Q["coups"][0]), ("drole", L("10") - .2, Q["jours"]), ("entrainement", Q["jours"], Q["larmes"]), ("emotion", Q["larmes"], Q["nuit"] - .2), ("drole", Q["nuit"], L("13") - .6), ("emotion", L("13") - .4, Q["final"] - .1), ("combat", Q["final"], Q["silence"] - .1, Q["final"] + .45), ("espoir", Q["goutte"] + .3, L("16") - .2), ("mystere", L("16") - .2, Q["duree"])]
     if ep == 3: return [("combat", 0, Q["rew"], Q["coup0"]), ("drole", Q["passe"], Q["duel1"] - .1), ("combat", Q["duel1"], Q["tete"] - .2, Q["k1"]), ("drole", Q["tete"], Q["iris"] - .1), ("tension", Q["iris"], Q["tombe"] - .6), ("tension", Q["tombe"] + .9, Q["duel"] - .1), ("combat", Q["duel"], Q["serre"] - .1, Q["coups"][0]), ("tension", Q["serre"], Q["c4"] - .15), ("combat", Q["c4"], Q["terre"] - .4, Q["c4"]), ("emotion", Q["terre"] + .6, Q["frere"] - .2), ("sommet", Q["frere"] - .2, Q["aube"] - .2), ("entrainement", Q["aube"], Q["elma"] - .1), ("mystere", Q["elma"], Q["duree"])]
-    if ep == 5: return [("mystere", 0, Q["ouvre"] - .1), ("combat", Q["ouvre"], Q["rew"], Q["coup0"]), ("mystere", Q["passe"], Q["ville"] - .1), ("tension", Q["ville"], Q["monte"] - .1), ("combat", Q["monte"], Q["haut"] - .1, Q["briser"][0]), ("espoir", Q["haut"], Q["tour"] - .1), ("mystere", Q["tour"], L("09") - .2), ("emotion", L("09") - .1, Q["v1"] - .2), ("tension", Q["v1"] - .1, Q["front"] - .1), ("emotion", Q["front"], Q["bond"] - .1), ("combat", Q["bond"], Q["submerge"] + .3, Q["bris2"][0]), ("mystere", Q["bol"] + .5, Q["promesse"] - .3), ("sommet", Q["promesse"] - .2, Q["seule"] - .2), ("tendre", Q["seule"], Q["arrete"]), ("mystere", Q["arrete"] + .4, Q["duree"])]
+    if ep == 5: return [("mystere", 0, Q["monte"] + .3), ("combat", Q["monte"] - .5, Q["haut"] + 1.6, Q["coupsI"][0]), ("emotion", Q["haut"] + .2, Q["bond"] + .6), ("tension", Q["bond"] - .6, Q["bol"]), ("sommet", Q["bol"] + 1.0, Q["arrete"] + .8), ("mystere", Q["arrete"] - .6, Q["duree"])]   # six morceaux longs, qui se fondent l'un dans l'autre
     return [("combat", 0, Q["rew"], Q["coup0"]), ("combat", Q["passe"], Q["avale"] - .3, Q["k1"][0]), ("emotion", Q["avale"], Q["gout"] - .1), ("tension", Q["gout"], Q["defile"] - .2), ("combat", Q["defile"], Q["pour"] - .2, Q["g"][0]), ("tendre", Q["pour"], Q["iris"] - .1), ("tension", Q["iris"], Q["duel2"] - .1), ("combat", Q["duel2"], Q["terre"] - .2, Q["k2"][0]), ("tension", Q["terre"], Q["petite"] - .1), ("emotion", Q["petite"] + .2, Q["rend"] - .6), ("sommet", Q["rend"], Q["recul"]), ("tendre", Q["recul"], Q["rev"] - .2), ("combat", Q["rev"], Q["arret"] - .12, Q["k3"][0]), ("espoir", Q["pousse"] - .1, Q["bol"]), ("emotion", Q["bol"], Q["nuit"] - .3), ("mystere", Q["nuit"], Q["duree"])]
 
 def compose(g, d):
@@ -104,13 +104,14 @@ def main():
     v = np.zeros(N)
     for m in W: v[int(max(0, m[1] - .18) * SR):int((m[2] + .3) * SR)] = 1
     pt = np.arange(0, N, 441); k = np.hanning(31); v = np.interp(np.arange(N), pt, np.convolve(np.pad(v[pt], 15, "edge"), k / k.sum(), "valid"))[:, None]   # 1 : quelqu'un parle
-    S_ = scenes(ep, Q); assert all(s[2] > s[1] for s in S_) and all(x[2] <= y[1] + .01 for x, y in zip(S_, S_[1:])), S_
+    S_ = scenes(ep, Q); assert all(s[2] > s[1] for s in S_) and all(x[2] <= y[1] + 2.5 for x, y in zip(S_, S_[1:])), S_
     B_ = []
-    for g, a, b, *dr in S_:
+    for o, (g, a, b, *dr) in enumerate(S_):
         i = int(a * SR); n = min(N, int(b * SR)) - i; w = v[i:i + n]
         if g == "combat": x = funk(F, a, b, dr[0])[:n] * gf; w = w[:len(x)]; x = x * (1 - w) + sourd(x) * .62 * w
         else: x = compose(g, b - a)[:n]; w = w[:len(x)]; x = x * 10 ** ((NIVEAU.get(g, NIVEAU["emotion"]) - sonie(np.tile(x, (1 + int(4 * SR / n), 1)))) / 20) * (1 - .58 * w)
-        t = np.arange(len(x)) / SR; fa, fb = (.03, .1) if g == "combat" else (.5, .45); x = x * (lisse(np.minimum(1, t / (fa if a > 0 else .02))) * lisse(np.minimum(1, (len(x) / SR - t) / fb)))[:, None]; lit_[i:i + len(x)] += x; B_.append((a, b, g))
+        t = np.arange(len(x)) / SR; fa, fb = (.03, .1) if g == "combat" else (.5, .45); fa = max(fa, S_[o - 1][2] - a if o else 0); fb = max(fb, b - S_[o + 1][1] if o + 1 < len(S_) else 1.2);   # deux morceaux qui se chevauchent se fondent
+        x = x * (lisse(np.minimum(1, t / (fa if a > 0 else .02))) * lisse(np.minimum(1, (len(x) / SR - t) / fb)))[:, None]; lit_[i:i + len(x)] += x; B_.append((a, b, g))
     # la voix reste au moins 10 dB au-dessus de la musique, phrase par phrase (l'original contient la voix, les bruits et la pluie)
     P, pires = [], []
     for m in W:
