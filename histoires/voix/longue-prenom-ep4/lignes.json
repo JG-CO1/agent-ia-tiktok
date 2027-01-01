@@ -55,11 +55,6 @@
 "[breathless] [defiant] Vas-y. Prends-la. [bitterly] Comme lui."
 ],
 [
-"12",
-"petite",
-"[crying] [pleading] Monsieur… [sobbing] rendez-moi mon frère !"
-],
-[
 "13",
 "mael",
 "[shocked] [whispers] …J'fais comme lui."
@@ -98,5 +93,35 @@
 "20",
 "plume",
 "[whispers] [guilty] [sighs] …Pardon, petit."
+],
+[
+"21",
+"mael",
+"C'est pour Elma… C'est pour Elma."
+],
+[
+"22",
+"mael",
+"C'était… pour ma sœur."
+],
+[
+"30",
+"petite",
+"Il me reconnaît plus… C'est vous qui avez fait ça ?"
+],
+[
+"41",
+"echo",
+"(Plume, la réplique 07) Et elle… elle va te reconnaître ?"
+],
+[
+"42",
+"echo",
+"(Maël, la réplique 06) Avec ça, j'ramène ma sœur."
+],
+[
+"43",
+"echo",
+"(Elma, épisode 1) Maël… c'est pas ton ombre."
 ]
 ]

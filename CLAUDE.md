@@ -77,3 +77,6 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 - Mouvements : gestes humains (`scripts/mouvement/acteur.py`), déjà validés. Modèle : `docs/DERNIER-PRENOM-EP1-V5.md`.
 - **Combats et cadrage validés avec l'épisode 3 (« C'est parfait »), à garder pour la suite :** combats avec de vrais mouvements captés (`scripts/mouvement/combats_quatre.py`, moteur `duel.py`), corps qui s'envolent, décor qui casse, effet manga sur les plus gros coups, impact calé sur le son ; personnages entiers dans les plans moyens (`entier` dans `souple/outils.ts`, contrôle `scripts/mouvement/cadrage.mts`) ; rue vivante ; scintillement ≤ 25 % (`eclats.py`).
 - Gabriel a demandé de lancer les épisodes suivants à la suite : lui envoyer chaque épisode terminé, rien n'est publié sans son accord.
+
+## Miniatures « putaclic » (Gabriel, 1er janvier 2027)
+- Pour TOUTES les miniatures : gros texte rouge en « !!? » (liseré blanc, contour noir), rond rouge, flèche rouge, image penchée et angle de caméra abusé (très grand angle, au ras du sol). Outil : `scripts/miniatures/putaclic.py`. Il remplace la règle « texte blanc ou jaune ». Le texte reste vrai : il montre quelque chose qui est dans la vidéo.
