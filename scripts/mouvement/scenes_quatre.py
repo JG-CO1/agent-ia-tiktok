@@ -48,10 +48,10 @@ if oui("duels"):
         "mael": [(t0, dict(**B, cap=90, **GARDE, bas=.08, dos=6), .01), *p, (h1 - .07, dict(G=(.27, 1.34, .06), tour=22, bas=.08, dos=4, cote=0, **B), .16), (h1, dict(G=(.04, 1.48, .60), tour=-24, dos=12, **W(12.90, ZD, 90, 0, .10)), .07), (h2 - .12, dict(G=(.18, 1.34, .28), D=(-.28, 1.12, .02), tour=-26, bas=.22), .2), (h2, dict(D=(-.04, 1.30, .60), tour=28, bas=.06, dos=8, **W(12.90, ZD, 90, 0, .22)), .08), (h2 + .7, dict(tour=0, D=(-.40, 1.96, .10), G=R, dos=-8, tete=-16, bas=0.), .5)]}, marche=0.)
     cp = [touche(A["mael"], "G", A["sami"], "tete", [.05, 1.78, .18], h1, t0, [1, .1, .1], 1.3, "joue"), touche(A["mael"], "D", A["sami"], "torse", [0, 1.28, .13], h2, t0, [1, .3, 0], 2.2, "ventre")]; envole(A["sami"], h2 - t0, h2 - t0 + .9, [4.2, 2.9, -.5], .4); fini("duel2", t0, A, visible=lambda q, T: T < h2 - .02, coups=cp)
 # ================================================================== la grosse tête, sur le toit du taxi
-TOIT = 1.50; XT, ZT = 10.6, -5.0; POING = dict(D=(-.34, 2.02, .12))
+TOIT = 1.50; XT, ZT = 10.6, -5.0; POING = dict(D=(-.46, 1.66, .16))
 if oui("tete"):
     t0 = Q["tete"] - .4; a, z = L("07"), F("07"); A = troupe(t0, Q["iris"] + .3, {
-        "mael": [(t0, dict(x=XT, z=ZT, cap=20, haut=TOIT, dos=-4, G=(.34, 1.10, .10), D=(-.34, 1.10, .10)), .01), (a - .1, dict(G=(.52, 1.62, .18), D=(-.52, 1.62, .18), dos=-9, tete=-12), .4), (a + 1.1, dict(**POING, G=(.22, 1.06, .16), tete=-6, dos=-3), .35), (a + 1.9, dict(D=(-.10, 1.50, .52), cap=35, dos=5), .3), (z, dict(D=(-.34, 1.06, .12), G=(.34, 1.06, .12), dos=-6, tete=-14), .5), (L("08") + .8, dict(cap=70, tete=14, regard=10), .5), (L("08") + 2.6, dict(tete=-4, dos=-2, cap=45, regard=0), .5)],
+        "mael": [(t0, dict(x=XT, z=ZT, cap=20, haut=TOIT, dos=-4, G=(.34, 1.10, .10), D=(-.34, 1.10, .10)), .01), (a - .1, dict(G=(.52, 1.62, .18), D=(-.52, 1.62, .18), dos=-9, tete=-12), .4), (a + 1.1, dict(**POING, G=(.22, 1.06, .16), tete=-6, dos=-3), .35), (a + 1.9, dict(D=(-.20, 1.30, .50), cap=35, dos=5), .3), (z, dict(D=(-.34, 1.06, .12), G=(.34, 1.06, .12), dos=-6, tete=-14), .5), (L("08") + .8, dict(cap=70, tete=14, regard=10), .5), (L("08") + 2.6, dict(tete=-4, dos=-2, cap=45, regard=0), .5)],
         "plume": [(t0, dict(x=12.45, z=-4.5, cap=-75, tete=-14, **BOL, **DOS), .01), (z + .3, dict(G=(.14, 1.16, .46)), .5), (L("08") - .1, dict(tete=-10), .3), (L("08") + 1.35, dict(D=(-.46, 1.14, .18)), .4), (L("08") + 1.9, dict(**MANGE, G=(.21, 1.10, .36), tete=-18), .5), (F("08") + .2, dict(D=(-.20, 1.10, .34), cap=-40, tete=4), .5)]}); fini("tete", t0, A)
 # ================================================================== elle tombe du ciel
 XI, ZI = 13.7, -4.0
@@ -93,7 +93,7 @@ if oui("frere"):
 # ================================================================== l'aube : les seaux, sans un mot
 if oui("aube"):
     t0 = Q["aube"] - .3; v = Q["voit"]; SE = dict(G=(.40, .84, .06), D=(-.40, .84, .06)); A = troupe(t0, Q["elma"] + .3, {
-        "mael": [(t0, dict(x=-.6, z=-6.1, cap=90, dos=7, **SE, tete=0), .01), (Q["elma"] + .2, dict(x=6.4), Q["elma"] - Q["aube"] + .5), *bat(t0 + .2, Q["elma"], .47, "cote", 0, 1.6)],
+        "mael": [(t0, dict(x=-.6, z=-5.5, cap=90, dos=7, **SE, tete=0), .01), (Q["elma"] + .2, dict(x=6.4), Q["elma"] - Q["aube"] + .5), *bat(t0 + .2, Q["elma"], .47, "cote", 0, 1.6)],
         "plume": [(t0, dict(x=5.55, z=-8.05, cap=-20, **GEN, dos=8, tete=24, G=(.14, .74, .30), D=(-.14, .74, .30)), .01), (v, dict(tete=8, regard=-26), .7), (v + 1.5, dict(regard=6), 1.2)]}); fini("aube", t0, A)
 # ================================================================== chez Minuit : elle compte
 if oui("elma"):
