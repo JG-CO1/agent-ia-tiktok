@@ -32,3 +32,5 @@ Gabriel : « Oui, fais les autres », puis : « Attends… plus Roblox que ça. 
 
 ## Style D (relevé chez les autres, à la demande de Gabriel : « prends les mêmes styles de décor »)
 Regardés le 1er janvier 2027, images fixes de YouTube : Tyler, Qubik, Story en blocs, Miko, Noxxy, Flupzzy. Ce qu'ils ont en commun : personnages en six blocs droits (torse large, bras et jambes aussi épais que la moitié du torse), visage dessiné à plat, décors de jouet en matières propres (planches, pavés, briques, herbe), lumière douce, couleurs claires ; pas de tenons visibles. On reprend la méthode, jamais leurs histoires, personnages ou images. Réglage : `BLOC=3`, par défaut dans `rendre.mjs`. Les bras sont épais : vérifier qu'ils ne cachent pas les visages (mains au visage : épaule à -1,15 au plus).
+
+**Réponse de Gabriel (1er janvier, soir) : « Oui, style D partout ».** Tous les films 59 à 100 sont donc calculés avec `BLOC=3`, le 60 compris.

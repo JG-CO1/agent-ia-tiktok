@@ -16,4 +16,5 @@ class Ep:
         if corps: l = corps
         s.t = s.t[:m.start()] + l + s.t[m.end():]
     def avant(s, i, k, code): m = s._l(i, k); s.t = s.t[:m.start()] + code + "\n" + s.t[m.start():]
+    def son(s, l): f = s.f.replace("plans.ts", "son.py"); t = open(f).read(); l in t or open(f, "w").write(t.replace("\nmixe()", "\n" + l + "\nmixe()"))  # des bruits en plus, une seule fois
     def fin(s): open(s.f, "w").write(s.t)
