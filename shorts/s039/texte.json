@@ -1,0 +1,116 @@
+{
+ "titre": "LE GPS BOUDE",
+ "genre": "drôle",
+ "desc": "Sa voiture est garée sur le toit d'un immeuble. Il n'aurait pas dû insulter le GPS. 🚗🏢",
+ "tags": "#humour #drole #voiture #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "gps": "t8BrjWUT5Z23DLLBzbuY",
+  "max": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.3,
+  "9": 0.2,
+  "11": 0.3,
+  "13": 0.3,
+  "14": 0.2,
+  "15": 0.3,
+  "16": 0.4,
+  "17": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette voiture est garée sur le toit d'un immeuble. Il n'y a pas de rampe."
+  ],
+  [
+   "2",
+   "n",
+   "Le conducteur est encore dedans. Il ne veut pas en parler."
+  ],
+  [
+   "3",
+   "n",
+   "Mais comment est-ce qu'on arrive là ?"
+  ],
+  [
+   "4",
+   "n",
+   "Tout allait bien. Jusqu'à ce que Max dise une phrase."
+  ],
+  [
+   "5",
+   "max",
+   "Il est nul, ce GPS. Je connais un raccourci."
+  ],
+  [
+   "6",
+   "gps",
+   "Ah bon."
+  ],
+  [
+   "7",
+   "gps",
+   "Dans cent mètres, débrouille-toi."
+  ],
+  [
+   "8",
+   "n",
+   "Il a tourné à gauche. Un champ de vaches."
+  ],
+  [
+   "9",
+   "gps",
+   "Magnifique. Bravo. Quel talent."
+  ],
+  [
+   "10",
+   "n",
+   "Il a pris à droite. Un mariage. Ils sont sur la photo."
+  ],
+  [
+   "11",
+   "max",
+   "Bon. Je m'excuse. S'il te plaît, emmène-moi quelque part où on sera tranquilles."
+  ],
+  [
+   "12",
+   "n",
+   "Silence. Puis la petite flèche bleue revient."
+  ],
+  [
+   "13",
+   "gps",
+   "Prenez la grue."
+  ],
+  [
+   "14",
+   "n",
+   "Et maintenant, ils sont là. Au vingtième étage. Le soleil se couche. C'est assez joli."
+  ],
+  [
+   "15",
+   "max",
+   "Pourquoi sur un toit ?"
+  ],
+  [
+   "16",
+   "gps",
+   "Ici, au moins, tu ne peux plus dire que tu connais un raccourci."
+  ],
+  [
+   "17",
+   "max",
+   "Ben, il y a l'ascenseur."
+  ],
+  [
+   "18",
+   "gps",
+   "Descends de la voiture."
+  ]
+ ]
+}

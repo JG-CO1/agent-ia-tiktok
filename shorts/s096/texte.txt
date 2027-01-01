@@ -1,0 +1,21 @@
+= LE TABLEAU S'APPROCHE
+genre : intrigue
+desc : Chaque nuit, l'enfant du tableau est un peu plus près. 🖼️
+tags : #mystere #intrigue #musee #animation3d #shorts
+@ n jeanne
+@ gardien jeune
+@ enfant garcon
+n Ce matin, l'enfant du tableau était au fond de la rue. Ce soir, il est devant la fenêtre.
+n Le gardien l'a vu. Il n'est pas fou. Il a fait une marque à la craie.
+n Qu'est-ce qui se passera, quand il arrivera au cadre ?|.15
+n Nuit après nuit, l'enfant avance. Un mètre. Puis un autre.
+n On voit ses yeux, maintenant. Ils ne quittent pas le gardien.|.3
+n Cette nuit, l'enfant est tout près. Son visage remplit le cadre.|.3
+n Il lève un doigt. Et le doigt sort.|.5
+n Le gardien veut courir. Ses jambes ne bougent pas. Elles n'ont jamais bougé.|.5
+n Il regarde ses mains. Il voit des traits. Des coups de pinceau.|.5
+enfant Maman ! Le monsieur du tableau, il a peur !|.4
+n Ne touche pas, mon chéri. Viens, le musée va fermer.|.4
+n La lumière s'éteint. L'enfant s'en va. Il redevient tout petit, au fond de la salle.|.4
+n Mais juste avant la porte, il se retourne.|.3
+enfant À demain, monsieur.

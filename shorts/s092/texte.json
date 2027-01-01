@@ -1,0 +1,111 @@
+{
+ "titre": "LE CORBEAU PAIE",
+ "genre": "émotion",
+ "desc": "Ce corbeau paie son pain tous les matins. Et il n'oublie jamais une dette. 🐦‍⬛",
+ "tags": "#histoire #emotion #oiseau #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "anna": "FvmvwvObRqIHojkEGh5N",
+  "maman": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.4,
+  "7": 0.4,
+  "9": 0.3,
+  "10": 0.3,
+  "11": 0.4,
+  "12": 0.3,
+  "13": 0.5,
+  "14": 0.5,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce corbeau paie son pain. Tous les matins. Un bouton, une perle, une capsule."
+  ],
+  [
+   "2",
+   "n",
+   "Il pose ça sur la fenêtre. Il attend sa monnaie."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qu'un oiseau peut apporter de plus précieux ?"
+  ],
+  [
+   "4",
+   "n",
+   "L'hiver dernier, Anna l'a trouvé dans la neige, avec une aile cassée. Elle l'a soigné."
+  ],
+  [
+   "5",
+   "n",
+   "Depuis, il paie. Anna range tout dans une boîte."
+  ],
+  [
+   "6",
+   "n",
+   "Ce matin, maman a perdu son alliance. Dans la rivière."
+  ],
+  [
+   "7",
+   "n",
+   "C'est tout ce qui lui restait de papa."
+  ],
+  [
+   "8",
+   "n",
+   "Elle a cherché jusqu'à la nuit."
+  ],
+  [
+   "9",
+   "maman",
+   "Ce n'est rien. Ce n'est qu'une bague."
+  ],
+  [
+   "10",
+   "n",
+   "Le lendemain, pas de corbeau. Le surlendemain non plus."
+  ],
+  [
+   "11",
+   "n",
+   "Une semaine. Anna laisse quand même le pain."
+  ],
+  [
+   "12",
+   "n",
+   "Un soir de tempête, on cogne à la vitre. Il est là. Trempé. Une plume de travers."
+  ],
+  [
+   "13",
+   "n",
+   "Il ouvre le bec."
+  ],
+  [
+   "14",
+   "n",
+   "Cling."
+  ],
+  [
+   "15",
+   "n",
+   "Maman met les deux mains sur sa bouche."
+  ],
+  [
+   "16",
+   "n",
+   "Le corbeau regarde le pain. Il regarde Anna."
+  ],
+  [
+   "17",
+   "anna",
+   "Non. Aujourd'hui, c'est pour la maison."
+  ]
+ ]
+}

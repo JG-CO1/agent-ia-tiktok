@@ -1,0 +1,105 @@
+{
+ "titre": "LE TROU",
+ "genre": "émotion",
+ "desc": "Papi creuse un trou dans son jardin depuis un mois. Ce n'est pas un trésor. Enfin, si. ⛏️",
+ "tags": "#histoire #emotion #papi #amitie #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "papi": "5Qfm4RqcAer0xoyWtoHC",
+  "ami": "OKpKhTrwN6S16IfQTHzZ",
+  "petit": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.3,
+  "9": 0.2,
+  "10": 0.4,
+  "11": 0.3,
+  "13": 0.4,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce papi creuse dans son jardin depuis un mois. On ne voit plus que son chapeau."
+  ],
+  [
+   "2",
+   "n",
+   "Sa maison penche. Ses voisins ont peur. Lui, il continue."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'il a bien pu perdre, là-dessous ?"
+  ],
+  [
+   "4",
+   "petit",
+   "C'est de l'or ?"
+  ],
+  [
+   "5",
+   "papi",
+   "C'est mieux."
+  ],
+  [
+   "6",
+   "n",
+   "Il avait huit ans. Il avait un meilleur ami, Gaspard."
+  ],
+  [
+   "7",
+   "n",
+   "Ils ont enterré une boîte, et ils ont promis. On l'ouvrira ensemble, quand on sera vieux."
+  ],
+  [
+   "8",
+   "n",
+   "Et puis Gaspard a déménagé. Et puis la vie."
+  ],
+  [
+   "9",
+   "papi",
+   "J'ai oublié son nom de famille. Mais c'est écrit dans la boîte."
+  ],
+  [
+   "10",
+   "n",
+   "Ce soir, la pelle fait toc."
+  ],
+  [
+   "11",
+   "n",
+   "La boîte est rouillée. Il l'ouvre. Il y a deux billes, et un papier."
+  ],
+  [
+   "12",
+   "n",
+   "Il lit. Il rit. Il pleure. Sous le nom, il y a une phrase."
+  ],
+  [
+   "13",
+   "n",
+   "Basile me doit une glace. Signé : Gaspard."
+  ],
+  [
+   "14",
+   "n",
+   "Trois jours plus tard, une voiture s'arrête devant le trou."
+  ],
+  [
+   "15",
+   "n",
+   "Un très vieux monsieur en descend. Il tend la main."
+  ],
+  [
+   "16",
+   "ami",
+   "Deux boules. Avec les intérêts, ça fait soixante-dix."
+  ]
+ ]
+}

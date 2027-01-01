@@ -1,0 +1,104 @@
+{
+ "titre": "LE VOLEUR DE PAIN",
+ "genre": "émotion",
+ "desc": "Chaque matin, il vole une baguette. Et le boulanger tourne la tête. 🥖",
+ "tags": "#histoire #emotion #boulanger #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "apprenti": "R89ZQJowZAEgiPNyC3dQ",
+  "boulanger": "OKpKhTrwN6S16IfQTHzZ",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.4,
+  "11": 0.4,
+  "12": 0.3,
+  "13": 0.4,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce vieux monsieur vole une baguette tous les matins. Et le boulanger fait semblant de ne rien voir."
+  ],
+  [
+   "2",
+   "n",
+   "Mieux que ça. Il lui laisse la plus chaude. Tout près de la porte."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'on aiderait son propre voleur ?"
+  ],
+  [
+   "4",
+   "apprenti",
+   "Patron ! Il l'a encore fait !"
+  ],
+  [
+   "5",
+   "boulanger",
+   "Qui ça ?"
+  ],
+  [
+   "6",
+   "n",
+   "Un matin, l'apprenti court après le vieux. Il le rattrape par la manche."
+  ],
+  [
+   "7",
+   "n",
+   "Le boulanger arrive. Il est blanc de farine. Et de colère."
+  ],
+  [
+   "8",
+   "boulanger",
+   "Lâche-le tout de suite."
+  ],
+  [
+   "9",
+   "n",
+   "Alors il raconte."
+  ],
+  [
+   "10",
+   "n",
+   "Il y a quarante ans, il y avait un petit garçon. Il avait faim. Il volait du pain, ici."
+  ],
+  [
+   "11",
+   "n",
+   "Et chaque matin, comme par hasard, il restait une baguette. Tout près de la porte."
+  ],
+  [
+   "12",
+   "n",
+   "Le petit garçon, c'était lui."
+  ],
+  [
+   "13",
+   "n",
+   "Et le boulanger, à l'époque..."
+  ],
+  [
+   "14",
+   "n",
+   "Le vieux monsieur baisse les yeux. Il serre son pain contre lui. Il ne se souvient plus de rien."
+  ],
+  [
+   "15",
+   "vieux",
+   "Je vous le paierai. Je vous le promets."
+  ],
+  [
+   "16",
+   "boulanger",
+   "C'est déjà fait, monsieur."
+  ]
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "titre": "ELLE RÉPOND DU CIEL",
+ "genre": "émotion",
+ "desc": "Chaque soir, il allume sa lampe vers le ciel. Et le ciel répond. Sauf ce soir. ✈️🔦",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "noe": "R89ZQJowZAEgiPNyC3dQ",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "maman": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "11": 0.3,
+  "13": 0.3,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Chaque soir, un petit garçon allume sa lampe vers le ciel. Trois fois. Et le ciel lui répond."
+  ],
+  [
+   "2",
+   "n",
+   "Trois éclairs. Puis plus rien."
+  ],
+  [
+   "3",
+   "n",
+   "Qui est-ce qui habite là-haut ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ce n'est pas une étoile. C'est un avion. Et dedans, il y a sa maman."
+  ],
+  [
+   "5",
+   "n",
+   "Elle est pilote. Elle passe au-dessus de la maison tous les soirs, à vingt et une heures."
+  ],
+  [
+   "6",
+   "noe",
+   "Trois fois, ça veut dire : bonne nuit, mon cœur."
+  ],
+  [
+   "7",
+   "n",
+   "Ce soir, il y a de l'orage. Noé attend sur le toit."
+  ],
+  [
+   "8",
+   "n",
+   "Il allume trois fois. Rien."
+  ],
+  [
+   "9",
+   "n",
+   "Il recommence. Rien."
+  ],
+  [
+   "10",
+   "mamie",
+   "Rentre, mon chéri. Tu es trempé."
+  ],
+  [
+   "11",
+   "n",
+   "Dans le salon, la télé parle d'un avion. Mamie éteint très vite."
+  ],
+  [
+   "12",
+   "n",
+   "Noé garde sa lampe allumée. Toute la nuit. Il s'endort avec."
+  ],
+  [
+   "13",
+   "n",
+   "À l'aube, la pile est presque morte."
+  ],
+  [
+   "14",
+   "n",
+   "Et sur le mur de sa chambre, il y a une lumière. Une fois. Deux fois. Trois fois."
+  ],
+  [
+   "15",
+   "maman",
+   "Il n'y avait plus une seule lumière au sol. Sauf la tienne."
+  ]
+ ]
+}

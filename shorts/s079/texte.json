@@ -1,0 +1,104 @@
+{
+ "titre": "LA PIRE SOUPE",
+ "genre": "émotion",
+ "desc": "Ils font trois heures de queue pour la pire soupe du monde. 🍲",
+ "tags": "#histoire #emotion #cuisine #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "simone": "EMuO6fFLrXKOryHzij6K",
+  "nino": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "7": 0.3,
+  "9": 0.3,
+  "10": 0.5,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Deux cents personnes font la queue pour manger la pire soupe du monde."
+  ],
+  [
+   "2",
+   "n",
+   "Elle est grise. Elle fait des bulles. Une cuillère a fondu dedans."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, pourquoi est-ce qu'ils reviennent tous les jours ?"
+  ],
+  [
+   "4",
+   "n",
+   "Simone tient ce petit restaurant. Avant, sa soupe était la meilleure du pays."
+  ],
+  [
+   "5",
+   "n",
+   "Et puis Marcel est parti. Son mari."
+  ],
+  [
+   "6",
+   "n",
+   "Le lendemain, Simone n'avait plus aucun goût dans la bouche. Plus rien."
+  ],
+  [
+   "7",
+   "n",
+   "Les voisins ont goûté. Ils se sont regardés. Et ils ont dit : délicieux."
+  ],
+  [
+   "8",
+   "n",
+   "Depuis, toute la rue vient. Et ils finissent l'assiette."
+  ],
+  [
+   "9",
+   "n",
+   "Ce midi, il y a un nouveau. Nino, six ans. Personne n'a pensé à le prévenir."
+  ],
+  [
+   "10",
+   "nino",
+   "Beurk ! Madame ! C'est dégoûtant !"
+  ],
+  [
+   "11",
+   "n",
+   "Deux cents personnes arrêtent de respirer."
+  ],
+  [
+   "12",
+   "n",
+   "Simone regarde le petit. Sa bouche tremble."
+  ],
+  [
+   "13",
+   "n",
+   "Et elle éclate de rire. Pour la première fois depuis un an."
+  ],
+  [
+   "14",
+   "simone",
+   "Marcel me disait ça tous les jours."
+  ],
+  [
+   "15",
+   "n",
+   "Elle lui tend une cuillère, et un tabouret."
+  ],
+  [
+   "16",
+   "simone",
+   "Allez, viens. Tu goûtes, et moi je remue."
+  ]
+ ]
+}

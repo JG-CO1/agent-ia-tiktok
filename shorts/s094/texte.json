@@ -1,0 +1,98 @@
+{
+ "titre": "ELLE RAPPELLE L'ESCROC",
+ "genre": "émotion",
+ "desc": "Un escroc appelle une mamie pour lui prendre son argent. Elle décroche. Mauvaise idée. ☎️",
+ "tags": "#histoire #emotion #mamie #humour #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "escroc": "xclXfpLYbMIBNgiHTm8S",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "8": 0.5,
+  "10": 0.5,
+  "11": 0.4,
+  "12": 0.3,
+  "13": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme voulait voler une mamie par téléphone. Elle ne veut plus le laisser raccrocher."
+  ],
+  [
+   "2",
+   "n",
+   "Ça fait six heures. Il sait tout sur ses géraniums."
+  ],
+  [
+   "3",
+   "n",
+   "Lequel des deux est tombé dans le piège ?"
+  ],
+  [
+   "4",
+   "escroc",
+   "Bonjour. C'est votre banque. Il me faut votre code."
+  ],
+  [
+   "5",
+   "mamie",
+   "Oh, comme c'est gentil d'appeler ! Vous avez mangé ?"
+  ],
+  [
+   "6",
+   "n",
+   "Il insiste. Elle cherche ses lunettes. Ça prend quarante minutes."
+  ],
+  [
+   "7",
+   "escroc",
+   "Moi, c'est Dylan."
+  ],
+  [
+   "8",
+   "mamie",
+   "Et vous êtes tout seul, Dylan ? On dirait que vous êtes tout seul."
+  ],
+  [
+   "9",
+   "n",
+   "Il regarde sa chambre. Les murs vides. Il ne répond pas."
+  ],
+  [
+   "10",
+   "escroc",
+   "Madame. Je ne suis pas la banque. Ne donnez jamais votre code à personne."
+  ],
+  [
+   "11",
+   "mamie",
+   "Je sais, mon grand. J'ai raccroché au nez des douze autres."
+  ],
+  [
+   "12",
+   "escroc",
+   "Alors, pourquoi pas à moi ?"
+  ],
+  [
+   "13",
+   "mamie",
+   "Vous aviez une voix qui avait faim."
+  ],
+  [
+   "14",
+   "n",
+   "Dimanche, midi. On sonne. C'est un garçon, avec un bouquet de géraniums."
+  ],
+  [
+   "15",
+   "mamie",
+   "Ah ! Tu vois, je l'avais, ton code. C'est le portail."
+  ]
+ ]
+}

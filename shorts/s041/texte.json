@@ -1,0 +1,105 @@
+{
+ "titre": "LA BALEINE ATTEND",
+ "genre": "émotion",
+ "desc": "Une baleine vient chanter au port tous les soirs. Une seule personne lui répond. 🐋",
+ "tags": "#histoire #emotion #baleine #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "anna": "EMuO6fFLrXKOryHzij6K",
+  "petit": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.2,
+  "8": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Tous les soirs, une baleine pose sa tête sur le bord du quai. Et elle chante."
+  ],
+  [
+   "2",
+   "n",
+   "Au bout du quai, une vieille dame lui chante la suite."
+  ],
+  [
+   "3",
+   "n",
+   "Comment est-ce qu'une dame et une baleine peuvent connaître la même chanson ?"
+  ],
+  [
+   "4",
+   "petit",
+   "Elle parle baleine, mamie Anna ?"
+  ],
+  [
+   "5",
+   "anna",
+   "Non. C'est elle qui parle français."
+  ],
+  [
+   "6",
+   "n",
+   "Il y a soixante ans, un bébé baleine s'est échoué ici. Toute la nuit, une petite fille l'a arrosé."
+  ],
+  [
+   "7",
+   "n",
+   "Pour qu'il n'ait pas peur, elle lui a chanté une berceuse."
+  ],
+  [
+   "8",
+   "n",
+   "La mer est remontée. Il est parti. Il est revenu. Tous les soirs."
+  ],
+  [
+   "9",
+   "n",
+   "Cet hiver, Anna est malade. Elle ne quitte plus son lit."
+  ],
+  [
+   "10",
+   "n",
+   "Ce soir-là, la baleine chante. Personne ne répond."
+  ],
+  [
+   "11",
+   "n",
+   "Elle recommence. Plus fort. Les fenêtres tremblent."
+  ],
+  [
+   "12",
+   "n",
+   "Alors, une à une, les portes du village s'ouvrent."
+  ],
+  [
+   "13",
+   "n",
+   "Ils prennent le lit d'Anna. Ils le portent jusqu'à l'eau."
+  ],
+  [
+   "14",
+   "n",
+   "La baleine se tait. Elle approche son œil. Tout près."
+  ],
+  [
+   "15",
+   "n",
+   "Et c'est elle qui chante la berceuse, cette fois. Jusqu'au bout."
+  ],
+  [
+   "16",
+   "anna",
+   "Tu vois. Elle n'a oublié aucun mot."
+  ]
+ ]
+}

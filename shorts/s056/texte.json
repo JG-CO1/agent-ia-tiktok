@@ -1,0 +1,98 @@
+{
+ "titre": "ILS JOUENT À DIX",
+ "genre": "émotion",
+ "desc": "Ils jouent à dix contre onze. Et ils passent le ballon à personne. ⚽",
+ "tags": "#histoire #emotion #foot #amitie #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "coach": "OKpKhTrwN6S16IfQTHzZ",
+  "bilal": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "9": 0.3,
+  "11": 0.4,
+  "12": 0.4,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette équipe de foot joue avec un joueur de moins. Exprès."
+  ],
+  [
+   "2",
+   "n",
+   "Et à chaque match, ils passent le ballon dans le vide. À personne."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'on ferait une passe à un fantôme ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ils perdent tout. Le public rit. L'arbitre leur propose un remplaçant."
+  ],
+  [
+   "5",
+   "coach",
+   "Non merci. La place est prise."
+  ],
+  [
+   "6",
+   "n",
+   "C'est la place de Bilal. Numéro douze. Il dort, depuis un accident, l'hiver dernier."
+  ],
+  [
+   "7",
+   "n",
+   "Dans sa chambre d'hôpital, il y a une radio. Elle est toujours allumée."
+  ],
+  [
+   "8",
+   "n",
+   "Alors, à chaque match, le commentateur dit son nom."
+  ],
+  [
+   "9",
+   "n",
+   "Passe à Bilal. Bilal récupère. Bilal tire."
+  ],
+  [
+   "10",
+   "n",
+   "Les docteurs disent qu'il n'entend pas. L'équipe continue."
+  ],
+  [
+   "11",
+   "n",
+   "Un samedi, sous la pluie, ils perdent encore. Le capitaine fait la passe dans le vide."
+  ],
+  [
+   "12",
+   "n",
+   "Le ballon ne sort pas."
+  ],
+  [
+   "13",
+   "n",
+   "Quelqu'un l'a arrêté. Avec une béquille."
+  ],
+  [
+   "14",
+   "n",
+   "Le stade ne fait plus un bruit."
+  ],
+  [
+   "15",
+   "bilal",
+   "Vous jouez vraiment mal. J'ai tout entendu."
+  ]
+ ]
+}

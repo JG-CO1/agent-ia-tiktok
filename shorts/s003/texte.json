@@ -1,0 +1,96 @@
+{
+ "titre": "LE FRIGO EST PARTI",
+ "genre": "drôle",
+ "desc": "Il ouvrait le frigo quarante fois par jour. Le frigo a craqué. 😭🧊",
+ "tags": "#humour #drole #frigo #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "frigo": "t8BrjWUT5Z23DLLBzbuY",
+  "lui": "xclXfpLYbMIBNgiHTm8S",
+  "placard": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "2": 0.15,
+  "9": 0.15,
+  "12": 0.2,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme demande pardon à son frigo. À genoux."
+  ],
+  [
+   "2",
+   "n",
+   "Mais qu'est-ce qu'il a bien pu lui faire ?"
+  ],
+  [
+   "3",
+   "n",
+   "Lundi, il ouvre la porte. Il regarde. Il referme."
+  ],
+  [
+   "4",
+   "n",
+   "Dix secondes après, il revient. Et là, le frigo dit :"
+  ],
+  [
+   "5",
+   "frigo",
+   "Encore toi ? J'ai rien de nouveau, hein. C'est les mêmes carottes."
+  ],
+  [
+   "6",
+   "n",
+   "Mardi, quarante fois. Mercredi, soixante."
+  ],
+  [
+   "7",
+   "frigo",
+   "Même la nuit, tu me mets la lumière dans la figure !"
+  ],
+  [
+   "8",
+   "n",
+   "Jeudi matin, plus de frigo. Juste un mot :"
+  ],
+  [
+   "9",
+   "frigo",
+   "Je vais chez la voisine. Elle, au moins, elle sait ce qu'elle veut."
+  ],
+  [
+   "10",
+   "n",
+   "Alors il court chez la voisine. Avec des fleurs."
+  ],
+  [
+   "11",
+   "lui",
+   "Pardon. Je ne t'ouvrirai plus jamais pour rien. Je te le jure."
+  ],
+  [
+   "12",
+   "n",
+   "Le frigo hésite. Et il revient. Tout le quartier pleure."
+  ],
+  [
+   "13",
+   "n",
+   "Le soir, il a tenu sa promesse. Il n'est pas devant le frigo."
+  ],
+  [
+   "14",
+   "n",
+   "Il est devant le placard."
+  ],
+  [
+   "15",
+   "placard",
+   "Ah non. Ça va pas commencer."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "titre": "TROIS SECONDES",
+ "genre": "émotion",
+ "desc": "Il regarde le même film tous les mardis depuis quarante ans. Pour trois secondes. 🎞️",
+ "tags": "#histoire #emotion #cinema #amour #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "victor": "5Qfm4RqcAer0xoyWtoHC",
+  "petite": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.4,
+  "8": 0.3,
+  "9": 0.5,
+  "10": 0.4,
+  "11": 0.3,
+  "12": 0.4,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme a vu le même film deux mille fois. Et c'est le pire film du monde."
+  ],
+  [
+   "2",
+   "n",
+   "Il arrive en retard. Il repart avant la fin. Il n'en regarde que trois secondes."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'il y a, dans ces trois secondes ?"
+  ],
+  [
+   "4",
+   "n",
+   "C'est tous les mardis. Le cinéma est vide. Le patron passe ce film rien que pour lui."
+  ],
+  [
+   "5",
+   "n",
+   "Un mardi, la petite-fille du patron s'assoit à côté de lui."
+  ],
+  [
+   "6",
+   "petite",
+   "Il est nul, votre film, monsieur."
+  ],
+  [
+   "7",
+   "victor",
+   "Je sais. Attends. C'est maintenant."
+  ],
+  [
+   "8",
+   "n",
+   "Sur l'écran, il y a une rue. Une foule. Et une jeune femme, tout au fond, qui traverse."
+  ],
+  [
+   "9",
+   "n",
+   "Elle se retourne. Elle sourit. Et c'est fini."
+  ],
+  [
+   "10",
+   "victor",
+   "C'est Lucie. C'était une figurante. C'est le seul film que j'ai d'elle."
+  ],
+  [
+   "11",
+   "n",
+   "Le mardi suivant, Victor arrive, comme toujours. Il s'assoit."
+  ],
+  [
+   "12",
+   "n",
+   "La rue. La foule. Lucie se retourne. Elle sourit."
+  ],
+  [
+   "13",
+   "n",
+   "Et elle continue."
+  ],
+  [
+   "14",
+   "n",
+   "La petite a remis la bobine au début. Encore. Et encore. Et encore."
+  ],
+  [
+   "15",
+   "n",
+   "Toute la nuit, Lucie a souri."
+  ]
+ ]
+}

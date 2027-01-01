@@ -1,0 +1,97 @@
+{
+ "titre": "LA CLASSE VIDE",
+ "genre": "émotion",
+ "desc": "Elle fait cours devant des chaises vides. Jusqu'à ce que les élèves arrivent, la nuit. ✏️",
+ "tags": "#histoire #emotion #ecole #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "prof": "t8BrjWUT5Z23DLLBzbuY",
+  "papi": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "11": 0.2,
+  "13": 0.3,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette maîtresse fait cours à une classe vide. Elle fait même l'appel."
+  ],
+  [
+   "2",
+   "n",
+   "Dans ce village, il n'y a plus un seul enfant."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, à qui est-ce qu'elle apprend à lire ?"
+  ],
+  [
+   "4",
+   "n",
+   "La mairie veut fermer l'école. Le maire vient vérifier, un soir, à vingt heures."
+  ],
+  [
+   "5",
+   "n",
+   "Il pousse la porte. Et il se fige."
+  ],
+  [
+   "6",
+   "n",
+   "La classe est pleine."
+  ],
+  [
+   "7",
+   "n",
+   "Ils ont des cartables trop petits. Des lunettes. Et quatre-vingts ans."
+  ],
+  [
+   "8",
+   "prof",
+   "Chut. On est à la lettre J."
+  ],
+  [
+   "9",
+   "n",
+   "Petits, ils travaillaient aux champs. Personne ne leur avait appris."
+  ],
+  [
+   "10",
+   "n",
+   "Au premier rang, Joseph tire la langue. Il tient son crayon comme une pioche."
+  ],
+  [
+   "11",
+   "n",
+   "Il écrit depuis trois semaines. La même phrase. Il gomme. Il recommence."
+  ],
+  [
+   "12",
+   "n",
+   "Ce soir, il a fini. Il plie la feuille. Il rentre à la maison."
+  ],
+  [
+   "13",
+   "n",
+   "Sa femme met ses lunettes. Elle lit tout bas."
+  ],
+  [
+   "14",
+   "n",
+   "Je t'aime."
+  ],
+  [
+   "15",
+   "papi",
+   "Ça fait cinquante ans que je voulais te l'écrire."
+  ]
+ ]
+}

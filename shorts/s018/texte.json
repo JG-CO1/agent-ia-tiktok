@@ -1,0 +1,98 @@
+{
+ "titre": "UNE STATUE DE TROP",
+ "genre": "intrigue",
+ "desc": "Dix statues le soir. Onze la nuit. Compte bien avec le gardien. 🗿",
+ "tags": "#mystere #intrigue #musee #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "garde": "OKpKhTrwN6S16IfQTHzZ",
+  "fille": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.3,
+  "10": 0.3,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Le soir, il y a dix statues dans ce musée. La nuit, il y en a onze."
+  ],
+  [
+   "2",
+   "n",
+   "Le gardien compte. Il recompte. Onze."
+  ],
+  [
+   "3",
+   "n",
+   "Alors laquelle n'est pas une vraie ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il passe devant la reine. Froide. Devant le soldat. Froid."
+  ],
+  [
+   "5",
+   "n",
+   "Devant l'enfant à l'oiseau. Il souffle sur son visage. Rien."
+  ],
+  [
+   "6",
+   "n",
+   "Derrière lui, un bruit de pas. Il se retourne."
+  ],
+  [
+   "7",
+   "n",
+   "Personne. Mais la reine regarde vers lui, maintenant."
+  ],
+  [
+   "8",
+   "garde",
+   "Je sais que l'une de vous respire."
+  ],
+  [
+   "9",
+   "n",
+   "Il court fermer la porte. Elles ont toutes tourné la tête. Elles ont l'air tristes."
+  ],
+  [
+   "10",
+   "n",
+   "L'enfant à l'oiseau lève la main. Il montre quelque chose au sol."
+  ],
+  [
+   "11",
+   "n",
+   "Un socle vide. Avec une petite plaque en cuivre."
+  ],
+  [
+   "12",
+   "n",
+   "Le gardien se penche. Il lit."
+  ],
+  [
+   "13",
+   "garde",
+   "Le gardien. Mille neuf cent douze."
+  ],
+  [
+   "14",
+   "n",
+   "Il regarde ses mains. Le jour se lève."
+  ],
+  [
+   "15",
+   "fille",
+   "Maman, regarde celle-là ! On dirait qu'elle vient juste de s'arrêter."
+  ]
+ ]
+}

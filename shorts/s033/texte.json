@@ -1,0 +1,110 @@
+{
+ "titre": "IL LÈVE LA MAIN",
+ "genre": "drôle",
+ "desc": "Il lève la main en classe depuis soixante ans. La maîtresse va enfin le voir. ✋",
+ "tags": "#humour #drole #ecole #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "papy": "5Qfm4RqcAer0xoyWtoHC",
+  "prof": "t8BrjWUT5Z23DLLBzbuY",
+  "eleve": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.2,
+  "7": 0.15,
+  "10": 0.2,
+  "12": 0.4,
+  "14": 0.4,
+  "15": 0.5,
+  "16": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Au fond de cette classe, il y a un monsieur de soixante-dix ans. Il lève la main."
+  ],
+  [
+   "2",
+   "n",
+   "Il la lève depuis le cours préparatoire."
+  ],
+  [
+   "3",
+   "n",
+   "Mais quelle question est-ce qu'il veut poser ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au début, la maîtresse lui a dit : une minute."
+  ],
+  [
+   "5",
+   "n",
+   "La minute a duré."
+  ],
+  [
+   "6",
+   "n",
+   "Il a eu des boutons. Puis une moustache. Puis une araignée sur le coude."
+  ],
+  [
+   "7",
+   "n",
+   "Il s'est marié à la récréation. D'une seule main."
+  ],
+  [
+   "8",
+   "n",
+   "Les maîtresses ont changé. On a repeint les murs. On l'a repeint avec."
+  ],
+  [
+   "9",
+   "eleve",
+   "Monsieur, vous avez pas mal au bras ?"
+  ],
+  [
+   "10",
+   "papy",
+   "Chut. Ça va être à moi."
+  ],
+  [
+   "11",
+   "n",
+   "Et ce matin, une nouvelle maîtresse arrive. Elle regarde la classe. Elle s'arrête."
+  ],
+  [
+   "12",
+   "prof",
+   "Oui ? Vous, au fond ?"
+  ],
+  [
+   "13",
+   "n",
+   "Silence. Les enfants se retournent. Les journalistes entrent par les fenêtres."
+  ],
+  [
+   "14",
+   "n",
+   "Il se lève. Soixante ans qu'il attend."
+  ],
+  [
+   "15",
+   "papy",
+   "Je peux aller aux toilettes ?"
+  ],
+  [
+   "16",
+   "n",
+   "Elle regarde sa montre."
+  ],
+  [
+   "17",
+   "prof",
+   "Ça va bientôt sonner."
+  ]
+ ]
+}

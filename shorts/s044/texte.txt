@@ -1,0 +1,23 @@
+= LA FENÊTRE D'EN FACE
+genre : émotion
+desc : Ils jouent aux échecs d'un immeuble à l'autre. Un soir, sa fenêtre reste noire. ♟️
+tags : #histoire #emotion #amitie #animation3d #shorts
+@ n jeanne
+@ eva fille
+@ nil garcon
+n Ces deux enfants jouent aux échecs tous les soirs. Ils ne se sont jamais parlé.
+n Il y a une rue entre eux. Et dix étages de vide.
+n Alors, comment est-ce qu'on joue avec quelqu'un qu'on ne connaît pas ?|.15
+n Avec des pancartes. Cavalier en bas. Tour à gauche.
+n Éva ne sort jamais. Elle est trop malade. Lui, elle ne sait pas son nom.
+n Elle sait juste qu'il triche mal. Et qu'il rit avec les épaules.|.2
+n Ce soir, c'est à lui de jouer. Il lui reste un seul coup.
+n Mais sa fenêtre reste noire.|.4
+n Le lendemain aussi. Et la semaine d'après.
+n Un camion de déménagement est parti, ce matin.|.3
+n Éva laisse le plateau comme il est. Elle éteint sa lampe.|.3
+n Toc, toc, toc.|.4
+n À la porte, il y a un garçon. Essoufflé. Dix étages sans ascenseur.
+n Il a des cartons derrière lui. Et une clé. Celle de l'appartement d'à côté.|.3
+n Il s'avance. Il bouge son cavalier.|.4
+nil Échec et mat.

@@ -1,0 +1,23 @@
+= LES COLIS VIDES
+genre : émotion
+desc : Vingt étages à pied, tous les jours, pour livrer des colis vides. 📦
+tags : #histoire #emotion #voisins #animation3d #shorts
+@ n jeanne
+@ livreur jeune
+@ dame mamie
+n Ce livreur monte vingt étages à pied. Tous les jours. Pour livrer un colis vide.
+n Il le sait. Il a vérifié. Il n'y a jamais rien dedans.
+n Alors, qui paie pour recevoir du vide ?|.15
+n Tout en haut, une vieille dame signe. Elle prend son temps.
+dame Vous boirez bien un petit café ?
+livreur Je peux pas, madame. J'ai cent colis.|.2
+n Le lendemain, un colis. Le surlendemain, un colis.
+n Il râle. Il transpire. Il déteste cet escalier.
+n Un soir, il regarde l'étiquette. L'expéditeur, c'est elle.|.3
+n Elle s'envoie des colis. Pour que quelqu'un sonne.|.4
+n Le lendemain, c'est dimanche. Il ne travaille pas.
+n Il monte quand même. Vingt étages. Il sonne.
+n Elle regarde ses mains. Elle est un peu perdue.
+dame Je n'ai rien commandé, aujourd'hui.|.3
+n Il n'a pas de colis. Il a juste apporté des croissants.|.3
+livreur Je sais. C'est moi, la livraison.

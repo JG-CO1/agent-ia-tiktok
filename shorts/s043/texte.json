@@ -1,0 +1,115 @@
+{
+ "titre": "IL REFUSE DE GAGNER",
+ "genre": "émotion",
+ "desc": "Premier. À un mètre de l'arrivée. Et il s'assoit par terre. 🏁",
+ "tags": "#histoire #emotion #frere #sport #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "sami": "R89ZQJowZAEgiPNyC3dQ",
+  "juge": "TTtB1x9U8PF0Vgf20IAP",
+  "ilies": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "14": 0.4,
+  "16": 0.4,
+  "17": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce garçon est premier de la course. Il est à un mètre de l'arrivée. Et il s'assoit."
+  ],
+  [
+   "2",
+   "n",
+   "Le public hurle. Son entraîneur devient tout rouge. Il ne bouge pas."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'on refuserait de gagner ?"
+  ],
+  [
+   "4",
+   "n",
+   "Le deuxième arrive. Il gagne. Puis le troisième. Puis le centième."
+  ],
+  [
+   "5",
+   "juge",
+   "Petit, la course est finie."
+  ],
+  [
+   "6",
+   "sami",
+   "Non. Pas encore."
+  ],
+  [
+   "7",
+   "n",
+   "Le soir tombe. Les gradins se vident. On range les barrières."
+  ],
+  [
+   "8",
+   "n",
+   "Il est toujours assis, derrière la ligne."
+  ],
+  [
+   "9",
+   "n",
+   "Et puis, tout au bout de la route, un petit bruit. Un grincement."
+  ],
+  [
+   "10",
+   "n",
+   "C'est un fauteuil roulant. C'est son grand frère, Iliès."
+  ],
+  [
+   "11",
+   "n",
+   "C'est lui qui lui a appris à courir. Avant l'accident."
+  ],
+  [
+   "12",
+   "n",
+   "Ses mains sont pleines de pansements. Il a fait quarante kilomètres tout seul."
+  ],
+  [
+   "13",
+   "ilies",
+   "T'es bête. T'avais gagné."
+  ],
+  [
+   "14",
+   "sami",
+   "On avait dit ensemble."
+  ],
+  [
+   "15",
+   "n",
+   "Il se lève. Il ne pousse pas le fauteuil. Il lui tend la main."
+  ],
+  [
+   "16",
+   "n",
+   "Et ils passent la ligne."
+  ],
+  [
+   "17",
+   "n",
+   "Derniers."
+  ],
+  [
+   "18",
+   "n",
+   "Sur la photo, on dirait les premiers."
+  ]
+ ]
+}

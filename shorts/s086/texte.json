@@ -1,0 +1,98 @@
+{
+ "titre": "IL RAPETISSE",
+ "genre": "émotion",
+ "desc": "Chaque fois qu'on ne l'écoute pas, il perd un centimètre. 🤏",
+ "tags": "#histoire #emotion #ecole #amitie #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "nour": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.4,
+  "8": 0.4,
+  "9": 0.3,
+  "11": 0.5,
+  "12": 0.3,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce garçon tient dans une boîte à goûter. Hier, il était aussi grand que toi."
+  ],
+  [
+   "2",
+   "n",
+   "Chaque fois que quelqu'un ne l'écoute pas, il perd un centimètre."
+  ],
+  [
+   "3",
+   "n",
+   "Et si plus personne ne t'écoute, il reste quoi ?"
+  ],
+  [
+   "4",
+   "n",
+   "Oscar a voulu raconter son rêve. Papa regardait son téléphone. Un centimètre."
+  ],
+  [
+   "5",
+   "n",
+   "Il a dit : je peux jouer ? Ils ont dit : tout à l'heure. Dix centimètres, d'un coup."
+  ],
+  [
+   "6",
+   "n",
+   "Le soir, il dormait dans une chaussure. Personne n'a rien remarqué."
+  ],
+  [
+   "7",
+   "n",
+   "Ce matin, il est debout au milieu de la cour. Les pieds passent. Les ballons passent."
+  ],
+  [
+   "8",
+   "n",
+   "Il crie. Ça fait le bruit d'une fourmi."
+  ],
+  [
+   "9",
+   "n",
+   "Et une ombre s'arrête au-dessus de lui."
+  ],
+  [
+   "10",
+   "n",
+   "C'est Nour. Elle est nouvelle. Elle se met à genoux, dans son beau manteau."
+  ],
+  [
+   "11",
+   "nour",
+   "Attends. Recommence. J'ai pas tout entendu."
+  ],
+  [
+   "12",
+   "n",
+   "Il lui raconte son rêve. En entier. Ça dure toute la récré."
+  ],
+  [
+   "13",
+   "n",
+   "Quand la cloche sonne, ils se relèvent tous les deux."
+  ],
+  [
+   "14",
+   "n",
+   "Il fait exactement sa taille."
+  ],
+  [
+   "15",
+   "nour",
+   "Ah ! Ben, t'es grand, en fait."
+  ]
+ ]
+}

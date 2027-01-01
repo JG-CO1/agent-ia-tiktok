@@ -1,0 +1,103 @@
+{
+ "titre": "MILLE CLÉS",
+ "genre": "émotion",
+ "desc": "Il essaie d'ouvrir toutes les portes de la ville. Et personne n'appelle la police. 🗝️",
+ "tags": "#histoire #emotion #papi #memoire #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC",
+  "petite": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.3,
+  "7": 0.2,
+  "10": 0.4,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce vieux monsieur essaie d'ouvrir toutes les portes de la ville. Il a mille clés."
+  ],
+  [
+   "2",
+   "n",
+   "Il passe à chaque maison, chaque nuit. Et personne n'appelle la police."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qu'il cherche à voler ?"
+  ],
+  [
+   "4",
+   "n",
+   "Rien. Il cherche chez lui."
+  ],
+  [
+   "5",
+   "n",
+   "C'était le serrurier. Il a fabriqué toutes ces serrures. Et puis sa mémoire est partie."
+  ],
+  [
+   "6",
+   "n",
+   "Il sait qu'il a une maison. Il ne sait plus laquelle."
+  ],
+  [
+   "7",
+   "vieux",
+   "Pardon. Je me suis trompé."
+  ],
+  [
+   "8",
+   "n",
+   "La première à comprendre, c'est une petite fille. Elle l'entend gratter à la porte."
+  ],
+  [
+   "9",
+   "n",
+   "Elle ouvre. Elle le regarde."
+  ],
+  [
+   "10",
+   "petite",
+   "Ah, te voilà. C'est l'heure de manger."
+  ],
+  [
+   "11",
+   "n",
+   "Il s'assoit. Il mange. Il est heureux. Il dort dans le fauteuil."
+  ],
+  [
+   "12",
+   "n",
+   "Le lendemain, il frappe chez le voisin. Et le voisin dit :"
+  ],
+  [
+   "13",
+   "n",
+   "Ah, te voilà."
+  ],
+  [
+   "14",
+   "n",
+   "Depuis, dans cette ville, il y a mille maisons. Et dans chacune, il y a une assiette de plus."
+  ],
+  [
+   "15",
+   "n",
+   "Et plus une seule porte n'est fermée à clé."
+  ],
+  [
+   "16",
+   "vieux",
+   "C'est drôle. Je rentre toujours du premier coup."
+  ]
+ ]
+}

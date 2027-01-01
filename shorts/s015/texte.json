@@ -1,0 +1,97 @@
+{
+ "titre": "CHAMPION DE SIESTE",
+ "genre": "drôle",
+ "desc": "La finale du monde de sieste. Quatre-vingt mille personnes. Et pas un bruit. 😴🏆",
+ "tags": "#humour #drole #sport #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "coach": "OKpKhTrwN6S16IfQTHzZ",
+  "arbitre": "TTtB1x9U8PF0Vgf20IAP"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.15,
+  "9": 0.2,
+  "11": 0.2,
+  "13": 0.3,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Quatre-vingt mille personnes dans un stade. Et pas un bruit. Au milieu, un homme en pyjama ronfle."
+  ],
+  [
+   "2",
+   "n",
+   "C'est la finale du championnat du monde de sieste."
+  ],
+  [
+   "3",
+   "n",
+   "Mais comment on peut perdre, en dormant ?"
+  ],
+  [
+   "4",
+   "n",
+   "À gauche, Kévin. Trois ans sans lever le petit doigt. Un athlète."
+  ],
+  [
+   "5",
+   "n",
+   "À droite, le tenant du titre. Un koala. Il triche, il est né comme ça."
+  ],
+  [
+   "6",
+   "n",
+   "Premier quart d'heure. Kévin bave. Le public retient ses larmes."
+  ],
+  [
+   "7",
+   "coach",
+   "C'est beau. C'est tellement beau."
+  ],
+  [
+   "8",
+   "n",
+   "Une mouche se pose sur son nez. Il ne bouge pas. Immense."
+  ],
+  [
+   "9",
+   "n",
+   "Soudain, à droite, le koala ouvre un œil."
+  ],
+  [
+   "10",
+   "n",
+   "Éliminé ! Kévin est champion du monde !"
+  ],
+  [
+   "11",
+   "n",
+   "On lui apporte la coupe. Les confettis tombent. L'hymne commence."
+  ],
+  [
+   "12",
+   "n",
+   "Et là, son coach fait l'erreur de sa vie."
+  ],
+  [
+   "13",
+   "coach",
+   "Kévin ! On a gagné ! Réveille-toi !"
+  ],
+  [
+   "14",
+   "n",
+   "Kévin ouvre les yeux."
+  ],
+  [
+   "15",
+   "arbitre",
+   "Éliminé."
+  ]
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "titre": "ELLE ARROSE LA LUNE",
+ "genre": "émotion",
+ "desc": "Mila monte chaque nuit arroser la lune. Tout le monde rigole… jusqu'au petit mot dans sa poche. 🌙🌼",
+ "tags": "#histoire #emotion #animation3d #papi #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "voisin": "xclXfpLYbMIBNgiHTm8S",
+  "mila": "FvmvwvObRqIHojkEGh5N",
+  "papi": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "2": 0.15,
+  "6": 0.2,
+  "10": 0.3,
+  "11": 0.2,
+  "12": 0.3,
+  "14": 0.2,
+  "16": 0.5,
+  "17": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Elle arrose la lune. Toutes les nuits. Depuis cent jours."
+  ],
+  [
+   "2",
+   "n",
+   "Mais pourquoi une petite fille ferait un truc pareil ?"
+  ],
+  [
+   "3",
+   "n",
+   "Les voisins rigolent."
+  ],
+  [
+   "4",
+   "voisin",
+   "Rien ne pousse là-haut, Mila !"
+  ],
+  [
+   "5",
+   "n",
+   "Elle répond juste :"
+  ],
+  [
+   "6",
+   "mila",
+   "Pas encore."
+  ],
+  [
+   "7",
+   "n",
+   "Et elle remonte. Sous la pluie. Dans le vent."
+  ],
+  [
+   "8",
+   "n",
+   "Un soir, l'échelle casse. Le facteur la rattrape de justesse."
+  ],
+  [
+   "9",
+   "n",
+   "De sa poche tombe un petit mot. L'écriture de son papi, à l'hôpital :"
+  ],
+  [
+   "10",
+   "papi",
+   "Je rentrerai à la maison quand une fleur poussera sur la lune."
+  ],
+  [
+   "11",
+   "n",
+   "Le facteur a compris. Ça voulait dire : jamais."
+  ],
+  [
+   "12",
+   "n",
+   "Mila, elle, l'avait cru."
+  ],
+  [
+   "13",
+   "n",
+   "Alors il n'a rien dit. Il a pris une échelle."
+  ],
+  [
+   "14",
+   "n",
+   "Puis le boulanger. Puis toute la ville. Chacun avec sa lampe."
+  ],
+  [
+   "15",
+   "n",
+   "À minuit, à l'hôpital, un vieux monsieur ouvre les yeux."
+  ],
+  [
+   "16",
+   "n",
+   "Sur la lune, il y a une fleur."
+  ],
+  [
+   "17",
+   "n",
+   "Il regarde Mila. Il enlève sa couverture."
+  ],
+  [
+   "18",
+   "papi",
+   "Bon. Passe-moi mes chaussures."
+  ]
+ ]
+}

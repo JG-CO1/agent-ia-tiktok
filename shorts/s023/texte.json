@@ -1,0 +1,105 @@
+{
+ "titre": "IL ARRÊTE L'HEURE",
+ "genre": "émotion",
+ "desc": "Il retient l'aiguille de la grande horloge avec ses bras. Il ne faut pas qu'il soit six heures. 🕰️",
+ "tags": "#histoire #emotion #papa #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "sacha": "R89ZQJowZAEgiPNyC3dQ",
+  "pompier": "xclXfpLYbMIBNgiHTm8S",
+  "papa": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "9": 0.3,
+  "10": 0.3,
+  "11": 0.4,
+  "13": 0.4,
+  "14": 0.3,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un petit garçon est accroché à l'aiguille de la grande horloge. Il pousse de toutes ses forces."
+  ],
+  [
+   "2",
+   "n",
+   "Il empêche l'heure d'avancer. Depuis ce matin."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qui va se passer, à six heures, de si terrible ?"
+  ],
+  [
+   "4",
+   "n",
+   "En bas, la ville s'arrête. Les bus. Les magasins. Plus personne ne sait quoi faire."
+  ],
+  [
+   "5",
+   "pompier",
+   "Descends, petit ! C'est dangereux !"
+  ],
+  [
+   "6",
+   "sacha",
+   "Non ! Il est cinq heures cinquante-neuf !"
+  ],
+  [
+   "7",
+   "n",
+   "Ses bras tremblent. Ses mains glissent. L'aiguille avance d'un cheveu."
+  ],
+  [
+   "8",
+   "n",
+   "À six heures, il y a un train. Et dans ce train, il y a son papa."
+  ],
+  [
+   "9",
+   "n",
+   "Un travail. Très loin. Pour très longtemps."
+  ],
+  [
+   "10",
+   "n",
+   "Sacha n'en peut plus. Il ferme les yeux. Il lâche."
+  ],
+  [
+   "11",
+   "n",
+   "Dong."
+  ],
+  [
+   "12",
+   "n",
+   "Le train siffle. Sacha pleure, assis sous l'horloge. C'est fini."
+  ],
+  [
+   "13",
+   "n",
+   "Deux grandes chaussures s'arrêtent devant lui."
+  ],
+  [
+   "14",
+   "sacha",
+   "T'as pas pris ton train ?"
+  ],
+  [
+   "15",
+   "papa",
+   "La gare était fermée. Il paraît que quelqu'un a arrêté l'heure."
+  ],
+  [
+   "16",
+   "papa",
+   "Moi aussi, j'aurais poussé."
+  ]
+ ]
+}

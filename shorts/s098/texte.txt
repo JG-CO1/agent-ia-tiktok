@@ -1,0 +1,24 @@
+= LE CHAMEAU DU CINQUIÈME
+genre : drôle
+desc : Il y a un chameau dans le salon. Et personne n'ose en parler. 🐪
+tags : #humour #drole #chameau #animation3d #shorts
+@ n jeanne
+@ hote papa
+@ invite femme
+@ chameau vieux
+n Il y a un chameau dans ce salon. Au cinquième étage. Et personne n'ose en parler.
+n Il est assis entre les invités. Il mange le gâteau.
+n Combien de temps peut-on faire semblant de ne pas voir un chameau ?|.15
+n Claire est arrivée à vingt heures. Elle a dit bonsoir à tout le monde. Même à lui.
+n Elle attend que quelqu'un explique. Personne n'explique.
+hote Tu reprendras bien des carottes ? S'il en reste.|.3
+n Le chameau lui a mis la tête sur l'épaule. Elle dit que le salon est très lumineux.
+n Il mâche son écharpe. Elle dit qu'il fait chaud, de toute façon.|.3
+n À minuit, elle n'en peut plus. Elle se lève.
+invite Bon. Je suis désolée. Mais il y a un chameau !|.5
+n Un grand soupir. Tout le monde pose son verre.
+hote Ah ! Enfin ! On croyait que c'était le tien !|.5
+n Ils se regardent. Ils regardent le chameau.|.4
+n Le chameau repose sa petite cuillère. Il s'essuie la bouche.|.3
+chameau Je suis le voisin du quatrième. Je suis monté pour le bruit.|.4
+chameau Mais le gâteau était bon.

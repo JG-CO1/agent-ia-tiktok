@@ -1,0 +1,110 @@
+{
+ "titre": "SON NUAGE",
+ "genre": "émotion",
+ "desc": "Il pleut partout où il va. Et seulement sur lui. 🌧️",
+ "tags": "#histoire #emotion #amitie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "basile": "R89ZQJowZAEgiPNyC3dQ",
+  "jade": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.2,
+  "11": 0.3,
+  "12": 0.5,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 0.3,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il fait grand soleil. Sauf sur ce petit garçon. Lui, il a son propre nuage."
+  ],
+  [
+   "2",
+   "n",
+   "Il pleut à table. Il pleut dans son lit. Il pleut même sous son parapluie."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qu'un nuage peut bien reprocher à un enfant ?"
+  ],
+  [
+   "4",
+   "n",
+   "Les gens s'écartent. À l'école, on l'a mis au fond. Avec un seau."
+  ],
+  [
+   "5",
+   "n",
+   "Basile sourit toujours. Il dit que ça va. Il dit que ça va très bien."
+  ],
+  [
+   "6",
+   "n",
+   "Et chaque fois qu'il dit ça, le nuage grossit."
+  ],
+  [
+   "7",
+   "n",
+   "Un jour, une fille s'assoit sous la pluie, à côté de lui. Sans rien dire."
+  ],
+  [
+   "8",
+   "n",
+   "Ses chaussures se remplissent d'eau."
+  ],
+  [
+   "9",
+   "basile",
+   "Tu vas être trempée."
+  ],
+  [
+   "10",
+   "jade",
+   "Je sais. Ça va, toi ?"
+  ],
+  [
+   "11",
+   "basile",
+   "Oui, ça va très bien."
+  ],
+  [
+   "12",
+   "jade",
+   "Non, mais en vrai ?"
+  ],
+  [
+   "13",
+   "n",
+   "Basile ouvre la bouche. Rien ne sort. Et puis tout sort."
+  ],
+  [
+   "14",
+   "n",
+   "Il pleure. Il pleure tout ce qu'il gardait depuis des mois."
+  ],
+  [
+   "15",
+   "n",
+   "Au-dessus de sa tête, le nuage devient tout petit. Puis plus rien."
+  ],
+  [
+   "16",
+   "basile",
+   "Il pleut plus."
+  ],
+  [
+   "17",
+   "jade",
+   "C'était à toi, tout ça."
+  ]
+ ]
+}

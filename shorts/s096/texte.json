@@ -1,0 +1,95 @@
+{
+ "titre": "LE TABLEAU S'APPROCHE",
+ "genre": "intrigue",
+ "desc": "Chaque nuit, l'enfant du tableau est un peu plus près. 🖼️",
+ "tags": "#mystere #intrigue #musee #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "enfant": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.3,
+  "7": 0.5,
+  "8": 0.5,
+  "9": 0.5,
+  "10": 0.4,
+  "11": 0.4,
+  "12": 0.4,
+  "13": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce matin, l'enfant du tableau était au fond de la rue. Ce soir, il est devant la fenêtre."
+  ],
+  [
+   "2",
+   "n",
+   "Le gardien l'a vu. Il n'est pas fou. Il a fait une marque à la craie."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qui se passera, quand il arrivera au cadre ?"
+  ],
+  [
+   "4",
+   "n",
+   "Nuit après nuit, l'enfant avance. Un mètre. Puis un autre."
+  ],
+  [
+   "5",
+   "n",
+   "On voit ses yeux, maintenant. Ils ne quittent pas le gardien."
+  ],
+  [
+   "6",
+   "n",
+   "Cette nuit, l'enfant est tout près. Son visage remplit le cadre."
+  ],
+  [
+   "7",
+   "n",
+   "Il lève un doigt. Et le doigt sort."
+  ],
+  [
+   "8",
+   "n",
+   "Le gardien veut courir. Ses jambes ne bougent pas. Elles n'ont jamais bougé."
+  ],
+  [
+   "9",
+   "n",
+   "Il regarde ses mains. Il voit des traits. Des coups de pinceau."
+  ],
+  [
+   "10",
+   "enfant",
+   "Maman ! Le monsieur du tableau, il a peur !"
+  ],
+  [
+   "11",
+   "n",
+   "Ne touche pas, mon chéri. Viens, le musée va fermer."
+  ],
+  [
+   "12",
+   "n",
+   "La lumière s'éteint. L'enfant s'en va. Il redevient tout petit, au fond de la salle."
+  ],
+  [
+   "13",
+   "n",
+   "Mais juste avant la porte, il se retourne."
+  ],
+  [
+   "14",
+   "enfant",
+   "À demain, monsieur."
+  ]
+ ]
+}

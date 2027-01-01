@@ -1,0 +1,113 @@
+{
+ "titre": "ELLE APPLAUDIT TOUT LE MONDE",
+ "genre": "émotion",
+ "desc": "Elle applaudit les inconnus depuis sa fenêtre. Un matin, la fenêtre reste fermée. 👏",
+ "tags": "#histoire #emotion #merci #voisins #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "dame": "EMuO6fFLrXKOryHzij6K",
+  "facteur": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.2,
+  "6": 0.3,
+  "7": 0.4,
+  "9": 0.3,
+  "10": 0.4,
+  "11": 0.5,
+  "12": 0.4,
+  "13": 0.4,
+  "14": 0.5,
+  "15": 0.4,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette dame applaudit un monsieur qui sort ses poubelles. Debout. En criant bravo."
+  ],
+  [
+   "2",
+   "n",
+   "Elle applaudit tout le monde. Le bus. Le facteur. Un pigeon."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'elle voit, que nous, on ne voit pas ?"
+  ],
+  [
+   "4",
+   "dame",
+   "Bravo ! Quelle élégance ! Et avec le verre, en plus !"
+  ],
+  [
+   "5",
+   "n",
+   "Au début, les gens se cachaient. Ils changeaient de trottoir."
+  ],
+  [
+   "6",
+   "n",
+   "Et puis, une boulangère qui pleurait a relevé la tête. Elle a souri."
+  ],
+  [
+   "7",
+   "n",
+   "Un lundi, la fenêtre ne s'ouvre pas. Le mardi non plus."
+  ],
+  [
+   "8",
+   "n",
+   "La rue est toute bizarre. Le bus ralentit."
+  ],
+  [
+   "9",
+   "n",
+   "Le facteur monte. Elle est dans son lit, toute petite. Elle n'a plus la force de se lever."
+  ],
+  [
+   "10",
+   "facteur",
+   "Pourquoi vous faisiez ça, madame ?"
+  ],
+  [
+   "11",
+   "dame",
+   "Soixante ans de ménage. Personne ne m'a jamais dit bravo."
+  ],
+  [
+   "12",
+   "n",
+   "Il redescend. Il sonne à une porte. Puis à toutes les portes."
+  ],
+  [
+   "13",
+   "n",
+   "Le soir, elle entend un bruit, dehors. Comme la pluie."
+  ],
+  [
+   "14",
+   "n",
+   "Elle s'approche. Elle ouvre."
+  ],
+  [
+   "15",
+   "n",
+   "Toute la rue est là. Debout. Ils applaudissent."
+  ],
+  [
+   "16",
+   "dame",
+   "Mais. Je n'ai rien fait."
+  ],
+  [
+   "17",
+   "facteur",
+   "Bravo, madame. Quelle élégance."
+  ]
+ ]
+}

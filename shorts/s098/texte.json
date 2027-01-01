@@ -1,0 +1,105 @@
+{
+ "titre": "LE CHAMEAU DU CINQUIÈME",
+ "genre": "drôle",
+ "desc": "Il y a un chameau dans le salon. Et personne n'ose en parler. 🐪",
+ "tags": "#humour #drole #chameau #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "hote": "OKpKhTrwN6S16IfQTHzZ",
+  "invite": "t8BrjWUT5Z23DLLBzbuY",
+  "chameau": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "8": 0.3,
+  "10": 0.5,
+  "12": 0.5,
+  "13": 0.4,
+  "14": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un chameau dans ce salon. Au cinquième étage. Et personne n'ose en parler."
+  ],
+  [
+   "2",
+   "n",
+   "Il est assis entre les invités. Il mange le gâteau."
+  ],
+  [
+   "3",
+   "n",
+   "Combien de temps peut-on faire semblant de ne pas voir un chameau ?"
+  ],
+  [
+   "4",
+   "n",
+   "Claire est arrivée à vingt heures. Elle a dit bonsoir à tout le monde. Même à lui."
+  ],
+  [
+   "5",
+   "n",
+   "Elle attend que quelqu'un explique. Personne n'explique."
+  ],
+  [
+   "6",
+   "hote",
+   "Tu reprendras bien des carottes ? S'il en reste."
+  ],
+  [
+   "7",
+   "n",
+   "Le chameau lui a mis la tête sur l'épaule. Elle dit que le salon est très lumineux."
+  ],
+  [
+   "8",
+   "n",
+   "Il mâche son écharpe. Elle dit qu'il fait chaud, de toute façon."
+  ],
+  [
+   "9",
+   "n",
+   "À minuit, elle n'en peut plus. Elle se lève."
+  ],
+  [
+   "10",
+   "invite",
+   "Bon. Je suis désolée. Mais il y a un chameau !"
+  ],
+  [
+   "11",
+   "n",
+   "Un grand soupir. Tout le monde pose son verre."
+  ],
+  [
+   "12",
+   "hote",
+   "Ah ! Enfin ! On croyait que c'était le tien !"
+  ],
+  [
+   "13",
+   "n",
+   "Ils se regardent. Ils regardent le chameau."
+  ],
+  [
+   "14",
+   "n",
+   "Le chameau repose sa petite cuillère. Il s'essuie la bouche."
+  ],
+  [
+   "15",
+   "chameau",
+   "Je suis le voisin du quatrième. Je suis monté pour le bruit."
+  ],
+  [
+   "16",
+   "chameau",
+   "Mais le gâteau était bon."
+  ]
+ ]
+}

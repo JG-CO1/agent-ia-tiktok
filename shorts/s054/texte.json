@@ -1,0 +1,98 @@
+{
+ "titre": "ACCROCHE-TOI",
+ "genre": "intrigue",
+ "desc": "À dix-neuf heures, toute la ville s'accroche aux lampadaires. Toi aussi, tu devrais. ❄️",
+ "tags": "#mystere #intrigue #neige #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "papi": "5Qfm4RqcAer0xoyWtoHC",
+  "geante": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.4,
+  "11": 0.2,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "À dix-neuf heures, tout le monde arrête de marcher. Et s'accroche à un lampadaire."
+  ],
+  [
+   "2",
+   "n",
+   "Les boulangers. Les policiers. Même les chiens."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qui arrive, à dix-neuf heures ?"
+  ],
+  [
+   "4",
+   "n",
+   "Noa est nouveau. Personne ne veut lui expliquer."
+  ],
+  [
+   "5",
+   "papi",
+   "Tiens-toi bien, petit. C'est tout."
+  ],
+  [
+   "6",
+   "n",
+   "Dix-neuf heures. Le sol tremble. Les maisons craquent."
+  ],
+  [
+   "7",
+   "n",
+   "Et toute la ville se met à l'envers."
+  ],
+  [
+   "8",
+   "n",
+   "Les chapeaux s'envolent. Les bancs volent. Noa hurle."
+  ],
+  [
+   "9",
+   "n",
+   "Puis tout retombe. Et doucement, il se met à neiger."
+  ],
+  [
+   "10",
+   "n",
+   "Les gens ramassent leurs affaires. Comme si de rien n'était."
+  ],
+  [
+   "11",
+   "n",
+   "Noa veut comprendre. Il marche tout droit. Plus loin que la dernière maison."
+  ],
+  [
+   "12",
+   "n",
+   "Il tend la main. Ses doigts touchent quelque chose de froid. De lisse. De rond."
+  ],
+  [
+   "13",
+   "n",
+   "Du verre."
+  ],
+  [
+   "14",
+   "n",
+   "De l'autre côté, il y a un œil. Plus grand que la ville."
+  ],
+  [
+   "15",
+   "geante",
+   "Maman ! Il y en a un qui m'a vue !"
+  ]
+ ]
+}

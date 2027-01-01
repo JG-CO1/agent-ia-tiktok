@@ -1,0 +1,113 @@
+{
+ "titre": "LA DERNIÈRE PORTE",
+ "genre": "intrigue",
+ "desc": "Un couloir. Derrière chaque porte, il y a lui. Mais la dernière est fermée. 🚪👁️",
+ "tags": "#mystere #intrigue #temps #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "lui": "xclXfpLYbMIBNgiHTm8S",
+  "autre": "5Qfm4RqcAer0xoyWtoHC",
+  "petite": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.2,
+  "6": 0.3,
+  "8": 0.3,
+  "9": 0.5,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.4,
+  "14": 0.4,
+  "15": 0.4,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Dans ce couloir, cet homme ouvre une porte. Derrière, il y a lui. À cinq ans."
+  ],
+  [
+   "2",
+   "n",
+   "La suivante. Lui, à dix ans. Avec un pansement sur le genou."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qui a rangé sa vie dans un couloir ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il avance. Son premier vélo. Son premier chagrin. Hier matin."
+  ],
+  [
+   "5",
+   "n",
+   "Puis les portes changent. Il ne connaît pas ce canapé. Il ne connaît pas ces cheveux gris."
+  ],
+  [
+   "6",
+   "n",
+   "Il comprend. Il marche plus vite. Il ne veut pas voir la fin."
+  ],
+  [
+   "7",
+   "n",
+   "Il n'y a plus qu'une porte. Elle est fermée à clé."
+  ],
+  [
+   "8",
+   "n",
+   "Il regarde par la serrure."
+  ],
+  [
+   "9",
+   "n",
+   "Un œil le regarde."
+  ],
+  [
+   "10",
+   "autre",
+   "N'ouvre pas."
+  ],
+  [
+   "11",
+   "lui",
+   "Qu'est-ce qu'il y a, derrière ?"
+  ],
+  [
+   "12",
+   "autre",
+   "Rien de grave. Mais si tu ouvres, tu sauras. Et tu n'en profiteras plus."
+  ],
+  [
+   "13",
+   "n",
+   "Il pose la main sur la poignée. Derrière lui, une petite voix."
+  ],
+  [
+   "14",
+   "petite",
+   "Papa ? C'est quoi, ce couloir ?"
+  ],
+  [
+   "15",
+   "n",
+   "Il n'a pas d'enfant. Pas encore."
+  ],
+  [
+   "16",
+   "n",
+   "Il lâche la poignée."
+  ],
+  [
+   "17",
+   "lui",
+   "C'est rien. Viens, on rentre."
+  ]
+ ]
+}

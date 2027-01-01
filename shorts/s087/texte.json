@@ -1,0 +1,118 @@
+{
+ "titre": "LE BOUTON ROUGE",
+ "genre": "intrigue",
+ "desc": "Il garde un bouton rouge en plein désert depuis trente ans. Interdit d'appuyer. 🔴",
+ "tags": "#mystere #intrigue #bouton #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "gardien": "5Qfm4RqcAer0xoyWtoHC",
+  "voix": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "9": 0.4,
+  "10": 0.3,
+  "11": 0.5,
+  "12": 0.5,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 0.4,
+  "16": 0.4,
+  "17": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Au milieu du désert, il y a un bouton rouge. Et un homme, assis à côté. Depuis trente ans."
+  ],
+  [
+   "2",
+   "n",
+   "Sur la pancarte, il est écrit : ne jamais appuyer."
+  ],
+  [
+   "3",
+   "n",
+   "Et toi, tu aurais tenu combien de temps ?"
+  ],
+  [
+   "4",
+   "n",
+   "On ne lui a rien expliqué. On lui a donné une chaise, et un chapeau."
+  ],
+  [
+   "5",
+   "n",
+   "Tous les mois, un avion lui jette des conserves."
+  ],
+  [
+   "6",
+   "n",
+   "Il a tout imaginé. Une bombe. Une porte. La fin du monde."
+  ],
+  [
+   "7",
+   "n",
+   "Il parle au bouton. Il lui a tricoté un bonnet. Il l'appelle Bernard."
+  ],
+  [
+   "8",
+   "n",
+   "Ce matin, l'avion a jeté une lettre. C'est terminé. Il peut rentrer chez lui."
+  ],
+  [
+   "9",
+   "n",
+   "Il fait sa valise. Il marche dix pas. Il s'arrête."
+  ],
+  [
+   "10",
+   "gardien",
+   "Trente ans, quand même."
+  ],
+  [
+   "11",
+   "n",
+   "Il revient. Il ferme les yeux. Il appuie."
+  ],
+  [
+   "12",
+   "n",
+   "Clic."
+  ],
+  [
+   "13",
+   "n",
+   "Rien. Le vent. Un lézard."
+  ],
+  [
+   "14",
+   "n",
+   "Il rit. Il remet son chapeau. Il lève la tête."
+  ],
+  [
+   "15",
+   "n",
+   "Le soleil s'est arrêté. Le lézard ne bouge plus. Son chapeau reste en l'air."
+  ],
+  [
+   "16",
+   "n",
+   "Et dans le ciel, de grandes lettres s'allument, une par une."
+  ],
+  [
+   "17",
+   "voix",
+   "Partie sauvegardée."
+  ],
+  [
+   "18",
+   "voix",
+   "Maman ! J'arrive ! J'éteins !"
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "titre": "LA TREIZIÈME HEURE",
+ "genre": "intrigue",
+ "desc": "Quand l'horloge sonne treize coups, tout s'arrête. Sauf elle. 🕐",
+ "tags": "#mystere #intrigue #temps #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "autre": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.3,
+  "9": 0.3,
+  "10": 0.4,
+  "12": 0.3,
+  "14": 0.4,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "L'horloge vient de sonner treize coups. Et toute la ville s'est figée. Sauf elle."
+  ],
+  [
+   "2",
+   "n",
+   "Les oiseaux restent en l'air. La fontaine ne coule plus."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce que tu ferais, toi, si tu étais seul à bouger ?"
+  ],
+  [
+   "4",
+   "n",
+   "Iris, elle, travaille."
+  ],
+  [
+   "5",
+   "n",
+   "Elle pousse une dame de deux pas. Le pot de fleurs tombera à côté."
+  ],
+  [
+   "6",
+   "n",
+   "Elle attache un lacet. Elle remet un portefeuille dans une poche."
+  ],
+  [
+   "7",
+   "n",
+   "Elle prend un petit garçon dans ses bras, au milieu de la route. Elle le pose sur le trottoir."
+  ],
+  [
+   "8",
+   "n",
+   "Et puis tout repart."
+  ],
+  [
+   "9",
+   "n",
+   "Les gens disent : ouf, quelle chance."
+  ],
+  [
+   "10",
+   "n",
+   "La chance, c'est elle."
+  ],
+  [
+   "11",
+   "n",
+   "Mais personne ne le sait. Personne ne lui dit jamais bonsoir."
+  ],
+  [
+   "12",
+   "n",
+   "Et l'heure est longue, toute seule."
+  ],
+  [
+   "13",
+   "n",
+   "Ce soir, treize coups. Tout s'arrête. Iris se met au travail."
+  ],
+  [
+   "14",
+   "n",
+   "Et elle voit son lacet. Il était défait. Quelqu'un l'a attaché."
+  ],
+  [
+   "15",
+   "n",
+   "Elle se retourne. Au bout de la rue, une ombre bouge."
+  ],
+  [
+   "16",
+   "autre",
+   "Ça fait longtemps que tu es toute seule ?"
+  ]
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "titre": "LE TRAIN N'EXISTE PLUS",
+ "genre": "émotion",
+ "desc": "Elle attend un train supprimé depuis trente ans. Un matin, toute la gare a une idée. 🚂",
+ "tags": "#histoire #emotion #mamie #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "dame": "EMuO6fFLrXKOryHzij6K",
+  "chef": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.3,
+  "8": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "13": 0.2,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Chaque matin, cette dame attend le train de huit heures. Il n'existe plus depuis trente ans."
+  ],
+  [
+   "2",
+   "n",
+   "Elle a sa valise. Elle a son billet. Elle est très polie."
+  ],
+  [
+   "3",
+   "n",
+   "Mais où est-ce qu'elle veut aller ?"
+  ],
+  [
+   "4",
+   "n",
+   "Le premier jour, le chef de gare lui a expliqué. Elle a souri. Le lendemain, elle avait oublié."
+  ],
+  [
+   "5",
+   "n",
+   "Alors il a arrêté d'expliquer."
+  ],
+  [
+   "6",
+   "chef",
+   "Il a un peu de retard, madame."
+  ],
+  [
+   "7",
+   "dame",
+   "Ce n'est pas grave. On m'attend."
+  ],
+  [
+   "8",
+   "n",
+   "Un matin, elle pleure. Elle dit qu'elle va rater l'heure. Qu'il va s'inquiéter."
+  ],
+  [
+   "9",
+   "n",
+   "Cette nuit-là, à la gare, personne ne rentre chez soi."
+  ],
+  [
+   "10",
+   "n",
+   "Du carton. De la peinture. Trois chariots à bagages."
+  ],
+  [
+   "11",
+   "n",
+   "Huit heures. Tchou, tchou."
+  ],
+  [
+   "12",
+   "n",
+   "Le train entre en gare. Il est un peu de travers. Le contrôleur, c'est le boulanger."
+  ],
+  [
+   "13",
+   "n",
+   "Elle monte. Ses yeux brillent comme à vingt ans."
+  ],
+  [
+   "14",
+   "chef",
+   "Et où est-ce qu'on va, madame ?"
+  ],
+  [
+   "15",
+   "dame",
+   "À la maison."
+  ],
+  [
+   "16",
+   "n",
+   "Alors ils l'ont poussé. À la main. Dans toute la ville. Jusqu'à sa porte."
+  ]
+ ]
+}

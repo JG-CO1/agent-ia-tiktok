@@ -1,0 +1,97 @@
+{
+ "titre": "CENT CHAISES VIDES",
+ "genre": "émotion",
+ "desc": "Il joue chaque soir devant cent chaises vides. Ce soir, l'une d'elles ne l'est plus. 🎻",
+ "tags": "#histoire #emotion #musique #papa #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "pere": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.3,
+  "10": 0.3,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme joue de la musique devant cent chaises vides. Il salue. Il remercie."
+  ],
+  [
+   "2",
+   "n",
+   "Et puis il recommence, le lendemain."
+  ],
+  [
+   "3",
+   "n",
+   "Pour qui on joue, quand il n'y a personne ?"
+  ],
+  [
+   "4",
+   "n",
+   "Gabin avait douze ans. Son premier concert. Cent personnes."
+  ],
+  [
+   "5",
+   "n",
+   "Il n'en cherchait qu'une. Son père. Chaise numéro un."
+  ],
+  [
+   "6",
+   "n",
+   "La chaise est restée vide. Le petit a oublié toutes ses notes. Le public a ri."
+  ],
+  [
+   "7",
+   "n",
+   "Son père lui avait dit :"
+  ],
+  [
+   "8",
+   "pere",
+   "La musique, c'est pas un métier."
+  ],
+  [
+   "9",
+   "n",
+   "Depuis, Gabin n'a jamais rejoué devant des gens. Seulement devant des chaises."
+  ],
+  [
+   "10",
+   "n",
+   "Trente ans. Il ne regarde plus la première. Ça fait trop mal."
+  ],
+  [
+   "11",
+   "n",
+   "Ce soir, il finit. Il salue. Silence."
+  ],
+  [
+   "12",
+   "n",
+   "Et puis quelqu'un applaudit."
+  ],
+  [
+   "13",
+   "n",
+   "Chaise numéro un. Un vieux monsieur, avec un ticket tout jauni."
+  ],
+  [
+   "14",
+   "pere",
+   "J'étais venu, ce soir-là. Je suis resté derrière la porte."
+  ],
+  [
+   "15",
+   "pere",
+   "J'osais pas entrer. C'était trop beau."
+  ]
+ ]
+}

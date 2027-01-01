@@ -1,0 +1,115 @@
+{
+ "titre": "LE MOT DE PASSE",
+ "genre": "émotion",
+ "desc": "Il a quarante ans. Et il est assis devant une cabane fermée. 🌲🔐",
+ "tags": "#histoire #emotion #papa #cabane #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "marc": "OKpKhTrwN6S16IfQTHzZ",
+  "zelie": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.4,
+  "10": 0.3,
+  "11": 0.4,
+  "13": 0.4,
+  "14": 0.3,
+  "15": 0.5,
+  "16": 0.3,
+  "17": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un homme en costume est coincé devant une cabane d'enfant. Il crie des mots à une porte."
+  ],
+  [
+   "2",
+   "marc",
+   "Banane ! Dragon ! Pleine lune !"
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'il y a, derrière, de si important ?"
+  ],
+  [
+   "4",
+   "n",
+   "Cette cabane, il l'a construite avec son papa. Il y a un cadenas à lettres."
+  ],
+  [
+   "5",
+   "n",
+   "Son papa changeait le mot chaque été. Et il le lui disait à l'oreille."
+  ],
+  [
+   "6",
+   "n",
+   "Le dernier été, il n'a pas eu le temps."
+  ],
+  [
+   "7",
+   "n",
+   "Trente ans que Marc essaie. Tous les ans. Le même jour."
+  ],
+  [
+   "8",
+   "n",
+   "Aujourd'hui, sa fille est venue avec lui."
+  ],
+  [
+   "9",
+   "zelie",
+   "T'as essayé quoi ?"
+  ],
+  [
+   "10",
+   "marc",
+   "Tout."
+  ],
+  [
+   "11",
+   "zelie",
+   "Il t'appelait comment, papi ?"
+  ],
+  [
+   "12",
+   "n",
+   "Marc ne répond pas tout de suite."
+  ],
+  [
+   "13",
+   "marc",
+   "Moustique."
+  ],
+  [
+   "14",
+   "n",
+   "Zélie tourne les petites roues. Une lettre après l'autre."
+  ],
+  [
+   "15",
+   "n",
+   "Clac."
+  ],
+  [
+   "16",
+   "n",
+   "Il y a de la poussière. De la lumière. Deux petites chaises. Et une lettre."
+  ],
+  [
+   "17",
+   "n",
+   "Mon Moustique. Si tu lis ça, c'est que tu n'es pas venu tout seul."
+  ],
+  [
+   "18",
+   "zelie",
+   "Papa. Il y a une chaise pour moi."
+  ]
+ ]
+}
