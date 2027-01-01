@@ -116,3 +116,7 @@ La file de rendu est arrêtée jusqu'au choix. La mise en scène des films conti
 
 ### Suite (19 h 41 UTC) : style D
 Gabriel, à la voix : « Tu regardes les shorts les plus connus, genre Roblox comme nous, tu vois? Et tu t'inspires des décors. » L'autre session en a tiré le style D (`BLOC=3`, maintenant par défaut dans `rendre.mjs`, moteur repris ici) : personnages en six blocs, visage à plat, décor de jouet en matières propres. Essayé sur les films 1, 18 et 31 : tout fonctionne. Validé par Gabriel le 1er janvier à 19 h 45 UTC, par écrit : « Oui, style D partout ». Les bras sont épais : vérifier qu'ils ne cachent ni visage ni objet (mains au visage : épaule à -1,15 au plus).
+
+## Voix : sons pris deux fois aux jonctions (corrigé le 1er janvier 2027, 22 h UTC)
+`voix.py` gardait une marge de coupe trop longue : le même petit son s'entendait à la fin d'une phrase et au début de la suivante (212 fois sur les 58 films, 0 après réparation). Réparé sans nouvelle voix par `outils/recolle.py`, mesuré par `outils/begaie.py`, puis bouche recalée. Ces trois outils viennent de la branche des films 59 à 100.
+Après chaque rendu : `outils/uni.py NNN` cherche les images bouchées (film 5 : une dune devant la caméra pendant 0,4 s, corrigé avec `outils/greffe.sh`, qui remplace un plan sans refaire tout le film). `outils/remix.sh NNN` refait seulement le son.
