@@ -17,7 +17,7 @@ Gabriel a demandé d'enchaîner les épisodes. Scénario prêt, fabrication apr�
 | La vitre | La tour de l'horloge. Derrière le cadran, Elma. Elle court vers lui, puis elle s'arrête | ELMA : Maël ! … Non. Pars. Pars ! MAËL : J'te laisse pas ! |
 | On rejoint l'ouverture | Il frappe, la vitre tient. Les yeux s'allument derrière lui | |
 | La réponse | Elma pose son front contre la vitre | ELMA : Mon ombre, il peut pas la prendre. Faut que je la donne. … Et si t'es par terre, Maël… je vais la donner. C'est moi, le piège. |
-| L'entrée de Plume | Les ombres bondissent. Un bol se pose au sol, *clac* : elles s'arrêtent net et s'écartent. Plume, avec sa vieille ombre au chapeau derrière lui | PLUME : J'étais son meilleur élève. Mon ombre, j'la lui ai donnée… pour pouvoir sortir. |
+| L'entrée de Plume | Les ombres bondissent. Un bol se pose au sol, *clac* : elles s'arrêtent net et s'écartent. Plume, avec sa vieille ombre au chapeau derrière lui | PLUME : J'étais son meilleur élève. Mon ombre, je lui ai donnée… pour pouvoir sortir. |
 | La promesse | La sortie est ouverte, Maël pourrait fuir. Il pose sa main sur la vitre, Elma pose la sienne | MAËL : Demain, j'viens te chercher. Et là, j'te mens pas. |
 | Dernière image | Elma, seule. Elle fait l'oiseau avec ses mains. Ses mains s'arrêtent, l'oiseau continue. Il ouvre les yeux | ELMA : Demain… tu voles ? *Ting.* |
 
