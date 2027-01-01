@@ -1,105 +1,112 @@
 {
- "titre": "LE CHAMEAU DU CINQUIÈME",
- "genre": "drôle",
- "desc": "Il y a un chameau dans le salon. Et personne n'ose en parler. 🐪",
- "tags": "#humour #drole #chameau #animation3d #shorts",
+ "titre": "ÉTEINS TOUT",
+ "genre": "intrigue",
+ "desc": "À vingt-deux heures, tout le village éteint ses lumières. Pour laisser parler le lac. 🌊💡",
+ "tags": "#mystere #emotion #lac #animation3d #shorts",
  "voix": {
   "n": "txtf1EDouKke753vN8SL",
-  "hote": "OKpKhTrwN6S16IfQTHzZ",
-  "invite": "t8BrjWUT5Z23DLLBzbuY",
-  "chameau": "5Qfm4RqcAer0xoyWtoHC"
+  "papi": "5Qfm4RqcAer0xoyWtoHC",
+  "lise": "FvmvwvObRqIHojkEGh5N"
  },
  "avant": {},
  "apres": {
   "3": 0.15,
-  "6": 0.3,
-  "8": 0.3,
-  "10": 0.5,
-  "12": 0.5,
-  "13": 0.4,
-  "14": 0.3,
-  "15": 0.4
+  "5": 0.4,
+  "6": 0.4,
+  "7": 0.4,
+  "8": 0.5,
+  "10": 0.4,
+  "12": 0.4,
+  "13": 0.5,
+  "14": 0.5,
+  "15": 0.4,
+  "16": 0.4
  },
  "phrases": [
   [
    "1",
    "n",
-   "Il y a un chameau dans ce salon. Au cinquième étage. Et personne n'ose en parler."
+   "À vingt-deux heures, tout le village éteint ses lumières. Toutes. Pendant sept minutes."
   ],
   [
    "2",
    "n",
-   "Il est assis entre les invités. Il mange le gâteau."
+   "Et tout le monde marche vers le lac."
   ],
   [
    "3",
    "n",
-   "Combien de temps peut-on faire semblant de ne pas voir un chameau ?"
+   "Qu'est-ce qu'on ne peut voir que dans le noir complet ?"
   ],
   [
    "4",
    "n",
-   "Claire est arrivée à vingt heures. Elle a dit bonsoir à tout le monde. Même à lui."
+   "Lise vient d'arriver ici. On lui souffle sa bougie."
   ],
   [
    "5",
-   "n",
-   "Elle attend que quelqu'un explique. Personne n'explique."
+   "papi",
+   "Chut. Regarde l'eau."
   ],
   [
    "6",
-   "hote",
-   "Tu reprendras bien des carottes ? S'il en reste."
+   "n",
+   "Elle ne voit rien. Du noir. Du froid."
   ],
   [
    "7",
    "n",
-   "Le chameau lui a mis la tête sur l'épaule. Elle dit que le salon est très lumineux."
+   "Et puis, tout au fond du lac, une lumière s'allume."
   ],
   [
    "8",
    "n",
-   "Il mâche son écharpe. Elle dit qu'il fait chaud, de toute façon."
+   "Une deuxième. Une troisième. Des fenêtres. Des rues. Un clocher."
   ],
   [
    "9",
    "n",
-   "À minuit, elle n'en peut plus. Elle se lève."
+   "C'est l'ancien village. On l'a noyé il y a soixante ans, pour faire le barrage."
   ],
   [
    "10",
-   "invite",
-   "Bon. Je suis désolée. Mais il y a un chameau !"
+   "papi",
+   "La fenêtre verte, là. C'était ma chambre."
   ],
   [
    "11",
    "n",
-   "Un grand soupir. Tout le monde pose son verre."
+   "Les gens cherchent leur maison. Ils se tiennent la main."
   ],
   [
    "12",
-   "hote",
-   "Ah ! Enfin ! On croyait que c'était le tien !"
+   "lise",
+   "Mais il n'y a personne, dedans ?"
   ],
   [
    "13",
    "n",
-   "Ils se regardent. Ils regardent le chameau."
+   "Papi sourit. Il lève sa lampe. Il l'allume une fois, une seule."
   ],
   [
    "14",
    "n",
-   "Le chameau repose sa petite cuillère. Il s'essuie la bouche."
+   "Au fond de l'eau, derrière la fenêtre verte, quelqu'un tire le rideau."
   ],
   [
    "15",
-   "chameau",
-   "Je suis le voisin du quatrième. Je suis monté pour le bruit."
+   "n",
+   "Une petite main se pose sur la vitre."
   ],
   [
    "16",
-   "chameau",
-   "Mais le gâteau était bon."
+   "papi",
+   "C'est moi. J'avais ton âge."
+  ],
+  [
+   "17",
+   "papi",
+   "Je me demandais toujours qui me disait bonsoir."
   ]
  ]
 }

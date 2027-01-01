@@ -121,7 +121,7 @@ n À un mètre de lui, il y a le bout d'un pont.|.5
 n Et au bout de ce pont, il y a un vieux monsieur, assis. Un marteau à la main.|.4
 frere T'en as mis, du temps.
 ### 081
-= LE VOISIN DU DESSOUS
+= EN DESSOUS
 genre : intrigue
 desc : Quelqu'un tape sous le plancher. Il n'y a pas d'étage en dessous. 🔨
 tags : #mystere #intrigue #maison #animation3d #shorts
@@ -442,7 +442,7 @@ n Une nuit, un voleur est entré. Dans le noir.|.3
 n Il a entendu cinq voix lui dire, en même temps :|.4
 dino Chut ! Gérard dort.
 ### 094
-= ELLE RAPPELLE L'ESCROC
+= L'ESCROC PIÉGÉ
 genre : émotion
 desc : Un escroc appelle une mamie pour lui prendre son argent. Elle décroche. Mauvaise idée. ☎️
 tags : #histoire #emotion #mamie #humour #shorts
@@ -465,7 +465,7 @@ mamie Vous aviez une voix qui avait faim.|.5
 n Dimanche, midi. On sonne. C'est un garçon, avec un bouquet de géraniums.
 mamie Ah ! Tu vois, je l'avais, ton code. C'est le portail.
 ### 095
-= UN BATEAU À LA MONTAGNE
+= LE BATEAU PERCHÉ
 genre : émotion
 desc : Il construit un énorme bateau. À mille mètres d'altitude. ⛵🏔️
 tags : #histoire #emotion #montagne #animation3d #shorts
@@ -491,7 +491,7 @@ n Au matin, le village est un lac. Le bateau flotte, tout doucement, au milieu d
 maire Comment vous avez pu nous pardonner ?|.4
 vieil J'avais compté large.
 ### 096
-= LE TABLEAU S'APPROCHE
+= IL S'APPROCHE
 genre : intrigue
 desc : Chaque nuit, l'enfant du tableau est un peu plus près. 🖼️
 tags : #mystere #intrigue #musee #animation3d #shorts
@@ -513,7 +513,7 @@ n La lumière s'éteint. L'enfant s'en va. Il redevient tout petit, au fond de l
 n Mais juste avant la porte, il se retourne.|.3
 enfant À demain, monsieur.
 ### 097
-= ILS DORMENT AU SALON
+= TOUS AU SALON
 genre : émotion
 desc : Ils ont quatre chambres. Et ils dorment tous par terre, dans le salon. 🐶
 tags : #histoire #emotion #chien #famille #shorts
@@ -536,32 +536,32 @@ n Un matin, papa monte chercher une chemise. Il s'arrête devant les lits vides.
 lou Papa, tu crois qu'il sait que c'est pour lui ?|.5
 papa Non. Il croit que c'est nous qui avons peur.
 ### 098
-= LE CHAMEAU DU CINQUIÈME
-genre : drôle
-desc : Il y a un chameau dans le salon. Et personne n'ose en parler. 🐪
-tags : #humour #drole #chameau #animation3d #shorts
+= ÉTEINS TOUT
+genre : intrigue
+desc : À vingt-deux heures, tout le village éteint ses lumières. Pour laisser parler le lac. 🌊💡
+tags : #mystere #emotion #lac #animation3d #shorts
 @ n jeanne
-@ hote papa
-@ invite femme
-@ chameau vieux
-n Il y a un chameau dans ce salon. Au cinquième étage. Et personne n'ose en parler.
-n Il est assis entre les invités. Il mange le gâteau.
-n Combien de temps peut-on faire semblant de ne pas voir un chameau ?|.15
-n Claire est arrivée à vingt heures. Elle a dit bonsoir à tout le monde. Même à lui.
-n Elle attend que quelqu'un explique. Personne n'explique.
-hote Tu reprendras bien des carottes ? S'il en reste.|.3
-n Le chameau lui a mis la tête sur l'épaule. Elle dit que le salon est très lumineux.
-n Il mâche son écharpe. Elle dit qu'il fait chaud, de toute façon.|.3
-n À minuit, elle n'en peut plus. Elle se lève.
-invite Bon. Je suis désolée. Mais il y a un chameau !|.5
-n Un grand soupir. Tout le monde pose son verre.
-hote Ah ! Enfin ! On croyait que c'était le tien !|.5
-n Ils se regardent. Ils regardent le chameau.|.4
-n Le chameau repose sa petite cuillère. Il s'essuie la bouche.|.3
-chameau Je suis le voisin du quatrième. Je suis monté pour le bruit.|.4
-chameau Mais le gâteau était bon.
+@ papi vieux
+@ lise fille
+n À vingt-deux heures, tout le village éteint ses lumières. Toutes. Pendant sept minutes.
+n Et tout le monde marche vers le lac.
+n Qu'est-ce qu'on ne peut voir que dans le noir complet ?|.15
+n Lise vient d'arriver ici. On lui souffle sa bougie.
+papi Chut. Regarde l'eau.|.4
+n Elle ne voit rien. Du noir. Du froid.|.4
+n Et puis, tout au fond du lac, une lumière s'allume.|.4
+n Une deuxième. Une troisième. Des fenêtres. Des rues. Un clocher.|.5
+n C'est l'ancien village. On l'a noyé il y a soixante ans, pour faire le barrage.
+papi La fenêtre verte, là. C'était ma chambre.|.4
+n Les gens cherchent leur maison. Ils se tiennent la main.
+lise Mais il n'y a personne, dedans ?|.4
+n Papi sourit. Il lève sa lampe. Il l'allume une fois, une seule.|.5
+n Au fond de l'eau, derrière la fenêtre verte, quelqu'un tire le rideau.|.5
+n Une petite main se pose sur la vitre.|.4
+papi C'est moi. J'avais ton âge.|.4
+papi Je me demandais toujours qui me disait bonsoir.
 ### 099
-= ELLE APPLAUDIT TOUT LE MONDE
+= BRAVO !
 genre : émotion
 desc : Elle applaudit les inconnus depuis sa fenêtre. Un matin, la fenêtre reste fermée. 👏
 tags : #histoire #emotion #merci #voisins #shorts

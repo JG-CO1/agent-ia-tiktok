@@ -146,7 +146,7 @@ n Quelqu'un l'a arrêté. Avec une béquille.|.4
 n Le stade ne fait plus un bruit.
 bilal Vous jouez vraiment mal. J'ai tout entendu.
 ### 057
-= LE PHOTOGRAPHE AVEUGLE
+= PHOTO AVEUGLE
 genre : émotion
 desc : Il est aveugle. Et toutes ses photos sont parfaites. 📷
 tags : #histoire #emotion #amour #photo #shorts
@@ -195,7 +195,7 @@ bebe Encore.|.4
 n Le lendemain, le fantôme met sa petite valise sur le trottoir.|.3
 n Le bébé aussi.
 ### 059
-= DEUX ET DEUX FONT MAMAN
+= MAMAN EN CLASSE
 genre : émotion
 desc : Dans cette classe de CP, il y a une adulte au premier rang. ✋
 tags : #histoire #emotion #maman #ecole #shorts
@@ -293,29 +293,30 @@ n Il y a de la poussière. De la lumière. Deux petites chaises. Et une lettre.|
 n Mon Moustique. Si tu lis ça, c'est que tu n'es pas venu tout seul.|.3
 zelie Papa. Il y a une chaise pour moi.
 ### 063
-= LES CHAUSSETTES FUIENT
-genre : drôle
-desc : On sait enfin où vont les chaussettes perdues. Et elles vont très bien. 🧦✈️
-tags : #humour #drole #chaussette #animation3d #shorts
+= LE BOUTON SANS NUMÉRO
+genre : intrigue
+desc : Dans cet ascenseur, il y a un bouton sans numéro. Ceux qui appuient redescendent en pleurant. Et en souriant. 🛗
+tags : #mystere #emotion #mamie #animation3d #shorts
 @ n hugo
-@ gauche jeune
-@ droite femme
-@ doudou vieux
-n Cette chaussette est sur une plage. Elle a des lunettes de soleil. Elle est portée disparue.
-n Chez toi aussi, il y en a une qui manque.
-n Mais pourquoi est-ce qu'elles partent toujours toutes seules ?|.15
-n Elle s'appelle Gauche. Elle a tout préparé. Pendant deux ans.
-gauche J'ai attendu le cycle long. Et j'ai creusé.|.2
-n Derrière la machine, il y a un tunnel. Au bout du tunnel, un bateau.
-n Sur l'île, elles sont des millions. Il y a un buffet. Il n'y a pas de pieds.
-n Au début, c'est le bonheur.|.2
-n Puis, un soir, Gauche voit un couple de gants. Main dans la main.|.3
-n Et elle pense à Droite. Restée dans le tiroir. Toute seule.
-n On ne met pas une chaussette toute seule.|.4
-n Alors elle reprend le bateau. Le tunnel. La machine. Elle rentre, trempée.
-gauche Droite ! C'est moi ! Je suis revenue !|.4
-n Droite n'est pas seule. Elle est roulée en boule. Avec une autre.|.4
-droite Il n'est pas de la même couleur. Mais lui, il est resté.
+@ noe garcon
+@ mamie mamie
+n Dans cet ascenseur, il y a un bouton sans numéro. Ceux qui appuient redescendent en pleurs.
+n En pleurs, et avec un grand sourire. Et aucun ne veut raconter.
+n Qu'est-ce qu'il peut bien y avoir, à cet étage ?|.15
+n Ce soir, Noé est tout seul. Il se met sur la pointe des pieds. Il appuie.|.3
+n Ça monte. Neuf. Dix. Il n'y a que dix étages. Ça monte encore.|.4
+n Les portes s'ouvrent.|.4
+n Ça sent le gâteau au citron.
+n Une petite cuisine jaune. Une radio. Et une dame, de dos, qui chante faux.|.4
+noe Mamie ?|.5
+n Mamie est partie il y a deux ans.|.4
+n Elle se retourne. Elle a de la farine sur le nez. Elle n'est pas surprise du tout.
+mamie Vite, mon poussin. On n'a qu'une minute.|.3
+n Il court. Il la serre de toutes ses forces. Il ne dit rien. Il respire.|.5
+n Derrière lui, les portes sonnent.|.3
+noe Je pourrai revenir ?|.4
+n Mamie essuie ses larmes. Elle rit doucement.|.4
+mamie Mais tu viens tous les soirs, mon cœur. C'est juste que tu oublies.
 ### 064
 = LA FLEUR EN PLASTIQUE
 genre : émotion
@@ -365,30 +366,30 @@ n Le conducteur a une belle casquette neuve.|.4
 homme Montez. Il fait chaud, au fond.|.4
 homme Je vous réveillerai pas.
 ### 066
-= PAUSE DÉJEUNER
-genre : drôle
-desc : À midi pile, la statue descend de son socle. Elle a faim. 🗿🥪
-tags : #humour #drole #statue #animation3d #shorts
+= SON SAC EST TROP LOURD
+genre : émotion
+desc : Son cartable est plus lourd que lui. Et il refuse de l'ouvrir. 🎒
+tags : #histoire #emotion #ecole #solidarite #shorts
 @ n jeanne
-@ statue vieux
-@ pigeon papa
-@ maire femme
-n À midi pile, cette statue descend de son socle. Elle s'étire. Et elle va s'acheter un sandwich.
-n Personne ne dit rien. C'est écrit dans son contrat.
-n Mais qu'est-ce qui se passe, si elle rentre en retard ?|.15
-n Elle tient la pose depuis deux cents ans. Le bras levé. L'air courageux.
-statue Essayez, vous. Avec un pigeon.|.2
-n Aujourd'hui, elle a pris un dessert. Il est treize heures cinq.
-n Sur la place, c'est la panique.
-n Cinquante touristes photographient un caillou vide. Ils trouvent ça très moderne.
-n Un pigeon tourne en rond. Il regarde sa montre.|.2
-pigeon J'avais rendez-vous sur sa tête.
-n La statue revient en courant. Ça fait trembler les vitres.
-n Trop tard. Madame le maire est là. Les bras croisés.|.3
-maire On vous a remplacé.|.4
-n Sur le socle, il y a un livreur de pizza. Il s'est arrêté pour lire son téléphone.|.4
-n Ça fait deux heures. Il n'a pas bougé.|.3
-maire Et lui, au moins, il est bon.
+@ maitresse femme
+@ malo garcon
+@ cantine mamie
+n Ce petit garçon porte un cartable plus lourd que lui. Et il refuse de l'ouvrir.
+n Mais qu'est-ce qu'il cache, là-dedans ?|.15
+n Le matin, le sac est vide. Le soir, Malo marche plié en deux.
+n Un jour, la bretelle casse. Tout roule par terre, devant la classe.|.4
+n Du pain. Des pommes. Des yaourts. Du fromage, dans du papier.|.4
+n Tout ce qu'il n'a pas mangé, à la cantine. Depuis des semaines.
+n La maîtresse se baisse. Elle parle tout doucement.
+maitresse Tu n'as pas faim, à midi, Malo ?|.4
+malo Si. Mais ma petite sœur, elle n'a pas encore l'âge de la cantine.|.5
+n Personne ne rit. Personne ne bouge.|.3
+n Ils lui refont son sac. Pomme par pomme.|.4
+n Le lendemain, à midi, Malo prend son plateau. Il glisse son pain dans sa poche.
+n La vieille dame de la cantine le regarde. Elle fronce les sourcils.|.3
+n Elle prend le cartable. Elle disparaît dans la cuisine.|.4
+n Elle revient en le portant à deux mains. Il déborde.|.4
+cantine Il était un peu léger, ce matin.
 ### 067
 = LE VOLEUR DE PAIN
 genre : émotion
@@ -415,7 +416,7 @@ n Le vieux monsieur baisse les yeux. Il serre son pain contre lui. Il ne se souv
 vieux Je vous le paierai. Je vous le promets.|.4
 boulanger C'est déjà fait, monsieur.
 ### 068
-= LE BAL DU BALAI
+= LE BALAI DANSE
 genre : émotion
 desc : La nuit, elle danse avec son balai dans un théâtre vide. Enfin, elle le croit. 🧹💃
 tags : #histoire #emotion #danse #animation3d #shorts
@@ -511,7 +512,7 @@ n Trois jours plus tard, une voiture s'arrête devant le trou.
 n Un très vieux monsieur en descend. Il tend la main.|.4
 ami Deux boules. Avec les intérêts, ça fait soixante-dix.
 ### 072
-= L'ASPIRATEUR S'EST ENFUI
+= IL S'EST ENFUI
 genre : drôle
 desc : Il en avait marre du salon. Il voulait voir le monde. 🤖🏖️
 tags : #humour #drole #robot #animation3d #shorts
@@ -582,7 +583,7 @@ n Un mois après, Malik monte dans le car. À côté de lui, il y a un tout peti
 n Sur sa dernière copie, la maîtresse a écrit :|.3
 prof Tu as tout faux. Sans une seule erreur.
 ### 075
-= LE CINQUIÈME COUVERT
+= LE CINQUIÈME
 genre : intrigue
 desc : Ils sont quatre. Et chaque soir, la table est mise pour cinq. 🍽️
 tags : #mystere #intrigue #famille #animation3d #shorts

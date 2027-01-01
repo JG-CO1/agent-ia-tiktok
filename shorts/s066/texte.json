@@ -1,104 +1,107 @@
 {
- "titre": "PAUSE DÉJEUNER",
- "genre": "drôle",
- "desc": "À midi pile, la statue descend de son socle. Elle a faim. 🗿🥪",
- "tags": "#humour #drole #statue #animation3d #shorts",
+ "titre": "SON SAC EST TROP LOURD",
+ "genre": "émotion",
+ "desc": "Son cartable est plus lourd que lui. Et il refuse de l'ouvrir. 🎒",
+ "tags": "#histoire #emotion #ecole #solidarite #shorts",
  "voix": {
   "n": "txtf1EDouKke753vN8SL",
-  "statue": "5Qfm4RqcAer0xoyWtoHC",
-  "pigeon": "OKpKhTrwN6S16IfQTHzZ",
-  "maire": "t8BrjWUT5Z23DLLBzbuY"
+  "maitresse": "t8BrjWUT5Z23DLLBzbuY",
+  "malo": "R89ZQJowZAEgiPNyC3dQ",
+  "cantine": "EMuO6fFLrXKOryHzij6K"
  },
  "avant": {},
  "apres": {
-  "3": 0.15,
-  "5": 0.2,
-  "9": 0.2,
-  "12": 0.3,
-  "13": 0.4,
+  "2": 0.15,
+  "4": 0.4,
+  "5": 0.4,
+  "8": 0.4,
+  "9": 0.5,
+  "10": 0.3,
+  "11": 0.4,
+  "13": 0.3,
   "14": 0.4,
-  "15": 0.3
+  "15": 0.4
  },
  "phrases": [
   [
    "1",
    "n",
-   "À midi pile, cette statue descend de son socle. Elle s'étire. Et elle va s'acheter un sandwich."
+   "Ce petit garçon porte un cartable plus lourd que lui. Et il refuse de l'ouvrir."
   ],
   [
    "2",
    "n",
-   "Personne ne dit rien. C'est écrit dans son contrat."
+   "Mais qu'est-ce qu'il cache, là-dedans ?"
   ],
   [
    "3",
    "n",
-   "Mais qu'est-ce qui se passe, si elle rentre en retard ?"
+   "Le matin, le sac est vide. Le soir, Malo marche plié en deux."
   ],
   [
    "4",
    "n",
-   "Elle tient la pose depuis deux cents ans. Le bras levé. L'air courageux."
+   "Un jour, la bretelle casse. Tout roule par terre, devant la classe."
   ],
   [
    "5",
-   "statue",
-   "Essayez, vous. Avec un pigeon."
+   "n",
+   "Du pain. Des pommes. Des yaourts. Du fromage, dans du papier."
   ],
   [
    "6",
    "n",
-   "Aujourd'hui, elle a pris un dessert. Il est treize heures cinq."
+   "Tout ce qu'il n'a pas mangé, à la cantine. Depuis des semaines."
   ],
   [
    "7",
    "n",
-   "Sur la place, c'est la panique."
+   "La maîtresse se baisse. Elle parle tout doucement."
   ],
   [
    "8",
-   "n",
-   "Cinquante touristes photographient un caillou vide. Ils trouvent ça très moderne."
+   "maitresse",
+   "Tu n'as pas faim, à midi, Malo ?"
   ],
   [
    "9",
-   "n",
-   "Un pigeon tourne en rond. Il regarde sa montre."
+   "malo",
+   "Si. Mais ma petite sœur, elle n'a pas encore l'âge de la cantine."
   ],
   [
    "10",
-   "pigeon",
-   "J'avais rendez-vous sur sa tête."
+   "n",
+   "Personne ne rit. Personne ne bouge."
   ],
   [
    "11",
    "n",
-   "La statue revient en courant. Ça fait trembler les vitres."
+   "Ils lui refont son sac. Pomme par pomme."
   ],
   [
    "12",
    "n",
-   "Trop tard. Madame le maire est là. Les bras croisés."
+   "Le lendemain, à midi, Malo prend son plateau. Il glisse son pain dans sa poche."
   ],
   [
    "13",
-   "maire",
-   "On vous a remplacé."
+   "n",
+   "La vieille dame de la cantine le regarde. Elle fronce les sourcils."
   ],
   [
    "14",
    "n",
-   "Sur le socle, il y a un livreur de pizza. Il s'est arrêté pour lire son téléphone."
+   "Elle prend le cartable. Elle disparaît dans la cuisine."
   ],
   [
    "15",
    "n",
-   "Ça fait deux heures. Il n'a pas bougé."
+   "Elle revient en le portant à deux mains. Il déborde."
   ],
   [
    "16",
-   "maire",
-   "Et lui, au moins, il est bon."
+   "cantine",
+   "Il était un peu léger, ce matin."
   ]
  ]
 }
