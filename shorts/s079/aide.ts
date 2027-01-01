@@ -1,0 +1,11 @@
+/** Petites aides communes à s075-s080 : objets accrochés à un os, pièces et murs posés n'importe où, acteurs assis. */
+import { Euler, Matrix4, Vector3 } from "three"; import { pers, chaise, fixe, PI, V3, rp } from "../moteur/short";
+export type Ob = { r3?: V3; e?: number; ro?: number; m?: number; r?: number };
+export const aide = (M: any) => {
+  /** point du monde dans le repère d'un os */ const os = (n: string, b: string, p: V3 = [0, 0, 0]): V3 => { const h = M.A[n].b[b], v = h.localToWorld(new Vector3(...p)); return [v.x, v.y, v.z]; };
+  /** dessine dans le repère d'un os : chapeau, objet tenu */ const sur = (n: string, b: string, p: V3 = [0, 0, 0], r: V3 = [0, 0, 0], e = 1) => { const B = M.A[n].b[b].matrixWorld.clone().multiply(new Matrix4().makeRotationFromEuler(new Euler(...r, "YXZ")).setPosition(...p)), F = (t: any) => (q: V3, s: V3, c: string, o: Ob = {}) => t.m(B.clone().multiply(new Matrix4().makeRotationFromEuler(new Euler(...(o.r3 ?? [0, 0, 0]), "YXZ")).setPosition(q[0] * e, q[1] * e, q[2] * e)), [s[0] * e, s[1] * e, s[2] * e], c, { ...o, r: (o.r ?? Math.min(...s) * 0.22) * e }); return { b: F(M.ob), s: F(M.os), c: F(M.oc), k: F(M.ok) }; };
+  /** une pièce fermée sur trois côtés, prolongée vers la caméra */ const piece = (x: number, q: any) => { const w = q.w ?? 6.4, d = q.d ?? 6.2, z = q.z ?? 1; M.piece(x, z, { h: 3.9, bas: "#fff3dc", ...q, w, d }); M.b.b([x, -0.11, z - d / 2 - 4], [w, 0.2, 8], q.sol ?? "#9a6a40", { m: 4, r: 0.01 }); for (const e of [-1, 1]) M.b.b([x + e * (w / 2), 1.95, z - d / 2 - 4], [0.3, 3.9, 8.2], q.mur, { m: 1, r: 0.02 }); };
+  /** un simple mur de fond et son sol */ const mur = (x: number, z: number, c: string, sol: string, bas = "#fff3dc", m = 1) => { M.b.b([x, 2.4, z + 0.15], [12, 5.2, 0.3], c, { m, r: 0.01 }); M.b.b([x, 0.3, z - 0.03], [12, 0.6, 0.06], bas, { r: 0.01 }); M.b.b([x, -0.1, z - 6], [12, 0.2, 12.4], sol, { m: 4, r: 0.01 }); };
+  /** assis sur une chaise (fixe ailleurs) : le bassin au ras du siège, h = hauteur du siège */ const assis = (n: string, p: V3, cap: number, o: any = {}, h = 0.49) => { const t = M.A[n].t, e = o.e ?? 1, hip = (t.bas + 0.07 + 0.02) * e; return pers(n, [p[0], p[1] + h + 0.09 * e - hip, p[2]], cap, { g: "Sitting_Idle_Loop", ...o }); };
+  return { os, sur, piece, mur, assis }; };
+void chaise; void fixe; void PI; void rp;
