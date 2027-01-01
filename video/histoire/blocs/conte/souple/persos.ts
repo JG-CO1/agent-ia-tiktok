@@ -171,7 +171,7 @@ const teinte = (l: Morceau[], t: Record<string, string>): Morceau[] => l.map((m)
 function sami(): Morceau[] {
   const f = teinte(mael().filter((m) => m.nom !== "cheveux" && !m.nom.startsWith("bande")), { tete: "#A8693F", cou: "#A8693F", bras: "#A8693F", poing: "#A8693F", blouson: "#1F9E6A", tee: "#F2EFE8", pantalon: "#4A4F63", revers: "#3A3F52" });
   for (const s of S) f.push(faire(`manche${s}`, 0, B(cote("avb", s), [s * 0.56, 1.5, -0.01], [0.13, 0.076, 0.076]), BA, BB, 0.0125, BRAS(s), uni("#1F9E6A")));
-  f.push(faire("cheveux", 5, galet([0, 1.85, -0.06], [0.209, 0.14, 0.15], 0.03), [-0.26, 1.66, -0.26], [0.26, 2.04, 0.14], 0.0115, TETE, uni("#1A1214")), faire("casquette", 0, somme(0.012, galet([0, 2.03, -0.01], [0.216, 0.085, 0.204], 0.045), galet([0, 1.975, -0.27], [0.15, 0.016, 0.1], 0.012)), [-0.28, 1.9, -0.42], [0.28, 2.16, 0.24], 0.0115, TETE, (p) => lin(p[1] < 1.985 ? "#F2B134" : "#E8503C")));
+  f.push(faire("cheveux", 5, galet([0, 1.86, -0.125], [0.205, 0.13, 0.085], 0.03), [-0.26, 1.66, -0.26], [0.26, 2.04, 0.14], 0.0115, TETE, uni("#1A1214")), faire("casquette", 0, somme(0.012, galet([0, 2.03, -0.01], [0.216, 0.085, 0.204], 0.045), galet([0, 1.975, -0.27], [0.15, 0.016, 0.1], 0.012)), [-0.28, 1.9, -0.42], [0.28, 2.16, 0.24], 0.0115, TETE, (p) => lin(p[1] < 1.985 ? "#F2B134" : "#E8503C")));
   return f;
 }
 /** Le petit frère d'Iris : sept ans, une capuche trop grande. */
