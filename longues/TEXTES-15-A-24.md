@@ -1,4 +1,4 @@
-# Un impôt sur ça ?! (épisode 15)
+# PAYE ou on COUPE ! (épisode 15)
 
 
 ## L'accroche
@@ -83,7 +83,7 @@ Mais ne t'inquiète pas. Demain matin, tu seras déjà revenue.
 ## La question
 
 Et toi, on mettrait un impôt sur quoi, chez toi ? Dis-le-moi en commentaire.  
-# La nuit en plein jour ! (épisode 16)
+# Qui a ÉTEINT le SOLEIL ?! (épisode 16)
 
 
 ## L'accroche
@@ -164,7 +164,7 @@ Nino, je l'ai inventé. Mais le soir, je suis sûre que quelqu'un t'a regardée,
 ## La question
 
 Et toi, tu ferais quoi, si le soleil s'éteignait en pleine journée ? Dis-le-moi en commentaire.  
-# Guerre à la mer ?! (épisode 17)
+# Ils ATTAQUENT la MER ?! (épisode 17)
 
 
 ## L'accroche
@@ -252,7 +252,7 @@ Lucius t'a caché dans sa sandale. Le soir, il te colle à son oreille.
 ## La question
 
 Et toi, tu choisis quelle réponse ? La une, la deux, ou la trois ? Dis-le-moi en commentaire.  
-# Au tribunal ! (épisode 18)
+# Un PROCÈS contre ÇA ?! (épisode 18)
 
 
 ## L'accroche
@@ -340,7 +340,7 @@ Croc.
 ## La question
 
 Et toi, tu es le juge. Coupable, ou innocent ? Dis-le-moi en commentaire.  
-# La statue marche ?! (épisode 19)
+# La statue BOUGE ?! (épisode 19)
 
 
 ## L'accroche
@@ -425,7 +425,7 @@ Et elle pose deux petits coquillages sur ton visage. À la place des yeux.
 ## La question
 
 Et toi, tu crois qu'elles ont marché ? Dis-le-moi en commentaire.  
-# Il voit dans le noir ?! (épisode 20)
+# On t'a MENTI depuis toujours ! (épisode 20)
 
 
 ## L'accroche
@@ -513,7 +513,7 @@ La guerre finit. Un jour, une vraie glace arrive enfin. À la vanille.
 ## La question
 
 Et toi, on t'a déjà dit que les carottes font voir la nuit ? Dis-le-moi en commentaire.  
-# Un nœud de trop (épisode 21)
+# Tu as touché à QUOI ?! (épisode 21)
 
 
 ## L'accroche
@@ -601,7 +601,7 @@ Il te défait. Il te refait. Un étage plus bas. Et cette fois, il serre très, 
 ## La question
 
 Et toi, à ton avis, qu'est-ce qu'elles racontent, ces cordes ? Dis-le-moi en commentaire.  
-# Fausse alerte ! (épisode 22)
+# La PIRE blague du monde ! (épisode 22)
 
 
 ## L'accroche
@@ -690,7 +690,7 @@ Sur la tour, tout est calme. Mei pose une couverture sur le tas de bois.
 ## La question
 
 Et toi, tu as déjà fait une blague qui a mal tourné ? Dis-le-moi en commentaire.  
-# Hors de prix ! (épisode 23)
+# Une MAISON pour ÇA ?! (épisode 23)
 
 
 ## L'accroche
@@ -778,7 +778,7 @@ Le printemps revient. Jan n'a plus un sou. Mais il t'a gardée. Il te plante dev
 ## La question
 
 Et toi, quel objet vaut beaucoup trop cher, à ton avis ? Dis-le-moi en commentaire.  
-# Les chèvres dansent ! (épisode 24)
+# INTERDIT de DORMIR ! (épisode 24)
 
 
 ## L'accroche

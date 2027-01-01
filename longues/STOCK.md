@@ -6,16 +6,16 @@ Même règle partout : une seule action, tout le monde en paie le prix, et la vr
 
 | # | Titre | Où et quand | Toute première image | Ton action | Qui tu es (secret) | Phrase rouge de la miniature | Durée | Crédits max |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Trop riche | Le Caire, 1324 | il pleut de l'or, des gens enterrés sous les pièces | tu donnes | le roi Moussa | TROP D'OR ?!?! | 6 min 04 | 4 736 |
-| 6 | Juste cinq minutes | Angleterre, vers 1900 | toute une rue s'envole par les fenêtres, dans ses lits | tu fermes les yeux | le réveil humain | TOUS EN RETARD ?!?! | 5 min 40 | 4 325 |
-| 7 | Lavé au pipi | Pompéi, vers 75 | une vague jaune géante traverse la ville, un sénateur surfe dessus | tu bascules | le pot à pipi | C'EST DU PIPI ?!?! | 5 min 50 | 4 487 |
+| 5 | Il pleut de l'OR… FUYEZ ! | Le Caire, 1324 | il pleut de l'or, des gens enterrés sous les pièces | tu donnes | le roi Moussa | TROP D'OR ?!?! | 6 min 04 | 4 736 |
+| 6 | Ne te RENDORS PAS ! | Angleterre, vers 1900 | toute une rue s'envole par les fenêtres, dans ses lits | tu fermes les yeux | le réveil humain | TOUS EN RETARD ?!?! | 5 min 40 | 4 325 |
+| 7 | Ils lavent avec du PIPI ?! | Pompéi, vers 75 | une vague jaune géante traverse la ville, un sénateur surfe dessus | tu bascules | le pot à pipi | C'EST DU PIPI ?!?! | 5 min 50 | 4 487 |
 | 8 | Interdit de te gronder | Tokyo, vers 1695 | un chien en armure d'or, porté par cent samouraïs à genoux | tu te couches | un chien | ILS ONT PEUR DE LUI ?!?! | 5 min 43 | 4 346 |
-| 9 | Ça pue trop ! | Londres, 1858 | des toilettes géantes sortent du fleuve devant le Parlement | tu avales | les toilettes | QUI A FAIT ÇA ?!?! | 5 min 31 | 4 213 |
-| 10 | Un monstre est tombé | Gonesse, 1783 | une boule géante rebondit sur l'église, poursuivie par des fourches | prout | le premier ballon à gaz | C'EST VIVANT ?!?! | 5 min 36 | 4 241 |
-| 11 | Il manque un bout ! | Hanoï, 1902 | un geyser de rats jaillit des toilettes d'un palais | tu sors la tête | un rat sans queue | IL MANQUE QUOI ?!?! | 5 min 39 | 4 301 |
-| 12 | L'été a disparu | Indonésie, 1815 | une vache gelée patine sous la neige, en plein mois de juin | atchoum | un volcan | EN JUIN ?!?! | 5 min 33 | 4 182 |
-| 13 | 11 jours volés | Angleterre, 1752 | une main géante arrache onze pages du ciel, les gens disparaissent | tu restes dehors | le 3 septembre | QUI LES A VOLÉS ?!?! | 5 min 22 | 4 140 |
-| 14 | Une guerre pour ça ?! | Italie, 1325 | deux armées figées, et un seau qui vole au ralenti entre elles | tu te laisses emporter | un seau, innocent | POUR ÇA ?!?! | 5 min 14 | 3 939 |
+| 9 | NE RESPIRE PAS ! | Londres, 1858 | des toilettes géantes sortent du fleuve devant le Parlement | tu avales | les toilettes | QUI A FAIT ÇA ?!?! | 5 min 31 | 4 213 |
+| 10 | Un MONSTRE tombe du CIEL ! | Gonesse, 1783 | une boule géante rebondit sur l'église, poursuivie par des fourches | prout | le premier ballon à gaz | C'EST VIVANT ?!?! | 5 min 36 | 4 241 |
+| 11 | N'attrape JAMAIS ça ! | Hanoï, 1902 | un geyser de rats jaillit des toilettes d'un palais | tu sors la tête | un rat sans queue | IL MANQUE QUOI ?!?! | 5 min 39 | 4 301 |
+| 12 | Qui a TUÉ l'été ?! | Indonésie, 1815 | une vache gelée patine sous la neige, en plein mois de juin | atchoum | un volcan | EN JUIN ?!?! | 5 min 33 | 4 182 |
+| 13 | On t'a VOLÉ 11 jours ! | Angleterre, 1752 | une main géante arrache onze pages du ciel, les gens disparaissent | tu restes dehors | le 3 septembre | QUI LES A VOLÉS ?!?! | 5 min 22 | 4 140 |
+| 14 | Ils se BATTENT pour ÇA ?! | Italie, 1325 | deux armées figées, et un seau qui vole au ralenti entre elles | tu te laisses emporter | un seau, innocent | POUR ÇA ?!?! | 5 min 14 | 3 939 |
 
 Crédits : 23 388 dépensés pour toutes les voix des épisodes 3 à 14, sur 53 133 autorisés. La colonne donne l'ancien maximum, pas le prix réel.
 
@@ -25,16 +25,16 @@ Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits
 
 | # | Titre | Où et quand | Toute première image | Ton action | Qui tu es (secret) | Phrase rouge | Durée prévue | Caractères |
 |---|---|---|---|---|---|---|---|---|
-| 15 | Un impôt sur ça ?! | Russie, 1698 | une barbe géante traverse Moscou, poursuivie par des ciseaux | tu pousses | une barbe | COMBIEN ?!?! | 4 min 42 | 3425 |
-| 16 | La nuit en plein jour ! | Turquie, 585 av. J.-C. | le soleil s'éteint au milieu d'une bataille | tu passes devant | la Lune | QUI A ÉTEINT ?!?! | 4 min 34 | 3404 |
-| 17 | Guerre à la mer ?! | Gaule, an 40 | des légionnaires attaquent une vague géante à l'épée | tu brilles | un coquillage | CONTRE LA MER ?!?! | 4 min 43 | 3463 |
-| 18 | Au tribunal ! | Savoie, 1587 | un tribunal entier devant une feuille vide | croc | un charançon vert | COUPABLE ?!?! | 4 min 37 | 3371 |
-| 19 | La statue marche ?! | Île de Pâques | un géant de pierre se dandine sur la route | tu penches trop | une statue moaï | ELLE MARCHE ?!?! | 4 min 40 | 3408 |
-| 20 | Il voit dans le noir ?! | Angleterre, 1940 | un pilote aux yeux qui brillent dans la nuit, sous une pluie de carottes | tu es dans l'assiette | une carotte (et un radar) | C'EST UN MENSONGE ?!?! | 4 min 42 | 3436 |
-| 21 | Un nœud de trop | Pérou inca | une montagne de pommes de terre portée par un village et un lama fâché | tu glisses | un nœud de quipu | 100 SACS ?!?! | 4 min 56 | 3598 |
-| 22 | Fausse alerte ! | Chine, 771 av. J.-C. | une armée en pyjama arrive devant une reine qui rit | tu t'allumes | un feu d'alarme | C'ÉTAIT UNE BLAGUE ?!?! | 4 min 37 | 3297 |
-| 23 | Hors de prix ! | Pays-Bas, 1637 | une maison entière posée sur une balance, contre un petit sac | tu tombes malade | une tulipe malade | UNE MAISON POUR ÇA ?!?! | 4 min 44 | 3444 |
-| 24 | Les chèvres dansent ! | Éthiopie, puis Londres | des chèvres dansent debout au clair de lune | tu te laisses croquer | un grain de café | ELLES ONT MANGÉ QUOI ?!?! | 4 min 54 | 3527 |
+| 15 | PAYE ou on COUPE ! | Russie, 1698 | une barbe géante traverse Moscou, poursuivie par des ciseaux | tu pousses | une barbe | COMBIEN ?!?! | 4 min 42 | 3425 |
+| 16 | Qui a ÉTEINT le SOLEIL ?! | Turquie, 585 av. J.-C. | le soleil s'éteint au milieu d'une bataille | tu passes devant | la Lune | QUI A ÉTEINT ?!?! | 4 min 34 | 3404 |
+| 17 | Ils ATTAQUENT la MER ?! | Gaule, an 40 | des légionnaires attaquent une vague géante à l'épée | tu brilles | un coquillage | CONTRE LA MER ?!?! | 4 min 43 | 3463 |
+| 18 | Un PROCÈS contre ÇA ?! | Savoie, 1587 | un tribunal entier devant une feuille vide | croc | un charançon vert | COUPABLE ?!?! | 4 min 37 | 3371 |
+| 19 | La statue BOUGE ?! | Île de Pâques | un géant de pierre se dandine sur la route | tu penches trop | une statue moaï | ELLE MARCHE ?!?! | 4 min 40 | 3408 |
+| 20 | On t'a MENTI depuis toujours ! | Angleterre, 1940 | un pilote aux yeux qui brillent dans la nuit, sous une pluie de carottes | tu es dans l'assiette | une carotte (et un radar) | C'EST UN MENSONGE ?!?! | 4 min 42 | 3436 |
+| 21 | Tu as touché à QUOI ?! | Pérou inca | une montagne de pommes de terre portée par un village et un lama fâché | tu glisses | un nœud de quipu | 100 SACS ?!?! | 4 min 56 | 3598 |
+| 22 | La PIRE blague du monde ! | Chine, 771 av. J.-C. | une armée en pyjama arrive devant une reine qui rit | tu t'allumes | un feu d'alarme | C'ÉTAIT UNE BLAGUE ?!?! | 4 min 37 | 3297 |
+| 23 | Une MAISON pour ÇA ?! | Pays-Bas, 1637 | une maison entière posée sur une balance, contre un petit sac | tu tombes malade | une tulipe malade | UNE MAISON POUR ÇA ?!?! | 4 min 44 | 3444 |
+| 24 | INTERDIT de DORMIR ! | Éthiopie, puis Londres | des chèvres dansent debout au clair de lune | tu te laisses croquer | un grain de café | ELLES ONT MANGÉ QUOI ?!?! | 4 min 54 | 3527 |
 
 Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.
 
@@ -50,3 +50,4 @@ Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3
 - Épisodes 15 à 24 : textes à adapter à ces règles avant de demander l'accord pour les voix.
 - Accord de publication : le 01/01/2027, Gabriel a validé les nouvelles versions des épisodes 4 à 14 (« Oui pour tous »), chacune dès qu'elle est finie et contrôlée. Une autre session programme. Les anciennes versions des épisodes 4 à 8 ne doivent pas être programmées. Les épisodes 15 à 24 ne sont pas couverts par cet accord.
 - Livraison (01/01/2027) : Gabriel télécharge lui-même depuis la conversation. Un seul message propre par épisode validé : « Épisode N », la vidéo, la miniature à utiliser, puis titre, description et hashtags à copier (`python3 outils/propre.py NN`). Ni aperçu, ni ancienne version, ni fichier de fiche.
+- Titres (01/01/2027) : Gabriel veut des titres courts et beaucoup plus putaclic : un ordre ou une question choc, un ou deux mots en majuscules, sans dévoiler le secret. Épisodes 3 et 8 déjà en ligne : leurs titres ne changent plus.

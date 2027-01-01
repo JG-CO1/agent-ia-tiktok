@@ -1,4 +1,4 @@
-= Il voit dans le noir ?!
+= On t'a MENTI depuis toujours !
 @ n hugo NARRATEUR
 @ peg fille PEGGY
 @ tim garcon TIM

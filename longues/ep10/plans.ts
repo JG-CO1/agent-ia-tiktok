@@ -141,7 +141,7 @@ export const habillage = (x: CanvasRenderingContext2D, t: number, W: number, H: 
   if (t < fin) sousTitres(x, MI, t, W, H); const a = ph("A8").t1 + 0.25, b = mot("B1") - 0.2; if (t > a && t < b) carton(x, "ET SI TU VIVAIS…", "EN 1783 ?", t - a, b - a, W, H);
   for (const [id, n, e] of [["B6", 1, "Plus tu manges, plus tu es léger"], ["C7", 2, "Tu voles sans ailes"], ["E8", 3, "Le vent te pousse comme une feuille"]] as [string, number, string][]) if (s(id) > 0.1 && t < ph(id).t1 + 0.2) etiquette(x, `BIZARRE N° ${n}`, e, s(id) - 0.1, ph(id).t1 + 0.1 - mot(id), W, H);
   if (s("H3") > 0.3 && t < ph("H3").t1 + 0.1) etiquette(x, "16 KILOMÈTRES", "De Paris à Gonesse, tout seul", s("H3") - 0.3, ph("H3").t1 - mot("H3"), W, H);
-  if (t > fin) ecranFin(x, t - fin, W, H, "Prochain épisode", "Il manque un bout !"); };
+  if (t > fin) ecranFin(x, t - fin, W, H, "Prochain épisode", "N'attrape JAMAIS ça !"); };
 /** les miniatures : 1 = le monstre écrase l'église, 2 = de tout près avec les fourches */
 export const affiche = (n: number, pose: () => CanvasRenderingContext2D) => { raz(2.18); if (n === 2) { monstre(0, 1.3, 9, 7.6, -0.1, 1, 0.08); } else { monstre(0, 2.3, 13, 10, 0.2, 1, -0.1); for (let i = 0; i < 16; i++) M.ob.b([Math.sin(i * 2.4) * (6 + 4 * ((i * 0.618) % 1)), 4 + 12 * ((i * 0.7548) % 1), 15], [1.3, 0.2, 0.9], "#5a6680", { r3: [i, i * 2, i * 3] }); }
   for (let i = 0; i < 10; i++) { const e = i % 2 ? 1 : -1, x = e * (1.9 + 0.95 * Math.floor(i / 2)); arme(40 + i, x, -0.4 + 0.5 * Math.floor(i / 2), i % 3 ? PI - e * 0.3 : e * -0.4, { m: undefined }); }

@@ -1,4 +1,4 @@
-= La statue marche ?!
+= La statue BOUGE ?!
 @ n hugo NARRATEUR
 @ hina fille HINA
 @ chef garde LE CHEF
