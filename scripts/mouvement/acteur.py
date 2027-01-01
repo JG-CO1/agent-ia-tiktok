@@ -12,11 +12,12 @@ from duel import DT, de_vec, detors, vise, deux_os, pose, quat, ry, unit, lisse
 
 ax = lambda a, i: de_vec(np.radians(a)[:, None] * np.eye(3)[i])
 S = {"G": 1, "D": -1}
+GABARIT = {"iris": "mael", "sami": "mael", "frere": "mael", "costaud": "minuit"}   # qui a le corps de qui
 def boites(nom):
     """[(os, y0, y1, demi-largeur bas, haut, demi-profondeur bas, haut, z)] au repos"""
     tete = [("tete", 1.66, 2.12, .20, .20, .185, .185, 0)]
     return tete + {"mael": [("torse", 1.10, 1.62, .195, .20, .135, .135, 0), ("bassin", .92, 1.10, .185, .19, .125, .13, 0)], "elma": [("torse", 1.20, 1.62, .20, .20, .14, .14, 0), ("bassin", .72, 1.20, .255, .20, .18, .14, 0)],
-        "minuit": [("torse", 1.06, 1.62, .19, .21, .135, .17, .02), ("bassin", .35, 1.06, .32, .19, .24, .14, 0)], "maman": [("torse", 1.10, 1.60, .185, .185, .125, .12, 0), ("bassin", .55, 1.10, .25, .19, .18, .13, 0)], "plume": [("torse", 1.15, 1.60, .21, .20, .16, .14, .01), ("bassin", .64, 1.15, .21, .21, .17, .17, .01)]}[nom]
+        "minuit": [("torse", 1.06, 1.62, .19, .21, .135, .17, .02), ("bassin", .35, 1.06, .32, .19, .24, .14, 0)], "maman": [("torse", 1.10, 1.60, .185, .185, .125, .12, 0), ("bassin", .55, 1.10, .25, .19, .18, .13, 0)], "plume": [("torse", 1.15, 1.60, .21, .20, .16, .14, .01), ("bassin", .64, 1.15, .21, .21, .17, .17, .01)]}[GABARIT.get(nom, nom)]
 # la vie : gestes humains (Universal Animation Library de Quaternius, CC0) rangés par Blender, voir scripts/blender/gestes.py ; VIE=0 les coupe
 GESTES = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gestes.npz")); VIE = float(os.environ.get("VIE", "1"))
 MARCHES = {"mael": ("Walk_Loop", "Jog_Fwd_Loop"), "elma": ("Walk_Loop", "Jog_Fwd_Loop"), "plume": ("Walk_Loop", "Walk_Loop"), "minuit": ("Walk_Formal_Loop", "Walk_Formal_Loop"), "maman": ("Walk_Formal_Loop", "Walk_Formal_Loop")}
@@ -33,7 +34,7 @@ REPOS_MAIN = {"mael": .335, "elma": .40, "minuit": .47, "maman": .37, "plume": .
 
 class Acteur:
     def __init__(s, nom, N, cles, ech=1.0, marche=1.0, parle=()):
-        s.nom, s.N, s.e, s.B = nom, N, ech, boites(nom); s.manche = .115 if nom == "elma" else .075; t = s.t = np.arange(N) * DT; r = REPOS_MAIN[nom]; s.libre = np.zeros(N, bool)
+        s.nom, s.N, s.e, s.B = nom, N, ech, boites(nom); s.manche = .115 if nom == "elma" else .075; t = s.t = np.arange(N) * DT; r = REPOS_MAIN[GABARIT.get(nom, nom)]; s.libre = np.zeros(N, bool)
         etat = dict(x=0., z=0., bas=0., dos=1.5, tour=0., cote=0., tete=0., regard=0., cap=0., haut=0., gen=0., assis=0., G=(r, .80, .03), D=(-r, .80, .03)); V = s.V = {}
         for k, v0 in etat.items():
             v0 = np.atleast_1d(np.array(v0, float)); X = np.tile(v0, (N, 1)); T0 = -9.0
@@ -74,7 +75,7 @@ class Acteur:
     def vie(s):
         """un humain dessous : la marche et la course suivent les pas déjà posés, à l'arrêt le corps respire, change d'appui, et parle avec les épaules"""
         f, N, t = s.f, s.N, s.t; g = sum(map(ord, s.nom)); c = np.radians(f["cap"]); v = (np.gradient(f["x"], DT) * np.sin(c) + np.gradient(f["z"], DT) * np.cos(c)) / s.e; bas = (1 - np.clip(f["gen"] * 2, 0, 1)) * (1 - np.clip(f["assis"] * 2, 0, 1)) * (f["haut"] < .02)
-        va = flou(lisse((np.minimum(v, flou(v, 61)) - .3) / .5) * bas * (1 - lisse((np.abs(np.gradient(f["cap"], DT)) - 110) / 90)), 25) * VIE * s.marche; lent, vite = MARCHES[s.nom]; m = lisse((v - 1.1) / 2.4) * (lent != vite); amp = 1 - .24 * m
+        va = flou(lisse((np.minimum(v, flou(v, 61)) - .3) / .5) * bas * (1 - lisse((np.abs(np.gradient(f["cap"], DT)) - 110) / 90)), 25) * VIE * s.marche; lent, vite = MARCHES[GABARIT.get(s.nom, s.nom)]; m = lisse((v - 1.1) / 2.4) * (lent != vite); amp = 1 - .24 * m
         u = np.cumsum(np.maximum(v, 0) / (amp * (FOULEE[lent] * (1 - m) + FOULEE[vite] * m))) * DT; a, b = geste(lent, u), geste(vite, u); pas = melq(a[0], b[0], m[:, None, None]); hp = (a[1] - GESTES[lent + ".h"].mean(0)) * (1 - m)[:, None] + (b[1] - GESTES[vite + ".h"].mean(0)) * m[:, None]
         # hauteur du pied le plus bas : le temps de vol de la course ; et quel pied porte
         pi = lambda n: (lambda y, x: np.stack([np.interp(x, np.arange(len(y)), y[:, q]) - y.min() for q in (0, 1)], 1))(GESTES[n + ".p"][..., 1].astype(float), (u % 1) * (len(GESTES[n + ".p"]) - 1))
@@ -122,7 +123,7 @@ class Acteur:
                 deux_os(D, P, I["cuisse" + g], I["jambe" + g], k, np.einsum("nji,nj->ni", R, s.local(m) - s.base), np.ones(N)); s.stance[g] = np.where(va > .002, st & (va > .98), s.stance[g])
         s.D, s.L0, s.H, s.R = D, L0, H, R
         for g, q in S.items():
-            c = s.V[g].copy(); pres = np.clip(1 - np.linalg.norm(c - [q * REPOS_MAIN[s.nom], .80, .03], axis=1) / .15, 0, 1); c[:, 1] -= .85 * f["bas"] * pres; c[:, 2] += .16 * np.clip(f["gen"], 0, 1) * pres; bas_ = np.clip((1.02 - c[:, 1]) / .15, 0, 1) * (1 - np.clip(f["gen"], 0, 1)) * (1 - np.clip(f["assis"], 0, 1)); c[:, 2] -= q * .42 * ec * bas_ * (1 - va)
+            c = s.V[g].copy(); pres = np.clip(1 - np.linalg.norm(c - [q * REPOS_MAIN[GABARIT.get(s.nom, s.nom)], .80, .03], axis=1) / .15, 0, 1); c[:, 1] -= .85 * f["bas"] * pres; c[:, 2] += .16 * np.clip(f["gen"], 0, 1) * pres; bas_ = np.clip((1.02 - c[:, 1]) / .15, 0, 1) * (1 - np.clip(f["gen"], 0, 1)) * (1 - np.clip(f["assis"], 0, 1)); c[:, 2] -= q * .42 * ec * bas_ * (1 - va); c[:, 1] += f["haut"]   # debout sur un toit, les mains montent avec lui
             # la main que le geste humain donnerait, portée par notre torse ; elle ne sert que si les clés n'ont rien demandé à cette main
             M = D[:, I["torse"]] @ VI[:, I["torse"]].transpose(0, 2, 1); os_ = lambda A: np.einsum("nij,nj->ni", M, np.einsum("nij,j->ni", A[:, I["bras" + g]], REPOS[I["avb" + g]] - REPOS[I["bras" + g]]) + np.einsum("nij,j->ni", A[:, I["avb" + g]], REPOS[I["main" + g]] - REPOS[I["avb" + g]]))
             hu = pose(D, L0)[:, I["bras" + g]] + os_(VI); c += (hu - c) * (va * pres)[:, None]
