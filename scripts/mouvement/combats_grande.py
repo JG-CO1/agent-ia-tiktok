@@ -18,7 +18,7 @@ if quoi == "sami":   # il attaque quatre fois ; Maël répond trois fois
     u = coup(h3, M, K, "poingD", "menton", "17_10", [(h3 - .28, 17.78), (h3, 18.06), (h3 + .3, 18.24), (h3 + .7, 18.6)], dir=E, force=2.6, fondu=.14); decolle(K, h3, h3 + .95, np.array([1., 0, -.1]), 4.4, 4.9, -.5)
     M.joue("14_02", [(h3 + .5, 15.9), (FIN, 15.9 + FIN - h3 - .5)], vers=E, fondu=.35); cs, LIEU = [M, K], (-13.2, 0, -2.4)
 if quoi == "defile":   # quatre jours, quatre adversaires, un seul coup à chaque fois ; il arrive déjà dans le geste
-    T0 = Q["defile"] - .3; FIN = Q["iris"] + .3 - T0; G_ = [z(x) for x in Q["g"]]; X0 = [0., 4.2, 8.4, 12.6]; noms = ["costaud", "vert", "rose", "jaune"]; M = Combattant("mael", (X0[0] - 2.4, 0), E, FIN); M.joue("14_02", [(0, 15.9), (1, 16.5)], vers=E, ancre=(0, "bassin", (X0[0] - 2.4, 0))); cs = [M]
+    T0 = Q["defile"] - .3; FIN = Q["pour"] + .3 - T0; G_ = [z(x) for x in Q["g"]]; X0 = [0., 4.2, 8.4, 12.6]; noms = ["costaud", "vert", "rose", "jaune"]; M = Combattant("mael", (X0[0] - 2.4, 0), E, FIN); M.joue("14_02", [(0, 15.9), (1, 16.5)], vers=E, ancre=(0, "bassin", (X0[0] - 2.4, 0))); cs = [M]
     COUP_ = [("piedD", "cotes", "135_07", .99, .36, 5.0, 4.0), ("poingD", "menton", "17_10", 18.06, .28, 2.6, 5.6), ("poingD", "ventre", "13_17", 18.53, .30, 5.4, 3.0), ("piedG", "cotes", "135_07", 3.68, .40, 5.4, 4.0)]
     for i, (T, n, x) in enumerate(zip(G_, noms, X0)):
         K = Combattant(n, (x + .35, 0), O, FIN); K.joue("14_02", [(0, 15.9 + .3 * i), (T, 15.9 + .3 * i + min(T, 2.))], vers=O, ancre=(0, "bassin", (x + .35, 0))); m, ou, cl, tc, av, v, h = COUP_[i]
