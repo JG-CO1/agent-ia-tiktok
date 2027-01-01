@@ -5,10 +5,10 @@
 
 Tout ce village attaque un monstre tombé du ciel.  
 Et le monstre, c'est toi.  
+Alors, qui es-tu ? Et pourquoi es-tu tombé du ciel ?  
 Les fourches sont sorties. Les cloches sonnent. Un cheval s'est enfui.  
 Pourtant, tu n'as mordu personne. Tu n'as même pas de dents.  
 Et demain, tout le royaume va rire de ce village.  
-Alors, qui es-tu ? Et pourquoi es-tu tombé du ciel ?  
 Pour le savoir, tu pars en France, en mille sept cent quatre-vingt-trois.  
 Et fais bien attention à ton ventre. Il cache la réponse.  
 
@@ -20,6 +20,7 @@ On t'applaudit. On te montre du doigt. Des enfants montent sur les épaules de l
 Lui, c'est Charles. Un savant. Il s'occupe de toi depuis des jours. Il te nourrit avec quelque chose d'invisible.  
 Et plus il te nourrit, plus tu te sens léger.  
 Première chose bizarre : d'habitude, quand on mange beaucoup, on devient lourd. Toi, c'est l'inverse.  
+Alors, qui es-tu ?  
 
 ## Là-haut
 
@@ -51,6 +52,7 @@ Tu voudrais leur dire bonjour. Mais le vent te pousse. Et tu sautes vers eux.
 **LE FERMIER :** Elle attaque !  
 Tout le monde court chercher quelque chose de pointu.  
 Troisième chose bizarre : tu fais deux fois la taille d'un homme. Et le vent te pousse comme une feuille.  
+Et pourquoi es-tu tombé du ciel ?  
 
 ## La bataille
 

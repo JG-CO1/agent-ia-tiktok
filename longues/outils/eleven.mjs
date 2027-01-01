@@ -3,7 +3,7 @@
  *  Les phrases qui se suivent chez le même personnage sont dites d'un seul souffle ; un bloc déjà fait et inchangé n'est pas repayé. */
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
 const ep = process.argv[2], X = JSON.parse(fs.readFileSync(`${ep}/texte.json`, "utf8")), dos = `${ep}/sorties/blocs`, modele = "eleven_v4", regl = { stability: 0.42, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true, speed: 1.06 };
-const blocs = []; for (const [id, q, t] of X.phrases) { const b = blocs.at(-1); if (b && b.q === q) b.l.push([id, t]); else blocs.push({ q, l: [[id, t]] }); }
+const blocs = []; for (const [id, q, t] of X.phrases) { if (id[0] === "Q") continue; /* Q : une question déjà dite, reprise telle quelle par voix.py */ const b = blocs.at(-1); if (b && b.q === q) b.l.push([id, t]); else blocs.push({ q, l: [[id, t]] }); }
 fs.mkdirSync(dos, { recursive: true }); for (const b of blocs) { b.texte = b.l.map((x) => x[1]).join("\n\n"); b.cle = JSON.stringify([b.texte, X.voix[b.q], regl, modele]); }
 const lit = (i) => { const f = path.join(dos, `${i}.json`); if (!fs.existsSync(f)) return null; const c = JSON.parse(fs.readFileSync(f, "utf8")); return c.cle === blocs[i].cle ? c.al : null; };
 const reste = blocs.map((b, i) => (lit(i) ? 0 : b.texte.length)).reduce((a, x) => a + x, 0); console.log(`${blocs.length} blocs, ${reste} crédits à dépenser`); if (process.env.ACCORD !== "oui") process.exit(0);

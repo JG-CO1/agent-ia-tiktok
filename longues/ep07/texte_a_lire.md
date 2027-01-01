@@ -5,6 +5,7 @@
 
 Demain, toute cette ville va sentir très mauvais.  
 À cause de toi.  
+Et pourquoi, sans toi, plus rien n'est propre ?  
 L'homme le plus important de la ville a une tache jaune. Au milieu du dos.  
 Les fêtes sont gâchées. Les habits sont gris. Et le laveur pleure devant ses bassines vides.  
 Il pleure, parce qu'il lui manque une chose. Et cette chose, tu en as fait ce matin.  
@@ -21,6 +22,7 @@ On vient te voir très vite. On repart très lentement. Et toujours avec un gran
 Il y a Marcus, aussi. Il a neuf ans. Il passe te voir trois fois par jour.  
 **MARCUS :** Salut ! Ne bouge pas, j'en ai pour une minute !  
 Première chose bizarre : tout le monde vient te voir. Mais personne ne te regarde dans les yeux.  
+Alors, qui es-tu ?  
 
 ## Le laveur
 
@@ -45,6 +47,7 @@ Et là, tu fais une seule chose. Une toute petite chose. Tu bascules.
 Plouf.  
 **LA VOISINE :** Oh ! Mes sandales !  
 Ça coule partout. Dans la rue. Sur les pavés. Et toute la rue recule en criant.  
+Qu'est-ce que c'est ?  
 
 ## Plus rien
 

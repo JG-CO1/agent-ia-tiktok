@@ -5,10 +5,10 @@
 
 Cent samouraïs attendent. Et personne n'ose te dire de bouger.  
 Toute la rue est bloquée. À cause de toi.  
+Qui es-tu, pour que tout un pays ait peur de te fâcher ?  
 Tu as volé un poisson. On t'a dit pardon.  
 Tu as fait une bêtise sur un tapis. On t'a dit merci.  
 Et si quelqu'un te fait du mal, il va en prison.  
-Qui es-tu, pour que tout un pays ait peur de te fâcher ?  
 Pour le savoir, tu pars au Japon, il y a un peu plus de trois cents ans.  
 Et écoute bien comment on t'appelle. C'est un très gros indice.  
 
@@ -21,6 +21,7 @@ Une petite fille s'approche. C'est Hana. Elle a huit ans. Elle se penche très b
 Honorable seigneur. Toi.  
 Tu ne réponds pas. Tu ne réponds jamais. Et personne ne te trouve mal élevé.  
 Première chose bizarre : tout le monde s'incline devant toi. Et toi, tu ne portes même pas de chaussures.  
+Alors, qui es-tu ?  
 
 ## Le poisson
 
@@ -54,6 +55,7 @@ Et il enlève son casque.
 Tu ouvres un œil. Tu le refermes.  
 **LE SAMOURAÏ :** Bon. On attend.  
 Et cent samouraïs s'assoient par terre. Toute la rue rate le marché. Les légumes sèchent. Le riz refroidit.  
+Qui es-tu, pour que tout un pays ait peur de te fâcher ?  
 
 ## La loi
 

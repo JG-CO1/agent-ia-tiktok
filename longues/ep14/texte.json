@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B6": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C5": 0.3,
   "C8": 0.3,
@@ -19,6 +20,7 @@
   "D4": 0.3,
   "D6": 0.5,
   "D7": 0.5,
+  "Q2": 0.4,
   "E1": 0.7,
   "E3": 0.4,
   "E6": 0.3,
@@ -34,14 +36,16 @@
   "K1": 0.6
  },
  "apres": {
-  "A2": 0.35,
   "A6": 0.2,
+  "A2": 0.35,
   "B6": 0.3,
+  "Q1": 0.5,
   "C5": 0.3,
   "C8": 0.3,
   "D4": 0.3,
   "D7": 0.9,
   "D9": 0.3,
+  "Q2": 0.5,
   "E3": 0.4,
   "E6": 0.3,
   "F3": 0.7,
@@ -56,6 +60,11 @@
    "A1",
    "n",
    "Des milliers de soldats se battent. Et tout le monde dit que c'est à cause de toi."
+  ],
+  [
+   "A6",
+   "n",
+   "Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?"
   ],
   [
    "A2",
@@ -76,11 +85,6 @@
    "A5",
    "n",
    "Il y a des poèmes sur toi. Il y a même un opéra."
-  ],
-  [
-   "A6",
-   "n",
-   "Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?"
   ],
   [
    "A7",
@@ -121,6 +125,11 @@
    "B6",
    "n",
    "Première chose bizarre : tu passes ta journée attaché à une corde. Et tu n'es pas en prison."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -206,6 +215,11 @@
    "D9",
    "n",
    "Trop tard. Tu galopes sur un cheval de guerre. Et tu goutes un peu."
+  ],
+  [
+   "Q2",
+   "n",
+   "Et est-ce que c'est vraiment ta faute ?"
   ],
   [
    "E1",

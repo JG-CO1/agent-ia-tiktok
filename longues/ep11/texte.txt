@@ -8,6 +8,7 @@
 # L'accroche
 A1 n Toute cette ville te cherche. Et elle paie pour un petit bout de toi.
 A2 n Un seul petit bout.|.35
+Q3 n Et c'est quoi, ce petit bout ?|.15
 A3 n Les enfants te cherchent. Les vieux te cherchent. Même le facteur te cherche.
 A4 n On a promis une pièce. Et depuis ce jour-là, tout va de travers.
 A5 n Parce que plus on t'attrape, plus tu es nombreux.
@@ -20,6 +21,7 @@ B2 n Il y a des couloirs, des virages, et des kilomètres de tunnels. Dix-neuf, 
 B3 n Il y fait chaud. Il y fait noir. Et la nourriture arrive toute seule, portée par l'eau.
 B4 n Tu as des frères. Beaucoup de frères. Tu en as compté cinquante. Après, tu as arrêté.
 .3 B5 n Première chose bizarre : tu n'as jamais payé de loyer. Et le propriétaire ne sait pas que tu es là.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # La lumière
 .7 C1 n Un soir, tu as faim. Tu suis un tuyau. Il monte. Il tourne. Il monte encore.
 C2 n Au bout, il y a une petite lumière.
@@ -51,6 +53,7 @@ E5 oncle Alors, plus de petits bouts. Plus de pièces.
 E9 n Et on te repose par terre. Tout doucement.
 E10 linh Allez, file. Et fais beaucoup d'enfants !
 .3 E11 n Troisième chose bizarre : on t'a attrapé, et on t'a laissé partir. Mais tu te sens plus léger, derrière.|.3
+.4 Q2 n Comment c'est possible ?|.5
 # Les comptes
 .7 F1 n Au bureau de la ville, on compte. On compte toute la journée.
 F2 employe Mille deux cent trois. Mille deux cent quatre. Mille deux cent. Zut. Un. Deux.

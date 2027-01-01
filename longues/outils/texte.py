@@ -9,7 +9,7 @@ for l in open(f'{ep}/texte.txt'):
     if l[0] == '=': X['titre'] = l[2:]; md.append(f"# {l[2:]} (épisode {int(ep[2:])})\n"); continue
     if l[0] == '@': _, q, v, *nom = l.split(' '); X['voix'][q] = VOIX[v]; noms[q] = ' '.join(nom); continue
     if l[0] == '#': md.append(f"\n## {l[2:]}\n"); continue
-    m = re.fullmatch(r'(?:([\d.]+) )?([A-K]\d+) (\w+) (.*?)(?:\|([\d.]+))?', l); assert m, l
+    m = re.fullmatch(r'(?:([\d.]+) )?([A-KQ]\d+) (\w+) (.*?)(?:\|([\d.]+))?', l); assert m, l
     a, i, q, t, p = m.groups(); assert q in X['voix'], (q, l); assert '|' not in t and not re.search(r'\d', t), l
     if a: X['avant'][i] = float(a)
     if p: X['apres'][i] = float(p)

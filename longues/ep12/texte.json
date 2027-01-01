@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C6": 0.3,
   "C8": 0.3,
@@ -21,6 +22,7 @@
   "D7": 0.3,
   "E1": 0.7,
   "E5": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "F4": 0.3,
   "F9": 0.3,
@@ -39,10 +41,12 @@
   "A2": 0.35,
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C8": 0.3,
   "D3": 1.4,
   "D7": 0.3,
   "E5": 0.4,
+  "Q2": 0.5,
   "F4": 0.4,
   "F9": 0.3,
   "G5": 0.5,
@@ -63,6 +67,11 @@
    "Il n'y aura pas d'été. À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?"
+  ],
+  [
    "A3",
    "n",
    "Il neige sur les fraises. Les enfants ont remis leurs moufles."
@@ -76,11 +85,6 @@
    "A5",
    "n",
    "Tout ça, parce que ça t'a chatouillé."
-  ],
-  [
-   "A6",
-   "n",
-   "Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?"
   ],
   [
    "A7",
@@ -116,6 +120,11 @@
    "B5",
    "n",
    "Première chose bizarre : des arbres poussent sur tes épaules. Et tu trouves ça normal."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -216,6 +225,11 @@
    "E5",
    "n",
    "Attends l'année suivante."
+  ],
+  [
+   "Q2",
+   "n",
+   "Et qui es-tu, pour voler un été entier ?"
   ],
   [
    "F1",

@@ -53,6 +53,7 @@ def pose(nom, a, b, fi=.4, fo=.6, g=1.0, debut=0):
     n = int((b - a) * SR); x = lit(["-stream_loop", "-1", "-ss", str(debut), "-i", MUS[nom], "-t", str(b - a), "-ac", "2"]).reshape(-1, 2)[:n]; assert len(x) > n * .9, (nom, a, b); r = np.sqrt((x ** 2).mean()); u = np.arange(len(x)) / SR; i = max(0, int(a * SR)); x = x[:N - i]; u = u[:len(x)]; MU[i:i + len(x)] += x * (.1 / r) * (np.clip(u / fi, 0, 1) * np.clip((b - a - u) / fo, 0, 1))[:, None] * g
 def musiques(L):
     """L = [(nom, heure de début, secondes sautées dans le morceau)] ; nom vide : silence. Chaque morceau s'arrête au début du suivant."""
+    L = sorted(L, key=lambda x: x[1])   # l'ordre des phrases peut avoir changé
     for (nom, a, s), (_, b, _) in zip(L, L[1:] + [("", fin("K1") + .7, 0)]):
         if nom: pose(nom, a, b - .05, .5, .5, {"energique": .55, "triste": .85}.get(nom, .95), s)
     pose("legere", fin("K1") + .7, D, .3, 2.5)
@@ -61,6 +62,8 @@ def commun(bizarres, secret, carton="A8"):
     a = fin(carton) + .25; monte(a + .1, 1.2); boum(a, .5, 1.8); cordes(a)
     for i in bizarres: tinte(m(i) + .1, 1046.5); tinte(m(i) + .2, 1318.5, d=1.2)
     a = m(*secret); monte(a - .3, 2.6, (110, 1300), .2); boum(a, .8, 2.6, (58, 24)); gong(a); DEVANT.append(a)
+    if os.path.exists(f"{EP}/questions.json"):
+        for i, (q, k, _) in enumerate(json.load(open(f"{EP}/questions.json"))): a = m(q, k); monte(a + .02, .5, (300, 2200), .13); claque(a, .34, .12, (200, 3000), .03); boum(a, .42, .9, (96, 38)); tinte(a + .06, (1046, 1175, 1318)[i % 3], .07, 1.0)
     F = fin("K1") + .9; souffle(F + .4, .9, 600, .18)
     for i, a in enumerate((1.9, 3.1, 4.3)): claque(F + a, .34, .06, (700, 4200), .01, .5 * (i - 1)); [tinte(F + a + .05 + .07 * j, (784, 988, 1175)[i] * r, .09, .9, .5 * (i - 1)) for j, r in enumerate((1, 1.5))]
     claque(F + 5.25, .18, .07, (400, 2400), .015)

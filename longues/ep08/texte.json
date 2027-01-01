@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B7": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C4": 0.4,
   "C7": 0.3,
@@ -21,6 +22,7 @@
   "E1": 0.7,
   "E5": 0.3,
   "E6": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "F7": 0.3,
   "G1": 0.8,
@@ -37,10 +39,12 @@
   "A2": 0.35,
   "A6": 0.2,
   "B7": 0.3,
+  "Q1": 0.5,
   "C7": 0.3,
   "D4": 1.0,
   "D9": 0.3,
   "E6": 0.5,
+  "Q2": 0.5,
   "F7": 0.3,
   "G4": 0.6,
   "G5": 0.5,
@@ -59,6 +63,11 @@
    "Toute la rue est bloquée. À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Qui es-tu, pour que tout un pays ait peur de te fâcher ?"
+  ],
+  [
    "A3",
    "n",
    "Tu as volé un poisson. On t'a dit pardon."
@@ -72,11 +81,6 @@
    "A5",
    "n",
    "Et si quelqu'un te fait du mal, il va en prison."
-  ],
-  [
-   "A6",
-   "n",
-   "Qui es-tu, pour que tout un pays ait peur de te fâcher ?"
   ],
   [
    "A7",
@@ -122,6 +126,11 @@
    "B7",
    "n",
    "Première chose bizarre : tout le monde s'incline devant toi. Et toi, tu ne portes même pas de chaussures."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -242,6 +251,11 @@
    "E8",
    "n",
    "Et cent samouraïs s'assoient par terre. Toute la rue rate le marché. Les légumes sèchent. Le riz refroidit."
+  ],
+  [
+   "Q2",
+   "n",
+   "Qui es-tu, pour que tout un pays ait peur de te fâcher ?"
   ],
   [
    "F1",

@@ -5,6 +5,7 @@
 
 Toute cette ville te cherche. Et elle paie pour un petit bout de toi.  
 Un seul petit bout.  
+Et c'est quoi, ce petit bout ?  
 Les enfants te cherchent. Les vieux te cherchent. Même le facteur te cherche.  
 On a promis une pièce. Et depuis ce jour-là, tout va de travers.  
 Parce que plus on t'attrape, plus tu es nombreux.  
@@ -19,6 +20,7 @@ Il y a des couloirs, des virages, et des kilomètres de tunnels. Dix-neuf, exact
 Il y fait chaud. Il y fait noir. Et la nourriture arrive toute seule, portée par l'eau.  
 Tu as des frères. Beaucoup de frères. Tu en as compté cinquante. Après, tu as arrêté.  
 Première chose bizarre : tu n'as jamais payé de loyer. Et le propriétaire ne sait pas que tu es là.  
+Alors, qui es-tu ?  
 
 ## La lumière
 
@@ -56,6 +58,7 @@ Clac.
 Et on te repose par terre. Tout doucement.  
 **LINH :** Allez, file. Et fais beaucoup d'enfants !  
 Troisième chose bizarre : on t'a attrapé, et on t'a laissé partir. Mais tu te sens plus léger, derrière.  
+Comment c'est possible ?  
 
 ## Les comptes
 

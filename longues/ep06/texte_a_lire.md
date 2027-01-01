@@ -5,10 +5,10 @@
 
 Ce matin, toute cette rue va être punie.  
 À cause de toi.  
-Le boulanger court en pyjama. L'usine a fermé sa porte. L'école est vide.  
-Et toi, tu n'as rien cassé. Tu n'as rien volé. Tu as fait bien pire.  
 Tu as dit : juste cinq minutes.  
 Comment une petite sieste peut punir toute une rue ? Et qui es-tu, pour eux ?  
+Le boulanger court en pyjama. L'usine a fermé sa porte. L'école est vide.  
+Et toi, tu n'as rien cassé. Tu n'as rien volé. Tu as fait bien pire.  
 Pour le savoir, tu pars en Angleterre, vers mille neuf cent.  
 Et regarde bien le grand bâton, contre le mur. Il explique tout.  
 
@@ -22,6 +22,7 @@ Et tout le monde te dit bonsoir. Mais d'une drôle de façon.
 Nell, ta petite voisine, te regarde avec de grands yeux.  
 **NELL :** Papa dit que s'il te perd, il perd son travail.  
 Première chose bizarre : tout le monde va se coucher. Sauf toi.  
+Et qui es-tu, pour eux ?  
 
 ## La nuit
 
@@ -54,6 +55,7 @@ Devant l'usine, il y a une grande porte. Et devant la porte, il y a le patron.
 À cette époque, c'est très sérieux. Si tu arrives en retard, on te prend une partie de ta paye. Et parfois, on te renvoie.  
 Et sans pain, sans ouvriers, toute la rue s'arrête.  
 Deuxième chose bizarre : il dit qu'il n'y a pas eu le bruit. Quel bruit ?  
+Comment une petite sieste peut punir toute une rue ?  
 
 ## La colère
 

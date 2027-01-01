@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Cent samouraïs attendent. Et personne n'ose te dire de bouger.
 A2 n Toute la rue est bloquée. À cause de toi.|.35
+A6 n Qui es-tu, pour que tout un pays ait peur de te fâcher ?|.2
 A3 n Tu as volé un poisson. On t'a dit pardon.
 A4 n Tu as fait une bêtise sur un tapis. On t'a dit merci.
 A5 n Et si quelqu'un te fait du mal, il va en prison.
-A6 n Qui es-tu, pour que tout un pays ait peur de te fâcher ?|.2
 .25 A7 n Pour le savoir, tu pars au Japon, il y a un peu plus de trois cents ans.
 A8 n Et écoute bien comment on t'appelle. C'est un très gros indice.
 # Le matin
@@ -22,6 +22,7 @@ B4 hana Bonjour, honorable seigneur. Avez-vous bien dormi ?
 B5 n Honorable seigneur. Toi.
 B6 n Tu ne réponds pas. Tu ne réponds jamais. Et personne ne te trouve mal élevé.
 .3 B7 n Première chose bizarre : tout le monde s'incline devant toi. Et toi, tu ne portes même pas de chaussures.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le poisson
 .7 C1 n Tu as faim. Et ton nez te dit qu'il y a du poisson, au bout de la rue.
 C2 n Tu entres chez le poissonnier. Tu ne dis pas bonjour. Tu prends le plus gros. Et tu sors.
@@ -49,6 +50,7 @@ E4 n Et il enlève son casque.
 .3 E6 n Tu ouvres un œil. Tu le refermes.|.5
 E7 samourai Bon. On attend.
 E8 n Et cent samouraïs s'assoient par terre. Toute la rue rate le marché. Les légumes sèchent. Le riz refroidit.
+.4 Q2 n Qui es-tu, pour que tout un pays ait peur de te fâcher ?|.5
 # La loi
 .7 F1 hana Grand-mère, pourquoi on n'a pas le droit de le pousser ?
 F2 mamie Parce que c'est la loi, ma petite. Celle du grand chef. Le shogun.

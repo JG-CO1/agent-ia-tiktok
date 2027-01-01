@@ -8,6 +8,7 @@
 # L'accroche
 A1 n Demain, toute cette ville va sentir très mauvais.
 A2 n À cause de toi.|.35
+Q3 n Et pourquoi, sans toi, plus rien n'est propre ?|.15
 A3 n L'homme le plus important de la ville a une tache jaune. Au milieu du dos.
 A4 n Les fêtes sont gâchées. Les habits sont gris. Et le laveur pleure devant ses bassines vides.
 A5 n Il pleure, parce qu'il lui manque une chose. Et cette chose, tu en as fait ce matin.
@@ -22,6 +23,7 @@ B4 n On vient te voir très vite. On repart très lentement. Et toujours avec un
 B5 n Il y a Marcus, aussi. Il a neuf ans. Il passe te voir trois fois par jour.
 B6 marcus Salut ! Ne bouge pas, j'en ai pour une minute !
 .3 B7 n Première chose bizarre : tout le monde vient te voir. Mais personne ne te regarde dans les yeux.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le laveur
 .7 C1 n En face, il y a une grande maison pleine de bassines. C'est la maison du laveur.
 C2 n Toute la ville lui apporte ses habits sales. Et il les rend propres.
@@ -42,6 +44,7 @@ D6 n Mais le sol penche un peu. Un chat passe. Il te frôle.
 .5 D8 n Plouf.|1.0
 D9 dame Oh ! Mes sandales !
 D10 n Ça coule partout. Dans la rue. Sur les pavés. Et toute la rue recule en criant.|.3
+.4 Q2 n Qu'est-ce que c'est ?|.5
 # Plus rien
 .7 E1 laveur Non ! Non, non, non ! Pas aujourd'hui !
 E2 n Il regarde la rue mouillée. Comme si tu venais de renverser de l'or.

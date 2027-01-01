@@ -5,10 +5,10 @@
 
 C'est le mois de juin. Et cette vache est gelée.  
 Il n'y aura pas d'été. À cause de toi.  
+Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?  
 Il neige sur les fraises. Les enfants ont remis leurs moufles.  
 Et personne ne comprend. Parce que tu es à l'autre bout du monde.  
 Tout ça, parce que ça t'a chatouillé.  
-Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?  
 Pour le savoir, tu pars en Indonésie, en mille huit cent quinze.  
 Et fais bien attention à ta taille. Elle est un peu spéciale.  
 
@@ -19,6 +19,7 @@ Tu habites une île. Il y a la mer, des palmiers, et des oiseaux qui dorment sur
 Oui, sur ta tête. Il y en a même qui y ont fait leur nid.  
 En bas, des gens cultivent du riz. Juste à côté de tes pieds. Ils te trouvent très beau. Et très calme.  
 Première chose bizarre : des arbres poussent sur tes épaules. Et tu trouves ça normal.  
+Alors, qui es-tu ?  
 
 ## Ça chatouille
 
@@ -48,6 +49,7 @@ Il est si fin qu'on ne le voit presque pas. Mais il fait une chose très simple.
 Un tout petit peu. La Terre perd moins d'un degré.  
 Moins d'un degré. Tu te dis que ce n'est rien.  
 Attends l'année suivante.  
+Et qui es-tu, pour voler un été entier ?  
 
 ## Juin
 

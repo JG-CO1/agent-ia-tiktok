@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B6": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C2": 0.3,
   "C7": 0.3,
@@ -21,6 +22,7 @@
   "E1": 0.7,
   "E6": 0.3,
   "E8": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "F7": 0.5,
   "G1": 0.8,
@@ -36,12 +38,14 @@
   "A2": 0.35,
   "A6": 0.2,
   "B6": 0.3,
+  "Q1": 0.5,
   "C2": 0.6,
   "C7": 0.3,
   "D4": 1.1,
   "D7": 0.3,
   "E6": 0.4,
   "E8": 0.3,
+  "Q2": 0.5,
   "F7": 0.9,
   "F11": 0.3,
   "G4": 0.6,
@@ -61,6 +65,11 @@
    "Et le monstre, c'est toi."
   ],
   [
+   "A6",
+   "n",
+   "Alors, qui es-tu ? Et pourquoi es-tu tombé du ciel ?"
+  ],
+  [
    "A3",
    "n",
    "Les fourches sont sorties. Les cloches sonnent. Un cheval s'est enfui."
@@ -74,11 +83,6 @@
    "A5",
    "n",
    "Et demain, tout le royaume va rire de ce village."
-  ],
-  [
-   "A6",
-   "n",
-   "Alors, qui es-tu ? Et pourquoi es-tu tombé du ciel ?"
   ],
   [
    "A7",
@@ -119,6 +123,11 @@
    "B6",
    "n",
    "Première chose bizarre : d'habitude, quand on mange beaucoup, on devient lourd. Toi, c'est l'inverse."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -229,6 +238,11 @@
    "E8",
    "n",
    "Troisième chose bizarre : tu fais deux fois la taille d'un homme. Et le vent te pousse comme une feuille."
+  ],
+  [
+   "Q2",
+   "n",
+   "Et pourquoi es-tu tombé du ciel ?"
   ],
   [
    "F1",

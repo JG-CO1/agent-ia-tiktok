@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B6": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C6": 0.3,
   "D1": 0.7,
@@ -20,6 +21,7 @@
   "E1": 0.8,
   "E4": 0.3,
   "E7": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "F7": 0.3,
   "G1": 0.8,
@@ -34,9 +36,11 @@
   "A2": 0.35,
   "A6": 0.2,
   "B6": 0.3,
+  "Q1": 0.5,
   "C6": 0.3,
   "D7": 1.0,
   "E7": 0.4,
+  "Q2": 0.5,
   "F7": 0.3,
   "G3": 0.6,
   "G4": 0.6,
@@ -54,6 +58,11 @@
    "Et toi, tu n'es pas venu."
   ],
   [
+   "A6",
+   "n",
+   "Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?"
+  ],
+  [
    "A3",
    "n",
    "Ce garçon devait avoir dix ans ce matin. Et on lui dit que son anniversaire n'existe pas."
@@ -67,11 +76,6 @@
    "A5",
    "n",
    "Personne n'a dormi plus longtemps. Personne n'a été malade."
-  ],
-  [
-   "A6",
-   "n",
-   "Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?"
   ],
   [
    "A7",
@@ -112,6 +116,11 @@
    "B6",
    "n",
    "Première chose bizarre : tu viens chez tout le monde en même temps."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -212,6 +221,11 @@
    "E7",
    "tom",
    "Alors, j'ai neuf ans pour toujours ?"
+  ],
+  [
+   "Q2",
+   "n",
+   "Alors, où sont passés ces onze jours ?"
   ],
   [
    "F1",

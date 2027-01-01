@@ -12,10 +12,12 @@
   "A7": 0.25,
   "B1": 2.4,
   "B7": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C7": 0.5,
   "C8": 0.5,
   "D1": 0.7,
+  "Q2": 0.4,
   "E1": 0.7,
   "E3": 0.4,
   "F1": 0.7,
@@ -32,8 +34,10 @@
   "A2": 0.35,
   "A6": 0.2,
   "B7": 0.3,
+  "Q1": 0.5,
   "C8": 0.9,
   "C10": 0.3,
+  "Q2": 0.5,
   "F8": 0.3,
   "G6": 0.4,
   "G7": 0.5,
@@ -51,6 +55,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?"
+  ],
+  [
    "A3",
    "n",
    "Regarde le changeur. On lui apporte un sac d'or. Il soupire."
@@ -64,11 +73,6 @@
    "A5",
    "n",
    "Pourtant, tu n'as rien volé. Tu n'as rien cassé. Tu as juste été gentil."
-  ],
-  [
-   "A6",
-   "n",
-   "Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?"
   ],
   [
    "A7",
@@ -114,6 +118,11 @@
    "B7",
    "n",
    "Première chose bizarre : depuis le départ, personne ne t'a jamais dit non."
+  ],
+  [
+   "Q1",
+   "n",
+   "Et qui es-tu, pour faire ça ?"
   ],
   [
    "C1",
@@ -204,6 +213,11 @@
    "D8",
    "n",
    "Et là-bas, derrière son comptoir, un vieux monsieur ne danse pas du tout."
+  ],
+  [
+   "Q2",
+   "n",
+   "Alors, comment un cadeau peut abîmer toute une ville ?"
   ],
   [
    "E1",

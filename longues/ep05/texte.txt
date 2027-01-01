@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Il pleut de l'or. Et toute la ville va le regretter.
 A2 n À cause de toi.|.35
+A6 n Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?|.2
 A3 n Regarde le changeur. On lui apporte un sac d'or. Il soupire.
 A4 n Regarde la boulangère. Elle a trois bijoux en or. Et elle est très fâchée.
 A5 n Pourtant, tu n'as rien volé. Tu n'as rien cassé. Tu as juste été gentil.
-A6 n Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?|.2
 .25 A7 n Pour le savoir, tu pars au Caire, en Égypte, il y a sept cents ans.
 A8 n Et regarde bien comment les gens te parlent. La réponse est là.
 # Le désert
@@ -22,6 +22,7 @@ B4 guide On arrive ! Le Caire ! La plus grande ville que j'aie jamais vue !
 B5 n Tu as chaud. Tout de suite, quelqu'un te fait de l'ombre.
 B6 n Tu as soif. Tout de suite, quelqu'un t'apporte de l'eau.
 .3 B7 n Première chose bizarre : depuis le départ, personne ne t'a jamais dit non.|.3
+.4 Q1 n Et qui es-tu, pour faire ça ?|.5
 # La ville
 .7 C1 n Le Caire, c'est immense. Ça crie, ça sent le pain chaud et les épices.
 C2 n Un garçon court vers toi. C'est Samir. Il a dix ans. Il vend les galettes de sa mère.
@@ -42,6 +43,7 @@ D5 n Un écrivain de l'époque a interrogé les habitants. Tout le monde, ou pre
 D6 amina Mon fils, on est riches ! On est riches !
 D7 n Samir danse. Sa mère danse. Toute la rue danse.
 D8 n Et là-bas, derrière son comptoir, un vieux monsieur ne danse pas du tout.
+.4 Q2 n Alors, comment un cadeau peut abîmer toute une ville ?|.5
 # Le vieux monsieur
 .7 E1 n C'est le changeur. Son métier, c'est d'échanger les pièces d'or contre des pièces d'argent.
 E2 n Avant ton arrivée, pour une pièce d'or, il donnait au moins vingt-cinq pièces d'argent.

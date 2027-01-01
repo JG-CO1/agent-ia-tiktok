@@ -3,7 +3,9 @@ import { borne, doux, mel, V3 } from "./geo"; import { Amb, Lampe, Rendu, Vue } 
 type Acteurs = { A: Record<string, Humain>; ob: { b: (p: V3, s: V3, c: string, o?: object) => unknown }; cache: () => void; fini: () => void; compte: number };
 export const PI = Math.PI; export let R: Rendu, MI: Minutage, T = 0, L: Lampe[] = []; let M: Acteurs;
 /** nouvelle image : l'heure, les lampes et les objets repartent de zéro */
-export const raz = (t: number) => { T = t; L = []; M.cache(); };
+export const raz = (t: number) => { T = t; L = []; for (const h of Object.values(M.A)) h.racine.scale.setScalar(1); M.cache(); };
+/** cette image, `q` est `e` fois plus grand ; à appeler avant pers() */ export const colosse = (q: string, e: number) => M.A[q].racine.scale.setScalar(e);
+/** les moments où l'image donne un coup de zoom (les questions) */ let CHOCS: (() => number)[] = []; export const chocs = (l: (() => number)[]) => { CHOCS = l; };
 type Fn = (s: number, u: number, d: number) => Vue; type Plan = { id: string; k: number; av: number; amb: Amb; fn: Fn; flou: number; t: number }; const PL: Plan[] = [];
 /** plan(phrase, mot, avance en s, ambiance, dessin, sous-images de flou) */
 export const plan = (id: string, k: number, av: number, amb: Amb, fn: Fn, flou = 1) => PL.push({ id, k, av, amb, fn, flou, t: 0 });
@@ -23,7 +25,7 @@ export const tube = (a: V3, b: V3, w: number, c: string, o: object = {}) => { co
 export const prepare = (monde: Acteurs, scenes: () => void, r: Rendu, mi: Minutage) => { R = r; MI = mi; M = monde; scenes(); PL.forEach((p, i) => (p.t = i ? mot(p.id, p.k) - p.av : -1)); PL.sort((a, b) => a.t - b.t); return `${R.w}x${R.h}, ${M.compte} blocs, ${PL.length} plans, ${mi.duree} s`; };
 const rang = (t: number) => { let i = 0; while (i + 1 < PL.length && PL[i + 1].t <= t + 1e-6) i++; return i; };
 export const flou = (t: number) => PL[rang(t)].flou, liste = () => PL.map((p) => [p.id, p.k, +p.t.toFixed(3)]);
-export const dessiner = (t: number) => { raz(t); const i = rang(t), p = PL[i], a = Math.max(0, p.t), d = (PL[i + 1]?.t ?? MI.duree) - a, v = p.fn(t - a, borne((t - a) / d), d); M.fini(); R.image(t, p.amb, v, L); };
+export const dessiner = (t: number) => { raz(t); const i = rang(t), p = PL[i], a = Math.max(0, p.t), d = (PL[i + 1]?.t ?? MI.duree) - a, v = p.fn(t - a, borne((t - a) / d), d); for (const f of CHOCS) { const q = t - f(), k = q < 0 || q > 0.9 || f() < a - 0.05 ? 0 : q < 0.1 ? q / 0.1 : Math.exp(-(q - 0.1) * 6); if (k) { v.fov *= 1 - 0.17 * k; v.roulis = (v.roulis ?? 0) + 0.03 * k * Math.sin(q * 30); } } M.fini(); R.image(t, p.amb, v, L); };
 /** une image seule, pour les miniatures : à appeler après raz() et le placement des acteurs */
 export const photo = (amb: Amb, v: Vue) => { M.fini(); R.image(T, amb, v, L); };
 /** avancée douce vers ce qu'on regarde : k = part du chemin parcourue (négatif : recule) */

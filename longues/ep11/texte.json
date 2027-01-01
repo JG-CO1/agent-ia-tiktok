@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C3": 0.5,
   "C4": 0.5,
@@ -23,6 +24,7 @@
   "E7": 0.3,
   "E8": 0.4,
   "E11": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "G1": 0.8,
   "G3": 0.8,
@@ -35,14 +37,17 @@
  },
  "apres": {
   "A2": 0.35,
+  "Q3": 0.15,
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C4": 0.9,
   "C8": 0.3,
   "D9": 0.3,
   "E6": 0.4,
   "E8": 0.6,
   "E11": 0.3,
+  "Q2": 0.5,
   "F7": 0.3,
   "G3": 0.6,
   "G4": 0.6,
@@ -58,6 +63,11 @@
    "A2",
    "n",
    "Un seul petit bout."
+  ],
+  [
+   "Q3",
+   "n",
+   "Et c'est quoi, ce petit bout ?"
   ],
   [
    "A3",
@@ -113,6 +123,11 @@
    "B5",
    "n",
    "Première chose bizarre : tu n'as jamais payé de loyer. Et le propriétaire ne sait pas que tu es là."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -253,6 +268,11 @@
    "E11",
    "n",
    "Troisième chose bizarre : on t'a attrapé, et on t'a laissé partir. Mais tu te sens plus léger, derrière."
+  ],
+  [
+   "Q2",
+   "n",
+   "Comment c'est possible ?"
   ],
   [
    "F1",

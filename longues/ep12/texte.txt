@@ -8,10 +8,10 @@
 # L'accroche
 A1 n C'est le mois de juin. Et cette vache est gelée.
 A2 n Il n'y aura pas d'été. À cause de toi.|.35
+A6 n Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?|.2
 A3 n Il neige sur les fraises. Les enfants ont remis leurs moufles.
 A4 n Et personne ne comprend. Parce que tu es à l'autre bout du monde.
 A5 n Tout ça, parce que ça t'a chatouillé.
-A6 n Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?|.2
 .25 A7 n Pour le savoir, tu pars en Indonésie, en mille huit cent quinze.
 A8 n Et fais bien attention à ta taille. Elle est un peu spéciale.
 # La sieste
@@ -20,6 +20,7 @@ B2 n Tu habites une île. Il y a la mer, des palmiers, et des oiseaux qui dormen
 B3 n Oui, sur ta tête. Il y en a même qui y ont fait leur nid.
 B4 n En bas, des gens cultivent du riz. Juste à côté de tes pieds. Ils te trouvent très beau. Et très calme.
 .3 B5 n Première chose bizarre : des arbres poussent sur tes épaules. Et tu trouves ça normal.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # Ça chatouille
 .7 C1 n Mais depuis quelque temps, ça te gratte. À l'intérieur.
 C2 n Ça commence dans ton ventre. C'est chaud. Ça monte. Ça redescend. Ça remonte.
@@ -43,6 +44,7 @@ E2 n Il est si fin qu'on ne le voit presque pas. Mais il fait une chose très si
 E3 n Un tout petit peu. La Terre perd moins d'un degré.
 E4 n Moins d'un degré. Tu te dis que ce n'est rien.
 .3 E5 n Attends l'année suivante.|.4
+.4 Q2 n Et qui es-tu, pour voler un été entier ?|.5
 # Juin
 .7 F1 n Un an plus tard. En Amérique. Tom a neuf ans. C'est le mois de juin.
 F2 tom Papa ! Papa ! Il neige !

@@ -12,11 +12,13 @@
   "A7": 0.25,
   "B1": 2.4,
   "B7": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C8": 0.3,
   "D1": 0.7,
   "D7": 0.5,
   "D8": 0.5,
+  "Q2": 0.4,
   "E1": 0.7,
   "E8": 0.3,
   "F1": 0.7,
@@ -32,11 +34,14 @@
  },
  "apres": {
   "A2": 0.35,
+  "Q3": 0.15,
   "A6": 0.2,
   "B7": 0.3,
+  "Q1": 0.5,
   "C8": 0.3,
   "D8": 1.0,
   "D10": 0.3,
+  "Q2": 0.5,
   "E8": 0.4,
   "F6": 0.3,
   "G4": 0.7,
@@ -53,6 +58,11 @@
    "A2",
    "n",
    "À cause de toi."
+  ],
+  [
+   "Q3",
+   "n",
+   "Et pourquoi, sans toi, plus rien n'est propre ?"
   ],
   [
    "A3",
@@ -118,6 +128,11 @@
    "B7",
    "n",
    "Première chose bizarre : tout le monde vient te voir. Mais personne ne te regarde dans les yeux."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -208,6 +223,11 @@
    "D10",
    "n",
    "Ça coule partout. Dans la rue. Sur les pavés. Et toute la rue recule en criant."
+  ],
+  [
+   "Q2",
+   "n",
+   "Qu'est-ce que c'est ?"
   ],
   [
    "E1",

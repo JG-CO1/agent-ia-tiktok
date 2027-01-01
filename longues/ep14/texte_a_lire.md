@@ -4,11 +4,11 @@
 ## L'accroche
 
 Des milliers de soldats se battent. Et tout le monde dit que c'est à cause de toi.  
+Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?  
 Pourtant, tu ne pèses que quelques kilos.  
 Tu n'es pas un roi. Tu n'es pas un trésor. Tu n'as jamais insulté personne.  
 Et depuis des siècles, on raconte que deux villes sont entrées en guerre pour te récupérer.  
 Il y a des poèmes sur toi. Il y a même un opéra.  
-Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?  
 Pour le savoir, tu pars en Italie, en mille trois cent vingt-cinq.  
 Et attention : dans cette histoire, il y a un mensonge. Essaie de le trouver.  
 
@@ -20,6 +20,7 @@ Et puis, on te remonte. Et tu es beaucoup plus lourd qu'avant.
 Tu fais ça vingt fois par jour. Et personne ne te dit merci. Sauf Pia.  
 **PIA :** Merci, toi. Tu as bien travaillé.  
 Première chose bizarre : tu passes ta journée attaché à une corde. Et tu n'es pas en prison.  
+Alors, qui es-tu ?  
 
 ## Les voisins
 
@@ -43,6 +44,7 @@ Et toi, tu fais une seule chose. Une toute petite chose. Tu te laisses emporter.
 Ploc.  
 **PIA :** Hé ! Rendez-le ! On en a besoin, nous !  
 Trop tard. Tu galopes sur un cheval de guerre. Et tu goutes un peu.  
+Et est-ce que c'est vraiment ta faute ?  
 
 ## Le triomphe
 

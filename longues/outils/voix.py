@@ -17,9 +17,13 @@ if mode == "estime":
             d = .10 + .056 * len(w.strip(".,!?…:")); m.append([w, round(t, 3), round(t + d, 3)]); t += d + (.32 if w[-1] in ".!?" else .16 if w[-1] in ",:" else 0)
         E.append({"id": i, "qui": q, "t0": m[0][1], "t1": m[-1][2], "mots": m}); t = m[-1][2] + .22 + AP.get(i, 0)
 else:
-    x, W = lit(sys.argv[3]), json.load(open(sys.argv[4])); out = np.zeros(int(560 * SR)); fo = int(.006 * SR); os.makedirs(f"{ep}/sorties", exist_ok=True); tmp = f"{ep}/sorties/_p.wav"
-    for (i, q, _), (j, M) in zip(T, W, strict=True):
-        assert i == j, (i, j)
+    x, W = lit(sys.argv[3]), json.load(open(sys.argv[4])); out = np.zeros(int(560 * SR)); fo = int(.006 * SR); os.makedirs(f"{ep}/sorties", exist_ok=True); tmp = f"{ep}/sorties/_p.wav"; W = dict(W)
+    for i, _, s in T:   # l'ordre du texte peut changer sans refaire la voix ; une phrase Q reprend des mots déjà dits
+        if i[0] != 'Q': continue
+        s = s.replace(' ?', '?').split(); C = [M[k:k + len(s)] for j, M in W.items() if j[0] != 'Q' for k in range(len(M))]; W[i] = next(c for c in C if [w[0].replace(' ?', '?') for w in c] == s)
+    assert {i for i, *_ in T} == set(W), 'phrases sans voix ou en trop'
+    for i, q, _ in T:
+        M = W[i]
         a, b = max(0, M[0][1] - .05), M[-1][2] + .12; y = x[int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f * 4:] *= np.linspace(1, 0, f * 4); co = []
         for k in range(len(M) - 1):   # les silences trop longs de la prise sont raccourcis
             g = .46 if M[k][0][-1] in ".!?…" else .28

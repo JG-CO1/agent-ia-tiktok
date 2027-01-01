@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B6": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C8": 0.3,
   "D1": 0.7,
@@ -20,6 +21,7 @@
   "D6": 0.4,
   "D8": 0.3,
   "E1": 0.7,
+  "Q2": 0.4,
   "F1": 0.7,
   "F8": 0.3,
   "G1": 0.8,
@@ -37,9 +39,11 @@
   "A2": 0.35,
   "A6": 0.2,
   "B6": 0.3,
+  "Q1": 0.5,
   "C8": 0.3,
   "D4": 1.1,
   "D8": 0.3,
+  "Q2": 0.5,
   "F8": 0.3,
   "G3": 0.5,
   "G4": 0.7,
@@ -59,6 +63,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Alors, qu'est-ce que tu as fait pour empester toute une ville ?"
+  ],
+  [
    "A3",
    "n",
    "Le fleuve est marron. Les bateaux font demi-tour. Les députés s'enfuient du Parlement."
@@ -72,11 +81,6 @@
    "A5",
    "n",
    "On a fait la queue pour te voir. On a même payé."
-  ],
-  [
-   "A6",
-   "n",
-   "Alors, qu'est-ce que tu as fait pour empester toute une ville ?"
   ],
   [
    "A7",
@@ -117,6 +121,11 @@
    "B6",
    "n",
    "Première chose bizarre : quand on vient te voir, on ferme toujours la porte à clé."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -232,6 +241,11 @@
    "E7",
    "lily",
    "Papa, je n'ai plus très soif."
+  ],
+  [
+   "Q2",
+   "n",
+   "Alors, qu'est-ce que tu as fait pour empester toute une ville ?"
   ],
   [
    "F1",

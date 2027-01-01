@@ -7,11 +7,11 @@
 @ dame femme LA DAME DE BOLOGNE
 # L'accroche
 A1 n Des milliers de soldats se battent. Et tout le monde dit que c'est à cause de toi.
+A6 n Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?|.2
 A2 n Pourtant, tu ne pèses que quelques kilos.|.35
 A3 n Tu n'es pas un roi. Tu n'es pas un trésor. Tu n'as jamais insulté personne.
 A4 n Et depuis des siècles, on raconte que deux villes sont entrées en guerre pour te récupérer.
 A5 n Il y a des poèmes sur toi. Il y a même un opéra.
-A6 n Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?|.2
 .25 A7 n Pour le savoir, tu pars en Italie, en mille trois cent vingt-cinq.
 A8 n Et attention : dans cette histoire, il y a un mensonge. Essaie de le trouver.
 # Le travail
@@ -21,6 +21,7 @@ B3 n Et puis, on te remonte. Et tu es beaucoup plus lourd qu'avant.
 B4 n Tu fais ça vingt fois par jour. Et personne ne te dit merci. Sauf Pia.
 B5 pia Merci, toi. Tu as bien travaillé.
 .3 B6 n Première chose bizarre : tu passes ta journée attaché à une corde. Et tu n'es pas en prison.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # Les voisins
 .7 C1 n À côté de Bologne, il y a une autre ville. Modène. Et les deux villes se détestent.
 C2 dame Ceux de Modène ? Des voleurs !
@@ -40,6 +41,7 @@ D5 n Il regarde à gauche. Il regarde à droite. Et il te voit.
 .5 D7 n Ploc.|.9
 D8 pia Hé ! Rendez-le ! On en a besoin, nous !
 D9 n Trop tard. Tu galopes sur un cheval de guerre. Et tu goutes un peu.|.3
+.4 Q2 n Et est-ce que c'est vraiment ta faute ?|.5
 # Le triomphe
 .7 E1 n À Modène, toute la ville t'attend. Il y a des trompettes. Il y a des fleurs.
 E2 chef Habitants de Modène ! Regardez ce que nous avons pris à Bologne !

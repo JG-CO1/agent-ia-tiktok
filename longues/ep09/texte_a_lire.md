@@ -5,10 +5,10 @@
 
 Trois millions de personnes se bouchent le nez.  
 À cause de toi.  
+Alors, qu'est-ce que tu as fait pour empester toute une ville ?  
 Le fleuve est marron. Les bateaux font demi-tour. Les députés s'enfuient du Parlement.  
 Et le plus drôle, c'est que tout le monde t'adore.  
 On a fait la queue pour te voir. On a même payé.  
-Alors, qu'est-ce que tu as fait pour empester toute une ville ?  
 Pour le savoir, tu pars à Londres, en mille huit cent cinquante-huit.  
 Et écoute bien le bruit que tu fais. C'est un très gros indice.  
 
@@ -20,6 +20,7 @@ Il y avait des diamants, des machines, des statues. Et il y avait toi.
 **LA DAME :** Pardon, monsieur, c'est bien ici ? J'ai fait la queue une heure !  
 Plus de huit cent mille personnes ont payé une pièce pour te voir. Une par une. En privé.  
 Première chose bizarre : quand on vient te voir, on ferme toujours la porte à clé.  
+Alors, qui es-tu ?  
 
 ## La maison
 
@@ -52,6 +53,7 @@ Une soupe très spéciale.
 Les gens se promènent avec un mouchoir sur le nez. On ferme les fenêtres. En plein été.  
 Et le pire, c'est que beaucoup de gens boivent encore l'eau de ce fleuve.  
 **LILY :** Papa, je n'ai plus très soif.  
+Alors, qu'est-ce que tu as fait pour empester toute une ville ?  
 
 ## Le Parlement
 

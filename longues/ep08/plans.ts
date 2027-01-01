@@ -1,7 +1,7 @@
 /** « Interdit de te gronder » : chaque plan est accroché à un mot de la voix ; si la voix change, l'image suit. */
 import { borne, doux, mel, V3 } from "../moteur/geo"; import { Rendu } from "../moteur/rendu"; import { creerMonde, F, Monde, RUE, SA, V } from "./monde";
 import { BRAS, L, MI, PI, T, bez, mot, parle, pers, ph, photo, plan, prepare, raz, tr, tube, zoom } from "../moteur/plateau"; import { Minutage, carton, crie, ecranFin, etiquette, flecheRouge, gros, rond, sousTitres, vitesse } from "../moteur/habillage"; export { dessiner, flou, liste } from "../moteur/plateau";
-import { COLERE, DEDANS as DE, JOIE, JOUR as J, PEUR, SOIR as S0, SURPRIS, TRISTE, groupe, masse, passants, rang, Role, w } from "../moteur/scene"; import { Bete } from "../moteur/kit";
+import { COLERE, DEDANS as DE, JOIE, JOUR as J, PEUR, SOIR as S0, SURPRIS, TRISTE, groupe, masse, passants, rang, Role, w } from "../moteur/scene"; import { Bete } from "../moteur/kit"; import { geant, plongee } from "../moteur/surprise"; export { default as QUESTIONS } from "./questions.json";
 let M: Monde; const JOUR = { ...J, sol: [0.2, 0.7, -0.68] as V3, solC: [2.05, 1.72, 1.24] as V3 }, MATIN = { ...JOUR, sol: [0.3, 0.5, -0.8] as V3, solC: [2.1, 1.55, 1.0] as V3 }, SOIR = { ...S0, sol: [0.25, 0.62, -0.74] as V3, solC: [1.75, 1.1, 0.76] as V3 }, DED = { ...DE, expo: 0.74 };
 const S: V3 = [0, 0, RUE], LA: V3 = [F[0], 0, -2.6], OR = "#ffc531", OR2 = "#e09a1c", FER = "#2a2a38", RO = "#b52a2a", moi: V3 = [0, 0.7, RUE - 6];
 const lum = (p: V3, d: number, c: V3) => L.push([p, d, c]), chien = (x: number, z: number, a: number, q: Bete = {}) => M.bete("chien", x, z, a, { tt: T, e: 1.35, ...q });
@@ -20,8 +20,8 @@ const scenes = () => {
   const salue = (n: number, g = 400, z = RUE + 0.5, x = 0, pen = 0.75) => { for (let i = 0; i < n; i++) M.fig(g + i, x + (i - (n - 1) / 2) * 1.1, z + 0.5 * (i % 2), PI, { tt: T, pen: pen * (0.9 + 0.1 * w(2, i)) }); };
   const cent = (z0: number, n = 100, o: { y?: number; pen?: number; m?: number } = {}) => { for (let i = 0; i < n; i++) M.fig(2100 + i, -4.2 + 8.4 * ((i % 8) / 7), z0 + Math.floor(i / 8) * 1.5 + 0.2 * (i % 2), PI, { tt: T, y: o.y ?? 0, pen: o.pen, m: o.m }); };
   // ——— A. l'armure d'or
-  plan("A1", 0, 0, JOUR, () => { const u = borne(T / (mot("A2") - 0.05)), z = RUE + 8; for (const e of [-1, 1]) for (let i = 0; i < 46; i++) M.fig(2020 + i + (e > 0 ? 46 : 0), e * (2.7 + 1.0 * (i % 2)), z - 7 + Math.floor(i / 2) * 1.35, e > 0 ? -PI / 2 - 0.3 : PI / 2 + 0.3, { tt: T, y: -0.42, pen: 0.7 + 0.08 * w(7, i) }); const y = palan(0, z, 1.25); armure(0, y + 0.05 + 0.03 * w(2), z + 0.2, 1.75, 0.06 * w(1.2)); rayons(0, y + 2.3, z + 2.2, 3.1, 18); petales(0, z - 3, 40, 12);
-    return { cam: bez([[2, 21, -14], [2.4, 13, 2], [1.6, 5, z - 12], [0.3, 2.4, z - 7.4]], u), vise: bez([[0, 10, 70], [0, 6, 55], [0, 3.4, z + 6], [0, 3.3, z]], u), fov: mel(62, 46, u), roulis: mel(-0.14, 0, doux(u)), rayon: 38, centre: [0, 0, 32] as V3 }; }, 2);
+  plan("A1", 0, 0, JOUR, () => { const u = borne(T / (mot("A2") - 0.05)), z = 94; for (let i = 0; i < 100; i++) M.fig(2020 + i, (i % 2 ? 1 : -1) * (1.5 + 1.05 * (Math.floor(i / 2) % 3)), 12 + Math.floor(i / 6) * 3.9, 0.06 * w(3, i), { tt: T, y: -0.42, pen: 0.7 + 0.1 * w(7, i) }); armure(0, 3 + 0.2 * w(2), z, 18, 0.05 * w(1.2)); rayons(0, 32, z + 12, 28, 20); petales(0, mel(-20, 36, u), 60, 16);
+    return { cam: bez([[64, 88, -74], [34, 62, -84], [7, 20, -28], [0.6, 3.2, 8], [0, 2.8, 36], [0, 4, 50]], u), vise: bez([[0, 10, 90], [0, 14, 92], [0, 19, 94], [0, 23, 94], [0, 25, 94], [0, 26, 94]], u), fov: mel(60, 66, u), roulis: mel(-0.35, 0, doux(u * 1.3)), rayon: 70, centre: [0, 0, 62] as V3 }; }, 2);
   plan("A2", 0, 0.05, JOUR, (s, u) => { for (let i = 0; i < 7; i++) charrette(i % 2 ? 2.2 : -2.0, RUE + 3 + i * 4, i); masse(M, 40, -4.4, 4.4, RUE + 1.5, RUE + 34, (i) => [PI, { bras: i % 4 ? undefined : 2 }], 500); return { cam: bez([[-1, 4.6, RUE - 8], [1.5, 6.5, RUE - 7]], u), vise: [0, 0.8, RUE + 6] as V3, fov: 54, rayon: 34, centre: [0, 0, RUE + 12] as V3 }; });
   const etal = () => { const [x] = F; for (let i = 0; i < 7; i++) poisson(x - 2 + i * 0.68, 1.12 + 0.05 * (i % 2), -0.45, 0.62, 0.1 * Math.sin(i), ["#7fb0d8", "#e8836a", "#9ac0a8"][i % 3]); };
   plan("A3", 0, 0.05, JOUR, (s, u) => { etal(); const k = s > mot("A3", 6) - mot("A3") ? 1 : 0; return gl([["marchand", 0, k ? { dos: [0.75, 0, 0], ...BRAS.tend, mine: PEUR } : { ...BRAS.haut, mine: COLERE }]], u); });
@@ -32,6 +32,9 @@ const scenes = () => {
   plan("A7", 0, 0.05, JOUR, (s, u) => { passants(M, 20, -4, 4, [14, 24, 34, 46], 320); return { cam: bez([[-50, 48, -70], [-28, 33, -46], [-8, 19, -22]], u), vise: [0, 14, 90] as V3, fov: 54, rayon: 90, centre: [0, 0, 40] as V3, roulis: mel(-0.1, 0, u) }; });
   plan("A8", 0, 0.05, JOUR, (s, u) => g1([["hana", 0, { bd: [-2.1, 0.2, 0.1, 2.1], dos: [0.15, 0, 0], regard: [0.3, 1.2, RUE - 5], mine: { bc: 0.8, ouv: 1.2 } }]], u));
   plan("A8", 99, -0.5, JOUR, (s, u) => { passants(M, 24, -4, 4, [12, 20, 30, 42], 320); petales(0, 6, 40, 14); return { cam: bez([[0, 12, -8], [0, 9, 0]], u), vise: [0, 10, 60] as V3, fov: 56, rayon: 60, centre: [0, 0, 34] as V3 }; });
+  // ——— Q. une question, un plan surprise
+  plan("Q1", 0, 0.45, JOUR, (s, u) => { rue(10); return geant("marchand", [0, 74], 46, [0, 1.3, RUE - 6], u); });
+  plan("Q2", 0, 0.45, JOUR, (s, u) => { masse(M, 60, -4.2, 4.2, RUE + 3, RUE + 40, () => [PI, { bras: 2 }], 700); return plongee(M, [0, 0, RUE - 1], u); });
   // ——— B. le réveil d'un seigneur
   const paup = (v: object, o: number) => ({ ...v, noir: o });
   plan("B1", 0, 0.2, MATIN, (s, u) => { rue(8); petales(0, RUE, 30); return paup(vue(u, [0, mel(2.2, 1.4, u), RUE + 4], 0.1), Math.max(0.03, borne(s * 0.9 - 0.1) * (s > 1.3 && s < 1.5 ? 0.15 : 1))) as never; });

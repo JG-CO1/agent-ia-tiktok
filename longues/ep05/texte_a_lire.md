@@ -5,10 +5,10 @@
 
 Il pleut de l'or. Et toute la ville va le regretter.  
 À cause de toi.  
+Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?  
 Regarde le changeur. On lui apporte un sac d'or. Il soupire.  
 Regarde la boulangère. Elle a trois bijoux en or. Et elle est très fâchée.  
 Pourtant, tu n'as rien volé. Tu n'as rien cassé. Tu as juste été gentil.  
-Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?  
 Pour le savoir, tu pars au Caire, en Égypte, il y a sept cents ans.  
 Et regarde bien comment les gens te parlent. La réponse est là.  
 
@@ -21,6 +21,7 @@ Et il y a des chameaux. Quatre-vingts. Peut-être cent. Ils marchent lentement, 
 Tu as chaud. Tout de suite, quelqu'un te fait de l'ombre.  
 Tu as soif. Tout de suite, quelqu'un t'apporte de l'eau.  
 Première chose bizarre : depuis le départ, personne ne t'a jamais dit non.  
+Et qui es-tu, pour faire ça ?  
 
 ## La ville
 
@@ -45,6 +46,7 @@ Un écrivain de l'époque a interrogé les habitants. Tout le monde, ou presque,
 **AMINA :** Mon fils, on est riches ! On est riches !  
 Samir danse. Sa mère danse. Toute la rue danse.  
 Et là-bas, derrière son comptoir, un vieux monsieur ne danse pas du tout.  
+Alors, comment un cadeau peut abîmer toute une ville ?  
 
 ## Le vieux monsieur
 

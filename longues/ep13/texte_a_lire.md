@@ -5,10 +5,10 @@
 
 Cette nuit, tout un pays s'est fait voler onze jours.  
 Et toi, tu n'es pas venu.  
+Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?  
 Ce garçon devait avoir dix ans ce matin. Et on lui dit que son anniversaire n'existe pas.  
 Des millions de personnes se sont couchées un mercredi. Et au réveil, presque deux semaines avaient disparu.  
 Personne n'a dormi plus longtemps. Personne n'a été malade.  
-Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?  
 Pour le savoir, tu pars en Angleterre, en mille sept cent cinquante-deux.  
 Et pose-toi bien cette question : qui peut être attendu par tout un pays ?  
 
@@ -20,6 +20,7 @@ Des gens se sont mariés avec toi. Enfin, pas avec toi. Devant toi. Enfin, c'est
 Et il y a Tom. Tom t'adore. Il t'attend toute l'année.  
 **TOM :** Plus que trois dodos, maman ! Plus que trois dodos, et il arrive !  
 Première chose bizarre : tu viens chez tout le monde en même temps.  
+Alors, qui es-tu ?  
 
 ## Le cadeau
 
@@ -49,6 +50,7 @@ Elle lui montre la date. Hier, c'était le deux septembre. Et aujourd'hui, c'est
 **LA MAMAN DE TOM :** Il n'y en a pas eu.  
 Tom regarde la farine. Le beurre. Les dix bougies.  
 **TOM :** Alors, j'ai neuf ans pour toujours ?  
+Alors, où sont passés ces onze jours ?  
 
 ## La rue
 

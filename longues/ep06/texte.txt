@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Ce matin, toute cette rue va être punie.
 A2 n À cause de toi.|.35
-A3 n Le boulanger court en pyjama. L'usine a fermé sa porte. L'école est vide.
-A4 n Et toi, tu n'as rien cassé. Tu n'as rien volé. Tu as fait bien pire.
 A5 n Tu as dit : juste cinq minutes.
 A6 n Comment une petite sieste peut punir toute une rue ? Et qui es-tu, pour eux ?|.2
+A3 n Le boulanger court en pyjama. L'usine a fermé sa porte. L'école est vide.
+A4 n Et toi, tu n'as rien cassé. Tu n'as rien volé. Tu as fait bien pire.
 .25 A7 n Pour le savoir, tu pars en Angleterre, vers mille neuf cent.
 A8 n Et regarde bien le grand bâton, contre le mur. Il explique tout.
 # Le soir
@@ -23,6 +23,7 @@ B5 boulanger Et moi, trois heures et demie ! Je compte sur toi !
 B6 n Nell, ta petite voisine, te regarde avec de grands yeux.
 B7 nell Papa dit que s'il te perd, il perd son travail.
 .3 B8 n Première chose bizarre : tout le monde va se coucher. Sauf toi.|.3
+.4 Q1 n Et qui es-tu, pour eux ?|.5
 # La nuit
 .7 C1 n Il est deux heures du matin. Il n'y a plus un bruit.
 C2 n Tu marches dans le brouillard. Il fait froid. Tu as ton manteau, ta casquette, et ton grand bâton.
@@ -49,6 +50,7 @@ E4 patron Je ne veux pas le savoir. Une amende pour chacun !
 E5 n À cette époque, c'est très sérieux. Si tu arrives en retard, on te prend une partie de ta paye. Et parfois, on te renvoie.
 E6 n Et sans pain, sans ouvriers, toute la rue s'arrête.
 .3 E7 n Deuxième chose bizarre : il dit qu'il n'y a pas eu le bruit. Quel bruit ?|.3
+.4 Q2 n Comment une petite sieste peut punir toute une rue ?|.5
 # La colère
 .7 F1 n Le soir, tout le monde est devant ta porte.
 F2 boulanger C'est à cause de toi ! J'ai jeté toute ma pâte !

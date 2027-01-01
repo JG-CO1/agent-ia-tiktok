@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Cette nuit, tout un pays s'est fait voler onze jours.
 A2 n Et toi, tu n'es pas venu.|.35
+A6 n Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?|.2
 A3 n Ce garçon devait avoir dix ans ce matin. Et on lui dit que son anniversaire n'existe pas.
 A4 n Des millions de personnes se sont couchées un mercredi. Et au réveil, presque deux semaines avaient disparu.
 A5 n Personne n'a dormi plus longtemps. Personne n'a été malade.
-A6 n Alors, où sont passés ces onze jours ? Et pourquoi, toi, tu n'es pas venu ?|.2
 .25 A7 n Pour le savoir, tu pars en Angleterre, en mille sept cent cinquante-deux.
 A8 n Et pose-toi bien cette question : qui peut être attendu par tout un pays ?
 # Le rendez-vous
@@ -21,6 +21,7 @@ B3 n Des gens se sont mariés avec toi. Enfin, pas avec toi. Devant toi. Enfin, 
 B4 n Et il y a Tom. Tom t'adore. Il t'attend toute l'année.
 B5 tom Plus que trois dodos, maman ! Plus que trois dodos, et il arrive !
 .3 B6 n Première chose bizarre : tu viens chez tout le monde en même temps.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le cadeau
 .7 C1 n Chez Tom, tout est prêt. Il y a de la farine, du beurre, et dix bougies.
 C2 maman Dix ans ! Mon grand garçon ! On fait le gâteau demain.
@@ -44,6 +45,7 @@ E3 n Elle lui montre la date. Hier, c'était le deux septembre. Et aujourd'hui, 
 E5 maman Il n'y en a pas eu.
 E6 n Tom regarde la farine. Le beurre. Les dix bougies.
 .3 E7 tom Alors, j'ai neuf ans pour toujours ?|.4
+.4 Q2 n Alors, où sont passés ces onze jours ?|.5
 # La rue
 .7 F1 n Dehors, c'est la même question partout. On a dormi une nuit. Et on a perdu onze jours.
 F2 mamie On m'a volé onze jours ! À mon âge ! Il ne m'en reste déjà pas beaucoup !
