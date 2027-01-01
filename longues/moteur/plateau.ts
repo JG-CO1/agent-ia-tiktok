@@ -26,3 +26,7 @@ export const flou = (t: number) => PL[rang(t)].flou, liste = () => PL.map((p) =>
 export const dessiner = (t: number) => { raz(t); const i = rang(t), p = PL[i], a = Math.max(0, p.t), d = (PL[i + 1]?.t ?? MI.duree) - a, v = p.fn(t - a, borne((t - a) / d), d); M.fini(); R.image(t, p.amb, v, L); };
 /** une image seule, pour les miniatures : à appeler après raz() et le placement des acteurs */
 export const photo = (amb: Amb, v: Vue) => { M.fini(); R.image(T, amb, v, L); };
+/** avancée douce vers ce qu'on regarde : k = part du chemin parcourue (négatif : recule) */
+export const zoom = (u: number, c: V3, v: V3, f: number, k = 0.12, o: Parameters<typeof tr>[3] = {}): Vue => tr(u, [c, v, f], [v3(c, v, k), v, f - 2], { rayon: 14, ...o });
+/** les bras, prêts à l'emploi ; t : l'heure, pour ceux qui bougent */
+export const BRAS = { haut: { bg: [-2.5, 0, 0.5, 0.4], bd: [-2.5, 0, -0.5, 0.4] }, tend: { bg: [-1.2, 0.1, 0.1, 0.35], bd: [-1.2, -0.1, -0.1, 0.35] }, hanche: { bg: [-0.4, 0, 0.9, 1.3], bd: [-0.4, 0, -0.9, 1.3] }, tete: { bg: [-2.3, 0, 0.3, 1.9], bd: [-2.3, 0, -0.3, 1.9] }, hausse: { bg: [-0.6, 0, 0.9, 1.1], bd: [-0.6, 0, -0.9, 1.1] }, croise: { bg: [-0.9, -0.5, 0, 1.5], bd: [-0.9, 0.5, 0, 1.5] }, cri: { bg: [-2.1, 0, 0.2, 2.0], bd: [-2.1, 0, -0.2, 2.0] }, montre: { bd: [-1.5, 0, 0, 0.08] }, montreG: { bg: [-1.5, 0, 0, 0.08] } } satisfies Record<string, Partial<Jeu>>;
