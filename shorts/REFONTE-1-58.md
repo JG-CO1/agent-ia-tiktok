@@ -4,6 +4,16 @@ Ses mots : « les plans, ils sont nuls… les premiers plans, mais des trucs gro
 **On garde** : voix, textes, minutage, sous-titres, bruitages utiles, écran de fin, personnages (ils plaisent). Aucun crédit dépensé.
 **On refait** : premiers plans, caméras, décors, vie du décor, miniatures. Ce fichier remplace `PREMIERS-PLANS.md` pour les films 1 à 58.
 
+## Retour de Gabriel sur le premier film du nouveau moteur (1er janvier, 18 h 40) : LA règle qui prime
+« C'est mieux, mais c'est pas assez immersif. On voit que des plans un peu de près de un personnage à chaque fois. Il faut qu'il y ait une mise en scène à chaque fois. Sur les couleurs, sur la vivacité, c'est beaucoup mieux. »
+- **Une mise en scène, pas un portrait.** Pour chaque plan, écrire d'abord : qui fait quoi, où, et qu'est-ce qui CHANGE entre la première et la dernière image (quelqu'un arrive, une porte s'ouvre, la foule se retourne, une lumière s'allume, un objet tombe).
+- **Trois profondeurs** : quelque chose tout près de l'objectif (épaule, rideau, barreaux, passants, feuillage), le sujet, une vie derrière.
+- **Un personnage seul de près : au plus 1 plan sur 5**, pour les émotions fortes. Le reste : plans larges, à deux ou plus, par-dessus l'épaule, à travers une fenêtre, vus du dessus, coupe de maison, ombre géante.
+- **La caméra raconte** : elle part d'un endroit et arrive ailleurs ; elle suit, traverse, découvre, s'envole. `groupe` et `zoom` seuls ne suffisent pas : écrire le trajet avec `tr` ou `drone`.
+- **Une image folle par scène.** Contrôler le début, le milieu et la fin des plans longs : si les trois images se ressemblent, le plan est à refaire.
+
+Exemples à copier, dans `s001/plans.ts` : la caméra descend de l'échelle jusqu'aux rieurs (3), part du visage de celui qui crie et monte vers la lune (4), tombe avec la lettre devant la foule (9), lit par-dessus l'épaule puis découvre la fenêtre de l'hôpital (9, mot 7), regarde la rue depuis le dos de papi et sa lampe s'éteint (11, mot 4), part des chaussures sous le lit, qui reviennent à la fin (10 et 18). `foule` tourne les passants vers l'action. À l'écran, +x est à gauche quand on filme vers +z. Jamais de passant collé à l'objectif, de voiture sur un héros, ni d'objet devant un visage.
+
 ## Règles de la refonte
 1. **Ouverture (0 à 9 s)** : la chose immense du tableau est visible dès l'image 1 et occupe plus de la moitié de la hauteur, avec quelqu'un de minuscule à côté pour l'échelle. Le drone part de très loin, à toute vitesse, au ras de quelque chose (toits, vagues, foule), frôle deux ou trois obstacles sans les traverser, puis plonge jusqu'au héros. Un virage penché au moins. Jamais un simple zoom.
 2. **Chaque plan a une idée** : premier plan, sujet, fond lointain. Interdit : sujet au milieu devant un mur nu. Alterner contre-plongée, plongée, travelling qui suit, objet au premier plan, reflet, échelle minuscule contre immense. Aucun plan fixe.
