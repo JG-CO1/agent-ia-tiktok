@@ -1,6 +1,6 @@
 # Le stock : épisodes 5 à 14
 
-Textes écrits et minutés, faits vérifiés (voir `epNN/sources.md`). **Rien n'est validé, aucune voix n'est faite.** Ordre de fabrication : accord de Gabriel, décors et images, voix, film.
+Au 1er janvier 2027 : textes validés par Gabriel (« Go »), voix faites, décors, plans, bande son, miniatures et fiches de publication faits. **Les films se calculent un par un** (épisodes 4 à 14, environ 1 h 30 chacun), puis ils sont contrôlés et livrés. Rien n'est en ligne.
 
 Même règle partout : une seule action, tout le monde en paie le prix, et la vraie raison n'arrive qu'à la fin. Le narrateur alterne : Hugo (impairs), Jeanne (pairs).
 
@@ -17,4 +17,4 @@ Même règle partout : une seule action, tout le monde en paie le prix, et la vr
 | 13 | 11 jours volés | Angleterre, 1752 | une main géante arrache onze pages du ciel, les gens disparaissent | tu restes dehors | le 3 septembre | QUI LES A VOLÉS ?!?! | 5 min 22 | 4 140 |
 | 14 | Une guerre pour ça ?! | Italie, 1325 | deux armées figées, et un seau qui vole au ralenti entre elles | tu te laisses emporter | un seau, innocent | POUR ÇA ?!?! | 5 min 14 | 3 939 |
 
-Crédits : 42 910 au maximum pour ces dix épisodes, environ 19 300 si le prix réel reste celui de l'épisode 2 (45 %).
+Crédits : 23 388 dépensés pour toutes les voix des épisodes 3 à 14, sur 53 133 autorisés. La colonne donne l'ancien maximum, pas le prix réel.
