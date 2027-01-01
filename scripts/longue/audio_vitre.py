@@ -7,9 +7,11 @@ def vitre(u, g=1.0): frappe(u, 1.1 * g); pose(partiels(74, 2.6, [(1, 1, 1), (2.7
 def eclate(u, i, g=.8): frappe(u, .75 * g, .4 - .2 * (i % 5)); pose(verre(50 + i, .7, 40), u + .02, .45 * g, .4 - .2 * (i % 5)); pose(C.fuse(70 + i, .3, 300, 2600), u, .5 * g)
 def regards(u, n=14, g=.3): [pose(tinte(620 + 90 * ((i * 5) % 7), .7), u + .06 * i, g * .5, -.8 + 1.6 * ((i * 3) % n) / n) for i in range(n)]; pose(bourdon(30, 3), u, g * 1.4)
 # --- la fin d'abord : la vitre tient ; elle crie ; les yeux s'allument
-coup0 = repere("coup0", .32); vitre(coup0); pose(pas(900), 1.1, .2); t = 1.55; dit("01_0", 0, -18); regards(t - 2.0, 14, .25); rew = repere("rew", t + .2); passe = repere("passe", rew + 1.3)
+# l'ouverture en drone : de très loin, le haut, le bas, puis tout en haut ; sa question par-dessus
+pose(balaye(9.4, 39, lambda x: 260 + 420 * np.sin(np.pi * x) ** 2, .5), 0, .55); pose(C.basse(2.4, 46, 30, .3, 1.0, 1.8), 5.4, .7); t = 2.1; dit("01_0", 0, -18); ouvre = repere("ouvre", 9.2)
+coup0 = repere("coup0", ouvre + .32); vitre(coup0); vitre(ouvre + 1.15, .8); regards(ouvre + 3.1, 14, .3); rew = repere("rew", ouvre + 4.7); passe = repere("passe", rew + 1.3)
 # --- le pied de la tour : on la voit en entier, on sait où elle est
-t = passe; pose(balaye(3.2, 40, lambda x: 900 - 760 * x, .5), passe, .8); pose(C.basse(1.6, 60, 30, .05, .5, 2.2), passe + 3.0, .8); dit("02_0", 3.7, -19, .2); dit("03_0", .35, -18, -.15); dit("04_0", .5, -19, -.3); volet = repere("volet", t + .8); pose(balaye(1.2, 41, lambda x: 130 + 120 * x, .5), volet, .9); [pose(partiels(120 + 17 * i, .25, [(1, 1, 1), (2.7, .6, .6), (4.3, .4, .4)], .05), volet + .12 * i, .3, .2) for i in range(9)]
+t = passe; pose(balaye(3.2, 40, lambda x: 900 - 760 * x, .5), passe, .8); pose(C.basse(1.6, 60, 30, .05, .5, 2.2), passe + 2.5, .8); dit("02_0", 3.1, -19, .2); dit("03_0", .35, -18, -.15); dit("04_0", .5, -19, -.3); volet = repere("volet", t + .8); pose(balaye(1.2, 41, lambda x: 130 + 120 * x, .5), volet, .9); [pose(partiels(120 + 17 * i, .25, [(1, 1, 1), (2.7, .6, .6), (4.3, .4, .4)], .05), volet + .12 * i, .3, .2) for i in range(9)]
 # --- la ville sans lumière
 ville = repere("ville", volet + 1.9); [pose(pas(910 + i), ville + .3 + .52 * i, .16, -.3 + .06 * i) for i in range(10)]; t = ville; dit("05_0", 3.4, -20, .15); frerot = repere("frerot", t + 1.7); pose(tissu(33, .3, 900), frerot, .5, .2); [pose(C.basse(.3, 58, 40, .03, .08, 1.8), frerot + .35 + .55 * i + d, .9 - .25 * (d > 0)) for i in range(3) for d in (0, .2)]
 tetes = repere("tetes", frerot + 1.6); pose(balaye(.35, 44, lambda x: 400 + 900 * x, .5), tetes, .8); regards(tetes + .1, 18, .35); t = tetes + .95; dit("06_0", 0, -18, .2)

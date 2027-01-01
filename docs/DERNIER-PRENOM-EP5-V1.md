@@ -34,3 +34,4 @@ Gabriel : « on sait pas où ils vont », « qu'ils rentrent dans une tour », �
 - Mêmes voix. Lieux : `souple/etages.ts` ; monter un escalier : `Marches` dans `acteur.py`.
 
 **À garder pour la suite :** montrer où ils vont avant d'y aller, et changer de lieu au moins toutes les 10 secondes environ.
+- **Ouverture (Gabriel) :** le tout premier plan est la tour, en drone. On arrive de très loin, on passe du haut au bas, puis on remonte jusqu'à l'horloge d'Elma pour montrer que c'est immense. La question de Maël est dite par-dessus, puis on coupe sur la vitre frappée (scène `drone`).

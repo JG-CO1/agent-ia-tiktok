@@ -10,4 +10,4 @@ const Dessus: React.FC<{ t: number }> = ({ t }) => { const e = ETAGES.find(([a, 
   {k > 0 && <div style={{ ...POLICE, position: "absolute", top: "82%", width: "100%", textAlign: "center", fontSize: 70, color: "#FFD34A", opacity: k }}>Elma est là-haut</div>}
   {e && <div style={{ ...POLICE, position: "absolute", top: "9%", width: "100%", textAlign: "center", fontSize: 78, color: "#FFFFFF" }}>ÉTAGE <span style={{ color: "#FFD34A", fontVariantNumeric: "tabular-nums" }}>{Math.round(e[2] + ((e[3] - e[2]) * (t - e[0])) / (e[1] - e[0]))}</span></div>}</>; };
 export const DUREE_VITRE = paroles.duree;
-export const EpisodeVitre = episode({ mots: paroles.mots as never, scenes: SCENES_VITRE, ordre: ORDRE_VITRE, rew: [Q.rew, Q.passe], stop: 1.35, carton: "Une heure plus tôt", dessus: Dessus });
+export const EpisodeVitre = episode({ mots: paroles.mots as never, scenes: SCENES_VITRE, ordre: ORDRE_VITRE, rew: [Q.rew, Q.passe], stop: Q.ouvre + 0.35, carton: "Une heure plus tôt", dessus: Dessus });

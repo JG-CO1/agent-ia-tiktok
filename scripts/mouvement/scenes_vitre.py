@@ -14,9 +14,9 @@ def frappe(T, force=1): return [(T - .26, dict(**ARME, tour=-26, dos=-4), .22), 
 def tape(a, b, pas=.27): return [(a + i * pas, dict(G=(.17, 1.52 if i % 2 else 1.34, .42), D=(-.17, 1.34 if i % 2 else 1.52, .42)), pas * .85) for i in range(int((b - a) / pas))]
 # ================================================================== la fin d'abord : la vitre tient, elle crie, les yeux s'allument
 if oui("ouvre"):
-    t0 = -.4; r = Q["rew"]; A = troupe(t0, r + .6, {
-        "mael": [(t0, dict(x=XV + .05, z=-5.62, cap=178, tete=-4), .01), *frappe(Q["coup0"]), *frappe(1.15), (2.0, dict(**VITRE, tour=0, dos=10, tete=8), .4), (4.2, dict(tete=2), .5), (5.0, dict(cap=130, tete=-4, dos=4, G=R), .5), (5.9, dict(cap=178, **VITRE, dos=12), .5)],
-        "elma": [(t0, dict(x=XV, z=-6.98, cap=0, tete=-16), .01), *tape(-.2, 4.6), (4.9, dict(D=(-.20, 1.50, .42), G=(.20, 1.50, .42), tete=-18), .2), *tape(5.3, r)]}); fini("ouvre", t0, A)
+    o = Q["ouvre"]; t0 = o - .4; r = Q["rew"]; A = troupe(t0, r + .6, {
+        "mael": [(t0, dict(x=XV + .05, z=-5.62, cap=178, tete=-4), .01), *frappe(Q["coup0"]), *frappe(o + 1.15), (o + 1.9, dict(**VITRE, tour=0, dos=10, tete=8), .4), (o + 3.7, dict(cap=130, tete=-4, dos=4, G=R), .5)],
+        "elma": [(t0, dict(x=XV, z=-6.98, cap=0, tete=-16), .01), *tape(o - .2, r)]}); fini("ouvre", t0, A)
 # ================================================================== le volet noir, au bout de la rue
 if oui("porte"):
     t0 = Q["passe"] - .3; v = Q["volet"]; A = troupe(t0, Q["ville"] + .3, {
