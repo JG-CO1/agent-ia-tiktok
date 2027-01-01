@@ -1,0 +1,69 @@
+= La statue marche ?!
+@ n hugo NARRATEUR
+@ hina fille HINA
+@ chef garde LE CHEF
+@ tonton papa SON ONCLE
+@ mamie mamie SA GRAND-MÈRE
+# L'accroche
+A1 n Un géant de pierre traverse une île. Il n'a pas de jambes.
+A2 n Des dizaines de personnes tirent, transpirent, et chantent. À cause de toi.
+A3 n Et toi, tu vas faire une toute petite erreur. Et ils devront tout recommencer.
+A4 n Pas une heure de travail. Pas un jour. Des mois.
+A5 n Et pendant des siècles, les savants du monde entier vont se poser la même question.
+A6 n Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?|.2
+.25 A7 n Pour le savoir, tu pars au milieu de l'océan Pacifique. Sur l'île de Pâques.
+A8 n Là-bas, l'île s'appelle Rapa Nui. Et regarde bien ta forme, en bas. Elle explique tout.
+# La naissance
+2.4 B1 n Tu nais couché. Le dos collé à la montagne. Et on te tape dessus.
+B2 n Tac. Tac. Tac. Toute la journée. Tu n'as pas mal. On te fait un nez.
+B3 hina Il est réveillé, tonton ?
+B4 tonton Pas encore, Hina. Il n'a pas ses yeux.
+.3 B5 n Première chose bizarre : tu as un visage, des mains, un ventre. Mais pas encore d'yeux. On te les donnera à l'arrivée.|.3
+B6 n Il y a des centaines de frères autour de toi. Certains sont grands comme un immeuble.
+# Le grand voyage
+.7 C1 n Un matin, on te met debout. Et le chef montre la mer, très loin.
+C2 chef Il ira là-bas. Il gardera le village.
+.3 C3 hina Mais il est lourd comme deux éléphants ! Comment il va y aller ?
+.3 C4 mamie En marchant, ma petite.|.5
+C5 n Tout le monde rit. Sauf la grand-mère.|.3
+C6 n On attache des cordes autour de ta tête. Un groupe à gauche. Un groupe à droite. Un groupe derrière.
+.3 C7 chef À gauche !|.3
+.2 C8 chef À droite !|.3
+.4 C9 n Et là, tu bouges.|.5
+# La marche
+.6 D1 n Tu penches d'un côté. Ton ventre tourne. Tu penches de l'autre. Ton ventre tourne encore.
+D2 hina Il marche ! Mamie, il marche vraiment !
+D3 n Tu te dandines. Comme un gros pingouin. Un pas. Encore un pas.
+.3 D4 n Deuxième chose bizarre : plus personne n'a besoin d'être fort. Il faut juste tirer tous ensemble, au bon moment.|.3
+D5 n Alors, ils chantent, pour tirer en même temps. Et toi, tu avances sur la route.
+# La petite erreur
+.7 E1 n Le troisième jour, le chemin descend un peu. Il y a un caillou.
+E2 tonton Doucement ! Doucement !
+E3 n Et toi, tu fais une seule chose. Une toute petite chose.
+.6 E4 n Tu penches trop.|.9
+.3 E5 hina Non !|.4
+.5 E6 n Boum.|.9
+E7 n Personne n'est blessé. Mais toi, tu as le nez dans l'herbe. Et il n'y a plus un bruit.
+E8 chef On ne peut pas le relever.|.4
+E9 n Tout le village baisse la tête. Il faut retourner à la montagne. Et recommencer. Un autre géant. Depuis le début.
+# Le secret
+.8 F1 n Alors, qui es-tu ?
+F2 n Tu l'as compris. Tu es un moaï. Une statue de l'île de Pâques.
+F3 n Mais le vrai secret, c'est ton ventre. En bas, tu n'es pas plat. Tu es arrondi devant, et tu penches un peu vers l'avant.
+.3 F4 n Comme un culbuto. Ta forme est faite pour marcher.|.4
+# L'explication
+.8 G1 n Pendant longtemps, des savants ont pensé qu'on t'avait couché sur des troncs d'arbres.
+G2 n Mais les habitants de l'île, eux, racontaient autre chose. Ils disaient : les statues ont marché.
+.3 G3 n Troisième chose bizarre : on ne les a pas crus.|.4
+G4 n En deux mille douze, des chercheurs ont essayé. Une copie de plusieurs tonnes. Trois cordes. Dix-huit personnes.
+G5 n Cent mètres en quarante minutes. Elle a marché.
+G6 n Attention, tout le monde n'est pas d'accord. Certains savants pensent encore qu'on t'a transporté autrement.
+G7 n Mais le long des routes de l'île, il y a des statues tombées. Comme toi. Peut-être une erreur. Un jour de travail. Un caillou.
+G8 n Hina, sa famille et ta chute, je les ai inventés. Les statues couchées, les histoires de l'île et l'essai avec les cordes, c'est vrai.
+# Le soir
+.8 I1 n Le soir, tout le monde est rentré. Sauf Hina. Elle s'assoit à côté de ton gros nez.
+I2 hina Tu étais presque arrivé, tu sais.
+.3 I3 n Et elle pose deux petits coquillages sur ton visage. À la place des yeux.|.4
+.3 I4 hina Voilà. Comme ça, tu vois la mer.|.5
+# La question
+.6 K1 n Et toi, tu crois qu'elles ont marché ? Dis-le-moi en commentaire.

@@ -1,0 +1,325 @@
+{
+ "titre": "Guerre à la mer ?!",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "cai": "xclXfpLYbMIBNgiHTm8S",
+  "luc": "R89ZQJowZAEgiPNyC3dQ",
+  "chef": "TTtB1x9U8PF0Vgf20IAP",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B4": 0.3,
+  "C1": 0.7,
+  "C7": 0.3,
+  "C8": 0.3,
+  "D1": 0.7,
+  "D4": 0.5,
+  "D5": 0.3,
+  "D7": 0.4,
+  "E1": 0.6,
+  "E4": 0.3,
+  "E6": 0.3,
+  "F1": 0.8,
+  "F3": 0.8,
+  "F4": 0.3,
+  "G1": 0.8,
+  "G6": 0.3,
+  "G7": 0.3,
+  "H1": 0.8,
+  "I1": 0.8,
+  "I4": 0.4,
+  "K1": 0.6
+ },
+ "apres": {
+  "A6": 0.2,
+  "B4": 0.3,
+  "C7": 0.4,
+  "C8": 0.3,
+  "D4": 0.6,
+  "D5": 0.7,
+  "D7": 0.5,
+  "E4": 0.3,
+  "E6": 0.3,
+  "F3": 0.7,
+  "F4": 0.4,
+  "G6": 0.5,
+  "G7": 0.5,
+  "H3": 0.3,
+  "I2": 0.4,
+  "I4": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Cette armée attaque la mer. Avec des épées."
+  ],
+  [
+   "A2",
+   "n",
+   "Et après, elle fait pire. Elle se met à quatre pattes. À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Des soldats qui font peur au monde entier fouillent le sable, comme des bébés."
+  ],
+  [
+   "A4",
+   "n",
+   "Ils remplissent leurs casques. Ils remplissent leurs poches. Ils ont très honte."
+  ],
+  [
+   "A5",
+   "n",
+   "Et depuis deux mille ans, personne ne sait vraiment pourquoi."
+  ],
+  [
+   "A6",
+   "n",
+   "Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars au bord de la mer, dans le nord de la Gaule, chez les Romains."
+  ],
+  [
+   "A8",
+   "n",
+   "Et attention, il y a trois réponses possibles. À toi de choisir la bonne."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu es bien. Il y a du soleil, du vent, et de l'eau salée. Tu ne fais rien de la journée."
+  ],
+  [
+   "B2",
+   "n",
+   "Une vague te pousse. Une vague te reprend. Ça dure depuis des mois."
+  ],
+  [
+   "B3",
+   "n",
+   "Tu as eu un locataire, avant. Il est parti. Maintenant, chez toi, c'est vide."
+  ],
+  [
+   "B4",
+   "n",
+   "Première chose bizarre : quand on te colle à l'oreille, on croit entendre la mer."
+  ],
+  [
+   "C1",
+   "n",
+   "Et un matin, le sol tremble. Boum. Boum. Boum. Des milliers de sandales."
+  ],
+  [
+   "C2",
+   "n",
+   "Les soldats s'alignent sur la plage. Devant eux, il y a la mer. Et derrière la mer, l'Angleterre d'aujourd'hui."
+  ],
+  [
+   "C3",
+   "luc",
+   "Chef ? On va traverser ?"
+  ],
+  [
+   "C4",
+   "chef",
+   "Tais-toi, Lucius. On attend l'empereur."
+  ],
+  [
+   "C5",
+   "n",
+   "L'empereur arrive. Il a vingt-sept ans. Son surnom veut dire : petite sandale. On l'appelle Caligula."
+  ],
+  [
+   "C6",
+   "n",
+   "On installe les machines de guerre. Les énormes. Celles qui cassent les murs des villes."
+  ],
+  [
+   "C7",
+   "luc",
+   "Chef ? Il n'y a pas d'ennemi."
+  ],
+  [
+   "C8",
+   "chef",
+   "Je vois bien."
+  ],
+  [
+   "D1",
+   "n",
+   "L'empereur monte sur un bateau. Il s'éloigne un peu. Il revient. Il s'assoit sur son trône."
+  ],
+  [
+   "D2",
+   "n",
+   "Plus un bruit. Tout le monde attend l'ordre de bataille."
+  ],
+  [
+   "D3",
+   "n",
+   "Et toi, à ce moment-là, tu fais une seule chose. Une toute petite chose. Tu brilles."
+  ],
+  [
+   "D4",
+   "n",
+   "Juste un peu. Au soleil."
+  ],
+  [
+   "D5",
+   "cai",
+   "Soldats ! Ramassez !"
+  ],
+  [
+   "D6",
+   "luc",
+   "Ramassez quoi ?"
+  ],
+  [
+   "D7",
+   "cai",
+   "Tout !"
+  ],
+  [
+   "E1",
+   "n",
+   "Alors, les meilleurs soldats du monde se baissent."
+  ],
+  [
+   "E2",
+   "vieux",
+   "J'ai fait dix guerres. Et là, je remplis mon casque comme un panier."
+  ],
+  [
+   "E3",
+   "luc",
+   "Chef, celle-là est jolie. Je peux la garder ?"
+  ],
+  [
+   "E4",
+   "chef",
+   "Non ! C'est un trésor de guerre !"
+  ],
+  [
+   "E5",
+   "n",
+   "Lucius te prend dans sa main. Il te souffle dessus. Il te pose dans son casque."
+  ],
+  [
+   "E6",
+   "n",
+   "Deuxième chose bizarre : l'empereur est très content. Il promet de l'argent à tout le monde. Il dit qu'il a battu l'océan."
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Repense à tout. Le sable. Les vagues. Le locataire parti. Et le bruit de la mer."
+  ],
+  [
+   "F3",
+   "n",
+   "Tu es un coquillage."
+  ],
+  [
+   "F4",
+   "luc",
+   "Un tout petit coquillage rose."
+  ],
+  [
+   "F5",
+   "n",
+   "Et une armée entière t'a ramassé. C'est écrit dans un livre romain."
+  ],
+  [
+   "G1",
+   "n",
+   "Mais pourquoi ? Voilà les trois réponses."
+  ],
+  [
+   "G2",
+   "n",
+   "Réponse numéro un. L'empereur est devenu fou, et il croit faire la guerre à la mer."
+  ],
+  [
+   "G3",
+   "n",
+   "Réponse numéro deux. C'est une punition. Les soldats ont eu peur de traverser. Alors, il se moque d'eux."
+  ],
+  [
+   "G4",
+   "cai",
+   "Vous avez peur de l'eau ? Alors jouez dans le sable !"
+  ],
+  [
+   "G5",
+   "n",
+   "Réponse numéro trois. C'est une histoire de mot. En latin, le même mot peut vouloir dire une moule, ou un abri pour les soldats."
+  ],
+  [
+   "G6",
+   "chef",
+   "Il voulait qu'on ramasse les abris ?"
+  ],
+  [
+   "G7",
+   "luc",
+   "Et nous, on a ramassé des moules ?"
+  ],
+  [
+   "H1",
+   "n",
+   "Alors, laquelle est vraie ? Personne n'en est sûr."
+  ],
+  [
+   "H2",
+   "n",
+   "Celui qui raconte l'histoire s'appelle Suétone. Il écrit environ quatre-vingts ans plus tard. Et il n'aime pas du tout Caligula."
+  ],
+  [
+   "H3",
+   "n",
+   "Troisième chose bizarre : quand on n'aime pas quelqu'un, on raconte plus facilement ses bêtises. Même il y a deux mille ans."
+  ],
+  [
+   "H4",
+   "n",
+   "Lucius, le centurion et le vieux soldat, je les ai inventés. L'empereur, la plage et les coquillages, c'est dans le livre."
+  ],
+  [
+   "I1",
+   "n",
+   "Des semaines plus tard, l'empereur envoie son trésor à Rome. Des caisses entières."
+  ],
+  [
+   "I2",
+   "n",
+   "Mais toi, tu n'es pas dedans."
+  ],
+  [
+   "I3",
+   "n",
+   "Lucius t'a caché dans sa sandale. Le soir, il te colle à son oreille."
+  ],
+  [
+   "I4",
+   "luc",
+   "Chut. Écoutez. On entend la guerre."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, tu choisis quelle réponse ? La une, la deux, ou la trois ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

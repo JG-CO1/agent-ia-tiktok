@@ -1,0 +1,295 @@
+{
+ "titre": "La nuit en plein jour !",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "nino": "R89ZQJowZAEgiPNyC3dQ",
+  "roi": "TTtB1x9U8PF0Vgf20IAP",
+  "soldat": "xclXfpLYbMIBNgiHTm8S",
+  "savant": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B5": 0.3,
+  "C1": 0.7,
+  "C5": 0.3,
+  "D1": 0.7,
+  "D5": 0.5,
+  "D6": 0.6,
+  "E1": 0.5,
+  "E5": 0.3,
+  "E7": 0.3,
+  "F1": 0.8,
+  "F3": 0.8,
+  "F4": 0.3,
+  "G1": 0.8,
+  "G5": 0.4,
+  "I1": 0.8,
+  "I4": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B5": 0.3,
+  "C6": 0.3,
+  "D6": 0.9,
+  "E7": 0.3,
+  "F3": 0.7,
+  "F4": 0.4,
+  "I2": 0.3,
+  "I4": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Deux armées se battent. Et d'un coup, il n'y a plus de soleil."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Les chevaux s'arrêtent. Les oiseaux vont se coucher. Et pourtant, la journée n'est pas finie."
+  ],
+  [
+   "A4",
+   "n",
+   "Des milliers de soldats lâchent leurs armes. Parce que tu es passée."
+  ],
+  [
+   "A5",
+   "n",
+   "Et le plus fou, c'est que tu n'as rien vu. Tu passais, c'est tout."
+  ],
+  [
+   "A6",
+   "n",
+   "Qui peut éteindre le soleil sans le faire exprès ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Turquie, il y a plus de deux mille six cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et écoute bien ce qu'un garçon te dit, le soir. C'est un gros indice."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu te promènes. Tu as fait ce chemin des milliards de fois. Tu le connais par cœur."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu es toute ronde. Parfois toute fine. Ça dépend des soirs."
+  ],
+  [
+   "B3",
+   "n",
+   "En bas, un garçon te fait signe. C'est Nino. Il a dix ans. Il garde les chevaux de l'armée."
+  ],
+  [
+   "B4",
+   "nino",
+   "Bonsoir ! Tu es bien maigre, aujourd'hui !"
+  ],
+  [
+   "B5",
+   "n",
+   "Première chose bizarre : tout le monde te connaît. Et personne ne t'a jamais touchée."
+  ],
+  [
+   "C1",
+   "n",
+   "Mais en bas, ça va mal. Deux peuples se font la guerre. Les Lydiens, et les Mèdes."
+  ],
+  [
+   "C2",
+   "n",
+   "Ils se battent depuis cinq ans. Un coup, c'est l'un qui gagne. Un coup, c'est l'autre."
+  ],
+  [
+   "C3",
+   "nino",
+   "Et pourquoi vous vous battez ?"
+  ],
+  [
+   "C4",
+   "soldat",
+   "Euh. Au début, c'était pour une raison. Je crois."
+  ],
+  [
+   "C5",
+   "roi",
+   "Demain, on attaque ! Et cette fois, c'est la dernière !"
+  ],
+  [
+   "C6",
+   "n",
+   "Il a raison. Mais pas du tout comme il le croit."
+  ],
+  [
+   "D1",
+   "n",
+   "Le matin, il fait très beau. Les tambours sonnent. Les lances brillent."
+  ],
+  [
+   "D2",
+   "roi",
+   "En avant !"
+  ],
+  [
+   "D3",
+   "n",
+   "Ça court. Ça crie. La poussière monte. Personne ne regarde le ciel."
+  ],
+  [
+   "D4",
+   "n",
+   "Et toi, là-haut, tu avances. Comme d'habitude. Un tout petit peu de travers."
+  ],
+  [
+   "D5",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "D6",
+   "n",
+   "Tu passes devant."
+  ],
+  [
+   "E1",
+   "n",
+   "La lumière devient grise. Puis bleue. L'air devient froid."
+  ],
+  [
+   "E2",
+   "soldat",
+   "Qui a éteint ?"
+  ],
+  [
+   "E3",
+   "n",
+   "Une étoile s'allume. Au milieu de la journée. Les chevaux se couchent."
+  ],
+  [
+   "E4",
+   "roi",
+   "C'est un signe ! Les dieux sont en colère !"
+  ],
+  [
+   "E5",
+   "nino",
+   "Arrêtez ! Arrêtez tout de suite ! C'est à cause de vous !"
+  ],
+  [
+   "E6",
+   "n",
+   "Et là, un soldat pose sa lance. Puis un autre. Puis dix. Puis mille."
+  ],
+  [
+   "E7",
+   "n",
+   "Deuxième chose bizarre : pour arrêter cinq ans de guerre, il a suffi de quelques minutes sans lumière."
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Repense à tout. Ronde, ou très fine. Le même chemin. Et Nino, qui te dit bonsoir."
+  ],
+  [
+   "F3",
+   "n",
+   "Tu es la Lune."
+  ],
+  [
+   "F4",
+   "nino",
+   "C'était toi ?"
+  ],
+  [
+   "F5",
+   "n",
+   "Oui. Tu es passée juste entre la Terre et le Soleil. Ça s'appelle une éclipse."
+  ],
+  [
+   "G1",
+   "n",
+   "Mais comment une petite Lune peut cacher un énorme Soleil ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Le Soleil est quatre cents fois plus large que toi. Mais il est aussi quatre cents fois plus loin. Alors, vu d'en bas, vous avez la même taille."
+  ],
+  [
+   "G3",
+   "n",
+   "Essaie avec ton pouce. Ferme un œil. Tu peux cacher une maison."
+  ],
+  [
+   "G4",
+   "n",
+   "Mais ne regarde jamais le Soleil sans lunettes spéciales. Même pendant une éclipse. Ça brûle les yeux."
+  ],
+  [
+   "G5",
+   "n",
+   "Cette histoire, c'est un Grec qui l'a racontée. Hérodote. Il dit même qu'un savant, Thalès, avait prévenu tout le monde."
+  ],
+  [
+   "G6",
+   "savant",
+   "Je l'avais dit ! Personne ne m'écoute !"
+  ],
+  [
+   "G7",
+   "n",
+   "Mais attention. Il écrit plus de cent ans après. L'éclipse, les astronomes l'ont retrouvée en calculant ton chemin à l'envers. Le vingt-huit mai."
+  ],
+  [
+   "G8",
+   "n",
+   "Est-ce qu'elle a vraiment arrêté une bataille ? Et est-ce que Thalès l'avait prévue ? Là, les historiens discutent encore."
+  ],
+  [
+   "I1",
+   "n",
+   "Dans l'histoire d'Hérodote, les deux rois font la paix. Et pour être sûrs, ils organisent un mariage."
+  ],
+  [
+   "I2",
+   "n",
+   "Le fils de l'un épouse la fille de l'autre. Troisième chose bizarre : tu as éteint la lumière, et tout le monde a fini par danser."
+  ],
+  [
+   "I3",
+   "n",
+   "Nino, je l'ai inventé. Mais le soir, je suis sûre que quelqu'un t'a regardée, et qu'il t'a dit :"
+  ],
+  [
+   "I4",
+   "nino",
+   "Merci. Et reviens quand tu veux. Mais préviens, la prochaine fois !"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, tu ferais quoi, si le soleil s'éteignait en pleine journée ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

@@ -1,0 +1,70 @@
+= Un impôt sur ça ?!
+@ n hugo NARRATEUR
+@ boris papa BORIS
+@ katia fille KATIA
+@ garde garde LE GARDE
+@ tsar jeune LE TSAR
+@ vieux vieux LE VIEUX CHARPENTIER
+# L'accroche
+A1 n Dans tout ce pays, des millions d'hommes vont payer. À cause de toi.
+A2 n Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas.
+A3 n Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux.
+.3 A4 n Des hommes pleurent pour te garder. D'autres te cachent sous leur manteau.
+A5 n Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche.
+A6 n Qu'est-ce que tu as de si terrible ? Et qui es-tu ?|.2
+.25 A7 n Pour le savoir, tu pars en Russie, en mille six cent quatre-vingt-dix-huit.
+A8 n Et regarde bien où tu habites. Tu es au milieu de l'image depuis le début.
+# Le marchand
+2.4 B1 n Il neige sur Moscou. Et toi, tu as bien chaud. Tu vis chez Boris, le marchand.
+B2 n Tu le suis partout. Au marché. À table. Même dans son lit.
+B3 katia Papa, tu as encore de la soupe dedans !
+B4 boris Laisse, ma Katia. Je la garde pour ce soir.
+.3 B5 n Première chose bizarre : il te peigne tous les matins. Et il te parle.|.3
+B6 n Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme.
+# Le retour du tsar
+.7 C1 n Un jour de septembre, le tsar rentre de voyage. Il s'appelle Pierre. Il est immense.
+C2 n Il a visité toute l'Europe. Il a vu des bateaux, des usines. Et il a remarqué quelque chose.
+.3 C3 tsar Là-bas, personne n'en a ! Ici, tout le monde en a ! On a l'air vieux !
+C4 n Ses amis viennent lui dire bonjour. Ils sourient. Ils ouvrent les bras.
+.3 C5 tsar Ne bougez plus.|.5
+.4 C6 n Clac. Clac. Clac.|.5
+C7 n Deuxième chose bizarre : le chef de tout un pays fait le coiffeur. Et personne n'ose rigoler.|.3
+# Une toute petite chose
+.7 D1 n Boris rentre chez lui en courant. Il ferme la porte. Il ferme les volets.
+D2 boris Ils ne t'auront pas !
+D3 n Et toi, cette nuit-là, tu fais une seule chose. Une toute petite chose.
+.6 D4 n Tu pousses.|.8
+D5 n Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis.
+# Le garde
+.7 E1 n Le lendemain, un garde attend au coin de la rue. Il a une grande boîte.
+E2 garde Halte ! Vous, là ! Vous avez ça sur vous. Il faut payer !
+E3 boris Payer ? Mais c'est à moi ! C'est moi qui l'ai fabriquée !
+E4 garde Cent roubles par an pour un riche marchand. Un petit sou pour un paysan. Ou alors, clac.
+.3 E5 n Cent roubles, c'est énorme. Boris te regarde dans le miroir. Il regarde sa bourse. Il te regarde encore.
+.4 E6 boris Bon. Je paie.|.4
+E7 n Le garde lui donne une pièce en métal. C'est ton ticket. Sans elle, on te coupe.
+.3 E8 n Troisième chose bizarre : sur la pièce, il y a ton portrait. Juste toi. Sans la tête de Boris.|.3
+# Le secret
+.8 F1 n Alors, qui es-tu ?
+F2 n Repense à tout. La soupe. Le peigne. Les ciseaux. Et la nuit, tu pousses.
+.8 F3 n Tu es une barbe.|.7
+.3 F4 katia La plus belle barbe de Moscou !|.4
+F5 n Oui. Il y a eu un vrai impôt sur les barbes.
+# L'explication
+.8 G1 n Mais pourquoi le tsar te détestait autant ?
+G2 n Il voulait changer tout le pays. Vite. Les habits, les bateaux, l'armée. Et toi, tu étais facile à voir.
+G3 n Une barbe, ça se remarque de loin. Alors il t'a choisie. Couper les barbes, c'était dire : maintenant, tout change.
+G4 n Mais pour beaucoup de Russes, te perdre, c'était perdre une partie de leur foi.
+G5 n Un ingénieur anglais a même rencontré un vieux charpentier, qui venait d'être rasé. Et il avait gardé sa barbe.
+.3 G6 vieux Je la veux dans mon cercueil. Là-haut, il faudra bien que je m'explique.|.4
+G7 n Et tu sais combien de temps cet impôt a duré ? Plus de soixante-dix ans. Le tsar était mort depuis longtemps.
+G8 n Boris, Katia et le garde, je les ai inventés. Mais le tsar aux ciseaux, l'impôt et les pièces, c'est vrai. Il en reste dans des musées.
+# Le printemps
+.8 I1 n Le printemps arrive. Boris n'a plus assez de roubles pour l'année suivante.
+I2 katia Papa. Et si on la coupait nous-mêmes ?
+.4 I3 n Clac.|.6
+.3 I4 katia Oh ! Papa ! Tu as un menton !|.5
+I5 boris J'ai froid.|.4
+I6 n Mais ne t'inquiète pas. Demain matin, tu seras déjà revenue.
+# La question
+.6 K1 n Et toi, on mettrait un impôt sur quoi, chez toi ? Dis-le-moi en commentaire.

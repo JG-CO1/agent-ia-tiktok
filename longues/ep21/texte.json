@@ -1,0 +1,324 @@
+{
+ "titre": "Un nœud de trop",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "illa": "FvmvwvObRqIHojkEGh5N",
+  "tayta": "OKpKhTrwN6S16IfQTHzZ",
+  "maitre": "5Qfm4RqcAer0xoyWtoHC",
+  "chef": "TTtB1x9U8PF0Vgf20IAP",
+  "coureur": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B5": 0.3,
+  "C1": 0.7,
+  "C5": 0.3,
+  "C6": 0.3,
+  "D1": 0.7,
+  "D6": 0.6,
+  "E1": 0.7,
+  "E3": 0.4,
+  "E4": 0.3,
+  "E7": 0.3,
+  "F1": 0.8,
+  "F3": 0.8,
+  "G1": 0.8,
+  "G4": 0.3,
+  "G6": 0.3,
+  "H1": 0.8,
+  "I1": 0.8,
+  "I2": 0.4,
+  "I5": 0.4,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B5": 0.3,
+  "C5": 0.4,
+  "C6": 0.3,
+  "D6": 0.9,
+  "E3": 0.3,
+  "E4": 0.5,
+  "E7": 0.6,
+  "F3": 0.7,
+  "G3": 0.4,
+  "G4": 0.5,
+  "G6": 0.3,
+  "I2": 0.6,
+  "I5": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Tout ce village doit porter une montagne de pommes de terre."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Hier, il en fallait dix sacs. Ce matin, il en faut cent."
+  ],
+  [
+   "A4",
+   "n",
+   "Personne n'a crié. Personne n'a volé. Toi, tu as juste glissé. De la largeur d'une main."
+  ],
+  [
+   "A5",
+   "n",
+   "Et maintenant, les grands-mères portent. Les enfants portent. Même le lama fait la tête."
+  ],
+  [
+   "A6",
+   "n",
+   "Comment quelqu'un d'aussi petit peut commander à tout un village ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars dans les montagnes du Pérou, chez les Incas, il y a plus de cinq cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien tout ce qui pend. La réponse est accrochée quelque part."
+  ],
+  [
+   "B1",
+   "n",
+   "Le soleil se lève. Il fait froid. Il y a des escaliers de champs, jusqu'aux nuages."
+  ],
+  [
+   "B2",
+   "n",
+   "Ici vit Illa. Elle a neuf ans. Elle sait courir, elle sait filer la laine, et elle compte plus vite que son père."
+  ],
+  [
+   "B3",
+   "illa",
+   "Papa, combien de sacs, cette année ?"
+  ],
+  [
+   "B4",
+   "tayta",
+   "Dix, comme d'habitude. Pour la maison de l'empereur."
+  ],
+  [
+   "B5",
+   "n",
+   "Première chose bizarre : chez les Incas, il n'y a pas d'argent. L'impôt, on le paie en travaillant."
+  ],
+  [
+   "B6",
+   "n",
+   "On construit des routes. On cultive. On tisse. Et on remplit les grandes réserves de l'empereur."
+  ],
+  [
+   "C1",
+   "n",
+   "Le maître arrive. Il a des cheveux blancs, et des doigts très rapides."
+  ],
+  [
+   "C2",
+   "maitre",
+   "Silence. Je compte."
+  ],
+  [
+   "C3",
+   "n",
+   "Il compte les familles. Il compte les champs. Il compte les sacs. Et il ne note rien. Pas un mot."
+  ],
+  [
+   "C4",
+   "illa",
+   "Il a oublié d'écrire, non ?"
+  ],
+  [
+   "C5",
+   "tayta",
+   "Personne n'écrit, ici."
+  ],
+  [
+   "C6",
+   "n",
+   "Deuxième chose bizarre : cet empire a des millions d'habitants. Et on n'y a jamais trouvé un seul livre."
+  ],
+  [
+   "C7",
+   "n",
+   "Le maître termine. Il est content de toi. Il te serre très fort. Et il te confie au coureur."
+  ],
+  [
+   "D1",
+   "coureur",
+   "C'est parti !"
+  ],
+  [
+   "D2",
+   "n",
+   "Il court sur la route. Il traverse un pont de corde. Il souffle dans un gros coquillage."
+  ],
+  [
+   "D3",
+   "n",
+   "Un autre coureur attend déjà. Il t'attrape. Il repart. Puis un autre. Puis un autre."
+  ],
+  [
+   "D4",
+   "n",
+   "Tu voles de main en main. Tu descends. Tu montes. Tu sautes. Et on tire un peu sur toi."
+  ],
+  [
+   "D5",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "D6",
+   "n",
+   "Tu glisses vers le haut."
+  ],
+  [
+   "E1",
+   "n",
+   "Quelques jours plus tard, l'envoyé de l'empereur arrive au village. Il a l'air très sérieux."
+  ],
+  [
+   "E2",
+   "chef",
+   "Vous devez cent sacs."
+  ],
+  [
+   "E3",
+   "tayta",
+   "Dix."
+  ],
+  [
+   "E4",
+   "chef",
+   "Cent. C'est marqué là."
+  ],
+  [
+   "E5",
+   "n",
+   "Et il te montre du doigt. Tout le monde se penche. Illa fronce les sourcils."
+  ],
+  [
+   "E6",
+   "n",
+   "Alors, on porte. Un jour. Deux jours. Trois jours. Le village entier monte et descend la montagne."
+  ],
+  [
+   "E7",
+   "illa",
+   "Attendez ! Il n'est pas à sa place !"
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Repense à tout. On te serre. On te tire. On te touche avec les doigts. Et tu glisses."
+  ],
+  [
+   "F3",
+   "n",
+   "Tu es un nœud."
+  ],
+  [
+   "F4",
+   "n",
+   "Un nœud sur une corde. Et ces cordes, chez les Incas, c'était la mémoire de tout l'empire."
+  ],
+  [
+   "G1",
+   "n",
+   "Ça s'appelle un quipu. Une grande ficelle, avec plein d'autres ficelles qui pendent. Et sur chacune, des nœuds."
+  ],
+  [
+   "G2",
+   "n",
+   "Tout en bas, ce sont les unités. Un peu plus haut, les dizaines. Encore plus haut, les centaines."
+  ],
+  [
+   "G3",
+   "n",
+   "Donc un nœud au milieu, ça veut dire dix. Le même nœud, un étage plus haut ?"
+  ],
+  [
+   "G4",
+   "illa",
+   "Cent !"
+  ],
+  [
+   "G5",
+   "n",
+   "Voilà. Tu n'as pas changé. Tu as juste changé d'étage. Comme quand on ajoute un zéro."
+  ],
+  [
+   "G6",
+   "n",
+   "Troisième chose bizarre : nos chiffres font pareil. Un un tout seul, c'est petit. Le même, un peu plus à gauche, et tu es riche."
+  ],
+  [
+   "H1",
+   "n",
+   "Illa, son père, le coureur et ta glissade, je les ai inventés. Les cordes, les coureurs et le travail pour l'empereur, c'est vrai."
+  ],
+  [
+   "H2",
+   "n",
+   "On a retrouvé des centaines de ces cordes. Les savants savent lire les nombres. Mais pas ce qu'ils comptent."
+  ],
+  [
+   "H3",
+   "n",
+   "Cent quoi ? Cent sacs ? Cent lamas ? Cent bisous ? On ne sait pas."
+  ],
+  [
+   "H4",
+   "n",
+   "Et certains savants pensent que des cordes racontaient aussi des histoires. Personne n'a encore trouvé la clé."
+  ],
+  [
+   "I1",
+   "n",
+   "Le maître revient. Il te regarde. Il regarde le village, tout rouge, tout fatigué."
+  ],
+  [
+   "I2",
+   "maitre",
+   "Oh."
+  ],
+  [
+   "I3",
+   "n",
+   "Il te défait. Il te refait. Un étage plus bas. Et cette fois, il serre très, très fort."
+  ],
+  [
+   "I4",
+   "tayta",
+   "Et les quatre-vingt-dix autres sacs ?"
+  ],
+  [
+   "I5",
+   "illa",
+   "On mange de la purée ?"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à ton avis, qu'est-ce qu'elles racontent, ces cordes ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

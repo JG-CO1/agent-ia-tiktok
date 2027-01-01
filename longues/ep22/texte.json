@@ -1,0 +1,339 @@
+{
+ "titre": "Fausse alerte !",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "roi": "xclXfpLYbMIBNgiHTm8S",
+  "reine": "t8BrjWUT5Z23DLLBzbuY",
+  "general": "TTtB1x9U8PF0Vgf20IAP",
+  "mei": "FvmvwvObRqIHojkEGh5N",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B5": 0.3,
+  "C1": 0.7,
+  "C3": 0.4,
+  "D1": 0.7,
+  "D4": 0.6,
+  "D8": 0.4,
+  "D9": 0.3,
+  "D10": 0.3,
+  "E1": 0.7,
+  "E4": 0.3,
+  "E5": 0.3,
+  "F1": 0.8,
+  "F2": 0.3,
+  "F4": 0.4,
+  "G1": 0.8,
+  "G2": 0.6,
+  "G4": 0.5,
+  "H1": 0.8,
+  "H4": 0.3,
+  "H5": 0.3,
+  "H6": 0.3,
+  "I1": 0.8,
+  "I3": 0.5,
+  "I4": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B5": 0.3,
+  "C3": 0.5,
+  "C5": 0.3,
+  "D4": 0.9,
+  "D8": 0.5,
+  "D9": 0.4,
+  "D10": 0.5,
+  "E1": 0.3,
+  "E5": 0.5,
+  "F2": 0.5,
+  "F4": 0.9,
+  "G2": 0.6,
+  "G4": 0.6,
+  "H4": 0.4,
+  "H5": 0.5,
+  "H6": 0.3,
+  "I3": 0.4,
+  "I4": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Toute une armée court vers une guerre. Il n'y a pas de guerre."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Ils ont quitté leur lit. Ils ont couru toute la nuit. Et en arrivant, quelqu'un rigole."
+  ],
+  [
+   "A4",
+   "n",
+   "Une fois, c'est drôle. Deux fois, c'est énervant. Trois fois, ça fait tomber un roi."
+  ],
+  [
+   "A5",
+   "n",
+   "Et toi, tu n'as fait qu'une chose. Ce que tu fais toujours."
+  ],
+  [
+   "A6",
+   "n",
+   "Qu'est-ce que c'est ? Et pourquoi tout le monde t'a cru ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Chine, il y a presque deux mille huit cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et garde une question dans ta poche : qui raconte cette histoire ?"
+  ],
+  [
+   "B1",
+   "n",
+   "Tu dors, tout en haut d'une tour. Il y a du vent. Tu n'es pas encore né, en fait."
+  ],
+  [
+   "B2",
+   "n",
+   "À côté de toi, il y a une montagne de bois. Et une petite fille, Mei. Son grand-père est gardien."
+  ],
+  [
+   "B3",
+   "mei",
+   "Et si on le réveille pour rien ?"
+  ],
+  [
+   "B4",
+   "vieux",
+   "Jamais, Mei. Jamais ! Si lui se réveille, c'est que l'ennemi arrive."
+  ],
+  [
+   "B5",
+   "n",
+   "Première chose bizarre : ton travail, c'est de ne jamais travailler."
+  ],
+  [
+   "B6",
+   "n",
+   "Et au loin, sur chaque colline, il y a une autre tour. Et dans chaque tour, un de tes frères."
+  ],
+  [
+   "C1",
+   "n",
+   "Au palais, le roi a un problème. La reine ne rit jamais."
+  ],
+  [
+   "C2",
+   "n",
+   "Il a essayé les musiciens. Il a essayé les acrobates. Il a essayé de tomber dans la soupe."
+  ],
+  [
+   "C3",
+   "reine",
+   "Non."
+  ],
+  [
+   "C4",
+   "roi",
+   "Je donnerais tout mon or pour un seul petit rire !"
+  ],
+  [
+   "C5",
+   "n",
+   "Et là, il regarde par la fenêtre. Il voit la tour. Il a une idée. Une très, très mauvaise idée."
+  ],
+  [
+   "D1",
+   "vieux",
+   "Majesté ! Il n'y a pas d'ennemi !"
+  ],
+  [
+   "D2",
+   "roi",
+   "Je sais. Allez-y !"
+  ],
+  [
+   "D3",
+   "n",
+   "Alors toi, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "D4",
+   "n",
+   "Tu t'allumes."
+  ],
+  [
+   "D5",
+   "n",
+   "Et sur la colline d'en face, ton frère te voit. Il s'allume. Et le suivant. Et le suivant. Jusqu'au bout du pays."
+  ],
+  [
+   "D6",
+   "general",
+   "Debout ! Aux armes ! Le roi est attaqué !"
+  ],
+  [
+   "D7",
+   "n",
+   "Des milliers d'hommes arrivent, tout essoufflés. Un casque à l'envers. Une seule chaussure."
+  ],
+  [
+   "D8",
+   "general",
+   "Où est l'ennemi ?"
+  ],
+  [
+   "D9",
+   "roi",
+   "Il n'y en a pas !"
+  ],
+  [
+   "D10",
+   "n",
+   "Et la reine éclate de rire."
+  ],
+  [
+   "E1",
+   "n",
+   "Deuxième chose bizarre : le roi est si heureux qu'il recommence."
+  ],
+  [
+   "E2",
+   "n",
+   "Tu t'allumes. Ils courent. Elle rit."
+  ],
+  [
+   "E3",
+   "n",
+   "Tu t'allumes. Ils marchent. Elle sourit."
+  ],
+  [
+   "E4",
+   "n",
+   "Tu t'allumes. Et cette fois, à l'autre bout du pays, quelqu'un se retourne dans son lit."
+  ],
+  [
+   "E5",
+   "general",
+   "Encore une blague. Dors."
+  ],
+  [
+   "F1",
+   "n",
+   "Et un matin, Mei regarde l'horizon."
+  ],
+  [
+   "F2",
+   "mei",
+   "Grand-père. C'est quoi, toute cette poussière ?"
+  ],
+  [
+   "F3",
+   "n",
+   "Cette fois, c'est vrai. L'ennemi arrive. On t'allume. Tu n'as jamais brillé aussi fort."
+  ],
+  [
+   "F4",
+   "n",
+   "Un frère te répond. Puis un autre. Et personne ne vient."
+  ],
+  [
+   "F5",
+   "n",
+   "Le roi perd sa ville. Il perd son royaume. Et il perd la vie."
+  ],
+  [
+   "G1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Tu es un feu. Le feu d'alarme."
+  ],
+  [
+   "G3",
+   "n",
+   "Et cette histoire, on la raconte en Chine depuis plus de deux mille ans. Pour apprendre aux enfants à ne pas crier pour rien."
+  ],
+  [
+   "G4",
+   "n",
+   "Mais est-ce qu'elle est vraie ?"
+  ],
+  [
+   "H1",
+   "n",
+   "Rappelle-toi la question dans ta poche. Qui raconte ? Un grand historien. Sauf qu'il écrit environ sept cents ans plus tard."
+  ],
+  [
+   "H2",
+   "n",
+   "Et il y a presque vingt ans, une université chinoise a reçu de très vieilles lamelles de bambou, couvertes d'écriture."
+  ],
+  [
+   "H3",
+   "n",
+   "Elles racontent la fin du même roi. Et il n'y a pas de tour. Pas de feu. Pas de blague."
+  ],
+  [
+   "H4",
+   "n",
+   "Il y a un roi qui attaque le mauvais voisin. Et qui perd."
+  ],
+  [
+   "H5",
+   "reine",
+   "Donc, ce n'était pas ma faute ?"
+  ],
+  [
+   "H6",
+   "n",
+   "Troisième chose bizarre : pendant des siècles, on a accusé une reine, parce qu'elle avait ri."
+  ],
+  [
+   "H7",
+   "n",
+   "Mei, son grand-père et le général, je les ai inventés. Le roi You et sa défaite, c'est vrai. Les feux, c'est sans doute une légende."
+  ],
+  [
+   "I1",
+   "n",
+   "Sur la tour, tout est calme. Mei pose une couverture sur le tas de bois."
+  ],
+  [
+   "I2",
+   "mei",
+   "Dors. Je te réveille si c'est vrai."
+  ],
+  [
+   "I3",
+   "vieux",
+   "Mei ! Le dîner est prêt !"
+  ],
+  [
+   "I4",
+   "mei",
+   "C'est vrai, ou c'est une blague ?"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, tu as déjà fait une blague qui a mal tourné ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

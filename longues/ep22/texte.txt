@@ -1,0 +1,72 @@
+= Fausse alerte !
+@ n jeanne NARRATRICE
+@ roi jeune LE ROI
+@ reine femme LA REINE
+@ general garde LE GÉNÉRAL
+@ mei fille MEI
+@ vieux vieux LE VIEUX GARDIEN
+# L'accroche
+A1 n Toute une armée court vers une guerre. Il n'y a pas de guerre.
+A2 n À cause de toi.|.35
+A3 n Ils ont quitté leur lit. Ils ont couru toute la nuit. Et en arrivant, quelqu'un rigole.
+A4 n Une fois, c'est drôle. Deux fois, c'est énervant. Trois fois, ça fait tomber un roi.
+A5 n Et toi, tu n'as fait qu'une chose. Ce que tu fais toujours.
+A6 n Qu'est-ce que c'est ? Et pourquoi tout le monde t'a cru ?|.2
+.25 A7 n Pour le savoir, tu pars en Chine, il y a presque deux mille huit cents ans.
+A8 n Et garde une question dans ta poche : qui raconte cette histoire ?
+# La tour
+2.4 B1 n Tu dors, tout en haut d'une tour. Il y a du vent. Tu n'es pas encore né, en fait.
+B2 n À côté de toi, il y a une montagne de bois. Et une petite fille, Mei. Son grand-père est gardien.
+B3 mei Et si on le réveille pour rien ?
+B4 vieux Jamais, Mei. Jamais ! Si lui se réveille, c'est que l'ennemi arrive.
+.3 B5 n Première chose bizarre : ton travail, c'est de ne jamais travailler.|.3
+B6 n Et au loin, sur chaque colline, il y a une autre tour. Et dans chaque tour, un de tes frères.
+# La reine triste
+.7 C1 n Au palais, le roi a un problème. La reine ne rit jamais.
+C2 n Il a essayé les musiciens. Il a essayé les acrobates. Il a essayé de tomber dans la soupe.
+.4 C3 reine Non.|.5
+C4 roi Je donnerais tout mon or pour un seul petit rire !
+C5 n Et là, il regarde par la fenêtre. Il voit la tour. Il a une idée. Une très, très mauvaise idée.|.3
+# La première fois
+.7 D1 vieux Majesté ! Il n'y a pas d'ennemi !
+D2 roi Je sais. Allez-y !
+D3 n Alors toi, tu fais une seule chose. Une toute petite chose.
+.6 D4 n Tu t'allumes.|.9
+D5 n Et sur la colline d'en face, ton frère te voit. Il s'allume. Et le suivant. Et le suivant. Jusqu'au bout du pays.
+D6 general Debout ! Aux armes ! Le roi est attaqué !
+D7 n Des milliers d'hommes arrivent, tout essoufflés. Un casque à l'envers. Une seule chaussure.
+.4 D8 general Où est l'ennemi ?|.5
+.3 D9 roi Il n'y en a pas !|.4
+.3 D10 n Et la reine éclate de rire.|.5
+# Encore
+.7 E1 n Deuxième chose bizarre : le roi est si heureux qu'il recommence.|.3
+E2 n Tu t'allumes. Ils courent. Elle rit.
+E3 n Tu t'allumes. Ils marchent. Elle sourit.
+.3 E4 n Tu t'allumes. Et cette fois, à l'autre bout du pays, quelqu'un se retourne dans son lit.
+.3 E5 general Encore une blague. Dors.|.5
+# Le vrai jour
+.8 F1 n Et un matin, Mei regarde l'horizon.
+.3 F2 mei Grand-père. C'est quoi, toute cette poussière ?|.5
+F3 n Cette fois, c'est vrai. L'ennemi arrive. On t'allume. Tu n'as jamais brillé aussi fort.
+.4 F4 n Un frère te répond. Puis un autre. Et personne ne vient.|.9
+F5 n Le roi perd sa ville. Il perd son royaume. Et il perd la vie.
+# Le secret
+.8 G1 n Alors, qui es-tu ?
+.6 G2 n Tu es un feu. Le feu d'alarme.|.6
+G3 n Et cette histoire, on la raconte en Chine depuis plus de deux mille ans. Pour apprendre aux enfants à ne pas crier pour rien.
+.5 G4 n Mais est-ce qu'elle est vraie ?|.6
+# L'enquête
+.8 H1 n Rappelle-toi la question dans ta poche. Qui raconte ? Un grand historien. Sauf qu'il écrit environ sept cents ans plus tard.
+H2 n Et il y a presque vingt ans, une université chinoise a reçu de très vieilles lamelles de bambou, couvertes d'écriture.
+H3 n Elles racontent la fin du même roi. Et il n'y a pas de tour. Pas de feu. Pas de blague.
+.3 H4 n Il y a un roi qui attaque le mauvais voisin. Et qui perd.|.4
+.3 H5 reine Donc, ce n'était pas ma faute ?|.5
+.3 H6 n Troisième chose bizarre : pendant des siècles, on a accusé une reine, parce qu'elle avait ri.|.3
+H7 n Mei, son grand-père et le général, je les ai inventés. Le roi You et sa défaite, c'est vrai. Les feux, c'est sans doute une légende.
+# Le soir
+.8 I1 n Sur la tour, tout est calme. Mei pose une couverture sur le tas de bois.
+I2 mei Dors. Je te réveille si c'est vrai.
+.5 I3 vieux Mei ! Le dîner est prêt !|.4
+.3 I4 mei C'est vrai, ou c'est une blague ?|.5
+# La question
+.6 K1 n Et toi, tu as déjà fait une blague qui a mal tourné ? Dis-le-moi en commentaire.

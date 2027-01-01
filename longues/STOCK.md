@@ -18,3 +18,22 @@ Même règle partout : une seule action, tout le monde en paie le prix, et la vr
 | 14 | Une guerre pour ça ?! | Italie, 1325 | deux armées figées, et un seau qui vole au ralenti entre elles | tu te laisses emporter | un seau, innocent | POUR ÇA ?!?! | 5 min 14 | 3 939 |
 
 Crédits : 23 388 dépensés pour toutes les voix des épisodes 3 à 14, sur 53 133 autorisés. La colonne donne l'ancien maximum, pas le prix réel.
+
+# Le deuxième stock : épisodes 15 à 24
+
+Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits restants, sans aucun achat. Textes écrits, minutés, faits vérifiés (`epNN/sources.md`). **Voix pas encore faites.** Solde voix lu le 1er janvier : 39 095, partagé avec les Shorts ; le relire avant chaque lot.
+
+| # | Titre | Où et quand | Toute première image | Ton action | Qui tu es (secret) | Phrase rouge | Durée prévue | Caractères |
+|---|---|---|---|---|---|---|---|---|
+| 15 | Un impôt sur ça ?! | Russie, 1698 | une barbe géante traverse Moscou, poursuivie par des ciseaux | tu pousses | une barbe | COMBIEN ?!?! | 4 min 42 | 3425 |
+| 16 | La nuit en plein jour ! | Turquie, 585 av. J.-C. | le soleil s'éteint au milieu d'une bataille | tu passes devant | la Lune | QUI A ÉTEINT ?!?! | 4 min 34 | 3404 |
+| 17 | Guerre à la mer ?! | Gaule, an 40 | des légionnaires attaquent une vague géante à l'épée | tu brilles | un coquillage | CONTRE LA MER ?!?! | 4 min 43 | 3463 |
+| 18 | Au tribunal ! | Savoie, 1587 | un tribunal entier devant une feuille vide | croc | un charançon vert | COUPABLE ?!?! | 4 min 37 | 3371 |
+| 19 | La statue marche ?! | Île de Pâques | un géant de pierre se dandine sur la route | tu penches trop | une statue moaï | ELLE MARCHE ?!?! | 4 min 40 | 3408 |
+| 20 | Il voit dans le noir ?! | Angleterre, 1940 | un pilote aux yeux qui brillent dans la nuit, sous une pluie de carottes | tu es dans l'assiette | une carotte (et un radar) | C'EST UN MENSONGE ?!?! | 4 min 42 | 3436 |
+| 21 | Un nœud de trop | Pérou inca | une montagne de pommes de terre portée par un village et un lama fâché | tu glisses | un nœud de quipu | 100 SACS ?!?! | 4 min 56 | 3598 |
+| 22 | Fausse alerte ! | Chine, 771 av. J.-C. | une armée en pyjama arrive devant une reine qui rit | tu t'allumes | un feu d'alarme | C'ÉTAIT UNE BLAGUE ?!?! | 4 min 37 | 3297 |
+| 23 | Hors de prix ! | Pays-Bas, 1637 | une maison entière posée sur une balance, contre un petit sac | tu tombes malade | une tulipe malade | UNE MAISON POUR ÇA ?!?! | 4 min 44 | 3444 |
+| 24 | Les chèvres dansent ! | Éthiopie, puis Londres | des chèvres dansent debout au clair de lune | tu te laisses croquer | un grain de café | ELLES ONT MANGÉ QUOI ?!?! | 4 min 54 | 3527 |
+
+Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.

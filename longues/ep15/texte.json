@@ -1,0 +1,324 @@
+{
+ "titre": "Un impôt sur ça ?!",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "boris": "OKpKhTrwN6S16IfQTHzZ",
+  "katia": "FvmvwvObRqIHojkEGh5N",
+  "garde": "TTtB1x9U8PF0Vgf20IAP",
+  "tsar": "xclXfpLYbMIBNgiHTm8S",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {
+  "A4": 0.3,
+  "A7": 0.25,
+  "B1": 2.4,
+  "B5": 0.3,
+  "C1": 0.7,
+  "C3": 0.3,
+  "C5": 0.3,
+  "C6": 0.4,
+  "D1": 0.7,
+  "D4": 0.6,
+  "E1": 0.7,
+  "E5": 0.3,
+  "E6": 0.4,
+  "E8": 0.3,
+  "F1": 0.8,
+  "F3": 0.8,
+  "F4": 0.3,
+  "G1": 0.8,
+  "G6": 0.3,
+  "I1": 0.8,
+  "I3": 0.4,
+  "I4": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A6": 0.2,
+  "B5": 0.3,
+  "C5": 0.5,
+  "C6": 0.5,
+  "C7": 0.3,
+  "D4": 0.8,
+  "E6": 0.4,
+  "E8": 0.3,
+  "F3": 0.7,
+  "F4": 0.4,
+  "G6": 0.4,
+  "I3": 0.6,
+  "I4": 0.5,
+  "I5": 0.4
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Dans tout ce pays, des millions d'hommes vont payer. À cause de toi."
+  ],
+  [
+   "A2",
+   "n",
+   "Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas."
+  ],
+  [
+   "A3",
+   "n",
+   "Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux."
+  ],
+  [
+   "A4",
+   "n",
+   "Des hommes pleurent pour te garder. D'autres te cachent sous leur manteau."
+  ],
+  [
+   "A5",
+   "n",
+   "Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche."
+  ],
+  [
+   "A6",
+   "n",
+   "Qu'est-ce que tu as de si terrible ? Et qui es-tu ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Russie, en mille six cent quatre-vingt-dix-huit."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien où tu habites. Tu es au milieu de l'image depuis le début."
+  ],
+  [
+   "B1",
+   "n",
+   "Il neige sur Moscou. Et toi, tu as bien chaud. Tu vis chez Boris, le marchand."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu le suis partout. Au marché. À table. Même dans son lit."
+  ],
+  [
+   "B3",
+   "katia",
+   "Papa, tu as encore de la soupe dedans !"
+  ],
+  [
+   "B4",
+   "boris",
+   "Laisse, ma Katia. Je la garde pour ce soir."
+  ],
+  [
+   "B5",
+   "n",
+   "Première chose bizarre : il te peigne tous les matins. Et il te parle."
+  ],
+  [
+   "B6",
+   "n",
+   "Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme."
+  ],
+  [
+   "C1",
+   "n",
+   "Un jour de septembre, le tsar rentre de voyage. Il s'appelle Pierre. Il est immense."
+  ],
+  [
+   "C2",
+   "n",
+   "Il a visité toute l'Europe. Il a vu des bateaux, des usines. Et il a remarqué quelque chose."
+  ],
+  [
+   "C3",
+   "tsar",
+   "Là-bas, personne n'en a ! Ici, tout le monde en a ! On a l'air vieux !"
+  ],
+  [
+   "C4",
+   "n",
+   "Ses amis viennent lui dire bonjour. Ils sourient. Ils ouvrent les bras."
+  ],
+  [
+   "C5",
+   "tsar",
+   "Ne bougez plus."
+  ],
+  [
+   "C6",
+   "n",
+   "Clac. Clac. Clac."
+  ],
+  [
+   "C7",
+   "n",
+   "Deuxième chose bizarre : le chef de tout un pays fait le coiffeur. Et personne n'ose rigoler."
+  ],
+  [
+   "D1",
+   "n",
+   "Boris rentre chez lui en courant. Il ferme la porte. Il ferme les volets."
+  ],
+  [
+   "D2",
+   "boris",
+   "Ils ne t'auront pas !"
+  ],
+  [
+   "D3",
+   "n",
+   "Et toi, cette nuit-là, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "D4",
+   "n",
+   "Tu pousses."
+  ],
+  [
+   "D5",
+   "n",
+   "Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis."
+  ],
+  [
+   "E1",
+   "n",
+   "Le lendemain, un garde attend au coin de la rue. Il a une grande boîte."
+  ],
+  [
+   "E2",
+   "garde",
+   "Halte ! Vous, là ! Vous avez ça sur vous. Il faut payer !"
+  ],
+  [
+   "E3",
+   "boris",
+   "Payer ? Mais c'est à moi ! C'est moi qui l'ai fabriquée !"
+  ],
+  [
+   "E4",
+   "garde",
+   "Cent roubles par an pour un riche marchand. Un petit sou pour un paysan. Ou alors, clac."
+  ],
+  [
+   "E5",
+   "n",
+   "Cent roubles, c'est énorme. Boris te regarde dans le miroir. Il regarde sa bourse. Il te regarde encore."
+  ],
+  [
+   "E6",
+   "boris",
+   "Bon. Je paie."
+  ],
+  [
+   "E7",
+   "n",
+   "Le garde lui donne une pièce en métal. C'est ton ticket. Sans elle, on te coupe."
+  ],
+  [
+   "E8",
+   "n",
+   "Troisième chose bizarre : sur la pièce, il y a ton portrait. Juste toi. Sans la tête de Boris."
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Repense à tout. La soupe. Le peigne. Les ciseaux. Et la nuit, tu pousses."
+  ],
+  [
+   "F3",
+   "n",
+   "Tu es une barbe."
+  ],
+  [
+   "F4",
+   "katia",
+   "La plus belle barbe de Moscou !"
+  ],
+  [
+   "F5",
+   "n",
+   "Oui. Il y a eu un vrai impôt sur les barbes."
+  ],
+  [
+   "G1",
+   "n",
+   "Mais pourquoi le tsar te détestait autant ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Il voulait changer tout le pays. Vite. Les habits, les bateaux, l'armée. Et toi, tu étais facile à voir."
+  ],
+  [
+   "G3",
+   "n",
+   "Une barbe, ça se remarque de loin. Alors il t'a choisie. Couper les barbes, c'était dire : maintenant, tout change."
+  ],
+  [
+   "G4",
+   "n",
+   "Mais pour beaucoup de Russes, te perdre, c'était perdre une partie de leur foi."
+  ],
+  [
+   "G5",
+   "n",
+   "Un ingénieur anglais a même rencontré un vieux charpentier, qui venait d'être rasé. Et il avait gardé sa barbe."
+  ],
+  [
+   "G6",
+   "vieux",
+   "Je la veux dans mon cercueil. Là-haut, il faudra bien que je m'explique."
+  ],
+  [
+   "G7",
+   "n",
+   "Et tu sais combien de temps cet impôt a duré ? Plus de soixante-dix ans. Le tsar était mort depuis longtemps."
+  ],
+  [
+   "G8",
+   "n",
+   "Boris, Katia et le garde, je les ai inventés. Mais le tsar aux ciseaux, l'impôt et les pièces, c'est vrai. Il en reste dans des musées."
+  ],
+  [
+   "I1",
+   "n",
+   "Le printemps arrive. Boris n'a plus assez de roubles pour l'année suivante."
+  ],
+  [
+   "I2",
+   "katia",
+   "Papa. Et si on la coupait nous-mêmes ?"
+  ],
+  [
+   "I3",
+   "n",
+   "Clac."
+  ],
+  [
+   "I4",
+   "katia",
+   "Oh ! Papa ! Tu as un menton !"
+  ],
+  [
+   "I5",
+   "boris",
+   "J'ai froid."
+  ],
+  [
+   "I6",
+   "n",
+   "Mais ne t'inquiète pas. Demain matin, tu seras déjà revenue."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, on mettrait un impôt sur quoi, chez toi ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

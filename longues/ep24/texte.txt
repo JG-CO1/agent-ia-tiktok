@@ -1,0 +1,74 @@
+= Les chèvres dansent !
+@ n jeanne NARRATRICE
+@ kaldi garcon KALDI
+@ moine vieux LE VIEUX MOINE
+@ frere jeune LE JEUNE MOINE
+@ roi garde LE ROI D'ANGLETERRE
+@ dame femme LA DAME
+# L'accroche
+A1 n Ces chèvres dansent debout. Et personne n'a mis de musique.
+A2 n À cause de toi.|.35
+A3 n Ce soir, tout un monastère ne va pas dormir. Demain, ce sera toute une ville.
+A4 n Et plus tard, un roi voudra te faire interdire. Il tiendra à peine quelques jours.
+A5 n Toi, tu n'es pas plus gros qu'un petit caillou.
+A6 n Qui peut empêcher le monde entier de dormir ?|.2
+.25 A7 n Pour le savoir, tu pars en Éthiopie, en Afrique, il y a très, très longtemps.
+A8 n Et attention, dans cette histoire, le début est une légende. À toi de trouver où commence le vrai.
+# La colline
+2.4 B1 n Tu pends au bout d'une branche. Tu es rouge, tout rond, et tu brilles comme un bonbon.
+B2 n En bas, il y a Kaldi. Il a onze ans. Il garde ses chèvres. Ou plutôt, il dort.
+B3 kaldi Une chèvre. Deux chèvres. Trois.|.5
+B4 n Une chèvre s'approche. Elle te renifle. Elle a déjà mangé un chapeau, ce matin.
+B5 n Et toi, tu fais une seule chose. Une toute petite chose.
+.6 B6 n Tu te laisses croquer.|.9
+# La danse
+.7 C1 n D'abord, il ne se passe rien. Et puis, la chèvre ouvre un œil. Très grand. Puis l'autre.
+.3 C2 kaldi Ça va ?|.6
+C3 n Elle saute. Elle tourne. Elle tape des sabots. Et toutes les autres se mettent à te manger.
+.3 C4 kaldi Mais. Mais. Elles dansent !|.5
+.3 C5 n Première chose bizarre : la nuit tombe, et les chèvres ne dorment pas. Alors Kaldi ne dort pas non plus.|.3
+# Le monastère
+.7 D1 n Le lendemain, Kaldi court chez les moines, avec toi dans sa poche.
+D2 kaldi Mes chèvres sont devenues folles ! C'est à cause de ça !
+D3 n Le vieux moine te regarde de très près. Il n'aime pas du tout ce qui brille.
+D4 moine C'est de la sorcellerie ! Au feu !
+.5 D5 n Et hop. Te voilà dans les flammes.|.8
+D6 n Et là, il se passe quelque chose. Tu deviens brun. Tu craques. Et tu sens bon.|.3
+.3 D7 frere Oh. C'est quoi, cette odeur ?|.5
+.3 D8 n Deuxième chose bizarre : on voulait te faire disparaître. Et c'est le feu qui t'a rendu célèbre.|.3
+# La nuit blanche
+.7 E1 n On t'écrase. On te met dans l'eau chaude. Et tout le monde goûte.
+.3 E2 frere C'est très mauvais.|.4
+.3 E3 moine J'en reprends.|.4
+E4 n Cette nuit-là, personne ne ronfle pendant la prière. Personne. C'est la première fois.
+E5 moine Il est quelle heure ?
+.3 E6 frere Il fait déjà jour !|.5
+# Le secret
+.8 F1 n Alors, qui es-tu ?
+F2 n Petit. Rouge. Puis brun. On t'écrase, et on ne dort plus.
+.8 F3 n Tu es un grain de café.|.7
+.3 F4 kaldi Alors, mes chèvres ont inventé le petit déjeuner ?|.4
+# Où commence le vrai
+.8 G1 n C'est une très belle histoire. Mais c'est une légende.
+G2 n On la raconte comme si elle avait plus de mille ans. Mais personne ne l'a écrite à l'époque. On l'a trouvée dans des livres, des siècles et des siècles plus tard.
+G3 n Ce qui est sûr, c'est que le café pousse vraiment dans les montagnes d'Éthiopie.
+G4 n Et les premières traces solides de gens qui en boivent, elles sont juste en face, de l'autre côté de la mer. Au Yémen, il y a environ six cents ans.
+G5 n Et ils en buvaient pourquoi ?|.4
+.3 G6 n Pour rester réveillés pendant la prière. Comme dans la légende.|.5
+# Le roi
+.8 H1 n Ensuite, tu as voyagé. Tu arrives en Angleterre. On ouvre des maisons, rien que pour te boire.
+H2 dame On ne dort plus ! Et qu'est-ce qu'on parle !
+H3 n Et de quoi on parle, quand on est bien réveillé ? Du roi. Et pas toujours gentiment.
+H4 roi Fermez-moi toutes ces maisons !
+.3 H5 n C'était en décembre mille six cent soixante-quinze. Les gens se sont tellement fâchés qu'en quelques jours, le roi a changé d'avis.
+.3 H6 roi Bon. D'accord. Rouvrez.|.4
+.3 H7 n Troisième chose bizarre : un petit grain a été plus fort qu'un roi.|.3
+H8 n Les moines et la dame, je les ai imaginés. L'interdiction du roi et le café contre le sommeil, c'est vrai.
+# Aujourd'hui
+.8 I1 n Aujourd'hui, on te boit partout dans le monde. Des adultes disent même : ne me parle pas avant mon café.
+I2 n Mais pour les enfants, non. Toi, tu as besoin de dormir. Et tu as déjà vu ce que ça donne sur une chèvre.|.3
+I3 n Le soir tombe sur la colline. Kaldi s'allonge. Il ferme les yeux.
+.5 I4 kaldi Une chèvre. Deux chèvres. Trois.|.5
+.3 I5 kaldi Arrêtez de danser !|.5
+# La question
+.6 K1 n Et chez toi, qui est un monstre avant son café ? Dis-le-moi en commentaire.

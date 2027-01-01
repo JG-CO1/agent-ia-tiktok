@@ -1,0 +1,329 @@
+{
+ "titre": "Il voit dans le noir ?!",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "peg": "FvmvwvObRqIHojkEGh5N",
+  "tim": "R89ZQJowZAEgiPNyC3dQ",
+  "pilote": "xclXfpLYbMIBNgiHTm8S",
+  "chef": "TTtB1x9U8PF0Vgf20IAP",
+  "maman": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B7": 0.3,
+  "C1": 0.7,
+  "C4": 0.3,
+  "C6": 0.3,
+  "D1": 0.7,
+  "D4": 0.6,
+  "D5": 0.3,
+  "D6": 0.3,
+  "E1": 0.7,
+  "E5": 0.3,
+  "E6": 0.3,
+  "F1": 0.8,
+  "F2": 0.6,
+  "F3": 0.3,
+  "G1": 0.8,
+  "G3": 0.5,
+  "G5": 0.3,
+  "G7": 0.3,
+  "H1": 0.8,
+  "I1": 0.8,
+  "I3": 0.4,
+  "I4": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A6": 0.2,
+  "B4": 0.3,
+  "B7": 0.3,
+  "C4": 0.3,
+  "C6": 0.4,
+  "D4": 0.7,
+  "D5": 0.4,
+  "D6": 0.3,
+  "E5": 0.3,
+  "E6": 0.5,
+  "F2": 0.7,
+  "F3": 0.3,
+  "G3": 0.6,
+  "G5": 0.3,
+  "G7": 0.3,
+  "I3": 0.4,
+  "I4": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Cet homme voit dans le noir. Et c'est grâce à toi."
+  ],
+  [
+   "A2",
+   "n",
+   "En tout cas, c'est ce que disent tous les journaux."
+  ],
+  [
+   "A3",
+   "n",
+   "Alors, tout le pays te veut. Dans la soupe. Dans la confiture. Et même à la place des glaces."
+  ],
+  [
+   "A4",
+   "n",
+   "Les enfants n'en peuvent plus. À cause de toi."
+  ],
+  [
+   "A5",
+   "n",
+   "Mais toi, tu sais une chose. Tout ça, c'est un énorme mensonge."
+  ],
+  [
+   "A6",
+   "n",
+   "Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Angleterre, en mille neuf cent quarante."
+  ],
+  [
+   "A8",
+   "n",
+   "Et méfie-toi des journaux. Même des sérieux."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu vis la tête en bas. Il fait noir. Il fait frais. Tu as de la terre dans les oreilles."
+  ],
+  [
+   "B2",
+   "n",
+   "Enfin, si tu avais des oreilles."
+  ],
+  [
+   "B3",
+   "peg",
+   "Tim ! Viens voir ! Il y en a partout !"
+  ],
+  [
+   "B4",
+   "tim",
+   "Encore ?"
+  ],
+  [
+   "B5",
+   "n",
+   "Peggy a neuf ans. Tim en a six. Et avec leur mère, ils font pousser à manger dans le jardin. Comme tout le monde."
+  ],
+  [
+   "B6",
+   "n",
+   "Parce que c'est la guerre. Les bateaux n'apportent presque plus rien. Plus d'oranges. Presque plus de sucre."
+  ],
+  [
+   "B7",
+   "n",
+   "Première chose bizarre : on tire sur tes cheveux. Et ça fait plaisir à tout le monde."
+  ],
+  [
+   "C1",
+   "n",
+   "La nuit, il n'y a plus une seule lumière dans la ville. Les rideaux sont fermés. Les lampes sont éteintes."
+  ],
+  [
+   "C2",
+   "n",
+   "C'est pour que les avions ennemis ne trouvent pas les maisons. Dans le noir, on se cogne partout."
+  ],
+  [
+   "C3",
+   "tim",
+   "Aïe. C'était le chat ?"
+  ],
+  [
+   "C4",
+   "peg",
+   "C'était le mur."
+  ],
+  [
+   "C5",
+   "n",
+   "Et là-haut, un pilote cherche un avion, dans le noir complet. C'est presque impossible."
+  ],
+  [
+   "C6",
+   "pilote",
+   "Je l'ai !"
+  ],
+  [
+   "C7",
+   "n",
+   "Il le trouve. Et plus tard, il en trouve un autre. Puis encore un autre."
+  ],
+  [
+   "D1",
+   "n",
+   "Tout le monde veut savoir comment il fait. Les journaux l'appellent : Yeux de chat."
+  ],
+  [
+   "D2",
+   "n",
+   "Un colonel se gratte la tête. Il ne peut pas dire la vérité. Il lui faut une excuse. Vite."
+  ],
+  [
+   "D3",
+   "n",
+   "Il regarde la table. Et toi, à ce moment-là, tu fais une seule chose. Une toute petite chose."
+  ],
+  [
+   "D4",
+   "n",
+   "Tu es dans son assiette."
+  ],
+  [
+   "D5",
+   "chef",
+   "Voilà ! Il en mange beaucoup !"
+  ],
+  [
+   "D6",
+   "pilote",
+   "Moi ?"
+  ],
+  [
+   "E1",
+   "n",
+   "Le lendemain, tout le pays te croque."
+  ],
+  [
+   "E2",
+   "maman",
+   "Mange, Tim. Comme ça, tu verras dans le noir."
+  ],
+  [
+   "E3",
+   "tim",
+   "Encore ? J'en ai eu ce matin ! Et hier ! Et dans le gâteau !"
+  ],
+  [
+   "E4",
+   "n",
+   "On te met partout. On invente même un personnage, avec un chapeau et une mallette. Un docteur, qui a ta tête."
+  ],
+  [
+   "E5",
+   "n",
+   "Et un jour, Peggy et Tim ont enfin une pièce pour acheter une glace. Deuxième chose bizarre : la glace, c'est toi. Sur un bâton."
+  ],
+  [
+   "E6",
+   "tim",
+   "C'est la pire guerre du monde."
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Tu es une carotte."
+  ],
+  [
+   "F3",
+   "peg",
+   "Une carotte qui fait voir la nuit !"
+  ],
+  [
+   "F4",
+   "n",
+   "Non. Et c'est là que ça devient sérieux."
+  ],
+  [
+   "G1",
+   "n",
+   "Dans l'avion du pilote, il y avait une boîte. Et personne n'avait le droit d'en parler."
+  ],
+  [
+   "G2",
+   "n",
+   "La boîte envoyait des ondes. Les ondes touchaient l'autre avion. Et elles revenaient, comme un écho."
+  ],
+  [
+   "G3",
+   "n",
+   "C'était un radar."
+  ],
+  [
+   "G4",
+   "n",
+   "Un radar assez petit pour entrer dans un avion. C'était tout nouveau, et très secret. Alors, parler de toi, ça arrangeait bien tout le monde."
+  ],
+  [
+   "G5",
+   "pilote",
+   "Et moi, je n'aime même pas ce surnom."
+  ],
+  [
+   "G6",
+   "n",
+   "Est-ce que les ennemis y ont cru ? On n'en a aucune preuve. Mais les familles, oui. Et beaucoup de gens y croient encore."
+  ],
+  [
+   "G7",
+   "n",
+   "Troisième chose bizarre : le mensonge est plus connu que la vérité."
+  ],
+  [
+   "H1",
+   "n",
+   "Et toi, tu sers quand même à quelque chose. Tu contiens de quoi fabriquer la vitamine A. Et sans elle, on voit très mal le soir."
+  ],
+  [
+   "H2",
+   "n",
+   "Mais si tu manges déjà normalement, dix carottes de plus ne changent rien."
+  ],
+  [
+   "H3",
+   "n",
+   "Peggy, Tim, leur mère et le colonel, je les ai inventés. Le pilote s'appelait John Cunningham. Lui, le radar et les carottes sur un bâton, c'est vrai."
+  ],
+  [
+   "H4",
+   "n",
+   "Et cette guerre, pour les familles, c'était très dur. Alors, une petite histoire de super pouvoir, ça faisait du bien."
+  ],
+  [
+   "I1",
+   "n",
+   "La guerre finit. Un jour, une vraie glace arrive enfin. À la vanille."
+  ],
+  [
+   "I2",
+   "maman",
+   "Alors, mon Tim ?"
+  ],
+  [
+   "I3",
+   "tim",
+   "C'est bon."
+  ],
+  [
+   "I4",
+   "tim",
+   "Mais ça ne croque pas."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, on t'a déjà dit que les carottes font voir la nuit ? Dis-le-moi en commentaire."
+  ]
+ ]
+}
