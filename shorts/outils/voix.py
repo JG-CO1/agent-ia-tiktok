@@ -18,9 +18,18 @@ if mode == "estime":
         E.append({"id": i, "qui": q, "t0": m[0][1], "t1": m[-1][2], "mots": m}); t = m[-1][2] + .22 + AP.get(i, 0)
 else:
     x, W = lit(sys.argv[3]), json.load(open(sys.argv[4])); out = np.zeros(int(560 * SR)); fo = int(.006 * SR); os.makedirs(f"{ep}/sorties", exist_ok=True); tmp = f"{ep}/sorties/_p.wav"
+    en = np.sqrt(np.convolve(x ** 2, np.ones(441) / 441, "same")); bas = np.percentile(en[en > .01], 60) * 10 ** (-36 / 20); PRE, SUI = {}, {}
+    for (i, A), (j, B) in zip(W, W[1:]):   # la coupe entre deux phrases : au milieu du vrai silence, pour qu'aucun son ne soit pris deux fois
+        g = int(min(A[-1][1] + .1, B[0][1] - .05) * SR); h = int(max(A[-1][2] + .12, B[0][2] - .04) * SR); z = en[g:h]; n, L, c = 0, .045 * SR, g + int(np.argmin(z))
+        for k, s in enumerate(np.append(z < bas, False)):
+            if s: n += 1
+            else:
+                if n > L: L, c = n, g + k - n // 2
+                n = 0
+        SUI[i] = PRE[j] = c / SR
     for (i, q, _), (j, M) in zip(T, [w for w in W if w[0] not in CO], strict=True):   # coupe.json : phrases retirées après coup, sans repayer la voix
         assert i == j, (i, j)
-        a, b = max(0, M[0][1] - .05), M[-1][2] + .12; y = x[int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f * 4:] *= np.linspace(1, 0, f * 4); co = []
+        a, b = max(0, M[0][1] - .25, PRE.get(i, 0)), min(M[-1][2] + .25, SUI.get(i, 9e9)); y = x[int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f * 4:] *= np.linspace(1, 0, f * 4); co = []
         for k in range(len(M) - 1):   # les silences trop longs de la prise sont raccourcis
             g = .46 if M[k][0][-1] in ".!?…" else .28
             if M[k + 1][1] - M[k][2] > g: co.append((int((M[k][2] - a + g * .55) * SR), int((M[k + 1][1] - a - g * .45) * SR)))
