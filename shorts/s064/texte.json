@@ -1,0 +1,109 @@
+{
+ "titre": "LA FLEUR EN PLASTIQUE",
+ "genre": "émotion",
+ "desc": "Il arrose une fleur en plastique tous les jours. Et il ne faut surtout pas que mamie le sache. 🌷",
+ "tags": "#histoire #emotion #mamie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "louis": "R89ZQJowZAEgiPNyC3dQ",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "7": 0.4,
+  "8": 0.2,
+  "12": 0.3,
+  "13": 0.5,
+  "15": 0.4,
+  "16": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce petit garçon arrose une fleur en plastique. Tous les jours. Depuis deux ans."
+  ],
+  [
+   "2",
+   "n",
+   "Il lui parle. Il la tourne vers le soleil."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi s'occuper d'une fleur qui ne peut pas mourir ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au début, c'était une vraie. Le dernier cadeau de papi à mamie."
+  ],
+  [
+   "5",
+   "n",
+   "Mamie ne voit plus. Mais chaque matin, elle touche les pétales. Et elle sourit."
+  ],
+  [
+   "6",
+   "n",
+   "Un jour, Louis a joué au ballon dans le salon."
+  ],
+  [
+   "7",
+   "n",
+   "Crac."
+  ],
+  [
+   "8",
+   "n",
+   "Il a tout balayé. Il a pleuré. Et il a couru acheter la plus jolie. En plastique."
+  ],
+  [
+   "9",
+   "n",
+   "Depuis, il vient l'arroser après l'école. Pour que mamie ne se doute de rien."
+  ],
+  [
+   "10",
+   "n",
+   "Il lui raconte sa journée. Il reste goûter. Il revient le lendemain."
+  ],
+  [
+   "11",
+   "n",
+   "Ce soir, il n'en peut plus. Il pose l'arrosoir."
+  ],
+  [
+   "12",
+   "louis",
+   "Mamie. J'ai fait une bêtise."
+  ],
+  [
+   "13",
+   "mamie",
+   "Elle est en plastique. Je sais."
+  ],
+  [
+   "14",
+   "louis",
+   "Depuis quand ?"
+  ],
+  [
+   "15",
+   "mamie",
+   "Le premier jour."
+  ],
+  [
+   "16",
+   "louis",
+   "Mais pourquoi tu m'as rien dit ?"
+  ],
+  [
+   "17",
+   "mamie",
+   "Tu venais l'arroser."
+  ]
+ ]
+}

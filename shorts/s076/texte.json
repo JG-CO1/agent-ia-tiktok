@@ -1,0 +1,99 @@
+{
+ "titre": "QUARANTE PAPAS",
+ "genre": "émotion",
+ "desc": "Pour la fête des pères, il devait être tout seul. Quarante pompiers ont poussé la porte. 🚒",
+ "tags": "#histoire #emotion #papa #pompier #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "sacha": "R89ZQJowZAEgiPNyC3dQ",
+  "chef": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.4,
+  "8": 0.3,
+  "9": 0.4,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Quarante pompiers entrent dans une école maternelle. Il n'y a pas de feu."
+  ],
+  [
+   "2",
+   "n",
+   "Ils ont leurs casques. Leurs bottes. Et ils s'assoient sur des toutes petites chaises."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qui est-ce qu'ils sont venus sauver ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ce matin, c'est la fête des papas. Chaque enfant a fait un dessin, et invité le sien."
+  ],
+  [
+   "5",
+   "n",
+   "Sacha a fait un dessin, lui aussi. Il l'a plié en quatre. Il l'a caché."
+  ],
+  [
+   "6",
+   "n",
+   "Son papa était pompier. Un soir, il est entré dans une maison. Il a sorti tout le monde. Sauf lui."
+  ],
+  [
+   "7",
+   "n",
+   "La maîtresse a demandé à Sacha s'il voulait rester chez lui, aujourd'hui."
+  ],
+  [
+   "8",
+   "sacha",
+   "Non. Je vais attendre. On sait jamais."
+  ],
+  [
+   "9",
+   "n",
+   "Elle a raccroché. Elle a réfléchi. Et elle a appelé la caserne."
+  ],
+  [
+   "10",
+   "n",
+   "Ils ont traversé la ville, toutes sirènes dehors."
+  ],
+  [
+   "11",
+   "n",
+   "Le plus grand se met à genoux. Il enlève son casque."
+  ],
+  [
+   "12",
+   "chef",
+   "On est un peu en retard. Il y avait du monde."
+  ],
+  [
+   "13",
+   "n",
+   "Sacha déplie son dessin. Il y a un papa, et un petit garçon."
+  ],
+  [
+   "14",
+   "sacha",
+   "J'ai pas fait assez de bonshommes."
+  ],
+  [
+   "15",
+   "chef",
+   "On a apporté des crayons."
+  ]
+ ]
+}

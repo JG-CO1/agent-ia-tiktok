@@ -1,0 +1,103 @@
+{
+ "titre": "DOCTEUR DOUDOU",
+ "genre": "émotion",
+ "desc": "La nuit, ce vieux monsieur opère des ours en peluche. Avec un vrai masque. 🧸🩺",
+ "tags": "#histoire #emotion #doudou #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "doc": "5Qfm4RqcAer0xoyWtoHC",
+  "fillette": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.4,
+  "10": 0.3,
+  "11": 0.5,
+  "13": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il est minuit. Un vieux chirurgien opère. Son patient a le ventre ouvert, et du coton partout."
+  ],
+  [
+   "2",
+   "n",
+   "C'est un ours en peluche."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'un grand docteur soigne des doudous, la nuit, en secret ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il recoud des oreilles. Il remplace des yeux. Il ne demande jamais d'argent."
+  ],
+  [
+   "5",
+   "n",
+   "Dans tout l'hôpital, les enfants se réveillent avec un doudou neuf."
+  ],
+  [
+   "6",
+   "n",
+   "Une petite fille l'a vu. Elle le suit, pieds nus."
+  ],
+  [
+   "7",
+   "fillette",
+   "Il va s'en sortir ?"
+  ],
+  [
+   "8",
+   "doc",
+   "Oui. Lui, oui."
+  ],
+  [
+   "9",
+   "n",
+   "Sur son bureau, il y a un vieux lapin. Une oreille en moins. Il ne l'a jamais réparé."
+  ],
+  [
+   "10",
+   "fillette",
+   "Et lui ?"
+  ],
+  [
+   "11",
+   "doc",
+   "Il était à ma petite fille. Elle, je n'ai pas réussi."
+  ],
+  [
+   "12",
+   "n",
+   "La petite ne dit rien. Elle prend le lapin. Elle prend l'aiguille."
+  ],
+  [
+   "13",
+   "n",
+   "C'est tout de travers. C'est du fil rose. Ça lui prend une heure."
+  ],
+  [
+   "14",
+   "n",
+   "Elle le pose dans ses grandes mains."
+  ],
+  [
+   "15",
+   "fillette",
+   "Voilà. Il est guéri."
+  ],
+  [
+   "16",
+   "fillette",
+   "Maintenant, c'est votre tour."
+  ]
+ ]
+}

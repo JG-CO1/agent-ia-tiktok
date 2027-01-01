@@ -1,0 +1,103 @@
+{
+ "titre": "IL PEINT DEMAIN",
+ "genre": "intrigue",
+ "desc": "Tout ce qu'il peint arrive le lendemain. Ce soir, il peint sa chambre. Vide. 🎨",
+ "tags": "#mystere #intrigue #peinture #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "peintre": "OKpKhTrwN6S16IfQTHzZ",
+  "flic": "TTtB1x9U8PF0Vgf20IAP"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.4,
+  "11": 0.3,
+  "12": 0.4,
+  "14": 0.3,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce peintre a peint un chat sur un toit. Le lendemain, il y avait un chat sur le toit."
+  ],
+  [
+   "2",
+   "n",
+   "Il a peint un vase cassé. Crac. Le lendemain."
+  ],
+  [
+   "3",
+   "n",
+   "Est-ce qu'il voit l'avenir, ou est-ce qu'il le fabrique ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au début, c'est drôle. Il peint de la neige en mai. Un gâteau sur sa table."
+  ],
+  [
+   "5",
+   "n",
+   "Puis ses mains peignent toutes seules."
+  ],
+  [
+   "6",
+   "n",
+   "La nuit. Les yeux fermés."
+  ],
+  [
+   "7",
+   "n",
+   "Ce matin, il y a un nouveau tableau. C'est sa chambre. Son lit. Sa lampe."
+  ],
+  [
+   "8",
+   "n",
+   "Et personne dedans."
+  ],
+  [
+   "9",
+   "peintre",
+   "Je ne veux pas disparaître."
+  ],
+  [
+   "10",
+   "n",
+   "Il essaie d'effacer. La peinture revient. Il reste une heure avant demain."
+  ],
+  [
+   "11",
+   "n",
+   "Alors il prend son plus petit pinceau. Il ajoute un détail. Juste un."
+  ],
+  [
+   "12",
+   "n",
+   "Minuit."
+  ],
+  [
+   "13",
+   "n",
+   "Au matin, la police entre. Le lit est fait. La lampe est allumée. Personne."
+  ],
+  [
+   "14",
+   "flic",
+   "Il s'est envolé ?"
+  ],
+  [
+   "15",
+   "n",
+   "Un policier regarde le tableau de plus près. Sur le mur, il y a une petite porte ouverte."
+  ],
+  [
+   "16",
+   "n",
+   "Et derrière la porte, un homme qui leur fait signe."
+  ]
+ ]
+}

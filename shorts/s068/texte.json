@@ -1,0 +1,94 @@
+{
+ "titre": "LE BAL DU BALAI",
+ "genre": "émotion",
+ "desc": "La nuit, elle danse avec son balai dans un théâtre vide. Enfin, elle le croit. 🧹💃",
+ "tags": "#histoire #emotion #danse #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "rosa": "t8BrjWUT5Z23DLLBzbuY",
+  "fille": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "2": 0.15,
+  "4": 0.3,
+  "6": 0.3,
+  "8": 0.3,
+  "9": 0.5,
+  "10": 0.4,
+  "12": 0.3,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette dame danse avec un balai. Toute seule. Dans un théâtre vide, à trois heures du matin."
+  ],
+  [
+   "2",
+   "n",
+   "Mais pour qui est-ce qu'elle danse ?"
+  ],
+  [
+   "3",
+   "n",
+   "Rosa fait le ménage ici depuis trente ans. Petite, elle voulait être danseuse."
+  ],
+  [
+   "4",
+   "n",
+   "Il fallait des chaussons. Il fallait des cours. Il fallait de l'argent."
+  ],
+  [
+   "5",
+   "n",
+   "Alors elle danse quand tout le monde est parti."
+  ],
+  [
+   "6",
+   "n",
+   "Un soir, elle oublie d'éteindre la caméra de surveillance."
+  ],
+  [
+   "7",
+   "n",
+   "Le gardien l'a vue. Il l'a montrée à sa femme. Qui l'a montrée à sa sœur."
+  ],
+  [
+   "8",
+   "n",
+   "Rosa ne sait rien. Cette nuit, elle prend son balai. Elle ferme les yeux. Elle tourne."
+  ],
+  [
+   "9",
+   "n",
+   "Elle s'arrête. Elle salue les fauteuils vides."
+  ],
+  [
+   "10",
+   "n",
+   "Et les fauteuils se lèvent."
+  ],
+  [
+   "11",
+   "n",
+   "Ils sont mille. Dans le noir. Depuis le début. Personne n'osait respirer."
+  ],
+  [
+   "12",
+   "n",
+   "Au premier rang, une petite fille s'approche. Elle a des chaussons trop grands dans les mains."
+  ],
+  [
+   "13",
+   "fille",
+   "Madame ? Vous voulez bien m'apprendre ?"
+  ],
+  [
+   "14",
+   "rosa",
+   "Prends un balai."
+  ]
+ ]
+}

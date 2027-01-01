@@ -1,0 +1,98 @@
+{
+ "titre": "LE DEMI-PONT",
+ "genre": "émotion",
+ "desc": "Il construit la moitié d'un pont. Depuis vingt ans. Vers le brouillard. 🌉",
+ "tags": "#histoire #emotion #frere #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "frere": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "7": 0.3,
+  "9": 0.3,
+  "10": 0.4,
+  "11": 0.4,
+  "13": 0.5,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme construit la moitié d'un pont. Il s'arrête au-dessus du vide. Dans le brouillard."
+  ],
+  [
+   "2",
+   "n",
+   "Une planche par jour. Depuis vingt ans. Tout le monde le croit fou."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'on ferait un pont qui ne va nulle part ?"
+  ],
+  [
+   "4",
+   "n",
+   "De l'autre côté du ravin, il y a un village. Personne n'y va. Personne ne le voit."
+  ],
+  [
+   "5",
+   "n",
+   "Élie avait un frère. Ils se sont disputés. Pour un champ. Pour une vache. Il ne sait même plus."
+  ],
+  [
+   "6",
+   "n",
+   "Son frère est parti là-bas. Le vieux pont est tombé la même nuit."
+  ],
+  [
+   "7",
+   "n",
+   "Aucun des deux n'a voulu dire pardon."
+  ],
+  [
+   "8",
+   "n",
+   "Alors, un matin, Élie a cloué une planche. Puis une autre."
+  ],
+  [
+   "9",
+   "n",
+   "Aujourd'hui, il pose la dernière. Il n'a plus de bois. Il est au milieu du vide."
+  ],
+  [
+   "10",
+   "n",
+   "Il s'assoit au bord. Il pleure. Il n'y arrivera jamais tout seul."
+  ],
+  [
+   "11",
+   "n",
+   "Et le vent se lève."
+  ],
+  [
+   "12",
+   "n",
+   "Le brouillard s'ouvre, doucement."
+  ],
+  [
+   "13",
+   "n",
+   "À un mètre de lui, il y a le bout d'un pont."
+  ],
+  [
+   "14",
+   "n",
+   "Et au bout de ce pont, il y a un vieux monsieur, assis. Un marteau à la main."
+  ],
+  [
+   "15",
+   "frere",
+   "T'en as mis, du temps."
+  ]
+ ]
+}

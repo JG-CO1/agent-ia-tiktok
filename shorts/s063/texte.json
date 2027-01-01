@@ -1,0 +1,98 @@
+{
+ "titre": "LES CHAUSSETTES FUIENT",
+ "genre": "drôle",
+ "desc": "On sait enfin où vont les chaussettes perdues. Et elles vont très bien. 🧦✈️",
+ "tags": "#humour #drole #chaussette #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "gauche": "xclXfpLYbMIBNgiHTm8S",
+  "droite": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "9": 0.3,
+  "11": 0.4,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette chaussette est sur une plage. Elle a des lunettes de soleil. Elle est portée disparue."
+  ],
+  [
+   "2",
+   "n",
+   "Chez toi aussi, il y en a une qui manque."
+  ],
+  [
+   "3",
+   "n",
+   "Mais pourquoi est-ce qu'elles partent toujours toutes seules ?"
+  ],
+  [
+   "4",
+   "n",
+   "Elle s'appelle Gauche. Elle a tout préparé. Pendant deux ans."
+  ],
+  [
+   "5",
+   "gauche",
+   "J'ai attendu le cycle long. Et j'ai creusé."
+  ],
+  [
+   "6",
+   "n",
+   "Derrière la machine, il y a un tunnel. Au bout du tunnel, un bateau."
+  ],
+  [
+   "7",
+   "n",
+   "Sur l'île, elles sont des millions. Il y a un buffet. Il n'y a pas de pieds."
+  ],
+  [
+   "8",
+   "n",
+   "Au début, c'est le bonheur."
+  ],
+  [
+   "9",
+   "n",
+   "Puis, un soir, Gauche voit un couple de gants. Main dans la main."
+  ],
+  [
+   "10",
+   "n",
+   "Et elle pense à Droite. Restée dans le tiroir. Toute seule."
+  ],
+  [
+   "11",
+   "n",
+   "On ne met pas une chaussette toute seule."
+  ],
+  [
+   "12",
+   "n",
+   "Alors elle reprend le bateau. Le tunnel. La machine. Elle rentre, trempée."
+  ],
+  [
+   "13",
+   "gauche",
+   "Droite ! C'est moi ! Je suis revenue !"
+  ],
+  [
+   "14",
+   "n",
+   "Droite n'est pas seule. Elle est roulée en boule. Avec une autre."
+  ],
+  [
+   "15",
+   "droite",
+   "Il n'est pas de la même couleur. Mais lui, il est resté."
+  ]
+ ]
+}

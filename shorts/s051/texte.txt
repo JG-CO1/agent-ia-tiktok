@@ -1,0 +1,25 @@
+= INVASION ANNULÉE
+genre : drôle
+desc : Il est venu envahir la Terre. Il lui manque un papier. 👽📄
+tags : #humour #drole #alien #animation3d #shorts
+@ n hugo
+@ alien vieux
+@ dame femme
+n Un extraterrestre fait la queue à la mairie. Il a pris un ticket.
+n Il est venu envahir la Terre. Il y a onze ans.
+n Mais qu'est-ce qui peut bien arrêter une armée de l'espace ?|.15
+n Il a dix mille vaisseaux. Ils attendent là-haut, moteur allumé.
+alien Bonjour. C'est pour une invasion.
+dame Vous avez le formulaire bleu ?|.2
+n Il l'a. Il sourit. Il le pose sur le guichet.
+dame Ah non. Ça, c'est le bleu clair.|.3
+n Il est revenu avec le bon. Le guichet fermait à midi.
+n Il est revenu le lendemain. C'était férié.
+n Ses soldats ont eu des enfants. Son vaisseau a pris la poussière.
+n Et ce matin, enfin, tout est là. Chaque papier. Chaque tampon.|.2
+n La dame vérifie. Tout l'espace retient son souffle.
+dame Il manque juste un justificatif de domicile.|.4
+alien Mais. J'habite pas encore ici.|.3
+dame Ben oui. C'est bien le problème.|.4
+n Là-haut, dix mille vaisseaux font demi-tour.
+n La Terre est sauvée. Merci, Martine.

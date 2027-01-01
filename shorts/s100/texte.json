@@ -1,0 +1,116 @@
+{
+ "titre": "IL MANQUE LA FIN",
+ "genre": "émotion",
+ "desc": "Papi raconte des histoires tous les soirs. Il ne dit jamais la fin. 📖",
+ "tags": "#histoire #emotion #papi #livre #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "papi": "5Qfm4RqcAer0xoyWtoHC",
+  "theo": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "7": 0.3,
+  "9": 0.4,
+  "12": 0.5,
+  "13": 0.4,
+  "14": 0.5,
+  "15": 0.5,
+  "16": 0.4,
+  "17": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce papi arrache la dernière page de tous ses livres. Il en a mille."
+  ],
+  [
+   "2",
+   "n",
+   "Il raconte une histoire chaque soir. Et il s'arrête toujours juste avant la fin."
+  ],
+  [
+   "3",
+   "n",
+   "Mais pourquoi est-ce qu'il fait ça ?"
+  ],
+  [
+   "4",
+   "theo",
+   "Et le dragon, il fait quoi ?"
+  ],
+  [
+   "5",
+   "papi",
+   "La suite demain."
+  ],
+  [
+   "6",
+   "n",
+   "Théo hurle. Théo boude. Théo ne dort pas. Et le lendemain, il revient en courant."
+  ],
+  [
+   "7",
+   "n",
+   "Tous les jours. Pendant six ans."
+  ],
+  [
+   "8",
+   "n",
+   "Un matin, papi tombe. On l'emmène à l'hôpital. Il dort, avec des fils partout."
+  ],
+  [
+   "9",
+   "n",
+   "Les docteurs parlent tout bas. Ils disent qu'il faut se préparer."
+  ],
+  [
+   "10",
+   "n",
+   "Théo s'assoit au bord du lit. Il ouvre un livre. Il commence à lire."
+  ],
+  [
+   "11",
+   "n",
+   "Il y a un roi, une forêt, un petit loup perdu. Papi ne bouge pas."
+  ],
+  [
+   "12",
+   "n",
+   "Théo lit jusqu'au soir. Le loup arrive enfin devant une porte. Elle s'ouvre, et."
+  ],
+  [
+   "13",
+   "n",
+   "Théo referme le livre."
+  ],
+  [
+   "14",
+   "theo",
+   "La suite demain."
+  ],
+  [
+   "15",
+   "theo",
+   "Alors t'as intérêt à être là."
+  ],
+  [
+   "16",
+   "n",
+   "Il pleut toute la nuit. Théo s'endort sur la chaise."
+  ],
+  [
+   "17",
+   "n",
+   "Au matin, quelque chose lui tire la manche. Tout doucement."
+  ],
+  [
+   "18",
+   "papi",
+   "Et le loup, il fait quoi ?"
+  ]
+ ]
+}

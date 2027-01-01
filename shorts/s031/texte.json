@@ -1,0 +1,110 @@
+{
+ "titre": "VINGT ANS DE RETARD",
+ "genre": "émotion",
+ "desc": "Le facteur court comme un fou. Cette lettre a vingt ans de retard. ✉️🏃",
+ "tags": "#histoire #emotion #amour #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "facteur": "OKpKhTrwN6S16IfQTHzZ",
+  "jules": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.3,
+  "9": 0.2,
+  "10": 0.3,
+  "12": 0.3,
+  "13": 0.4,
+  "15": 0.3,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce facteur traverse la ville en courant. Il livre une lettre qui a vingt ans de retard."
+  ],
+  [
+   "2",
+   "n",
+   "Il l'a trouvée ce matin. Coincée derrière une armoire."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qui peut être aussi urgent, vingt ans après ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il sonne. Une dame aux cheveux blancs ouvre."
+  ],
+  [
+   "5",
+   "facteur",
+   "Pardon. Pardon. C'est ma faute."
+  ],
+  [
+   "6",
+   "n",
+   "Louise reconnaît l'écriture. Elle s'assoit."
+  ],
+  [
+   "7",
+   "jules",
+   "Louise. Si tu veux bien de moi, rejoins-moi sur le banc du parc. Dimanche, à midi."
+  ],
+  [
+   "8",
+   "n",
+   "Elle avait attendu cette lettre toute sa vie. Elle avait cru qu'il ne l'aimait pas."
+  ],
+  [
+   "9",
+   "n",
+   "Elle regarde le calendrier. On est dimanche."
+  ],
+  [
+   "10",
+   "n",
+   "Elle rit. C'est ridicule. Vingt ans."
+  ],
+  [
+   "11",
+   "n",
+   "Elle prend quand même son manteau."
+  ],
+  [
+   "12",
+   "n",
+   "Le parc. La fontaine. Le banc."
+  ],
+  [
+   "13",
+   "n",
+   "Il est vide. Évidemment."
+  ],
+  [
+   "14",
+   "n",
+   "Elle s'assoit une minute. Juste pour savoir comment ça aurait été."
+  ],
+  [
+   "15",
+   "n",
+   "Derrière elle, une canne dans les graviers."
+  ],
+  [
+   "16",
+   "jules",
+   "Ah. Vous êtes à ma place."
+  ],
+  [
+   "17",
+   "jules",
+   "J'y viens tous les dimanches."
+  ]
+ ]
+}

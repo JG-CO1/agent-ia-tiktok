@@ -1,0 +1,23 @@
+= MIROIR INTERDIT
+genre : intrigue
+desc : Ici, les miroirs sont interdits. Elle vient d'en trouver un. 🪞
+tags : #mystere #intrigue #miroir #animation3d #shorts
+@ n hugo
+@ alice fille
+@ reflet femme
+n Ici, il est interdit d'avoir un miroir. On peint les vitres en noir. On remue l'eau des flaques.
+n Et sous le plancher, Alice vient d'en trouver un.
+n De quoi est-ce que toute une ville peut avoir peur, dans un miroir ?|.15
+n Elle souffle sur la poussière. Elle se voit, pour la première fois.
+n Elle lève la main. Le reflet lève la main.
+n Elle sourit.|.3
+n Le reflet ne sourit pas.|.5
+n Alice recule. Le reflet avance. Il pose ses deux mains sur la vitre.
+reflet Enfin. Ça fait cent ans qu'on vous cherche.|.3
+alice Qui ça, vous ?
+n Derrière le reflet, il y a la même rue. Les mêmes maisons. Et des gens, qui pleurent.
+reflet Un matin, nos reflets sont sortis. Et ils ont fermé derrière eux.|.5
+n Alice regarde sa main. Elle écrit de la gauche.|.3
+n Tout le monde, ici, écrit de la gauche.|.4
+n En bas, la porte claque. La voix de sa mère, toute douce :|.3
+n Alice ? Tu as trouvé quelque chose ?

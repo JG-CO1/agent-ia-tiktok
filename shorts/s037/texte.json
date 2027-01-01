@@ -1,0 +1,104 @@
+{
+ "titre": "LE MUR RÉTRÉCIT",
+ "genre": "émotion",
+ "desc": "Chaque nuit, une brique disparaît du mur entre les deux frères. Qui la vole ? 🧱",
+ "tags": "#histoire #emotion #freres #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "un": "5Qfm4RqcAer0xoyWtoHC",
+  "deux": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.2,
+  "9": 0.3,
+  "11": 0.4,
+  "12": 0.4,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Deux frères ont construit un mur entre leurs maisons. Et chaque nuit, le mur rétrécit."
+  ],
+  [
+   "2",
+   "n",
+   "Personne ne l'attaque. Il manque juste une brique. Puis deux. Puis dix."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qui vole un mur, brique par brique ?"
+  ],
+  [
+   "4",
+   "n",
+   "Tout a commencé pour une histoire de barbecue. Ou de tondeuse. Ils ne savent même plus."
+  ],
+  [
+   "5",
+   "n",
+   "Ça fait onze ans qu'ils ne se parlent pas."
+  ],
+  [
+   "6",
+   "un",
+   "C'est lui qui a commencé."
+  ],
+  [
+   "7",
+   "deux",
+   "C'est lui qui a commencé."
+  ],
+  [
+   "8",
+   "n",
+   "Le mur leur arrivait au front. Maintenant, il leur arrive au menton."
+  ],
+  [
+   "9",
+   "n",
+   "Chacun accuse l'autre de tricher. Chacun met une caméra. Chacun l'éteint, la nuit."
+  ],
+  [
+   "10",
+   "n",
+   "Et cette nuit, il y a du brouillard. Une ombre à gauche. Une ombre à droite."
+  ],
+  [
+   "11",
+   "n",
+   "Une main prend une brique. Une autre main prend la même."
+  ],
+  [
+   "12",
+   "n",
+   "Ils se retrouvent nez à nez. En pyjama. Avec la même brique."
+  ],
+  [
+   "13",
+   "un",
+   "Je voulais juste voir si tu allais bien."
+  ],
+  [
+   "14",
+   "deux",
+   "Moi aussi."
+  ],
+  [
+   "15",
+   "un",
+   "Bon. On en fait quoi, de toutes ces briques ?"
+  ],
+  [
+   "16",
+   "deux",
+   "Un barbecue."
+  ]
+ ]
+}

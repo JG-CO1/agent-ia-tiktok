@@ -1,0 +1,97 @@
+{
+ "titre": "LE MONSTRE RANGE",
+ "genre": "drôle",
+ "desc": "Chaque nuit, quelqu'un range sa chambre. Ce n'est pas sa mère. 👹🧹",
+ "tags": "#humour #drole #monstre #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "hugo": "R89ZQJowZAEgiPNyC3dQ",
+  "monstre": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "6": 0.2,
+  "11": 0.3,
+  "12": 0.3,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Chaque nuit, quelqu'un entre dans la chambre d'Hugo. Et il plie ses chaussettes."
+  ],
+  [
+   "2",
+   "n",
+   "Au matin, tout est rangé. Par couleur."
+  ],
+  [
+   "3",
+   "n",
+   "Qui peut être assez fou pour faire ça ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ce n'est pas maman. Maman a abandonné il y a deux ans."
+  ],
+  [
+   "5",
+   "n",
+   "Alors Hugo fait semblant de dormir. Minuit. Une main verte sort de dessous le lit."
+  ],
+  [
+   "6",
+   "n",
+   "Puis des cornes. Des griffes. Et un tablier."
+  ],
+  [
+   "7",
+   "n",
+   "Le monstre voit la chambre. Il met la main sur son cœur."
+  ],
+  [
+   "8",
+   "monstre",
+   "Mais c'est pas possible. Il y a une pizza dans le tiroir."
+  ],
+  [
+   "9",
+   "n",
+   "Il soupire. Il passe l'aspirateur. Doucement, pour pas le réveiller."
+  ],
+  [
+   "10",
+   "n",
+   "Hugo allume la lumière."
+  ],
+  [
+   "11",
+   "hugo",
+   "Tu veux me manger ?"
+  ],
+  [
+   "12",
+   "monstre",
+   "Te manger ? Tu as vu tes ongles ?"
+  ],
+  [
+   "13",
+   "n",
+   "Il pose une pile de tee-shirts bien pliés. Il se glisse sous le lit."
+  ],
+  [
+   "14",
+   "n",
+   "Silence. Puis une petite voix."
+  ],
+  [
+   "15",
+   "monstre",
+   "Et demain, tu passes l'aspirateur sous le lit. J'ai des invités."
+  ]
+ ]
+}

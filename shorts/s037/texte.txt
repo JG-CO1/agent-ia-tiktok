@@ -1,0 +1,23 @@
+= LE MUR RÉTRÉCIT
+genre : émotion
+desc : Chaque nuit, une brique disparaît du mur entre les deux frères. Qui la vole ? 🧱
+tags : #histoire #emotion #freres #animation3d #shorts
+@ n hugo
+@ un vieux
+@ deux papa
+n Deux frères ont construit un mur entre leurs maisons. Et chaque nuit, le mur rétrécit.
+n Personne ne l'attaque. Il manque juste une brique. Puis deux. Puis dix.
+n Mais qui vole un mur, brique par brique ?|.15
+n Tout a commencé pour une histoire de barbecue. Ou de tondeuse. Ils ne savent même plus.
+n Ça fait onze ans qu'ils ne se parlent pas.
+un C'est lui qui a commencé.
+deux C'est lui qui a commencé.|.2
+n Le mur leur arrivait au front. Maintenant, il leur arrive au menton.
+n Chacun accuse l'autre de tricher. Chacun met une caméra. Chacun l'éteint, la nuit.|.3
+n Et cette nuit, il y a du brouillard. Une ombre à gauche. Une ombre à droite.
+n Une main prend une brique. Une autre main prend la même.|.4
+n Ils se retrouvent nez à nez. En pyjama. Avec la même brique.|.4
+un Je voulais juste voir si tu allais bien.|.3
+deux Moi aussi.|.4
+un Bon. On en fait quoi, de toutes ces briques ?|.3
+deux Un barbecue.

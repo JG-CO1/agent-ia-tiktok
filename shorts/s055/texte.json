@@ -1,0 +1,110 @@
+{
+ "titre": "IL TIENT LA PORTE",
+ "genre": "drôle",
+ "desc": "Il tient la porte à quelqu'un depuis trois jours. Par politesse. 🚪",
+ "tags": "#humour #drole #politesse #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "paul": "xclXfpLYbMIBNgiHTm8S",
+  "femme": "t8BrjWUT5Z23DLLBzbuY",
+  "lent": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "9": 0.3,
+  "10": 0.2,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 0.4,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet homme tient une porte ouverte. Depuis trois jours."
+  ],
+  [
+   "2",
+   "n",
+   "Il a des crampes. Il a froid. Mais il sourit."
+  ],
+  [
+   "3",
+   "n",
+   "Mais pour qui est-ce qu'il tient cette porte ?"
+  ],
+  [
+   "4",
+   "n",
+   "Lundi matin, il est entré. Il a vu quelqu'un arriver, au loin."
+  ],
+  [
+   "5",
+   "n",
+   "Alors il a fait comme tout le monde. Il a attendu."
+  ],
+  [
+   "6",
+   "paul",
+   "Je vous en prie."
+  ],
+  [
+   "7",
+   "n",
+   "C'était un peu loin. Mais lâcher maintenant, ce serait malpoli."
+  ],
+  [
+   "8",
+   "n",
+   "Lundi soir, il a neigé dans le hall."
+  ],
+  [
+   "9",
+   "n",
+   "Mardi, sa femme est venue le quitter. Il lui a tenu la porte."
+  ],
+  [
+   "10",
+   "femme",
+   "Merci."
+  ],
+  [
+   "11",
+   "n",
+   "Mercredi, la télévision est là. Des gens campent sur le trottoir."
+  ],
+  [
+   "12",
+   "n",
+   "Il ne sent plus son bras. Il refuse qu'on le remplace."
+  ],
+  [
+   "13",
+   "paul",
+   "Il m'a vu. Je peux plus reculer."
+  ],
+  [
+   "14",
+   "n",
+   "Et enfin, il arrive. La foule se lève. Certains pleurent."
+  ],
+  [
+   "15",
+   "n",
+   "C'est un escargot."
+  ],
+  [
+   "16",
+   "n",
+   "Il passe devant Paul. Il s'arrête. Il lève les yeux."
+  ],
+  [
+   "17",
+   "lent",
+   "Ah, c'est gentil. Mais moi, j'allais en face."
+  ]
+ ]
+}

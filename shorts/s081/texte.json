@@ -1,0 +1,111 @@
+{
+ "titre": "LE VOISIN DU DESSOUS",
+ "genre": "intrigue",
+ "desc": "Quelqu'un tape sous le plancher. Il n'y a pas d'étage en dessous. 🔨",
+ "tags": "#mystere #intrigue #maison #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "tim": "R89ZQJowZAEgiPNyC3dQ",
+  "voix": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.2,
+  "6": 0.3,
+  "7": 0.4,
+  "10": 0.3,
+  "11": 0.3,
+  "13": 0.5,
+  "14": 0.3,
+  "15": 0.4,
+  "16": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Chaque soir, le voisin du dessous tape au plafond avec son balai. Il trouve qu'on fait trop de bruit."
+  ],
+  [
+   "2",
+   "n",
+   "Sauf qu'il n'y a pas de voisin du dessous. On habite au rez-de-chaussée."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, qui est-ce qui tape ?"
+  ],
+  [
+   "4",
+   "n",
+   "Toc, toc, toc. Encore plus fort."
+  ],
+  [
+   "5",
+   "n",
+   "Tim, lui, a une idée. Il attend que tout le monde dorme. Et il creuse."
+  ],
+  [
+   "6",
+   "n",
+   "La terre. Les cailloux. Un mètre. Deux mètres."
+  ],
+  [
+   "7",
+   "n",
+   "La pelle traverse. Il y a de la lumière, en dessous."
+  ],
+  [
+   "8",
+   "n",
+   "Il colle son œil au trou."
+  ],
+  [
+   "9",
+   "n",
+   "Il voit un salon. Un vieux monsieur en pyjama, avec un balai."
+  ],
+  [
+   "10",
+   "n",
+   "Et, sous les pieds du monsieur, un tapis."
+  ],
+  [
+   "11",
+   "voix",
+   "Ah, quand même ! Vous savez l'heure qu'il est ?"
+  ],
+  [
+   "12",
+   "tim",
+   "Pardon, monsieur. Je savais pas que vous habitiez là."
+  ],
+  [
+   "13",
+   "voix",
+   "Et nous, on fait attention. À cause de ceux d'en dessous."
+  ],
+  [
+   "14",
+   "n",
+   "Tim remonte. Il se couche sans faire de bruit."
+  ],
+  [
+   "15",
+   "n",
+   "Il regarde le plafond. Puis la fenêtre. Puis le ciel, plein d'étoiles."
+  ],
+  [
+   "16",
+   "n",
+   "Et, tout doucement, il prend le balai."
+  ],
+  [
+   "17",
+   "n",
+   "Toc. Toc. Toc."
+  ]
+ ]
+}

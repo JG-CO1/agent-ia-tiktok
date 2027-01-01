@@ -1,0 +1,103 @@
+{
+ "titre": "L'ARBRE MALADE",
+ "genre": "émotion",
+ "desc": "Un arbre, une barrière, et tout un village qui le veille jour et nuit. 🌳",
+ "tags": "#histoire #emotion #espoir #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "jardinier": "5Qfm4RqcAer0xoyWtoHC",
+  "tao": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.4,
+  "9": 0.3,
+  "11": 0.4,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet arbre a des gardes du corps. Il a une couverture, et un docteur."
+  ],
+  [
+   "2",
+   "n",
+   "Cent personnes lui parlent tout bas. Toute la nuit."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'un village entier aurait peur pour un arbre ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ici, à chaque naissance, on plante une graine. L'enfant grandit. L'arbre aussi."
+  ],
+  [
+   "5",
+   "n",
+   "Celui-là, c'est l'arbre de Tao. Et depuis l'automne, il perd ses feuilles."
+  ],
+  [
+   "6",
+   "n",
+   "Tao est à l'hôpital. Depuis l'automne."
+  ],
+  [
+   "7",
+   "jardinier",
+   "On ne sait pas le soigner, lui. Alors on soigne celui-là."
+  ],
+  [
+   "8",
+   "n",
+   "L'un apporte de l'eau. L'autre, de la terre. Une petite fille lui met son écharpe."
+  ],
+  [
+   "9",
+   "n",
+   "L'hiver passe. Une branche casse. Puis une autre."
+  ],
+  [
+   "10",
+   "n",
+   "Un matin, il ne reste plus une seule feuille."
+  ],
+  [
+   "11",
+   "n",
+   "Personne n'ose appeler l'hôpital."
+  ],
+  [
+   "12",
+   "n",
+   "Le vieux jardinier pose la main sur le tronc. Il reste là, longtemps."
+  ],
+  [
+   "13",
+   "n",
+   "Et puis il se met à rire."
+  ],
+  [
+   "14",
+   "n",
+   "Tout en bas, contre la terre, il y a un bourgeon."
+  ],
+  [
+   "15",
+   "n",
+   "Sur la route, une voiture arrive. La portière s'ouvre."
+  ],
+  [
+   "16",
+   "tao",
+   "Pourquoi mon arbre, il a une écharpe ?"
+  ]
+ ]
+}

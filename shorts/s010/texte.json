@@ -1,0 +1,92 @@
+{
+ "titre": "JOYEUX ANNIVERSAIRE",
+ "genre": "émotion",
+ "desc": "Elle fête son anniversaire tous les jours. Son mari a oublié quelque chose… ou pas. 🎂",
+ "tags": "#histoire #emotion #amour #papi #mamie #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "papi": "5Qfm4RqcAer0xoyWtoHC",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.2,
+  "10": 0.3,
+  "12": 0.4,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette dame a soufflé ses bougies hier. Et avant-hier. Et ce matin."
+  ],
+  [
+   "2",
+   "n",
+   "Trois cent douze gâteaux. Le boulanger ne pose plus de questions."
+  ],
+  [
+   "3",
+   "n",
+   "Comment peut-on avoir son anniversaire tous les jours ?"
+  ],
+  [
+   "4",
+   "n",
+   "C'est à cause de Marcel, son mari. Sa mémoire s'en va."
+  ],
+  [
+   "5",
+   "n",
+   "Chaque matin, il se réveille, et il a tout oublié. Sauf une chose."
+  ],
+  [
+   "6",
+   "papi",
+   "Oh ! Mais c'est ton anniversaire !"
+  ],
+  [
+   "7",
+   "n",
+   "La première fois, elle a voulu lui dire que non."
+  ],
+  [
+   "8",
+   "n",
+   "Puis elle a vu ses yeux. Alors elle a dit merci."
+  ],
+  [
+   "9",
+   "n",
+   "Depuis, tous les jours, il chante. Tous les jours, elle fait semblant d'être surprise."
+  ],
+  [
+   "10",
+   "n",
+   "Ce soir, elle est fatiguée. Elle souffle sa bougie, et une larme tombe dans le gâteau."
+  ],
+  [
+   "11",
+   "n",
+   "Marcel lui prend la main."
+  ],
+  [
+   "12",
+   "papi",
+   "Tu sais, je sais bien que c'est pas aujourd'hui."
+  ],
+  [
+   "13",
+   "mamie",
+   "Alors pourquoi tu le fais ?"
+  ],
+  [
+   "14",
+   "papi",
+   "La première fois, tu as souri. C'est la seule chose que j'ai pas oubliée."
+  ]
+ ]
+}

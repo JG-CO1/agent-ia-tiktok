@@ -1,0 +1,100 @@
+{
+ "titre": "ILS DORMENT AU SALON",
+ "genre": "émotion",
+ "desc": "Ils ont quatre chambres. Et ils dorment tous par terre, dans le salon. 🐶",
+ "tags": "#histoire #emotion #chien #famille #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "lou": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.3,
+  "7": 0.4,
+  "8": 0.4,
+  "9": 0.3,
+  "10": 0.3,
+  "12": 0.4,
+  "13": 0.3,
+  "14": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette famille dort par terre, dans le salon. Ils ont pourtant quatre belles chambres."
+  ],
+  [
+   "2",
+   "n",
+   "Papa a un pied sous la table. Maman a la tête dans la plante verte."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'ils ne montent plus jamais l'escalier ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ça a commencé en novembre. Une nuit, ils ont entendu pleurer, en bas."
+  ],
+  [
+   "5",
+   "n",
+   "C'était Biscuit. Le chien. Il a quinze ans."
+  ],
+  [
+   "6",
+   "n",
+   "Toute sa vie, il a dormi au pied du lit de Lou."
+  ],
+  [
+   "7",
+   "n",
+   "Cette nuit-là, il a posé une patte sur la première marche. Puis il l'a retirée."
+  ],
+  [
+   "8",
+   "n",
+   "Il n'y arrivait plus."
+  ],
+  [
+   "9",
+   "n",
+   "Alors, Lou est descendue avec son oreiller."
+  ],
+  [
+   "10",
+   "n",
+   "Papa a râlé. Il a dit : une nuit, pas plus. Il est descendu aussi."
+  ],
+  [
+   "11",
+   "n",
+   "Ça fait six mois. Ils ont tous mal au dos."
+  ],
+  [
+   "12",
+   "n",
+   "Chaque soir, Biscuit compte. Un, deux, trois, quatre. Et il ferme les yeux."
+  ],
+  [
+   "13",
+   "n",
+   "Un matin, papa monte chercher une chemise. Il s'arrête devant les lits vides."
+  ],
+  [
+   "14",
+   "lou",
+   "Papa, tu crois qu'il sait que c'est pour lui ?"
+  ],
+  [
+   "15",
+   "papa",
+   "Non. Il croit que c'est nous qui avons peur."
+  ]
+ ]
+}

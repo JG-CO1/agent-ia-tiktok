@@ -1,0 +1,105 @@
+{
+ "titre": "LE FANTÔME DÉMÉNAGE",
+ "genre": "drôle",
+ "desc": "Ce fantôme appelle la police. Il y a des gens dans sa maison. 👻☎️",
+ "tags": "#humour #drole #fantome #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "fantome": "5Qfm4RqcAer0xoyWtoHC",
+  "police": "t8BrjWUT5Z23DLLBzbuY",
+  "bebe": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "9": 0.3,
+  "10": 0.4,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un fantôme est caché sous son lit. Il appelle la police."
+  ],
+  [
+   "2",
+   "fantome",
+   "Allô ? Il y a des gens chez moi."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qui peut faire peur à un fantôme ?"
+  ],
+  [
+   "4",
+   "n",
+   "Trois cents ans qu'il vit là, tranquille. Et lundi, une famille est arrivée."
+  ],
+  [
+   "5",
+   "n",
+   "La nuit, il entend des bruits. Une guitare. Des disputes. Un mixeur."
+  ],
+  [
+   "6",
+   "fantome",
+   "Et il y en a un petit. Il me voit."
+  ],
+  [
+   "7",
+   "n",
+   "Il a tout essayé. Il a fait claquer les portes. Papa a dit : ah, un courant d'air."
+  ],
+  [
+   "8",
+   "n",
+   "Il a fait voler une assiette. Maman a dit : super, tu débarrasses ?"
+  ],
+  [
+   "9",
+   "n",
+   "Il a écrit partez sur le miroir. Ils ont corrigé une faute."
+  ],
+  [
+   "10",
+   "police",
+   "Et le petit, monsieur, qu'est-ce qu'il vous a fait ?"
+  ],
+  [
+   "11",
+   "n",
+   "Le fantôme chuchote. Il tremble."
+  ],
+  [
+   "12",
+   "fantome",
+   "Hier, je suis sorti du mur. J'ai crié. De toutes mes forces."
+  ],
+  [
+   "13",
+   "n",
+   "Et le bébé l'a regardé. Il a tendu les bras."
+  ],
+  [
+   "14",
+   "bebe",
+   "Encore."
+  ],
+  [
+   "15",
+   "n",
+   "Le lendemain, le fantôme met sa petite valise sur le trottoir."
+  ],
+  [
+   "16",
+   "n",
+   "Le bébé aussi."
+  ]
+ ]
+}

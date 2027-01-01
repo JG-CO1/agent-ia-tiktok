@@ -1,0 +1,109 @@
+{
+ "titre": "LE ROBOT ATTEND",
+ "genre": "émotion",
+ "desc": "Tous les jours à la même heure, ce vieux robot attend devant l'école. Depuis vingt ans. 🤖🎒",
+ "tags": "#histoire #emotion #robot #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "enfant": "R89ZQJowZAEgiPNyC3dQ",
+  "robot": "5Qfm4RqcAer0xoyWtoHC",
+  "zoe": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.3,
+  "11": 0.3,
+  "13": 0.2,
+  "15": 0.3,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un robot rouillé attend devant l'école. Avec un parapluie et un goûter."
+  ],
+  [
+   "2",
+   "n",
+   "Tous les jours. Depuis vingt ans. Et personne ne sort jamais pour lui."
+  ],
+  [
+   "3",
+   "n",
+   "Qui est-ce qu'on a oublié de venir chercher ?"
+  ],
+  [
+   "4",
+   "enfant",
+   "Elle est où, ta petite fille ?"
+  ],
+  [
+   "5",
+   "robot",
+   "Elle arrive."
+  ],
+  [
+   "6",
+   "n",
+   "On l'avait acheté pour Zoé. Il portait son sac. Il lui tenait la main pour traverser."
+  ],
+  [
+   "7",
+   "n",
+   "Un été, la famille a déménagé. Le robot n'entrait pas dans la voiture."
+  ],
+  [
+   "8",
+   "n",
+   "On lui a dit : attends là."
+  ],
+  [
+   "9",
+   "n",
+   "Alors il attend là."
+  ],
+  [
+   "10",
+   "n",
+   "La pluie l'a rouillé. Un bras ne marche plus. Il tient le goûter avec l'autre."
+  ],
+  [
+   "11",
+   "n",
+   "Hier, sa batterie clignote. Une dernière barre."
+  ],
+  [
+   "12",
+   "n",
+   "Seize heures trente. La cloche sonne. Les enfants sortent."
+  ],
+  [
+   "13",
+   "n",
+   "Puis plus personne. Puis une dame. La nouvelle maîtresse."
+  ],
+  [
+   "14",
+   "n",
+   "Elle s'arrête. Son sac tombe."
+  ],
+  [
+   "15",
+   "robot",
+   "Tu es en retard, Zoé."
+  ],
+  [
+   "16",
+   "zoe",
+   "De vingt ans. Je sais."
+  ],
+  [
+   "17",
+   "n",
+   "Le robot regarde à gauche. À droite. Et il lui tend la main pour traverser."
+  ]
+ ]
+}

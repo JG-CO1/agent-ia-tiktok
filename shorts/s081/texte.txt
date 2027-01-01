@@ -1,0 +1,24 @@
+= LE VOISIN DU DESSOUS
+genre : intrigue
+desc : Quelqu'un tape sous le plancher. Il n'y a pas d'étage en dessous. 🔨
+tags : #mystere #intrigue #maison #animation3d #shorts
+@ n hugo
+@ tim garcon
+@ voix vieux
+n Chaque soir, le voisin du dessous tape au plafond avec son balai. Il trouve qu'on fait trop de bruit.
+n Sauf qu'il n'y a pas de voisin du dessous. On habite au rez-de-chaussée.
+n Alors, qui est-ce qui tape ?|.15
+n Toc, toc, toc. Encore plus fort.|.2
+n Tim, lui, a une idée. Il attend que tout le monde dorme. Et il creuse.
+n La terre. Les cailloux. Un mètre. Deux mètres.|.3
+n La pelle traverse. Il y a de la lumière, en dessous.|.4
+n Il colle son œil au trou.
+n Il voit un salon. Un vieux monsieur en pyjama, avec un balai.
+n Et, sous les pieds du monsieur, un tapis.|.3
+voix Ah, quand même ! Vous savez l'heure qu'il est ?|.3
+tim Pardon, monsieur. Je savais pas que vous habitiez là.
+voix Et nous, on fait attention. À cause de ceux d'en dessous.|.5
+n Tim remonte. Il se couche sans faire de bruit.|.3
+n Il regarde le plafond. Puis la fenêtre. Puis le ciel, plein d'étoiles.|.4
+n Et, tout doucement, il prend le balai.|.5
+n Toc. Toc. Toc.

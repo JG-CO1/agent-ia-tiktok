@@ -1,0 +1,104 @@
+{
+ "titre": "SOUVENIRS À VENDRE",
+ "genre": "émotion",
+ "desc": "Dans cette boutique, on vend ses souvenirs. Elle les a tous vendus. Sauf un. 🫙",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "marchand": "5Qfm4RqcAer0xoyWtoHC",
+  "mere": "t8BrjWUT5Z23DLLBzbuY",
+  "fils": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "8": 0.3,
+  "10": 0.4,
+  "13": 0.2,
+  "14": 0.4,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette boutique achète les souvenirs. Ils sont là, dans des bocaux. Ils brillent."
+  ],
+  [
+   "2",
+   "n",
+   "Et cette dame vient d'en vendre un. Encore."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qui vaut plus cher que toute une vie ?"
+  ],
+  [
+   "4",
+   "n",
+   "Elle vend ses vacances. Son premier baiser. Le rire de sa mère."
+  ],
+  [
+   "5",
+   "marchand",
+   "Vous êtes sûre, madame ?"
+  ],
+  [
+   "6",
+   "mere",
+   "Il reste combien à payer, pour l'hôpital ?"
+  ],
+  [
+   "7",
+   "n",
+   "Son petit garçon est malade. Alors elle vend tout."
+  ],
+  [
+   "8",
+   "n",
+   "L'opération réussit. Il guérit. Il court vers elle."
+  ],
+  [
+   "9",
+   "n",
+   "Elle lui sourit poliment."
+  ],
+  [
+   "10",
+   "mere",
+   "Bonjour. Tu es perdu, mon grand ?"
+  ],
+  [
+   "11",
+   "n",
+   "Il grandit. Il vient la voir tous les jours. Tous les jours, elle lui dit : enchantée."
+  ],
+  [
+   "12",
+   "n",
+   "Il travaille. Il économise. Et un matin, il pousse la porte de la boutique."
+  ],
+  [
+   "13",
+   "fils",
+   "Je voudrais celui-là."
+  ],
+  [
+   "14",
+   "n",
+   "Le plus petit bocal. Il le pose dans ses mains. Elle l'ouvre."
+  ],
+  [
+   "15",
+   "n",
+   "C'est une odeur de bébé. Une petite main autour de son doigt."
+  ],
+  [
+   "16",
+   "mere",
+   "Tu as grandi."
+  ]
+ ]
+}

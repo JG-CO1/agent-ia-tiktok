@@ -1,0 +1,98 @@
+{
+ "titre": "LE CLOWN DU MERCREDI",
+ "genre": "émotion",
+ "desc": "Un clown entre par la fenêtre de l'hôpital. Sous le nez rouge, il y a quelqu'un… 🤡🏥",
+ "tags": "#histoire #emotion #hopital #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "lena": "FvmvwvObRqIHojkEGh5N",
+  "clown": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "10": 0.3,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Tous les mercredis, un clown entre dans cet hôpital. Par la fenêtre. Au cinquième étage."
+  ],
+  [
+   "2",
+   "n",
+   "Il ne parle jamais. Il trébuche, il jongle, et il repart."
+  ],
+  [
+   "3",
+   "n",
+   "Qui peut grimper cinq étages, juste pour faire une blague ?"
+  ],
+  [
+   "4",
+   "n",
+   "Léna ne rit plus depuis trois mois. Elle n'aime personne ici."
+  ],
+  [
+   "5",
+   "n",
+   "Surtout pas le docteur Martin. Il est froid. Il ne sourit jamais. Il parle avec des chiffres."
+  ],
+  [
+   "6",
+   "lena",
+   "Le clown, lui, il est gentil."
+  ],
+  [
+   "7",
+   "n",
+   "Un mercredi, le clown glisse pour de vrai. Il tombe sur les fesses."
+  ],
+  [
+   "8",
+   "n",
+   "Et là, un tout petit bruit."
+  ],
+  [
+   "9",
+   "n",
+   "Léna rit. Elle rit aux éclats."
+  ],
+  [
+   "10",
+   "n",
+   "Le clown ne bouge plus. Une larme fait couler son maquillage."
+  ],
+  [
+   "11",
+   "n",
+   "Le lendemain, le docteur Martin entre. Aussi froid que d'habitude."
+  ],
+  [
+   "12",
+   "n",
+   "Il regarde son dossier. Il toussote. Les résultats sont bons. Elle va rentrer chez elle."
+  ],
+  [
+   "13",
+   "n",
+   "Il se retourne pour partir. Il boite un peu. Comme quelqu'un qui est tombé."
+  ],
+  [
+   "14",
+   "lena",
+   "Docteur ? Vous avez du rouge sur le nez."
+  ],
+  [
+   "15",
+   "clown",
+   "Chut."
+  ]
+ ]
+}

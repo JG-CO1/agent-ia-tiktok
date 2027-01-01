@@ -1,0 +1,102 @@
+{
+ "titre": "LE MANTEAU VIDE",
+ "genre": "émotion",
+ "desc": "Elle promène un manteau vide par la manche. Toute la ville pense savoir pourquoi… 🧥",
+ "tags": "#histoire #emotion #papa #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "nora": "FvmvwvObRqIHojkEGh5N",
+  "papa": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.3,
+  "9": 0.2,
+  "12": 0.2,
+  "14": 0.3,
+  "15": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Une petite fille se promène en tenant la manche d'un manteau. Il n'y a personne dedans."
+  ],
+  [
+   "2",
+   "n",
+   "Elle lui parle. Elle lui garde une place sur le banc."
+  ],
+  [
+   "3",
+   "n",
+   "Qui peut bien être dans un manteau vide ?"
+  ],
+  [
+   "4",
+   "n",
+   "C'est le manteau de son papa. Parti en mer, il y a un an."
+  ],
+  [
+   "5",
+   "n",
+   "Son bateau n'est jamais revenu. Alors les gens baissent la voix."
+  ],
+  [
+   "6",
+   "n",
+   "Un soir, la maîtresse lui dit doucement de le ranger."
+  ],
+  [
+   "7",
+   "nora",
+   "Non. Il a froid quand il rentre du travail."
+  ],
+  [
+   "8",
+   "n",
+   "L'hiver arrive. Nora va au port. Elle tient le manteau bien haut, face au vent."
+  ],
+  [
+   "9",
+   "n",
+   "Les pêcheurs regardent leurs chaussures."
+  ],
+  [
+   "10",
+   "n",
+   "Et puis, une corne de brume."
+  ],
+  [
+   "11",
+   "n",
+   "Un bateau qui n'est pas d'ici. Un homme maigre, avec une longue barbe, sur le pont."
+  ],
+  [
+   "12",
+   "n",
+   "Une île. Un an. Tout seul."
+  ],
+  [
+   "13",
+   "n",
+   "Il descend. Il tremble. Il n'arrive pas à parler."
+  ],
+  [
+   "14",
+   "n",
+   "Nora ne court pas. Elle ouvre le manteau."
+  ],
+  [
+   "15",
+   "papa",
+   "Il est encore chaud."
+  ],
+  [
+   "16",
+   "nora",
+   "Ben oui. Je l'ai pas lâché."
+  ]
+ ]
+}

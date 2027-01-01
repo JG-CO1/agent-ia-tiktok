@@ -1,0 +1,103 @@
+{
+ "titre": "LE PHARE DU DÉSERT",
+ "genre": "émotion",
+ "desc": "Un phare allumé en plein désert. Le vieux Issa attend un bateau. Tout le monde rit. 🏜️💡",
+ "tags": "#histoire #emotion #frere #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "issa": "5Qfm4RqcAer0xoyWtoHC",
+  "gamin": "R89ZQJowZAEgiPNyC3dQ",
+  "frere": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "11": 0.3,
+  "14": 0.2,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un phare en plein désert. Et chaque nuit, un vieux monsieur l'allume."
+  ],
+  [
+   "2",
+   "n",
+   "La mer la plus proche est à mille kilomètres."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, à qui peut bien servir un phare au milieu du sable ?"
+  ],
+  [
+   "4",
+   "gamin",
+   "Monsieur Issa, y a pas de bateau ici !"
+  ],
+  [
+   "5",
+   "issa",
+   "Il y en avait un."
+  ],
+  [
+   "6",
+   "n",
+   "Quand il était petit, ici, c'était la mer."
+  ],
+  [
+   "7",
+   "n",
+   "Son grand frère est parti pêcher. Il lui a dit :"
+  ],
+  [
+   "8",
+   "frere",
+   "Laisse la lumière allumée. Je rentrerai."
+  ],
+  [
+   "9",
+   "n",
+   "Puis la mer a reculé. Un peu. Puis beaucoup. Puis pour toujours."
+  ],
+  [
+   "10",
+   "n",
+   "Tout le monde est parti. Issa est resté."
+  ],
+  [
+   "11",
+   "n",
+   "Soixante ans. Une lampe. Et du sable."
+  ],
+  [
+   "12",
+   "n",
+   "Cette nuit, le gamin crie. Au loin, quelque chose bouge."
+  ],
+  [
+   "13",
+   "n",
+   "Une voile. Sur les dunes."
+  ],
+  [
+   "14",
+   "n",
+   "C'est un bateau. Posé sur des roues. Tiré par trois chameaux."
+  ],
+  [
+   "15",
+   "n",
+   "Un très vieux monsieur en descend. Il a fait le tour du monde à pied."
+  ],
+  [
+   "16",
+   "frere",
+   "Désolé du retard. J'ai cherché la mer."
+  ]
+ ]
+}

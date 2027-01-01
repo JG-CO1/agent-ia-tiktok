@@ -1,0 +1,23 @@
+= DEUX ET DEUX FONT MAMAN
+genre : émotion
+desc : Dans cette classe de CP, il y a une adulte au premier rang. ✋
+tags : #histoire #emotion #maman #ecole #shorts
+@ n hugo
+@ mere femme
+@ eleve garcon
+n Cette dame de quarante ans est en classe avec des enfants. Elle a un cartable et une trousse.
+n Elle lève la main. Elle fait la récré. Elle mange à la cantine.
+n Qu'est-ce qu'une adulte peut bien avoir à apprendre ici ?|.15
+n Rien. À côté d'elle, il y a sa fille, Maya. Maya n'entend pas.
+n Alors, toute la journée, sa maman lui raconte la classe. Avec les mains.|.2
+n Les autres enfants les regardent. Personne ne vient leur parler.
+n Maman voit bien que Maya joue toute seule.|.3
+n Un matin, maman a de la fièvre. Maya doit y aller sans elle.
+n Toute la journée, maman regarde l'heure. Elle a peur.|.3
+n Le soir, elle court à l'école. La cour est silencieuse. Complètement silencieuse.|.3
+n Elle pousse la porte.|.3
+n Trente enfants parlent. Avec les mains.|.4
+n Ils ont tout appris, en la regardant.|.3
+n Un petit garçon s'approche d'elle. Il est très fier.
+eleve Maintenant, vous pouvez rentrer chez vous, madame.|.3
+eleve On s'occupe d'elle.

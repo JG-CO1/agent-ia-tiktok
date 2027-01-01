@@ -1,0 +1,122 @@
+{
+ "titre": "CHUT",
+ "genre": "drôle",
+ "desc": "Finale du championnat du monde de silence. Et sa femme vient d'entrer. 🤫",
+ "tags": "#humour #drole #silence #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "yvon": "OKpKhTrwN6S16IfQTHzZ",
+  "femme": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.3,
+  "9": 0.3,
+  "11": 0.4,
+  "12": 0.3,
+  "14": 0.5,
+  "15": 0.5,
+  "16": 0.3,
+  "17": 0.3,
+  "18": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ces deux hommes ne parlent plus depuis quatre jours. Le premier qui fait un bruit a perdu."
+  ],
+  [
+   "2",
+   "n",
+   "C'est la finale du championnat du monde de silence."
+  ],
+  [
+   "3",
+   "n",
+   "Et qu'est-ce qui pourrait bien faire craquer un champion ?"
+  ],
+  [
+   "4",
+   "n",
+   "Yvon n'a pas crié, quand on lui a marché sur le pied. Il n'a pas éternué. Il a éternué dedans."
+  ],
+  [
+   "5",
+   "n",
+   "En face, un vieux moine. Il n'a pas parlé depuis ses douze ans."
+  ],
+  [
+   "6",
+   "n",
+   "Cinquième jour. La porte s'ouvre. C'est la femme d'Yvon."
+  ],
+  [
+   "7",
+   "femme",
+   "Chéri, t'as laissé le four allumé."
+  ],
+  [
+   "8",
+   "n",
+   "Yvon ne bouge pas. Une goutte coule sur son front."
+  ],
+  [
+   "9",
+   "femme",
+   "Il n'y a plus de cuisine."
+  ],
+  [
+   "10",
+   "n",
+   "Rien. Le public tremble."
+  ],
+  [
+   "11",
+   "femme",
+   "Ma mère s'installe chez nous. Dans ton bureau."
+  ],
+  [
+   "12",
+   "n",
+   "Son œil gauche saute tout seul. Mais il tient."
+  ],
+  [
+   "13",
+   "n",
+   "Alors elle s'approche, tout près de son oreille."
+  ],
+  [
+   "14",
+   "femme",
+   "J'ai raconté la fin de ta série à tout le monde."
+  ],
+  [
+   "15",
+   "yvon",
+   "Non !"
+  ],
+  [
+   "16",
+   "n",
+   "Le moine lève les bras. Il a gagné."
+  ],
+  [
+   "17",
+   "n",
+   "Le juge remet la coupe. Et une enveloppe, à la femme d'Yvon."
+  ],
+  [
+   "18",
+   "yvon",
+   "C'est quoi, ça ?"
+  ],
+  [
+   "19",
+   "femme",
+   "J'avais parié sur l'autre."
+  ]
+ ]
+}

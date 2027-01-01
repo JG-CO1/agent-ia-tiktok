@@ -1,0 +1,24 @@
+= LE CINQUIÈME COUVERT
+genre : intrigue
+desc : Ils sont quatre. Et chaque soir, la table est mise pour cinq. 🍽️
+tags : #mystere #intrigue #famille #animation3d #shorts
+@ n hugo
+@ emma fille
+@ leon garcon
+@ mere femme
+n Dans cette famille, ils sont quatre. Et chaque soir, il y a cinq assiettes sur la table.
+n Personne ne les a mises. Papa en range une. Elle revient.
+n Pour qui est la cinquième ?|.15
+mere C'est la vieille maison. N'y pense pas.|.2
+n Mais Emma y pense. Il y a cinq brosses à dents. Cinq crochets dans l'entrée.
+n Au mur, il y a une photo. Papa, maman, le bébé, elle. Et un espace vide, à gauche.
+n Et sur cette photo, tout le monde sourit vers le vide.|.4
+n La nuit, elle entend quelqu'un pleurer dans le mur.
+n Elle cherche. Dans sa tête, il y a un trou. Un trou qui a la forme de quelqu'un.|.3
+n Un prénom. Il lui manque un prénom.|.3
+n À table, ce soir, l'eau tremble dans le cinquième verre. Emma ferme les yeux.
+n Un vélo rouge. Un rire. Une dent cassée.|.4
+emma Léon.|.5
+n Sa mère lâche le plat.|.3
+n Sur la cinquième chaise, il y a un garçon. Il a la bouche pleine. Et les yeux rouges.|.4
+leon Ça fait un an que je vous demande le sel.

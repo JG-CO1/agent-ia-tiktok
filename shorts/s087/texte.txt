@@ -1,0 +1,25 @@
+= LE BOUTON ROUGE
+genre : intrigue
+desc : Il garde un bouton rouge en plein désert depuis trente ans. Interdit d'appuyer. 🔴
+tags : #mystere #intrigue #bouton #animation3d #shorts
+@ n hugo
+@ gardien vieux
+@ voix fille
+n Au milieu du désert, il y a un bouton rouge. Et un homme, assis à côté. Depuis trente ans.
+n Sur la pancarte, il est écrit : ne jamais appuyer.
+n Et toi, tu aurais tenu combien de temps ?|.15
+n On ne lui a rien expliqué. On lui a donné une chaise, et un chapeau.
+n Tous les mois, un avion lui jette des conserves.
+n Il a tout imaginé. Une bombe. Une porte. La fin du monde.|.2
+n Il parle au bouton. Il lui a tricoté un bonnet. Il l'appelle Bernard.
+n Ce matin, l'avion a jeté une lettre. C'est terminé. Il peut rentrer chez lui.|.3
+n Il fait sa valise. Il marche dix pas. Il s'arrête.|.4
+gardien Trente ans, quand même.|.3
+n Il revient. Il ferme les yeux. Il appuie.|.5
+n Clic.|.5
+n Rien. Le vent. Un lézard.|.3
+n Il rit. Il remet son chapeau. Il lève la tête.|.3
+n Le soleil s'est arrêté. Le lézard ne bouge plus. Son chapeau reste en l'air.|.4
+n Et dans le ciel, de grandes lettres s'allument, une par une.|.4
+voix Partie sauvegardée.|.4
+voix Maman ! J'arrive ! J'éteins !

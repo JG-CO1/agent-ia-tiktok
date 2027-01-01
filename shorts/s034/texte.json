@@ -1,0 +1,99 @@
+{
+ "titre": "SON FRÈRE EN CARTON",
+ "genre": "émotion",
+ "desc": "Il emmène son grand frère partout. Sauf que son frère est en carton. 📦",
+ "tags": "#histoire #emotion #frere #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "milo": "R89ZQJowZAEgiPNyC3dQ",
+  "frere": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce petit garçon pousse son grand frère dans un caddie. Son grand frère est en carton."
+  ],
+  [
+   "2",
+   "n",
+   "Il l'emmène au parc, au cinéma, chez le dentiste. Il paie deux places."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi se promener avec un frère plat ?"
+  ],
+  [
+   "4",
+   "n",
+   "Le vrai s'appelle Adam. Il est marin, à l'autre bout du monde."
+  ],
+  [
+   "5",
+   "n",
+   "Avant de partir, il a promis d'être là pour les dix ans de Milo."
+  ],
+  [
+   "6",
+   "milo",
+   "Comme ça, il rate rien."
+  ],
+  [
+   "7",
+   "n",
+   "Milo lui raconte tout. Il lui met un bonnet quand il pleut."
+  ],
+  [
+   "8",
+   "n",
+   "Mais le carton s'abîme. Un coin se plie. Une jambe se décolle."
+  ],
+  [
+   "9",
+   "n",
+   "Le jour de ses dix ans, Milo l'assoit devant le gâteau."
+  ],
+  [
+   "10",
+   "n",
+   "Il reste une chaise vide. Il y a des bougies. Et il y a du scotch partout."
+  ],
+  [
+   "11",
+   "milo",
+   "C'est pas grave, Adam. On dira que t'étais là."
+  ],
+  [
+   "12",
+   "n",
+   "Il ferme les yeux. Il souffle."
+  ],
+  [
+   "13",
+   "n",
+   "Dans le noir, il entend quelqu'un applaudir."
+  ],
+  [
+   "14",
+   "n",
+   "Mais le carton n'a pas de mains."
+  ],
+  [
+   "15",
+   "frere",
+   "Tu pourrais te pousser ? Je suis assis à côté de moi."
+  ]
+ ]
+}

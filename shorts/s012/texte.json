@@ -1,0 +1,102 @@
+{
+ "titre": "NE RÉPONDS PAS",
+ "genre": "intrigue",
+ "desc": "Un téléphone sonne dans la forêt, toutes les nuits, à trois heures. Tu répondrais, toi ? 📞🌲",
+ "tags": "#mystere #intrigue #frisson #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "elle": "t8BrjWUT5Z23DLLBzbuY",
+  "voix": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.3,
+  "11": 0.3,
+  "13": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un téléphone au milieu de la forêt. Il n'est branché à rien. Et il sonne."
+  ],
+  [
+   "2",
+   "n",
+   "Toutes les nuits. À trois heures."
+  ],
+  [
+   "3",
+   "n",
+   "Qui peut bien appeler un arbre ?"
+  ],
+  [
+   "4",
+   "n",
+   "Une nuit, Alma décroche. Une vieille dame chuchote :"
+  ],
+  [
+   "5",
+   "voix",
+   "Ne prends pas le chemin de gauche."
+  ],
+  [
+   "6",
+   "n",
+   "Alma rit. Elle raccroche. Puis elle prend à droite, quand même."
+  ],
+  [
+   "7",
+   "n",
+   "Dans son dos, à gauche, le chemin s'écroule."
+  ],
+  [
+   "8",
+   "n",
+   "Alors elle revient, chaque nuit. Et chaque nuit, la voix a raison."
+  ],
+  [
+   "9",
+   "voix",
+   "Demain, garde ton parapluie. Jeudi, dis-lui oui."
+  ],
+  [
+   "10",
+   "n",
+   "Alma l'écoute pendant des années. Elle rencontre quelqu'un. Elle a une belle vie."
+  ],
+  [
+   "11",
+   "n",
+   "Et puis un jour, le téléphone ne sonne plus."
+  ],
+  [
+   "12",
+   "n",
+   "Alma a les cheveux blancs maintenant. Elle retourne dans la forêt."
+  ],
+  [
+   "13",
+   "n",
+   "Trois heures. Silence. Elle décroche quand même."
+  ],
+  [
+   "14",
+   "n",
+   "Et elle entend, au bout du fil, une jeune femme qui rit :"
+  ],
+  [
+   "15",
+   "elle",
+   "Allô ? C'est une blague ?"
+  ],
+  [
+   "16",
+   "voix",
+   "Ne prends pas le chemin de gauche."
+  ]
+ ]
+}

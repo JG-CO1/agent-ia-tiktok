@@ -1,0 +1,102 @@
+{
+ "titre": "LES COLIS VIDES",
+ "genre": "émotion",
+ "desc": "Vingt étages à pied, tous les jours, pour livrer des colis vides. 📦",
+ "tags": "#histoire #emotion #voisins #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "livreur": "xclXfpLYbMIBNgiHTm8S",
+  "dame": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "9": 0.3,
+  "10": 0.4,
+  "14": 0.3,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce livreur monte vingt étages à pied. Tous les jours. Pour livrer un colis vide."
+  ],
+  [
+   "2",
+   "n",
+   "Il le sait. Il a vérifié. Il n'y a jamais rien dedans."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, qui paie pour recevoir du vide ?"
+  ],
+  [
+   "4",
+   "n",
+   "Tout en haut, une vieille dame signe. Elle prend son temps."
+  ],
+  [
+   "5",
+   "dame",
+   "Vous boirez bien un petit café ?"
+  ],
+  [
+   "6",
+   "livreur",
+   "Je peux pas, madame. J'ai cent colis."
+  ],
+  [
+   "7",
+   "n",
+   "Le lendemain, un colis. Le surlendemain, un colis."
+  ],
+  [
+   "8",
+   "n",
+   "Il râle. Il transpire. Il déteste cet escalier."
+  ],
+  [
+   "9",
+   "n",
+   "Un soir, il regarde l'étiquette. L'expéditeur, c'est elle."
+  ],
+  [
+   "10",
+   "n",
+   "Elle s'envoie des colis. Pour que quelqu'un sonne."
+  ],
+  [
+   "11",
+   "n",
+   "Le lendemain, c'est dimanche. Il ne travaille pas."
+  ],
+  [
+   "12",
+   "n",
+   "Il monte quand même. Vingt étages. Il sonne."
+  ],
+  [
+   "13",
+   "n",
+   "Elle regarde ses mains. Elle est un peu perdue."
+  ],
+  [
+   "14",
+   "dame",
+   "Je n'ai rien commandé, aujourd'hui."
+  ],
+  [
+   "15",
+   "n",
+   "Il n'a pas de colis. Il a juste apporté des croissants."
+  ],
+  [
+   "16",
+   "livreur",
+   "Je sais. C'est moi, la livraison."
+  ]
+ ]
+}

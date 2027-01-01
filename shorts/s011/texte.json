@@ -1,0 +1,103 @@
+{
+ "titre": "NEIGE EN JUILLET",
+ "genre": "émotion",
+ "desc": "Quarante degrés. Et un bonhomme de neige que toute une rue protège. ⛄☀️",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "tom": "R89ZQJowZAEgiPNyC3dQ",
+  "voisine": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.4,
+  "10": 0.2,
+  "12": 0.4,
+  "14": 0.3,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "On est en juillet. Il fait quarante degrés. Et dans ce jardin, il y a un bonhomme de neige."
+  ],
+  [
+   "2",
+   "n",
+   "Un petit garçon lui tient un parasol. Jour et nuit."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi se battre pour un tas de neige ?"
+  ],
+  [
+   "4",
+   "n",
+   "Les voisins se moquent. Puis la voisine voit l'écharpe."
+  ],
+  [
+   "5",
+   "voisine",
+   "C'est celle de ta maman, non ?"
+  ],
+  [
+   "6",
+   "n",
+   "Tom fait oui de la tête."
+  ],
+  [
+   "7",
+   "tom",
+   "C'est nous deux qui l'avons fait. Son dernier jour."
+  ],
+  [
+   "8",
+   "n",
+   "Le lendemain, la voisine apporte des glaçons."
+  ],
+  [
+   "9",
+   "n",
+   "Le boucher ouvre sa chambre froide. Le glacier donne son camion."
+  ],
+  [
+   "10",
+   "n",
+   "Toute la rue tient un parasol."
+  ],
+  [
+   "11",
+   "n",
+   "Mais en août, une nuit, l'orage coupe le courant."
+  ],
+  [
+   "12",
+   "n",
+   "Au matin, il reste une flaque. Une écharpe. Et une carotte."
+  ],
+  [
+   "13",
+   "n",
+   "Tom ne pleure pas tout de suite. Il regarde la flaque."
+  ],
+  [
+   "14",
+   "n",
+   "L'eau a coulé jusqu'au vieux pot de maman. Celui qui ne donnait plus rien."
+  ],
+  [
+   "15",
+   "n",
+   "Il y a une fleur."
+  ],
+  [
+   "16",
+   "tom",
+   "Elle avait dit qu'elle reviendrait au printemps. Elle est en avance."
+  ]
+ ]
+}

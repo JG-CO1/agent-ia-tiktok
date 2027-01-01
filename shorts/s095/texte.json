@@ -1,0 +1,110 @@
+{
+ "titre": "UN BATEAU À LA MONTAGNE",
+ "genre": "émotion",
+ "desc": "Il construit un énorme bateau. À mille mètres d'altitude. ⛵🏔️",
+ "tags": "#histoire #emotion #montagne #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "vieil": "5Qfm4RqcAer0xoyWtoHC",
+  "petite": "FvmvwvObRqIHojkEGh5N",
+  "maire": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "9": 0.5,
+  "10": 0.4,
+  "12": 0.4,
+  "13": 0.3,
+  "14": 0.5,
+  "16": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un bateau géant en haut de cette montagne. La mer est à trois jours de route."
+  ],
+  [
+   "2",
+   "n",
+   "Un vieux monsieur le construit tout seul. Avec cent quatre lits."
+  ],
+  [
+   "3",
+   "n",
+   "À quoi peut servir un bateau là où il n'y a pas d'eau ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au village, tout le monde se moque de lui."
+  ],
+  [
+   "5",
+   "maire",
+   "Alors, Amiral ? On attend la marée ?"
+  ],
+  [
+   "6",
+   "n",
+   "Il ne répond pas. Il cloue. Il regarde le glacier, tout là-haut. Il goutte."
+  ],
+  [
+   "7",
+   "n",
+   "La petite Inès, elle, vient lui tenir les clous."
+  ],
+  [
+   "8",
+   "petite",
+   "Pourquoi cent quatre lits ?"
+  ],
+  [
+   "9",
+   "vieil",
+   "C'est le nombre de gens qui rient."
+  ],
+  [
+   "10",
+   "n",
+   "Un soir de printemps, la montagne gronde."
+  ],
+  [
+   "11",
+   "n",
+   "Le glacier s'est ouvert. L'eau descend. Elle est haute comme une église."
+  ],
+  [
+   "12",
+   "n",
+   "Ils courent vers le bateau. Ils ont honte. Ils s'arrêtent devant la porte."
+  ],
+  [
+   "13",
+   "n",
+   "Elle est déjà ouverte."
+  ],
+  [
+   "14",
+   "n",
+   "Sur chaque lit, il y a un prénom. Et une couverture."
+  ],
+  [
+   "15",
+   "n",
+   "Au matin, le village est un lac. Le bateau flotte, tout doucement, au milieu des sommets."
+  ],
+  [
+   "16",
+   "maire",
+   "Comment vous avez pu nous pardonner ?"
+  ],
+  [
+   "17",
+   "vieil",
+   "J'avais compté large."
+  ]
+ ]
+}

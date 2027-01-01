@@ -1,0 +1,104 @@
+{
+ "titre": "MIROIR INTERDIT",
+ "genre": "intrigue",
+ "desc": "Ici, les miroirs sont interdits. Elle vient d'en trouver un. 🪞",
+ "tags": "#mystere #intrigue #miroir #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "alice": "FvmvwvObRqIHojkEGh5N",
+  "reflet": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "7": 0.5,
+  "9": 0.3,
+  "12": 0.5,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ici, il est interdit d'avoir un miroir. On peint les vitres en noir. On remue l'eau des flaques."
+  ],
+  [
+   "2",
+   "n",
+   "Et sous le plancher, Alice vient d'en trouver un."
+  ],
+  [
+   "3",
+   "n",
+   "De quoi est-ce que toute une ville peut avoir peur, dans un miroir ?"
+  ],
+  [
+   "4",
+   "n",
+   "Elle souffle sur la poussière. Elle se voit, pour la première fois."
+  ],
+  [
+   "5",
+   "n",
+   "Elle lève la main. Le reflet lève la main."
+  ],
+  [
+   "6",
+   "n",
+   "Elle sourit."
+  ],
+  [
+   "7",
+   "n",
+   "Le reflet ne sourit pas."
+  ],
+  [
+   "8",
+   "n",
+   "Alice recule. Le reflet avance. Il pose ses deux mains sur la vitre."
+  ],
+  [
+   "9",
+   "reflet",
+   "Enfin. Ça fait cent ans qu'on vous cherche."
+  ],
+  [
+   "10",
+   "alice",
+   "Qui ça, vous ?"
+  ],
+  [
+   "11",
+   "n",
+   "Derrière le reflet, il y a la même rue. Les mêmes maisons. Et des gens, qui pleurent."
+  ],
+  [
+   "12",
+   "reflet",
+   "Un matin, nos reflets sont sortis. Et ils ont fermé derrière eux."
+  ],
+  [
+   "13",
+   "n",
+   "Alice regarde sa main. Elle écrit de la gauche."
+  ],
+  [
+   "14",
+   "n",
+   "Tout le monde, ici, écrit de la gauche."
+  ],
+  [
+   "15",
+   "n",
+   "En bas, la porte claque. La voix de sa mère, toute douce :"
+  ],
+  [
+   "16",
+   "n",
+   "Alice ? Tu as trouvé quelque chose ?"
+  ]
+ ]
+}

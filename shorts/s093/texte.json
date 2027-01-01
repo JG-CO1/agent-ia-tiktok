@@ -1,0 +1,123 @@
+{
+ "titre": "IL A PEUR DU NOIR",
+ "genre": "drôle",
+ "desc": "Le gardien de nuit du musée a peur du noir. Heureusement, ses collègues sont sympas. 🦖🔦",
+ "tags": "#humour #drole #musee #dinosaure #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "gerard": "OKpKhTrwN6S16IfQTHzZ",
+  "dino": "5Qfm4RqcAer0xoyWtoHC",
+  "statue": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.3,
+  "6": 0.4,
+  "8": 0.3,
+  "9": 0.3,
+  "10": 0.4,
+  "11": 0.3,
+  "12": 0.3,
+  "15": 0.3,
+  "17": 0.3,
+  "18": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Le gardien de ce musée travaille la nuit. Il a peur du noir."
+  ],
+  [
+   "2",
+   "n",
+   "Il a une lampe. Deux lampes. Un casque avec une lampe. Et son doudou."
+  ],
+  [
+   "3",
+   "n",
+   "Mais pourquoi est-ce qu'il a pris ce métier ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il avait coché la mauvaise case."
+  ],
+  [
+   "5",
+   "n",
+   "Première nuit. Un bruit. Il sursaute. C'est sa chaussure."
+  ],
+  [
+   "6",
+   "n",
+   "Deuxième nuit. Ses lampes s'éteignent. Toutes."
+  ],
+  [
+   "7",
+   "n",
+   "Il ne bouge plus. Il ferme les yeux. Ça ne change rien."
+  ],
+  [
+   "8",
+   "gerard",
+   "Il y a quelqu'un ?"
+  ],
+  [
+   "9",
+   "n",
+   "Dans le noir, une grosse voix répond."
+  ],
+  [
+   "10",
+   "dino",
+   "Ça dépend. Vous avez peur des dinosaures ?"
+  ],
+  [
+   "11",
+   "gerard",
+   "Non. Que du noir."
+  ],
+  [
+   "12",
+   "n",
+   "Silence. Puis un clic. Le dinosaure vient d'allumer la lumière."
+  ],
+  [
+   "13",
+   "dino",
+   "Oh, le pauvre. Il est tout blanc. Madeleine ! Apporte un plaid !"
+  ],
+  [
+   "14",
+   "n",
+   "Une statue arrive avec une tisane."
+  ],
+  [
+   "15",
+   "statue",
+   "On ne savait pas. Ça fait deux nuits qu'on se retient de bouger."
+  ],
+  [
+   "16",
+   "n",
+   "Depuis, c'est le musée le mieux gardé du monde. Ils jouent aux cartes jusqu'à l'aube."
+  ],
+  [
+   "17",
+   "n",
+   "Une nuit, un voleur est entré. Dans le noir."
+  ],
+  [
+   "18",
+   "n",
+   "Il a entendu cinq voix lui dire, en même temps :"
+  ],
+  [
+   "19",
+   "dino",
+   "Chut ! Gérard dort."
+  ]
+ ]
+}

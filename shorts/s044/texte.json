@@ -1,0 +1,103 @@
+{
+ "titre": "LA FENÊTRE D'EN FACE",
+ "genre": "émotion",
+ "desc": "Ils jouent aux échecs d'un immeuble à l'autre. Un soir, sa fenêtre reste noire. ♟️",
+ "tags": "#histoire #emotion #amitie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "nil": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.4,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.4,
+  "14": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ces deux enfants jouent aux échecs tous les soirs. Ils ne se sont jamais parlé."
+  ],
+  [
+   "2",
+   "n",
+   "Il y a une rue entre eux. Et dix étages de vide."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, comment est-ce qu'on joue avec quelqu'un qu'on ne connaît pas ?"
+  ],
+  [
+   "4",
+   "n",
+   "Avec des pancartes. Cavalier en bas. Tour à gauche."
+  ],
+  [
+   "5",
+   "n",
+   "Éva ne sort jamais. Elle est trop malade. Lui, elle ne sait pas son nom."
+  ],
+  [
+   "6",
+   "n",
+   "Elle sait juste qu'il triche mal. Et qu'il rit avec les épaules."
+  ],
+  [
+   "7",
+   "n",
+   "Ce soir, c'est à lui de jouer. Il lui reste un seul coup."
+  ],
+  [
+   "8",
+   "n",
+   "Mais sa fenêtre reste noire."
+  ],
+  [
+   "9",
+   "n",
+   "Le lendemain aussi. Et la semaine d'après."
+  ],
+  [
+   "10",
+   "n",
+   "Un camion de déménagement est parti, ce matin."
+  ],
+  [
+   "11",
+   "n",
+   "Éva laisse le plateau comme il est. Elle éteint sa lampe."
+  ],
+  [
+   "12",
+   "n",
+   "Toc, toc, toc."
+  ],
+  [
+   "13",
+   "n",
+   "À la porte, il y a un garçon. Essoufflé. Dix étages sans ascenseur."
+  ],
+  [
+   "14",
+   "n",
+   "Il a des cartons derrière lui. Et une clé. Celle de l'appartement d'à côté."
+  ],
+  [
+   "15",
+   "n",
+   "Il s'avance. Il bouge son cavalier."
+  ],
+  [
+   "16",
+   "nil",
+   "Échec et mat."
+  ]
+ ]
+}

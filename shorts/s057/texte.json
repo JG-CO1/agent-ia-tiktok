@@ -1,0 +1,103 @@
+{
+ "titre": "LE PHOTOGRAPHE AVEUGLE",
+ "genre": "émotion",
+ "desc": "Il est aveugle. Et toutes ses photos sont parfaites. 📷",
+ "tags": "#histoire #emotion #amour #photo #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "georges": "5Qfm4RqcAer0xoyWtoHC",
+  "lise": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "9": 0.2,
+  "11": 0.2,
+  "13": 0.5,
+  "14": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce photographe est aveugle. Et toutes ses photos sont parfaites."
+  ],
+  [
+   "2",
+   "n",
+   "Il ne regarde pas. Il lève l'appareil au hasard. Clic."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, comment est-ce qu'il fait ?"
+  ],
+  [
+   "4",
+   "n",
+   "Georges a perdu la vue à trente ans. Il a voulu jeter son appareil."
+  ],
+  [
+   "5",
+   "n",
+   "Lise, sa femme, lui a dit :"
+  ],
+  [
+   "6",
+   "lise",
+   "Essaie quand même. Pour voir."
+  ],
+  [
+   "7",
+   "n",
+   "Il a photographié la mer. Le marché. Le mariage de leur fille."
+  ],
+  [
+   "8",
+   "n",
+   "Chaque fois, Lise regardait la photo. Et elle disait :"
+  ],
+  [
+   "9",
+   "lise",
+   "Elle est magnifique."
+  ],
+  [
+   "10",
+   "n",
+   "Il ne l'a jamais vraiment crue. Il pensait qu'elle mentait, pour lui faire plaisir."
+  ],
+  [
+   "11",
+   "n",
+   "Les années passent. Un musée appelle. Il veut exposer ses photos."
+  ],
+  [
+   "12",
+   "n",
+   "Le soir de l'exposition, une petite fille tire sur sa manche."
+  ],
+  [
+   "13",
+   "n",
+   "Monsieur, pourquoi c'est toujours la même dame, sur toutes vos photos ?"
+  ],
+  [
+   "14",
+   "n",
+   "Georges ne comprend pas. Il se tourne vers Lise."
+  ],
+  [
+   "15",
+   "georges",
+   "C'est toi qui te mettais devant ?"
+  ],
+  [
+   "16",
+   "lise",
+   "Partout où tu visais, je courais."
+  ]
+ ]
+}

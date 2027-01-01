@@ -1,0 +1,92 @@
+{
+ "titre": "CACHE-CACHE",
+ "genre": "drôle",
+ "desc": "Elle est cachée dans ce placard depuis quarante ans. Et elle compte bien gagner. 🙈",
+ "tags": "#humour #drole #cachecache #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "josy": "EMuO6fFLrXKOryHzij6K",
+  "rene": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "11": 0.3,
+  "12": 0.2,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a une vieille dame dans ce placard. Elle y est depuis quarante ans."
+  ],
+  [
+   "2",
+   "n",
+   "Elle a une lampe, une couverture, et un stock de biscuits."
+  ],
+  [
+   "3",
+   "n",
+   "Mais de qui est-ce qu'elle se cache ?"
+  ],
+  [
+   "4",
+   "n",
+   "Dehors, les années passent. La police l'a cherchée. Les pompiers l'ont cherchée."
+  ],
+  [
+   "5",
+   "n",
+   "Ils ont ouvert le placard. Elle a dit chut. Ils ont refermé."
+  ],
+  [
+   "6",
+   "n",
+   "On a vendu la maison. Deux fois. Les nouveaux propriétaires lui passent le sel."
+  ],
+  [
+   "7",
+   "n",
+   "Son amoureux l'a demandée en mariage à travers la porte."
+  ],
+  [
+   "8",
+   "josy",
+   "Oui ! Mais parle moins fort !"
+  ],
+  [
+   "9",
+   "n",
+   "Elle a raté trois coupes du monde. L'invention du téléphone portable."
+  ],
+  [
+   "10",
+   "n",
+   "Et ce matin, des pas dans le couloir. Une canne."
+  ],
+  [
+   "11",
+   "n",
+   "La poignée tourne. Josy retient son souffle."
+  ],
+  [
+   "12",
+   "n",
+   "C'est René. Son petit frère. Il a quatre-vingts ans."
+  ],
+  [
+   "13",
+   "rene",
+   "Trouvée !"
+  ],
+  [
+   "14",
+   "josy",
+   "T'as triché. T'as pas compté jusqu'à cent."
+  ]
+ ]
+}

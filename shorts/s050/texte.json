@@ -1,0 +1,104 @@
+{
+ "titre": "LE PIGEON JETTE DU PAIN",
+ "genre": "drôle",
+ "desc": "Dans ce parc, ce sont les pigeons qui nourrissent les gens. Attention, après ils reviennent. 🐦🥖",
+ "tags": "#humour #drole #pigeon #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "pigeon": "5Qfm4RqcAer0xoyWtoHC",
+  "jeune": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.2,
+  "6": 0.2,
+  "9": 0.2,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un pigeon est assis sur un banc. Il jette du pain. Et vingt personnes courent le ramasser."
+  ],
+  [
+   "2",
+   "n",
+   "Elles se bousculent. Elles font des petits bruits avec leur bouche."
+  ],
+  [
+   "3",
+   "n",
+   "À quel moment est-ce qu'on a inversé les rôles ?"
+  ],
+  [
+   "4",
+   "pigeon",
+   "Tenez, mes petits. Doucement. Il y en a pour tout le monde."
+  ],
+  [
+   "5",
+   "n",
+   "Ça a commencé avec un monsieur. Il avait oublié son sandwich."
+  ],
+  [
+   "6",
+   "n",
+   "Le pigeon a eu pitié. Il a jeté une miette."
+  ],
+  [
+   "7",
+   "n",
+   "Le lendemain, le monsieur est revenu. Avec ses collègues."
+  ],
+  [
+   "8",
+   "n",
+   "Maintenant, ils sont partout. Ils dorment sur les bancs. Ils se posent sur les statues."
+  ],
+  [
+   "9",
+   "n",
+   "Une dame a même fait son nid sur un balcon."
+  ],
+  [
+   "10",
+   "n",
+   "Les pigeons ont installé des pics. Ça ne marche pas. Ils s'assoient dessus."
+  ],
+  [
+   "11",
+   "n",
+   "Une jeune pigeonne arrive. Elle est horrifiée."
+  ],
+  [
+   "12",
+   "jeune",
+   "Mais papi ! Il ne faut pas les nourrir !"
+  ],
+  [
+   "13",
+   "pigeon",
+   "Oh, ils sont mignons. Regarde le petit chauve."
+  ],
+  [
+   "14",
+   "jeune",
+   "Après, ils reviennent. Et en plus, ils salissent tout."
+  ],
+  [
+   "15",
+   "n",
+   "Silence. Le monsieur chauve les regarde. Il penche la tête."
+  ],
+  [
+   "16",
+   "pigeon",
+   "Tu crois qu'ils nous comprennent ?"
+  ]
+ ]
+}

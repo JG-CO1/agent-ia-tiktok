@@ -1,0 +1,108 @@
+{
+ "titre": "IL NE FAUT PAS LUI PARLER",
+ "genre": "intrigue",
+ "desc": "Il compte à voix haute depuis soixante ans. Surtout, ne l'interromps pas. 🔢",
+ "tags": "#mystere #intrigue #frisson #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC",
+  "gosse": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "9": 0.4,
+  "10": 0.4,
+  "12": 0.3,
+  "15": 0.4,
+  "16": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Assis sur la colline, un homme compte. Il ne s'est pas arrêté depuis soixante ans."
+  ],
+  [
+   "2",
+   "n",
+   "Jour et nuit. Sans jamais élever la voix."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'on peut bien compter aussi longtemps ?"
+  ],
+  [
+   "4",
+   "vieux",
+   "Neuf millions trois cent douze. Neuf millions trois cent treize."
+  ],
+  [
+   "5",
+   "n",
+   "Les savants ont cherché. Les étoiles ? Non. Les secondes ? Non plus."
+  ],
+  [
+   "6",
+   "n",
+   "Au village, il y a une seule règle. On ne lui parle pas."
+  ],
+  [
+   "7",
+   "n",
+   "Un panneau le dit. Une barrière le dit."
+  ],
+  [
+   "8",
+   "n",
+   "Mais le petit Ugo est nouveau. Et il a perdu son ballon."
+  ],
+  [
+   "9",
+   "gosse",
+   "Monsieur ? Vous avez quelle heure ?"
+  ],
+  [
+   "10",
+   "n",
+   "L'homme s'arrête."
+  ],
+  [
+   "11",
+   "n",
+   "Il n'y a plus un oiseau. Plus un souffle de vent."
+  ],
+  [
+   "12",
+   "vieux",
+   "J'en étais à combien ?"
+  ],
+  [
+   "13",
+   "n",
+   "Ses yeux se remplissent de peur."
+  ],
+  [
+   "14",
+   "vieux",
+   "Petit. Quand tu n'arrives pas à dormir, on te fait compter quoi ?"
+  ],
+  [
+   "15",
+   "gosse",
+   "Ben. Des moutons."
+  ],
+  [
+   "16",
+   "vieux",
+   "C'était pas pour moi."
+  ],
+  [
+   "17",
+   "n",
+   "Et sous leurs pieds, la colline ouvre un œil."
+  ]
+ ]
+}

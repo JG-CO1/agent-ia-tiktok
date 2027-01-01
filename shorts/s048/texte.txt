@@ -1,0 +1,25 @@
+= LA DERNIÈRE PORTE
+genre : intrigue
+desc : Un couloir. Derrière chaque porte, il y a lui. Mais la dernière est fermée. 🚪👁️
+tags : #mystere #intrigue #temps #animation3d #shorts
+@ n jeanne
+@ lui jeune
+@ autre vieux
+@ petite fille
+n Dans ce couloir, cet homme ouvre une porte. Derrière, il y a lui. À cinq ans.
+n La suivante. Lui, à dix ans. Avec un pansement sur le genou.
+n Mais qui a rangé sa vie dans un couloir ?|.15
+n Il avance. Son premier vélo. Son premier chagrin. Hier matin.|.2
+n Puis les portes changent. Il ne connaît pas ce canapé. Il ne connaît pas ces cheveux gris.
+n Il comprend. Il marche plus vite. Il ne veut pas voir la fin.|.3
+n Il n'y a plus qu'une porte. Elle est fermée à clé.
+n Il regarde par la serrure.|.3
+n Un œil le regarde.|.5
+autre N'ouvre pas.|.3
+lui Qu'est-ce qu'il y a, derrière ?|.3
+autre Rien de grave. Mais si tu ouvres, tu sauras. Et tu n'en profiteras plus.|.4
+n Il pose la main sur la poignée. Derrière lui, une petite voix.
+petite Papa ? C'est quoi, ce couloir ?|.4
+n Il n'a pas d'enfant. Pas encore.|.4
+n Il lâche la poignée.|.3
+lui C'est rien. Viens, on rentre.

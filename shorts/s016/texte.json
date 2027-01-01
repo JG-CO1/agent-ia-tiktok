@@ -1,0 +1,91 @@
+{
+ "titre": "LES LETTRES DU FOND",
+ "genre": "émotion",
+ "desc": "Il poste ses lettres dans la mer. Et quelqu'un lui répond. 💌🌊",
+ "tags": "#histoire #emotion #papa #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "malo": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.3,
+  "10": 0.4,
+  "12": 0.2,
+  "13": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette boîte aux lettres est plantée dans la mer. Il faut nager pour poster son courrier."
+  ],
+  [
+   "2",
+   "n",
+   "Malo y va tous les dimanches. Il écrit à son papa, qui est au fond de l'eau."
+  ],
+  [
+   "3",
+   "n",
+   "Et le plus bizarre, c'est qu'on lui répond. Mais qui ?"
+  ],
+  [
+   "4",
+   "n",
+   "Papa écrit qu'il va bien. Qu'il y a des poissons drôles. Qu'il est fier de lui."
+  ],
+  [
+   "5",
+   "n",
+   "Malo a huit ans. Puis neuf. Puis douze. Les lettres arrivent toujours."
+  ],
+  [
+   "6",
+   "n",
+   "Un dimanche, il se cache derrière les rochers."
+  ],
+  [
+   "7",
+   "n",
+   "La nuit tombe. Quelqu'un entre dans l'eau."
+  ],
+  [
+   "8",
+   "n",
+   "C'est le vieux Yann. Celui qui crie sur tout le monde au port. Celui qui ne dit jamais bonjour."
+  ],
+  [
+   "9",
+   "n",
+   "Il prend la lettre. Il la serre contre lui. Il a les mains qui tremblent."
+  ],
+  [
+   "10",
+   "n",
+   "C'était son bateau, ce jour-là. Et lui, il est revenu."
+  ],
+  [
+   "11",
+   "n",
+   "Malo ne dit rien. Il rentre. Il écrit une dernière lettre."
+  ],
+  [
+   "12",
+   "n",
+   "Yann l'ouvre, tout seul, sur la plage :"
+  ],
+  [
+   "13",
+   "malo",
+   "Papa, je sais que c'est pas toi."
+  ],
+  [
+   "14",
+   "malo",
+   "Mais continue."
+  ]
+ ]
+}

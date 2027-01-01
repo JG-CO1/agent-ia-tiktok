@@ -1,0 +1,26 @@
+= ELLE ARROSE LA LUNE
+genre : émotion
+desc : Mila monte chaque nuit arroser la lune. Tout le monde rigole… jusqu'au petit mot dans sa poche. 🌙🌼
+tags : #histoire #emotion #animation3d #papi #shorts
+@ n hugo
+@ voisin jeune
+@ mila fille
+@ papi vieux
+n Elle arrose la lune. Toutes les nuits. Depuis cent jours.
+n Mais pourquoi une petite fille ferait un truc pareil ?|.15
+n Les voisins rigolent.
+voisin Rien ne pousse là-haut, Mila !
+n Elle répond juste :
+mila Pas encore.|.2
+n Et elle remonte. Sous la pluie. Dans le vent.
+n Un soir, l'échelle casse. Le facteur la rattrape de justesse.
+n De sa poche tombe un petit mot. L'écriture de son papi, à l'hôpital :
+papi Je rentrerai à la maison quand une fleur poussera sur la lune.|.3
+n Le facteur a compris. Ça voulait dire : jamais.|.2
+n Mila, elle, l'avait cru.|.3
+n Alors il n'a rien dit. Il a pris une échelle.
+n Puis le boulanger. Puis toute la ville. Chacun avec sa lampe.|.2
+n À minuit, à l'hôpital, un vieux monsieur ouvre les yeux.
+n Sur la lune, il y a une fleur.|.5
+n Il regarde Mila. Il enlève sa couverture.|.2
+papi Bon. Passe-moi mes chaussures.

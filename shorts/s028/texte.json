@@ -1,0 +1,121 @@
+{
+ "titre": "PAPA INVISIBLE",
+ "genre": "émotion",
+ "desc": "On ne voit plus que son chapeau et sa valise. Comment un papa devient invisible ? 🎩",
+ "tags": "#histoire #emotion #papa #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "rose": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.2,
+  "10": 0.3,
+  "12": 0.3,
+  "14": 0.3,
+  "15": 0.4,
+  "16": 0.3,
+  "17": 0.2,
+  "18": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un chapeau et une valise rentrent du travail. Il n'y a personne en dessous."
+  ],
+  [
+   "2",
+   "n",
+   "C'est le papa de Rose. Il est invisible."
+  ],
+  [
+   "3",
+   "n",
+   "Comment est-ce qu'un papa peut disparaître ?"
+  ],
+  [
+   "4",
+   "n",
+   "Ça a commencé par un doigt. Rose voulait lui montrer un dessin."
+  ],
+  [
+   "5",
+   "papa",
+   "Plus tard, ma puce."
+  ],
+  [
+   "6",
+   "n",
+   "Le lendemain, on ne voyait plus sa main. Puis son bras."
+  ],
+  [
+   "7",
+   "rose",
+   "Tu viens jouer ?"
+  ],
+  [
+   "8",
+   "papa",
+   "Plus tard."
+  ],
+  [
+   "9",
+   "rose",
+   "Tu me lis une histoire ?"
+  ],
+  [
+   "10",
+   "papa",
+   "Plus tard."
+  ],
+  [
+   "11",
+   "n",
+   "À chaque fois, un petit bout s'en allait. Lui, il ne remarquait rien."
+  ],
+  [
+   "12",
+   "n",
+   "Ce soir, Rose a fait un dessin de sa famille. Il y a maman. Le chat. Et un chapeau."
+  ],
+  [
+   "13",
+   "n",
+   "Le chapeau s'arrête devant le dessin. Il reste là, longtemps."
+  ],
+  [
+   "14",
+   "papa",
+   "Et moi, je suis où ?"
+  ],
+  [
+   "15",
+   "rose",
+   "Je sais plus comment tu es."
+  ],
+  [
+   "16",
+   "n",
+   "La valise tombe par terre."
+  ],
+  [
+   "17",
+   "n",
+   "Le téléphone sonne. Une fois. Deux fois. Il ne répond pas."
+  ],
+  [
+   "18",
+   "papa",
+   "Rose. On joue à quoi ?"
+  ],
+  [
+   "19",
+   "rose",
+   "Oh. T'as les yeux marron."
+  ]
+ ]
+}

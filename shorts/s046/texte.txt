@@ -1,0 +1,23 @@
+= DOCTEUR DOUDOU
+genre : émotion
+desc : La nuit, ce vieux monsieur opère des ours en peluche. Avec un vrai masque. 🧸🩺
+tags : #histoire #emotion #doudou #animation3d #shorts
+@ n jeanne
+@ doc vieux
+@ fillette fille
+n Il est minuit. Un vieux chirurgien opère. Son patient a le ventre ouvert, et du coton partout.
+n C'est un ours en peluche.
+n Pourquoi est-ce qu'un grand docteur soigne des doudous, la nuit, en secret ?|.15
+n Il recoud des oreilles. Il remplace des yeux. Il ne demande jamais d'argent.
+n Dans tout l'hôpital, les enfants se réveillent avec un doudou neuf.|.2
+n Une petite fille l'a vu. Elle le suit, pieds nus.
+fillette Il va s'en sortir ?
+doc Oui. Lui, oui.|.4
+n Sur son bureau, il y a un vieux lapin. Une oreille en moins. Il ne l'a jamais réparé.
+fillette Et lui ?|.3
+doc Il était à ma petite fille. Elle, je n'ai pas réussi.|.5
+n La petite ne dit rien. Elle prend le lapin. Elle prend l'aiguille.
+n C'est tout de travers. C'est du fil rose. Ça lui prend une heure.|.3
+n Elle le pose dans ses grandes mains.
+fillette Voilà. Il est guéri.|.4
+fillette Maintenant, c'est votre tour.

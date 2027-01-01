@@ -1,0 +1,100 @@
+{
+ "titre": "PAPA POULET",
+ "genre": "émotion",
+ "desc": "Son papa vient la chercher à l'école déguisé en poulet. Tous les jours. 🐔",
+ "tags": "#histoire #emotion #papa #ecole #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "jade": "FvmvwvObRqIHojkEGh5N",
+  "gars": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "7": 0.3,
+  "8": 0.3,
+  "9": 0.4,
+  "10": 0.5,
+  "12": 0.4,
+  "13": 0.3,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un poulet géant attend devant l'école. C'est le papa de Jade."
+  ],
+  [
+   "2",
+   "n",
+   "Il vient en poulet tous les jours. Et tous les jours, toute l'école rit."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi est-ce qu'il ne se change pas avant ?"
+  ],
+  [
+   "4",
+   "n",
+   "Jade ne lui donne plus la main. Elle marche dix pas devant."
+  ],
+  [
+   "5",
+   "jade",
+   "Tu pourrais pas venir normal ?"
+  ],
+  [
+   "6",
+   "n",
+   "Un mercredi, Jade passe devant un restaurant. Il pleut. Un poulet danse sur le trottoir, avec des papiers."
+  ],
+  [
+   "7",
+   "n",
+   "Il regarde l'horloge. Seize heures vingt. Et il se met à courir."
+  ],
+  [
+   "8",
+   "n",
+   "Il court, avec ses grosses pattes. Il tombe. Il se relève."
+  ],
+  [
+   "9",
+   "n",
+   "Se changer, ça prend cinq minutes. L'école ferme à la demie."
+  ],
+  [
+   "10",
+   "n",
+   "Il préfère être ridicule que la faire attendre."
+  ],
+  [
+   "11",
+   "n",
+   "Le lendemain, la cloche sonne. Papa est là, derrière la grille. Il se fait tout petit."
+  ],
+  [
+   "12",
+   "gars",
+   "Eh, regardez ! C'est encore le poulet !"
+  ],
+  [
+   "13",
+   "n",
+   "Jade s'arrête devant tout le monde. Elle ouvre son cartable."
+  ],
+  [
+   "14",
+   "n",
+   "Elle en sort une crête en carton. Elle la met sur sa tête."
+  ],
+  [
+   "15",
+   "jade",
+   "Ben oui. C'est de famille."
+  ]
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "titre": "LA PORTE",
+ "genre": "émotion",
+ "desc": "Une porte seule, en plein carrefour. Personne n'a le droit d'y toucher. Tu vas comprendre pourquoi. 🚪",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "maman": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.2,
+  "10": 0.3,
+  "13": 0.2,
+  "14": 0.3,
+  "15": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il n'y a plus de maison. Il reste juste la porte."
+  ],
+  [
+   "2",
+   "n",
+   "En plein milieu du carrefour. Et personne n'a le droit d'y toucher."
+  ],
+  [
+   "3",
+   "n",
+   "Pourquoi des milliers de voitures contournent une porte qui ne mène nulle part ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il y a vingt ans, ici, on a tout rasé."
+  ],
+  [
+   "5",
+   "n",
+   "Et une maman s'est mise devant la pelleteuse."
+  ],
+  [
+   "6",
+   "n",
+   "Elle n'a pas crié. Elle a juste dit :"
+  ],
+  [
+   "7",
+   "maman",
+   "Mon fils est parti fâché. Mais il a gardé la clé."
+  ],
+  [
+   "8",
+   "n",
+   "Le chef a coupé le moteur."
+  ],
+  [
+   "9",
+   "n",
+   "Depuis, chaque soir, elle venait allumer la petite lampe. Vingt ans."
+  ],
+  [
+   "10",
+   "n",
+   "L'hiver dernier, la lampe est restée éteinte."
+  ],
+  [
+   "11",
+   "n",
+   "Alors les voisins l'ont allumée pour elle."
+  ],
+  [
+   "12",
+   "n",
+   "Et ce soir, sous la pluie, un homme traverse entre les voitures."
+  ],
+  [
+   "13",
+   "n",
+   "Il pose son sac. Il sort une clé."
+  ],
+  [
+   "14",
+   "n",
+   "Elle tourne."
+  ],
+  [
+   "15",
+   "n",
+   "Derrière la porte, il n'y a rien. Juste un mot, scotché sur le bois :"
+  ],
+  [
+   "16",
+   "maman",
+   "T'es rentré. Je le savais."
+  ]
+ ]
+}

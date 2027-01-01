@@ -1,0 +1,104 @@
+{
+ "titre": "IMPOSSIBLE À RÉVEILLER",
+ "genre": "drôle",
+ "desc": "Une fanfare, une grue, un dinosaure. Rien ne le réveille. Sauf UN bruit. 😴",
+ "tags": "#humour #drole #famille #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "mere": "t8BrjWUT5Z23DLLBzbuY",
+  "soeur": "FvmvwvObRqIHojkEGh5N",
+  "theo": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "8": 0.15,
+  "11": 0.3,
+  "13": 0.3,
+  "14": 0.4,
+  "15": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a une fanfare dans cette chambre. Et un dinosaure. Et le garçon dort toujours."
+  ],
+  [
+   "2",
+   "n",
+   "Il a cours dans dix minutes."
+  ],
+  [
+   "3",
+   "n",
+   "Est-ce qu'il existe un bruit capable de le réveiller ?"
+  ],
+  [
+   "4",
+   "n",
+   "À sept heures, sa mère a commencé gentiment."
+  ],
+  [
+   "5",
+   "mere",
+   "Théo, mon trésor, c'est l'heure."
+  ],
+  [
+   "6",
+   "n",
+   "À sept heures dix, elle a appelé les pompiers."
+  ],
+  [
+   "7",
+   "n",
+   "Ils ont mis la sirène. Il s'est retourné. Il a dit : encore cinq minutes, chef."
+  ],
+  [
+   "8",
+   "n",
+   "À sept heures vingt, une fusée a décollé du tapis."
+  ],
+  [
+   "9",
+   "n",
+   "Il a remonté la couverture."
+  ],
+  [
+   "10",
+   "n",
+   "Les scientifiques sont venus. Ils l'ont mesuré. Ils sont repartis en pleurant."
+  ],
+  [
+   "11",
+   "mere",
+   "C'est fini. Il passera son bac à la maison de retraite."
+  ],
+  [
+   "12",
+   "n",
+   "Alors la petite sœur entre. Elle fait signe à tout le monde de se taire."
+  ],
+  [
+   "13",
+   "n",
+   "Silence total."
+  ],
+  [
+   "14",
+   "n",
+   "Elle sort un paquet de chips. Et tout doucement, elle l'ouvre."
+  ],
+  [
+   "15",
+   "theo",
+   "C'est saveur quoi ?"
+  ],
+  [
+   "16",
+   "soeur",
+   "Trop tard."
+  ]
+ ]
+}

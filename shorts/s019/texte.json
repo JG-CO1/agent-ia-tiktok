@@ -1,0 +1,97 @@
+{
+ "titre": "LA MAIN GÉANTE",
+ "genre": "émotion",
+ "desc": "Chaque nuit, une main énorme se pose sur leur maison. Et elle ne veut pas leur faire de mal. 🖐️🏠",
+ "tags": "#histoire #emotion #geant #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "ines": "FvmvwvObRqIHojkEGh5N",
+  "geant": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.2,
+  "7": 0.3,
+  "10": 0.4,
+  "12": 0.3,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Chaque nuit, une main géante sort du noir. Et elle se pose sur la maison d'Inès."
+  ],
+  [
+   "2",
+   "n",
+   "Elle ne casse rien. Elle reste là. Jusqu'au matin."
+  ],
+  [
+   "3",
+   "n",
+   "Qu'est-ce qu'un géant peut bien vouloir à une petite maison ?"
+  ],
+  [
+   "4",
+   "n",
+   "Papa a mis des planches. Maman veut déménager."
+  ],
+  [
+   "5",
+   "n",
+   "Inès, elle, a remarqué un truc. La main tremble."
+  ],
+  [
+   "6",
+   "n",
+   "Cette nuit, elle sort en pyjama. Elle grimpe sur le pouce."
+  ],
+  [
+   "7",
+   "ines",
+   "Hé ! Pourquoi tu viens chez nous ?"
+  ],
+  [
+   "8",
+   "n",
+   "Deux yeux énormes s'ouvrent dans le noir. Ils sont mouillés."
+  ],
+  [
+   "9",
+   "n",
+   "La voix est toute petite, pour un géant."
+  ],
+  [
+   "10",
+   "geant",
+   "Parce que chez toi, il y a de la lumière."
+  ],
+  [
+   "11",
+   "n",
+   "Inès regarde la fenêtre de sa chambre. Sa petite lampe orange. Celle qu'elle allume pour dormir."
+  ],
+  [
+   "12",
+   "n",
+   "Il ne voulait pas écraser la maison."
+  ],
+  [
+   "13",
+   "n",
+   "Leur maison, c'était sa veilleuse."
+  ],
+  [
+   "14",
+   "n",
+   "Depuis, Inès laisse toutes les lampes allumées. Et avant de dormir, elle crie par la fenêtre :"
+  ],
+  [
+   "15",
+   "ines",
+   "Bonne nuit ! Moi aussi, j'ai peur du noir."
+  ]
+ ]
+}

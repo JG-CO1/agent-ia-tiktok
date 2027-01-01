@@ -1,0 +1,110 @@
+{
+ "titre": "L'ARBRE À CHAUSSURES",
+ "genre": "émotion",
+ "desc": "Chaque année, elle accroche une paire de chaussures à cet arbre. Un peu plus grande. 👟🌳",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "dame": "EMuO6fFLrXKOryHzij6K",
+  "gars": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "7": 0.3,
+  "10": 0.2,
+  "11": 0.2,
+  "12": 0.4,
+  "13": 0.3,
+  "15": 0.4,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet arbre ne donne pas de fruits. Il donne des chaussures."
+  ],
+  [
+   "2",
+   "n",
+   "Il y en a trente paires. De la plus petite à la plus grande. Et toutes sont neuves."
+  ],
+  [
+   "3",
+   "n",
+   "Pour qui est-ce qu'on fait pousser des chaussures ?"
+  ],
+  [
+   "4",
+   "n",
+   "Une dame en accroche une par an. Le même jour. Toujours une taille au-dessus."
+  ],
+  [
+   "5",
+   "n",
+   "Elle avait seize ans. Elle n'avait rien. Elle a confié son bébé à une autre famille."
+  ],
+  [
+   "6",
+   "n",
+   "On lui a juste dit : il ira bien."
+  ],
+  [
+   "7",
+   "n",
+   "Elle n'a jamais pu lui acheter de chaussures."
+  ],
+  [
+   "8",
+   "n",
+   "Alors chaque année, elle devine."
+  ],
+  [
+   "9",
+   "n",
+   "Ce matin, elle accroche la dernière. Elle ne peut plus monter plus haut."
+  ],
+  [
+   "10",
+   "n",
+   "Un homme passe sur la route. Il marche depuis longtemps. Ses semelles sont ouvertes."
+  ],
+  [
+   "11",
+   "gars",
+   "Madame ? Je peux ?"
+  ],
+  [
+   "12",
+   "n",
+   "Il prend la plus grande paire. Il met un pied. Puis l'autre."
+  ],
+  [
+   "13",
+   "n",
+   "Elles lui vont parfaitement."
+  ],
+  [
+   "14",
+   "n",
+   "La dame ne respire plus."
+  ],
+  [
+   "15",
+   "dame",
+   "Vous êtes né en quelle saison ?"
+  ],
+  [
+   "16",
+   "n",
+   "Il sort de sa poche un tout petit chausson. Un seul."
+  ],
+  [
+   "17",
+   "gars",
+   "J'espérais que vous auriez l'autre."
+  ]
+ ]
+}

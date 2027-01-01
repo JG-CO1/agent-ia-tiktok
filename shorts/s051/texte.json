@@ -1,0 +1,113 @@
+{
+ "titre": "INVASION ANNULÉE",
+ "genre": "drôle",
+ "desc": "Il est venu envahir la Terre. Il lui manque un papier. 👽📄",
+ "tags": "#humour #drole #alien #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "alien": "5Qfm4RqcAer0xoyWtoHC",
+  "dame": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "8": 0.3,
+  "12": 0.2,
+  "14": 0.4,
+  "15": 0.3,
+  "16": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un extraterrestre fait la queue à la mairie. Il a pris un ticket."
+  ],
+  [
+   "2",
+   "n",
+   "Il est venu envahir la Terre. Il y a onze ans."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qui peut bien arrêter une armée de l'espace ?"
+  ],
+  [
+   "4",
+   "n",
+   "Il a dix mille vaisseaux. Ils attendent là-haut, moteur allumé."
+  ],
+  [
+   "5",
+   "alien",
+   "Bonjour. C'est pour une invasion."
+  ],
+  [
+   "6",
+   "dame",
+   "Vous avez le formulaire bleu ?"
+  ],
+  [
+   "7",
+   "n",
+   "Il l'a. Il sourit. Il le pose sur le guichet."
+  ],
+  [
+   "8",
+   "dame",
+   "Ah non. Ça, c'est le bleu clair."
+  ],
+  [
+   "9",
+   "n",
+   "Il est revenu avec le bon. Le guichet fermait à midi."
+  ],
+  [
+   "10",
+   "n",
+   "Il est revenu le lendemain. C'était férié."
+  ],
+  [
+   "11",
+   "n",
+   "Ses soldats ont eu des enfants. Son vaisseau a pris la poussière."
+  ],
+  [
+   "12",
+   "n",
+   "Et ce matin, enfin, tout est là. Chaque papier. Chaque tampon."
+  ],
+  [
+   "13",
+   "n",
+   "La dame vérifie. Tout l'espace retient son souffle."
+  ],
+  [
+   "14",
+   "dame",
+   "Il manque juste un justificatif de domicile."
+  ],
+  [
+   "15",
+   "alien",
+   "Mais. J'habite pas encore ici."
+  ],
+  [
+   "16",
+   "dame",
+   "Ben oui. C'est bien le problème."
+  ],
+  [
+   "17",
+   "n",
+   "Là-haut, dix mille vaisseaux font demi-tour."
+  ],
+  [
+   "18",
+   "n",
+   "La Terre est sauvée. Merci, Martine."
+  ]
+ ]
+}

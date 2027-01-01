@@ -1,0 +1,108 @@
+{
+ "titre": "LE CHIEN CONDUIT",
+ "genre": "drôle",
+ "desc": "Un chien au volant. Un policier. Des papiers en règle. Et un passager très content. 🐶🚗",
+ "tags": "#humour #drole #chien #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "flic": "TTtB1x9U8PF0Vgf20IAP",
+  "chien": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "2": 0.15,
+  "5": 0.15,
+  "9": 0.2,
+  "11": 0.2,
+  "14": 0.3,
+  "15": 0.2,
+  "16": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Un chien conduit une voiture. Il met son clignotant. Il laisse passer les mamies."
+  ],
+  [
+   "2",
+   "n",
+   "Mais qui est le fou qui lui a donné le permis ?"
+  ],
+  [
+   "3",
+   "n",
+   "Un policier l'arrête. Il se frotte les yeux. Deux fois."
+  ],
+  [
+   "4",
+   "flic",
+   "Vos papiers, s'il vous plaît."
+  ],
+  [
+   "5",
+   "n",
+   "Le chien ouvre la boîte à gants. Permis. Assurance. Carnet de vaccination."
+  ],
+  [
+   "6",
+   "n",
+   "Tout est en règle."
+  ],
+  [
+   "7",
+   "n",
+   "Le policier regarde à l'arrière. Il y a un monsieur. La tête par la fenêtre. La langue dehors."
+  ],
+  [
+   "8",
+   "flic",
+   "Et lui, c'est qui ?"
+  ],
+  [
+   "9",
+   "chien",
+   "C'est Gérard. Il adore la voiture."
+  ],
+  [
+   "10",
+   "flic",
+   "Et il mord ?"
+  ],
+  [
+   "11",
+   "chien",
+   "Seulement le facteur."
+  ],
+  [
+   "12",
+   "n",
+   "Le policier rend les papiers. Il n'a plus envie de poser de questions."
+  ],
+  [
+   "13",
+   "n",
+   "Sauf une."
+  ],
+  [
+   "14",
+   "flic",
+   "Mais enfin, qui vous a fait passer le permis ?"
+  ],
+  [
+   "15",
+   "n",
+   "Le chien sourit. Il montre la photo de l'examinateur."
+  ],
+  [
+   "16",
+   "n",
+   "C'est un chat."
+  ],
+  [
+   "17",
+   "chien",
+   "Il a tout validé. Très, très vite."
+  ]
+ ]
+}

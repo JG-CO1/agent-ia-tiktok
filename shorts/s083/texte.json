@@ -1,0 +1,93 @@
+{
+ "titre": "LA VOITURE ROUGE",
+ "genre": "émotion",
+ "desc": "Il compte les voitures rouges. Une seule doit s'arrêter. 🚗❤️",
+ "tags": "#histoire #emotion #famille #adoption #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "dame": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "2": 0.15,
+  "5": 0.3,
+  "6": 0.4,
+  "8": 0.3,
+  "9": 0.4,
+  "11": 0.4,
+  "12": 0.5,
+  "13": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce petit garçon compte les voitures rouges. Il est assis au bord de la route depuis deux ans."
+  ],
+  [
+   "2",
+   "n",
+   "Qu'est-ce qu'il doit y avoir, dans une voiture rouge ?"
+  ],
+  [
+   "3",
+   "n",
+   "Milo n'a pas de parents. Il habite la grande maison, derrière lui. Celle avec vingt lits."
+  ],
+  [
+   "4",
+   "n",
+   "Quand il est arrivé, une dame lui a dit :"
+  ],
+  [
+   "5",
+   "n",
+   "Un jour, une voiture s'arrêtera. Elle sera rouge, tu verras."
+  ],
+  [
+   "6",
+   "n",
+   "Elle avait inventé ça. Pour qu'il arrête de pleurer."
+  ],
+  [
+   "7",
+   "n",
+   "Mais Milo y croit. Huit cent douze voitures rouges. Aucune ne s'est arrêtée."
+  ],
+  [
+   "8",
+   "n",
+   "Ce matin, le téléphone sonne. Un monsieur et une dame ont choisi Milo. Ils arrivent ce soir."
+  ],
+  [
+   "9",
+   "n",
+   "Mais leur voiture est bleue."
+  ],
+  [
+   "10",
+   "n",
+   "Le soir tombe. Milo est à sa place. Il a son sac sur les genoux."
+  ],
+  [
+   "11",
+   "n",
+   "Des phares. Une voiture ralentit. Elle s'arrête."
+  ],
+  [
+   "12",
+   "n",
+   "Elle est rouge."
+  ],
+  [
+   "13",
+   "n",
+   "La portière s'ouvre. Une dame descend. Elle a de la peinture partout. Sur les mains. Dans les cheveux."
+  ],
+  [
+   "14",
+   "dame",
+   "Touche pas, mon cœur. C'est pas encore sec."
+  ]
+ ]
+}

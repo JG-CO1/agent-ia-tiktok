@@ -1,0 +1,24 @@
+= LE VOLEUR DE PAIN
+genre : émotion
+desc : Chaque matin, il vole une baguette. Et le boulanger tourne la tête. 🥖
+tags : #histoire #emotion #boulanger #animation3d #shorts
+@ n hugo
+@ apprenti garcon
+@ boulanger papa
+@ vieux vieux
+n Ce vieux monsieur vole une baguette tous les matins. Et le boulanger fait semblant de ne rien voir.
+n Mieux que ça. Il lui laisse la plus chaude. Tout près de la porte.
+n Pourquoi est-ce qu'on aiderait son propre voleur ?|.15
+apprenti Patron ! Il l'a encore fait !
+boulanger Qui ça ?|.2
+n Un matin, l'apprenti court après le vieux. Il le rattrape par la manche.
+n Le boulanger arrive. Il est blanc de farine. Et de colère.
+boulanger Lâche-le tout de suite.|.4
+n Alors il raconte.
+n Il y a quarante ans, il y avait un petit garçon. Il avait faim. Il volait du pain, ici.
+n Et chaque matin, comme par hasard, il restait une baguette. Tout près de la porte.|.4
+n Le petit garçon, c'était lui.|.3
+n Et le boulanger, à l'époque...|.4
+n Le vieux monsieur baisse les yeux. Il serre son pain contre lui. Il ne se souvient plus de rien.
+vieux Je vous le paierai. Je vous le promets.|.4
+boulanger C'est déjà fait, monsieur.

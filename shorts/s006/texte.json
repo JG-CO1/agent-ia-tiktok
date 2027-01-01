@@ -1,0 +1,102 @@
+{
+ "titre": "LA PHOTO BOUGE",
+ "genre": "intrigue",
+ "desc": "Chaque matin, l'homme de la photo est un peu plus près. Regarde bien jusqu'au bout. 👁️",
+ "tags": "#mystere #intrigue #frisson #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "sam": "R89ZQJowZAEgiPNyC3dQ",
+  "fillette": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "7": 0.2,
+  "9": 0.3,
+  "11": 0.3,
+  "14": 0.4,
+  "15": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Sur cette photo, il y a un homme, tout au fond. Hier, il était plus loin."
+  ],
+  [
+   "2",
+   "n",
+   "Sam en est sûr. Chaque matin, l'homme a fait un pas."
+  ],
+  [
+   "3",
+   "n",
+   "Mais où est-ce qu'il veut aller ?"
+  ],
+  [
+   "4",
+   "n",
+   "Lundi, il est derrière l'arbre. Mardi, devant."
+  ],
+  [
+   "5",
+   "n",
+   "Mercredi, on voit son sourire."
+  ],
+  [
+   "6",
+   "sam",
+   "Maman, le monsieur avance !"
+  ],
+  [
+   "7",
+   "n",
+   "Maman regarde. Elle ne voit personne."
+  ],
+  [
+   "8",
+   "n",
+   "Jeudi, Sam retourne le cadre contre le mur. Vendredi, le cadre s'est remis droit."
+  ],
+  [
+   "9",
+   "n",
+   "L'homme est tout près. Il a la main levée. Comme pour toquer."
+  ],
+  [
+   "10",
+   "n",
+   "Cette nuit, Sam n'a pas dormi. Et il l'a entendu."
+  ],
+  [
+   "11",
+   "n",
+   "Toc. Toc. Toc."
+  ],
+  [
+   "12",
+   "n",
+   "Sam s'approche du verre. L'homme a l'air d'avoir peur. Il crie quelque chose."
+  ],
+  [
+   "13",
+   "n",
+   "Sam colle son oreille. Et il entend :"
+  ],
+  [
+   "14",
+   "n",
+   "Sors de là ! Sors de la photo !"
+  ],
+  [
+   "15",
+   "n",
+   "Sam se retourne. Sa chambre est plate."
+  ],
+  [
+   "16",
+   "fillette",
+   "Papa, regarde. Le garçon sur la photo. Hier, il était plus loin."
+  ]
+ ]
+}

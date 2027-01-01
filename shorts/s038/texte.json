@@ -1,0 +1,99 @@
+{
+ "titre": "IL APPELLE SA MAMAN",
+ "genre": "émotion",
+ "desc": "Il appelle le même numéro tous les soirs. Il ne dit jamais rien. Il écoute. 📱",
+ "tags": "#histoire #emotion #maman #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "maman": "t8BrjWUT5Z23DLLBzbuY",
+  "tim": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.3,
+  "5": 0.3,
+  "6": 0.4,
+  "9": 0.3,
+  "12": 0.4,
+  "13": 0.3,
+  "14": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce petit garçon appelle un numéro tous les soirs. Il ne dit rien. Et il sourit."
+  ],
+  [
+   "2",
+   "n",
+   "Au bout du fil, il n'y a personne. Depuis un an."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, qu'est-ce qu'il écoute ?"
+  ],
+  [
+   "4",
+   "maman",
+   "Coucou, c'est maman ! Je peux pas te répondre, mais je t'aime. Parle après le bip !"
+  ],
+  [
+   "5",
+   "n",
+   "C'est tout ce qui reste de sa voix. Six secondes."
+  ],
+  [
+   "6",
+   "n",
+   "Un soir, Tim appelle. Et c'est une autre dame qui parle. Ce numéro n'est plus attribué."
+  ],
+  [
+   "7",
+   "n",
+   "Il rappelle. Il rappelle toute la nuit."
+  ],
+  [
+   "8",
+   "n",
+   "Au centre d'appels, une employée voit ce numéro s'afficher. Quatre cents fois."
+  ],
+  [
+   "9",
+   "n",
+   "Elle écoute l'ancien message. Elle enlève son casque."
+  ],
+  [
+   "10",
+   "n",
+   "Elle n'a pas le droit. Elle descend quand même aux archives."
+  ],
+  [
+   "11",
+   "n",
+   "Une semaine après, un colis arrive. Sans nom."
+  ],
+  [
+   "12",
+   "n",
+   "Dedans, il y a un ours en peluche. Tim le serre contre lui."
+  ],
+  [
+   "13",
+   "maman",
+   "Coucou, c'est maman !"
+  ],
+  [
+   "14",
+   "n",
+   "Et cette fois, la dame a laissé le bip."
+  ],
+  [
+   "15",
+   "tim",
+   "Maman. Aujourd'hui, j'ai perdu une dent."
+  ]
+ ]
+}

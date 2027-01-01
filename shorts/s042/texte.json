@@ -1,0 +1,105 @@
+{
+ "titre": "LA MARCHE EN TROP",
+ "genre": "intrigue",
+ "desc": "Douze marches le jour. Treize la nuit. Ne marche pas sur la dernière. 👣",
+ "tags": "#mystere #intrigue #humour #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "ada": "FvmvwvObRqIHojkEGh5N",
+  "marche": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "4": 0.3,
+  "5": 0.3,
+  "8": 0.3,
+  "10": 0.4,
+  "11": 0.4,
+  "12": 0.5,
+  "14": 0.3,
+  "15": 0.4
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet escalier a douze marches. Sauf la nuit. La nuit, il en a treize."
+  ],
+  [
+   "2",
+   "n",
+   "Ada les compte avec ses pieds. Dans le noir."
+  ],
+  [
+   "3",
+   "n",
+   "D'où est-ce qu'elle sort, la marche en trop ?"
+  ],
+  [
+   "4",
+   "ada",
+   "Dix. Onze. Douze. Treize."
+  ],
+  [
+   "5",
+   "n",
+   "La treizième est tiède. Et un peu molle."
+  ],
+  [
+   "6",
+   "n",
+   "Maman dit qu'elle compte mal. Papa dit qu'elle rêve."
+  ],
+  [
+   "7",
+   "n",
+   "Alors Ada met de la farine sur l'escalier. Au matin, il y a une trace."
+  ],
+  [
+   "8",
+   "n",
+   "Elle va de la cave, jusqu'à l'escalier. Et elle revient."
+  ],
+  [
+   "9",
+   "n",
+   "Cette nuit, Ada descend. Elle a une lampe. Elle compte."
+  ],
+  [
+   "10",
+   "ada",
+   "Dix. Onze. Douze."
+  ],
+  [
+   "11",
+   "n",
+   "Elle lève le pied. Elle appuie très fort."
+  ],
+  [
+   "12",
+   "marche",
+   "Aïe."
+  ],
+  [
+   "13",
+   "n",
+   "Elle allume. Il y a un tout petit monsieur, plat comme une planche. Il a l'air gêné."
+  ],
+  [
+   "14",
+   "ada",
+   "Mais qu'est-ce que vous faites là ?"
+  ],
+  [
+   "15",
+   "marche",
+   "Votre petit frère descend boire la nuit. Il rate toujours la dernière marche."
+  ],
+  [
+   "16",
+   "marche",
+   "Alors je me couche là. Comme ça, il ne tombe pas."
+  ]
+ ]
+}

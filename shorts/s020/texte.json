@@ -1,0 +1,109 @@
+{
+ "titre": "LE GARÇON BALLON",
+ "genre": "émotion",
+ "desc": "Sa maman le tient au bout d'un fil. S'il est trop triste, il s'envole. 🎈",
+ "tags": "#histoire #emotion #amitie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "paul": "R89ZQJowZAEgiPNyC3dQ",
+  "mina": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.3,
+  "8": 0.2,
+  "10": 0.3,
+  "12": 0.2,
+  "14": 0.4,
+  "15": 0.4,
+  "16": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette maman promène son fils au bout d'une ficelle. Il flotte. Comme un ballon."
+  ],
+  [
+   "2",
+   "n",
+   "Si elle lâche, il s'envole."
+  ],
+  [
+   "3",
+   "n",
+   "Comment un petit garçon peut devenir plus léger que l'air ?"
+  ],
+  [
+   "4",
+   "n",
+   "Les docteurs ne comprennent pas. À la maison, il touche presque le sol."
+  ],
+  [
+   "5",
+   "n",
+   "Mais dans la cour de l'école, il monte. Chaque jour un peu plus haut."
+  ],
+  [
+   "6",
+   "n",
+   "Parce que dans la cour, personne ne lui parle."
+  ],
+  [
+   "7",
+   "n",
+   "On a essayé les bottes en plomb. Les cailloux dans les poches."
+  ],
+  [
+   "8",
+   "n",
+   "Un matin, la ficelle casse."
+  ],
+  [
+   "9",
+   "n",
+   "Paul monte. Au-dessus des arbres. Au-dessus des toits."
+  ],
+  [
+   "10",
+   "paul",
+   "Ça fait rien. De toute façon, personne regarde."
+  ],
+  [
+   "11",
+   "n",
+   "Quelqu'un regarde."
+  ],
+  [
+   "12",
+   "n",
+   "Une petite nouvelle. Elle court. Elle grimpe sur le toit de l'école. Elle saute."
+  ],
+  [
+   "13",
+   "n",
+   "Elle attrape son lacet."
+  ],
+  [
+   "14",
+   "mina",
+   "T'es dans ma classe ! Tu veux jouer avec moi ?"
+  ],
+  [
+   "15",
+   "n",
+   "Et d'un seul coup, Paul redevient lourd."
+  ],
+  [
+   "16",
+   "paul",
+   "Aïe."
+  ],
+  [
+   "17",
+   "mina",
+   "Désolée. On recommence ?"
+  ]
+ ]
+}

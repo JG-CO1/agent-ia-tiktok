@@ -1,0 +1,121 @@
+{
+ "titre": "MAMIE AU PLAFOND",
+ "genre": "drôle",
+ "desc": "Mamie marche au plafond depuis ce matin. Elle a une très bonne raison. 🙃",
+ "tags": "#humour #drole #mamie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "petit": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "6": 0.2,
+  "10": 0.2,
+  "11": 0.3,
+  "12": 0.4,
+  "14": 0.3,
+  "16": 0.5,
+  "17": 0.3,
+  "18": 0.5
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Mamie marche au plafond depuis ce matin. Avec son sac à main."
+  ],
+  [
+   "2",
+   "n",
+   "Elle boit son café à l'envers. Elle a demandé au chat de descendre."
+  ],
+  [
+   "3",
+   "n",
+   "Mais qu'est-ce qu'elle fait là-haut ?"
+  ],
+  [
+   "4",
+   "n",
+   "Papa a appelé un docteur. Un prêtre. Et un plombier."
+  ],
+  [
+   "5",
+   "papa",
+   "Maman, descends ! C'est dangereux !"
+  ],
+  [
+   "6",
+   "mamie",
+   "Toi, tu n'as rien à me dire. Regarde ta poussière."
+  ],
+  [
+   "7",
+   "n",
+   "Le docteur monte sur une chaise. Il lui prend le pouls. Il redescend, blanc comme un drap."
+  ],
+  [
+   "8",
+   "n",
+   "Il dit que tout va bien. Que c'est lui qui va s'allonger."
+  ],
+  [
+   "9",
+   "n",
+   "Un savant arrive de la capitale. Il a des appareils. Il parle de la fin de la gravité."
+  ],
+  [
+   "10",
+   "n",
+   "Dehors, il y a déjà trois télévisions."
+  ],
+  [
+   "11",
+   "n",
+   "Seul le petit Tom a l'idée de lui poser la question."
+  ],
+  [
+   "12",
+   "petit",
+   "Mamie ? Pourquoi t'es au plafond ?"
+  ],
+  [
+   "13",
+   "n",
+   "Mamie s'arrête. Elle soupire."
+  ],
+  [
+   "14",
+   "mamie",
+   "Mais parce que j'ai déjà cherché partout en bas !"
+  ],
+  [
+   "15",
+   "petit",
+   "Tu cherches quoi ?"
+  ],
+  [
+   "16",
+   "mamie",
+   "Mes lunettes."
+  ],
+  [
+   "17",
+   "n",
+   "Plus personne ne parle."
+  ],
+  [
+   "18",
+   "petit",
+   "Mamie. Elles sont sur ta tête."
+  ],
+  [
+   "19",
+   "n",
+   "Boum."
+  ]
+ ]
+}

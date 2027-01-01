@@ -1,0 +1,99 @@
+{
+ "titre": "ZÉRO SUR VINGT",
+ "genre": "émotion",
+ "desc": "Il a zéro partout. Toujours. Et c'est beaucoup trop parfait. 📝",
+ "tags": "#histoire #emotion #ecole #frere #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "prof": "t8BrjWUT5Z23DLLBzbuY",
+  "malik": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.15,
+  "5": 0.3,
+  "6": 0.5,
+  "9": 0.4,
+  "10": 0.4,
+  "12": 0.3,
+  "13": 0.4,
+  "14": 0.3
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet élève a eu zéro à tous ses contrôles. Tous. Depuis deux ans."
+  ],
+  [
+   "2",
+   "n",
+   "Pas un demi-point. Pas une seule réponse juste, même par hasard."
+  ],
+  [
+   "3",
+   "n",
+   "Comment est-ce qu'on peut se tromper à chaque fois ?"
+  ],
+  [
+   "4",
+   "n",
+   "La maîtresse relit ses copies, un soir. Oui ou non ? Cent questions. Cent fautes."
+  ],
+  [
+   "5",
+   "n",
+   "Elle pose son stylo. Elle a compris."
+  ],
+  [
+   "6",
+   "prof",
+   "Malik. Pour avoir tout faux, il faut connaître toutes les réponses."
+  ],
+  [
+   "7",
+   "n",
+   "Il regarde ses chaussures."
+  ],
+  [
+   "8",
+   "n",
+   "Le meilleur élève part dans une grande école, très loin."
+  ],
+  [
+   "9",
+   "malik",
+   "Mais si je pars, qui va chercher Sofia ?"
+  ],
+  [
+   "10",
+   "n",
+   "Sofia a cinq ans. C'est sa petite sœur. À la maison, il n'y a que lui pour lui faire à dîner."
+  ],
+  [
+   "11",
+   "n",
+   "La maîtresse ne dit rien. Elle range les copies dans son sac."
+  ],
+  [
+   "12",
+   "n",
+   "Le lendemain, elle téléphone. Elle crie un peu. Elle téléphone encore."
+  ],
+  [
+   "13",
+   "n",
+   "Un mois après, Malik monte dans le car. À côté de lui, il y a un tout petit cartable."
+  ],
+  [
+   "14",
+   "n",
+   "Sur sa dernière copie, la maîtresse a écrit :"
+  ],
+  [
+   "15",
+   "prof",
+   "Tu as tout faux. Sans une seule erreur."
+  ]
+ ]
+}
