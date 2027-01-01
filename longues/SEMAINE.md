@@ -8,8 +8,5 @@
 | 2 | Impossible d'arrêter ! | Strasbourg, 1518 | tu fais « boum » | toute la ville danse sans pouvoir s'arrêter | Qu'est-ce que tu leur as fait ? |
 | 3 | Faux chocolat ! | Mexique, chez les Aztèques | tu paies avec une drôle de fève | tout le marché est fouillé | Qu'est-ce qu'il y avait dans ta fève ? |
 | 4 | Battus par des oiseaux | Australie, 1932 | tu ouvres une barrière | l'armée débarque, et elle perd | Qui a gagné, et pourquoi ? |
-| 5 | Trop riche | Le Caire, 1324 | tu offres un cadeau à tout le monde | toute la ville devient plus pauvre | Comment un cadeau peut ruiner une ville ? |
-| 6 | Qui te réveille ? | Angleterre, vers 1900 | tu te rendors cinq minutes | toute la rue arrive en retard | Qui étais-tu pour eux ? |
-| 7 | Ton pipi vaut de l'or | Rome antique | tu remplis le mauvais pot | tout le quartier doit payer | Qui voulait ton pipi, et pour quoi faire ? |
 
-Épisodes 2 à 7 : faits à vérifier dans les sources AVANT l'écriture. Si la vraie raison ne tient pas, on change d'idée, on n'invente pas.
+Épisodes 5 à 14 : voir `STOCK.md`. Faits vérifiés avant l'écriture ; si la vraie raison ne tient pas, on change d'idée, on n'invente pas.

@@ -1,0 +1,78 @@
+= Une guerre pour ça ?!
+@ n jeanne NARRATRICE
+@ pia fille PIA
+@ soldat jeune LE SOLDAT
+@ chef garde LE CAPITAINE
+@ vieux vieux LE POÈTE
+@ dame femme LA DAME DE BOLOGNE
+# L'accroche
+A1 n Des milliers de soldats se battent. Et tout le monde dit que c'est à cause de toi.
+A2 n Pourtant, tu ne pèses que quelques kilos.|.35
+A3 n Tu n'es pas un roi. Tu n'es pas un trésor. Tu n'as jamais insulté personne.
+A4 n Et depuis des siècles, on raconte que deux villes sont entrées en guerre pour te récupérer.
+A5 n Il y a des poèmes sur toi. Il y a même un opéra.
+A6 n Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?|.2
+.25 A7 n Pour le savoir, tu pars en Italie, en mille trois cent vingt-cinq.
+A8 n Et attention : dans cette histoire, il y a un mensonge. Essaie de le trouver.
+# Le travail
+2.4 B1 n Tu habites à Bologne, près d'une porte de la ville. Et tu as un travail. Toujours le même.
+B2 n Tu descends dans le noir. Tout au fond. C'est froid. C'est mouillé.
+B3 n Et puis, on te remonte. Et tu es beaucoup plus lourd qu'avant.
+B4 n Tu fais ça vingt fois par jour. Et personne ne te dit merci. Sauf Pia.
+B5 pia Merci, toi. Tu as bien travaillé.
+.3 B6 n Première chose bizarre : tu passes ta journée attaché à une corde. Et tu n'es pas en prison.|.3
+# Les voisins
+.7 C1 n À côté de Bologne, il y a une autre ville. Modène. Et les deux villes se détestent.
+C2 dame Ceux de Modène ? Des voleurs !
+C3 soldat Ceux de Bologne ? Des prétentieux !
+C4 pia Mais pourquoi on se dispute, en fait ?
+.3 C5 dame Parce que. C'est comme ça. Depuis toujours.|.3
+C6 n Cette dispute, elle est très vieille. Elle a commencé avant la naissance du grand-père de Pia.
+C7 n Et toi, tu n'écoutes pas. Tu descends. Tu remontes.
+.3 C8 n Deuxième chose bizarre : tout le monde se bouscule pour toi quand il fait chaud.|.3
+# L'enlèvement
+.7 D1 n Un jour de novembre, tu entends des chevaux. Des cris. Des gens qui courent.
+D2 soldat Par ici ! Vite ! On prend quelque chose, et on s'en va !
+D3 chef Quelque chose ? Quoi, quelque chose ?
+.3 D4 soldat Euh.|.3
+D5 n Il regarde à gauche. Il regarde à droite. Et il te voit.
+.5 D6 n Et toi, tu fais une seule chose. Une toute petite chose. Tu te laisses emporter.
+.5 D7 n Ploc.|.9
+D8 pia Hé ! Rendez-le ! On en a besoin, nous !
+D9 n Trop tard. Tu galopes sur un cheval de guerre. Et tu goutes un peu.|.3
+# Le triomphe
+.7 E1 n À Modène, toute la ville t'attend. Il y a des trompettes. Il y a des fleurs.
+E2 chef Habitants de Modène ! Regardez ce que nous avons pris à Bologne !
+.4 E3 dame Ah. C'est tout ?|.4
+E4 chef Comment ça, c'est tout ? C'est un symbole !
+E5 n On te promène dans les rues. On t'applaudit. On t'enferme dans une tour. Derrière une grosse porte.
+.3 E6 n Troisième chose bizarre : tu étais mouillé et sans valeur. Et maintenant, tu as des gardes.|.3
+# Le secret
+.8 F1 n Alors, qui es-tu ?
+F2 n Repense à tout. Le noir. La corde. L'eau froide. Et les gens qui ont soif.
+.8 F3 n Tu es un seau.|.7
+.3 F4 pia Un seau en bois. Celui de notre puits !|.5
+F5 n Oui. On raconte que deux villes se sont fait la guerre, pour un seau.
+# Le mensonge
+.9 G1 n Mais rappelle-toi. Dans cette histoire, il y a un mensonge.
+G2 n Reprenons dans l'ordre. En septembre, Modène prend un château à Bologne. Un vrai château, très important.
+G3 n Bologne est furieuse. Elle envoie une énorme armée.
+G4 n Le quinze novembre, c'est la bataille. Les soldats de Modène sont beaucoup moins nombreux. Et pourtant, ils gagnent.
+G5 n Et c'est seulement là, après la victoire, qu'ils prennent un souvenir, près d'une porte de Bologne.
+.5 G6 n Toi.|.6
+G7 n La guerre était déjà gagnée. Tu n'as rien commencé du tout. Tu es innocent !|.3
+# L'explication
+.8 H1 n Alors, qui a menti ? Un poète. Trois cents ans plus tard.
+H2 vieux Une guerre pour un château ? C'est ennuyeux. Une guerre pour un seau ! Ça, c'est drôle !
+H3 n Il a écrit un grand poème, pour faire rire. Il s'appelle : Le seau volé. Et il a eu tellement de succès que les gens ont fini par y croire.
+H4 n C'est comme ça que naissent les légendes. Une blague bien racontée voyage plus loin que la vérité.
+H5 n Mais la bataille, elle, n'était pas drôle. Il y a eu beaucoup de morts, peut-être deux mille. Et aucune blague ne change ça.
+H6 n Pia, le soldat et la dame, je les ai inventés. Mais les deux villes, la bataille, le poème et le seau, c'est vrai.
+# Aujourd'hui
+.8 I1 n Et toi ? Sept cents ans plus tard, tu es toujours à Modène.
+I2 n Tu es à la mairie. Bien au chaud. Et dans la tour, on a mis une copie, pour les visiteurs.
+I3 n Et Bologne ne t'a jamais récupéré.
+.4 I4 dame Dites. Et si on leur volait leur balai ?|.4
+.3 I5 chef N'y pensez même pas.|.5
+# La question
+.6 K1 n Et toi, tu avais trouvé le mensonge ? Dis-le-moi en commentaire.

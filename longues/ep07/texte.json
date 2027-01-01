@@ -1,0 +1,378 @@
+{
+ "titre": "Lavé au pipi",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "marcus": "R89ZQJowZAEgiPNyC3dQ",
+  "laveur": "OKpKhTrwN6S16IfQTHzZ",
+  "candidat": "5Qfm4RqcAer0xoyWtoHC",
+  "dame": "t8BrjWUT5Z23DLLBzbuY",
+  "garde": "TTtB1x9U8PF0Vgf20IAP"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B7": 0.3,
+  "C1": 0.7,
+  "C8": 0.3,
+  "D1": 0.7,
+  "D7": 0.5,
+  "D8": 0.5,
+  "E1": 0.7,
+  "E8": 0.3,
+  "F1": 0.7,
+  "F6": 0.3,
+  "G1": 0.8,
+  "G4": 0.8,
+  "G5": 0.3,
+  "G6": 0.5,
+  "H1": 0.9,
+  "I1": 0.8,
+  "I4": 0.4,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B7": 0.3,
+  "C8": 0.3,
+  "D8": 1.0,
+  "D10": 0.3,
+  "E8": 0.4,
+  "F6": 0.3,
+  "G4": 0.7,
+  "G6": 0.5,
+  "I4": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Demain, toute cette ville va sentir très mauvais."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "L'homme le plus important de la ville a une tache jaune. Au milieu du dos."
+  ],
+  [
+   "A4",
+   "n",
+   "Les fêtes sont gâchées. Les habits sont gris. Et le laveur pleure devant ses bassines vides."
+  ],
+  [
+   "A5",
+   "n",
+   "Il pleure, parce qu'il lui manque une chose. Et cette chose, tu en as fait ce matin."
+  ],
+  [
+   "A6",
+   "n",
+   "Qu'est-ce que c'est ? Et pourquoi, sans toi, plus rien n'est propre ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars à Pompéi, chez les Romains, il y a presque deux mille ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien le coin de la rue. Tu es déjà passé à l'image."
+  ],
+  [
+   "B1",
+   "n",
+   "Le soleil se lève. Et toi, tu es à ta place. Au coin de la rue. Comme tous les matins."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu as du monde qui passe. Beaucoup de monde. Et tout le monde te connaît."
+  ],
+  [
+   "B3",
+   "dame",
+   "Ah, enfin, te voilà ! Poussez-vous, c'est urgent !"
+  ],
+  [
+   "B4",
+   "n",
+   "On vient te voir très vite. On repart très lentement. Et toujours avec un grand sourire."
+  ],
+  [
+   "B5",
+   "n",
+   "Il y a Marcus, aussi. Il a neuf ans. Il passe te voir trois fois par jour."
+  ],
+  [
+   "B6",
+   "marcus",
+   "Salut ! Ne bouge pas, j'en ai pour une minute !"
+  ],
+  [
+   "B7",
+   "n",
+   "Première chose bizarre : tout le monde vient te voir. Mais personne ne te regarde dans les yeux."
+  ],
+  [
+   "C1",
+   "n",
+   "En face, il y a une grande maison pleine de bassines. C'est la maison du laveur."
+  ],
+  [
+   "C2",
+   "n",
+   "Toute la ville lui apporte ses habits sales. Et il les rend propres."
+  ],
+  [
+   "C3",
+   "n",
+   "Chez les Romains, on ne lave pas encore le linge avec du savon. Alors, il a une recette secrète."
+  ],
+  [
+   "C4",
+   "marcus",
+   "Papa, c'est quoi, ta recette ?"
+  ],
+  [
+   "C5",
+   "laveur",
+   "Une eau spéciale, mon fils. Plus elle est vieille, mieux elle lave."
+  ],
+  [
+   "C6",
+   "n",
+   "Ses ouvriers montent dans les bassines. Et ils marchent sur le linge. Pieds nus. Splotch, splotch, splotch."
+  ],
+  [
+   "C7",
+   "n",
+   "Et chaque soir, le laveur traverse la rue. Il vient te chercher. Il te porte comme un trésor."
+  ],
+  [
+   "C8",
+   "n",
+   "Deuxième chose bizarre : il t'aime plus que tout. Mais il se bouche le nez."
+  ],
+  [
+   "D1",
+   "n",
+   "Aujourd'hui, c'est un jour spécial. Demain, la ville vote."
+  ],
+  [
+   "D2",
+   "n",
+   "Et chez les Romains, quand on veut être élu, il faut être habillé en blanc. Un blanc éblouissant."
+  ],
+  [
+   "D3",
+   "candidat",
+   "Laveur ! Je veux la robe la plus blanche de tout l'empire ! Pour demain !"
+  ],
+  [
+   "D4",
+   "laveur",
+   "Demain ? Mais oui. Bien sûr. Il me faut juste mon eau spéciale."
+  ],
+  [
+   "D5",
+   "n",
+   "Il se tourne vers toi. Tu es plein. Plein à ras bord. Tout est prévu."
+  ],
+  [
+   "D6",
+   "n",
+   "Mais le sol penche un peu. Un chat passe. Il te frôle."
+  ],
+  [
+   "D7",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose. Tu bascules."
+  ],
+  [
+   "D8",
+   "n",
+   "Plouf."
+  ],
+  [
+   "D9",
+   "dame",
+   "Oh ! Mes sandales !"
+  ],
+  [
+   "D10",
+   "n",
+   "Ça coule partout. Dans la rue. Sur les pavés. Et toute la rue recule en criant."
+  ],
+  [
+   "E1",
+   "laveur",
+   "Non ! Non, non, non ! Pas aujourd'hui !"
+  ],
+  [
+   "E2",
+   "n",
+   "Il regarde la rue mouillée. Comme si tu venais de renverser de l'or."
+  ],
+  [
+   "E3",
+   "n",
+   "Sans son eau spéciale, il ne peut plus rien laver. Ni la robe du candidat. Ni les habits de la fête. Ni rien."
+  ],
+  [
+   "E4",
+   "candidat",
+   "Comment ça, pas prête ? Le vote, c'est demain ! Je ne peux pas y aller avec cette tache !"
+  ],
+  [
+   "E5",
+   "marcus",
+   "Papa, et si on demandait à tout le monde d'en refaire ?"
+  ],
+  [
+   "E6",
+   "laveur",
+   "D'en refaire ? Mon fils, tu es un génie."
+  ],
+  [
+   "E7",
+   "n",
+   "Alors, Marcus court de maison en maison. Et il crie une phrase très étrange."
+  ],
+  [
+   "E8",
+   "marcus",
+   "Buvez ! Tout le monde ! Buvez beaucoup d'eau !"
+  ],
+  [
+   "F1",
+   "n",
+   "Et comme si ça ne suffisait pas, un monsieur arrive. Avec une liste."
+  ],
+  [
+   "F2",
+   "garde",
+   "Je viens pour l'impôt de l'empereur."
+  ],
+  [
+   "F3",
+   "laveur",
+   "L'impôt ? Mais je n'ai plus rien ! Tout est par terre !"
+  ],
+  [
+   "F4",
+   "garde",
+   "Par terre ou pas, c'est taxé."
+  ],
+  [
+   "F5",
+   "n",
+   "Oui. L'empereur a mis un impôt sur ce qu'il y a dans ton ventre."
+  ],
+  [
+   "F6",
+   "n",
+   "Troisième chose bizarre : ce que tu contiens, un empereur veut en tirer de l'argent."
+  ],
+  [
+   "G1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Repense à tout. Le coin de la rue. Les gens pressés, qui repartent soulagés. Le laveur, qui se bouche le nez."
+  ],
+  [
+   "G3",
+   "n",
+   "Tu n'es pas un enfant. Tu n'es pas un vendeur."
+  ],
+  [
+   "G4",
+   "n",
+   "Tu es le pot à pipi."
+  ],
+  [
+   "G5",
+   "n",
+   "Et l'eau spéciale du laveur ?"
+  ],
+  [
+   "G6",
+   "marcus",
+   "Oh non. C'était mon pipi ?"
+  ],
+  [
+   "H1",
+   "n",
+   "Oui. Les Romains lavaient leurs habits avec du vieux pipi."
+  ],
+  [
+   "H2",
+   "n",
+   "Quand le pipi vieillit, il fabrique de l'ammoniac. Et l'ammoniac, c'est très fort contre les taches. Aujourd'hui encore, on en met dans des produits pour le ménage."
+  ],
+  [
+   "H3",
+   "n",
+   "Alors, les laveurs posaient de grands pots dans les rues. Et les passants les remplissaient. Gratuitement."
+  ],
+  [
+   "H4",
+   "n",
+   "Après, bien sûr, on rinçait."
+  ],
+  [
+   "H5",
+   "n",
+   "Et l'impôt, c'est vrai aussi. C'était l'empereur Vespasien. Son fils trouvait ça dégoûtant."
+  ],
+  [
+   "H6",
+   "n",
+   "Alors, l'empereur lui a mis une pièce sous le nez. Et il a demandé : est-ce qu'elle sent mauvais ?"
+  ],
+  [
+   "H7",
+   "n",
+   "On en a fait une phrase célèbre. L'argent n'a pas d'odeur."
+  ],
+  [
+   "H8",
+   "n",
+   "Marcus, son papa et le candidat, je les ai inventés. Mais les pots, le pipi, les pieds dans les bassines et l'impôt, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Le lendemain matin, toute la ville a beaucoup bu. Et devant toi, il y a la queue jusqu'au bout de la rue."
+  ],
+  [
+   "I2",
+   "n",
+   "Le soir, la robe du candidat est blanche. Blanche comme la neige."
+  ],
+  [
+   "I3",
+   "candidat",
+   "Magnifique ! Et cette odeur ! C'est un parfum ?"
+  ],
+  [
+   "I4",
+   "laveur",
+   "Oui, monsieur. Un parfum de la maison."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à quel moment tu as compris ce que tu étais ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

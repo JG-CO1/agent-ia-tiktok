@@ -1,0 +1,82 @@
+= Ça pue trop !
+@ n hugo NARRATEUR
+@ lily fille LILY
+@ papa papa LE PAPA DE LILY
+@ depute vieux LE DÉPUTÉ
+@ dame femme LA DAME
+@ inge jeune L'INGÉNIEUR
+# L'accroche
+A1 n Trois millions de personnes se bouchent le nez.
+A2 n À cause de toi.|.35
+A3 n Le fleuve est marron. Les bateaux font demi-tour. Les députés s'enfuient du Parlement.
+A4 n Et le plus drôle, c'est que tout le monde t'adore.
+A5 n On a fait la queue pour te voir. On a même payé.
+A6 n Alors, qu'est-ce que tu as fait pour empester toute une ville ?|.2
+.25 A7 n Pour le savoir, tu pars à Londres, en mille huit cent cinquante-huit.
+A8 n Et écoute bien le bruit que tu fais. C'est un très gros indice.
+# La vedette
+2.4 B1 n Il y a quelques années, tu étais une vedette.
+B2 n C'était à la grande exposition. Un palais tout en verre, avec les plus belles inventions du monde.
+B3 n Il y avait des diamants, des machines, des statues. Et il y avait toi.
+B4 dame Pardon, monsieur, c'est bien ici ? J'ai fait la queue une heure !
+B5 n Plus de huit cent mille personnes ont payé une pièce pour te voir. Une par une. En privé.
+.3 B6 n Première chose bizarre : quand on vient te voir, on ferme toujours la porte à clé.|.3
+# La maison
+.7 C1 n Après ça, tout le monde a voulu t'avoir à la maison.
+C2 n Toi, tu es arrivé chez Lily. Elle a neuf ans. Elle habite une belle maison, pas loin du fleuve.
+C3 lily Papa ! Papa ! Il est arrivé ! Je peux l'essayer ?
+C4 papa Chacun son tour, Lily. Moi d'abord.
+C5 n On t'a installé dans la plus petite pièce. Tout seul. Sans fenêtre.
+C6 n Mais on vient te voir souvent. Le matin. Le soir. Et parfois, la nuit, en courant.
+C7 n On s'assoit. On réfléchit. Il y en a même qui te lisent le journal.
+.3 C8 n Deuxième chose bizarre : tu bois toute la journée. Et tu n'as jamais soif.|.3
+# Le geste
+.7 D1 n Un matin, il fait chaud. Très chaud. C'est le mois de juin.
+D2 n Lily tire sur une petite chaîne. Comme tous les jours.
+.5 D3 n Et toi, tu fais une seule chose. Une toute petite chose. Tu avales.
+.5 D4 n Glouglou.|1.1
+D5 n Et voilà. C'est propre. Ça a disparu. C'est magique.
+.4 D6 lily Papa ? Ça va où, après ?
+D7 papa Après ? Eh bien. Ça va. Plus loin.
+.3 D8 n Retiens bien cette question. Parce que personne, dans toute la ville, ne l'a posée.|.3
+# L'odeur
+.7 E1 n Quelques jours plus tard, le fleuve a changé de couleur.
+E2 dame Mon Dieu, quelle horreur ! C'est quoi, cette odeur ?
+E3 n Il n'a pas plu depuis longtemps. Le soleil tape. Et le fleuve chauffe. Comme une soupe.
+E4 n Une soupe très spéciale.
+E5 n Les gens se promènent avec un mouchoir sur le nez. On ferme les fenêtres. En plein été.
+E6 n Et le pire, c'est que beaucoup de gens boivent encore l'eau de ce fleuve.
+E7 lily Papa, je n'ai plus très soif.
+# Le Parlement
+.7 F1 n Au bord du fleuve, il y a le Parlement. C'est là qu'on décide de tout.
+F2 n Alors, on ferme toutes les fenêtres. Et on trempe les rideaux dans un produit très fort, pour cacher l'odeur.
+F3 depute Mesdames, messieurs, nous allons. Beuh. Nous allons parler de. Beuh !
+F4 depute Sortez-moi d'ici !
+F5 n Pendant des années, des savants avaient prévenu. Personne ne les écoutait.
+F6 n Mais maintenant, l'odeur entre chez les chefs. Et là, bizarrement, tout va très vite.
+F7 n En dix-huit jours, ils votent une loi. Dix-huit jours !
+.3 F8 n Troisième chose bizarre : tout le monde cherche le coupable. Et chacun en a un comme toi, à la maison.|.3
+# Le secret
+.8 G1 n Alors, qui es-tu ?
+G2 n Repense à tout. La toute petite pièce. La porte fermée à clé. La chaîne. Et le bruit.
+.4 G3 n Glouglou.|.5
+.8 G4 n Tu es les toilettes.|.7
+.3 G5 lily Et le fleuve, c'est nous ? C'est tout le monde ?|.5
+# L'explication
+.9 H1 n Oui. Avant, chaque maison avait un trou dans la cave. Des hommes venaient le vider.
+H2 n Et puis, les toilettes avec une chasse d'eau sont arrivées. Tellement propres ! Tellement modernes !
+H3 n Mais l'eau emportait tout vers les vieux égouts. Et les égouts emportaient tout dans le fleuve. Au milieu de la ville.
+H4 n Une seule chasse d'eau, ce n'est rien. Mais des milliers, tous les jours, pendant des années ?
+H5 n On a appelé cet été la Grande Puanteur. C'est son vrai nom.
+H6 n Un ingénieur a trouvé la solution. Joseph Bazalgette. Il a construit des égouts géants, pour tout emporter loin de la ville.
+H7 n Et l'eau sale, ce n'est pas qu'une odeur. Elle donnait des maladies très graves. Ces égouts ont sauvé beaucoup de vies.
+H8 n Lily et son papa, je les ai inventés. Mais les toilettes vedettes, les rideaux, la loi et le fleuve marron, c'est vrai.
+# La fin
+.8 I1 n Quelques années plus tard, l'ingénieur visite la maison de Lily. Très fier.
+I2 inge Et voilà, mademoiselle. Vous pouvez tirer la chaîne. Ça part très loin d'ici.
+.3 I3 lily Loin où ?
+I4 inge Eh bien. À la campagne. Un peu plus bas sur le fleuve.
+.4 I5 lily Et les gens de là-bas, ils sont au courant ?|.6
+.3 I6 n Glouglou.|.5
+# La question
+.6 K1 n Et toi, à quel moment tu as compris ce que tu étais ? Dis-le-moi en commentaire.

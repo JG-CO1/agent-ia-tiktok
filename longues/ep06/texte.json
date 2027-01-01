@@ -1,0 +1,390 @@
+{
+ "titre": "Juste cinq minutes",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "nell": "FvmvwvObRqIHojkEGh5N",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "patron": "TTtB1x9U8PF0Vgf20IAP",
+  "boulanger": "xclXfpLYbMIBNgiHTm8S",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B8": 0.3,
+  "C1": 0.7,
+  "C7": 0.5,
+  "C8": 0.5,
+  "D1": 0.8,
+  "D3": 0.3,
+  "E1": 0.7,
+  "E7": 0.3,
+  "F1": 0.7,
+  "F8": 0.3,
+  "G1": 0.8,
+  "G4": 0.4,
+  "G5": 0.5,
+  "G6": 0.3,
+  "H1": 0.9,
+  "I1": 0.8,
+  "I5": 0.4,
+  "I7": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B8": 0.3,
+  "C8": 1.2,
+  "C9": 0.3,
+  "D3": 0.5,
+  "E7": 0.3,
+  "F8": 0.3,
+  "G4": 0.6,
+  "G6": 0.6,
+  "I5": 0.5,
+  "I7": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Ce matin, toute cette rue va être punie."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Le boulanger court en pyjama. L'usine a fermé sa porte. L'école est vide."
+  ],
+  [
+   "A4",
+   "n",
+   "Et toi, tu n'as rien cassé. Tu n'as rien volé. Tu as fait bien pire."
+  ],
+  [
+   "A5",
+   "n",
+   "Tu as dit : juste cinq minutes."
+  ],
+  [
+   "A6",
+   "n",
+   "Comment une petite sieste peut punir toute une rue ? Et qui es-tu, pour eux ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Angleterre, vers mille neuf cent."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien le grand bâton, contre le mur. Il explique tout."
+  ],
+  [
+   "B1",
+   "n",
+   "C'est le soir. Les lampes s'allument. Les cheminées fument."
+  ],
+  [
+   "B2",
+   "n",
+   "Dans ta rue, tout le monde travaille à l'usine. Même la grande sœur de ta voisine."
+  ],
+  [
+   "B3",
+   "n",
+   "Et tout le monde te dit bonsoir. Mais d'une drôle de façon."
+  ],
+  [
+   "B4",
+   "papa",
+   "Bonsoir ! Cinq heures, demain. Tu n'oublies pas, hein ?"
+  ],
+  [
+   "B5",
+   "boulanger",
+   "Et moi, trois heures et demie ! Je compte sur toi !"
+  ],
+  [
+   "B6",
+   "n",
+   "Nell, ta petite voisine, te regarde avec de grands yeux."
+  ],
+  [
+   "B7",
+   "nell",
+   "Papa dit que s'il te perd, il perd son travail."
+  ],
+  [
+   "B8",
+   "n",
+   "Première chose bizarre : tout le monde va se coucher. Sauf toi."
+  ],
+  [
+   "C1",
+   "n",
+   "Il est deux heures du matin. Il n'y a plus un bruit."
+  ],
+  [
+   "C2",
+   "n",
+   "Tu marches dans le brouillard. Il fait froid. Tu as ton manteau, ta casquette, et ton grand bâton."
+  ],
+  [
+   "C3",
+   "n",
+   "Tu connais chaque porte. Chaque fenêtre. Tu sais qui ronfle, et qui parle en dormant."
+  ],
+  [
+   "C4",
+   "papa",
+   "Non, pas les carottes. Pas les carottes."
+  ],
+  [
+   "C5",
+   "n",
+   "Lui, c'est le papa de Nell."
+  ],
+  [
+   "C6",
+   "n",
+   "Tu t'assois sur une marche. Juste une seconde. Tes yeux piquent."
+  ],
+  [
+   "C7",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose. Tu fermes les yeux."
+  ],
+  [
+   "C8",
+   "n",
+   "Ronflement."
+  ],
+  [
+   "C9",
+   "n",
+   "Cinq minutes. C'est tout. Juste cinq minutes."
+  ],
+  [
+   "D1",
+   "n",
+   "Quand tu ouvres les yeux, il fait jour."
+  ],
+  [
+   "D2",
+   "n",
+   "Il fait jour. Et la rue dort encore."
+  ],
+  [
+   "D3",
+   "n",
+   "Oh non."
+  ],
+  [
+   "D4",
+   "n",
+   "Cinq minutes, c'était dans ton rêve. En vrai, tu as dormi trois heures."
+  ],
+  [
+   "D5",
+   "boulanger",
+   "Mon pain ! Mon four ! Il est froid !"
+  ],
+  [
+   "D6",
+   "papa",
+   "Mes chaussures ! Où sont mes chaussures ? Et pourquoi j'ai des carottes dans la tête ?"
+  ],
+  [
+   "D7",
+   "n",
+   "Les portes claquent. Tout le monde court. Un monsieur a mis son pantalon sur la tête."
+  ],
+  [
+   "E1",
+   "n",
+   "Devant l'usine, il y a une grande porte. Et devant la porte, il y a le patron."
+  ],
+  [
+   "E2",
+   "patron",
+   "Vous êtes en retard. Tous. Toute la rue !"
+  ],
+  [
+   "E3",
+   "papa",
+   "Monsieur, on n'a pas entendu. Il n'y a pas eu le bruit."
+  ],
+  [
+   "E4",
+   "patron",
+   "Je ne veux pas le savoir. Une amende pour chacun !"
+  ],
+  [
+   "E5",
+   "n",
+   "À cette époque, c'est très sérieux. Si tu arrives en retard, on te prend une partie de ta paye. Et parfois, on te renvoie."
+  ],
+  [
+   "E6",
+   "n",
+   "Et sans pain, sans ouvriers, toute la rue s'arrête."
+  ],
+  [
+   "E7",
+   "n",
+   "Deuxième chose bizarre : il dit qu'il n'y a pas eu le bruit. Quel bruit ?"
+  ],
+  [
+   "F1",
+   "n",
+   "Le soir, tout le monde est devant ta porte."
+  ],
+  [
+   "F2",
+   "boulanger",
+   "C'est à cause de toi ! J'ai jeté toute ma pâte !"
+  ],
+  [
+   "F3",
+   "mamie",
+   "Laissez-le donc ! Il travaille toutes les nuits, lui !"
+  ],
+  [
+   "F4",
+   "n",
+   "Elle, c'est madame Prune. La plus vieille de la rue. Elle ne dort presque jamais."
+  ],
+  [
+   "F5",
+   "papa",
+   "Mais enfin, pourquoi on n'achète pas un réveil ?"
+  ],
+  [
+   "F6",
+   "mamie",
+   "Avec quel argent, mon garçon ? Et le tien, il serait à l'heure, tu crois ?"
+  ],
+  [
+   "F7",
+   "n",
+   "À l'époque, un réveil, ça coûte cher. Et ce n'est pas toujours fiable. Alors, les gens ont trouvé autre chose."
+  ],
+  [
+   "F8",
+   "n",
+   "Troisième chose bizarre : chaque semaine, toute la rue te donne quelques pièces. Et tu ne leur vends rien."
+  ],
+  [
+   "G1",
+   "n",
+   "Tu croyais être un enfant qui se couche trop tard ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Repense à tout. Tu dors le jour. Tu marches la nuit. Tu connais toutes les fenêtres. Et ton grand bâton."
+  ],
+  [
+   "G3",
+   "n",
+   "Il est long. Très long. Assez long pour toucher les fenêtres du premier étage."
+  ],
+  [
+   "G4",
+   "n",
+   "Toc. Toc. Toc."
+  ],
+  [
+   "G5",
+   "n",
+   "Tu n'as pas oublié ton réveil."
+  ],
+  [
+   "G6",
+   "n",
+   "Le réveil, c'est toi."
+  ],
+  [
+   "H1",
+   "n",
+   "Ce métier a vraiment existé. En anglais, ça s'appelait un knocker-up. Celui qui tape pour te lever."
+  ],
+  [
+   "H2",
+   "n",
+   "Tu passes de maison en maison. Tu tapes à la fenêtre avec ton bâton. Et tu ne pars pas tant que la personne n'est pas debout."
+  ],
+  [
+   "H3",
+   "n",
+   "Et il y avait encore plus drôle. À Londres, une dame s'appelait Mary Smith. Elle, elle n'avait pas de bâton."
+  ],
+  [
+   "H4",
+   "n",
+   "Elle soufflait des petits pois secs sur les fenêtres. Avec un long tube. On a même une photo."
+  ],
+  [
+   "H5",
+   "n",
+   "Les gens la payaient six pence par semaine, presque rien."
+  ],
+  [
+   "H6",
+   "n",
+   "Et voilà pourquoi toute la rue est punie avec toi. Une seule personne dort, et plus personne ne se lève."
+  ],
+  [
+   "H7",
+   "n",
+   "Nell, son papa et madame Prune, je les ai inventés. Mais le métier, le bâton, les petits pois et les amendes, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Le soir, la rue te pardonne. Mais Nell, elle, réfléchit."
+  ],
+  [
+   "I2",
+   "nell",
+   "Toi, tu réveilles tout le monde. D'accord. Mais toi, qui te réveille ?"
+  ],
+  [
+   "I3",
+   "n",
+   "Bonne question. Tu n'y avais jamais pensé. Les enfants anglais en ont même fait une comptine."
+  ],
+  [
+   "I4",
+   "n",
+   "Le lendemain, tu t'assois sur ta marche. Tes yeux piquent. Ils se ferment."
+  ],
+  [
+   "I5",
+   "n",
+   "Ploc."
+  ],
+  [
+   "I6",
+   "n",
+   "Un petit pois. Sur le nez."
+  ],
+  [
+   "I7",
+   "mamie",
+   "Debout, là-dedans ! Je t'ai dit que je ne dormais jamais !"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, qui te réveille le matin ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

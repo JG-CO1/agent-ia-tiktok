@@ -1,0 +1,361 @@
+{
+ "titre": "L'été a disparu",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "tom": "R89ZQJowZAEgiPNyC3dQ",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "capitaine": "TTtB1x9U8PF0Vgf20IAP",
+  "marie": "FvmvwvObRqIHojkEGh5N",
+  "byron": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B5": 0.3,
+  "C1": 0.7,
+  "C6": 0.3,
+  "C8": 0.3,
+  "D1": 0.7,
+  "D2": 0.5,
+  "D3": 0.6,
+  "D7": 0.3,
+  "E1": 0.7,
+  "E5": 0.3,
+  "F1": 0.7,
+  "F4": 0.3,
+  "F9": 0.3,
+  "G1": 0.7,
+  "G5": 0.4,
+  "H1": 0.8,
+  "H3": 0.8,
+  "H4": 0.3,
+  "I1": 0.9,
+  "J1": 0.8,
+  "J3": 0.4,
+  "J4": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B5": 0.3,
+  "C8": 0.3,
+  "D3": 1.4,
+  "D7": 0.3,
+  "E5": 0.4,
+  "F4": 0.4,
+  "F9": 0.3,
+  "G5": 0.5,
+  "H3": 0.6,
+  "H4": 0.5,
+  "J3": 0.5,
+  "J4": 0.7
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "C'est le mois de juin. Et cette vache est gelée."
+  ],
+  [
+   "A2",
+   "n",
+   "Il n'y aura pas d'été. À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Il neige sur les fraises. Les enfants ont remis leurs moufles."
+  ],
+  [
+   "A4",
+   "n",
+   "Et personne ne comprend. Parce que tu es à l'autre bout du monde."
+  ],
+  [
+   "A5",
+   "n",
+   "Tout ça, parce que ça t'a chatouillé."
+  ],
+  [
+   "A6",
+   "n",
+   "Qu'est-ce que tu as fait ? Et qui es-tu, pour voler un été entier ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Indonésie, en mille huit cent quinze."
+  ],
+  [
+   "A8",
+   "n",
+   "Et fais bien attention à ta taille. Elle est un peu spéciale."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu dors. Tu dors depuis très, très longtemps. Des centaines d'années."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu habites une île. Il y a la mer, des palmiers, et des oiseaux qui dorment sur ta tête."
+  ],
+  [
+   "B3",
+   "n",
+   "Oui, sur ta tête. Il y en a même qui y ont fait leur nid."
+  ],
+  [
+   "B4",
+   "n",
+   "En bas, des gens cultivent du riz. Juste à côté de tes pieds. Ils te trouvent très beau. Et très calme."
+  ],
+  [
+   "B5",
+   "n",
+   "Première chose bizarre : des arbres poussent sur tes épaules. Et tu trouves ça normal."
+  ],
+  [
+   "C1",
+   "n",
+   "Mais depuis quelque temps, ça te gratte. À l'intérieur."
+  ],
+  [
+   "C2",
+   "n",
+   "Ça commence dans ton ventre. C'est chaud. Ça monte. Ça redescend. Ça remonte."
+  ],
+  [
+   "C3",
+   "n",
+   "Tu fais un petit bruit. Brrrm. Les oiseaux s'envolent."
+  ],
+  [
+   "C4",
+   "n",
+   "Tu te retiens. Un jour. Une semaine. Un mois. Des mois."
+  ],
+  [
+   "C5",
+   "n",
+   "Le cinq avril, tu tousses. Une seule fois."
+  ],
+  [
+   "C6",
+   "capitaine",
+   "Des coups de canon ! On nous attaque ! Mettez les bateaux à l'eau !"
+  ],
+  [
+   "C7",
+   "n",
+   "Lui, il est à des centaines de kilomètres de toi. Il cherche l'ennemi toute la nuit. Il ne trouve rien."
+  ],
+  [
+   "C8",
+   "n",
+   "Deuxième chose bizarre : quand tu tousses, des soldats cherchent des canons."
+  ],
+  [
+   "D1",
+   "n",
+   "Cinq jours plus tard, tu n'en peux plus."
+  ],
+  [
+   "D2",
+   "n",
+   "Et là, tu fais une seule chose. Mais cette fois, elle n'est pas petite du tout."
+  ],
+  [
+   "D3",
+   "n",
+   "Atchoum."
+  ],
+  [
+   "D4",
+   "n",
+   "On t'entend à deux mille six cents kilomètres. C'est comme si tu éternuais à Paris, et qu'on t'entendait à Moscou."
+  ],
+  [
+   "D5",
+   "n",
+   "Et sur ton île, c'est une catastrophe. Une vraie. Des dizaines de milliers de gens sont morts, à cause de toi, et de la faim qui a suivi."
+  ],
+  [
+   "D6",
+   "n",
+   "Tu ne l'as pas voulu. Mais tu ne pouvais plus te retenir."
+  ],
+  [
+   "D7",
+   "n",
+   "Et de ta bouche, un nuage est sorti. Il monte. Il monte plus haut que tous les nuages."
+  ],
+  [
+   "E1",
+   "n",
+   "Ce nuage, il ne retombe pas. Il part en voyage. Il fait le tour de la Terre."
+  ],
+  [
+   "E2",
+   "n",
+   "Il est si fin qu'on ne le voit presque pas. Mais il fait une chose très simple. Il cache un peu le soleil."
+  ],
+  [
+   "E3",
+   "n",
+   "Un tout petit peu. La Terre perd moins d'un degré."
+  ],
+  [
+   "E4",
+   "n",
+   "Moins d'un degré. Tu te dis que ce n'est rien."
+  ],
+  [
+   "E5",
+   "n",
+   "Attends l'année suivante."
+  ],
+  [
+   "F1",
+   "n",
+   "Un an plus tard. En Amérique. Tom a neuf ans. C'est le mois de juin."
+  ],
+  [
+   "F2",
+   "tom",
+   "Papa ! Papa ! Il neige !"
+  ],
+  [
+   "F3",
+   "papa",
+   "Tom, on est en juin. Arrête de dire des bêtises."
+  ],
+  [
+   "F4",
+   "papa",
+   "Oh."
+  ],
+  [
+   "F5",
+   "n",
+   "La neige tombe sur les pommes. Le maïs gèle. Les oiseaux ne comprennent plus rien."
+  ],
+  [
+   "F6",
+   "papa",
+   "Mais qui a fait ça ?"
+  ],
+  [
+   "F7",
+   "n",
+   "Il cherche. Il regarde le ciel. Il ne pense pas à toi. Personne ne pense à toi."
+  ],
+  [
+   "F8",
+   "n",
+   "Beaucoup de familles ont perdu leur récolte. Certaines ont quitté leur ferme pour toujours."
+  ],
+  [
+   "F9",
+   "n",
+   "Troisième chose bizarre : tu as éternué dans une île. Et c'est Tom qui a froid, un an plus tard."
+  ],
+  [
+   "G1",
+   "n",
+   "Pendant ce temps, en Suisse, des amis sont en vacances au bord d'un lac. Et il pleut. Il pleut tous les jours."
+  ],
+  [
+   "G2",
+   "marie",
+   "J'en ai assez. On ne peut même pas sortir."
+  ],
+  [
+   "G3",
+   "byron",
+   "Alors, faisons un jeu. Chacun invente une histoire qui fait peur."
+  ],
+  [
+   "G4",
+   "n",
+   "La jeune femme s'appelle Mary Shelley. Elle a dix-huit ans. Et elle invente un monstre."
+  ],
+  [
+   "G5",
+   "n",
+   "Il s'appelle la créature de Frankenstein."
+  ],
+  [
+   "G6",
+   "n",
+   "Oui. Ce monstre si célèbre, il est né un été où il faisait trop mauvais pour sortir."
+  ],
+  [
+   "H1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "H2",
+   "n",
+   "Repense à tout. Les siècles de sommeil. Les arbres sur tes épaules. La chaleur dans ton ventre. Et l'éternuement."
+  ],
+  [
+   "H3",
+   "n",
+   "Tu es un volcan."
+  ],
+  [
+   "H4",
+   "n",
+   "Tu es le Tambora. Et tu as fait la plus grande éruption de toute l'histoire écrite."
+  ],
+  [
+   "I1",
+   "n",
+   "Dans ton nuage, il y avait un gaz, le soufre. Tout là-haut, il est devenu comme un voile. Et ce voile renvoyait un peu de la lumière du soleil."
+  ],
+  [
+   "I2",
+   "n",
+   "On a appelé cette année-là : l'année sans été. C'est son vrai nom."
+  ],
+  [
+   "I3",
+   "n",
+   "Et à l'époque, personne n'a fait le lien. Il a fallu attendre environ cent ans pour que des savants te trouvent."
+  ],
+  [
+   "I4",
+   "n",
+   "Tom, son papa et le capitaine, je les ai inventés. Mais le bruit de canon, la neige en juin, le monstre et le volcan, c'est vrai."
+  ],
+  [
+   "J1",
+   "n",
+   "Aujourd'hui, tu es plus petit. Tu as perdu toute ta tête. À la place, il y a un trou géant."
+  ],
+  [
+   "J2",
+   "n",
+   "Les oiseaux sont revenus. Les gens aussi. Tout est calme. Tu te rendors."
+  ],
+  [
+   "J3",
+   "n",
+   "Ah. Tiens."
+  ],
+  [
+   "J4",
+   "n",
+   "Ça chatouille."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à quel moment tu as compris qui tu étais ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

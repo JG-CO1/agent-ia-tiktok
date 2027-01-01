@@ -1,0 +1,83 @@
+= Un monstre est tombé
+@ n jeanne NARRATRICE
+@ jean garcon PETIT JEAN
+@ savant papa LE SAVANT
+@ fermier jeune LE FERMIER
+@ mamie mamie LA MÈRE MICHOU
+@ cure vieux LE CURÉ
+# L'accroche
+A1 n Tout ce village attaque un monstre tombé du ciel.
+A2 n Et le monstre, c'est toi.|.35
+A3 n Les fourches sont sorties. Les cloches sonnent. Un cheval s'est enfui.
+A4 n Pourtant, tu n'as mordu personne. Tu n'as même pas de dents.
+A5 n Et demain, tout le royaume va rire de ce village.
+A6 n Alors, qui es-tu ? Et pourquoi es-tu tombé du ciel ?|.2
+.25 A7 n Pour le savoir, tu pars en France, en mille sept cent quatre-vingt-trois.
+A8 n Et fais bien attention à ton ventre. Il cache la réponse.
+# Le départ
+2.4 B1 n Tu es à Paris. Devant toi, il y a une foule immense. Et tout le monde te regarde.
+B2 n On t'applaudit. On te montre du doigt. Des enfants montent sur les épaules de leur papa.
+B3 savant Mesdames et messieurs, voici le plus beau jour de ma vie !
+B4 n Lui, c'est Charles. Un savant. Il s'occupe de toi depuis des jours. Il te nourrit avec quelque chose d'invisible.
+B5 n Et plus il te nourrit, plus tu te sens léger.
+.3 B6 n Première chose bizarre : d'habitude, quand on mange beaucoup, on devient lourd. Toi, c'est l'inverse.|.3
+# Là-haut
+.7 C1 n Quelqu'un coupe la corde.
+.3 C2 n Et tu montes.|.6
+C3 n Tu montes ! Les gens deviennent des fourmis. Paris devient un dessin.
+C4 n Tu croises des oiseaux. Ils te regardent. Tu les regardes. Personne ne sait quoi dire.
+C5 n Tu entres dans un nuage. C'est tout blanc. C'est froid. Et il n'y a pas un bruit.
+C6 n Tu voudrais descendre. Mais tu ne sais pas comment on fait.
+.3 C7 n Deuxième chose bizarre : tu voles. Mais tu n'as pas d'ailes.|.3
+# La chute
+.7 D1 n Et puis, ton ventre gonfle. Il gonfle. Il gonfle encore.
+D2 n Tu as un peu mal. Tu essaies de te retenir.
+.5 D3 n Et là, tu fais une seule chose. Une toute petite chose.
+.5 D4 n Prout.|1.1
+D5 n Oui. Et il est très, très long.
+D6 n Alors, tu redescends. Doucement. Puis moins doucement. Puis plus du tout doucement.
+D7 n En bas, il y a un champ. Un village. Et un petit garçon, qui garde trois vaches.|.3
+# Le monstre
+.7 E1 jean Maman ! Maman ! La lune est tombée !
+E2 n Le village s'appelle Gonesse. Et là-bas, personne ne sait ce qui se passe à Paris.
+E3 fermier Ça bouge ! Ça respire ! C'est une bête !
+E4 mamie Et elle sent l'œuf pourri ! C'est le diable !
+E5 n Tu voudrais leur dire bonjour. Mais le vent te pousse. Et tu sautes vers eux.
+.3 E6 fermier Elle attaque !|.4
+E7 n Tout le monde court chercher quelque chose de pointu.
+.3 E8 n Troisième chose bizarre : tu fais deux fois la taille d'un homme. Et le vent te pousse comme une feuille.|.3
+# La bataille
+.7 F1 n D'abord, ils t'encerclent. Personne n'ose s'approcher.
+F2 mamie Monsieur le curé ! Faites quelque chose !
+F3 cure Moi ? Mais. Je. Euh. Bête, va-t'en !
+F4 n La bête ne s'en va pas. La bête fait : pfffff.
+F5 jean Maman, je crois qu'elle est triste.
+F6 n Mais le plus courageux ferme les yeux. Il lève sa fourche. Et il pique.
+.5 F7 n Psssssschhhhh !|.9
+F8 mamie Elle souffle son poison ! Reculez !
+F9 n Et toi, tu deviens petit. Tout plat. Tout mou.
+F10 fermier On a gagné ! On a battu le monstre !
+F11 n Ils t'attachent à la queue d'un cheval. Et ils te traînent dans la boue. Fiers comme des rois.|.3
+# Le secret
+.8 G1 n Et puis, des messieurs arrivent de Paris. En courant.
+G2 savant Arrêtez ! Arrêtez ! Mais qu'est-ce que vous avez fait ?
+G3 n Repense à tout. La foule. La corde. Le repas invisible. Ton ventre, qui gonfle. Et le vent, qui te pousse.
+.8 G4 n Tu es un ballon.|.6
+.3 G5 n Et pas n'importe lequel. Tu es le premier ballon à gaz de toute l'histoire.|.5
+# L'explication
+.9 H1 n Ton repas invisible, c'était un gaz. L'hydrogène. Il est beaucoup plus léger que l'air. Alors, il t'emporte vers le haut.
+H2 n Mais tout là-haut, l'air te serre moins fort. Le gaz prend plus de place. Et ton ventre craque, sans doute comme ça.
+H3 n Tu as volé jusqu'à Gonesse. À seize kilomètres de Paris. Sans personne à bord.
+H4 n Et les habitants, ils n'étaient pas bêtes. Imagine. Tu n'as jamais vu un seul objet voler. Et une boule plus grande que toi tombe dans ton jardin.
+H5 n Mais des dessinateurs ont fait des images de la bataille. Et on a ri d'eux partout.
+H6 n Alors, le gouvernement a publié une annonce, pour tout le pays. Ces grosses boules dans le ciel ne font aucun mal à personne.
+H7 n Quelques mois plus tard, des hommes volaient à leur tour. Dont Charles, le savant.
+H8 n Petit Jean, la mère Michou et le prout, je les ai inventés. Mais le ballon, les fourches, le cheval et l'annonce du gouvernement, c'est vrai.
+# La suite
+.8 I1 n Quelques mois plus tard, à Gonesse, petit Jean garde ses vaches. Et une ombre passe sur le champ.
+I2 jean Madame Michou ! Il y en a un autre !
+I3 mamie Du calme, mon petit. J'ai lu l'annonce. Ce n'est qu'un ballon.
+.5 I4 savant Bonjour, madame !|.5
+.3 I5 mamie Il parle ! Le ballon parle ! Aux fourches !|.5
+# La question
+.6 K1 n Et toi, à quel moment tu as compris ce que tu étais ? Dis-le-moi en commentaire.

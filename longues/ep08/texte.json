@@ -1,0 +1,382 @@
+{
+ "titre": "Interdit de te gronder",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "hana": "FvmvwvObRqIHojkEGh5N",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "samourai": "TTtB1x9U8PF0Vgf20IAP",
+  "marchand": "xclXfpLYbMIBNgiHTm8S",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B7": 0.3,
+  "C1": 0.7,
+  "C4": 0.4,
+  "C7": 0.3,
+  "D1": 0.7,
+  "D3": 0.5,
+  "D4": 0.5,
+  "E1": 0.7,
+  "E5": 0.3,
+  "E6": 0.3,
+  "F1": 0.7,
+  "F7": 0.3,
+  "G1": 0.8,
+  "G3": 0.3,
+  "G4": 0.8,
+  "G5": 0.3,
+  "H1": 0.9,
+  "I1": 0.8,
+  "I5": 0.4,
+  "I6": 0.2,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B7": 0.3,
+  "C7": 0.3,
+  "D4": 1.0,
+  "D9": 0.3,
+  "E6": 0.5,
+  "F7": 0.3,
+  "G4": 0.6,
+  "G5": 0.5,
+  "I5": 0.5,
+  "I6": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Cent samouraïs attendent. Et personne n'ose te dire de bouger."
+  ],
+  [
+   "A2",
+   "n",
+   "Toute la rue est bloquée. À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Tu as volé un poisson. On t'a dit pardon."
+  ],
+  [
+   "A4",
+   "n",
+   "Tu as fait une bêtise sur un tapis. On t'a dit merci."
+  ],
+  [
+   "A5",
+   "n",
+   "Et si quelqu'un te fait du mal, il va en prison."
+  ],
+  [
+   "A6",
+   "n",
+   "Qui es-tu, pour que tout un pays ait peur de te fâcher ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars au Japon, il y a un peu plus de trois cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et écoute bien comment on t'appelle. C'est un très gros indice."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu te réveilles au soleil, dans une rue d'Edo. Aujourd'hui, cette ville s'appelle Tokyo."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu t'étires. Tu bâilles. Tu n'as pas d'école. Tu n'as jamais eu d'école."
+  ],
+  [
+   "B3",
+   "n",
+   "Une petite fille s'approche. C'est Hana. Elle a huit ans. Elle se penche très bas."
+  ],
+  [
+   "B4",
+   "hana",
+   "Bonjour, honorable seigneur. Avez-vous bien dormi ?"
+  ],
+  [
+   "B5",
+   "n",
+   "Honorable seigneur. Toi."
+  ],
+  [
+   "B6",
+   "n",
+   "Tu ne réponds pas. Tu ne réponds jamais. Et personne ne te trouve mal élevé."
+  ],
+  [
+   "B7",
+   "n",
+   "Première chose bizarre : tout le monde s'incline devant toi. Et toi, tu ne portes même pas de chaussures."
+  ],
+  [
+   "C1",
+   "n",
+   "Tu as faim. Et ton nez te dit qu'il y a du poisson, au bout de la rue."
+  ],
+  [
+   "C2",
+   "n",
+   "Tu entres chez le poissonnier. Tu ne dis pas bonjour. Tu prends le plus gros. Et tu sors."
+  ],
+  [
+   "C3",
+   "marchand",
+   "Hé ! Reviens ici, espèce de !"
+  ],
+  [
+   "C4",
+   "n",
+   "Et il s'arrête. Il devient tout blanc. Il regarde autour de lui. Et il s'incline."
+  ],
+  [
+   "C5",
+   "marchand",
+   "Je voulais dire : bon appétit, honorable seigneur."
+  ],
+  [
+   "C6",
+   "n",
+   "Tu manges le poisson devant lui. C'est délicieux."
+  ],
+  [
+   "C7",
+   "n",
+   "Deuxième chose bizarre : tu n'as jamais payé. Et ce n'est jamais toi, le voleur."
+  ],
+  [
+   "D1",
+   "n",
+   "Après un bon repas, il faut une bonne sieste."
+  ],
+  [
+   "D2",
+   "n",
+   "Tu cherches un endroit doux. Ici ? Non. Là ? Non plus."
+  ],
+  [
+   "D3",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose. Tu te couches. Au milieu de la rue."
+  ],
+  [
+   "D4",
+   "n",
+   "Aaah."
+  ],
+  [
+   "D5",
+   "n",
+   "Derrière toi, une charrette s'arrête. Puis une autre. Puis dix."
+  ],
+  [
+   "D6",
+   "papa",
+   "Qu'est-ce qui se passe ? Pourquoi on n'avance plus ?"
+  ],
+  [
+   "D7",
+   "hana",
+   "Chut, papa ! Il dort !"
+  ],
+  [
+   "D8",
+   "papa",
+   "Qui ça ? Oh. Oh non."
+  ],
+  [
+   "D9",
+   "n",
+   "Et au bout de la rue, des tambours. Cent samouraïs arrivent. Ils sont pressés."
+  ],
+  [
+   "E1",
+   "samourai",
+   "Dégagez la route ! Au nom du seigneur !"
+  ],
+  [
+   "E2",
+   "n",
+   "Personne ne bouge. Tout le monde te montre du doigt. Tout doucement."
+  ],
+  [
+   "E3",
+   "n",
+   "Le samouraï te regarde. Il a un casque, deux sabres, et une énorme moustache."
+  ],
+  [
+   "E4",
+   "n",
+   "Et il enlève son casque."
+  ],
+  [
+   "E5",
+   "samourai",
+   "Excusez-moi. Pardon. Est-ce que, peut-être, vous pourriez vous pousser un tout petit peu ?"
+  ],
+  [
+   "E6",
+   "n",
+   "Tu ouvres un œil. Tu le refermes."
+  ],
+  [
+   "E7",
+   "samourai",
+   "Bon. On attend."
+  ],
+  [
+   "E8",
+   "n",
+   "Et cent samouraïs s'assoient par terre. Toute la rue rate le marché. Les légumes sèchent. Le riz refroidit."
+  ],
+  [
+   "F1",
+   "hana",
+   "Grand-mère, pourquoi on n'a pas le droit de le pousser ?"
+  ],
+  [
+   "F2",
+   "mamie",
+   "Parce que c'est la loi, ma petite. Celle du grand chef. Le shogun."
+  ],
+  [
+   "F3",
+   "mamie",
+   "Si tu lui fais mal, tu vas en prison. Et parfois, c'est encore pire."
+  ],
+  [
+   "F4",
+   "n",
+   "C'est vrai. À cette époque, des gens ont été punis très durement. Certains en sont morts."
+  ],
+  [
+   "F5",
+   "n",
+   "Et ce n'est pas fini. Toute la ville paie un impôt. Pour ta nourriture. Du riz, et du poisson séché."
+  ],
+  [
+   "F6",
+   "papa",
+   "Moi, je mange du riz tout seul. Et lui, il a du poisson ?"
+  ],
+  [
+   "F7",
+   "n",
+   "Troisième chose bizarre : toute la ville paie ton repas. Mais on ne te donne jamais d'assiette."
+  ],
+  [
+   "G1",
+   "n",
+   "Alors, qui es-tu ? Un prince ? Un petit dieu ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Repense à tout. Pas de chaussures. Pas d'école. Ton nez, qui sent le poisson de très loin. Et la sieste, n'importe où."
+  ],
+  [
+   "G3",
+   "hana",
+   "Il remue la queue ! Il rêve !"
+  ],
+  [
+   "G4",
+   "n",
+   "Tu es un chien."
+  ],
+  [
+   "G5",
+   "n",
+   "Et tu vis au meilleur moment de toute l'histoire pour être un chien."
+  ],
+  [
+   "H1",
+   "n",
+   "Le shogun s'appelait Tsunayoshi. Il était né pendant l'année du Chien. Et on lui avait dit que les chiens lui porteraient chance."
+  ],
+  [
+   "H2",
+   "n",
+   "Alors, il a fait des lois pour les protéger. Les chiens, mais aussi les chats, les oiseaux, et même les poissons."
+  ],
+  [
+   "H3",
+   "n",
+   "Des gens ont eu si peur qu'ils ont appelé les chiens : honorable seigneur chien."
+  ],
+  [
+   "H4",
+   "n",
+   "Et comme il y en avait beaucoup trop dans les rues, il leur a fait construire un village. Selon certains récits, il y avait cent mille chiens dedans."
+  ],
+  [
+   "H5",
+   "n",
+   "On l'a surnommé le shogun des chiens. Et longtemps, on s'est moqué de lui."
+  ],
+  [
+   "H6",
+   "n",
+   "Aujourd'hui, des historiens pensent qu'il voulait surtout rendre les gens moins violents. Mais ses punitions, elles, étaient terribles."
+  ],
+  [
+   "H7",
+   "n",
+   "Quand il est mort, le village des chiens a fermé tout de suite."
+  ],
+  [
+   "H8",
+   "n",
+   "Hana, sa famille et le poisson volé, je les ai inventés. Mais le shogun, les lois, l'impôt et le village des chiens, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Le soleil se couche. Toute la rue attend encore."
+  ],
+  [
+   "I2",
+   "n",
+   "Enfin, tu ouvres les yeux. Tu te lèves. Tu t'étires. Cent samouraïs se mettent debout."
+  ],
+  [
+   "I3",
+   "samourai",
+   "Enfin ! En avant !"
+  ],
+  [
+   "I4",
+   "n",
+   "Tu fais trois pas. Tu tournes sur toi-même. Une fois. Deux fois."
+  ],
+  [
+   "I5",
+   "n",
+   "Et tu te recouches."
+  ],
+  [
+   "I6",
+   "samourai",
+   "Bon. On attend."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à quel moment tu as compris qui tu étais ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

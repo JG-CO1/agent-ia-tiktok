@@ -1,0 +1,361 @@
+{
+ "titre": "Une guerre pour ça ?!",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "pia": "FvmvwvObRqIHojkEGh5N",
+  "soldat": "xclXfpLYbMIBNgiHTm8S",
+  "chef": "TTtB1x9U8PF0Vgf20IAP",
+  "vieux": "5Qfm4RqcAer0xoyWtoHC",
+  "dame": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B6": 0.3,
+  "C1": 0.7,
+  "C5": 0.3,
+  "C8": 0.3,
+  "D1": 0.7,
+  "D4": 0.3,
+  "D6": 0.5,
+  "D7": 0.5,
+  "E1": 0.7,
+  "E3": 0.4,
+  "E6": 0.3,
+  "F1": 0.8,
+  "F3": 0.8,
+  "F4": 0.3,
+  "G1": 0.9,
+  "G6": 0.5,
+  "H1": 0.8,
+  "I1": 0.8,
+  "I4": 0.4,
+  "I5": 0.3,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B6": 0.3,
+  "C5": 0.3,
+  "C8": 0.3,
+  "D4": 0.3,
+  "D7": 0.9,
+  "D9": 0.3,
+  "E3": 0.4,
+  "E6": 0.3,
+  "F3": 0.7,
+  "F4": 0.5,
+  "G6": 0.6,
+  "G7": 0.3,
+  "I4": 0.4,
+  "I5": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Des milliers de soldats se battent. Et tout le monde dit que c'est à cause de toi."
+  ],
+  [
+   "A2",
+   "n",
+   "Pourtant, tu ne pèses que quelques kilos."
+  ],
+  [
+   "A3",
+   "n",
+   "Tu n'es pas un roi. Tu n'es pas un trésor. Tu n'as jamais insulté personne."
+  ],
+  [
+   "A4",
+   "n",
+   "Et depuis des siècles, on raconte que deux villes sont entrées en guerre pour te récupérer."
+  ],
+  [
+   "A5",
+   "n",
+   "Il y a des poèmes sur toi. Il y a même un opéra."
+  ],
+  [
+   "A6",
+   "n",
+   "Alors, qui es-tu ? Et est-ce que c'est vraiment ta faute ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Italie, en mille trois cent vingt-cinq."
+  ],
+  [
+   "A8",
+   "n",
+   "Et attention : dans cette histoire, il y a un mensonge. Essaie de le trouver."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu habites à Bologne, près d'une porte de la ville. Et tu as un travail. Toujours le même."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu descends dans le noir. Tout au fond. C'est froid. C'est mouillé."
+  ],
+  [
+   "B3",
+   "n",
+   "Et puis, on te remonte. Et tu es beaucoup plus lourd qu'avant."
+  ],
+  [
+   "B4",
+   "n",
+   "Tu fais ça vingt fois par jour. Et personne ne te dit merci. Sauf Pia."
+  ],
+  [
+   "B5",
+   "pia",
+   "Merci, toi. Tu as bien travaillé."
+  ],
+  [
+   "B6",
+   "n",
+   "Première chose bizarre : tu passes ta journée attaché à une corde. Et tu n'es pas en prison."
+  ],
+  [
+   "C1",
+   "n",
+   "À côté de Bologne, il y a une autre ville. Modène. Et les deux villes se détestent."
+  ],
+  [
+   "C2",
+   "dame",
+   "Ceux de Modène ? Des voleurs !"
+  ],
+  [
+   "C3",
+   "soldat",
+   "Ceux de Bologne ? Des prétentieux !"
+  ],
+  [
+   "C4",
+   "pia",
+   "Mais pourquoi on se dispute, en fait ?"
+  ],
+  [
+   "C5",
+   "dame",
+   "Parce que. C'est comme ça. Depuis toujours."
+  ],
+  [
+   "C6",
+   "n",
+   "Cette dispute, elle est très vieille. Elle a commencé avant la naissance du grand-père de Pia."
+  ],
+  [
+   "C7",
+   "n",
+   "Et toi, tu n'écoutes pas. Tu descends. Tu remontes."
+  ],
+  [
+   "C8",
+   "n",
+   "Deuxième chose bizarre : tout le monde se bouscule pour toi quand il fait chaud."
+  ],
+  [
+   "D1",
+   "n",
+   "Un jour de novembre, tu entends des chevaux. Des cris. Des gens qui courent."
+  ],
+  [
+   "D2",
+   "soldat",
+   "Par ici ! Vite ! On prend quelque chose, et on s'en va !"
+  ],
+  [
+   "D3",
+   "chef",
+   "Quelque chose ? Quoi, quelque chose ?"
+  ],
+  [
+   "D4",
+   "soldat",
+   "Euh."
+  ],
+  [
+   "D5",
+   "n",
+   "Il regarde à gauche. Il regarde à droite. Et il te voit."
+  ],
+  [
+   "D6",
+   "n",
+   "Et toi, tu fais une seule chose. Une toute petite chose. Tu te laisses emporter."
+  ],
+  [
+   "D7",
+   "n",
+   "Ploc."
+  ],
+  [
+   "D8",
+   "pia",
+   "Hé ! Rendez-le ! On en a besoin, nous !"
+  ],
+  [
+   "D9",
+   "n",
+   "Trop tard. Tu galopes sur un cheval de guerre. Et tu goutes un peu."
+  ],
+  [
+   "E1",
+   "n",
+   "À Modène, toute la ville t'attend. Il y a des trompettes. Il y a des fleurs."
+  ],
+  [
+   "E2",
+   "chef",
+   "Habitants de Modène ! Regardez ce que nous avons pris à Bologne !"
+  ],
+  [
+   "E3",
+   "dame",
+   "Ah. C'est tout ?"
+  ],
+  [
+   "E4",
+   "chef",
+   "Comment ça, c'est tout ? C'est un symbole !"
+  ],
+  [
+   "E5",
+   "n",
+   "On te promène dans les rues. On t'applaudit. On t'enferme dans une tour. Derrière une grosse porte."
+  ],
+  [
+   "E6",
+   "n",
+   "Troisième chose bizarre : tu étais mouillé et sans valeur. Et maintenant, tu as des gardes."
+  ],
+  [
+   "F1",
+   "n",
+   "Alors, qui es-tu ?"
+  ],
+  [
+   "F2",
+   "n",
+   "Repense à tout. Le noir. La corde. L'eau froide. Et les gens qui ont soif."
+  ],
+  [
+   "F3",
+   "n",
+   "Tu es un seau."
+  ],
+  [
+   "F4",
+   "pia",
+   "Un seau en bois. Celui de notre puits !"
+  ],
+  [
+   "F5",
+   "n",
+   "Oui. On raconte que deux villes se sont fait la guerre, pour un seau."
+  ],
+  [
+   "G1",
+   "n",
+   "Mais rappelle-toi. Dans cette histoire, il y a un mensonge."
+  ],
+  [
+   "G2",
+   "n",
+   "Reprenons dans l'ordre. En septembre, Modène prend un château à Bologne. Un vrai château, très important."
+  ],
+  [
+   "G3",
+   "n",
+   "Bologne est furieuse. Elle envoie une énorme armée."
+  ],
+  [
+   "G4",
+   "n",
+   "Le quinze novembre, c'est la bataille. Les soldats de Modène sont beaucoup moins nombreux. Et pourtant, ils gagnent."
+  ],
+  [
+   "G5",
+   "n",
+   "Et c'est seulement là, après la victoire, qu'ils prennent un souvenir, près d'une porte de Bologne."
+  ],
+  [
+   "G6",
+   "n",
+   "Toi."
+  ],
+  [
+   "G7",
+   "n",
+   "La guerre était déjà gagnée. Tu n'as rien commencé du tout. Tu es innocent !"
+  ],
+  [
+   "H1",
+   "n",
+   "Alors, qui a menti ? Un poète. Trois cents ans plus tard."
+  ],
+  [
+   "H2",
+   "vieux",
+   "Une guerre pour un château ? C'est ennuyeux. Une guerre pour un seau ! Ça, c'est drôle !"
+  ],
+  [
+   "H3",
+   "n",
+   "Il a écrit un grand poème, pour faire rire. Il s'appelle : Le seau volé. Et il a eu tellement de succès que les gens ont fini par y croire."
+  ],
+  [
+   "H4",
+   "n",
+   "C'est comme ça que naissent les légendes. Une blague bien racontée voyage plus loin que la vérité."
+  ],
+  [
+   "H5",
+   "n",
+   "Mais la bataille, elle, n'était pas drôle. Il y a eu beaucoup de morts, peut-être deux mille. Et aucune blague ne change ça."
+  ],
+  [
+   "H6",
+   "n",
+   "Pia, le soldat et la dame, je les ai inventés. Mais les deux villes, la bataille, le poème et le seau, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Et toi ? Sept cents ans plus tard, tu es toujours à Modène."
+  ],
+  [
+   "I2",
+   "n",
+   "Tu es à la mairie. Bien au chaud. Et dans la tour, on a mis une copie, pour les visiteurs."
+  ],
+  [
+   "I3",
+   "n",
+   "Et Bologne ne t'a jamais récupéré."
+  ],
+  [
+   "I4",
+   "dame",
+   "Dites. Et si on leur volait leur balai ?"
+  ],
+  [
+   "I5",
+   "chef",
+   "N'y pensez même pas."
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, tu avais trouvé le mensonge ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

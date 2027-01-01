@@ -1,0 +1,83 @@
+= Il manque un bout !
+@ n hugo NARRATEUR
+@ linh fille LINH
+@ chef vieux LE CHEF DE LA VILLE
+@ dame femme LA DAME
+@ employe jeune L'EMPLOYÉ
+@ oncle papa L'ONCLE DE LINH
+# L'accroche
+A1 n Toute cette ville te cherche. Et elle paie pour un petit bout de toi.
+A2 n Un seul petit bout.|.35
+A3 n Les enfants te cherchent. Les vieux te cherchent. Même le facteur te cherche.
+A4 n On a promis une pièce. Et depuis ce jour-là, tout va de travers.
+A5 n Parce que plus on t'attrape, plus tu es nombreux.
+A6 n Comment c'est possible ? Et c'est quoi, ce petit bout ?|.2
+.25 A7 n Pour le savoir, tu pars à Hanoï, au Vietnam, en mille neuf cent deux.
+A8 n Et compte bien ce que tu as sur toi. Il va manquer quelque chose.
+# Le palais
+2.4 B1 n Tu habites un palais. Il est tout neuf. Et il est sous la terre.
+B2 n Il y a des couloirs, des virages, et des kilomètres de tunnels. Dix-neuf, exactement.
+B3 n Il y fait chaud. Il y fait noir. Et la nourriture arrive toute seule, portée par l'eau.
+B4 n Tu as des frères. Beaucoup de frères. Tu en as compté cinquante. Après, tu as arrêté.
+.3 B5 n Première chose bizarre : tu n'as jamais payé de loyer. Et le propriétaire ne sait pas que tu es là.|.3
+# La lumière
+.7 C1 n Un soir, tu as faim. Tu suis un tuyau. Il monte. Il tourne. Il monte encore.
+C2 n Au bout, il y a une petite lumière.
+.5 C3 n Et là, tu fais une seule chose. Une toute petite chose. Tu sors la tête.
+.5 C4 n Coucou.|.9
+.3 C5 dame Aaaaaah ! Dans mes toilettes !
+C6 n Tu as eu aussi peur qu'elle. Peut-être plus.
+C7 n Mais elle, elle connaît le chef de la ville.
+.3 C8 n Deuxième chose bizarre : tu as juste dit coucou. Et elle est montée sur une chaise.|.3
+# La prime
+.7 D1 n Le lendemain, le chef est très en colère.
+D2 chef J'ai construit les tuyaux les plus modernes de toute l'Asie ! Et ils sont pleins de monde !
+D3 n À cette époque, la ville est commandée par des Français. Ils ont construit ces tunnels surtout sous leurs beaux quartiers.
+D4 n Et ils ont une vraie raison d'avoir peur. Une maladie très grave voyage en ce moment. Et on pense que c'est toi qui la portes.
+D5 n D'abord, on envoie des chasseurs dans les tunnels. En une seule semaine, ils en attrapent presque huit mille.
+D6 n Mais en dessous, tu es toujours là.
+D7 chef Alors, je paie ! Une pièce à chaque habitant qui en attrape un !
+D8 employe Monsieur, et je les range où ? Il y en a des milliers.
+D9 chef Ne gardez pas tout. Apportez-moi juste un bout.|.3
+# L'idée
+.7 E1 n Linh a dix ans. Elle vit avec son oncle. Et ils n'ont pas beaucoup d'argent.
+E2 linh Une pièce pour chaque petit bout ? Mon oncle, on va être riches !
+E3 oncle Attends, Linh. Réfléchis. Si on les attrape tous, après, il n'y en aura plus.
+E4 linh Et alors ?
+E5 oncle Alors, plus de petits bouts. Plus de pièces.
+.3 E6 linh Oh.|.4
+.3 E7 n Cette nuit-là, une main t'attrape. Tu fermes les yeux. Tu te dis que c'est fini.
+.4 E8 n Clac.|.6
+E9 n Et on te repose par terre. Tout doucement.
+E10 linh Allez, file. Et fais beaucoup d'enfants !
+.3 E11 n Troisième chose bizarre : on t'a attrapé, et on t'a laissé partir. Mais tu te sens plus léger, derrière.|.3
+# Les comptes
+.7 F1 n Au bureau de la ville, on compte. On compte toute la journée.
+F2 employe Mille deux cent trois. Mille deux cent quatre. Mille deux cent. Zut. Un. Deux.
+F3 chef Formidable ! Encore une semaine, et il n'y en aura plus un seul !
+F4 n Mais les semaines passent. Et il y en a toujours plus.
+F5 n Un matin, le chef se promène dans la rue. Et tu passes devant lui. Tranquille.
+F6 chef Employé ! Regardez celui-là ! Il lui manque quelque chose !
+F7 employe Et celui-là aussi, monsieur. Et celui-là. Et ces douze-là.|.3
+# Le secret
+.8 G1 n Alors, qui es-tu ?
+G2 n Repense à tout. Les tunnels. Le noir. Les cinquante frères. La dame, sur sa chaise.
+.8 G3 n Tu es un rat.|.6
+.4 G4 n Et le petit bout qui te manque, c'est ta queue.|.6
+# L'explication
+.9 H1 n La ville payait pour chaque queue de rat. Une queue, une pièce.
+H2 n Alors, des habitants ont pris la queue, et relâché le rat. Pour qu'il fasse des petits. Et donc, de nouvelles queues.
+H3 n D'autres ont fait encore plus fort. Un peu plus loin, hors de la ville, on a trouvé des élevages de rats.
+H4 n Le chef voulait moins de rats. Et il a fabriqué des éleveurs de rats.
+H5 n Alors, il a tout arrêté. Plus de pièces. Et les rats sont restés.
+H6 n C'est une vraie leçon. Quand tu promets une récompense, fais bien attention à ce que tu comptes.
+H7 n Si on te paie pour chaque page lue, est-ce que tu lis mieux ? Ou est-ce que tu choisis des livres avec de très petites pages ?
+H8 n Linh, son oncle et la dame, je les ai inventés. Mais les tunnels, la prime, les rats sans queue et les élevages, c'est vrai.
+# La fin
+.8 I1 n Le chef, lui, a compris la leçon. Il ne paiera plus jamais pour un petit bout.
+I2 chef Désormais, je paierai pour les œufs de moustiques !
+.4 I3 oncle Linh ?
+.2 I4 linh Oui, mon oncle. Je vais chercher des seaux d'eau.|.5
+I5 n Ça, rassure-toi, c'est moi qui l'ai inventé. Enfin, j'espère.
+# La question
+.6 K1 n Et toi, à quel moment tu as compris ce qu'il te manquait ? Dis-le-moi en commentaire.

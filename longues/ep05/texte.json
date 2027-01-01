@@ -1,0 +1,384 @@
+{
+ "titre": "Trop riche",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "samir": "R89ZQJowZAEgiPNyC3dQ",
+  "amina": "t8BrjWUT5Z23DLLBzbuY",
+  "changeur": "5Qfm4RqcAer0xoyWtoHC",
+  "garde": "TTtB1x9U8PF0Vgf20IAP",
+  "guide": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B7": 0.3,
+  "C1": 0.7,
+  "C7": 0.5,
+  "C8": 0.5,
+  "D1": 0.7,
+  "E1": 0.7,
+  "E3": 0.4,
+  "F1": 0.7,
+  "F8": 0.3,
+  "G1": 0.8,
+  "G6": 0.8,
+  "G7": 0.3,
+  "H1": 0.9,
+  "I1": 0.8,
+  "I5": 0.4,
+  "K1": 0.6
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B7": 0.3,
+  "C8": 0.9,
+  "C10": 0.3,
+  "F8": 0.3,
+  "G6": 0.4,
+  "G7": 0.5,
+  "I5": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Il pleut de l'or. Et toute la ville va le regretter."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Regarde le changeur. On lui apporte un sac d'or. Il soupire."
+  ],
+  [
+   "A4",
+   "n",
+   "Regarde la boulangère. Elle a trois bijoux en or. Et elle est très fâchée."
+  ],
+  [
+   "A5",
+   "n",
+   "Pourtant, tu n'as rien volé. Tu n'as rien cassé. Tu as juste été gentil."
+  ],
+  [
+   "A6",
+   "n",
+   "Alors, comment un cadeau peut abîmer toute une ville ? Et qui es-tu, pour faire ça ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars au Caire, en Égypte, il y a sept cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien comment les gens te parlent. La réponse est là."
+  ],
+  [
+   "B1",
+   "n",
+   "Du sable. Du sable. Et encore du sable. Tu voyages depuis des mois."
+  ],
+  [
+   "B2",
+   "n",
+   "Tu n'es pas tout seul. Derrière toi, il y a des milliers de personnes. On ne voit même pas la fin."
+  ],
+  [
+   "B3",
+   "n",
+   "Et il y a des chameaux. Quatre-vingts. Peut-être cent. Ils marchent lentement, parce que leurs sacs sont très lourds."
+  ],
+  [
+   "B4",
+   "guide",
+   "On arrive ! Le Caire ! La plus grande ville que j'aie jamais vue !"
+  ],
+  [
+   "B5",
+   "n",
+   "Tu as chaud. Tout de suite, quelqu'un te fait de l'ombre."
+  ],
+  [
+   "B6",
+   "n",
+   "Tu as soif. Tout de suite, quelqu'un t'apporte de l'eau."
+  ],
+  [
+   "B7",
+   "n",
+   "Première chose bizarre : depuis le départ, personne ne t'a jamais dit non."
+  ],
+  [
+   "C1",
+   "n",
+   "Le Caire, c'est immense. Ça crie, ça sent le pain chaud et les épices."
+  ],
+  [
+   "C2",
+   "n",
+   "Un garçon court vers toi. C'est Samir. Il a dix ans. Il vend les galettes de sa mère."
+  ],
+  [
+   "C3",
+   "samir",
+   "Une galette ! Toute chaude ! Goûtez, goûtez !"
+  ],
+  [
+   "C4",
+   "n",
+   "Tu la prends. Tu la manges. C'est la meilleure galette de ta vie."
+  ],
+  [
+   "C5",
+   "n",
+   "Samir attend. Il tend la main. Il voudrait une petite pièce."
+  ],
+  [
+   "C6",
+   "n",
+   "Mais toi, des petites pièces, tu n'en as pas. Tu n'en as jamais eu."
+  ],
+  [
+   "C7",
+   "n",
+   "Alors, tu fais une seule chose. Une toute petite chose. Tu plonges la main dans un sac, et tu donnes."
+  ],
+  [
+   "C8",
+   "n",
+   "Cling."
+  ],
+  [
+   "C9",
+   "samir",
+   "Maman ? Maman ! C'est de l'or !"
+  ],
+  [
+   "C10",
+   "n",
+   "Deuxième chose bizarre : tu viens de payer une galette avec de l'or. Et tu trouves ça normal."
+  ],
+  [
+   "D1",
+   "n",
+   "Le lendemain, toute la rue t'attend."
+  ],
+  [
+   "D2",
+   "n",
+   "On te sourit. On t'offre des dattes, des tissus, des tapis. Et toi, tu dis merci. Avec de l'or."
+  ],
+  [
+   "D3",
+   "guide",
+   "Euh, excusez-moi. Vous êtes sûr ? On a encore beaucoup de route."
+  ],
+  [
+   "D4",
+   "n",
+   "Oui, tu es sûr. Tu donnes aux marchands. Tu donnes aux pauvres. Tu donnes aux gens du palais."
+  ],
+  [
+   "D5",
+   "n",
+   "Un écrivain de l'époque a interrogé les habitants. Tout le monde, ou presque, avait reçu quelque chose."
+  ],
+  [
+   "D6",
+   "amina",
+   "Mon fils, on est riches ! On est riches !"
+  ],
+  [
+   "D7",
+   "n",
+   "Samir danse. Sa mère danse. Toute la rue danse."
+  ],
+  [
+   "D8",
+   "n",
+   "Et là-bas, derrière son comptoir, un vieux monsieur ne danse pas du tout."
+  ],
+  [
+   "E1",
+   "n",
+   "C'est le changeur. Son métier, c'est d'échanger les pièces d'or contre des pièces d'argent."
+  ],
+  [
+   "E2",
+   "n",
+   "Avant ton arrivée, pour une pièce d'or, il donnait au moins vingt-cinq pièces d'argent."
+  ],
+  [
+   "E3",
+   "amina",
+   "Bonjour ! J'ai de l'or ! Donnez-moi mes vingt-cinq pièces !"
+  ],
+  [
+   "E4",
+   "changeur",
+   "Vingt-deux."
+  ],
+  [
+   "E5",
+   "amina",
+   "Comment ça, vingt-deux ? Hier, c'était vingt-cinq !"
+  ],
+  [
+   "E6",
+   "changeur",
+   "Hier, madame, vous étiez la seule à avoir de l'or."
+  ],
+  [
+   "E7",
+   "n",
+   "Elle se retourne. Derrière elle, toute la rue attend. Et tout le monde tient de l'or."
+  ],
+  [
+   "F1",
+   "n",
+   "Et là, tout se complique."
+  ],
+  [
+   "F2",
+   "n",
+   "Ceux qui avaient gardé un peu d'or pour plus tard ? Leur trésor vaut moins. Sans avoir bougé de sa cachette."
+  ],
+  [
+   "F3",
+   "n",
+   "Ceux qui vendent de l'or ? Ils vendent moins cher."
+  ],
+  [
+   "F4",
+   "samir",
+   "Maman, on a rendu la galette trop chère ?"
+  ],
+  [
+   "F5",
+   "amina",
+   "Non, mon fils. C'est l'or qui est devenu trop facile."
+  ],
+  [
+   "F6",
+   "n",
+   "Retiens bien cette phrase. C'est elle, la réponse."
+  ],
+  [
+   "F7",
+   "n",
+   "Alors, la rue cherche le coupable. Un voleur ? Un tricheur ? Un magicien ?"
+  ],
+  [
+   "F8",
+   "n",
+   "Troisième chose bizarre : tout le monde sait que c'est toi. Et personne n'ose te gronder."
+  ],
+  [
+   "G1",
+   "n",
+   "Un jour, on te conduit devant le sultan. Le chef de toute l'Égypte."
+  ],
+  [
+   "G2",
+   "garde",
+   "Inclinez-vous devant le sultan !"
+  ],
+  [
+   "G3",
+   "n",
+   "Et toi, tu hésites. Parce que d'habitude, c'est devant toi qu'on s'incline."
+  ],
+  [
+   "G4",
+   "n",
+   "Tu croyais être un voyageur un peu généreux ?"
+  ],
+  [
+   "G5",
+   "n",
+   "Repense à tout. Les milliers de personnes qui te suivent. L'ombre et l'eau, sans demander. Les chameaux, trop lourds. Personne ne te dit non."
+  ],
+  [
+   "G6",
+   "n",
+   "Tu es un roi."
+  ],
+  [
+   "G7",
+   "n",
+   "Tu es Moussa, le roi du Mali. Un des hommes les plus riches de toute l'histoire."
+  ],
+  [
+   "H1",
+   "n",
+   "Ton royaume est plein de mines d'or. Et tu traverses l'Afrique pour aller prier à La Mecque."
+  ],
+  [
+   "H2",
+   "n",
+   "Alors, pourquoi ton cadeau a abîmé la ville ? Imagine une classe avec une seule carte brillante. Tout le monde la veut."
+  ],
+  [
+   "H3",
+   "n",
+   "Maintenant, imagine que chaque élève en a cent. La même carte. Elle brille toujours. Mais plus personne ne l'échange contre son goûter."
+  ],
+  [
+   "H4",
+   "n",
+   "L'or, c'est pareil. Il vaut cher parce qu'il est rare. Et toi, tu l'as rendu facile."
+  ],
+  [
+   "H5",
+   "n",
+   "L'écrivain de l'époque dit que le prix est resté bas pendant douze ans."
+  ],
+  [
+   "H6",
+   "n",
+   "Aujourd'hui, des historiens pensent qu'il exagère un peu. Mais que l'or a baissé après ton passage, plusieurs récits le racontent."
+  ],
+  [
+   "H7",
+   "n",
+   "Samir, sa mère et le changeur, je les ai inventés. Mais le roi, les chameaux, les cadeaux et le prix de l'or, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Le matin du départ, toute la rue est là. Un peu contente. Un peu fâchée."
+  ],
+  [
+   "I2",
+   "n",
+   "Samir s'approche. Il te rend quelque chose. Une galette."
+  ],
+  [
+   "I3",
+   "samir",
+   "Celle-là, elle est gratuite."
+  ],
+  [
+   "I4",
+   "n",
+   "Tu es très touché. Alors, tu plonges la main dans ton sac."
+  ],
+  [
+   "I5",
+   "samir",
+   "Non ! Non non non ! Surtout pas !"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à quel moment tu as compris qui tu étais ? Dis-le-moi en commentaire."
+  ]
+ ]
+}
