@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : qui === "sami" ? sami() : qui === "frere" ? frere() : qui === "maelC" ? maelC() : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -164,6 +164,30 @@ function maelF(): Morceau[] {
   const M_: Array<[V3, V3, number]> = [[[0.1, 2.04, 0.1], [0.24, 2.42, 0.02], 0.08], [[-0.02, 2.05, 0.1], [-0.04, 2.54, -0.02], 0.09], [[-0.13, 2.04, 0.08], [-0.3, 2.36, 0.0], 0.078], [[0.09, 2.04, -0.05], [0.2, 2.5, -0.22], 0.09], [[-0.08, 2.04, -0.05], [-0.18, 2.52, -0.24], 0.09], [[0.02, 2.0, -0.14], [0.03, 2.36, -0.46], 0.09], [[0.17, 1.98, -0.04], [0.43, 2.2, -0.18], 0.076], [[-0.17, 1.98, -0.04], [-0.43, 2.16, -0.2], 0.076], [[0.1, 1.87, -0.16], [0.24, 1.84, -0.48], 0.082], [[-0.1, 1.87, -0.16], [-0.22, 1.8, -0.5], 0.082], [[0, 1.8, -0.16], [0.02, 1.52, -0.46], 0.085], [[0.13, 2.02, 0.15], [0.07, 1.87, 0.235], 0.045], [[-0.02, 2.03, 0.16], [-0.1, 1.89, 0.235], 0.045], [[-0.15, 2.0, 0.14], [-0.225, 1.79, 0.19], 0.045], [[0.19, 1.98, 0.09], [0.235, 1.74, 0.12], 0.042]];
   const brun = lin("#241715"), tif: Champ[] = [cal, ...M_.map(([a, b, r]) => pointe(a, b, r, 0.007))];
   f.push(faire("cheveux", 5, somme(0.006, ...tif), [-0.5, 1.46, -0.56], [0.5, 2.6, 0.3], 0.0115, TETE, (p) => { let k = 0; for (const [, b, r] of M_) if (r > 0.05) k = Math.max(k, lis(0.26, 0.03, Math.hypot(p[0] - b[0], p[1] - b[1], p[2] - b[2]))); return melC(brun, braise, k); }, (p) => 0.75 * lis(0.03, 0.3, Math.max(0, crane(p[0], p[1], p[2])))));
+  return f;
+}
+const teinte = (l: Morceau[], t: Record<string, string>): Morceau[] => l.map((m) => { const k = Object.keys(t).find((x) => m.nom.startsWith(x)); return k ? { ...m, c: m.c.map((_, i) => lin(t[k])[i % 3]) as Float32Array } : m; });
+/** Sami : seize ans, sweat vert, casquette à l'envers. */
+function sami(): Morceau[] {
+  const f = teinte(mael().filter((m) => m.nom !== "cheveux" && !m.nom.startsWith("bande")), { tete: "#A8693F", cou: "#A8693F", bras: "#A8693F", poing: "#A8693F", blouson: "#1F9E6A", tee: "#F2EFE8", pantalon: "#4A4F63", revers: "#3A3F52" });
+  for (const s of S) f.push(faire(`manche${s}`, 0, B(cote("avb", s), [s * 0.56, 1.5, -0.01], [0.13, 0.076, 0.076]), BA, BB, 0.0125, BRAS(s), uni("#1F9E6A")));
+  f.push(faire("cheveux", 5, galet([0, 1.85, -0.06], [0.209, 0.14, 0.15], 0.03), [-0.26, 1.66, -0.26], [0.26, 2.04, 0.14], 0.0115, TETE, uni("#1A1214")), faire("casquette", 0, somme(0.012, galet([0, 2.03, -0.01], [0.216, 0.085, 0.204], 0.045), galet([0, 1.975, -0.27], [0.15, 0.016, 0.1], 0.012)), [-0.28, 1.9, -0.42], [0.28, 2.16, 0.24], 0.0115, TETE, (p) => lin(p[1] < 1.985 ? "#F2B134" : "#E8503C")));
+  return f;
+}
+/** Le petit frère d'Iris : sept ans, une capuche trop grande. */
+function frere(): Morceau[] {
+  const f = teinte(mael().filter((m) => m.nom !== "cheveux" && !m.nom.startsWith("bande")), { blouson: "#7FA6C8", tee: "#D7E3EE", pantalon: "#56627E", tete: "#C07F55", cou: "#C07F55", bras: "#C07F55", poing: "#C07F55" });
+  for (const s of S) f.push(faire(`manche${s}`, 0, B(cote("avb", s), [s * 0.57, 1.5, -0.01], [0.15, 0.078, 0.078]), BA, BB, 0.0125, BRAS(s), uni("#7FA6C8")));
+  f.push(faire("capuche", 0, (x, y, z) => creuse(galet([0, 1.86, -0.03], [0.245, 0.265, 0.235], 0.05)(x, y, z), galet([0, 1.83, 0.2], [0.185, 0.18, 0.2], 0.04)(x, y, z), 0.01), [-0.32, 1.54, -0.34], [0.32, 2.2, 0.28], 0.0125, TETE, uni("#7FA6C8")), faire("cheveux", 5, galet([0, 1.99, 0.15], [0.17, 0.045, 0.045], 0.014), [-0.24, 1.9, 0.04], [0.24, 2.08, 0.26], 0.0115, TETE, uni("#12263F")));
+  return f;
+}
+/** Maël après sa défaite : cheveux coupés court, bandes claires jusqu'aux coudes. */
+function maelC(): Morceau[] {
+  const f = mael().filter((m) => m.nom !== "cheveux" && !m.nom.startsWith("bande")), brun = lin("#2B1C18"), feu = lin("#FF7A1E"), P6: V3 = [0.09, 2.13, 0.06];
+  for (const s of S) f.push(faire(`bande${s}`, 3, somme(0.01, B(cote("avb", s), [s * 0.595, 1.5, -0.01], [0.15, 0.071, 0.071]), B(cote("main", s), [s * 0.775, 1.5, -0.009], [0.055, 0.076, 0.076], 0.014)), BA, BB, 0.0125, BRAS(s).slice(1), uni("#E9DCC0")));
+  const cal: Champ = (x, y, z) => Math.max(galet([0, 1.9, -0.014], [0.21, 0.185, 0.194], 0.03)(x, y, z), 0.93 * (1.975 - y + 0.95 * Math.max(-0.42, z - 0.12) * (z < 0.12 ? 1 : 0.2)));
+  const M_: Array<[V3, V3]> = [[[0.11, 2.05, 0.08], P6], [[-0.03, 2.05, 0.1], [-0.05, 2.15, 0.08]], [[-0.14, 2.04, 0.05], [-0.17, 2.12, 0.02]], [[0.06, 2.05, -0.07], [0.07, 2.14, -0.12]], [[-0.09, 2.05, -0.08], [-0.11, 2.14, -0.13]]];
+  f.push(faire("cheveux", 5, somme(0.008, cal, ...M_.map(([a, b]) => pointe(a, b, 0.075, 0.035))), [-0.3, 1.66, -0.3], [0.3, 2.24, 0.28], 0.0115, TETE, (p) => melC(brun, feu, lis(0.085, 0.05, Math.hypot(p[0] - P6[0], p[1] - P6[1], p[2] - P6[2])))));
   return f;
 }
 /** Monsieur Minuit : haut-de-forme, long manteau noir doublé de violet, gants blancs, et sur lui les prénoms volés, en médailles d'or. */
