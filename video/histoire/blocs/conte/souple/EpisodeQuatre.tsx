@@ -4,4 +4,4 @@ import { episode } from "./Episode";
 import { ORDRE_QUATRE, SCENES_QUATRE } from "./quatre";
 const Q = paroles.reperes;
 export const DUREE_QUATRE = paroles.duree;
-export const EpisodeQuatre = episode({ mots: paroles.mots as never, scenes: SCENES_QUATRE, ordre: ORDRE_QUATRE, rew: [Q.rew, Q.passe], stop: 0.75, carton: "Vingt-quatre jours plus tôt" });
+export const EpisodeQuatre = episode({ mots: paroles.mots as never, scenes: SCENES_QUATRE, ordre: ORDRE_QUATRE, rew: [Q.rew, Q.passe], stop: 1.35, carton: "Vingt-quatre jours plus tôt" });
