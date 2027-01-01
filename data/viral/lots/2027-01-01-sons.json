@@ -1,0 +1,17 @@
+{
+  "elements": [
+    {
+      "cle": "ttson:7721770120489536264",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — ◉Eρԋɾσɳ Eԃιƚʂ (TikTok FR)",
+      "url": "https://www.tiktok.com/music/-7721770120489536264",
+      "plateforme": "tiktok",
+      "pays": "FR",
+      "releves": [{ "date": "2026-12-31", "source": "https://tokchart.com/trending/FR", "utilisations": 341000, "utilisations_jour": 37600 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Plus forte hausse quotidienne du top 10 FR du 31/12 ; contenu non écouté, on ignore si c'est une voix, un bruitage ou de la musique.",
+      "usage_autorise": "Écouter dans l'appli TikTok ; à n'utiliser que s'il s'agit d'une voix ou d'un bruitage (aucune musique). Ne pas télécharger."
+    }
+  ]
+}

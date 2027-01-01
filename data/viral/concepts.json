@@ -1627,5 +1627,330 @@
     ],
     "cree_le": "2026-12-28",
     "statut": "propose"
+  },
+  "danse-interdite-a": {
+    "id": "danse-interdite-a",
+    "source_cle": "yt:PnHWaiQ04vc",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, danser ouvre le sol… et maman ne se souvient que de sa chanson",
+    "accroche": "Dans ma ville, au premier pas de danse, le sol s'ouvre sous tes pieds.",
+    "deroulement": [
+      "Les radios sont scellées et les mariages se fêtent assis.",
+      "Ma mère oublie tout, sauf une chanson qu'elle fredonne de plus en plus fort.",
+      "Un soir elle se lève et me tend la main, au milieu du salon fissuré."
+    ],
+    "chute": "C'est la danse qu'elle a perdue avec mon père, tombé ce jour-là : elle me prend pour lui, et je danse quand même.",
+    "question_finale": "Tu aurais pris sa main ?",
+    "mecanisme_viral": "Interdit mortel contre dernier souvenir d'un parent : le spectateur redoute et espère le geste.",
+    "sons_suggeres": [
+      {
+        "description": "Fredonnement puis craquement de sol, bruitages originaux sans musique"
+      }
+    ],
+    "montage": [
+      "Sol qui se fend dès la première seconde",
+      "Fissure plus large à chaque fredonnement",
+      "Silence quand elle tend la main"
+    ],
+    "ne_pas_reprendre": [
+      "les personnages et décors d'Absurdia, Historiq et Dans ma ville",
+      "leurs titres et déroulements"
+    ],
+    "mecanismes": [
+      "interdit_geste",
+      "parent_present",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/danse-interdite-a.md"
+  },
+  "danse-interdite-b": {
+    "id": "danse-interdite-b",
+    "source_cle": "yt:PnHWaiQ04vc",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : ne tape jamais du pied… quelqu'un répond d'en dessous",
+    "accroche": "Règle de la ville : ne tape jamais du pied, parce qu'en dessous, quelqu'un répond.",
+    "deroulement": [
+      "Toute la ville marche sur la pointe des pieds.",
+      "Je tape une fois par accident : deux coups me répondent.",
+      "Je tape notre rythme secret, celui de ma petite sœur."
+    ],
+    "chute": "Elle répond en entier, puis ajoute un coup : elle n'est pas seule là-dessous.",
+    "question_finale": "Tu taperais encore ?",
+    "mecanisme_viral": "Dialogue par coups avec une proche disparue, puis menace ajoutée à la dernière seconde.",
+    "sons_suggeres": [
+      {
+        "description": "Coups sourds sous le plancher, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Pieds en gros plan",
+      "Écran immobile pendant chaque réponse"
+    ],
+    "ne_pas_reprendre": [
+      "la danse et le sol qui s'écroule de la source",
+      "titre d'Absurdia"
+    ],
+    "mecanismes": [
+      "interdit_geste",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
+  },
+  "danse-interdite-c": {
+    "id": "danse-interdite-c",
+    "source_cle": "yt:PnHWaiQ04vc",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, danser est interdit… et papi a le hoquet en rythme",
+    "accroche": "Dans cette ville, danser est interdit, et mon papi vient d'attraper un hoquet très rythmé.",
+    "deroulement": [
+      "La police de la danse mesure chaque mouvement suspect.",
+      "Le hoquet de papi fait bouger les épaules du boulanger.",
+      "Toute la rue suit sans le vouloir, le commissaire en tête."
+    ],
+    "chute": "La police arrête tout le monde en faisant une chenille jusqu'à la prison.",
+    "question_finale": "Tu aurais résisté au hoquet ?",
+    "mecanisme_viral": "Contagion absurde d'un interdit, escalade jusqu'à l'autorité elle-même.",
+    "sons_suggeres": [
+      {
+        "description": "Hoquet répété qui devient un rythme, bruitage original"
+      }
+    ],
+    "montage": [
+      "Un personnage de plus à chaque hoquet",
+      "Plan large sur la chenille"
+    ],
+    "ne_pas_reprendre": [
+      "les titres et personnages des trois chaînes repérées"
+    ],
+    "mecanismes": [
+      "interdit_geste",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
+  },
+  "premier-mot-a": {
+    "id": "premier-mot-a",
+    "source_cle": "yt:uaqrm6ikFdE",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, le premier cri de ton père devient ton prénom… le mien, c'est Reviens",
+    "accroche": "Dans ma ville, le premier mot que crie ton père à ta naissance devient ton prénom.",
+    "deroulement": [
+      "Mes amis s'appellent Enfin, Merci ou Youpi.",
+      "Moi je m'appelle Reviens, et mon père évite de le prononcer.",
+      "Ma mère finit par me montrer la photo de la maternité : deux berceaux."
+    ],
+    "chute": "Il ne parlait pas à ma mère : il regardait l'autre berceau, celui de mon jumeau.",
+    "question_finale": "Et toi, ton père aurait crié quoi ?",
+    "mecanisme_viral": "Prénom étrange qui ouvre une enquête, puis révélation d'un frère perdu.",
+    "sons_suggeres": [
+      {
+        "description": "Pleurs de nouveau-né puis silence, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Bracelet de naissance « Reviens » en gros plan",
+      "Deuxième berceau révélé au dernier tiers"
+    ],
+    "ne_pas_reprendre": [
+      "les prénoms et gags de Woostra",
+      "son titre et son déroulement"
+    ],
+    "mecanismes": [
+      "attribution_destin",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/premier-mot-a.md"
+  },
+  "premier-mot-b": {
+    "id": "premier-mot-b",
+    "source_cle": "yt:uaqrm6ikFdE",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : le dernier mot qu'on te dit devient ton prénom pour un jour",
+    "accroche": "Règle de la ville : le dernier mot qu'on te dit le soir devient ton prénom le lendemain.",
+    "deroulement": [
+      "Chacun choisit avec soin comment dire bonne nuit.",
+      "Mon père et moi, on se dispute juste avant de dormir.",
+      "Au matin, tout le monde m'appelle par le mot qu'il a crié."
+    ],
+    "chute": "Il a attendu que je dorme pour revenir chuchoter « pardon » : c'est mon prénom de midi.",
+    "question_finale": "Quel serait ton prénom ce matin ?",
+    "mecanisme_viral": "Mot de dispute affiché sur soi, réparation discrète d'un parent.",
+    "sons_suggeres": [
+      {
+        "description": "Porte qui claque puis chuchotement, original"
+      }
+    ],
+    "montage": [
+      "Étiquette de prénom qui change à l'écran",
+      "Chuchotement en très gros plan"
+    ],
+    "ne_pas_reprendre": [
+      "la naissance et le titre de Woostra"
+    ],
+    "mecanismes": [
+      "prenom_destin",
+      "parent_present",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
+  },
+  "premier-mot-c": {
+    "id": "premier-mot-c",
+    "source_cle": "yt:uaqrm6ikFdE",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, mon papa s'est cogné à ma naissance… je m'appelle AÏE",
+    "accroche": "Dans cette ville, mon père s'est cogné le pied à ma naissance, et depuis je m'appelle Aïe.",
+    "deroulement": [
+      "À l'appel, la maîtresse crie mon prénom et l'infirmière accourt.",
+      "J'essaie de faire dire un autre premier mot à mon père.",
+      "La mairie exige une nouvelle naissance pour changer."
+    ],
+    "chute": "Papa promet de faire attention pour mon petit frère, se cogne encore, et il s'appelle Aïe Deux.",
+    "question_finale": "Tu t'appellerais comment ?",
+    "mecanisme_viral": "Malentendu quotidien, tentative absurde et chute en répétition.",
+    "sons_suggeres": [
+      {
+        "description": "Choc sourd et « aïe » doublé, bruitages originaux"
+      }
+    ],
+    "montage": [
+      "Orteil contre le lit dès la première seconde",
+      "Coupe sèche à chaque « Aïe »"
+    ],
+    "ne_pas_reprendre": [
+      "les prénoms et gags de Woostra"
+    ],
+    "mecanismes": [
+      "prenom_destin",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
+  },
+  "ville-coupee-a": {
+    "id": "ville-coupee-a",
+    "source_cle": "yt:6sz3t9H44D8",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, une moitié est sans couleurs… et maman vit du mauvais côté",
+    "accroche": "Dans ma ville, une ligne coupe tout en deux : d'un côté les couleurs, de l'autre le gris.",
+    "deroulement": [
+      "Qui franchit la ligne perd ses couleurs et ses souvenirs.",
+      "Chaque soir, je parle à une femme grise qui ne me reconnaît pas.",
+      "Je dessine ma chambre d'enfant et je la lui passe par-dessus la ligne."
+    ],
+    "chute": "Elle la colorie de mémoire, avec un détail que je n'avais pas dessiné : c'est ma mère, partie du gris pour me chercher.",
+    "question_finale": "Tu aurais traversé pour elle ?",
+    "mecanisme_viral": "Frontière visible, parent qui a oublié et preuve de souvenir à la fin.",
+    "sons_suggeres": [
+      {
+        "description": "Crayon sur papier, bruitage original"
+      }
+    ],
+    "montage": [
+      "La ligne au centre de l'image dès la règle",
+      "La couleur revient sur le dessin seul"
+    ],
+    "ne_pas_reprendre": [
+      "le papier et la 3D de Story en blocs",
+      "son titre et ses personnages"
+    ],
+    "mecanismes": [
+      "ville_coupee",
+      "parent_disparu",
+      "objet_souvenir",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/ville-coupee-a.md"
+  },
+  "ville-coupee-b": {
+    "id": "ville-coupee-b",
+    "source_cle": "yt:6sz3t9H44D8",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : d'un côté de la rue, personne ne peut mentir… papa refuse de traverser",
+    "accroche": "Règle de la ville : sur le trottoir de droite, personne ne peut mentir.",
+    "deroulement": [
+      "Les adultes restent tous à gauche.",
+      "Mon père fait un détour de trois rues pour ne jamais traverser.",
+      "Je tombe de vélo à droite et il accourt sans réfléchir."
+    ],
+    "chute": "La première phrase qu'il ne peut plus retenir : « Je t'ai choisi, tu n'es pas né chez nous, et je recommencerais. »",
+    "question_finale": "Tu lui ferais traverser la rue ?",
+    "mecanisme_viral": "Secret protégé par une frontière, que l'amour fait franchir.",
+    "sons_suggeres": [
+      {
+        "description": "Sonnette de vélo puis silence, original"
+      }
+    ],
+    "montage": [
+      "Deux trottoirs de teintes différentes",
+      "Arrêt quand son pied franchit la ligne"
+    ],
+    "ne_pas_reprendre": [
+      "les matières papier et 3D de la source"
+    ],
+    "mecanismes": [
+      "ville_coupee",
+      "parent_present",
+      "retournement_personnel"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
+  },
+  "ville-coupee-c": {
+    "id": "ville-coupee-c",
+    "source_cle": "yt:6sz3t9H44D8",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, la moitié vit au ralenti… et la pizzeria est de ce côté",
+    "accroche": "Dans cette ville, la moitié des rues est au ralenti, et la seule pizzeria est dedans.",
+    "deroulement": [
+      "Le livreur franchit la ligne et met une minute par pas.",
+      "On tente la canne à pêche pour attraper la pizza.",
+      "Toute la ville entre au ralenti pour aller la chercher."
+    ],
+    "chute": "La pizza arrive enfin chez moi, et je la mange au ralenti parce qu'elle vient de là-bas.",
+    "question_finale": "Tu attendrais combien pour ta pizza ?",
+    "mecanisme_viral": "Frustration universelle dans un monde à deux vitesses, chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Voix et pas étirés au ralenti, originaux"
+      }
+    ],
+    "montage": [
+      "Ligne au sol nette",
+      "Passage au ralenti à chaque franchissement"
+    ],
+    "ne_pas_reprendre": [
+      "le titre et les matières de Story en blocs"
+    ],
+    "mecanismes": [
+      "ville_coupee",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2027-01-01",
+    "statut": "propose"
   }
 }
