@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rinto se présente sur l'ouverture Blender, son prénom est couvert par un bip : python3 scripts/blender/voix_intro.py <dossier des prises> <film.mp4> <son.m4a> <sortie.mp4>
 Le prénom dit dans la prise est faux et n'est jamais copié dans la sortie. La voix finit avant que le visage soit proche : aucune bouche à caler."""
-import subprocess, sys, tempfile
+import os, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -29,4 +29,4 @@ for M, o, fin in G:
             elif j <= i: D.rounded_rectangle((c, 1385, c + 330, 1492), 16, fill="#07070f", outline="#39ffb0", width=7); D.text((c + 165, 1438), "BIIIP", font=F(66), fill="#39ffb0", anchor="mm")
             c += L[j] + 25
         im = im.crop((0, 1340, 1080, 1540)); im.save(T / f"{n}.png"); E += ["-i", str(T / f"{n}.png")]; u, v = o + M[i][1] - .03, o + (M[i + 1][1] - .03 if i + 1 < len(M) else fin); fl += f"[{'0:v' if n == 1 else 'v%d' % (n - 1)}][{n}:v]overlay=0:1340:enable='gte(t,{u:.3f})*lt(t,{v:.3f})'[v{n}];"; n += 1
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", FILM, *E, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-filter_complex", fl[:-1], "-map", f"[v{n - 1}]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-t", "20", "-movflags", "+faststart", S], input=y.astype("<f4").tobytes(), check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", FILM, *E, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-filter_complex", fl[:-1], "-map", f"[v{n - 1}]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "fast", "-crf", os.environ.get("CRF", "19"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-t", "20", "-movflags", "+faststart", S], input=y.astype("<f4").tobytes(), check=True)
