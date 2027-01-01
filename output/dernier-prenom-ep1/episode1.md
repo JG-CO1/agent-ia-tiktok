@@ -91,3 +91,6 @@ Il a refusé l'ancienne : « mauvaise histoire », premier plan pas assez fort, 
 - `EPISODE_1_LE_VOLET.mp4` : 1 min 53. On ouvre sur la fin (le volet explose), retour en arrière, Minuit sort de l'ombre de Maël, la réponse arrive dans la dernière scène.
 - Scènes : `souple/volet.ts` (CHUTE_A et OUV pour l'ouverture, R4 pour Minuit) ; retour en arrière et « Dix minutes plus tôt » : `EpisodeVolet.tsx` ; poses `r1 r2 souv r4 chute d2` ; son `scripts/longue/audio_volet.py`.
 - 5 répliques neuves (80 à 84). Toutes les autres prises étaient déjà validées.
+
+## Musiques de fond (1er janvier 2027)
+Une musique par scène, demandée par Gabriel : `scripts/longue/ambiance.py 1`. Images identiques, voix au moins 11 dB au-dessus de la musique, −17,5 LUFS. La version sans musique est le fichier précédent dans l'historique git.
