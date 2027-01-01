@@ -8,4 +8,7 @@ papier(m("6", 9), .15); coeur(m("7", 1), 2, .2); pas(m("8"), 5, .5, .11); [souff
 gong(m("10", 2), 110, .34, 2.6); gong(m("10", 2) + .05, 146.8, .2, 2.4); eau(m("11", 1), 1.4, .14); souffle(m("12"), .7, 700, .14); eau(m("12", 1), 1.2, .12, 600)
 grince(m("13"), .6); pas(m("13"), 4, .28, .13); coeur(m("13", 4), 2, .26); souffle(m("14", 4), .6, 800, .2); etincelles(m("14", 4) + .3, .06)
 souffle(m("15"), .5, 500, .12); cordes(m("16", 2), (349, 440, 523, 698, 880)); etincelles(fin("16") + .1, .05)
+# mise en scène refaite : les actions des nouvelles images
+mouette = lambda a, g=.05, p=0: voixbete(a, (1500, 2200, 1300), .35, g, "scie", (1200, 5000), p)
+mouette(m("1", 11) + .2); [mouette(m("4", 6) + .5 * i, .04, .4 * (-1) ** i) for i in range(3)]; claque(m("2", 3) + .9, .08, .06, (900, 4000)); amb("grondement", m("5"), m("5", 5), 1, .3, .4); amb("pluie", m("5"), m("5", 5), 1.4, .3, .4); eau(m("5") + 1.5, 1.4, .26, 260); boum(m("5") + 1.55, .35, 1.4); eau(m("8", 11) + .9, 1.1, .2, 300); amb("grondement", m("10", 2), m("11", 10), .8, .3, .6); mouette(m("11", 6) + .3, .04); pas(m("13", 2), 3, .3, .08); mouette(m("16", 2) + .9, .04, .5)
 mixe()
