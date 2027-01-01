@@ -26,3 +26,6 @@ Donc, pour chaque plan :
 - **Le personnage seul de près, au plus 1 plan sur 5**, réservé aux émotions fortes. Le reste : plans larges, à deux, par-dessus l'épaule, à travers une fenêtre, vus du dessus, en coupe de maison, ombres géantes.
 - **La caméra raconte** : elle suit, traverse, découvre, s'envole. Elle part d'un endroit et arrive ailleurs.
 - **Une image folle par scène** : les clés qui s'envolent, le labyrinthe de portes, l'ombre immense.
+
+## Soir, après le film 60 remis en scène
+Gabriel : « Oui, fais les autres », puis : « Attends… plus Roblox que ça. Là, on n'est plus trop dans le Roblox. » Essai envoyé : style A (actuel), B (décor en blocs à tenons), C (décor et personnages en blocs). Réglage : variable `BLOC=0, 1 ou 2` au lancement de `rendre.mjs`. Aucun film à calculer avant son choix.
