@@ -23,12 +23,16 @@ export const tube = (a: V3, b: V3, w: number, c: string, o: object = {}) => { co
 export const prepare = (monde: Acteurs, scenes: () => void, r: Rendu, mi: Minutage) => { R = r; MI = mi; M = monde; scenes(); PL.forEach((p, i) => (p.t = i ? mot(p.id, p.k) - p.av : -1)); PL.sort((a, b) => a.t - b.t); return `${R.w}x${R.h}, ${M.compte} blocs, ${PL.length} plans, ${mi.duree} s`; };
 const rang = (t: number) => { let i = 0; while (i + 1 < PL.length && PL[i + 1].t <= t + 1e-6) i++; return i; };
 export const flou = (t: number) => PL[rang(t)].flou, liste = () => PL.map((p) => [p.id, p.k, +p.t.toFixed(3)]);
-export const dessiner = (t: number) => { raz(t); const i = rang(t), p = PL[i], a = Math.max(0, p.t), d = (PL[i + 1]?.t ?? MI.duree) - a, v = p.fn(t - a, borne((t - a) / d), d); M.fini(); R.image(t, p.amb, v, L); };
+/** le numéro du plan en cours */ let NP = 0; /** la vie ajoutée toute seule à chaque image (voir lieux.ts) */ export const APRES: ((v: Vue, a: Amb) => void)[] = [];
+export const dessiner = (t: number) => { raz(t); const i = rang(t); NP = i; const p = PL[i], a = Math.max(0, p.t), d = (PL[i + 1]?.t ?? MI.duree) - a, v = p.fn(t - a, borne((t - a) / d), d); for (const f of APRES) f(v, p.amb); M.fini(); R.image(t, p.amb, v, L); };
 /** un texte posé dans le décor, face à nous : point, texte, hauteur des lettres en mètres, couleur ; `carte` : fond */
 export type Mot = { p: V3; s: string; h: number; c: string; carte?: string; rz?: number }; export let MOTS: Mot[] = []; export const ecris = (p: V3, s: string, h = 0.3, c = "#14100e", carte?: string, rz = 0) => { MOTS.push({ p, s, h, c, carte, rz }); };
 /** une image seule, pour les miniatures : à appeler après raz() et le placement des acteurs */
 export const photo = (amb: Amb, v: Vue) => { M.fini(); R.image(T, amb, v, L); };
 /** avancée douce vers ce qu'on regarde : k = part du chemin parcourue (négatif : recule) */
-export const zoom = (u: number, c: V3, v: V3, f: number, k = 0.12, o: Parameters<typeof tr>[3] = {}): Vue => tr(u, [c, v, f], [v3(c, v, k), v, f - 2], { rayon: 14, ...o });
+export const zoom = (u: number, c: V3, v: V3, f: number, k = 0.12, o: Parameters<typeof tr>[3] & { /** garder la caméra exactement où on la pose */ droit?: boolean } = {}): Vue => { if (o.droit) return tr(u, [c, v, f], [v3(c, v, k), v, f - 2], { rayon: 14, ...o });
+  /* caméra de cinéma : de biais, elle tourne autour du sujet en avançant ; une fois basse, une fois à hauteur d'yeux, une fois haute ; le fond est flou */
+  const D = dist(c, v), i = NP, e = i % 2 ? 1 : -1, g = [0, 1, 2, 1][i % 4], a0 = e * (0.15 + 0.07 * (i % 3)), a1 = a0 - e * 0.17, h = [-0.17, 0.02, 0.2][g] * Math.min(D, 5), x = c[0] - v[0], z = c[2] - v[2], q = (a: number, s: number): V3 => [v[0] + (x * Math.cos(a) + z * Math.sin(a)) * s, Math.max(0.35, v[1] + (c[1] - v[1]) * s + h * s), v[2] + (z * Math.cos(a) - x * Math.sin(a)) * s], bas = g ? v : ([v[0], v[1] + 0.05 * D, v[2]] as V3);
+  return tr(u, [q(a0, 1.06), bas, f + 3], [q(a1, 1.0 - Math.max(0.16, k * 1.25)), v, f - 1], { rayon: 14, roulis: e * 0.035, ouv: D < 9 ? 0.42 : 0, ...o, dur: 0.35 }); };
 /** les bras, prêts à l'emploi ; t : l'heure, pour ceux qui bougent */
 export const BRAS = { haut: { bg: [-2.5, 0, 0.5, 0.4], bd: [-2.5, 0, -0.5, 0.4] }, tend: { bg: [-1.2, 0.1, 0.1, 0.35], bd: [-1.2, -0.1, -0.1, 0.35] }, hanche: { bg: [-0.4, 0, 0.9, 1.3], bd: [-0.4, 0, -0.9, 1.3] }, tete: { bg: [-2.3, 0, 0.3, 1.9], bd: [-2.3, 0, -0.3, 1.9] }, hausse: { bg: [-0.6, 0, 0.9, 1.1], bd: [-0.6, 0, -0.9, 1.1] }, croise: { bg: [-0.9, -0.5, 0, 1.5], bd: [-0.9, 0.5, 0, 1.5] }, cri: { bg: [-2.1, 0, 0.2, 2.0], bd: [-2.1, 0, -0.2, 2.0] }, montre: { bd: [-1.5, 0, 0, 0.08] }, montreG: { bg: [-1.5, 0, 0, 0.08] } } satisfies Record<string, Partial<Jeu>>;
