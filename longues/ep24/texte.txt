@@ -1,5 +1,5 @@
 = Les chèvres dansent !
-@ n jeanne NARRATRICE
+@ n hugo NARRATEUR
 @ kaldi garcon KALDI
 @ moine vieux LE VIEUX MOINE
 @ frere jeune LE JEUNE MOINE

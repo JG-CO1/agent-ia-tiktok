@@ -1,5 +1,5 @@
 = Fausse alerte !
-@ n jeanne NARRATRICE
+@ n hugo NARRATEUR
 @ roi jeune LE ROI
 @ reine femme LA REINE
 @ general garde LE GÉNÉRAL

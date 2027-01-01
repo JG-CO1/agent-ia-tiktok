@@ -1,5 +1,5 @@
 = Il voit dans le noir ?!
-@ n jeanne NARRATRICE
+@ n hugo NARRATEUR
 @ peg fille PEGGY
 @ tim garcon TIM
 @ pilote jeune LE PILOTE

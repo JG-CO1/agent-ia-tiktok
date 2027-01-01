@@ -1,5 +1,5 @@
 = Au tribunal !
-@ n jeanne NARRATRICE
+@ n hugo NARRATEUR
 @ lou fille LOUISE
 @ juge garde LE JUGE
 @ avocat jeune TON AVOCAT

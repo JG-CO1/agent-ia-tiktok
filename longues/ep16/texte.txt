@@ -1,5 +1,5 @@
 = La nuit en plein jour !
-@ n jeanne NARRATRICE
+@ n hugo NARRATEUR
 @ nino garcon NINO
 @ roi garde LE ROI
 @ soldat jeune LE SOLDAT

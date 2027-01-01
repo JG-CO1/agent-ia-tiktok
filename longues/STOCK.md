@@ -2,7 +2,7 @@
 
 Au 1er janvier 2027 : textes validés par Gabriel (« Go »), voix faites, décors, plans, bande son, miniatures et fiches de publication faits. **Les films se calculent un par un** (épisodes 4 à 14, environ 1 h 30 chacun), puis ils sont contrôlés et livrés. Rien n'est en ligne.
 
-Même règle partout : une seule action, tout le monde en paie le prix, et la vraie raison n'arrive qu'à la fin. Le narrateur alterne : Hugo (impairs), Jeanne (pairs).
+Même règle partout : une seule action, tout le monde en paie le prix, et la vraie raison n'arrive qu'à la fin. Le narrateur alternait : Hugo (impairs), Jeanne (pairs). Depuis le 01/01/2027, Gabriel préfère une voix d'homme : Hugo partout, à partir de l'épisode 15.
 
 | # | Titre | Où et quand | Toute première image | Ton action | Qui tu es (secret) | Phrase rouge de la miniature | Durée | Crédits max |
 |---|---|---|---|---|---|---|---|---|
