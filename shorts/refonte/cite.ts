@@ -25,7 +25,7 @@ export const vie = (M: Kit, x: number, z: number, o: { l?: number; autos?: numbe
   for (let i = 0; i < 9; i++) { const a = T * 0.5 + i * 0.4, R = 9 + 3 * (i % 3); oiseau([x + R * Math.cos(a), 24 + 2 * (i % 4), z + 10 + R * Math.sin(a)], -a, 1.5, "#f4f0ea", 1); }
   for (let i = 0; i < 3; i++) { const q = rp([x + (i % 2 ? 4.4 : -4.4), 0, z - l * 0.5 + i * l * 0.5]); for (let j = 0; j < 6; j++) { const k = (T * 0.35 + j / 6) % 1; q.s([0.5 * Math.sin(j * 2 + k * 3), 0.3 + 3.6 * k, 0], [0.4 + 1.3 * k, 0.4 + 1.1 * k, 0.4 + 1.3 * k].map((v) => v * (1 - k * k)) as V3, "#a8b4cc", { ro: 1, e: 0.1 }); } } };
 /** éclaire un groupe dans la rue, de face, avec deux contre-jours colorés */
-export const rue = (p: V3) => { lum([p[0] + 1, 3, p[2] - 3.4], 5.5, [1, 0.86, 0.66]); lum([p[0] - 3.2, 2.4, p[2] + 1.6], 5, [1, 0.3, 0.6]); lum([p[0] + 3.2, 2.4, p[2] + 1.6], 5, [0.25, 0.75, 1]); };
+export const rue = (p: V3) => { lum([p[0] + 1, 2.6, p[2] - 3.2], 4.4, [1, 0.88, 0.7]); lum([p[0] - 0.5, 0.9, p[2] - 2.4], 2.2, [1, 0.9, 0.78]); lum([p[0] - 3.2, 2.4, p[2] + 1.6], 5, [1, 0.3, 0.6]); lum([p[0] + 3.2, 2.4, p[2] + 1.6], 5, [0.25, 0.75, 1]); };
 /** la lune géante, posée sur les toits, et un point de sa surface */
 export const surLune = (c: V3, R: number, haut: number, cote = 0): V3 => [c[0] + R * Math.cos(haut) * Math.sin(cote), c[1] + R * Math.sin(haut), c[2] - R * Math.cos(haut) * Math.cos(cote)];
 /** une grande échelle, lisible de loin */

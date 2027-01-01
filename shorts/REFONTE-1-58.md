@@ -20,6 +20,8 @@ Ne jamais modifier `moteur/`. Ce qui sert à plusieurs films va dans `refonte/` 
 - Maillage propre : `new H3.Mesh(plein(geometrie), M.mats.pl)` avec les attributs `aC` (couleur) et `aE` (lueur, rugosité), comme `luneGeante`.
 - Limites : 46 000 blocs fixes, 16 000 sphères, 6 000 cylindres, 60 dalles seulement (les petites choses au sol vont dans `b`). Une façade ne reçoit que les fenêtres visibles.
 
+Le moteur commun a été enrichi (sols mouillés qui reflètent, pièces habillées, caméra de biais, `halo`, `rayon`, `megaville`…) : mode d’emploi à la fin de GUIDE.md.
+
 Ce que le film 1 a appris :
 - L'image 1 doit déjà remplir le cadre : champ serré (fov 45 à 50) au départ, puis on l'ouvre à 75-78 pendant la plongée (effet de vitesse), et on referme sur le héros.
 - Le héros est visible au plus tard à 2,7 s. Aucune image vide entre le décor et lui.
