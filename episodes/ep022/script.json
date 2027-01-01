@@ -1,0 +1,109 @@
+{
+ "id": "ep022",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "flash",
+   "t": "Retiens ces chiffres. Trop tard, c'est fini.",
+   "apres": 0.24
+  },
+  {
+   "id": "combien",
+   "t": "T'en as eu combien ? Un ? Deux ? Lui, il les a tous.",
+   "apres": 0.24
+  },
+  {
+   "id": "qui",
+   "t": "Lui, c'est Ayumu. Il est né en [2000|deux mille]. Et c'est un chimpanzé.",
+   "apres": 0.24
+  },
+  {
+   "id": "jeu",
+   "t": "Le jeu est simple. Des chiffres s'allument, puis ils se cachent.",
+   "apres": 0.24
+  },
+  {
+   "id": "ordre",
+   "t": "Et toi, tu dois toucher les cases dans l'ordre. De tête.",
+   "apres": 0.24
+  },
+  {
+   "id": "vite",
+   "t": "Sauf que les chiffres restent à peine un cinquième de seconde.",
+   "apres": 0.24
+  },
+  {
+   "id": "oeil",
+   "t": "T'as même pas le temps de bouger les yeux.",
+   "apres": 0.24
+  },
+  {
+   "id": "etudiants",
+   "t": "En face, on met des étudiants. Des gens qui révisent, normalement.",
+   "apres": 0.24
+  },
+  {
+   "id": "resultat",
+   "t": "Lui, il réussit environ huit fois sur dix. Eux ? Quatre.",
+   "apres": 0.24
+  },
+  {
+   "id": "calcul",
+   "t": "Le double. Le gars mange des bananes, et il fait le double.",
+   "apres": 0.24
+  },
+  {
+   "id": "honte",
+   "t": "Battus. Par un candidat qui se gratte le dos avec le pied.",
+   "apres": 0.24
+  },
+  {
+   "id": "photo",
+   "t": "On pense qu'il prend une sorte de photo, dans sa tête.",
+   "apres": 0.24
+  },
+  {
+   "id": "fini",
+   "t": "Donc voilà, c'est plié. Le chimpanzé est plus fort que nous.",
+   "apres": 0.24
+  },
+  {
+   "id": "sifflet",
+   "t": "Stop. L'arbitre siffle. Y'a un problème.",
+   "apres": 0.24
+  },
+  {
+   "id": "entraine",
+   "t": "Ayumu, il s'était entraîné. Beaucoup. Les étudiants, presque pas.",
+   "apres": 0.24
+  },
+  {
+   "id": "revanche",
+   "t": "Alors des chercheurs ont refait le match. Avec des humains bien entraînés.",
+   "apres": 0.24
+  },
+  {
+   "id": "entrainement",
+   "t": "Des heures devant l'écran. Encore, et encore, et encore.",
+   "apres": 0.24
+  },
+  {
+   "id": "egalite",
+   "t": "Et là ? Ils font aussi bien que lui.",
+   "apres": 0.24
+  },
+  {
+   "id": "morale",
+   "t": "C'était pas un super cerveau. C'était des heures de boulot.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Match nul. Un partout. Allez, revanche. Retiens ces chiffres.",
+   "apres": 0.0
+  }
+ ]
+}

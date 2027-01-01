@@ -1,0 +1,42 @@
+{
+ "statut": "1 point à confirmer",
+ "lu_le": "2027-01-01",
+ "faits": [
+  [
+   "7 mm ; environ 100 fois sa taille ; 400 à 500 G ; 3 G au décollage d'une fusée ; malaise vers 5 G",
+   "",
+   "https://cam.ac.uk/node/25757",
+   "ok"
+  ],
+  [
+   "plus de 60 cm (« over two feet » = 61 cm)",
+   "",
+   "https://cam.ac.uk/node/25757",
+   "ok, 2e source : https://www.npr.org/2003/08/01/1382734/spittle-bug-named-highest-insect-jumper"
+  ],
+  [
+   "400 G ; accélère 10 fois plus vite que la puce",
+   "",
+   "https://www.npr.org/2003/08/01/1382734/spittle-bug-named-highest-insect-jumper",
+   "ok"
+  ],
+  [
+   "arc entre les pattes et les ailes : carapace dure + résiline (élastique) ; les muscles le plient, il se détend",
+   "",
+   "https://cam.ac.uk/node/25757",
+   "ok"
+  ],
+  [
+   "toi par-dessus un gratte-ciel",
+   "calcul : 1,75 m x 100 = 175 m ; NPR compare avec une arche à Saint-Louis",
+   "https://www.npr.org/2003/08/01/1382734/spittle-bug-named-highest-insect-jumper",
+   "ok (calcul)"
+  ],
+  [
+   "les petits vivent dans la mousse blanche",
+   "les pages lues disent seulement « spittle bug »",
+   "https://www.dal.ca/news/2008/11/19/spittlebug.html",
+   "À CONFIRMER AVANT LA VOIX"
+  ]
+ ]
+}

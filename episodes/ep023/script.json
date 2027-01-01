@@ -1,0 +1,104 @@
+{
+ "id": "ep023",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "coeur",
+   "t": "Son cœur est arrêté. Elle respire plus. Et elle est pas morte.",
+   "apres": 0.24
+  },
+  {
+   "id": "toc",
+   "t": "Tu peux taper dessus. Ça fait toc. C'est un glaçon.",
+   "apres": 0.24
+  },
+  {
+   "id": "arnaque",
+   "t": "Tu l'enterres ? Mauvaise idée. Elle a prévu un truc pour avril.",
+   "apres": 0.24
+  },
+  {
+   "id": "qui",
+   "t": "C'est une grenouille des bois. Elle tient dans ta main.",
+   "apres": 0.24
+  },
+  {
+   "id": "alaska",
+   "t": "Elle vit jusqu'en Alaska. Là où l'hiver, même ton nez démissionne.",
+   "apres": 0.24
+  },
+  {
+   "id": "fuite",
+   "t": "Les oiseaux, ils partent au soleil. L'ours, il a sa tanière.",
+   "apres": 0.24
+  },
+  {
+   "id": "feuilles",
+   "t": "Elle, elle se glisse sous des feuilles. Et elle attend de geler.",
+   "apres": 0.24
+  },
+  {
+   "id": "glace",
+   "t": "La glace entre par la peau. Elle avance. Et tout s'arrête.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Toi, si tu gèles comme ça, c'est fini. La glace abîme tes cellules.",
+   "apres": 0.24
+  },
+  {
+   "id": "sucre",
+   "t": "Elle, elle a une astuce. Du sucre.",
+   "apres": 0.24
+  },
+  {
+   "id": "foie",
+   "t": "Son foie en fabrique à fond, et l'envoie partout dans son corps.",
+   "apres": 0.24
+  },
+  {
+   "id": "sirop",
+   "t": "Ses cellules se remplissent de sirop. Et le sirop, ça gèle mal.",
+   "apres": 0.24
+  },
+  {
+   "id": "dehors",
+   "t": "Résultat : y'a de la glace autour. Mais pas dedans.",
+   "apres": 0.24
+  },
+  {
+   "id": "duree",
+   "t": "Et elle tient comme ça des mois. Environ sept, en Alaska.",
+   "apres": 0.24
+  },
+  {
+   "id": "froid",
+   "t": "Des chercheurs en ont vu survivre à moins dix-huit degrés.",
+   "apres": 0.24
+  },
+  {
+   "id": "congelo",
+   "t": "Moins dix-huit, c'est ton congélateur. À côté des petits pois.",
+   "apres": 0.24
+  },
+  {
+   "id": "printemps",
+   "t": "Et puis le printemps arrive. Ça goutte. Et boum, un battement.",
+   "apres": 0.24
+  },
+  {
+   "id": "repart",
+   "t": "Une patte qui bouge. Puis l'autre. Et elle repart en sautant.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Grenouille, un. Humain, sous la couette. Chut, elle dort pas. Son cœur est arrêté.",
+   "apres": 0.0
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+import voix from "../../episodes/ep019/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {pA,pA2,pB,pC,pD,pE,pF,pF2,pG,pH,pI,pJ,pJ2,pK,pK2,pL,pL2,pM,pN,pO,pP,pQ,pR,pR2} from "./actes";
+/** Le bousier et les six bus. */
+export const {Film:Film019,DUREE:D019}=film(voix as Voix,({deb,mot})=>[[0,pA,"bus",1.2,-0.4],[mot("bus","Vas-y")-0.08,pA2,"bus",1.25,-0.5],[deb("mardi")-0.05,pB,"mardi",1.25,-0.6],[deb("caca")-0.05,pC,"caca",1.35,-0.6],[deb("champion")-0.05,pD,"champion",1.25,-0.6],[deb("fil")-0.05,pE,"fil",1.5,-0.6],[deb("cale")-0.05,pF,"cale",1.6,-0.4],[deb("tire")-0.05,pF2,"tire",1.5,-0.6],[deb("chiffre")-0.05,pG,"chiffre",1.25,-0.4],[deb("toi")-0.05,pH,"toi",1.25,-0.4],[deb("frigo")-0.05,pI,"frigo",1.3,-0.6],[deb("pourquoi")-0.05,pJ,"pourquoi",1.55,-0.3],[mot("pourquoi","Par")-0.08,pJ2,"pourquoi",1.35,-0.6],[deb("tunnel")-0.05,pK,"tunnel",1.35,-0.4],[mot("tunnel","Et")-0.08,pK2,"tunnel",1.4,-0.6],[deb("duel")-0.05,pL,"duel",1.35,-0.4],[mot("duel","Alors")-0.08,pL2,"duel",1.35,-0.4],[deb("sumo")-0.05,pM,"sumo",1.35,-0.4],[deb("perdu")-0.05,pN,"perdu",1.4,-0.6],[deb("petit")-0.05,pO,"petit",1.25,-0.6],[deb("ruse")-0.05,pP,"ruse",1.25,-0.3],[deb("malin")-0.05,pQ,"malin",1.35,-0.6],[deb("score")-0.05,pR,"score",1.25,-0.4],[mot("score","Et")-0.08,pR2,"score",1.25,-0.4]],pA);

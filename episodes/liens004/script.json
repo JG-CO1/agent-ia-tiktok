@@ -1,0 +1,54 @@
+{
+ "id": "liens004",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "jeux",
+   "t": "Six épreuves. D'un côté, les animaux. De l'autre, toi.",
+   "apres": 0.24
+  },
+  {
+   "id": "piege",
+   "t": "L'humain en gagne une seule. À toi de trouver laquelle. Première épreuve : la force.",
+   "apres": 0.24
+  },
+  {
+   "id": "v2",
+   "t": "Un à zéro pour eux. Deuxième épreuve : le saut. Plie bien les genoux.",
+   "apres": 0.24
+  },
+  {
+   "id": "v3",
+   "t": "Deux à zéro. Ça pique. Troisième épreuve : le voyage. Sans escale.",
+   "apres": 0.24
+  },
+  {
+   "id": "v4",
+   "t": "Trois à zéro. Vite, une épreuve pour les cerveaux. La mémoire.",
+   "apres": 0.24
+  },
+  {
+   "id": "v5",
+   "t": "Un match nul. On prend. Cinquième épreuve : le froid. Mets un pull.",
+   "apres": 0.24
+  },
+  {
+   "id": "v6",
+   "t": "Quatre défaites. Il reste une épreuve. Une seule. Le lancer.",
+   "apres": 0.24
+  },
+  {
+   "id": "bilan",
+   "t": "Quatre défaites, un nul, une victoire. Sur le papier, on est nuls.",
+   "apres": 0.24
+  },
+  {
+   "id": "fin",
+   "t": "Mais on est les seuls à organiser des Jeux. Tu veux quel pouvoir, toi ?",
+   "apres": 0.0
+  }
+ ]
+}

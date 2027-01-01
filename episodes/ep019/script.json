@@ -1,0 +1,104 @@
+{
+ "id": "ep019",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "bus",
+   "t": "Six bus à étage. Accrochés à toi. Vas-y, tire.",
+   "apres": 0.24
+  },
+  {
+   "id": "mardi",
+   "t": "Impossible ? Lui, à son échelle, il le fait.",
+   "apres": 0.24
+  },
+  {
+   "id": "caca",
+   "t": "C'est un bousier. Et oui, il vit dans le caca.",
+   "apres": 0.24
+  },
+  {
+   "id": "champion",
+   "t": "Mais respecte. C'est l'insecte le plus fort du monde.",
+   "apres": 0.24
+  },
+  {
+   "id": "fil",
+   "t": "Des chercheurs lui ont accroché un fil aux fesses. Et ils ont tiré.",
+   "apres": 0.24
+  },
+  {
+   "id": "cale",
+   "t": "Lui, il s'est calé dans un petit tunnel. Et il a rien lâché.",
+   "apres": 0.24
+  },
+  {
+   "id": "tire",
+   "t": "Ils tirent plus fort. Toujours rien. Le mec est vissé au sol.",
+   "apres": 0.24
+  },
+  {
+   "id": "chiffre",
+   "t": "Résultat : [1 141|mille cent quarante et une] fois son propre poids.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Toi, à [70|soixante-dix] kilos, ça ferait [80|quatre-vingts] tonnes.",
+   "apres": 0.24
+  },
+  {
+   "id": "frigo",
+   "t": "Alors que pour bouger un frigo, t'appelles trois potes.",
+   "apres": 0.24
+  },
+  {
+   "id": "pourquoi",
+   "t": "Mais pourquoi il a besoin d'être aussi costaud ? Par amour. Enfin, presque.",
+   "apres": 0.24
+  },
+  {
+   "id": "tunnel",
+   "t": "Les femelles creusent des tunnels sous les bouses. Et les mâles veulent entrer.",
+   "apres": 0.24
+  },
+  {
+   "id": "duel",
+   "t": "Sauf que souvent, y'a déjà quelqu'un. Alors ils se bloquent les cornes, et ils poussent.",
+   "apres": 0.24
+  },
+  {
+   "id": "sumo",
+   "t": "C'est du sumo. Dans un couloir. Sous une bouse.",
+   "apres": 0.24
+  },
+  {
+   "id": "perdu",
+   "t": "Le plus fort garde la place. L'autre repart en marche arrière.",
+   "apres": 0.24
+  },
+  {
+   "id": "petit",
+   "t": "Et le petit, sans cornes ? Lui, il se bat même pas.",
+   "apres": 0.24
+  },
+  {
+   "id": "ruse",
+   "t": "Il attend que le costaud soit occupé. Et il se faufile.",
+   "apres": 0.24
+  },
+  {
+   "id": "malin",
+   "t": "Donc le plus fort du monde se fait avoir. Par un petit malin.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Bref. Insecte, un. Humain, zéro. Et tes six bus, ils ont pas bougé.",
+   "apres": 0.0
+  }
+ ]
+}

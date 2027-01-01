@@ -1,0 +1,104 @@
+{
+ "id": "ep024",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "balle",
+   "t": "Un chimpanzé est bien plus costaud que toi. Mais donne-lui une balle.",
+   "apres": 0.24
+  },
+  {
+   "id": "rate",
+   "t": "Voilà. Trente kilomètres heure. C'est mignon.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Un bon lanceur humain, lui, il dépasse les cent quarante.",
+   "apres": 0.24
+  },
+  {
+   "id": "enfin",
+   "t": "Tu sais ce que ça veut dire ? On gagne. Enfin un truc.",
+   "apres": 0.24
+  },
+  {
+   "id": "monde",
+   "t": "Et pas contre un seul animal. Personne lance aussi fort et aussi juste.",
+   "apres": 0.24
+  },
+  {
+   "id": "secret",
+   "t": "Pourquoi ? Regarde ton épaule. C'est un lance-pierre.",
+   "apres": 0.24
+  },
+  {
+   "id": "arme",
+   "t": "Tu recules le bras. Tes tendons s'étirent, comme un élastique.",
+   "apres": 0.24
+  },
+  {
+   "id": "lache",
+   "t": "Et quand ça lâche, ton bras tourne à une vitesse de dingue.",
+   "apres": 0.24
+  },
+  {
+   "id": "rapide",
+   "t": "C'est le mouvement le plus rapide de tout ton corps.",
+   "apres": 0.24
+  },
+  {
+   "id": "chimpanze",
+   "t": "Le chimpanzé, il a plus de muscles. Mais son épaule est pas réglée pareil.",
+   "apres": 0.24
+  },
+  {
+   "id": "temps",
+   "t": "Chez nous, tout est en place depuis environ deux millions d'années.",
+   "apres": 0.24
+  },
+  {
+   "id": "faim",
+   "t": "Et à cette époque, on a une grosse faim. Et aucune griffe.",
+   "apres": 0.24
+  },
+  {
+   "id": "crocs",
+   "t": "Pas de crocs. Pas de carapace. Franchement, on fait pitié.",
+   "apres": 0.24
+  },
+  {
+   "id": "pierre",
+   "t": "Mais on ramasse une pierre. Et on vise.",
+   "apres": 0.24
+  },
+  {
+   "id": "mammouth",
+   "t": "En face, y'a un truc de plusieurs tonnes, et il est vexé.",
+   "apres": 0.24
+  },
+  {
+   "id": "loin",
+   "t": "D'un coup, t'as plus besoin de toucher la bête. Tu restes loin.",
+   "apres": 0.24
+  },
+  {
+   "id": "change",
+   "t": "Et peut-être que tout est parti de là. La chasse. La viande. Nous.",
+   "apres": 0.24
+  },
+  {
+   "id": "boulette",
+   "t": "Donc ta boulette de papier dans la poubelle ? Deux millions d'années d'entraînement.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Humain, un. Chimpanzé, zéro. Et s'il râle, donne-lui une balle.",
+   "apres": 0.0
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "ep020",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "parti",
+   "t": "Regarde-le bien. Trois, deux, un. Voilà, il est parti.",
+   "apres": 0.24
+  },
+  {
+   "id": "qui",
+   "t": "C'est un cercope. Sept millimètres. Il tient sur ton ongle.",
+   "apres": 0.24
+  },
+  {
+   "id": "mousse",
+   "t": "T'as sûrement déjà vu sa maison. La mousse blanche sur les plantes.",
+   "apres": 0.24
+  },
+  {
+   "id": "crachat",
+   "t": "Oui. Le truc qui ressemble à un crachat. Ses bébés vivent dedans.",
+   "apres": 0.24
+  },
+  {
+   "id": "saut",
+   "t": "Et adulte, il saute à plus de [60|soixante] centimètres.",
+   "apres": 0.24
+  },
+  {
+   "id": "bof",
+   "t": "Dit comme ça, bof. Sauf que c'est à peu près cent fois sa taille.",
+   "apres": 0.24
+  },
+  {
+   "id": "toi",
+   "t": "Toi, pareil, tu décolles du trottoir. Et tu passes par-dessus un gratte-ciel.",
+   "apres": 0.24
+  },
+  {
+   "id": "elan",
+   "t": "Sans élan. Sans trampoline. Avec ton sac sur le dos.",
+   "apres": 0.24
+  },
+  {
+   "id": "secret",
+   "t": "Son secret, c'est pas des grosses cuisses. C'est un arc.",
+   "apres": 0.24
+  },
+  {
+   "id": "arc",
+   "t": "Il est caché dans son corps, entre les pattes et les ailes.",
+   "apres": 0.24
+  },
+  {
+   "id": "matiere",
+   "t": "Un bout de carapace bien dur, et une sorte d'élastique.",
+   "apres": 0.24
+  },
+  {
+   "id": "plie",
+   "t": "Ses muscles le plient, tout doucement. Et d'un coup, ça lâche.",
+   "apres": 0.24
+  },
+  {
+   "id": "catapulte",
+   "t": "C'est une catapulte. Et la pierre, c'est lui.",
+   "apres": 0.24
+  },
+  {
+   "id": "fusee",
+   "t": "Et là, ça secoue. Dans une fusée, un humain encaisse trois G.",
+   "apres": 0.24
+  },
+  {
+   "id": "pommes",
+   "t": "À cinq, en général, tu tombes dans les pommes.",
+   "apres": 0.24
+  },
+  {
+   "id": "quatre",
+   "t": "Lui ? [400|Quatre cents]. Et il repart grignoter sa feuille.",
+   "apres": 0.24
+  },
+  {
+   "id": "puce",
+   "t": "Et la puce, la star du saut ? Il accélère dix fois plus vite qu'elle.",
+   "apres": 0.24
+  },
+  {
+   "id": "cirque",
+   "t": "Elle a eu les cirques. Lui, il a eu le crachat. C'est pas juste.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Insecte, un. Humain, collé au sol. Tu veux la revanche ? Regarde-le bien.",
+   "apres": 0.0
+  }
+ ]
+}

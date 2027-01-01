@@ -1,0 +1,104 @@
+{
+ "id": "ep021",
+ "voix": "leo",
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "onze",
+   "t": "Onze jours en l'air. Zéro escale. Et il a cinq mois.",
+   "apres": 0.24
+  },
+  {
+   "id": "qui",
+   "t": "C'est un oiseau. Une barge rousse. Son nom, c'est juste un numéro.",
+   "apres": 0.24
+  },
+  {
+   "id": "numero",
+   "t": "[234684|Deux, trois, quatre, six, huit, quatre]. Retiens-le, c'est une légende.",
+   "apres": 0.24
+  },
+  {
+   "id": "depart",
+   "t": "Octobre [2022|deux mille vingt-deux]. Il décolle d'Alaska. Direction l'Australie.",
+   "apres": 0.24
+  },
+  {
+   "id": "vide",
+   "t": "Et entre les deux ? De l'eau. Et encore de l'eau.",
+   "apres": 0.24
+  },
+  {
+   "id": "pause",
+   "t": "Bah, il se pose sur l'eau, non ? Non. S'il se pose, il est mort.",
+   "apres": 0.24
+  },
+  {
+   "id": "palme",
+   "t": "Il a pas les pattes palmées. Il peut plus redécoller.",
+   "apres": 0.24
+  },
+  {
+   "id": "nuit",
+   "t": "Donc il bat des ailes. Le jour. La nuit. Et on recommence.",
+   "apres": 0.24
+  },
+  {
+   "id": "endessous",
+   "t": "Pas d'île, pas de branche, pas de station-service.",
+   "apres": 0.24
+  },
+  {
+   "id": "avion",
+   "t": "Toi, au bout de deux heures d'avion, tu détestes tout le monde.",
+   "apres": 0.24
+  },
+  {
+   "id": "comment",
+   "t": "Mais comment il tient ? Accroche-toi : il se mange lui-même.",
+   "apres": 0.24
+  },
+  {
+   "id": "quart",
+   "t": "Son ventre, son foie : son corps en recycle environ un quart.",
+   "apres": 0.24
+  },
+  {
+   "id": "coeur",
+   "t": "Et pendant ce temps, son cœur et ses muscles grossissent.",
+   "apres": 0.24
+  },
+  {
+   "id": "voiture",
+   "t": "C'est une voiture qui brûle ses sièges pour continuer à rouler.",
+   "apres": 0.24
+  },
+  {
+   "id": "poids",
+   "t": "À l'arrivée, il a sûrement perdu la moitié de son poids.",
+   "apres": 0.24
+  },
+  {
+   "id": "distance",
+   "t": "[13 560|Treize mille cinq cent soixante] kilomètres. Un tiers du tour de la Terre.",
+   "apres": 0.24
+  },
+  {
+   "id": "record",
+   "t": "Onze jours et une heure. Record du monde. Sans une seule pause.",
+   "apres": 0.24
+  },
+  {
+   "id": "tasmanie",
+   "t": "Il se pose en Tasmanie. Personne l'applaudit. Il cherche à manger.",
+   "apres": 0.24
+  },
+  {
+   "id": "score",
+   "t": "Oiseau, un. Humain, zéro. Et toi, tu râles pour une escale.",
+   "apres": 0.0
+  }
+ ]
+}
