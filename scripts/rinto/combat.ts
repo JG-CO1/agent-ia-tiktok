@@ -1,13 +1,14 @@
-/** La scène de combat Rinto contre Brik, ou l'épisode 1 entier avec EP=1 devant la commande.
+/** La scène de combat Rinto contre Brik, ou un épisode entier avec EP=1 ou EP=2 devant la commande.
  *  npx tsx scripts/rinto/combat.ts images <dossier> <échelle> <sous-images> <n,n,…>   |   plage <sortie.mp4> <échelle> <sous-images> <de> <à (exclu)>   |   infos <x.json> */
 import { build } from "esbuild"; import { spawn } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const rac = process.cwd(), [mode, sortie, ech = "1", sous = "6", a = "0", b = "0"] = process.argv.slice(2);
-const main = async () => { const o = await build({ entryPoints: [path.join(rac, process.env.EP ? "video/rinto/ep1.ts" : "video/rinto/combat.ts")], bundle: true, write: false, format: "iife", target: "chrome120" });
+const main = async () => { const o = await build({ entryPoints: [path.join(rac, process.env.EP ? `video/rinto/ep${process.env.EP}.ts` : "video/rinto/combat.ts")], bundle: true, write: false, format: "iife", target: "chrome120" });
   let pw: typeof import("playwright"); try { pw = createRequire(path.join(rac, "package.json"))("playwright"); } catch { pw = createRequire("/opt/node-tools/x.js")("playwright"); }
   const nav = await pw.chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-watchdog"] }), page = await nav.newPage(); page.on("console", (m) => { if (m.type() === "error" || /ERROR|THREE/.test(m.text())) console.error(m.text().slice(0, 1500)); }); page.on("pageerror", (e) => console.error("PAGE", e.message, (e.stack ?? "").slice(0, 600)));
   await page.setContent(`<style>@font-face{font-family:InterN;font-weight:900;src:url(data:font/otf;base64,${fs.readFileSync(path.join(rac, "video/public/fonts/InterDisplay-Black.otf")).toString("base64")})}</style><body></body>`); await page.addScriptTag({ content: o.outputFiles[0].text });
   if (mode === "infos") { fs.writeFileSync(sortie, JSON.stringify(await page.evaluate(() => window.infos()), null, 1)); await nav.close(); return; }
   await page.evaluate((e) => (window as unknown as { demarrer: (e: number) => Promise<string> }).demarrer(e), Number(ech)); const t0 = Date.now(), im = (n: number) => page.evaluate(([k, s]) => ((window as unknown as { ep1?: typeof window.combat }).ep1 ?? window.combat)(k, s), [n, Number(sous)] as const);
+  if (mode === "contact") { for (const t of a.split(",").map(Number)) console.log(t, JSON.stringify(await page.evaluate((x) => (window as unknown as { contact: (t: number) => unknown }).contact(x), t))); await nav.close(); return; }
   if (mode === "mesure") { for (const r of await page.evaluate((l) => window.mesure(l), a.split(",").map(Number))) console.log(JSON.stringify(r)); await nav.close(); return; }
   if (process.env.NU) await page.evaluate(() => { (window as { nu?: boolean }).nu = true; }); /* sans sous-titres, pour les miniatures */
   if (mode === "images") { fs.mkdirSync(sortie, { recursive: true }); const L = a.split(",").map(Number); for (const n of L) fs.writeFileSync(path.join(sortie, `${String(n).padStart(4, "0")}.jpg`), Buffer.from(await im(n), "base64")); console.log(((Date.now() - t0) / 1000 / L.length).toFixed(2), "s par image"); }
