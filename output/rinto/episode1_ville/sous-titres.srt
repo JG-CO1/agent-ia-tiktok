@@ -1,167 +1,175 @@
 1
-00:00:00,450 --> 00:00:03,409
-Si quelqu'un lit ce papier, il perd toute sa force.
+00:00:00,550 --> 00:00:04,060
+Salut. Moi, mon nom, c'est (BIIIP).
 
 2
-00:00:03,750 --> 00:00:07,030
-Le chiffre, c'est le nombre de gens qui connaissent ton prénom.
+00:00:04,460 --> 00:00:06,700
+T'as pas entendu ? C'est normal.
 
 3
-00:00:07,030 --> 00:00:08,567
-Moins il y en a, plus tu es fort.
+00:00:20,450 --> 00:00:23,409
+Si quelqu'un lit ce papier, il perd toute sa force.
 
 4
-00:00:08,850 --> 00:00:10,370
-Lui, il en a un.
+00:00:23,750 --> 00:00:27,030
+Le chiffre, c'est le nombre de gens qui connaissent ton prénom.
 
 5
-00:00:10,370 --> 00:00:10,709
-Un seul.
+00:00:27,030 --> 00:00:28,567
+Moins il y en a, plus tu es fort.
 
 6
-00:00:11,250 --> 00:00:13,010
-Et ce un, c'est elle.
+00:00:28,850 --> 00:00:30,370
+Lui, il en a un.
 
 7
-00:00:13,010 --> 00:00:13,650
-Lila.
+00:00:30,370 --> 00:00:30,709
+Un seul.
 
 8
-00:00:13,650 --> 00:00:14,273
-Sa petite sœur.
+00:00:31,250 --> 00:00:33,010
+Et ce un, c'est elle.
 
 9
-00:00:14,900 --> 00:00:15,600
-Quoi ?
+00:00:33,010 --> 00:00:33,650
+Lila.
 
 10
-00:00:15,920 --> 00:00:16,690
-Elle fondait.
+00:00:33,650 --> 00:00:34,273
+Sa petite sœur.
 
 11
-00:00:17,300 --> 00:00:18,860
-Avant, il avait deux.
+00:00:34,900 --> 00:00:35,600
+Quoi ?
 
 12
-00:00:18,860 --> 00:00:21,190
-Leur père les emmenait manger une glace tous les dimanches.
+00:00:35,920 --> 00:00:36,690
+Elle fondait.
 
 13
-00:00:22,100 --> 00:00:24,460
-Et puis un soir, un accident.
+00:00:37,300 --> 00:00:38,860
+Avant, il avait deux.
 
 14
-00:00:24,460 --> 00:00:25,824
-Le chiffre est descendu tout seul.
+00:00:38,860 --> 00:00:41,190
+Leur père les emmenait manger une glace tous les dimanches.
 
 15
-00:00:27,000 --> 00:00:29,370
-Moi, je l'oublierai jamais, ton prénom.
+00:00:42,100 --> 00:00:44,460
+Et puis un soir, un accident.
 
 16
-00:00:29,900 --> 00:00:32,260
-Depuis, il ne l'a plus dit à personne.
+00:00:44,460 --> 00:00:45,824
+Le chiffre est descendu tout seul.
 
 17
-00:00:32,260 --> 00:00:33,638
-Et il a toujours une glace à la main.
+00:00:47,000 --> 00:00:49,370
+Moi, je l'oublierai jamais, ton prénom.
 
 18
-00:00:34,700 --> 00:00:37,980
-Aujourd'hui, à l'école, Lila a dessiné son frère.
+00:00:49,900 --> 00:00:52,260
+Depuis, il ne l'a plus dit à personne.
 
 19
-00:00:37,980 --> 00:00:39,587
-Et dessous, elle a écrit son prénom.
+00:00:52,260 --> 00:00:53,638
+Et il a toujours une glace à la main.
 
 20
-00:00:40,450 --> 00:00:41,450
-Oh, c'est mignon.
+00:00:54,700 --> 00:00:57,980
+Aujourd'hui, à l'école, Lila a dessiné son frère.
 
 21
-00:00:41,630 --> 00:00:41,990
-Donne.
+00:00:57,980 --> 00:00:59,587
+Et dessous, elle a écrit son prénom.
 
 22
-00:00:42,150 --> 00:00:43,510
-Rends-le-moi !
+00:01:00,450 --> 00:01:01,450
+Oh, c'est mignon.
 
 23
-00:00:45,750 --> 00:00:46,150
-Qui ?
+00:01:01,630 --> 00:01:01,990
+Donne.
 
 24
-00:00:47,250 --> 00:00:47,950
-Brik.
+00:01:02,150 --> 00:01:03,510
+Rends-le-moi !
 
 25
-00:00:48,330 --> 00:00:49,360
-Et toute sa bande.
+00:01:05,750 --> 00:01:06,150
+Qui ?
 
 26
-00:00:49,550 --> 00:00:50,200
-Bouge pas.
+00:01:07,250 --> 00:01:07,950
+Brik.
 
 27
-00:00:50,720 --> 00:00:51,760
-J'en ai pour une glace.
+00:01:08,330 --> 00:01:09,360
+Et toute sa bande.
 
 28
-00:00:52,100 --> 00:00:55,220
-À chaque coin de rue, il retrouve un morceau du dessin.
+00:01:09,550 --> 00:01:10,200
+Bouge pas.
 
 29
-00:00:55,220 --> 00:00:56,415
-Mais pas celui du prénom.
+00:01:10,720 --> 00:01:11,760
+J'en ai pour une glace.
 
 30
-00:01:05,226 --> 00:01:05,776
-Raté.
+00:01:12,100 --> 00:01:15,220
+À chaque coin de rue, il retrouve un morceau du dessin.
 
 31
-00:01:07,162 --> 00:01:08,322
-Je mange, là.
+00:01:15,220 --> 00:01:16,415
+Mais pas celui du prénom.
 
 32
-00:01:08,635 --> 00:01:09,755
-Beaucoup trop lent.
+00:01:25,226 --> 00:01:25,776
+Raté.
 
 33
-00:01:12,480 --> 00:01:13,640
-Deux doigts suffisent.
+00:01:27,162 --> 00:01:28,322
+Je mange, là.
 
 34
-00:01:17,567 --> 00:01:18,427
-T'es qui… ?
+00:01:28,635 --> 00:01:29,755
+Beaucoup trop lent.
 
 35
-00:01:19,435 --> 00:01:20,015
-Personne.
+00:01:32,480 --> 00:01:33,640
+Deux doigts suffisent.
 
 36
-00:01:21,664 --> 00:01:22,464
-T'as mis longtemps.
+00:01:37,567 --> 00:01:38,427
+T'es qui… ?
 
 37
-00:01:22,464 --> 00:01:24,414
-Ma glace a même pas fondu.
+00:01:39,435 --> 00:01:40,015
+Personne.
 
 38
-00:01:24,414 --> 00:01:25,464
-Ha ha ha !
+00:01:41,664 --> 00:01:42,464
+T'as mis longtemps.
 
 39
-00:01:25,464 --> 00:01:27,144
-Il lui a rendu son dessin.
+00:01:42,464 --> 00:01:44,414
+Ma glace a même pas fondu.
 
 40
-00:01:27,144 --> 00:01:28,104
-Presque entier.
+00:01:44,414 --> 00:01:45,464
+Ha ha ha !
 
 41
-00:01:28,104 --> 00:01:29,704
-Il manque juste un morceau.
+00:01:45,464 --> 00:01:47,144
+Il lui a rendu son dessin.
 
 42
-00:01:29,704 --> 00:01:31,131
+00:01:47,144 --> 00:01:48,104
+Presque entier.
+
+43
+00:01:48,104 --> 00:01:49,704
+Il manque juste un morceau.
+
+44
+00:01:49,704 --> 00:01:51,131
 Celui où elle avait écrit son prénom.
