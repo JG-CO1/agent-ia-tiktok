@@ -9,7 +9,7 @@ Score de la longue : animaux 4, match nul 1 (mémoire), humain 1 (lancer). Chaqu
 - [x] 3D de ep019 (force, le bousier), ep020 (saut, le cercope), ep021 (voyage, la barge rousse) : images regardées en vertical et en large
 - [ ] **D'ABORD, avant toute voix** : ouvrir les pages marquées « À CONFIRMER AVANT LA VOIX » dans les `data.json` de ep020, ep022, ep023, ep024 (1 recherche puis les pages ; les 15 appels web du 1er janvier sont utilisés), corriger les scripts, puis relancer `voix-estime.py`
 - [ ] 3D de ep022 (mémoire, jeu télé), ep023 (froid, forêt sous la neige), ep024 (lancer, steppe préhistorique), liens004 (la cérémonie, `Score`)
-- [ ] Accord de Gabriel pour la voix (voir la fin de `retours.md`)
+- [x] Accord de Gabriel pour la voix (1er janv. 2027, voir la fin de `retours.md`)
 - [ ] Voix, calage, musique et bruitages, miniatures, titres et bios, rendu, contrôle, livraison
 
 ## Points à vérifier en priorité
