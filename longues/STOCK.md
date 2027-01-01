@@ -48,3 +48,4 @@ Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3
 - Ensuite, on alterne sans arrêt une question et un plan surprise : une question rouge à l'écran toutes les 15 à 20 secondes (`questions.json`), un géant qui se penche (`geant()`), une chute du ciel vers un point d'interrogation (`plongee()`).
 - Épisodes 4 à 14 : ces règles sont appliquées sans nouvelle voix (les questions répétées reprennent des mots déjà dits). Ne pas relancer `outils/eleven.mjs` sur eux : l'ordre des phrases a changé, tout serait repayé.
 - Épisodes 15 à 24 : textes à adapter à ces règles avant de demander l'accord pour les voix.
+- Accord de publication : le 01/01/2027, Gabriel a validé les nouvelles versions des épisodes 4 à 14 (« Oui pour tous »), chacune dès qu'elle est finie et contrôlée. Une autre session programme. Les anciennes versions des épisodes 4 à 8 ne doivent pas être programmées. Les épisodes 15 à 24 ne sont pas couverts par cet accord.
