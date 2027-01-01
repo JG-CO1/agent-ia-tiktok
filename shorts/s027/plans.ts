@@ -3,7 +3,7 @@ import { film, plan, pers, groupe, zoom, drone, tr, T, PI, w, borne, doux, mel, 
 const NOIR = "#1d1d28", BLANC = "#f2f0ea", JOUR = { ...J0, ombre: 0, expo: 0.55 };
 const BOB = { peau: 1 as const, gros: 1.22, cc: "#8a4a22", motif: "cravate" as const };
 export default film({ lieux: { ville: { lum: 0 }, salon: { mur: "#a8cfc8" }, plage: {}, neige: {}, salle: {} },
-  qui: { bob: { ...BOB, haut: "#ffb52a", bas: "#3a5a9a", mc: "#e0352a" }, ombre: { ...BOB, teinte: NOIR, iris: "#ffc531" }, blanche: { ...BOB, teinte: BLANC, iris: "#3a8ad0", tete: CH.feutre("#eec860", "#e0352a", 1.1) }, chef: { peau: 2, haut: "#5a4a8a", bas: "#3a3a5a", chev: "chignon", cc: "#3a2418", lunettes: "#22222a" }, dame: { peau: 4, chev: "longs", cc: "#1a1210", haut: "#e0529a", robe: true }, monsieur: { peau: 0, haut: "#3fa06a", bas: "#4a4a52", cc: "#1a1210", barbe: "#1a1210" } },
+  qui: { bob: { ...BOB, haut: "#ffb52a", bas: "#3a5a9a", mc: "#e0352a" }, ombre: { ...BOB, teinte: NOIR, iris: "#ffc531" }, blanche: { ...BOB, teinte: BLANC, iris: "#3a8ad0", tete: CH.feutre("#eec860", "#3a8ad0", 1.1) }, chef: { peau: 2, haut: "#5a4a8a", bas: "#3a3a5a", chev: "chignon", cc: "#3a2418", lunettes: "#22222a" }, dame: { peau: 4, chev: "longs", cc: "#1a1210", haut: "#e0529a", robe: true }, monsieur: { peau: 0, haut: "#3fa06a", bas: "#4a4a52", cc: "#1a1210", barbe: "#1a1210" } },
   decor: (M, P) => { M.dalle.b([P.salon[0], 4.0, -3.5], [7.4, 0.2, 15.5], "#f0ece2"); },
   plans: (M, P) => { const V = P.ville[0], S = P.salon[0], B = P.plage[0], N = P.neige[0], D = P.salle[0];
     const os = (n: string, b: string, p: V3 = [0, 0, 0]): V3 => { const h = M.A[n].b[b], v = h.localToWorld(h.position.clone().set(...p)); return [v.x, v.y, v.z]; };
