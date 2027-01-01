@@ -12,6 +12,6 @@ else: N = {int((T[i] + (T[i + 1] - T[i]) * float(a)) * 30): f"{p[0]}.{p[1]} {T[i
 L = sorted(N); k = 2; G = [L[i::k] for i in range(k) if L[i::k]]
 Q = [subprocess.Popen(["node", "outils/rendre.mjs", ep, "images", d, ech, ",".join(map(str, g))], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True) for g in G]
 for q in Q: e = q.communicate()[1]; assert q.returncode == 0, e[-3000:]
-F = sorted(glob.glob(d + "/*.jpg")); w = 250 if a != "im" else 420; h = w * 16 // 9; c = 8 if a != "im" else 4; S = Image.new("RGB", (c * w, -(-len(F) // c) * h))
+F = sorted(glob.glob(d + "/*.jpg")); w = 250 if a != "im" else 420; h = w * 16 // 9; c = min(len(F), 8 if a != "im" else 4); S = Image.new("RGB", (c * w, -(-len(F) // c) * h))
 for i, f in enumerate(F): im = Image.open(f).resize((w, h)); g = ImageDraw.Draw(im); t = f"{N[int(os.path.basename(f)[:-4].lstrip("0") or 0)]} #{os.path.basename(f)[:-4].lstrip("0")}"; g.rectangle((0, 0, 7 * len(t) + 6, 14), fill="black"); g.text((3, 1), t, fill="yellow"); S.paste(im, (i % c * w, i // c * h))
 S.save(f"{ep}/sorties/vues.jpg", quality=84); print(f"{ep}/sorties/vues.jpg", len(F), "images")

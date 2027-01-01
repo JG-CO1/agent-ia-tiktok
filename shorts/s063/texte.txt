@@ -1,23 +1,24 @@
-= LES CHAUSSETTES FUIENT
-genre : drôle
-desc : On sait enfin où vont les chaussettes perdues. Et elles vont très bien. 🧦✈️
-tags : #humour #drole #chaussette #animation3d #shorts
+= LE BOUTON SANS NUMÉRO
+genre : intrigue
+desc : Dans cet ascenseur, il y a un bouton sans numéro. Ceux qui appuient redescendent en pleurant. Et en souriant. 🛗
+tags : #mystere #emotion #mamie #animation3d #shorts
 @ n hugo
-@ gauche jeune
-@ droite femme
-@ doudou vieux
-n Cette chaussette est sur une plage. Elle a des lunettes de soleil. Elle est portée disparue.
-n Chez toi aussi, il y en a une qui manque.
-n Mais pourquoi est-ce qu'elles partent toujours toutes seules ?|.15
-n Elle s'appelle Gauche. Elle a tout préparé. Pendant deux ans.
-gauche J'ai attendu le cycle long. Et j'ai creusé.|.2
-n Derrière la machine, il y a un tunnel. Au bout du tunnel, un bateau.
-n Sur l'île, elles sont des millions. Il y a un buffet. Il n'y a pas de pieds.
-n Au début, c'est le bonheur.|.2
-n Puis, un soir, Gauche voit un couple de gants. Main dans la main.|.3
-n Et elle pense à Droite. Restée dans le tiroir. Toute seule.
-n On ne met pas une chaussette toute seule.|.4
-n Alors elle reprend le bateau. Le tunnel. La machine. Elle rentre, trempée.
-gauche Droite ! C'est moi ! Je suis revenue !|.4
-n Droite n'est pas seule. Elle est roulée en boule. Avec une autre.|.4
-droite Il n'est pas de la même couleur. Mais lui, il est resté.
+@ noe garcon
+@ mamie mamie
+n Dans cet ascenseur, il y a un bouton sans numéro. Ceux qui appuient redescendent en pleurs.
+n En pleurs, et avec un grand sourire. Et aucun ne veut raconter.
+n Qu'est-ce qu'il peut bien y avoir, à cet étage ?|.15
+n Ce soir, Noé est tout seul. Il se met sur la pointe des pieds. Il appuie.|.3
+n Ça monte. Neuf. Dix. Il n'y a que dix étages. Ça monte encore.|.4
+n Les portes s'ouvrent.|.4
+n Ça sent le gâteau au citron.
+n Une petite cuisine jaune. Une radio. Et une dame, de dos, qui chante faux.|.4
+noe Mamie ?|.5
+n Mamie est partie il y a deux ans.|.4
+n Elle se retourne. Elle a de la farine sur le nez. Elle n'est pas surprise du tout.
+mamie Vite, mon poussin. On n'a qu'une minute.|.3
+n Il court. Il la serre de toutes ses forces. Il ne dit rien. Il respire.|.5
+n Derrière lui, les portes sonnent.|.3
+noe Je pourrai revenir ?|.4
+n Mamie essuie ses larmes. Elle rit doucement.|.4
+mamie Mais tu viens tous les soirs, mon cœur. C'est juste que tu oublies.
