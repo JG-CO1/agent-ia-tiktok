@@ -1,6 +1,6 @@
 # Le Dernier Prénom, épisode 5 : « Chez Minuit » (version 3, orchestrée)
 
-**À regarder par Gabriel. Non publié.** Durée : 1 min 31. Scénario : `docs/DERNIER-PRENOM-EP5-V1.md`.
+**Validé par Gabriel le 1er janvier 2027. Non publié.** Durée : 1 min 31. Scénario : `docs/DERNIER-PRENOM-EP5-V1.md`.
 
 Version 3, demandée par Gabriel : premier plan refait, histoire dans l'ordre, 37 plans au lieu de 74, six musiques fondues et plus basses.
 
