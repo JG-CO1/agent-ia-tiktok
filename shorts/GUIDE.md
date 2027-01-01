@@ -66,3 +66,14 @@ Corriger jusqu'à ce que tout soit propre, puis `touch sNNN/pret`. Ne PAS lancer
 - Grandes boîtes (murs) : `{ r: 0.02 }`, sinon gros coins ronds. - Un acteur appelé deux fois dans un plan : le second appel efface le premier. - Cheveux blancs : lampe proche à 2,5 au plus.
 - `M.os.b` = sphères ; boîtes `M.ob`, cylindres `M.oc`, cônes `M.ok`. - Mains sur la bouche : deux mains dessinées, accrochées à l'os `tete` (s092). - `mini.f` ne voit pas les fonctions de `plans` : `let MINI` en tête de fichier (s092).
 - `const { b } = M.b` perd `this` : écrire `M.b.b.bind(M.b)`. `M.dalle` : 60 au plus. Décor entre x = −1000 et 3500. `ph("id")` rend un objet : pour un temps, `mot("id", k)`. Objets dynamiques posés dans `decor` : `fixe(() => …)`. Pas d'ambiance `ville` ni `rue` ; le bruit s'appelle `cloche_`. `dort` : ajouter une 2e couverture avec `M.ob.b` (modèle : s100, `malade`).
+
+## Refonte des images (1er janvier 2027, soir) : mode d'emploi
+Ordres : `ORDRES-IMAGES-1ER-JANVIER.md`. Modèle : `s060`. Tout s'importe depuis `../moteur/short`.
+- **Automatique, rien à écrire** : matières en relief, contraste de cinéma, pièces habillées (papier peint, plafond, poutres, rideaux, ampoules, plantes), poussière dans la lumière, caméra de biais et fond flou dans `zoom` et `groupe`. Revérifier tous les plans (début et fin) : un personnage peut en cacher un autre, un objet du film peut toucher un rideau ou une plante des coins. `zoom(…, { droit: true })` rend l'ancienne caméra.
+- **Grande ville** : dans `decor`, `megaville(M, x, { z0: -70, fin: 108, h: 1 })` (avenue de 15 m, axe z, x libre : 1500, 2000 ou 2500). Dans chaque plan qui la montre, `vie(M, x, z1, z2, { autos, gens, libre })` ; `libre` : demi-largeur de chaussée gardée vide pour les acteurs et la caméra.
+- **Chose immense** : au bout de l'avenue, vers z = 118, 50 à 90 m de haut. `porteGeante(M, [x, 0, 118], 38, 1)` ; sinon n'importe quel objet avec `rp(p, cap, 30)`. L'acteur vers z = 72, caméra à 0,6 m du sol.
+- **Ouverture en 3 plans** (`plan(…, 3)` pour le flou de vitesse) : plongée penchée depuis 78 m ; ras de la chaussée, objectif 84 à 74 ; arrivée sur le héros, la chose derrière lui. Copier s060.
+- **Ambiances** : `NUITV`, `SOIRV` ; options `mouille` 0 à 1 (sol à y = 0, matière 9), `nuit` 0 à 1 (fenêtres des façades `m: 7`), `cine` 0 à 1.
+- **Lumières** : `enseigne(p, cap, h, couleur, n°)`, `halo(M, p, taille, force)` (force 0,1 à 0,3), `rayon(M, a, b, t1, t2, force)`, `poussieres(M, centre, r, n)`.
+- **Matières `m`** : 1 crépi, 2 herbe ou sable, 3 dalles, 4 bois, 5 tissu, 6 lattes, 7 façade, 8 papier peint, 9 pavés, 10 plafond (invisible vu d'en haut).
+- **Miniature** : visage énorme en bas, chose immense derrière, `rond`, `flecheRouge`, `crie(x, "!!", …)`, titre avec « ?! ». Modèle : s060.
