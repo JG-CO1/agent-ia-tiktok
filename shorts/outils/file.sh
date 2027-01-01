@@ -1,6 +1,6 @@
 #!/bin/bash
-# La file de rendu : un Short à la fois, dès que son dossier contient « vu » (planche relue et acceptée par le chef). S'arrête quand la plage est livrée ou après 115 min.   bash outils/file.sh 2 50
-export MODULES=$(realpath ../node_modules); fin=$((SECONDS + 6900))
+# La file de rendu : un Short à la fois, dès que son dossier contient « vu » (planche relue et acceptée par le chef). S'arrête quand la plage est livrée ou après 100 min.   bash outils/file.sh 2 50
+export MODULES=$(realpath ../node_modules); fin=$((SECONDS + 6100))
 while [ $SECONDS -lt $fin ]; do suivant=; reste=
   for i in $(seq -f %03g $1 $2); do [ -f s$i/livre ] && continue; reste=1; [ -f s$i/rate ] && continue; [ -f s$i/vu ] && { suivant=s$i; break; }; done
   [ -z "$reste" ] && break

@@ -1,4 +1,13 @@
-# Relève (28 décembre 2026)
+# Relève (28 décembre 2026, complétée le 1er janvier 2027)
+
+## Mise à jour du 1er janvier 2027 (elle passe avant tout ce qui suit)
+- **100 Shorts en fabrication** (ordre de Gabriel du 1er janvier : produire en masse, livrer par lots, ne rien publier). Textes, voix et images des 100 sont faits et acceptés. Mode d'emploi : `shorts/GUIDE.md`. Vidéos finies : `videos/shorts-janvier-2027/NNN_TITRE/` (avec et sans musique, miniature, texte de publication).
+- **Films 1 à 58** : cette branche. File de calcul : `bash shorts/outils/file.sh 1 58` (elle saute les films finis et s'arrête seule après 100 minutes ; la relancer).
+- **Films 59 à 100** : une deuxième session, branche `claude/shorts-films-59-100`, consignes dans `shorts/MISSION-59-100.md`. Elle livre elle-même ses lots à Gabriel.
+- **Ordre de publication** : `videos/shorts-janvier-2027/ORDRE-DE-PUBLICATION.txt` (3 par jour : 2 émotion et 1 qui alterne intrigue et humour). Rien n'est publié.
+- **Voix** : il reste environ 1 560 crédits ElevenLabs, soit 4 Shorts. Aucun achat sans son accord.
+- **Règles des Shorts (31 décembre)** : 1 minute au plus, image très étrange dès le début avec caméra qui se rapproche, question posée au début et répondue à la fin, fin en fondu avec J'aime / S'abonner / Partager, titre très court, aucune mention du jeu Roblox.
+- **Rinto** (pour une autre chaîne YouTube) : épisode 1 validé, épisode 2 « Zéro » envoyé, avis et choix de la miniature attendus avant l'épisode 3.
 
 À lire en premier dans une session neuve. Branche de travail : `claude/gifted-mendel-tvisys` (elle n'a pas d'ancêtre commun avec `main` : lire les fichiers de `main` avec `git show origin/main:<chemin>`, ne pas fusionner). Répondre en français. **Ne rien publier sans l'accord de Gabriel.**
 
