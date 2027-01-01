@@ -2,10 +2,10 @@
    BASE_CMU=<captures> python3 scripts/mouvement/scenes_vitre.py [ouvre porte ville cadran promesse oiseau]   sort en erreur si une main ou une jambe traverse un corps
    Repère : cap 90 regarde +x, cap 0 regarde la caméra (+z), cap 180 regarde la façade. La vitre de la tour est à z = -6,2, x = -12,5."""
 import json, os, sys
-from acteur import Acteur, controle, cuire, FPS
-ici = os.path.dirname(os.path.abspath(__file__)) + "/../../video/public/mouvement/"; Q = json.load(open(ici + "paroles-vitre.json"))["reperes"]; L = lambda k: Q["L" + k]; F = lambda k: Q["F" + k]; E = dict(mael=1.0, plume=.88, iris=.98, elma=.68, frere=.66)
+from acteur import Acteur, Marches, controle, cuire, FPS
+ici = os.path.dirname(os.path.abspath(__file__)) + "/../../video/public/mouvement/"; Q = json.load(open(ici + "paroles-vitre.json"))["reperes"]; L = lambda k: Q["L" + k]; F = lambda k: Q["F" + k]; E = dict(mael=1.0, plume=.88, iris=.98, elma=.68, frere=.66, minuit=1.5)
 DITS = json.load(open(ici + "../../../histoires/voix/longue-prenom-ep5/lignes.json")); veut = sys.argv[1:]; bon = True
-def troupe(t0, t1, roles, marche=1.0): N = int((t1 - t0 + .5) * FPS); return {n: Acteur(n, N, sorted([(T - t0, d, a) for T, d, a in cles], key=lambda k: k[0]), E[n], parle=[(L(i) - t0, F(i) - t0) for i, q, _ in DITS if q == n], marche=marche) for n, cles in roles.items()}
+def troupe(t0, t1, roles, marche=1.0, marches=None): N = int((t1 - t0 + .5) * FPS); return {n: Acteur(n, N, sorted([(T - t0, d, a) for T, d, a in cles], key=lambda k: k[0]), E[n], parle=[(L(i) - t0, F(i) - t0) for i, q, _ in DITS if q == n], marche=marche, marches=marches) for n, cles in roles.items()}
 def fini(nom, t0, A, **k):
     global bon; print(nom); bon &= controle(list(A.values()), t0, k.pop("visible", None)); cuire(list(A.values()), f"{ici}vitre-{nom}.json", **k)
 oui = lambda n: not veut or n in veut
@@ -26,10 +26,25 @@ if oui("porte"):
 # ================================================================== la ville sans lumière : ne regarde pas leurs yeux
 XF, ZF_ = 17.7, -3.25
 if oui("ville"):
-    t0 = Q["ville"] - .3; f, te = Q["frerot"], Q["tetes"]; A = troupe(t0, Q["course"] + .3, {
+    t0 = Q["ville"] - .3; f, te = Q["frerot"], Q["tetes"]; A = troupe(t0, Q["monte"] + .3, {
         "iris": [(t0, dict(x=23.6, z=-2.55, cap=-90, bas=.05, dos=8, tete=6), .01), (f - .1, dict(x=XF + .32), f - Q["ville"] - .1), (f + .15, dict(dos=0, tete=-6), .15), (f + .9, dict(regard=34, tete=12), .6), (te + .25, dict(regard=-10, tete=-6), .2), (L("06") - .1, dict(cap=-40, regard=0, dos=8), .3)],
         "mael": [(t0, dict(x=25.0, z=-2.2, cap=-90, bas=.05, dos=8, tete=4), .01), (f + .4, dict(x=XF + 1.65), f - Q["ville"] + .4), (L("05") - 1.2, dict(regard=35), .5), (L("05") + .5, dict(regard=0, tete=14), .3), (te + .2, dict(tete=-6, dos=-2, bas=0., regard=-25), .2), (te + .8, dict(regard=25), .3), (L("06") + .1, dict(regard=0, bas=.10, dos=14), .3)],
         "frere": [(t0, dict(x=XF, z=ZF_, cap=-90, tete=10), .01), (f, dict(G=(.42, 1.30, .30), cap=-60), .25), (te + .1, dict(cap=10, tete=-22), .22)]}, marche=1.); fini("ville", t0, A)
+# ================================================================== l'escalier : tous les deux, les ombres derrière (les mêmes marches dans etages.ts)
+if oui("monte"):
+    t0 = Q["monte"] - .3; f = Q["course"] + .3; C_ = dict(dos=15, tete=-8, cap=-90); A = troupe(t0, f, {
+        "iris": [(t0, dict(x=6.6, z=-2.1, **C_), .01), (f, dict(x=-6.6), f - t0), (t0 + 2.3, dict(regard=28), .3), (t0 + 3.0, dict(regard=0), .3)],
+        "mael": [(t0, dict(x=7.7, z=-3.0, **C_), .01), (f, dict(x=-5.5), f - t0), (t0 + 1.9, dict(regard=-30), .3), (t0 + 2.6, dict(regard=0), .3)]}, marche=0., marches=Marches(6., -1, .36, .2, 60)); fini("monte", t0, A)
+# ================================================================== dehors, tout en haut : il finit de monter seul
+if oui("haut"):
+    t0 = Q["haut"] - .3; f = Q["tour"] + .3; A = troupe(t0, f, {
+        "mael": [(t0, dict(x=-7.2, z=-2.6, cap=90, dos=14, tete=-8), .01), (f - .5, dict(x=6.4), f - t0 - .5), (t0 + 2.2, dict(regard=-34, tete=4), .3), (t0 + 3.0, dict(regard=0, tete=-12), .3)]}, marche=0., marches=Marches(-6., 1, .36, .2, 30)); fini("haut", t0, A)
+# ================================================================== ce qu'elle raconte : Minuit ne peut pas prendre son ombre ; si Maël tombe, elle la donnera
+if oui("toit"):
+    t0 = L("12") + 1.0; b = L("13") + 1.3; A = troupe(t0, F("13") + .2, {
+        "minuit": [(t0, dict(x=-1.75, z=0., cap=90, tete=14), .01), (t0 + 1.0, dict(D=(-.25, 1.05, .62), dos=20, tete=16), .9), (t0 + 2.1, dict(D=(-.42, 1.45, .20), dos=-6, tete=4), .18), (b, dict(D="repos", dos=4, tete=16), .6), (b + 1.3, dict(G=(.25, 1.15, .62), dos=14), .9)],
+        "elma": [(t0, dict(x=1.0, z=.1, cap=-90, tete=-18), .01), (t0 + 1.0, dict(dos=-6, G=(.16, 1.2, .30), D=(-.16, 1.2, .30)), .6), (t0 + 2.3, dict(dos=4), .3), (b, dict(G=R, D=R, tete=6), .5), (b + 1.3, dict(D=(-.14, 1.35, .46), dos=6, tete=-10), .8)],
+        "mael": [(t0, dict(x=1.95, z=1.0, cap=-90, **GEN, dos=46, tete=14, G=(.24, .62, .34), D=(-.24, .62, .34)), .01), (b + 1.5, dict(tete=-20, dos=34), .7)]}); fini("toit", t0, A)
 # ================================================================== la vitre : elle court vers lui, elle s'arrête ; il frappe ; elle avoue
 if oui("cadran"):
     t0 = Q["tour"] - .3; to, v1, v2, v3, v4, y, fr = (Q[k] for k in ("tour", "v1", "v2", "v3", "v4", "yeux", "front")); A = troupe(t0, Q["bond"] + .4, {
