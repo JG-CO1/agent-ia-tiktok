@@ -41,7 +41,7 @@ float d=dot(N,uSol),l=max(d*.88+.12,0.),o=ombre(vP,N);vec3 c=a*(uSolC*l*mix(o,1.
 for(int i=0;i<6;i++){if(uPt[i].w<=0.)continue;vec3 L=uPt[i].xyz-vP;float q=length(L);L/=q;float w=uPt[i].w/(1.+q*q*.32);c+=a*uPc[i]*w*max(dot(N,L)*.78+.22,0.);c+=uPc[i]*w*.12*(1.-ro)*pow(max(dot(N,normalize(L+V)),0.),30.);}
 float f=pow(1.-max(dot(N,V),0.),3.);c+=(uBas*.5+uSolC*.12*o)*f*.26*(.4+a);c+=a*(vE.x*2.2+lu*1.9);
 #ifdef INST
-if(uMou>0.&&uMir<.5&&N.y>.55&&vP.y<.16&&vP.y>-.2){float fl=smoothstep(.36,.60,fb(vP.xz*.55)),fr=pow(1.-max(dot(vec3(0.,1.,0.),V),0.),2.2);vec2 o=(vec2(br(vP.xz*5.+uT*.6),br(vP.xz*5.+11.-uT*.5))-.5)*mix(.030,.010,fl)+N.xz*.02;vec3 rf=vec3(0.);for(int i=0;i<5;i++)rf+=min(texture2D(uRef,clamp(gl_FragCoord.xy*uRes+o+vec2(0.,(float(i)-2.)*mix(.012,.002,fl)),.002,.998)).rgb,vec3(6.))*.2;float k=uMou*mix(.34,1.,fl)*mix(.22,1.,fr);c=c*(1.-.5*uMou*mix(.6,1.,fl))+rf*k*.85;}
+if(uMou>0.&&uMir<.5&&m!=2&&N.y>.55&&vP.y<.16&&vP.y>-.2){float fl=smoothstep(.36,.60,fb(vP.xz*.55)),fr=pow(1.-max(dot(vec3(0.,1.,0.),V),0.),2.2);vec2 o=(vec2(br(vP.xz*5.+uT*.6),br(vP.xz*5.+11.-uT*.5))-.5)*mix(.030,.010,fl)+N.xz*.02;vec3 rf=vec3(0.);for(int i=0;i<5;i++)rf+=min(texture2D(uRef,clamp(gl_FragCoord.xy*uRes+o+vec2(0.,(float(i)-2.)*mix(.012,.002,fl)),.002,.998)).rgb,vec3(6.))*.2;float k=uMou*mix(.34,1.,fl)*mix(.22,1.,fr);c=c*(1.-.5*uMou*mix(.6,1.,fl))+rf*k*.85;}
 #endif
 if(!(dot(abs(c),vec3(1.))<90.)||!(abs(vP.x)+abs(vP.y)+abs(vP.z)<4e3))discard;gl_FragColor=vec4(brume(c,vP),1.);}`;
 const VD = `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`;
