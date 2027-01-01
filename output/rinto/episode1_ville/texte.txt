@@ -3,9 +3,6 @@ Même scénario : la petite sœur, le père disparu, Brik et sa bande. Ce qui ch
 retrouver le dessin avant que quelqu'un lise le prénom écrit dessus.
 (neuf) = réplique à enregistrer. Le reste reprend les voix déjà faites.
 
-0. OUVERTURE BLENDER (20 s). Le drone plonge sur la ville, Rinto court sur un toit, saute devant la lune et s'arrête, sa glace à la main.
-RINTO (neuf) : Salut. Moi, mon nom, c'est (BIIIP). T'as pas entendu ? C'est normal.
-
 1. L'AVENUE, LA NUIT. Un bout de papier s'envole entre les néons. Il saute d'un toit pour l'attraper.
 NARRATEUR (neuf) : Si quelqu'un lit ce papier, il perd toute sa force.
 [La caméra plonge dans la foule. Tout le monde a un chiffre au-dessus de la tête.]
