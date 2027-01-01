@@ -9,7 +9,7 @@ def regards(u, n=14, g=.3): [pose(tinte(620 + 90 * ((i * 5) % 7), .7), u + .06 *
 def passage(u): pose(balaye(.9, 61, lambda x: 300 + 900 * np.sin(np.pi * x / .9), .5), u - .45, .55)   # l'ombre qui balaie l'image quand on change de lieu
 # Version 3 (Gabriel : « trop long », « il faut que ça soit orchestré ») : l'histoire dans l'ordre, sans retour en arrière, de longs plans.
 # --- le drone : de très loin, le haut, le bas où ils attendent, puis tout en haut ; sa question par-dessus
-pose(balaye(8.4, 39, lambda x: 260 + 420 * np.sin(np.pi * x / 8.4) ** 2, .5), 0, .5); pose(C.basse(2.4, 46, 30, .3, 1.0, 1.8), 4.6, .6); t = 1.5; dit("01_0", 0, -18)
+pose(balaye(8.4, 39, lambda x: 260 + 420 * np.sin(np.pi * x / 8.4) ** 2, .5), 0, .5); pose(C.basse(2.4, 46, 30, .3, 1.0, 1.8), 3.9, .3); t = 1.5; dit("01_0", 0, -18)
 # --- le pied de la tour : ils lèvent la tête, la porte s'ouvre, ils entrent
 pied = repere("pied", 8.2); t = pied; dit("02_0", .9, -19, .2); volet = repere("volet", t + .25); pose(balaye(1.6, 41, lambda x: 130 + 120 * x, .5), volet, .9); [pose(partiels(120 + 17 * i, .25, [(1, 1, 1), (2.7, .6, .6), (4.3, .4, .4)], .05), volet + .15 * i, .22, .2) for i in range(9)]; [pose(pas(890 + i), volet + .9 + .36 * i, .2, .1 - .2 * (i % 2)) for i in range(5)]
 # --- le hall : on entre derrière eux
@@ -28,12 +28,12 @@ yeux = repere("yeux", v4 + .9); regards(yeux, 16, .3)
 # --- la réponse, puis les ombres se referment sur lui
 front = repere("front", yeux + 1.0); t = front; dit("12_0", .5, -19, .1, loin=.12); dit("13_0", .7, -19, .1, loin=.12); bond = repere("bond", t + .8); pose(balaye(1.0, 49, lambda x: 150 + 1300 * x * x, .5), bond, .8); B2 = [bond + x for x in (1.05, 1.75)]; [eclate(u, i + 3, .8 + .06 * i) for i, u in enumerate(B2)]; submerge = repere("submerge", B2[-1] + .55); pose(balaye(1.0, 53, lambda x: 900 - 700 * x, .5), submerge - .2, .8); pose(C.chute(), submerge + .25, .5)
 # --- la porte s'ouvre : Plume entre, il pose son bol ; clac
-bol = repere("bol", submerge + 2.3); pose(tinte(520, .9), bol - 1.5, .3, .4); [pose(pas(1130 + i), bol - 1.5 + .42 * i, .2, .5 - .1 * i) for i in range(4)]; pose(partiels(780, .5, [(1, 1, 1), (2.3, .5, .5), (3.9, .3, .3)], .04), bol, 1.0); pose(C.basse(1.2, 70, 34, .03, .4, 2.2), bol, .9); pose(balaye(1.2, 50, lambda x: 1100 - 850 * x, .5), bol + .1, .5); t = bol + 1.2; dit("14_0", 0, -18, -.2)
+bol = repere("bol", submerge + 2.3); pose(tinte(520, .9), bol - 1.5, .3, .4); [pose(pas(1130 + i), bol - 1.5 + .42 * i, .2, .5 - .1 * i) for i in range(4)]; pose(partiels(780, .5, [(1, 1, 1), (2.3, .5, .5), (3.9, .3, .3)], .04), bol, .7); pose(C.basse(1.2, 70, 34, .03, .4, 2.2), bol, .5); pose(balaye(1.2, 50, lambda x: 1100 - 850 * x, .5), bol + .1, .5); t = bol + 1.2; dit("14_0", 0, -18, -.2)
 # --- la promesse
 promesse = repere("promesse", t + .6); main1 = repere("main1", promesse + 1.0); pose(partiels(300, .4, [(1, 1, 1), (2.7, .5, .5)], .05), main1, .35); main2 = repere("main2", promesse + 1.8); pose(partiels(400, .4, [(1, 1, 1), (2.7, .5, .5)], .05), main2, .3, .2); t = main2; dit("15_0", .35, -18, -.1)
 # --- l'oiseau
 seule = repere("seule", t + 1.1); passage(seule); battre = lambda u, g: pose(filtre(blanc(int(.13 * SR), int(u * 50)), 260, 1500) * np.hanning(int(.13 * SR)), u, g)
-[battre(seule + .4 + .42 * i, .22) for i in range(4)]; t = seule + 1.5; dit("16_0", 0, -19, .1); arrete = repere("arrete", t + .35); [battre(arrete + .5 + .36 * i, .4 + .1 * i) for i in range(4)]; fin = repere("fin", arrete + 1.7); ting(fin, .9); pose(C.basse(2.2, 52, 26, .2, 1.0, 2.2), fin, 1.0); D = fin + 2.4; N = int(D * SR); X = X[:N]; T = np.arange(N) / SR
+[battre(seule + .4 + .42 * i, .22) for i in range(4)]; t = seule + 1.5; dit("16_0", 0, -19, .1); arrete = repere("arrete", t + .35); [battre(arrete + .5 + .36 * i, .4 + .1 * i) for i in range(4)]; fin = repere("fin", arrete + 1.7); ting(fin, .6); pose(C.basse(2.2, 52, 26, .2, 1.0, 2.2), fin, .45); D = fin + 2.4; N = int(D * SR); X = X[:N]; T = np.arange(N) / SR
 # --- l'air : la pluie dehors, rien du tout chez Minuit ; un bourdon qui monte
 e = np.interp(T, [0, pied - .2, pied, ville, ville + .6, D], [0, 0, .6, .6, 0, 0])
 for c in (0, 1): X[:, c] += pluie(D + .1, 60 + 9 * c, c)[:N] * e * .045
