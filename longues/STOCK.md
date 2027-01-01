@@ -39,3 +39,12 @@ Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits
 Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.
 
 **Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000.
+
+## Règles ajoutées par Gabriel le 01/01/2027 (épisodes 4 et suivants)
+
+- Décor immense dès le premier plan large : ville, champs, forêts et montagnes jusqu'à l'horizon (`horizon()` dans `moteur/horizon.ts`, à appeler juste avant `M.pret()`). Jamais quelques maisons dans de l'herbe.
+- Ouverture « de ouf » : une chose gigantesque et absurde, visible dès la première image vue du ciel, puis la caméra plonge (`arrive()` dans `moteur/surprise.ts`). Elle ne dévoile pas le secret.
+- La question à laquelle on répond à la fin est posée dans les 10 premières secondes, juste après l'ouverture.
+- Ensuite, on alterne sans arrêt une question et un plan surprise : une question rouge à l'écran toutes les 15 à 20 secondes (`questions.json`), un géant qui se penche (`geant()`), une chute du ciel vers un point d'interrogation (`plongee()`).
+- Épisodes 4 à 14 : ces règles sont appliquées sans nouvelle voix (les questions répétées reprennent des mots déjà dits). Ne pas relancer `outils/eleven.mjs` sur eux : l'ordre des phrases a changé, tout serait repayé.
+- Épisodes 15 à 24 : textes à adapter à ces règles avant de demander l'accord pour les voix.

@@ -44,7 +44,7 @@ const scenes = () => {
   const cheval = (s: number, z: number, v = 1.3, vue?: V3) => { const x = D[0], zz = z + v * s; M.bete("cheval", x, zz + 0.55, 0, { m: v * T, tt: T, c: "#f4efe6", c2: "#d9d0c0", ventre: "#f4efe6", regard: 0.15 * w(1) }); return yeux(x, 2.75, zz - 1.0, 0, vue ?? [x + 2 * w(0.5), 1.9, zz + 9], 62, 5); };
   // ——— Q. une question, un plan surprise
   plan("Q1", 0, 0.45, JOUR, (s, u) => cherche("guide", [0, 92], 52, [0, 1.3, RUE - 6], u));
-  plan("Q2", 0, 0.45, JOUR, (s, u) => plongee(M, [0, 0, RUE - 1], u));
+  plan("Q2", 0, 0.45, JOUR, (s, u) => plongee(M, [0, 0, RUE + 26], u));
   plan("B1", 0, 0.2, JOUR, (s) => { const q = cheval(s, D[2] - 30); for (let i = 0; i < 6; i++) M.fig(2200 + i, D[0] + (i % 2 ? 2.4 : -2.4), q.cam[2] + 4 + 2.2 * Math.floor(i / 2), 0, { m: 1.3 * T, tt: T }); return q; });
   plan("B1", 9, 0.05, JOUR, (s, u) => { caravane(s, 60, D[0] - 40, D[2] + 6, 80, 1.1, 9); return { cam: [D[0] + mel(-14, -6, u), 5, D[2] - 22] as V3, vise: [D[0], 1.6, D[2] + 6] as V3, fov: 46, rayon: 40, centre: D }; });
   plan("B2", 0, 0.05, JOUR, (s, u) => { caravane(s, 24, D[0] - 16, D[2] + 2.5, 32, 0.9, 3); return groupe(M, D, [["guide", 0, { m: T, regard: [D[0], 2.4, D[2] - 5], mine: JOIE }]], u, { d: 0.8 }); });
