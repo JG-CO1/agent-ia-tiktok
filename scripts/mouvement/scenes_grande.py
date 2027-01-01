@@ -14,7 +14,7 @@ R = "repos"; GEN = dict(gen=1., bas=.485); BOL = dict(G=(.21, 1.08, .36)); DOS =
 if oui("froid"):
     t0 = Q["avale"] - .3; g, c = Q["gris"], Q["craque"]; A = troupe(t0, Q["defile"] + .3, {
         "sami": [(t0, dict(x=-10.7, z=Z, cap=-85, **GEN, dos=30, tete=6), .01), (Q["avale"] + .6, dict(dos=18, tete=14), .5), (g + .3, dict(dos=26, tete=22, G=(.10, .86, .26), D=(-.10, .86, .26)), .6), (L("03") - .1, dict(D=(-.16, 1.20, .46), dos=14, tete=-10), .45), (F("03") + .3, dict(D=(-.10, .86, .26), G=(.10, .86, .26), dos=34, tete=26), .8)],
-        "mael": [(t0, dict(x=-12.5, z=Z, cap=88, dos=3, tete=4), .01), (Q["avale"] + .3, dict(tete=18), .4), (Q["gout"] + .2, dict(D=(-.14, 1.24, .38), tete=18), .6), (c, dict(D=(-.20, 1.34, .36), dos=-6, tete=-4), .18), (L("04") + .2, dict(G=(.36, 1.02, .14)), .4), (F("04") + .2, dict(D=(-.34, 1.02, .14)), .5), (L("05") + .5, dict(cap=-75, tete=2), .5), (L("06") + .3, dict(D=(-.12, 1.20, .42), dos=6), .35), (F("06") + .3, dict(D=R, dos=2), .5), (L("07") + 1.2, dict(tete=16, regard=18), .5), (F("07") + .5, dict(cap=90, tete=2, regard=0), .6)],
+        "mael": [(t0, dict(x=-12.5, z=Z, cap=88, dos=3, tete=4), .01), (Q["avale"] + .3, dict(tete=18), .4), (Q["gout"] + .2, dict(D=(-.14, 1.24, .38), tete=18), .6), (c, dict(D=(-.20, 1.34, .36), dos=-6, tete=-4), .18), (L("04") + .2, dict(G=(.36, 1.02, .14)), .4), (F("04") + .2, dict(D=(-.34, 1.02, .14)), .5), (L("05") + .5, dict(cap=-75, tete=2), .5), (L("06") + .3, dict(D=(-.12, 1.20, .42), dos=6), .35), (F("06") + .3, dict(D=R, dos=2), .5), (L("07") + 1.2, dict(tete=16, regard=18), .5), (F("07") + .5, dict(tete=6, regard=0), .5)],
         "plume": [(t0, dict(x=-14.9, z=Z - .5, cap=72, tete=4, **BOL, **DOS), .01), (L("05") - .1, dict(D=(-.24, 1.18, .44), dos=8), .4), (F("05") + .4, dict(**DOS, dos=4), .5), (L("07") - .1, dict(tete=-6, dos=8), .4), (F("07") + .3, dict(tete=10), .5)]}); fini("froid", t0, A)
 # ================================================================== jour 20 : elle atterrit devant lui
 if oui("iris"):
@@ -33,7 +33,7 @@ if oui("refus"):
     t0 = Q["L17"] - .3; pou, b = Q["pousse"], Q["bol"]; A = troupe(t0, Q["nuit"] + .2, {
         "mael": [(t0, dict(x=-11.95, z=-2.4, cap=88, D=(-.16, 1.34, .42)), .01), (L("17") + .2, dict(D=(-.16, 1.12, .44)), .5), (F("17") + .3, dict(D=R), .6), (pou + .5, dict(tete=20, cap=70), .5), (pou + 1.5, dict(tete=-18, cap=150), .8), (b + .1, dict(cap=-60, tete=6), .8), (L("18") + 1.6, dict(tete=18), .7), (L("19") - .1, dict(cap=80, tete=2), .6)],
         "iris": [(t0, dict(x=-10.85, z=-2.4, cap=-88, dos=-4, tete=-2), .01), (L("17") + 1.2, dict(dos=4, tete=14), .6), (pou + .6, dict(tete=-14, regard=-30), .6), (b, dict(tete=0, regard=0), .6), (L("19") - .2, dict(dos=6, D=(-.14, 1.16, .40)), .4), (F("19") + .3, dict(D=R), .4)],
-        "plume": [(t0, dict(x=-15.6, z=-2.9, cap=90, tete=4, **BOL, **DOS), .01), (b + .1, dict(x=-12.55, cap=72), 2.6), (b + .5, dict(G=(.16, 1.10, .50)), .4), (L("18") + 1.5, dict(tete=14, dos=8), .7)]}); fini("refus", t0, A)
+        "plume": [(t0, dict(x=-15.6, z=-2.9, cap=90, tete=4, **BOL, **DOS), .01), (b + .1, dict(x=-13.25, z=-2.5, cap=62), 2.6), (b + .5, dict(G=(.16, 1.10, .50)), .4), (L("18") + 1.5, dict(tete=14, dos=8), .7)]}); fini("refus", t0, A)
 # ================================================================== Plume, seul ; son ancienne ombre
 if oui("plume"):
     t0 = Q["nuit"] - .3; ph, ch = Q["phare"], Q["chapeau"]; A = troupe(t0, Q["duree"] + .1, {
