@@ -12,6 +12,22 @@ Ses mots : « les plans, ils sont nuls… les premiers plans, mais des trucs gro
 5. La révélation reste cachée jusqu'à sa phrase, à l'ouverture comme dans la miniature.
 6. **Miniature** : visage énorme et choqué, chose immense derrière, au moins un `?!`, et toujours une flèche rouge ou un rond rouge (les deux si c'est lisible) sur le détail bizarre. Titre de 2 à 4 mots, zones sûres respectées, aucun visage caché.
 
+## Le modèle : `s001/plans.ts` (à lire en entier avant d'écrire) et la boîte `refonte/cite.ts`
+Ne jamais modifier `moteur/`. Ce qui sert à plusieurs films va dans `refonte/` : `cite.ts` est partagé (ne pas le changer, seulement l'utiliser) ; chaque lot range ses propres aides dans `refonte/lot-X.ts`.
+- `cite(M, x, { z0, z1, lum, haut, sol })` dans `decor` : grande ville serrée, avenue le long de z (chaussée de 11 m, trottoirs, façades à ±9,3 m), vitrines, enseignes néon, marquises, sol aux reflets colorés. `haut(dx, z)` impose une hauteur, `null` = rien ici (place, chose géante), `undefined` = au hasard. Poser la ville loin des lieux du moteur : x = 2000.
+- `vie(M, x, z, { l, autos, gens, linge, sansRoute })` à chaque plan de rue : circulation, passants, lampadaires, linge, oiseaux, vapeur.
+- `rue([x, 0, z])` : lumière de face et deux contre-jours colorés sur un groupe. `luneGeante`, `surLune`, `haute` (échelle lisible de loin).
+- Maillage propre : `new H3.Mesh(plein(geometrie), M.mats.pl)` avec les attributs `aC` (couleur) et `aE` (lueur, rugosité), comme `luneGeante`.
+- Limites : 46 000 blocs fixes, 16 000 sphères, 6 000 cylindres, 60 dalles seulement (les petites choses au sol vont dans `b`). Une façade ne reçoit que les fenêtres visibles.
+
+Ce que le film 1 a appris :
+- L'image 1 doit déjà remplir le cadre : champ serré (fov 45 à 50) au départ, puis on l'ouvre à 75-78 pendant la plongée (effet de vitesse), et on referme sur le héros.
+- Le héros est visible au plus tard à 2,7 s. Aucune image vide entre le décor et lui.
+- Après l'arrivée, on tourne autour de lui pour voir derrière lui le monde d'où l'on vient.
+- Tout sol, mur ou ciel nu sur plus d'un tiers de l'image est un défaut : baisser la caméra, mettre quelque chose au premier plan, remplir le fond.
+- Une pièce (chambre, cuisine, classe) se remplit dans `decor` : dessins au mur, guirlande lumineuse, tapis vif, fenêtre avec vue, objets qui racontent l'histoire.
+- La flèche ou le rond de la miniature ne touche ni le visage ni le titre ; le visage énorme est d'un côté, la chose immense de l'autre.
+
 ## Chose immense, trajet du drone, miniature
 | n° | Ouverture | Miniature : l1 / l2, repère rouge |
 |---|---|---|
