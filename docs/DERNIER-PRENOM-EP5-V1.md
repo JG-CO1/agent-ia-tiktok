@@ -24,3 +24,14 @@ Gabriel a demandé d'enchaîner les épisodes. Scénario prêt, fabrication apr�
 - **Le nouveau mystère** : l'oiseau d'ombre est vivant.
 - À fabriquer : la ville sans lumière (la même rue, néons éteints, lumière bleu nuit), la tour de l'horloge et sa vitre, la marée d'ombres (les silhouettes de l'épisode 3, en nombre), l'oiseau d'ombre.
 - Voix : aucune nouvelle. Ombres : Maël 10 m, Elma 2 m (toujours plus petite). Ni sang ni armes.
+
+## Version 2 (1er janvier 2027) : la tour
+Gabriel : « on sait pas où ils vont », « qu'ils rentrent dans une tour », « il change de lieu, il monte des escaliers », « trop répétitif ».
+
+- On voit le but dès le retour en arrière : la tour entière, le cadran jaune d'Elma tout en haut, puis la caméra tombe jusqu'à eux.
+- Un lieu et une couleur par moment, avec l'étage affiché : le hall (vert), l'escalier (rouge, 0 à 40), la galerie des ombres volées (vert d'eau, 40), les rouages (feu, 80), l'escalier du dehors (lune, 80 à 100), la chambre de l'horloge (violet, 100), le toit de Minuit (rouge sang).
+- Le toit montre ce qu'Elma raconte : Minuit n'arrive pas à prendre son ombre ; si Maël tombe, elle la donne.
+- Mêmes voix. Lieux : `souple/etages.ts` ; monter un escalier : `Marches` dans `acteur.py`.
+
+**À garder pour la suite :** montrer où ils vont avant d'y aller, et changer de lieu au moins toutes les 10 secondes environ.
+- **Ouverture (Gabriel) :** le tout premier plan est la tour, en drone. On arrive de très loin, on passe du haut au bas, puis on remonte jusqu'à l'horloge d'Elma pour montrer que c'est immense. La question de Maël est dite par-dessus, puis on coupe sur la vitre frappée (scène `drone`).
