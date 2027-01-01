@@ -80,3 +80,7 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 
 ## Miniatures « putaclic » (Gabriel, 1er janvier 2027)
 - Pour TOUTES les miniatures : gros texte rouge en « !!? » (liseré blanc, contour noir), rond rouge, flèche rouge, image penchée et angle de caméra abusé (très grand angle, au ras du sol). Outil : `scripts/miniatures/putaclic.py`. Il remplace la règle « texte blanc ou jaune ». Le texte reste vrai : il montre quelque chose qui est dans la vidéo.
+
+## Le Dernier Prénom : une musique de fond par scène (Gabriel, 1er janvier 2027)
+- Chaque scène a sa musique, selon l'émotion : combat = la funk de Gabriel (sa basse tombe pile sur le premier gros coup) ; émotion = piano et cordes ; drôle = cordes pincées ; entraînement = musique motivante ; plus tension, mystère et espoir. Outil : `scripts/longue/ambiance.py` (découpage par épisode dans `scenes`). Elle se pose en dernier, sur la vidéo sans musique, sans refaire les images.
+- La musique reste au moins 10 dB sous la voix. Le MP3 de la funk ne va jamais seul dans le dépôt.
