@@ -16,3 +16,13 @@ Référence de qualité : « La mer descendue du ciel » et « Le géant qui por
 - Modèle : `s060/plans.ts` (ouverture en trois plans, miniature).
 
 À faire valider par Gabriel sur le film témoin n° 60 avant de refaire les autres.
+
+## Retour de Gabriel sur le premier film témoin (n° 60, 1er janvier, 18 h 40)
+Couleurs et vivacité : « beaucoup mieux ». **Pas assez immersif** : « on voit que des plans un peu de près de un personnage à chaque fois. Il faut qu'il y ait une mise en scène à chaque fois. »
+
+Donc, pour chaque plan :
+- **Une mise en scène**, pas un portrait : le lieu, l'action et les autres réagissent ensemble. Qui fait quoi, où, et qu'est-ce qui change pendant le plan ?
+- **Trois profondeurs** : quelque chose au premier plan (épaule, rideau, clés, barreaux, passants), le sujet, et une vie derrière.
+- **Le personnage seul de près, au plus 1 plan sur 5**, réservé aux émotions fortes. Le reste : plans larges, à deux, par-dessus l'épaule, à travers une fenêtre, vus du dessus, en coupe de maison, ombres géantes.
+- **La caméra raconte** : elle suit, traverse, découvre, s'envole. Elle part d'un endroit et arrive ailleurs.
+- **Une image folle par scène** : les clés qui s'envolent, le labyrinthe de portes, l'ombre immense.
