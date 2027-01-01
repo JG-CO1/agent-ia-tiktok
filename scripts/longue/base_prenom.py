@@ -33,6 +33,19 @@ def dit(prise, avant, db, pan=0.0, loin=0.0, depuis=None, jusque=None):
     t += avant; pose(y, t, 1, pan); a = t; i = int(t * SR); VX[i:i + len(y)] += y / (abs(y).max() + 1e-9) * .5; MOTS.append({"qui": LIG[prise[:2]][0], "cle": prise[:2], "a": round(a, 3), "mots": [w for w in mots(prise, a - d0 / SR) if w[1] > a - .15 and w[1] < a + long / SR - .13]}); t += long / SR; REP.append((a, t)); NOTE.append((prise, round(a, 2), round(t, 2))); return a
 def ting(u, g=.5): pose(tinte(2349.3, 1.8), u, g, .15); pose(medailles(4, .4, int(u * 9)), u + .03, .2, .2)
 def clac(u, g, pan): pose(C.claque(int(u * 90), .08, 300, 2600, .018), u, g, pan); pose(partiels(210, .3, C.BOIS, .05), u, g * .7, pan); pose(C.basse(.2, 130, 70, .02, .05, 1.6), u, g * .6, pan)
+# --- les bruits de combat (depuis l'épisode 3)
+def vide(u, g=.5, pan=0.0): pose(C.fuse(int(u * 77) % 90, .17, 500, 2600), u - .1, g, pan); pose(tissu(int(u * 31) % 90, .16, 1500), u, g * .5, -pan)
+def frappe(u, g=.8, pan=0.0): pose(C.fuse(31, .16, 400, 2300), u - .15, .4 * g, pan); pose(C.coup_geant(33 + int(u) % 5), u, g, pan); pose(C.ventre(), u, g * .9, pan)
+def foule(u, d, g=.3):
+    for i in range(int(d * 26)): f = 320 + 260 * (i * 37 % 11) / 11; pose(filtre(blanc(int(.16 * SR), 700 + i), f, f * 3.1) * np.hanning(int(.16 * SR)), u + d * ((i * 61) % 97) / 97, g * (.5 + .5 * ((i * 17) % 7) / 7), -.8 + 1.6 * ((i * 29) % 13) / 13)
+def enseigne(u, g=1.0):
+    pose(C.coup_geant(32), u, g); pose(C.basse(1.2, 140, 30, .05, .4, 2.6), u, g); pose(verre(7, 1.5, 90), u, .8 * g); pose(verre(8, 1.2, 60), u + .12, .5 * g, .5); [pose(etincelle(20 + i), u + .05 + .13 * i, .5 * g, .7 - .2 * i) for i in range(8)]; [pose(partiels(190 + 90 * i, .7, [(1, 1, 1), (2.7, .6, .6), (4.3, .4, .4)], .03), u + .2 + .17 * i, .35 * g, -.4 + .2 * i) for i in range(5)]
+def tic(u, g=.4): pose(C.claque(int(u * 53) % 90, .03, 1500, 6000, .006), u, g); pose(partiels(1900, .12, C.BOIS, .02), u, g * .6)
+def tambour(a, b, pas=.34, g=.5):
+    """le cœur du combat : un tambour grave, un contretemps sec"""
+    for i in range(int((b - a) / pas)): u = a + i * pas; pose(C.basse(.32, 92 if i % 4 else 120, 42, .03, .1, 2.2), u, g * (1 if i % 4 == 0 else .6)); pose(C.claque(300 + i % 7, .05, 900, 5200, .012), u + pas / 2, g * .28, .3 - .6 * (i % 2))
+def gros(u, g=1.0, pan=0.0, n=1): frappe(u, g, pan); pose(C.mur_geant(), u + .02, .5 * g, pan); pose(C.basse(1.0, 150, 30, .05, .35, 2.6), u, .9 * g); [pose(C.pierre((i + 3 * n) % 9), u + .12 + .07 * i, .4 * g, -.5 + .25 * i) for i in range(5)]
+def caisses(u, g=.8, pan=0.0): pose(C.chute(), u, g, pan); [pose(partiels(170 + 60 * i, .35, C.BOIS, .05), u + .03 * i, .5 * g, pan + .1 * i - .2) for i in range(6)]; [pose(C.claque(70 + i, .1, 400, 4200, .02), u + .05 + .08 * i, .4 * g, pan) for i in range(5)]
 REPERES = {}
 def repere(nom, u): REPERES[nom] = round(float(u), 3); return u
 def rembobine(rew, fin):

@@ -1,26 +1,8 @@
 """Le Dernier Prénom, épisode 3 : les trois combats, avec le moteur du duel validé (duel.py : vrais coups captés, corps qui encaissent, téléportations).
    BASE_CMU=<captures> python3 scripts/mouvement/combats_quatre.py duel1|duel2|combat [--planche fichier.jpg]
    T = seconde de l'épisode − T0. E : vers +x, O : vers −x. Iris frappe toujours du côté où son ombre n'est pas."""
-import json, os, sys
-import duel
-from duel import *
-ici = os.path.dirname(os.path.abspath(__file__)) + "/../../video/public/mouvement/"; Q = json.load(open(ici + "paroles-quatre.json"))["reperes"]; E, O = np.pi / 2, -np.pi / 2; duel.ECH.update(costaud=1.16, sami=.97, iris=.98); TELES, VIDES = [], []; quoi = sys.argv[1]
-def tete(c, T, u, f, v=0.8, duree=0.5, haut=0.8): c.choc(T, {"crane": u * 13.5 * f + [0, haut, 0], "tete": u * 8.0 * f + [0, haut, 0], "cou": u * 5.2 * f, "torse": u * 3.4 * f, "dos2": u * 1.6 * f, "dos1": u * 0.8 * f, "mainG": [0, -2.5 * f, 0], "mainD": [0, -2.5 * f, 0]}, 0.86, duree, vrille=v * f, torsion=0.45 * v * f)
-def ventre(c, T, u, f, duree=0.55, v=0.0): c.choc(T, {"dos1": u * 6.4 * f, "dos2": u * 7.4 * f, "bassin": u * 3.8 * f, "torse": u * 1.8 * f + [0, 0.8 * f, 0], "crane": -u * 4.6 * f + [0, -1.6 * f, 0], "tete": -u * 3.6 * f + [0, -1.2 * f, 0], "mainG": -u * 5.5 * f, "mainD": -u * 5.5 * f}, 0.82, duree, torsion=v)
-def saute(c, A, Z, clip, tc, vers, xz):
-    """il disparaît en A, il est là en Z, déjà dans le geste"""
-    TELES.append([c.nom, round(A, 4), round(Z, 4)]); c.joue(clip, [(A + .02, tc - (Z - A - .02)), (Z, tc), (Z + 1.2, tc + 1.2)], vers=vers, ancre=(Z, "bassin", xz), coupe=True)
-def rate(T, att, dfn, m, clip, tc, dir, av=.3, ap=.24, fondu=.16, d=(0, 0, 0)):
-    """un vrai coup, de toutes ses forces, dans le vide"""
-    coup(T, att, dfn, m, "face", clip, [(T - av, tc - av), (T, tc), (T + ap, tc + ap)], dir=dir, force=0, touche=False, ik=0, decale=d, fondu=fondu)
-def decolle(c, T, T2, u, v, h, vr=0.0):
-    """il quitte le sol : la tête part plus vite que les pieds"""
-    Y_ = {"crane": 2.0, "tete": 1.8, "cou": 1.6, "torse": 1.4, "dos2": 1.22, "dos1": 1.1, "bassin": 1.0, "cuisse": .95, "jambe": .53, "pied": .09, "orteil": .03, "clav": 1.5, "bras": 1.4, "avb": 1.2, "main": 1.1}
-    c.vole(T, T2, {a: u * v * (.62 + .36 * (Y_.get(a) or Y_[a[:-1]])) + [0, h, 0] for a in ["crane", *J]}, vrille=vr)
-def esquive(c, T, cote=0, deg=4, bas=.05, recul=0.0, s=1):
-    c.plie(T - .17, deg, bas, .15, .05, .2, cote=cote)
-    if recul: c.recule(T - .14, (recul, 0), .07, .15)
-GARDE = ("14_01", 19.8)
+from coups import *
+Q = json.load(open(ICI + "paroles-quatre.json"))["reperes"]; duel.ECH.update(costaud=1.16, sami=.97, iris=.98); quoi = sys.argv[1]
 if quoi == "duel1":
     T0 = Q["duel1"] - .4; L = lambda k: Q[k] - T0; FIN = Q["duel2"] + .3 - T0; M = Combattant("mael", (-.62, 0), E, FIN); K = Combattant("costaud", (.66, 0), O, FIN); k1, k2 = L("k1"), L("k2")
     M.joue(*GARDE[:1], [(0, 19.8), (FIN, 19.8 + FIN)], vers=E, ancre=(0, "bassin", (-.62, 0))); M.danse(.1, k1 - .4); K.joue("14_02", [(0, 15.9), (1.2, 17.1)], vers=O, ancre=(0, "bassin", (.66, 0)))
@@ -63,21 +45,8 @@ if quoi == "combat":
     S.joue("105_26", [(c3 + .95, 3.0), (c4 - .55, 3.0 + c4 - c3 - 1.5)], vers=E, fondu=.4, ancre=(c4 - .6, "bassin", (xc - 1.7, 0))); M.joue("14_01", [(c4 - .62, 21.4), (c4 + .1, 22.1)], vers=O, fondu=.4, ancre=(c4, "bassin", (xc, 0)))
     u = coup(c4, S, M, "poingD", "menton", "17_10", [(c4 - .50, 17.58), (c4 - .22, 17.86), (c4, 18.06), (c4 + .35, 18.2), (c4 + 1.4, 18.6)], dir=E, force=3, fondu=.22); decolle(M, c4, c4 + 1.15, np.array([1., 0, 0]), 6.0, 4.3, .5); cs, LIEU = [M, S], (0, 0, -3.3)
     print("  repères : caisses", round(x1, 2), "deux", round(xa, 2), "trois", round(xb, 2), "il retombe", np.round(M.xz(c4 + 1.15), 2))
-rep = {k: float(v) for k, v in {}.items()}; R = cuire(cs, place=LIEU)
-vrais = [q for q in COUPS if q["force"] > 0]
-for q in vrais: q["p"] = [round(float(x), 3) for x in q["p"]]; q["T"] = round(float(q["T"]), 4)
-duel.COUPS[:] = vrais
-o = {"fps": FPS, "os": J, "parents": PAR, "repos": REPOS.round(4).tolist(), "coups": vrais, "reperes": {}, "pistes": {}, "teles": TELES}
-for n, (D, H) in R.items():
-    q = quat(D)
-    for i in range(1, len(q)): q[i] = np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -q[i], q[i])
-    import base64; o["pistes"][n] = {"n": len(q), "q": base64.b64encode(np.clip(np.round(q * 32767), -32767, 32767).astype("<i2").tobytes()).decode(), "h": base64.b64encode(np.round(H * 1000).astype("<i2").tobytes()).decode()}
+VOIT = []
 if quoi == "combat":   # Plume regarde, sur le trottoir : il est joué par acteur.py
     from acteur import Acteur
-    l = lambda k: z(Q[k]); P = Acteur("plume", int((FIN + .1) * FPS), [(0, dict(x=15.4, z=-6.7, cap=-25, tete=4, G=(.21, 1.08, .36), D=(-.15, 1.02, -.21)), .01), (l("L16") - .15, dict(dos=14, D=(-.30, 1.36, .40), tete=-4), .3), (l("F16") + .4, dict(D=(-.15, 1.02, -.21), dos=4), .5)], .88, parle=[(l("L16"), l("F16"))]); q = quat(P.Dm)
-    for i in range(1, len(q)): q[i] = np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -q[i], q[i])
-    o["pistes"]["plume"] = {"n": len(q), "q": base64.b64encode(np.clip(np.round(q * 32767), -32767, 32767).astype("<i2").tobytes()).decode(), "h": base64.b64encode(np.round(P.H * 1000).astype("<i2").tobytes()).decode()}
-json.dump(o, open(f"{ici}quatre-{quoi}.json", "w")); print("cuit :", quoi)
-if "--planche" in sys.argv:
-    import planche as pl; pl.COUL.update(costaud=((20, 150, 150), (0, 80, 80)), sami=((30, 160, 100), (0, 90, 50))); pl.ECHELLE = dict(costaud=1.16); pas = .1 if quoi != "combat" else .15
-    pl.planche(R, list(np.arange(0, FIN, pas)), sys.argv[sys.argv.index("--planche") + 1], 12, marques=vrais)
+    l = lambda k: z(Q[k]); P = Acteur("plume", int((FIN + .1) * FPS), [(0, dict(x=15.4, z=-6.7, cap=-25, tete=4, G=(.21, 1.08, .36), D=(-.15, 1.02, -.21)), .01), (l("L16") - .15, dict(dos=14, D=(-.30, 1.36, .40), tete=-4), .3), (l("F16") + .4, dict(D=(-.15, 1.02, -.21), dos=4), .5)], .88, parle=[(l("L16"), l("F16"))]); VOIT = [P]
+cuit(cs, LIEU, f"quatre-{quoi}", VOIT, .1 if quoi != "combat" else .15, FIN, dict(costaud=1.16))

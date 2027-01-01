@@ -12,7 +12,7 @@ from duel import DT, de_vec, detors, vise, deux_os, pose, quat, ry, unit, lisse
 
 ax = lambda a, i: de_vec(np.radians(a)[:, None] * np.eye(3)[i])
 S = {"G": 1, "D": -1}
-GABARIT = {"iris": "mael", "sami": "mael", "frere": "mael", "costaud": "minuit"}   # qui a le corps de qui
+GABARIT = {"iris": "mael", "sami": "mael", "frere": "mael", "petite": "elma", "costaud": "minuit"}   # qui a le corps de qui
 def boites(nom):
     """[(os, y0, y1, demi-largeur bas, haut, demi-profondeur bas, haut, z)] au repos"""
     tete = [("tete", 1.66, 2.12, .20, .20, .185, .185, 0)]

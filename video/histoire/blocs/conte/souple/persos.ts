@@ -42,7 +42,7 @@ const melC = (a: [number, number, number], b: [number, number, number], k: numbe
 const lis = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, Morceau[]>();
-export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : qui === "sami" ? sami() : qui === "frere" ? frere() : qui === "maelC" ? maelC() : iris(); cache.set(qui, m); return m; }
+export function morceaux(qui: string): Morceau[] { const v = cache.get(qui); if (v) return v; const m = qui === "mael" ? mael() : qui === "minuit" ? minuit() : qui === "spectre" ? spectre() : qui === "spectreN" ? spectre().map((x) => (x.nom === "cheveux" || x.nom === "couronne" ? { ...x, motif: 0, c: x.c.map((v) => v * 0.2) as Float32Array } : x)) : qui === "maelF" ? maelF() : qui === "homme" ? homme() : qui === "maman" ? maman() : qui === "plume" ? plume() : qui === "mamie" ? mamie() : qui === "elma" ? elma() : qui === "sami" ? sami() : qui === "frere" ? frere() : qui === "maelC" ? maelC() : qui === "maelD" ? maelD() : qui === "petite" ? petite() : qui === "samiV" ? teinte(sami(), { blouson: "#8E3CFF", manche: "#8E3CFF", casquette: "#22C7E8", pantalon: "#23263A" }) : qui === "samiJ" ? teinte(sami(), { blouson: "#F2B134", manche: "#F2B134", casquette: "#2A6FE0", tete: "#F0BE98", cou: "#F0BE98", bras: "#F0BE98", poing: "#F0BE98" }) : qui === "hommeR" ? teinte(homme(), { manteau: "#A82E4E", manche: "#A82E4E", epaulette: "#A82E4E", cheveux: "#17131F" }) : iris(); cache.set(qui, m); return m; }
 
 /** Le tronc : poitrine et taille, deux boîtes fondues, demi-largeurs l et t, demi-épaisseur p. */
 const tronc = (l: number, t: number, p: number, bas = 0.98): Champ => somme(0.03, galet([0, 1.415, -0.004], [l, 0.155, p], R0), galet([0, (1.33 + bas) / 2, -0.004], [t, (1.33 - bas) / 2, p * 0.94], R0));
@@ -190,6 +190,10 @@ function maelC(): Morceau[] {
   f.push(faire("cheveux", 5, somme(0.008, cal, ...M_.map(([a, b]) => pointe(a, b, 0.075, 0.035))), [-0.3, 1.66, -0.3], [0.3, 2.24, 0.28], 0.0115, TETE, (p) => melC(brun, feu, lis(0.085, 0.05, Math.hypot(p[0] - P6[0], p[1] - P6[1], p[2] - P6[2])))));
   return f;
 }
+/** Maël plein d'ombres volées : le blouson et les bandes virent au noir, il reste une braise dans les cheveux. */
+const maelD = (): Morceau[] => teinte(maelC(), { blouson: "#2A1420", bande: "#1B1A22", tee: "#14121E" });
+/** La petite sœur de Sami : six ans, un ciré rouge, la peau de son frère. */
+const petite = (): Morceau[] => teinte(elma().filter((m) => m.nom !== "echarpe"), { cire: "#E8503C", capuche: "#E8503C", manche: "#E8503C", tete: "#A8693F", cou: "#A8693F", poing: "#A8693F", cheveux: "#1A1214", elastiques: "#F2B134", jambe: "#1F9E6A" });
 /** Monsieur Minuit : haut-de-forme, long manteau noir doublé de violet, gants blancs, et sur lui les prénoms volés, en médailles d'or. */
 function minuit(): Morceau[] {
   const f: Morceau[] = [], peau = uni("#E9E4EC"), noir = uni("#17131F"), noir2 = uni("#221B30"), violet = uni("#7A2BE0"), blanc = uni("#F7F7FB"), or = uni("#FFC23A");
