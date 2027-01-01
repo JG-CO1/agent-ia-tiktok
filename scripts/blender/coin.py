@@ -162,8 +162,8 @@ def decor(t, secousse=0.0):
 
 def bec(t, p=(0, 0), cap=14, tilt=0.0, z=0.0, s=.46, roul=0.0):
     """le canard : penché autour du bord de son ventre"""
-    o = P.canard; o.scale = (s,) * 3; a = rad(tilt); c, d = math.cos(a), math.sin(a); o.rotation_mode = "QUATERNION"; q = Quaternion((0, 0, 1), rad(cap)); sol = max(math.hypot(.40 * d, .31 * c) - .30 * c, .27 - .74 * c, -.01)  # le ventre roule, puis la tête touche le sol
-    o.rotation_quaternion = q @ Quaternion((0, 1, 0), a) @ Quaternion((1, 0, 0), rad(roul)); o.location = V((*p, z + s * sol)) + q @ V((s * .30 * (a - d), 0, 0))
+    o = P.canard; o.scale = (s,) * 3; a = rad(tilt); c, d = math.cos(a), math.sin(a); o.rotation_mode = "QUATERNION"; q = Quaternion((0, 0, 1), rad(cap)); sol = max(math.hypot(.40 * d, .31 * c) - .30 * c, .27 - .74 * c, -.01)  # .076 : le ventre rond s'enfonce un peu, sinon il a l'air de flotter ;  # le ventre roule, puis la tête touche le sol
+    o.rotation_quaternion = q @ Quaternion((0, 1, 0), a) @ Quaternion((1, 0, 0), rad(roul)); o.location = V((*p, z + s * (sol - .076))) + q @ V((s * .30 * (a - d), 0, 0))
 
 def nord(a):
     """le terrain vide de la tour Nord : une patte de canard géante, des ruines, un panneau"""

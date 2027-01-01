@@ -133,7 +133,8 @@ def mere(t):
 
 PLANS = [(0, ouverture), (6.95, crie), (8.35, sue), (10.2, sourit), (12.05, eternue), (14.36, couche), (16.6, jouet), (19.3, derniere), (21.75, passe_quoi), (23.85, souviens), (25.5, pas_de_tour), (27.35, voila), (28.7, penche), (33.25, tombe), (35.5, cest_tout), (37.35, tremble), (39.9, ombre), (42.7, pas_de_lui), (45.45, mere)]
 def regle(t):
-    d, f = [q for q in PLANS if q[0] <= t + 1e-6][-1]; P.l1.data.color = (1, .85, .65); P.scene.render.use_motion_blur = f in (ouverture, mere)
+    d, f = [q for q in PLANS if q[0] <= t + 1e-6][-1]; P.l1.data.color = (1, .85, .65); bpy.data.objects["l.001"].data.energy = 0 if f is sourit else 9000  # ce projecteur détache l'ombre du canard en gros plan
+    P.scene.render.use_motion_blur = f in (ouverture, mere)
     for r, *_ in P.helicos: visible([r], True)
     for c in P.chars: c.hide_render = False
     f(t)
