@@ -37,3 +37,5 @@ Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits
 | 24 | Les chèvres dansent ! | Éthiopie, puis Londres | des chèvres dansent debout au clair de lune | tu te laisses croquer | un grain de café | ELLES ONT MANGÉ QUOI ?!?! | 4 min 54 | 3527 |
 
 Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.
+
+**Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000.
