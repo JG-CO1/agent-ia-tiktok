@@ -1,6 +1,6 @@
 # Épisode 3, « Quatre coups » (31 décembre 2026)
 
-**Validé par Gabriel le 1er janvier 2027.** Vidéo terminée (`output/dernier-prenom-ep3/`), en attente de son avis ; rien n'est publié sans son accord. Durée visée : 1 min 45. Suit la V4 (`DERNIER-PRENOM-SCENARIO-V4.md`) et la recette des épisodes 1 et 2.
+**Validé par Gabriel le 1er janvier 2027.** Retouches demandées par Gabriel le 1er janvier 2027 : combats (impact, vitesse, gestes, clarté) et images (personnages entiers, rue plus vivante, plans épiques) ; rien n'est publié sans son accord. Durée visée : 1 min 45. Suit la V4 (`DERNIER-PRENOM-SCENARIO-V4.md`) et la recette des épisodes 1 et 2.
 
 - **La question** : « Elle m'a battu en quatre coups. Alors pourquoi c'est elle qui pleure ? »
 - **La réponse** : Iris se bat pour récupérer son petit frère, gris, dans la file de Minuit. Elle compte les jours, elle aussi.
