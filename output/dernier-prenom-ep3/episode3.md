@@ -1,6 +1,6 @@
 # Le Dernier Prénom, épisode 3 : « Quatre coups » (version 2)
 
-**En attente de l'accord de Gabriel. Non publié.** Durée : 1 min 43. Scénario : `docs/DERNIER-PRENOM-EP3-V1.md`.
+**Validé par Gabriel. Non publié.** Durée : 1 min 43. Scénario : `docs/DERNIER-PRENOM-EP3-V1.md`.
 
 Retouches demandées par Gabriel le 1er janvier 2027 : combats (impact, vitesse, gestes, clarté) et images (personnages entiers, rue vivante, plans épiques).
 
