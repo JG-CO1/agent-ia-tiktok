@@ -40,4 +40,18 @@ Depuis `shorts/`, avec `export MODULES=$(realpath ../node_modules)` :
 2. `python3 outils/vues.py sNNN hook` → les 9 premières secondes ; et `python3 outils/vues.py sNNN 0.15` ou `0.95` pour voir le début et la fin des plans (rien ne se traverse, personne coupé).
 3. `python3 outils/vues.py sNNN im 30,60 0.5` : images précises en plus grand ; `im -1 0.5` : la miniature.
 4. `python3 outils/faire.py sNNN son` : le mixage passe ses contrôles.
+5. `python3 outils/relire.py sNNN` → `sorties/relire.jpg` : miniature, 5 premières images et un plan par vignette. C'est LA planche que le chef regarde pour accepter ou refuser.
 Corriger jusqu'à ce que tout soit propre, puis `touch sNNN/pret`. Ne PAS lancer `faire.py … film` ni `… voix` : le rendu final est fait par la file d'attente.
+
+## Ce que le chef refuse (retours des 25 premiers)
+- Image 1 « normale » : une classe vide, une statue immobile, un jardin. Il faut l'action impossible déjà en cours (la statue tourne la tête et fait « chut », l'étoile tombe en feu, le frigo croise les bras).
+- Miniature où le titre cache un visage : les yeux et la bouche de chaque personnage, même un bonhomme de neige, sont entiers sous le titre.
+- Deux plans de suite presque pareils, un plan vide de personnage sans raison, le ciel visible au-dessus d'un mur de pièce, un objet pointu qui sort du sol au premier plan, un plan de moins de 1 s hors accumulation voulue.
+- Ombre noire sur le visage du héros dans la miniature : ajouter une `lum` de face.
+
+## Pièges du moteur
+- `quartier` pose des collines jusqu'à 370 m : rien d'utile à ajouter au loin. - `rond()` veut rx ET ry, sinon rien ne s'affiche. - La barbe longue cache la bouche : barbe courte ou moustache pour un rôle qui parle beaucoup.
+- Modèles à copier selon le besoin : mer et bateau s004, s007, s016 ; désert s005 ; école et robot s008 ; voiture s009 ; foule de stade s015 ; chute et nuit s022 ; grande horloge s023.
+- `drone` : ombres en escalier si la caméra est proche, donner `rayon: 14`. - `regard` vers un point proche ou de côté tourne trop la tête : utiliser `tete`. - `teinte` colore aussi le motif.
+- `Crouch_Idle_Loop` cache le visage ; `Fixing_Kneeling` : mettre `u: 0.2`, et attention, un adulte s'y penche et cache l'enfant (préférer assis). - `ecris()` passe toujours devant tout : jamais derrière un personnage.
+- `groupe` ignore la hauteur des chapeaux : ajouter du recul. - Pièces sans plafond (murs de 3,9 m) : garder la caméra basse ou ajouter un plafond/mur dans `decor`. - `classe` : fenêtres toujours de jour. - `colline` : l'herbe est en cônes, énormes au premier plan. - `stade` : gradins latéraux vides.

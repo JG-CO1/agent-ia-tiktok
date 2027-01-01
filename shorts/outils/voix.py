@@ -6,7 +6,7 @@ import json, os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from synthe import SR, ecrit
-ep, mode = sys.argv[1:3]; X = json.load(open(f"{ep}/texte.json")); T, AV, AP = X["phrases"], X["avant"], X["apres"]; VIT = float(os.environ.get("VITESSE", "1.0"))
+ep, mode = sys.argv[1:3]; X = json.load(open(f"{ep}/texte.json")); T, AV, AP = X["phrases"], X["avant"], X["apres"]; CO = X0.get("ids", []) if (X0 := json.load(open(f"{ep}/coupe.json")) if os.path.exists(f"{ep}/coupe.json") else {}) else []; T = [p for p in T if p[0] not in CO]; VIT = float(os.environ.get("VITESSE", "1.0"))
 def lit(src, af="anull"): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-af", af, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, stdin=subprocess.DEVNULL).stdout, "<f4").astype(float)
 E, t = [], .15
 if mode == "estime":
@@ -18,7 +18,7 @@ if mode == "estime":
         E.append({"id": i, "qui": q, "t0": m[0][1], "t1": m[-1][2], "mots": m}); t = m[-1][2] + .22 + AP.get(i, 0)
 else:
     x, W = lit(sys.argv[3]), json.load(open(sys.argv[4])); out = np.zeros(int(560 * SR)); fo = int(.006 * SR); os.makedirs(f"{ep}/sorties", exist_ok=True); tmp = f"{ep}/sorties/_p.wav"
-    for (i, q, _), (j, M) in zip(T, W, strict=True):
+    for (i, q, _), (j, M) in zip(T, [w for w in W if w[0] not in CO], strict=True):   # coupe.json : phrases retirées après coup, sans repayer la voix
         assert i == j, (i, j)
         a, b = max(0, M[0][1] - .05), M[-1][2] + .12; y = x[int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f * 4:] *= np.linspace(1, 0, f * 4); co = []
         for k in range(len(M) - 1):   # les silences trop longs de la prise sont raccourcis
@@ -33,7 +33,7 @@ else:
         t += AV.get(i, 0); out[int(t * SR):int(t * SR) + len(z)] += z; m = [[w, round(t + pos(u), 3), round(t + pos(v), 3)] for w, u, v in M]
         E.append({"id": i, "qui": q, "t0": m[0][1], "t1": m[-1][2], "mots": m}); t = m[-1][2] + .16 + AP.get(i, 0)
 D = round(E[-1]["t1"] + 5.5, 2)   # fondu et écran de fin
-if mode != "estime" and D > 59.4:   # trop long : la voix est accélérée juste ce qu'il faut (1,15 au plus)
+if mode != "estime" and D > (59.4 if VIT == 1 else 59.75):   # trop long : la voix est accélérée juste ce qu'il faut (1,15 au plus)
     v = round(VIT * (D - 5.5) / 53.4, 3); assert VIT == 1 and v <= 1.15, f"trop long : {D} s, raccourcir le texte"; sys.exit(subprocess.run([sys.executable, *sys.argv], env={**os.environ, "VITESSE": str(v)}).returncode)
 if mode != "estime":
     ecrit(f"{ep}/sorties/_b.wav", out[:int(D * SR)], .8)
