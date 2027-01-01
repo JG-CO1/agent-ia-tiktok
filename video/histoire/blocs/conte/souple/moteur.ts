@@ -30,7 +30,7 @@ export type Config = {
   /** [n, mot, hauteur, qui (couleur gardée), durée, décalage à droite, en haut, taille de la tache 0..1] */ bd?: Array<[number, string, number, "mael" | "minuit" | "iris", number, number, number, number]>; suite?: number[]; enchaine?: number[];
   /** l'image passe en BD sans coup : [n0, n1, point, couleur gardée, taille] */ encres?: Array<[number, number, V3 | ((c: Cam3) => V3), "mael" | "minuit" | "iris", number]>; tings?: number[]; plans: (h: Outils) => Plan[]; mine: (q: string, n: number, t: number, choc: { v: number; force: number } | null) => Mine; aura: (q: string, n: number) => number; teinte?: Record<string, V3>;
   /** la rue est-elle déjà cassée ? secondes (négatives = c'est du passé) */ rue?: Partial<Secousses>; casse?: boolean; special?: (L: ListeO, t: number, cam: Cam3, n: number, h: Outils) => void; ombres?: (n: number, h: Outils, t: number) => OmbreVue[];
-  /** à l'intérieur : ni pluie ni rue */ dedans?: boolean; decor?: () => ListeO; eclaire?: (n: number, L: Eclairage) => Eclairage; echarpe?: (q: string, n: number) => boolean;
+  /** à l'intérieur : ni pluie ni rue */ dedans?: boolean; /** la rue sans sa vie : ni taxi, ni lanternes, ni étals */ morte?: boolean; decor?: () => ListeO; eclaire?: (n: number, L: Eclairage) => Eclairage; echarpe?: (q: string, n: number) => boolean;
   lampe?: (n: number, h: Outils) => number; brume?: (n: number) => number; /** la pluie : [quantité 0..1, son temps] ; un temps arrêté la fige en l'air */ pluie?: (n: number, t: number) => [number, number]; gris?: (q: string, n: number) => number; sans?: (q: string, n: number) => string[]; cache?: (q: string, n: number) => boolean; rond?: (n: number) => boolean; lumiere?: (n: number) => number;
 };
 export type SceneJouee = ReturnType<typeof moteur>;
@@ -118,7 +118,7 @@ function teleport(L: ListeO, t: number, cam: Cam3): void {
 }
   const RUE: Secousses = { doigt: 999, up: 999, onze: 999, ko: 999, vitre: 999, sol: 999, ...K.rue, tous: [...CHOCS.map(([a, c]): [number, number] => [a + GEL(c) * 0.5, (serie(c) ? 0.35 : 0.55) * Math.min(2.2, c.force)]), ...(K.rue?.tous ?? [])] };
   function effets(t: number, cam: Cam3): ListeO {
-    const L = liste(), T = corpsA(t), n = ou(t), feu = "#FFB050", vio = "#B070FF"; mots(L, t, cam); if (!K.dedans) vie(L, t, cam, RUE);
+    const L = liste(), T = corpsA(t), n = ou(t), feu = "#FFB050", vio = "#B070FF"; mots(L, t, cam); if (!K.dedans && !K.morte) vie(L, t, cam, RUE);
     if (K.acteurs.includes("minuit") && !absent("minuit", t) && !K.cache?.("minuit", n) && (K.rond?.(n) ?? true)) { const q = P("minuit", T, "bassin"); if (q[1] < 2.2) { cy(L, [q[0], 0.012, q[2]], [2.0, 0.004, 2.0], "#7A2BE0", "lum", undefined, null, 0.6, false); cy(L, [q[0], 0.015, q[2]], [1.9, 0.004, 1.9], "#141C54", "mouille", undefined, null, undefined, false); } }
     const [pk, pt] = K.pluie?.(n, t) ?? [1, t]; if (!K.dedans && pk > 0) pluie(L, pt + 40, cam, { n: Math.round(560 * pk), l: 0.8, k: 0.9, vent: [-0.14, 0, 0.05], v: 24 });
     if (K.acteurs.includes("mael")) for (const o of ["piedG", "piedD"] as const) for (let k = 0; k < 9; k++) { const s = Math.floor(T / 0.045 - k) * 0.045; if (s < 0.1) continue; const a = P("mael", s, o), b = P("mael", s - 0.045, o), v = Math.hypot(a[0] - b[0], a[2] - b[2]) / 0.045, y = (b[1] - a[1]) / 0.045; if (a[1] > 0.16 || v > 25 || (v < 1.7 && y < 1.4)) continue; eclabousse(L, [a[0], 0.02, a[2]], T - s, 4, 0.9 + 0.22 * Math.min(6, v), Math.round(s * 997) + (o === "piedG" ? 3 : 8)); }
