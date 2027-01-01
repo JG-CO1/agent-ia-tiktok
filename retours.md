@@ -36,5 +36,9 @@ Question posée : « Tu es d'accord pour que je fasse la voix de la longue 3 ave
 - Accord pour la voix ElevenLabs (Adina) de la longue 3 (ep013 à ep018 et liens003), environ 8 400 crédits. Ne vaut PAS pour les longues suivantes.
 - Relire le solde avant la demande, ouvrir les 2e sources et corriger les scripts AVANT : une seule prise.
 
-## Longue 4 : voix À DÉCIDER par Gabriel (question posée le 1er janv. 2027, pas encore de réponse)
+## Longue 4 : voix À DÉCIDER par Gabriel (question posée le 1er janv. 2027)
 « Six épreuves, l'humain contre les animaux ». Voix prévue : Léo (ElevenLabs), environ 8 300 crédits pour les sept passages. Ne fabriquer aucune voix avant que sa réponse soit écrite ici.
+Réponse du 1er janv. 2027 : « Non stop ». Pas d'accord pour la voix : n'en fabriquer aucune pour la longue 4 tant qu'un oui n'est pas écrit ici.
+
+## 1er janv. 2027 : nouveau rythme
+« tu créeras pas de vidéo tous les jours, tu créeras […] des vidéos toutes les semaines. […] dimanche au matin à 8h, tu commences à créer les vidéos et elles seront postées dans la semaine. »

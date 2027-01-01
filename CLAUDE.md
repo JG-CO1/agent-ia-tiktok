@@ -59,6 +59,7 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 - Miniatures : `src/lib/affiche.tsx` + `src/minis/index.tsx` (grand visage en haut, 2 à 4 mots au milieu, victime en bas).
 
 ## Rythme voulu (26 déc. 2026, remplace tout ce qui précède)
+**Depuis le 1er janv. 2027 : un seul passage par semaine, le dimanche matin.** Il fabrique la longue et ses shorts pour toute la semaine ; Gabriel les poste au fil des jours. Livrer avec un jour de publication conseillé par vidéo.
 Gabriel : « de nouvelles vidéos que du format long et après tu découpes shorts ». Donc :
 - **Plus aucun short fabriqué seul.** On fabrique une longue NEUVE (16:9, 5 à 10 min), puis on découpe les shorts dedans.
 - Neuve = sujet, script et mondes 3D jamais utilisés. Ne plus assembler d'anciens épisodes (la longue001 était un assemblage).
