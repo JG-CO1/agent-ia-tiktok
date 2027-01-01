@@ -10,6 +10,7 @@ class Ep:
     def p(s, i, k, cam=None, plus="", sub=(), flou=None, amb=None, corps=None):
         m = s._l(i, k); l = m[0]
         for a, b in sub: assert l.count(a) == 1, (i, k, l.count(a), a[:80]); l = l.replace(a, b)
+        if (cam or plus) and re.search(r"\(s, u\) => (?!\{)", l): h, c = l.split("(s, u) => ", 1); l = h + "(s, u) => { const r = " + c.rstrip()[:-2] + "; void r; return r; });"
         if cam or plus: j = l.rindex("return "); e = l.rindex("; }"); l = l[:j] + plus + (" " if plus else "") + ("return " + cam if cam else l[j:e]) + l[e:]
         if flou: l = re.sub(r"(; \})(, \d+)?\);(\s*)$", rf"\1, {flou});\3", l)
         if amb: l = re.sub(r"(plan\(\"[^\"]*\", \d+, [\d.]+, )(\{.*?\}|\w+)(, \()", lambda q: q[1] + amb + q[3], l, count=1)
