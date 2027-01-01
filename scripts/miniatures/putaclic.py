@@ -21,7 +21,7 @@ M = {
     "3b": ("ep3/miniature_b", ["C'EST PAS", "ELLE !!?"], 310, (635, 745, 165, 115), (250, 1180), -7, {"ep": 3, "t": 58.72, "qui": "mael", "pos": [1.3, .15, 1.7], "vers": [.75, 1.25, 0], "fov": 95}),
     "4a": ("ep4/miniature", ["C'EST PAS", "MON OMBRE !!?"], 330, (695, 775, 165, 130), (930, 1180), 6, {"ep": 4, "t": 75.6, "qui": "mael", "pos": [1.3, .15, 1.3], "vers": [-.35, 2.5, -1], "fov": 98}),
     "4b": ("ep4/miniature_b", ["IL EST GRIS", "!!?"], 310, (361, 785, 160, 160), (800, 1010), -6, {"ep": 4, "t": 54.9, "qui": "petite", "pos": [-1, .35, .75], "vers": [.35, 1.1, -.2], "fov": 88}),   # image prise sur la version 1 de l\'épisode : ne pas la refaire à cet instant
-    "5a": ("ep5/miniature", ["DERRIÈRE", "TOI !!?"], 330, (290, 1430, 215, 165), (610, 1090), 6, {"ep": 5, "t": 12.95, "qui": "mael", "pos": [.75, .2, -1.0], "vers": [-.1, 1.9, .6], "fov": 98}),
+    "5a": ("ep5/miniature", ["DERRIÈRE", "TOI !!?"], 330, (290, 1430, 215, 165), (610, 1090), 6, {"ep": 5, "t": 12.95, "qui": "mael", "pos": [.75, .2, -1.0], "vers": [-.1, 1.9, .6], "fov": 98}),   # image prise sur la version 2
     "5b": ("ep5/miniature_b", ["PARS", "!!?"], 400, (520, 985, 190, 170), (860, 1300), -6, {"ep": 5, "t": 4.0, "qui": "elma", "pos": [-.4, .45, 1.25], "vers": [.05, 1.4, 0], "fov": 92}),   # image prise sur la version 1 : ne pas la refaire à cet instant
 }
 
