@@ -1,0 +1,450 @@
+{
+ "titre": "Faux chocolat !",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "marchand": "xclXfpLYbMIBNgiHTm8S",
+  "choco": "FvmvwvObRqIHojkEGh5N",
+  "coyo": "R89ZQJowZAEgiPNyC3dQ",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "voisine": "t8BrjWUT5Z23DLLBzbuY",
+  "controleur": "TTtB1x9U8PF0Vgf20IAP",
+  "juge": "5Qfm4RqcAer0xoyWtoHC"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B3": 0.5,
+  "B9": 0.3,
+  "C1": 0.7,
+  "C4": 0.4,
+  "C11": 0.3,
+  "D1": 0.7,
+  "D6": 0.5,
+  "D7": 0.5,
+  "D8": 0.3,
+  "E1": 0.6,
+  "E5": 0.3,
+  "E10": 0.3,
+  "F1": 0.8,
+  "F8": 0.3,
+  "F11": 0.5,
+  "G1": 1.0,
+  "G3": 0.8,
+  "G4": 0.5,
+  "H1": 0.8,
+  "H5": 0.4,
+  "I1": 1.0,
+  "I4": 0.3,
+  "I5": 0.6,
+  "I6": 0.6,
+  "K1": 1.1
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B9": 0.3,
+  "C4": 0.2,
+  "C11": 0.3,
+  "D7": 1.0,
+  "D10": 0.4,
+  "E10": 0.3,
+  "F11": 0.8,
+  "G3": 0.6,
+  "G4": 1.0,
+  "H7": 0.4,
+  "I6": 0.9,
+  "I7": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Tout ce marché va être puni."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "On fouille les paniers. On fouille les sacs. On fouille même la dinde."
+  ],
+  [
+   "A4",
+   "n",
+   "Trente mille personnes, et plus personne n'a le droit de partir."
+  ],
+  [
+   "A5",
+   "n",
+   "Tout ça pour une chose plus petite que ton pouce."
+  ],
+  [
+   "A6",
+   "n",
+   "Alors, qu'est-ce que tu as fait ? Et qui a triché ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu vas vivre une journée chez les Aztèques, il y a cinq cents ans."
+  ],
+  [
+   "A8",
+   "n",
+   "Et regarde bien les mains des gens : le coupable est déjà passé devant toi."
+  ],
+  [
+   "B1",
+   "n",
+   "Il fait noir. Tu es serré contre les autres. Et ça sent le chocolat."
+  ],
+  [
+   "B2",
+   "n",
+   "Personne ne parle. Tout le monde attend son tour."
+  ],
+  [
+   "B3",
+   "n",
+   "Et soudain, une grande main t'attrape. Tu vois enfin le jour."
+  ],
+  [
+   "B4",
+   "marchand",
+   "Et voilà, petite ! Une matinée de travail, bien payée !"
+  ],
+  [
+   "B5",
+   "n",
+   "Elle, c'est Choco. C'est un vrai prénom aztèque. Elle a dix ans, et elle a porté des paniers depuis le lever du soleil."
+  ],
+  [
+   "B6",
+   "n",
+   "Maintenant, elle te tient bien serré. Elle a trop peur de te perdre."
+  ],
+  [
+   "B7",
+   "choco",
+   "Toi, je ne te lâche plus !"
+  ],
+  [
+   "B8",
+   "n",
+   "Son petit frère Coyo vous suit partout. Et il te regarde comme si tu étais un gâteau."
+  ],
+  [
+   "B9",
+   "n",
+   "Première chose bizarre : ici, tout le monde a envie de t'avoir."
+  ],
+  [
+   "C1",
+   "n",
+   "Ce marché s'appelle Tlatelolco. C'est le plus grand de tout l'empire."
+  ],
+  [
+   "C2",
+   "n",
+   "Il y a des perles, des plumes, des pots, des montagnes de tomates. Et des dindes, qui crient plus fort que les vendeurs."
+  ],
+  [
+   "C3",
+   "n",
+   "Mais cherche bien. Il manque quelque chose."
+  ],
+  [
+   "C4",
+   "n",
+   "Il n'y a pas une seule pièce de monnaie."
+  ],
+  [
+   "C5",
+   "n",
+   "Ici, on paie avec des graines de cacao. Oui, celles du chocolat."
+  ],
+  [
+   "C6",
+   "n",
+   "Une grosse tomate : une graine. Un œuf de dinde : trois graines. Une belle dinde : cent graines."
+  ],
+  [
+   "C7",
+   "coyo",
+   "Alors, ceux qui boivent du chocolat, ils boivent de l'argent ?"
+  ],
+  [
+   "C8",
+   "n",
+   "Exactement. Et c'est pour ça que le chocolat, c'est surtout pour les seigneurs, les grands guerriers et les riches marchands."
+  ],
+  [
+   "C9",
+   "n",
+   "Coyo, lui, n'en a jamais goûté. Il te regarde encore."
+  ],
+  [
+   "C10",
+   "choco",
+   "Arrête ! Il n'est pas à manger !"
+  ],
+  [
+   "C11",
+   "n",
+   "Deuxième chose bizarre : on te soulève, on te renifle, on te pince. Et toi, tu ne dis rien."
+  ],
+  [
+   "D1",
+   "mamie",
+   "Ma petite Choco ! Viens choisir ta tomate !"
+  ],
+  [
+   "D2",
+   "n",
+   "Elle, tout le monde l'appelle Mamie Tomate. Elle a de tout petits yeux, mais ils voient tout."
+  ],
+  [
+   "D3",
+   "n",
+   "Choco te pose dans sa main. Mamie Tomate te regarde. Elle te secoue près de son oreille."
+  ],
+  [
+   "D4",
+   "mamie",
+   "Hum. Il est bien léger, celui-là."
+  ],
+  [
+   "D5",
+   "n",
+   "Léger, toi ? Tu es un peu vexé."
+  ],
+  [
+   "D6",
+   "n",
+   "Et là, tu fais une seule chose. Une toute petite chose. Tu glisses."
+  ],
+  [
+   "D7",
+   "n",
+   "Crac."
+  ],
+  [
+   "D8",
+   "n",
+   "Plus un bruit. Même les dindes se taisent."
+  ],
+  [
+   "D9",
+   "mamie",
+   "Par tous les dieux ! Regardez ce qu'il a dans le ventre !"
+  ],
+  [
+   "D10",
+   "n",
+   "Tout le monde se penche sur toi. Et tout le monde a compris. Sauf toi."
+  ],
+  [
+   "E1",
+   "marchand",
+   "Au voleur ! Au tricheur ! Fermez le marché !"
+  ],
+  [
+   "E2",
+   "n",
+   "Celui qui crie le plus fort, c'est le marchand de cacao. Retiens bien ça."
+  ],
+  [
+   "E3",
+   "n",
+   "Alors, les contrôleurs arrivent. Toute la journée, ils marchent entre les vendeurs, et ils surveillent ce qu'on vend."
+  ],
+  [
+   "E4",
+   "n",
+   "Un pot qui triche sur la quantité ? Ils le cassent. Devant tout le monde."
+  ],
+  [
+   "E5",
+   "controleur",
+   "Personne ne sort ! On fouille tout !"
+  ],
+  [
+   "E6",
+   "n",
+   "On vide les paniers. On retourne les sacs. On regarde sous les chapeaux."
+  ],
+  [
+   "E7",
+   "n",
+   "On soulève la dinde. La dinde n'est pas d'accord."
+  ],
+  [
+   "E8",
+   "voisine",
+   "Mais laissez-la ! Elle n'a rien volé, c'est une dinde !"
+  ],
+  [
+   "E9",
+   "n",
+   "Et tout le monde te regarde de travers. Parce que sans toi, ils seraient déjà rentrés chez eux."
+  ],
+  [
+   "E10",
+   "n",
+   "Troisième chose bizarre : on fouille les gens. Mais toi, on te pose sur un coussin."
+  ],
+  [
+   "F1",
+   "n",
+   "Au bord du marché, il y a une grande maison. Dedans, dix ou douze juges. Leur travail, c'est de régler toutes les disputes du marché. Tout de suite."
+  ],
+  [
+   "F2",
+   "juge",
+   "Qui a apporté ça ici ?"
+  ],
+  [
+   "F3",
+   "n",
+   "Ça ? Toi, tu t'appelles ça ?"
+  ],
+  [
+   "F4",
+   "n",
+   "Mamie Tomate montre Choco. Choco montre le marchand de cacao. Et le marchand de cacao montre tout le monde."
+  ],
+  [
+   "F5",
+   "marchand",
+   "Moi ? Je suis le plus honnête du marché ! C'est la petite qui a triché !"
+  ],
+  [
+   "F6",
+   "n",
+   "Choco a les larmes aux yeux. Si personne ne la croit, elle ne pourra plus jamais travailler ici."
+  ],
+  [
+   "F7",
+   "n",
+   "Alors elle te regarde. Elle te regarde de très près. Et elle voit quelque chose."
+  ],
+  [
+   "F8",
+   "choco",
+   "Ses mains ! Regardez ses mains !"
+  ],
+  [
+   "F9",
+   "n",
+   "Les mains du marchand. Elles sont pleines de pâte blanche. Depuis le début."
+  ],
+  [
+   "F10",
+   "n",
+   "Le juge regarde la pâte sur ses doigts. Puis il regarde la pâte qui sort de ton ventre."
+  ],
+  [
+   "F11",
+   "juge",
+   "C'est la même."
+  ],
+  [
+   "G1",
+   "n",
+   "Tu croyais être un enfant, perdu dans un marché ?"
+  ],
+  [
+   "G2",
+   "n",
+   "Repense à tout. Le noir, serré contre les autres ? C'était un sac. Tu sens le chocolat. Tu tiens dans une main. Et Coyo rêve de te croquer."
+  ],
+  [
+   "G3",
+   "n",
+   "Tu es la graine de cacao."
+  ],
+  [
+   "G4",
+   "n",
+   "Et tu es une fausse."
+  ],
+  [
+   "H1",
+   "n",
+   "Ta peau est vraie. Mais quelqu'un t'a ouvert, tout doucement. Il a gardé le bon cacao pour lui. Et il t'a rempli avec autre chose."
+  ],
+  [
+   "H2",
+   "n",
+   "De la pâte de petites graines. De la cire. Ou même des morceaux de noyau d'avocat."
+  ],
+  [
+   "H3",
+   "n",
+   "Ensuite, il t'a refermé, et il t'a caché au milieu des vraies."
+  ],
+  [
+   "H4",
+   "n",
+   "Cette arnaque a vraiment existé. Des Aztèques l'ont racontée, et c'est écrit dans un livre qui a plus de quatre cents ans."
+  ],
+  [
+   "H5",
+   "n",
+   "Et voilà pourquoi tout le marché est puni avec toi. Si une seule graine est fausse, on se méfie de toutes les autres."
+  ],
+  [
+   "H6",
+   "n",
+   "Et si plus personne ne croit aux graines, plus personne ne peut rien acheter. Même pas une tomate."
+  ],
+  [
+   "H7",
+   "n",
+   "Choco, Coyo, Mamie Tomate et ce marchand, je les ai inventés. Mais l'argent en cacao, les fausses graines, les contrôleurs et les juges, c'est vrai."
+  ],
+  [
+   "I1",
+   "n",
+   "Le soir, le marché respire enfin. Le marchand a tout perdu : ses graines, et sa place."
+  ],
+  [
+   "I2",
+   "n",
+   "Choco a eu une vraie graine. Et la plus grosse tomate de Mamie Tomate."
+  ],
+  [
+   "I3",
+   "n",
+   "Et toi ? Toi, tu ne vaux plus rien du tout. Alors, Choco te pose à côté d'elle, au soleil."
+  ],
+  [
+   "I4",
+   "choco",
+   "Moi, je te garde. Tu vaux plus que cent dindes."
+  ],
+  [
+   "I5",
+   "n",
+   "Coyo regarde à gauche. Coyo regarde à droite."
+  ],
+  [
+   "I6",
+   "n",
+   "Croc."
+  ],
+  [
+   "I7",
+   "coyo",
+   "Beurk ! Mais c'est même pas du chocolat !"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, tu avais vu les mains du marchand ? Dis-le-moi en commentaire."
+  ]
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "titre": "Battus par des oiseaux",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "sid": "R89ZQJowZAEgiPNyC3dQ",
+  "pere": "OKpKhTrwN6S16IfQTHzZ",
+  "major": "TTtB1x9U8PF0Vgf20IAP",
+  "soldat": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {
+  "A7": 0.25,
+  "B1": 2.4,
+  "B4": 0.4,
+  "B7": 0.5,
+  "C1": 0.7,
+  "C6": 0.3,
+  "C7": 0.4,
+  "D1": 0.7,
+  "D3": 0.4,
+  "D7": 0.3,
+  "E1": 0.7,
+  "E3": 0.3,
+  "E6": 0.3,
+  "E7": 0.6,
+  "F1": 0.7,
+  "F4": 0.4,
+  "F7": 0.3,
+  "G1": 0.7,
+  "G3": 0.3,
+  "G7": 0.5,
+  "H1": 0.8,
+  "H3": 0.3,
+  "H5": 0.3,
+  "H6": 0.8,
+  "H8": 0.8,
+  "H9": 0.4,
+  "I1": 0.8,
+  "I4": 0.3,
+  "I6": 0.4,
+  "J1": 1.0,
+  "J4": 0.4,
+  "J5": 0.7,
+  "K1": 1.1
+ },
+ "apres": {
+  "A2": 0.35,
+  "A6": 0.2,
+  "B7": 0.9,
+  "B8": 0.3,
+  "C6": 0.3,
+  "D3": 0.3,
+  "D7": 0.3,
+  "E9": 0.5,
+  "F4": 0.9,
+  "F7": 0.3,
+  "G7": 0.6,
+  "H5": 1.0,
+  "H8": 0.6,
+  "H9": 1.0,
+  "I7": 0.4,
+  "J5": 0.9,
+  "J6": 0.5
+ },
+ "phrases": [
+  [
+   "A1",
+   "n",
+   "Cette armée vient de perdre une guerre. Contre des oiseaux."
+  ],
+  [
+   "A2",
+   "n",
+   "À cause de toi."
+  ],
+  [
+   "A3",
+   "n",
+   "Les soldats avaient un camion, deux mitrailleuses et dix mille balles."
+  ],
+  [
+   "A4",
+   "n",
+   "En face, il y avait des plumes. Et c'est tout."
+  ],
+  [
+   "A5",
+   "n",
+   "Pourtant, ce sont les soldats qui sont rentrés chez eux."
+  ],
+  [
+   "A6",
+   "n",
+   "Alors, comment des oiseaux ont battu une armée ? Et toi, qu'est-ce que tu as fait ?"
+  ],
+  [
+   "A7",
+   "n",
+   "Pour le savoir, tu pars en Australie, en mille neuf cent trente-deux."
+  ],
+  [
+   "A8",
+   "n",
+   "Cette histoire a l'air inventée. Elle est vraie. Et leur chef est déjà passé devant toi."
+  ],
+  [
+   "B1",
+   "n",
+   "Tu marches. Depuis des jours et des jours. Et derrière toi, il y a toute ta famille."
+  ],
+  [
+   "B2",
+   "n",
+   "Il fait chaud. La terre est rouge. Les petits ont soif."
+  ],
+  [
+   "B3",
+   "n",
+   "Toi, tu es le plus grand. Alors, tu marches devant. Et tu surveilles."
+  ],
+  [
+   "B4",
+   "n",
+   "Et d'un coup, tu t'arrêtes. Là-bas, il y a de l'eau. Et du blé. Du blé jusqu'au bout du monde."
+  ],
+  [
+   "B5",
+   "n",
+   "Mais entre l'eau et toi, il y a une clôture."
+  ],
+  [
+   "B6",
+   "n",
+   "Tu regardes à gauche. Tu regardes à droite. Et là, tu fais une seule chose. Une toute petite chose. Tu pousses."
+  ],
+  [
+   "B7",
+   "n",
+   "Crac."
+  ],
+  [
+   "B8",
+   "n",
+   "Voilà. Tu es passé. Et tu viens de déclencher une guerre."
+  ],
+  [
+   "C1",
+   "n",
+   "Dans cette ferme, il y a Sid. Il a neuf ans. C'est lui qui te voit le premier."
+  ],
+  [
+   "C2",
+   "sid",
+   "Oh ! T'es qui, toi ?"
+  ],
+  [
+   "C3",
+   "n",
+   "Tu le regardes. Il te regarde. Il te tend un bout de pain."
+  ],
+  [
+   "C4",
+   "n",
+   "Tu prends le pain. Et tu prends aussi le bouton de sa chemise."
+  ],
+  [
+   "C5",
+   "sid",
+   "Hé ! Mon bouton !"
+  ],
+  [
+   "C6",
+   "n",
+   "Première chose bizarre : tu viens d'avaler un bouton. Et tu te sens très bien."
+  ],
+  [
+   "C7",
+   "n",
+   "Le papa de Sid, lui, ne rigole pas. C'est un ancien soldat. Comme beaucoup de fermiers du coin."
+  ],
+  [
+   "C8",
+   "pere",
+   "Ma clôture ! Mon blé ! Ils ont tout écrasé !"
+  ],
+  [
+   "C9",
+   "n",
+   "Ils, ce sont les émeus. De très grands oiseaux, qui ne savent pas voler."
+  ],
+  [
+   "C10",
+   "n",
+   "Cette année-là, il y en a vingt mille. Et par les trous des clôtures, les lapins entrent aussi."
+  ],
+  [
+   "C11",
+   "pere",
+   "Des lapins ! Il ne manquait plus que les lapins !"
+  ],
+  [
+   "C12",
+   "n",
+   "Le blé, c'est tout ce que ces familles possèdent. Alors, elles vont demander de l'aide."
+  ],
+  [
+   "D1",
+   "n",
+   "Les fermiers vont voir le ministre de la Défense. Et ils lui demandent une chose incroyable."
+  ],
+  [
+   "D2",
+   "pere",
+   "Il nous faut des mitrailleuses. Contre les oiseaux."
+  ],
+  [
+   "D3",
+   "n",
+   "Et le ministre dit oui."
+  ],
+  [
+   "D4",
+   "n",
+   "Le deux novembre, l'armée arrive. Avec un major très sérieux."
+  ],
+  [
+   "D5",
+   "major",
+   "Des poulets géants ? Ce sera fini avant le goûter."
+  ],
+  [
+   "D6",
+   "n",
+   "Il prend ses jumelles. Il regarde la plaine."
+  ],
+  [
+   "D7",
+   "n",
+   "Deuxième chose bizarre : le premier qu'il voit, c'est toi. Et toi, tu l'avais vu bien avant."
+  ],
+  [
+   "E1",
+   "n",
+   "Les soldats se cachent. Ils visent. Ils ne font plus un bruit."
+  ],
+  [
+   "E2",
+   "n",
+   "Toi, tu lèves la tête. Et tu donnes l'alerte."
+  ],
+  [
+   "E3",
+   "n",
+   "Tout le monde part en courant. Mais pas ensemble. Dans tous les sens !"
+  ],
+  [
+   "E4",
+   "soldat",
+   "Major ! Ils se séparent ! Je vise lequel ?"
+  ],
+  [
+   "E5",
+   "major",
+   "Tous ! Visez-les tous !"
+  ],
+  [
+   "E6",
+   "n",
+   "Ça fait beaucoup de bruit. Ça fait beaucoup de poussière."
+  ],
+  [
+   "E7",
+   "n",
+   "Et quand la poussière retombe, la plaine est presque vide."
+  ],
+  [
+   "E8",
+   "soldat",
+   "Ils sont où ?"
+  ],
+  [
+   "E9",
+   "n",
+   "Derrière lui."
+  ],
+  [
+   "F1",
+   "n",
+   "Deux jours plus tard, le major a un plan. Il se cache près d'un point d'eau. Et il attend."
+  ],
+  [
+   "F2",
+   "n",
+   "Mille oiseaux arrivent. Mille ! Cette fois, c'est impossible de les rater."
+  ],
+  [
+   "F3",
+   "major",
+   "Attendez. Attendez. Maintenant !"
+  ],
+  [
+   "F4",
+   "n",
+   "Et la mitrailleuse se bloque."
+  ],
+  [
+   "F5",
+   "soldat",
+   "Euh, major ? Elle est coincée."
+  ],
+  [
+   "F6",
+   "n",
+   "Le temps de la réparer, presque tout le monde est déjà loin."
+  ],
+  [
+   "F7",
+   "n",
+   "Troisième chose bizarre : à chaque fois, quelqu'un prévient les oiseaux. Juste avant."
+  ],
+  [
+   "G1",
+   "n",
+   "Alors, le major a une idée encore plus folle. Il fait attacher la mitrailleuse sur un camion."
+  ],
+  [
+   "G2",
+   "major",
+   "Aucun oiseau ne va plus vite qu'un camion !"
+  ],
+  [
+   "G3",
+   "n",
+   "Si. Un émeu, ça court à cinquante kilomètres à l'heure. Comme une voiture en ville."
+  ],
+  [
+   "G4",
+   "n",
+   "Et un camion, dans un champ, ça saute partout. Impossible de viser."
+  ],
+  [
+   "G5",
+   "soldat",
+   "Major ! Je vais vomir !"
+  ],
+  [
+   "G6",
+   "n",
+   "Toi, tu cours juste à côté. Tu tournes la tête. Tu regardes le major dans les yeux."
+  ],
+  [
+   "G7",
+   "n",
+   "Et tu accélères."
+  ],
+  [
+   "H1",
+   "n",
+   "Le soir, les soldats comprennent enfin. Chaque groupe d'oiseaux a un chef."
+  ],
+  [
+   "H2",
+   "n",
+   "Un grand, avec des plumes noires. Pendant que les autres mangent, lui, il monte la garde. Et dès qu'un soldat approche, il prévient tout le monde."
+  ],
+  [
+   "H3",
+   "sid",
+   "Papa, je crois que je le connais."
+  ],
+  [
+   "H4",
+   "pere",
+   "Comment ça, tu le connais ?"
+  ],
+  [
+   "H5",
+   "sid",
+   "Il a mon bouton."
+  ],
+  [
+   "H6",
+   "n",
+   "Tu croyais être un enfant, perdu avec sa famille ?"
+  ],
+  [
+   "H7",
+   "n",
+   "Repense à tout. Tu marches devant. Tu surveilles. Tu cours plus vite qu'un camion. Et tu avales des boutons."
+  ],
+  [
+   "H8",
+   "n",
+   "Tu es l'oiseau."
+  ],
+  [
+   "H9",
+   "n",
+   "Tu es le chef des émeus."
+  ],
+  [
+   "I1",
+   "n",
+   "Le huit novembre, le ministre rappelle ses soldats. La guerre a duré six jours."
+  ],
+  [
+   "I2",
+   "n",
+   "Ils reviennent une deuxième fois, et là, ils visent mieux. Pour les oiseaux, ce n'était pas un jeu : presque mille sont morts."
+  ],
+  [
+   "I3",
+   "n",
+   "Mais ils étaient vingt mille. Et en décembre, l'armée est repartie pour de bon."
+  ],
+  [
+   "I4",
+   "n",
+   "Alors, pourquoi ils ont gagné ? Parce qu'ils couraient vite. Parce qu'ils se séparaient. Et parce que quelqu'un montait la garde."
+  ],
+  [
+   "I5",
+   "n",
+   "Et tu sais ce qui arrête vraiment les émeus ? Pas une armée."
+  ],
+  [
+   "I6",
+   "n",
+   "Une clôture. Mais une solide, cette fois."
+  ],
+  [
+   "I7",
+   "n",
+   "Sid, son papa et le bouton, je les ai inventés. Mais le ministre, les mitrailleuses, le camion et le chef aux plumes noires, c'est vrai."
+  ],
+  [
+   "J1",
+   "n",
+   "Et toi ? Un matin, tu reviens devant la ferme. La clôture est réparée. Toute neuve."
+  ],
+  [
+   "J2",
+   "n",
+   "Sid est de l'autre côté."
+  ],
+  [
+   "J3",
+   "sid",
+   "Dis, tu peux me rendre mon bouton ?"
+  ],
+  [
+   "J4",
+   "n",
+   "Tu le regardes. Tu réfléchis."
+  ],
+  [
+   "J5",
+   "n",
+   "Ploc."
+  ],
+  [
+   "J6",
+   "sid",
+   "Ah non ! Pas comme ça !"
+  ],
+  [
+   "K1",
+   "n",
+   "Et toi, à quel moment tu as compris qui tu étais ? Dis-le-moi en commentaire."
+  ]
+ ]
+}
