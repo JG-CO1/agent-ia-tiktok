@@ -3,7 +3,7 @@
 python3 scripts/shorts/animatique.py <dossier de voix> <sortie.mp4> <image@début> <image@début> …"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
-COUL = {"hugo": "FFFFFF", "david": "3FD8FF", "jeunot": "9BFF7A"}  # bleu, vert, rouge : ordre du format ASS
+COUL = {"hugo": "FFFFFF", "david": "3FD8FF", "jeunot": "9BFF7A", "adrien": "C6FF19", "adina": "4FD6FF", "clement": "4A4AFF"}  # bleu, vert, rouge : ordre du format ASS
 h = lambda t: "%d:%02d:%05.2f" % (t // 3600, t % 3600 // 60, t % 60)
 def sous_titres(J):
     """fichier ASS : trois mots au plus, le mot dit s'allume ; J["marges"] = [[début, fin, hauteur depuis le bas]] écarte le texte d'un objet à voir"""
@@ -26,5 +26,5 @@ if __name__ == "__main__":
     t = Path(tempfile.mkdtemp()); (t / "s.ass").write_text(sous_titres(J)); E, F = [], ""
     for i, (p, a) in enumerate(P):
         n = round(((P[i + 1][1] if i + 1 < len(P) else fin) - a) * 24); E += ["-i", p]; F += f"[{i}:v]scale=2160:-1,zoompan=z='1+0.10*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps=24,setsar=1[v{i}];"
-    F += "".join(f"[v{i}]" for i in range(len(P))) + f"concat=n={len(P)},ass={t}/s.ass:fontsdir={R}/video/public/fonts,format=yuv420p[v];[{len(P)}:a][{len(P) + 1}:a]amix=2:normalize=0,alimiter=limit=0.66:level=0[a]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *E, "-i", str(D / "voix.wav"), "-i", str(D / "effets.wav"), "-filter_complex", F, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "192k", "-t", str(fin), "-movflags", "+faststart", S], check=True)
+    F += "".join(f"[v{i}]" for i in range(len(P))) + f"concat=n={len(P)},ass={t}/s.ass:fontsdir={R}/video/public/fonts,format=yuv420p[v];[{len(P)}:a][{len(P) + 1}:a]amix=2:normalize=0,volume=5dB,alimiter=limit=0.52:level=disabled:attack=2:release=60[a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *E, "-i", str(D / "voix.wav"), "-i", str(D / "effets.wav"), "-filter_complex", F, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "320k", "-t", str(fin), "-movflags", "+faststart", S], check=True)
