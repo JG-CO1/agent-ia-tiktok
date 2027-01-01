@@ -18,3 +18,7 @@ export const croix = (p: V3, k: number, e = 1, r = 0) => { if (k <= 0) return; c
 /** la position d'un os d'acteur, avec décalage local */
 export const os = (M: Kit, n: string, b: string, p: V3 = [0, 0, 0]): V3 => { const h = (M.A[n].b as Record<string, H3.Object3D>)[b], v = h.localToWorld(h.position.clone().set(...p)); return [v.x, v.y, v.z]; };
 export { T, w, tube };
+/** courbe qui passe vraiment par tous les points (le drone d'un trou, d'une rue, d'une branche) */
+export const fil = (P: V3[], u: number): V3 => { const n = P.length - 1, t = borne(u) * n, i = Math.min(n - 1, Math.floor(t)), k = t - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(n, i + 2)]; return [0, 1, 2].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * k + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * k * k + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * k * k * k)) as V3; };
+/** vol de caméra le long de `fil` ; `frein` > 1 : file au départ, se pose à la fin */
+export const vol = (u: number, C: V3[], V: V3[], o: { fov?: number; fov2?: number; roulis?: number; frein?: number; rayon?: number; centre?: V3 } = {}) => { const e = 1 - (1 - borne(u)) ** (o.frein ?? 1.4), cam = fil(C, e), vise = fil(V, e); return { cam, vise, fov: mel(o.fov ?? 66, o.fov2 ?? o.fov ?? 56, e), roulis: (o.roulis ?? 0) * Math.sin(e * PI * 2) * (1 - e * 0.5), rayon: o.rayon, centre: o.centre, foyer: Math.hypot(cam[0] - vise[0], cam[1] - vise[1], cam[2] - vise[2]) }; };
