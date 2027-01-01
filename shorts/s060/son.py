@@ -1,0 +1,9 @@
+from bande import *
+base(secret=("10", 0))
+amb("nuit", 0, fin("4"), 1.5); amb("vent", 0, fin("2"), .7); amb("feu", m("5"), m("5", 9), .8); amb("vent", m("5", 9), fin("7"), 1.3); amb("dedans", m("8"), fin("8"), 1); amb("nuit", m("9"), fin("10"), .9); amb("dedans", m("11"), fin("11"), 1); amb("oiseaux", m("12"), fin("13"), 1.3); amb("foule", m("14"), m("14", 9), 1); amb("dedans", m("14", 9), fin("14"), .8); amb("oiseaux", m("15"), FE, .7)
+cles = lambda t, n=5, g=.07: [tinte(t + .07 * i, 2100 + 340 * ((i * 3) % 5), g, .22) for i in range(n)]
+souffle(.15, .5, 800, .12); cles(.1, 7, .09); [tinte(.5 + .28 * i, 523 * 1.122 ** i, .045, .4) for i in range(8)]; cles(m("1", 12), 9, .1); pas(m("2"), 7, .33, .1); cles(m("2", 3), 5); cles(m("2", 9), 4, .05); claque(m("3") + .25, .2, .05, (1500, 5000), .008); claque(m("3") + .7, .2, .05, (1200, 4500), .008); cles(m("4", 1), 3, .05)
+[claque(m("5") + .42 * i, .22, .08, (900, 4200), .02) for i in range(5)]; [tinte(m("5", 9) + .16 * i, 1800 - 130 * i, .05, .3) for i in range(9)]; rate(m("5", 12)); coeur(m("6", 1), 2, .22); grince(m("7") - .25, .5, .08)
+[claque(m("8", 9) + .17 * i, .16, .05, (1400, 6000), .01, .3) for i in range(7)]; grince(m("9"), .7, .11); coeur(m("9", 3), 1, .25); cordes(m("10"), (440, 554.4, 659.3, 880), .09, .09); [tinte(m("11", 3) + .4 * i, 2500, .05, .2) for i in range(3)]; souffle(m("11", 9), .6, 500, .08)
+[claque(m("12", 3) + .2 * i, .28, .07, (250, 1500), .02) for i in range(3)]; grince(m("12", 7), .5, .09); etincelles(m("13"), .05); [claque(m("14") + .12 * i, .1, .07, (200, 1200), .02, .6 * (-1) ** i) for i in range(5)]; tinte(m("14", 15), 1976, .1); etincelles(m("14", 17), .05); cles(m("15"), 6, .07); [claque(m("15", 2) + .2 * i, .13, .08, (200, 1100), .02) for i in range(4)]; cordes(m("16", 3), (523.3, 659.3, 784, 1046.5), .09, .1)
+mixe()

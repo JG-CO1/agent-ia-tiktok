@@ -8,14 +8,19 @@ if "voix" in E:
     run(PY, "outils/texte.py", ep); run("node", "outils/eleven.mjs", ep); run(PY, "outils/voix.py", ep, "pose", f"{S}/prise.wav", f"{S}/mots.json")
     run(PY, "outils/bouche.py", f"{S}/voix.wav", f"{ep}/minutage.json", "ecrit"); run(PY, "outils/bouche.py", f"{S}/voix.wav", f"{ep}/minutage.json", "juge")
 if "son" in E: son()
-if "film" in E:
-    son(); D = json.load(open(f"{ep}/minutage.json"))["duree"]; N = int(D * 30); X = json.load(open(f"{ep}/texte.json")); n = 4; c = [N * i // n for i in range(n + 1)]; assert D < 60
-    Q = [subprocess.Popen(["node", "outils/rendre.mjs", ep, "plage", f"{S}/t{i}.mp4", "1", str(c[i]), str(c[i + 1])], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(n)]
-    for q in Q: o = q.communicate()[0]; assert q.returncode == 0, o[-2000:]
-    print(o.strip().split("\n")[-1]); run("node", "outils/rendre.mjs", ep, "images", f"{S}/mini", "1", "-1"); open(f"{S}/liste.txt", "w").write("".join(f"file 't{i}.mp4'\n" for i in range(n)))
+if "film" in E or "finir" in E:   # « finir » : refait l'assemblage et les contrôles sans refaire les images
+    "film" in E and son(); D = json.load(open(f"{ep}/minutage.json"))["duree"]; N = int(D * 30); X = json.load(open(f"{ep}/texte.json")); n = 4; c = [N * i // n for i in range(n + 1)]; assert D < 60
+    if "film" in E:
+        Q = [subprocess.Popen(["node", "outils/rendre.mjs", ep, "plage", f"{S}/t{i}.mp4", "1", str(c[i]), str(c[i + 1])], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(n)]
+        for q in Q: o = q.communicate()[0]; assert q.returncode == 0, o[-2000:]
+        print(o.strip().split("\n")[-1]); run("node", "outils/rendre.mjs", ep, "images", f"{S}/mini", "1", "-1"); open(f"{S}/liste.txt", "w").write("".join(f"file 't{i}.mp4'\n" for i in range(n)))
     nom = re.sub(r"[^A-Z0-9]+", "_", unicodedata.normalize("NFD", X["titre"].upper()).encode("ascii", "ignore").decode()).strip("_"); L = f"../videos/shorts-janvier-2027/{ep[1:]}_{nom}"; os.makedirs(L, exist_ok=True); F = [f"{L}/{nom}.mp4", f"{L}/{nom}_SANS_MUSIQUE.mp4"]
-    run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{S}/liste.txt", "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", "30", f"{S}/v.mp4")
-    for f, w in zip(F, ("mixe", "mixe_sm")): run("ffmpeg", "-v", "error", "-y", "-i", f"{S}/v.mp4", "-i", f"{S}/{w}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", f)
+    "film" in E and run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{S}/liste.txt", "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", "30", f"{S}/v.mp4")
+    def crete(f): return float(re.findall(r"max_volume: (-?[\d.]+) dB", subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", f, "-vn", "-af", "aresample=192000,volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
+    for f, w in zip(F, ("mixe", "mixe_sm")):
+        for lim in (None, .5, .42, .35):   # l'encodage AAC fait parfois dépasser un son sec : on abaisse le plafond et on recommence
+            run("ffmpeg", "-v", "error", "-y", "-i", f"{S}/v.mp4", "-i", f"{S}/{w}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", *(["-af", f"aresample=192000,alimiter=limit={lim}:level=false:attack=1:release=60,aresample=48000"] if lim else []), "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", f)
+            if crete(f) <= -3.2: break
     from PIL import Image; im = Image.open(f"{S}/mini/000-1.jpg"); assert im.size == (1080, 1920); im.save(f"{L}/miniature.jpg", quality=92); assert os.path.getsize(f"{L}/miniature.jpg") < 2e6
     open(f"{L}/publication.txt", "w").write(f"TITRE\n{X['titre']}\n\nDESCRIPTION\n{X['desc']}\n\nHASHTAGS\n{X['tags']}\n\nGENRE\n{X['genre']}\n\nIMAGES ET VOIX : créées avec l'aide de l'IA (mention à activer).\n")
     for f in F:   # contrôles sur le fichier livré
