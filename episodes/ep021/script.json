@@ -17,12 +17,12 @@
   },
   {
    "id": "numero",
-   "t": "[234684|Deux, trois, quatre, six, huit, quatre]. Retiens-le, c'est une légende.",
+   "t": "[234684.|Deux, trois, quatre, six, huit, quatre.] Retiens-le, c'est une légende.",
    "apres": 0.24
   },
   {
    "id": "depart",
-   "t": "Octobre [2022|deux mille vingt-deux]. Il décolle d'Alaska. Direction l'Australie.",
+   "t": "Octobre [2022.|deux mille vingt-deux.] Il décolle d'Alaska. Direction l'Australie.",
    "apres": 0.24
   },
   {

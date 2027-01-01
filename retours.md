@@ -35,3 +35,6 @@
 Question posée : « Tu es d'accord pour que je fasse la voix de la longue 3 avec ElevenLabs (voix d'Adina) ? » Réponse : « Ok ».
 - Accord pour la voix ElevenLabs (Adina) de la longue 3 (ep013 à ep018 et liens003), environ 8 400 crédits. Ne vaut PAS pour les longues suivantes.
 - Relire le solde avant la demande, ouvrir les 2e sources et corriger les scripts AVANT : une seule prise.
+
+## Longue 4 : voix À DÉCIDER par Gabriel (question posée le 1er janv. 2027, pas encore de réponse)
+« Six épreuves, l'humain contre les animaux ». Voix prévue : Léo (ElevenLabs), environ 8 300 crédits pour les sept passages. Ne fabriquer aucune voix avant que sa réponse soit écrite ici.

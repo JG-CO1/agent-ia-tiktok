@@ -1,0 +1,6 @@
+import voix from "../../episodes/ep020/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {pA,pB,pC,pD,pE,pF,pF2,pG,pH,pI,pJ,pK,pL,pM,pN,pO,pP,pP2,pQ,pR,pR2,pS,pS2} from "./actes";
+/** Le cercope, la catapulte verte. */
+export const {Film:Film020,DUREE:D020}=film(voix as Voix,({deb,mot})=>[[0,pA,"parti",1.25,-0.4],[deb("qui")-0.05,pB,"qui",1.3,-0.6],[deb("mousse")-0.05,pC,"mousse",1.35,-0.6],[deb("crachat")-0.05,pD,"crachat",1.3,-0.6],[deb("saut")-0.05,pE,"saut",1.25,-0.4],[deb("bof")-0.05,pF,"bof",1.25,-0.6],[mot("bof","Sauf")-0.08,pF2,"bof",1.2,-0.4],[deb("toi")-0.05,pG,"toi",1.25,-0.4],[deb("elan")-0.05,pH,"elan",1.3,-0.6],[deb("secret")-0.05,pI,"secret",1.3,-0.4],[deb("arc")-0.05,pJ,"arc",1.4,-0.6],[deb("matiere")-0.05,pK,"matiere",1.35,-0.4],[deb("plie")-0.05,pL,"plie",1.35,-0.4],[deb("catapulte")-0.05,pM,"catapulte",1.35,-0.4],[deb("fusee")-0.05,pN,"fusee",1.3,-0.4],[deb("pommes")-0.05,pO,"pommes",1.35,-0.4],[deb("quatre")-0.05,pP,"quatre",1.3,-0.4],[mot("quatre","Et")-0.08,pP2,"quatre",1.3,-0.6],[deb("puce")-0.05,pQ,"puce",1.3,-0.4],[deb("cirque")-0.05,pR,"cirque",1.3,-0.6],[mot("cirque","Lui")-0.08,pR2,"cirque",1.3,-0.6],[deb("score")-0.05,pS,"score",1.25,-0.4],[mot("score","Tu")-0.08,pS2,"score",1.3,-0.4]],pA);

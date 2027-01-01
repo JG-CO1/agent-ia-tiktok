@@ -1,0 +1,6 @@
+import voix from "../../episodes/ep021/voix.json";
+import {film} from "../lib/film";
+import type {Voix} from "../lib/ecran";
+import {pA,pA2,pB,pC,pD,pE,pF,pF2,pG,pH,pI,pJ,pK,pL,pM,pN,pO,pP,pQ,pR,pR2,pS,pS2} from "./actes";
+/** La barge rousse, onze jours sans se poser. */
+export const {Film:Film021,DUREE:D021}=film(voix as Voix,({deb,mot})=>[[0,pA,"onze",1.25,-0.3],[mot("onze","cinq")-0.08,pA2,"onze",1.3,-0.3],[deb("qui")-0.05,pB,"qui",1.35,-0.6],[deb("numero")-0.05,pC,"numero",1.25,-0.4],[deb("depart")-0.05,pD,"depart",1.35,-0.6],[deb("vide")-0.05,pE,"vide",1.15,-0.4],[deb("pause")-0.05,pF,"pause",1.3,-0.6],[mot("pause","S'il")-0.08,pF2,"pause",1.3,-0.4],[deb("palme")-0.05,pG,"palme",1.35,-0.6],[deb("nuit")-0.05,pH,"nuit",1.35,-0.4],[deb("endessous")-0.05,pI,"endessous",1.25,-0.4],[deb("avion")-0.05,pJ,"avion",1.25,-0.6],[deb("comment")-0.05,pK,"comment",1.35,-0.4],[deb("quart")-0.05,pL,"quart",1.3,-0.4],[deb("coeur")-0.05,pM,"coeur",1.3,-0.4],[deb("voiture")-0.05,pN,"voiture",1.35,-0.6],[deb("poids")-0.05,pO,"poids",1.35,-0.4],[deb("distance")-0.05,pP,"distance",1.2,-0.4],[deb("record")-0.05,pQ,"record",1.25,-0.4],[deb("tasmanie")-0.05,pR,"tasmanie",1.3,-0.6],[mot("tasmanie","Personne")-0.08,pR2,"tasmanie",1.25,-0.6],[deb("score")-0.05,pS,"score",1.25,-0.4],[mot("score","Et")-0.08,pS2,"score",1.3,-0.6]],pA);

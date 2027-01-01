@@ -19,6 +19,8 @@ import {Film016, D016} from "./ep016";
 import {Film017, D017} from "./ep017";
 import {Film018, D018} from "./ep018";
 import {Film019, D019} from "./ep019";
+import {Film020, D020} from "./ep020";
+import {Film021, D021} from "./ep021";
 import {Liens003, DL3} from "./liens003";
 import {Liens002, DL2} from "./liens002";
 import {Liens001, DL1} from "./liens001";
@@ -47,7 +49,9 @@ const Racine:React.FC=()=><>
   <Composition id="ep017" component={Film017} width={1080} height={1920} fps={30} durationInFrames={Math.round(D017*30)} defaultProps={{}}/>
   <Composition id="ep018" component={Film018} width={1080} height={1920} fps={30} durationInFrames={Math.round(D018*30)} defaultProps={{}}/>
   <Composition id="ep019" component={Film019} width={1080} height={1920} fps={30} durationInFrames={Math.round(D019*30)} defaultProps={{}}/>
-  {([["ep019-large",Film019,D019],["liens003-large",Liens003,DL3],["ep018-large",Film018,D018],["ep017-large",Film017,D017],["ep016-large",Film016,D016],["ep015-large",Film015,D015],["ep014-large",Film014,D014],["ep013-large",Film013,D013],["liens002-large",Liens002,DL2],["ep012-large",Film012,D012],["ep011-large",Film011,D011],["ep010-large",Film010,D010],["ep009-large",Film009,D009],["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{suite:true}}/>)}
+  <Composition id="ep020" component={Film020} width={1080} height={1920} fps={30} durationInFrames={Math.round(D020*30)} defaultProps={{}}/>
+  <Composition id="ep021" component={Film021} width={1080} height={1920} fps={30} durationInFrames={Math.round(D021*30)} defaultProps={{}}/>
+  {([["ep019-large",Film019,D019],["ep020-large",Film020,D020],["ep021-large",Film021,D021],["liens003-large",Liens003,DL3],["ep018-large",Film018,D018],["ep017-large",Film017,D017],["ep016-large",Film016,D016],["ep015-large",Film015,D015],["ep014-large",Film014,D014],["ep013-large",Film013,D013],["liens002-large",Liens002,DL2],["ep012-large",Film012,D012],["ep011-large",Film011,D011],["ep010-large",Film010,D010],["ep009-large",Film009,D009],["ep008-large",Film008,D008],["ep007-large",Film007,D007],["ep006-large",Film006,D006],["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{suite:true}}/>)}
   <Composition id="longue001" component={Longue001} width={1920} height={1080} fps={30} durationInFrames={DL}/>
   <Still id="mini-longue001" component={MiniLongue001} width={1920} height={1080}/>
   <Still id="mini-longue003" component={MiniLongue003} width={1920} height={1080}/>

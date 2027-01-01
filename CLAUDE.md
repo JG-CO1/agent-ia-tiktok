@@ -103,7 +103,15 @@ Bilan : `episodes/longue003/ETAT.md`. Décors neufs : `silence.tsx` (`Chambre` 5
 Autres décors : `tribunes.tsx` (grand stade, foule), `noir.tsx` (`Sonar` : décor en points allumé par les clics, cachalot, calamar, fusée), `pasdetir.tsx` (aube, panache, trombes d'eau), `volcan.tsx` (mer, volcan, navire, île, `TerreOnde`, baromètre). Raccourcis : `regie.tsx` (`cam`, `T3`).
 Outils neufs : `tools/montage.py` écrit `index.tsx` depuis une liste courte ; `tools/partition.py` écrit `son.json` depuis `partition.txt` (bruitages `clic` et `coeur` en plus).
 
+## Longue 4, « six épreuves contre les animaux » (EN CHANTIER, commencée le 1er janv. 2027)
+Avancement : `episodes/longue004/ETAT.md`. Décors neufs : `bousier.tsx` (`Prairie` 3 teintes, `Galerie` de terre vue de côté, `Boulevard` 2 teintes, `Bousier`, `Bus`, `Bouse`), `canopee.tsx` (`Canopee` 3 teintes, `Cercope`, `ArcSaut`, `Mousse`, `Toits`, `Catapulte`, `Chapiteau`, `Puce`, et `Score` = le panneau de score commun aux six épreuves), `migration.tsx` (`Large` 3 heures du jour, `Barge`, `Alaska`, `Plage`, `Cabine` d'avion, `Auto`, `SiegeA`).
+
 ## Pièges déjà réglés
+- `NAV` ne survit pas d'une commande à l'autre : refaire `. tools/navigateur.sh; export NAV` dans la même commande que `images.mjs`, sinon il essaie de télécharger un navigateur et échoue.
+- Nombre en fin de phrase : mettre le point DANS les crochets (`[400.|Quatre cents.]`), sinon le sous-titre affiche « 400 . ».
+- Bête vue de profil en vertical : recul 1,4 à 1,6, sinon la tête sort du cadre.
+- Personnage qui saute très haut : faire suivre la caméra (position calculée à chaque image), pas deux clés de `cam`.
+- Jamais de titre 3D blanc sur ciel clair ni sur jaune : rouge, ou encre.
 - Session redémarrée pendant un rendu : les morceaux finis restent. Effacer les dossiers `verrou` et `.paquet-p*`, relancer `passage.sh`.
 - Finir un short pendant que deux rendus tournent prend 8 à 10 min : le lancer en arrière-plan.
 - Longue de 7 min 48 et 6 shorts : environ 3 h 30 de rendu avec deux files.
