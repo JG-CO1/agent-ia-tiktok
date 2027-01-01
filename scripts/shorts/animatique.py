@@ -6,8 +6,8 @@ from pathlib import Path
 COUL = {"hugo": "FFFFFF", "david": "3FD8FF", "jeunot": "9BFF7A"}  # bleu, vert, rouge : ordre du format ASS
 h = lambda t: "%d:%02d:%05.2f" % (t // 3600, t % 3600 // 60, t % 60)
 def sous_titres(J):
-    """fichier ASS : trois mots au plus, le mot dit s'allume"""
-    A = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 2", "[V4+ Styles]", "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Bold", "Style: S,Inter Display Black,88,&H00FFFFFF,&H000A0708,1,9,0,2,40,40,430,0", "[Events]", "Format: Layer,Start,End,Style,Text"]
+    """fichier ASS : trois mots au plus, le mot dit s'allume ; J["marges"] = [[début, fin, hauteur depuis le bas]] écarte le texte d'un objet à voir"""
+    A = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 2", "[V4+ Styles]", "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Bold", "Style: S,Inter Display Black,88,&H00FFFFFF,&H000A0708,1,9,0,2,40,40,430,0", "[Events]", "Format: Layer,Start,End,Style,MarginV,Text"]
     for l in J["lignes"]:
         G = []
         for m in l.get("mots", []):
@@ -18,7 +18,7 @@ def sous_titres(J):
             bout = G[i + 1][0][1] if i + 1 < len(G) else l["b"] + .15
             for k in range(len(g)):
                 u, v = g[k][1], g[k + 1][1] if k + 1 < len(g) else bout
-                A.append("Dialogue: 0,%s,%s,S,%s" % (h(u), h(v), " ".join(("{\\1c&H%s&}" % (COUL[l["voix"]] if j <= k else "B8B0AC")) + w[0] for j, w in enumerate(g))))
+                A.append("Dialogue: 0,%s,%s,S,%d,%s" % (h(u), h(v), next((c for a, b, c in J.get("marges", []) if a <= g[0][1] < b), 0), " ".join(("{\\1c&H%s&}" % (COUL[l["voix"]] if j <= k else "B8B0AC")) + w[0] for j, w in enumerate(g))))
     return "\n".join(A)
 
 if __name__ == "__main__":
