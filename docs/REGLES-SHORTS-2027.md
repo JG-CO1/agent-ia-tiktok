@@ -18,6 +18,10 @@ Rinto et Maël continuent, mais pour une **autre** chaîne YouTube. Les vidéos 
 
 Toujours valable : idée, accroche, texte et images validés avant la voix et le rendu ; rien de publié et aucune dépense sans son oui ; jamais « Dans cette ville… » ; bouche calée sur la voix.
 
+## Semaine du 1er janvier 2027 (Gabriel, à la voix)
+
+Au moins 50 Shorts, idéalement 100, fabriqués **sans attendre de validation** et livrés par lots (titre, description, hashtags, miniature). Le moteur rapide des vidéos longues remplace Blender. Ni sang ni armes. Rien de publié, aucun achat.
+
 ## Idées proposées le 31 décembre (attendent son choix)
 | Titre | Genre | Première image | Question | Fin |
 |---|---|---|---|---|
