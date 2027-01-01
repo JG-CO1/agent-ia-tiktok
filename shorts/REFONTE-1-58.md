@@ -108,3 +108,11 @@ Ce que le film 1 a appris :
 1. L'autre session améliore le moteur commun (`claude/shorts-films-59-100`) : ville dense, néons, sol mouillé, matières. Ne pas toucher `moteur/` ici.
 2. Dès qu'il est poussé : le récupérer, refaire d'abord le film 001 comme modèle, puis les autres par lots.
 3. Chaque film refait : enlever `livre` et `vu`, `vues.py`, `relire.py`, acceptation, file de calcul, lot envoyé. Les anciens films restent dans l'historique git.
+
+## Style : en attente du choix de Gabriel (1er janvier, 19 h 34 UTC)
+Gabriel, à la voix, dans l'autre session, après le film 60 : « Attends, attends, j'ai créé des serveurs qui soient plus Roblox. Ils sont encore plus Roblox que ça. Là, on est plus trop dans le Roblox, tu vois? »
+Trois styles proposés : A (actuel), B (décor en blocs), C (décor et personnages en blocs). Réglage `BLOC=0, 1 ou 2` au lancement de `rendre.mjs`, sur la branche `claude/shorts-films-59-100`, pas encore repris ici. Essayé sur les films 1, 18 et 31 : rien ne casse, sauf des chaussures blanches mal dessinées en style C (film 31, image 1400).
+La file de rendu est arrêtée jusqu'au choix. La mise en scène des films continue, elle ne dépend pas du style.
+
+### Suite (19 h 41 UTC) : style D
+Gabriel, à la voix : « Tu regardes les shorts les plus connus, genre Roblox comme nous, tu vois? Et tu t'inspires des décors. » L'autre session en a tiré le style D (`BLOC=3`, maintenant par défaut dans `rendre.mjs`, moteur repris ici) : personnages en six blocs, visage à plat, décor de jouet en matières propres. Essayé sur les films 1, 18 et 31 : tout fonctionne. Validé par Gabriel le 1er janvier à 19 h 45 UTC, par écrit : « Oui, style D partout ». Les bras sont épais : vérifier qu'ils ne cachent ni visage ni objet (mains au visage : épaule à -1,15 au plus).
