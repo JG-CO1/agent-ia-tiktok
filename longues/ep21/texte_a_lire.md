@@ -5,10 +5,10 @@
 
 Tout ce village doit porter une montagne de pommes de terre.  
 À cause de toi.  
+Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 Hier, il en fallait dix sacs. Ce matin, il en faut cent.  
 Personne n'a crié. Personne n'a volé. Toi, tu as juste glissé. De la largeur d'une main.  
 Et maintenant, les grands-mères portent. Les enfants portent. Même le lama fait la tête.  
-Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 Pour le savoir, tu pars dans les montagnes du Pérou, chez les Incas, il y a plus de cinq cents ans.  
 Et regarde bien tout ce qui pend. La réponse est accrochée quelque part.  
 
@@ -20,6 +20,7 @@ Ici vit Illa. Elle a neuf ans. Elle sait courir, elle sait filer la laine, et el
 **SON PÈRE :** Dix, comme d'habitude. Pour la maison de l'empereur.  
 Première chose bizarre : chez les Incas, il n'y a pas d'argent. L'impôt, on le paie en travaillant.  
 On construit des routes. On cultive. On tisse. Et on remplit les grandes réserves de l'empereur.  
+Alors, qui es-tu ?  
 
 ## Le maître des cordes
 
@@ -39,6 +40,7 @@ Un autre coureur attend déjà. Il t'attrape. Il repart. Puis un autre. Puis un 
 Tu voles de main en main. Tu descends. Tu montes. Tu sautes. Et on tire un peu sur toi.  
 Et là, tu fais une seule chose. Une toute petite chose.  
 Tu glisses vers le haut.  
+Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 
 ## La punition
 

@@ -7,10 +7,10 @@
 # L'accroche
 A1 n Deux armées se battent. Et d'un coup, il n'y a plus de soleil.
 A2 n À cause de toi.|.35
+A6 n Qui peut éteindre le soleil sans le faire exprès ?|.2
 A3 n Les chevaux s'arrêtent. Les oiseaux vont se coucher. Et pourtant, la journée n'est pas finie.
 A4 n Des milliers de soldats lâchent leurs armes. Parce que tu es passée.
 A5 n Et le plus fou, c'est que tu n'as rien vu. Tu passais, c'est tout.
-A6 n Qui peut éteindre le soleil sans le faire exprès ?|.2
 .25 A7 n Pour le savoir, tu pars en Turquie, il y a plus de deux mille six cents ans.
 A8 n Et écoute bien ce qu'un garçon te dit, le soir. C'est un gros indice.
 # La promenade
@@ -19,6 +19,7 @@ B2 n Tu es toute ronde. Parfois toute fine. Ça dépend des soirs.
 B3 n En bas, un garçon te fait signe. C'est Nino. Il a dix ans. Il garde les chevaux de l'armée.
 B4 nino Bonsoir ! Tu es bien maigre, aujourd'hui !
 .3 B5 n Première chose bizarre : tout le monde te connaît. Et personne ne t'a jamais touchée.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # La guerre
 .7 C1 n Mais en bas, ça va mal. Deux peuples se font la guerre. Les Lydiens, et les Mèdes.
 C2 n Ils se battent depuis cinq ans. Un coup, c'est l'un qui gagne. Un coup, c'est l'autre.
@@ -33,6 +34,7 @@ D3 n Ça court. Ça crie. La poussière monte. Personne ne regarde le ciel.
 D4 n Et toi, là-haut, tu avances. Comme d'habitude. Un tout petit peu de travers.
 .5 D5 n Et là, tu fais une seule chose. Une toute petite chose.
 .6 D6 n Tu passes devant.|.9
+.4 Q2 n Qui peut éteindre le soleil sans le faire exprès ?|.5
 # Le noir
 .5 E1 n La lumière devient grise. Puis bleue. L'air devient froid.
 E2 soldat Qui a éteint ?

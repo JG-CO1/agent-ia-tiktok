@@ -5,10 +5,10 @@
 
 Cette armée attaque la mer. Avec des épées.  
 Et après, elle fait pire. Elle se met à quatre pattes. À cause de toi.  
+Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?  
 Des soldats qui font peur au monde entier fouillent le sable, comme des bébés.  
 Ils remplissent leurs casques. Ils remplissent leurs poches. Ils ont très honte.  
 Et depuis deux mille ans, personne ne sait vraiment pourquoi.  
-Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?  
 Pour le savoir, tu pars au bord de la mer, dans le nord de la Gaule, chez les Romains.  
 Et attention, il y a trois réponses possibles. À toi de choisir la bonne.  
 
@@ -18,6 +18,7 @@ Tu es bien. Il y a du soleil, du vent, et de l'eau salée. Tu ne fais rien de la
 Une vague te pousse. Une vague te reprend. Ça dure depuis des mois.  
 Tu as eu un locataire, avant. Il est parti. Maintenant, chez toi, c'est vide.  
 Première chose bizarre : quand on te colle à l'oreille, on croit entendre la mer.  
+Alors, qui es-tu ?  
 
 ## L'armée
 
@@ -39,6 +40,7 @@ Juste un peu. Au soleil.
 **L'EMPEREUR :** Soldats ! Ramassez !  
 **LUCIUS :** Ramassez quoi ?  
 **L'EMPEREUR :** Tout !  
+Qu'est-ce qu'ils cherchent ?  
 
 ## Le ramassage
 

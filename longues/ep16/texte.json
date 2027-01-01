@@ -11,11 +11,13 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C5": 0.3,
   "D1": 0.7,
   "D5": 0.5,
   "D6": 0.6,
+  "Q2": 0.4,
   "E1": 0.5,
   "E5": 0.3,
   "E7": 0.3,
@@ -32,8 +34,10 @@
   "A2": 0.35,
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C6": 0.3,
   "D6": 0.9,
+  "Q2": 0.5,
   "E7": 0.3,
   "F3": 0.7,
   "F4": 0.4,
@@ -52,6 +56,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Qui peut éteindre le soleil sans le faire exprès ?"
+  ],
+  [
    "A3",
    "n",
    "Les chevaux s'arrêtent. Les oiseaux vont se coucher. Et pourtant, la journée n'est pas finie."
@@ -65,11 +74,6 @@
    "A5",
    "n",
    "Et le plus fou, c'est que tu n'as rien vu. Tu passais, c'est tout."
-  ],
-  [
-   "A6",
-   "n",
-   "Qui peut éteindre le soleil sans le faire exprès ?"
   ],
   [
    "A7",
@@ -105,6 +109,11 @@
    "B5",
    "n",
    "Première chose bizarre : tout le monde te connaît. Et personne ne t'a jamais touchée."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -165,6 +174,11 @@
    "D6",
    "n",
    "Tu passes devant."
+  ],
+  [
+   "Q2",
+   "n",
+   "Qui peut éteindre le soleil sans le faire exprès ?"
   ],
   [
    "E1",

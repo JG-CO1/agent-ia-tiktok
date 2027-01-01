@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Tout ce village te fait un procès. Et tu mesures moins d'un centimètre.
 A2 n Il y a un juge. Il y a des avocats. Il y a des papiers très sérieux.
+A6 n Qu'est-ce que tu as fait ? Et comment ça s'est fini ?|.2
 A3 n On t'a appelé. On t'a attendu. Et tu n'es pas venu.
 A4 n À cause de toi, tout le monde marche en rang, en demandant pardon.
 A5 n Et le plus fou ? Tu as ton propre avocat. Et il est très fort.
-A6 n Qu'est-ce que tu as fait ? Et comment ça s'est fini ?|.2
 .25 A7 n Pour le savoir, tu pars en Savoie, dans les montagnes, en mille cinq cent quatre-vingt-sept.
 A8 n Et fais attention à la dernière page de cette histoire. Il lui est arrivé quelque chose.
 # Le petit déjeuner
@@ -21,6 +21,7 @@ B3 n Autour de toi, il y a ta famille. Des milliers de cousins. Et tout le monde
 B4 n Alors tu fais une seule chose. Une toute petite chose.
 .5 B5 n Croc.|.8
 .3 B6 n Première chose bizarre : tu manges ton lit. Et ta chambre. Et le plafond.|.3
+.4 Q1 n Qu'est-ce que tu as fait ?|.5
 # La colère
 .7 C1 n Le lendemain, une petite fille monte la colline. C'est Louise. Elle a neuf ans.
 C2 lou Maman ! Papa ! Il n'y a plus de feuilles !
@@ -42,6 +43,7 @@ E5 avocat Monsieur le juge, mes clients sont très petits. Et la route est très
 E6 n Lui, c'est ton avocat. C'est le tribunal qui te l'a donné. Et il te défend pour de vrai.
 E7 avocat Ils mangent de l'herbe et des feuilles. C'est leur nature. On ne punit pas quelqu'un parce qu'il a faim !
 .3 E8 lou Il est bon.|.4
+.4 Q2 n Qui a gagné ?|.5
 # L'offre
 .7 F1 n Alors, le maire a une idée incroyable.
 F2 maire On leur donne un terrain ! Rien qu'à eux ! Avec des arbres, et de l'herbe !

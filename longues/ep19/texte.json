@@ -11,6 +11,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C3": 0.3,
   "C4": 0.3,
@@ -19,6 +20,7 @@
   "C9": 0.4,
   "D1": 0.6,
   "D4": 0.3,
+  "Q2": 0.4,
   "E1": 0.7,
   "E4": 0.6,
   "E5": 0.3,
@@ -35,12 +37,14 @@
  "apres": {
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C4": 0.5,
   "C5": 0.3,
   "C7": 0.3,
   "C8": 0.3,
   "C9": 0.5,
   "D4": 0.3,
+  "Q2": 0.5,
   "E4": 0.9,
   "E5": 0.4,
   "E6": 0.9,
@@ -62,6 +66,11 @@
    "Des dizaines de personnes tirent, transpirent, et chantent. À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?"
+  ],
+  [
    "A3",
    "n",
    "Et toi, tu vas faire une toute petite erreur. Et ils devront tout recommencer."
@@ -75,11 +84,6 @@
    "A5",
    "n",
    "Et pendant des siècles, les savants du monde entier vont se poser la même question."
-  ],
-  [
-   "A6",
-   "n",
-   "Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?"
   ],
   [
    "A7",
@@ -120,6 +124,11 @@
    "B6",
    "n",
    "Il y a des centaines de frères autour de toi. Certains sont grands comme un immeuble."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -190,6 +199,11 @@
    "D5",
    "n",
    "Alors, ils chantent, pour tirer en même temps. Et toi, tu avances sur la route."
+  ],
+  [
+   "Q2",
+   "n",
+   "Comment un géant peut marcher sans jambes ?"
   ],
   [
    "E1",

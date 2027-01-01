@@ -13,6 +13,7 @@
   "B1": 2.4,
   "B4": 0.3,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C4": 0.3,
   "D1": 0.7,
@@ -20,6 +21,7 @@
   "D6": 0.3,
   "E1": 0.7,
   "E3": 0.3,
+  "Q2": 0.4,
   "F1": 0.7,
   "F4": 0.3,
   "F5": 0.4,
@@ -38,11 +40,13 @@
   "A6": 0.2,
   "B4": 0.5,
   "B5": 0.3,
+  "Q1": 0.5,
   "C4": 0.4,
   "D4": 0.9,
   "D6": 0.5,
   "E3": 0.4,
   "E4": 0.3,
+  "Q2": 0.5,
   "F2": 0.7,
   "F3": 0.6,
   "F4": 0.7,
@@ -66,6 +70,11 @@
    "On te protège. On t'admire. On se bat pour toi."
   ],
   [
+   "A6",
+   "n",
+   "Qui es-tu ? Et pourquoi on te veut autant ?"
+  ],
+  [
    "A3",
    "n",
    "Et demain matin, plus personne ne voudra de toi. Plus personne du tout."
@@ -79,11 +88,6 @@
    "A5",
    "n",
    "Pourtant, tu n'es ni en or, ni en argent. Et en plus, tu es malade."
-  ],
-  [
-   "A6",
-   "n",
-   "Qui es-tu ? Et pourquoi on te voulait autant ?"
   ],
   [
    "A7",
@@ -124,6 +128,11 @@
    "B6",
    "n",
    "Dans les auberges, les gens s'échangent des papiers. Dessus, il y a ton nom. Et une promesse : je paierai au printemps."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -209,6 +218,11 @@
    "E5",
    "n",
    "Mais ça, personne ne le sait. On croit que c'est de la chance."
+  ],
+  [
+   "Q2",
+   "n",
+   "Et pourquoi on te veut autant ?"
   ],
   [
    "F1",

@@ -11,6 +11,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B4": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C7": 0.3,
   "C8": 0.3,
@@ -18,6 +19,7 @@
   "D4": 0.5,
   "D5": 0.3,
   "D7": 0.4,
+  "Q2": 0.4,
   "E1": 0.6,
   "E4": 0.3,
   "E6": 0.3,
@@ -35,11 +37,13 @@
  "apres": {
   "A6": 0.2,
   "B4": 0.3,
+  "Q1": 0.5,
   "C7": 0.4,
   "C8": 0.3,
   "D4": 0.6,
   "D5": 0.7,
   "D7": 0.5,
+  "Q2": 0.5,
   "E4": 0.3,
   "E6": 0.3,
   "F3": 0.7,
@@ -62,6 +66,11 @@
    "Et après, elle fait pire. Elle se met à quatre pattes. À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?"
+  ],
+  [
    "A3",
    "n",
    "Des soldats qui font peur au monde entier fouillent le sable, comme des bébés."
@@ -75,11 +84,6 @@
    "A5",
    "n",
    "Et depuis deux mille ans, personne ne sait vraiment pourquoi."
-  ],
-  [
-   "A6",
-   "n",
-   "Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?"
   ],
   [
    "A7",
@@ -110,6 +114,11 @@
    "B4",
    "n",
    "Première chose bizarre : quand on te colle à l'oreille, on croit entendre la mer."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -185,6 +194,11 @@
    "D7",
    "cai",
    "Tout !"
+  ],
+  [
+   "Q2",
+   "n",
+   "Qu'est-ce qu'ils cherchent ?"
   ],
   [
    "E1",

@@ -5,10 +5,10 @@
 
 Tu vaux une maison entière. Et tu tiens dans une main.  
 On te protège. On t'admire. On se bat pour toi.  
+Qui es-tu ? Et pourquoi on te veut autant ?  
 Et demain matin, plus personne ne voudra de toi. Plus personne du tout.  
 Alors, des gens qui s'aimaient bien ne vont plus se parler. À cause de toi.  
 Pourtant, tu n'es ni en or, ni en argent. Et en plus, tu es malade.  
-Qui es-tu ? Et pourquoi on te voulait autant ?  
 Pour le savoir, tu pars aux Pays-Bas, pendant l'hiver mille six cent trente-sept.  
 Et retiens bien ce mot : malade. C'est lui, le vrai secret.  
 
@@ -20,6 +20,7 @@ Tu es petit, rond, marron. Franchement, tu ressembles à un oignon.
 **LA TANTE DE GRIET :** Surtout pas !  
 Première chose bizarre : on te vend, on te rachète, et toi, tu n'as pas bougé de ton trou.  
 Dans les auberges, les gens s'échangent des papiers. Dessus, il y a ton nom. Et une promesse : je paierai au printemps.  
+Alors, qui es-tu ?  
 
 ## Jan
 
@@ -46,6 +47,7 @@ Du blanc, avec des flammes rouges. Personne n'avait jamais rien vu d'aussi beau.
 **LA TANTE DE GRIET :** Une maison ? Contre ça ?  
 Deuxième chose bizarre : plus tu es malade, plus tu es beau. Et plus tu es cher.  
 Mais ça, personne ne le sait. On croit que c'est de la chance.  
+Et pourquoi on te veut autant ?  
 
 ## La chute
 

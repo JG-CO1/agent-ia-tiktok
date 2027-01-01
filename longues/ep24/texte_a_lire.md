@@ -5,10 +5,10 @@
 
 Ces chèvres dansent debout. Et personne n'a mis de musique.  
 À cause de toi.  
+Qui peut empêcher le monde entier de dormir ?  
 Ce soir, tout un monastère ne va pas dormir. Demain, ce sera toute une ville.  
 Et plus tard, un roi voudra te faire interdire. Il tiendra à peine quelques jours.  
 Toi, tu n'es pas plus gros qu'un petit caillou.  
-Qui peut empêcher le monde entier de dormir ?  
 Pour le savoir, tu pars en Éthiopie, en Afrique, il y a très, très longtemps.  
 Et attention, dans cette histoire, le début est une légende. À toi de trouver où commence le vrai.  
 
@@ -20,6 +20,7 @@ En bas, il y a Kaldi. Il a onze ans. Il garde ses chèvres. Ou plutôt, il dort.
 Une chèvre s'approche. Elle te renifle. Elle a déjà mangé un chapeau, ce matin.  
 Et toi, tu fais une seule chose. Une toute petite chose.  
 Tu te laisses croquer.  
+Alors, qui es-tu ?  
 
 ## La danse
 
@@ -39,6 +40,7 @@ Et hop. Te voilà dans les flammes.
 Et là, il se passe quelque chose. Tu deviens brun. Tu craques. Et tu sens bon.  
 **LE JEUNE MOINE :** Oh. C'est quoi, cette odeur ?  
 Deuxième chose bizarre : on voulait te faire disparaître. Et c'est le feu qui t'a rendu célèbre.  
+Qui peut empêcher le monde entier de dormir ?  
 
 ## La nuit blanche
 

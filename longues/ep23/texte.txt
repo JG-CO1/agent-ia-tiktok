@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Tu vaux une maison entière. Et tu tiens dans une main.
 A2 n On te protège. On t'admire. On se bat pour toi.
+A6 n Qui es-tu ? Et pourquoi on te veut autant ?|.2
 A3 n Et demain matin, plus personne ne voudra de toi. Plus personne du tout.
 A4 n Alors, des gens qui s'aimaient bien ne vont plus se parler. À cause de toi.
 A5 n Pourtant, tu n'es ni en or, ni en argent. Et en plus, tu es malade.
-A6 n Qui es-tu ? Et pourquoi on te voulait autant ?|.2
 .25 A7 n Pour le savoir, tu pars aux Pays-Bas, pendant l'hiver mille six cent trente-sept.
 A8 n Et retiens bien ce mot : malade. C'est lui, le vrai secret.
 # L'hiver
@@ -21,6 +21,7 @@ B3 griet Ma tante, je peux le mettre dans la soupe ?
 .3 B4 tante Surtout pas !|.5
 .3 B5 n Première chose bizarre : on te vend, on te rachète, et toi, tu n'as pas bougé de ton trou.|.3
 B6 n Dans les auberges, les gens s'échangent des papiers. Dessus, il y a ton nom. Et une promesse : je paierai au printemps.
+.4 Q1 n Alors, qui es-tu ?|.5
 # Jan
 .7 C1 n Jan est tisserand. Il travaille beaucoup, et il gagne peu. Et un soir, à l'auberge, il entend un prix.
 C2 crieur Cent florins ! Deux cents ! Qui dit mieux ?
@@ -41,6 +42,7 @@ E2 riche Je te donne cinq mille florins. Le prix d'une belle maison.
 .3 E3 tante Une maison ? Contre ça ?|.4
 E4 n Deuxième chose bizarre : plus tu es malade, plus tu es beau. Et plus tu es cher.|.3
 E5 n Mais ça, personne ne le sait. On croit que c'est de la chance.
+.4 Q2 n Et pourquoi on te veut autant ?|.5
 # La chute
 .7 F1 n Et un matin de février, à Haarlem, on organise une vente. Comme d'habitude.
 F2 crieur Mille deux cents florins !|.7

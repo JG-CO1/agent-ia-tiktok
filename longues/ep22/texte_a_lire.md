@@ -5,10 +5,10 @@
 
 Toute une armée court vers une guerre. Il n'y a pas de guerre.  
 À cause de toi.  
+Mais qu'est-ce que tu as fait ? Et pourquoi tout le monde t'a cru ?  
 Ils ont quitté leur lit. Ils ont couru toute la nuit. Et en arrivant, quelqu'un rigole.  
 Une fois, c'est drôle. Deux fois, c'est énervant. Trois fois, ça fait tomber un roi.  
 Et toi, tu n'as fait qu'une chose. Ce que tu fais toujours.  
-Qu'est-ce que c'est ? Et pourquoi tout le monde t'a cru ?  
 Pour le savoir, tu pars en Chine, il y a presque deux mille huit cents ans.  
 Et garde une question dans ta poche : qui raconte cette histoire ?  
 
@@ -20,6 +20,7 @@ Tu dors, tout en haut d'une tour. Il y a du vent. Tu n'es pas encore né, en fai
 **LE VIEUX GARDIEN :** Jamais, Mei. Jamais ! Si lui se réveille, c'est que l'ennemi arrive.  
 Première chose bizarre : ton travail, c'est de ne jamais travailler.  
 Et au loin, sur chaque colline, il y a une autre tour. Et dans chaque tour, un de tes frères.  
+Alors, qui es-tu ?  
 
 ## La reine triste
 
@@ -49,6 +50,7 @@ Tu t'allumes. Ils courent. Elle rit.
 Tu t'allumes. Ils marchent. Elle sourit.  
 Tu t'allumes. Et cette fois, à l'autre bout du pays, quelqu'un se retourne dans son lit.  
 **LE GÉNÉRAL :** Encore une blague. Dors.  
+Et pourquoi tout le monde t'a cru ?  
 
 ## Le vrai jour
 

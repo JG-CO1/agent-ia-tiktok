@@ -7,10 +7,10 @@
 # L'accroche
 A1 n Cette armée attaque la mer. Avec des épées.
 A2 n Et après, elle fait pire. Elle se met à quatre pattes. À cause de toi.
+A6 n Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?|.2
 A3 n Des soldats qui font peur au monde entier fouillent le sable, comme des bébés.
 A4 n Ils remplissent leurs casques. Ils remplissent leurs poches. Ils ont très honte.
 A5 n Et depuis deux mille ans, personne ne sait vraiment pourquoi.
-A6 n Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?|.2
 .25 A7 n Pour le savoir, tu pars au bord de la mer, dans le nord de la Gaule, chez les Romains.
 A8 n Et attention, il y a trois réponses possibles. À toi de choisir la bonne.
 # La plage
@@ -18,6 +18,7 @@ A8 n Et attention, il y a trois réponses possibles. À toi de choisir la bonne.
 B2 n Une vague te pousse. Une vague te reprend. Ça dure depuis des mois.
 B3 n Tu as eu un locataire, avant. Il est parti. Maintenant, chez toi, c'est vide.
 .3 B4 n Première chose bizarre : quand on te colle à l'oreille, on croit entendre la mer.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # L'armée
 .7 C1 n Et un matin, le sol tremble. Boum. Boum. Boum. Des milliers de sandales.
 C2 n Les soldats s'alignent sur la plage. Devant eux, il y a la mer. Et derrière la mer, l'Angleterre d'aujourd'hui.
@@ -35,6 +36,7 @@ D3 n Et toi, à ce moment-là, tu fais une seule chose. Une toute petite chose. 
 .3 D5 cai Soldats ! Ramassez !|.7
 D6 luc Ramassez quoi ?
 .4 D7 cai Tout !|.5
+.4 Q2 n Qu'est-ce qu'ils cherchent ?|.5
 # Le ramassage
 .6 E1 n Alors, les meilleurs soldats du monde se baissent.
 E2 vieux J'ai fait dix guerres. Et là, je remplis mon casque comme un panier.

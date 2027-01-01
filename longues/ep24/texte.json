@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B6": 0.6,
+  "Q1": 0.4,
   "C1": 0.7,
   "C2": 0.3,
   "C4": 0.3,
@@ -20,6 +21,7 @@
   "D5": 0.5,
   "D7": 0.3,
   "D8": 0.3,
+  "Q2": 0.4,
   "E1": 0.7,
   "E2": 0.3,
   "E3": 0.3,
@@ -43,6 +45,7 @@
   "A6": 0.2,
   "B3": 0.5,
   "B6": 0.9,
+  "Q1": 0.5,
   "C2": 0.6,
   "C4": 0.5,
   "C5": 0.3,
@@ -50,6 +53,7 @@
   "D6": 0.3,
   "D7": 0.5,
   "D8": 0.3,
+  "Q2": 0.5,
   "E2": 0.4,
   "E3": 0.4,
   "E6": 0.5,
@@ -75,6 +79,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Qui peut empêcher le monde entier de dormir ?"
+  ],
+  [
    "A3",
    "n",
    "Ce soir, tout un monastère ne va pas dormir. Demain, ce sera toute une ville."
@@ -88,11 +97,6 @@
    "A5",
    "n",
    "Toi, tu n'es pas plus gros qu'un petit caillou."
-  ],
-  [
-   "A6",
-   "n",
-   "Qui peut empêcher le monde entier de dormir ?"
   ],
   [
    "A7",
@@ -133,6 +137,11 @@
    "B6",
    "n",
    "Tu te laisses croquer."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -198,6 +207,11 @@
    "D8",
    "n",
    "Deuxième chose bizarre : on voulait te faire disparaître. Et c'est le feu qui t'a rendu célèbre."
+  ],
+  [
+   "Q2",
+   "n",
+   "Qui peut empêcher le monde entier de dormir ?"
   ],
   [
    "E1",

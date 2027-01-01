@@ -5,10 +5,10 @@
 
 Cet homme voit dans le noir. Et c'est grâce à toi.  
 En tout cas, c'est ce que disent tous les journaux.  
+Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?  
 Alors, tout le pays te veut. Dans la soupe. Dans la confiture. Et même à la place des glaces.  
 Les enfants n'en peuvent plus. À cause de toi.  
 Mais toi, tu sais une chose. Tout ça, c'est un énorme mensonge.  
-Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?  
 Pour le savoir, tu pars en Angleterre, en mille neuf cent quarante.  
 Et méfie-toi des journaux. Même des sérieux.  
 
@@ -21,6 +21,7 @@ Enfin, si tu avais des oreilles.
 Peggy a neuf ans. Tim en a six. Et avec leur mère, ils font pousser à manger dans le jardin. Comme tout le monde.  
 Parce que c'est la guerre. Les bateaux n'apportent presque plus rien. Plus d'oranges. Presque plus de sucre.  
 Première chose bizarre : on tire sur tes cheveux. Et ça fait plaisir à tout le monde.  
+Alors, qui es-tu ?  
 
 ## La nuit
 
@@ -40,6 +41,7 @@ Il regarde la table. Et toi, à ce moment-là, tu fais une seule chose. Une tout
 Tu es dans son assiette.  
 **LE COLONEL :** Voilà ! Il en mange beaucoup !  
 **LE PILOTE :** Moi ?  
+Qui a menti ?  
 
 ## La punition
 

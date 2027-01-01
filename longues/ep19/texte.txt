@@ -7,10 +7,10 @@
 # L'accroche
 A1 n Un géant de pierre traverse une île. Il n'a pas de jambes.
 A2 n Des dizaines de personnes tirent, transpirent, et chantent. À cause de toi.
+A6 n Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?|.2
 A3 n Et toi, tu vas faire une toute petite erreur. Et ils devront tout recommencer.
 A4 n Pas une heure de travail. Pas un jour. Des mois.
 A5 n Et pendant des siècles, les savants du monde entier vont se poser la même question.
-A6 n Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?|.2
 .25 A7 n Pour le savoir, tu pars au milieu de l'océan Pacifique. Sur l'île de Pâques.
 A8 n Là-bas, l'île s'appelle Rapa Nui. Et regarde bien ta forme, en bas. Elle explique tout.
 # La naissance
@@ -20,6 +20,7 @@ B3 hina Il est réveillé, tonton ?
 B4 tonton Pas encore, Hina. Il n'a pas ses yeux.
 .3 B5 n Première chose bizarre : tu as un visage, des mains, un ventre. Mais pas encore d'yeux. On te les donnera à l'arrivée.|.3
 B6 n Il y a des centaines de frères autour de toi. Certains sont grands comme un immeuble.
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le grand voyage
 .7 C1 n Un matin, on te met debout. Et le chef montre la mer, très loin.
 C2 chef Il ira là-bas. Il gardera le village.
@@ -36,6 +37,7 @@ D2 hina Il marche ! Mamie, il marche vraiment !
 D3 n Tu te dandines. Comme un gros pingouin. Un pas. Encore un pas.
 .3 D4 n Deuxième chose bizarre : plus personne n'a besoin d'être fort. Il faut juste tirer tous ensemble, au bon moment.|.3
 D5 n Alors, ils chantent, pour tirer en même temps. Et toi, tu avances sur la route.
+.4 Q2 n Comment un géant peut marcher sans jambes ?|.5
 # La petite erreur
 .7 E1 n Le troisième jour, le chemin descend un peu. Il y a un caillou.
 E2 tonton Doucement ! Doucement !

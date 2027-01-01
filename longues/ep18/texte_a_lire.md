@@ -5,10 +5,10 @@
 
 Tout ce village te fait un procès. Et tu mesures moins d'un centimètre.  
 Il y a un juge. Il y a des avocats. Il y a des papiers très sérieux.  
+Qu'est-ce que tu as fait ? Et comment ça s'est fini ?  
 On t'a appelé. On t'a attendu. Et tu n'es pas venu.  
 À cause de toi, tout le monde marche en rang, en demandant pardon.  
 Et le plus fou ? Tu as ton propre avocat. Et il est très fort.  
-Qu'est-ce que tu as fait ? Et comment ça s'est fini ?  
 Pour le savoir, tu pars en Savoie, dans les montagnes, en mille cinq cent quatre-vingt-sept.  
 Et fais attention à la dernière page de cette histoire. Il lui est arrivé quelque chose.  
 
@@ -20,6 +20,7 @@ Autour de toi, il y a ta famille. Des milliers de cousins. Et tout le monde a fa
 Alors tu fais une seule chose. Une toute petite chose.  
 Croc.  
 Première chose bizarre : tu manges ton lit. Et ta chambre. Et le plafond.  
+Qu'est-ce que tu as fait ?  
 
 ## La colère
 
@@ -47,6 +48,7 @@ Silence.
 Lui, c'est ton avocat. C'est le tribunal qui te l'a donné. Et il te défend pour de vrai.  
 **TON AVOCAT :** Ils mangent de l'herbe et des feuilles. C'est leur nature. On ne punit pas quelqu'un parce qu'il a faim !  
 **LOUISE :** Il est bon.  
+Qui a gagné ?  
 
 ## L'offre
 

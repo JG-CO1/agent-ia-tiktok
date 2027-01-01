@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Ces chèvres dansent debout. Et personne n'a mis de musique.
 A2 n À cause de toi.|.35
+A6 n Qui peut empêcher le monde entier de dormir ?|.2
 A3 n Ce soir, tout un monastère ne va pas dormir. Demain, ce sera toute une ville.
 A4 n Et plus tard, un roi voudra te faire interdire. Il tiendra à peine quelques jours.
 A5 n Toi, tu n'es pas plus gros qu'un petit caillou.
-A6 n Qui peut empêcher le monde entier de dormir ?|.2
 .25 A7 n Pour le savoir, tu pars en Éthiopie, en Afrique, il y a très, très longtemps.
 A8 n Et attention, dans cette histoire, le début est une légende. À toi de trouver où commence le vrai.
 # La colline
@@ -21,6 +21,7 @@ B3 kaldi Une chèvre. Deux chèvres. Trois.|.5
 B4 n Une chèvre s'approche. Elle te renifle. Elle a déjà mangé un chapeau, ce matin.
 B5 n Et toi, tu fais une seule chose. Une toute petite chose.
 .6 B6 n Tu te laisses croquer.|.9
+.4 Q1 n Alors, qui es-tu ?|.5
 # La danse
 .7 C1 n D'abord, il ne se passe rien. Et puis, la chèvre ouvre un œil. Très grand. Puis l'autre.
 .3 C2 kaldi Ça va ?|.6
@@ -36,6 +37,7 @@ D4 moine C'est de la sorcellerie ! Au feu !
 D6 n Et là, il se passe quelque chose. Tu deviens brun. Tu craques. Et tu sens bon.|.3
 .3 D7 frere Oh. C'est quoi, cette odeur ?|.5
 .3 D8 n Deuxième chose bizarre : on voulait te faire disparaître. Et c'est le feu qui t'a rendu célèbre.|.3
+.4 Q2 n Qui peut empêcher le monde entier de dormir ?|.5
 # La nuit blanche
 .7 E1 n On t'écrase. On te met dans l'eau chaude. Et tout le monde goûte.
 .3 E2 frere C'est très mauvais.|.4

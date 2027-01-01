@@ -5,10 +5,10 @@
 
 Deux armées se battent. Et d'un coup, il n'y a plus de soleil.  
 À cause de toi.  
+Qui peut éteindre le soleil sans le faire exprès ?  
 Les chevaux s'arrêtent. Les oiseaux vont se coucher. Et pourtant, la journée n'est pas finie.  
 Des milliers de soldats lâchent leurs armes. Parce que tu es passée.  
 Et le plus fou, c'est que tu n'as rien vu. Tu passais, c'est tout.  
-Qui peut éteindre le soleil sans le faire exprès ?  
 Pour le savoir, tu pars en Turquie, il y a plus de deux mille six cents ans.  
 Et écoute bien ce qu'un garçon te dit, le soir. C'est un gros indice.  
 
@@ -19,6 +19,7 @@ Tu es toute ronde. Parfois toute fine. Ça dépend des soirs.
 En bas, un garçon te fait signe. C'est Nino. Il a dix ans. Il garde les chevaux de l'armée.  
 **NINO :** Bonsoir ! Tu es bien maigre, aujourd'hui !  
 Première chose bizarre : tout le monde te connaît. Et personne ne t'a jamais touchée.  
+Alors, qui es-tu ?  
 
 ## La guerre
 
@@ -37,6 +38,7 @@ Le matin, il fait très beau. Les tambours sonnent. Les lances brillent.
 Et toi, là-haut, tu avances. Comme d'habitude. Un tout petit peu de travers.  
 Et là, tu fais une seule chose. Une toute petite chose.  
 Tu passes devant.  
+Qui peut éteindre le soleil sans le faire exprès ?  
 
 ## Le noir
 

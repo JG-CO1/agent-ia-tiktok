@@ -5,10 +5,10 @@
 
 Un géant de pierre traverse une île. Il n'a pas de jambes.  
 Des dizaines de personnes tirent, transpirent, et chantent. À cause de toi.  
+Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?  
 Et toi, tu vas faire une toute petite erreur. Et ils devront tout recommencer.  
 Pas une heure de travail. Pas un jour. Des mois.  
 Et pendant des siècles, les savants du monde entier vont se poser la même question.  
-Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?  
 Pour le savoir, tu pars au milieu de l'océan Pacifique. Sur l'île de Pâques.  
 Là-bas, l'île s'appelle Rapa Nui. Et regarde bien ta forme, en bas. Elle explique tout.  
 
@@ -20,6 +20,7 @@ Tac. Tac. Tac. Toute la journée. Tu n'as pas mal. On te fait un nez.
 **SON ONCLE :** Pas encore, Hina. Il n'a pas ses yeux.  
 Première chose bizarre : tu as un visage, des mains, un ventre. Mais pas encore d'yeux. On te les donnera à l'arrivée.  
 Il y a des centaines de frères autour de toi. Certains sont grands comme un immeuble.  
+Alors, qui es-tu ?  
 
 ## Le grand voyage
 
@@ -40,6 +41,7 @@ Tu penches d'un côté. Ton ventre tourne. Tu penches de l'autre. Ton ventre tou
 Tu te dandines. Comme un gros pingouin. Un pas. Encore un pas.  
 Deuxième chose bizarre : plus personne n'a besoin d'être fort. Il faut juste tirer tous ensemble, au bon moment.  
 Alors, ils chantent, pour tirer en même temps. Et toi, tu avances sur la route.  
+Comment un géant peut marcher sans jambes ?  
 
 ## La petite erreur
 

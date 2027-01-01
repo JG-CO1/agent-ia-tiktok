@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C3": 0.4,
   "D1": 0.7,
@@ -22,6 +23,7 @@
   "E1": 0.7,
   "E4": 0.3,
   "E5": 0.3,
+  "Q2": 0.4,
   "F1": 0.8,
   "F2": 0.3,
   "F4": 0.4,
@@ -41,6 +43,7 @@
   "A2": 0.35,
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C3": 0.5,
   "C5": 0.3,
   "D4": 0.9,
@@ -49,6 +52,7 @@
   "D10": 0.5,
   "E1": 0.3,
   "E5": 0.5,
+  "Q2": 0.5,
   "F2": 0.5,
   "F4": 0.9,
   "G2": 0.6,
@@ -71,6 +75,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Mais qu'est-ce que tu as fait ? Et pourquoi tout le monde t'a cru ?"
+  ],
+  [
    "A3",
    "n",
    "Ils ont quitté leur lit. Ils ont couru toute la nuit. Et en arrivant, quelqu'un rigole."
@@ -84,11 +93,6 @@
    "A5",
    "n",
    "Et toi, tu n'as fait qu'une chose. Ce que tu fais toujours."
-  ],
-  [
-   "A6",
-   "n",
-   "Qu'est-ce que c'est ? Et pourquoi tout le monde t'a cru ?"
   ],
   [
    "A7",
@@ -129,6 +133,11 @@
    "B6",
    "n",
    "Et au loin, sur chaque colline, il y a une autre tour. Et dans chaque tour, un de tes frères."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -229,6 +238,11 @@
    "E5",
    "general",
    "Encore une blague. Dors."
+  ],
+  [
+   "Q2",
+   "n",
+   "Et pourquoi tout le monde t'a cru ?"
   ],
   [
    "F1",

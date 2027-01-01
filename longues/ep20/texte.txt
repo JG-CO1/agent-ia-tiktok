@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Cet homme voit dans le noir. Et c'est grâce à toi.
 A2 n En tout cas, c'est ce que disent tous les journaux.
+A6 n Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?|.2
 A3 n Alors, tout le pays te veut. Dans la soupe. Dans la confiture. Et même à la place des glaces.
 A4 n Les enfants n'en peuvent plus. À cause de toi.
 A5 n Mais toi, tu sais une chose. Tout ça, c'est un énorme mensonge.
-A6 n Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?|.2
 .25 A7 n Pour le savoir, tu pars en Angleterre, en mille neuf cent quarante.
 A8 n Et méfie-toi des journaux. Même des sérieux.
 # Le jardin
@@ -22,6 +22,7 @@ B4 tim Encore ?|.3
 B5 n Peggy a neuf ans. Tim en a six. Et avec leur mère, ils font pousser à manger dans le jardin. Comme tout le monde.
 B6 n Parce que c'est la guerre. Les bateaux n'apportent presque plus rien. Plus d'oranges. Presque plus de sucre.
 .3 B7 n Première chose bizarre : on tire sur tes cheveux. Et ça fait plaisir à tout le monde.|.3
+.4 Q1 n Alors, qui es-tu ?|.5
 # La nuit
 .7 C1 n La nuit, il n'y a plus une seule lumière dans la ville. Les rideaux sont fermés. Les lampes sont éteintes.
 C2 n C'est pour que les avions ennemis ne trouvent pas les maisons. Dans le noir, on se cogne partout.
@@ -37,6 +38,7 @@ D3 n Il regarde la table. Et toi, à ce moment-là, tu fais une seule chose. Une
 .6 D4 n Tu es dans son assiette.|.7
 .3 D5 chef Voilà ! Il en mange beaucoup !|.4
 .3 D6 pilote Moi ?|.3
+.4 Q2 n Qui a menti ?|.5
 # La punition
 .7 E1 n Le lendemain, tout le pays te croque.
 E2 maman Mange, Tim. Comme ça, tu verras dans le noir.

@@ -5,10 +5,10 @@
 
 Dans tout ce pays, des millions d'hommes vont payer. À cause de toi.  
 Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas.  
+Qu'est-ce que tu as de si terrible ? Et qui es-tu ?  
 Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux.  
 Des hommes pleurent pour te garder. D'autres te cachent sous leur manteau.  
 Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche.  
-Qu'est-ce que tu as de si terrible ? Et qui es-tu ?  
 Pour le savoir, tu pars en Russie, en mille six cent quatre-vingt-dix-huit.  
 Et regarde bien où tu habites. Tu es au milieu de l'image depuis le début.  
 
@@ -20,6 +20,7 @@ Tu le suis partout. Au marché. À table. Même dans son lit.
 **BORIS :** Laisse, ma Katia. Je la garde pour ce soir.  
 Première chose bizarre : il te peigne tous les matins. Et il te parle.  
 Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme.  
+Alors, qui es-tu ?  
 
 ## Le retour du tsar
 
@@ -38,6 +39,7 @@ Boris rentre chez lui en courant. Il ferme la porte. Il ferme les volets.
 Et toi, cette nuit-là, tu fais une seule chose. Une toute petite chose.  
 Tu pousses.  
 Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis.  
+Qu'est-ce que tu as de si terrible ?  
 
 ## Le garde
 

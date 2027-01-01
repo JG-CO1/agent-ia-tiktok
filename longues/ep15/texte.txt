@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Dans tout ce pays, des millions d'hommes vont payer. À cause de toi.
 A2 n Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas.
+A6 n Qu'est-ce que tu as de si terrible ? Et qui es-tu ?|.2
 A3 n Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux.
 .3 A4 n Des hommes pleurent pour te garder. D'autres te cachent sous leur manteau.
 A5 n Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche.
-A6 n Qu'est-ce que tu as de si terrible ? Et qui es-tu ?|.2
 .25 A7 n Pour le savoir, tu pars en Russie, en mille six cent quatre-vingt-dix-huit.
 A8 n Et regarde bien où tu habites. Tu es au milieu de l'image depuis le début.
 # Le marchand
@@ -21,6 +21,7 @@ B3 katia Papa, tu as encore de la soupe dedans !
 B4 boris Laisse, ma Katia. Je la garde pour ce soir.
 .3 B5 n Première chose bizarre : il te peigne tous les matins. Et il te parle.|.3
 B6 n Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme.
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le retour du tsar
 .7 C1 n Un jour de septembre, le tsar rentre de voyage. Il s'appelle Pierre. Il est immense.
 C2 n Il a visité toute l'Europe. Il a vu des bateaux, des usines. Et il a remarqué quelque chose.
@@ -35,6 +36,7 @@ D2 boris Ils ne t'auront pas !
 D3 n Et toi, cette nuit-là, tu fais une seule chose. Une toute petite chose.
 .6 D4 n Tu pousses.|.8
 D5 n Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis.
+.4 Q2 n Qu'est-ce que tu as de si terrible ?|.5
 # Le garde
 .7 E1 n Le lendemain, un garde attend au coin de la rue. Il a une grande boîte.
 E2 garde Halte ! Vous, là ! Vous avez ça sur vous. Il faut payer !

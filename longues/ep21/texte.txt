@@ -8,10 +8,10 @@
 # L'accroche
 A1 n Tout ce village doit porter une montagne de pommes de terre.
 A2 n À cause de toi.|.35
+A6 n Comment quelqu'un d'aussi petit peut commander à tout un village ?|.2
 A3 n Hier, il en fallait dix sacs. Ce matin, il en faut cent.
 A4 n Personne n'a crié. Personne n'a volé. Toi, tu as juste glissé. De la largeur d'une main.
 A5 n Et maintenant, les grands-mères portent. Les enfants portent. Même le lama fait la tête.
-A6 n Comment quelqu'un d'aussi petit peut commander à tout un village ?|.2
 .25 A7 n Pour le savoir, tu pars dans les montagnes du Pérou, chez les Incas, il y a plus de cinq cents ans.
 A8 n Et regarde bien tout ce qui pend. La réponse est accrochée quelque part.
 # Le village
@@ -21,6 +21,7 @@ B3 illa Papa, combien de sacs, cette année ?
 B4 tayta Dix, comme d'habitude. Pour la maison de l'empereur.
 .3 B5 n Première chose bizarre : chez les Incas, il n'y a pas d'argent. L'impôt, on le paie en travaillant.|.3
 B6 n On construit des routes. On cultive. On tisse. Et on remplit les grandes réserves de l'empereur.
+.4 Q1 n Alors, qui es-tu ?|.5
 # Le maître des cordes
 .7 C1 n Le maître arrive. Il a des cheveux blancs, et des doigts très rapides.
 C2 maitre Silence. Je compte.
@@ -36,6 +37,7 @@ D3 n Un autre coureur attend déjà. Il t'attrape. Il repart. Puis un autre. Pui
 D4 n Tu voles de main en main. Tu descends. Tu montes. Tu sautes. Et on tire un peu sur toi.
 D5 n Et là, tu fais une seule chose. Une toute petite chose.
 .6 D6 n Tu glisses vers le haut.|.9
+.4 Q2 n Comment quelqu'un d'aussi petit peut commander à tout un village ?|.5
 # La punition
 .7 E1 n Quelques jours plus tard, l'envoyé de l'empereur arrive au village. Il a l'air très sérieux.
 E2 chef Vous devez cent sacs.

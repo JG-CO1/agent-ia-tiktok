@@ -12,11 +12,13 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C5": 0.3,
   "C6": 0.3,
   "D1": 0.7,
   "D6": 0.6,
+  "Q2": 0.4,
   "E1": 0.7,
   "E3": 0.4,
   "E4": 0.3,
@@ -36,9 +38,11 @@
   "A2": 0.35,
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C5": 0.4,
   "C6": 0.3,
   "D6": 0.9,
+  "Q2": 0.5,
   "E3": 0.3,
   "E4": 0.5,
   "E7": 0.6,
@@ -61,6 +65,11 @@
    "À cause de toi."
   ],
   [
+   "A6",
+   "n",
+   "Comment quelqu'un d'aussi petit peut commander à tout un village ?"
+  ],
+  [
    "A3",
    "n",
    "Hier, il en fallait dix sacs. Ce matin, il en faut cent."
@@ -74,11 +83,6 @@
    "A5",
    "n",
    "Et maintenant, les grands-mères portent. Les enfants portent. Même le lama fait la tête."
-  ],
-  [
-   "A6",
-   "n",
-   "Comment quelqu'un d'aussi petit peut commander à tout un village ?"
   ],
   [
    "A7",
@@ -119,6 +123,11 @@
    "B6",
    "n",
    "On construit des routes. On cultive. On tisse. Et on remplit les grandes réserves de l'empereur."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -184,6 +193,11 @@
    "D6",
    "n",
    "Tu glisses vers le haut."
+  ],
+  [
+   "Q2",
+   "n",
+   "Comment quelqu'un d'aussi petit peut commander à tout un village ?"
   ],
   [
    "E1",

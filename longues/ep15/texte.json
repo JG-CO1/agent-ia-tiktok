@@ -13,12 +13,14 @@
   "A7": 0.25,
   "B1": 2.4,
   "B5": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C3": 0.3,
   "C5": 0.3,
   "C6": 0.4,
   "D1": 0.7,
   "D4": 0.6,
+  "Q2": 0.4,
   "E1": 0.7,
   "E5": 0.3,
   "E6": 0.4,
@@ -36,10 +38,12 @@
  "apres": {
   "A6": 0.2,
   "B5": 0.3,
+  "Q1": 0.5,
   "C5": 0.5,
   "C6": 0.5,
   "C7": 0.3,
   "D4": 0.8,
+  "Q2": 0.5,
   "E6": 0.4,
   "E8": 0.3,
   "F3": 0.7,
@@ -61,6 +65,11 @@
    "Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas."
   ],
   [
+   "A6",
+   "n",
+   "Qu'est-ce que tu as de si terrible ? Et qui es-tu ?"
+  ],
+  [
    "A3",
    "n",
    "Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux."
@@ -74,11 +83,6 @@
    "A5",
    "n",
    "Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche."
-  ],
-  [
-   "A6",
-   "n",
-   "Qu'est-ce que tu as de si terrible ? Et qui es-tu ?"
   ],
   [
    "A7",
@@ -119,6 +123,11 @@
    "B6",
    "n",
    "Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -179,6 +188,11 @@
    "D5",
    "n",
    "Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis."
+  ],
+  [
+   "Q2",
+   "n",
+   "Qu'est-ce que tu as de si terrible ?"
   ],
   [
    "E1",

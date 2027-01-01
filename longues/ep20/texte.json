@@ -12,6 +12,7 @@
   "A7": 0.25,
   "B1": 2.4,
   "B7": 0.3,
+  "Q1": 0.4,
   "C1": 0.7,
   "C4": 0.3,
   "C6": 0.3,
@@ -19,6 +20,7 @@
   "D4": 0.6,
   "D5": 0.3,
   "D6": 0.3,
+  "Q2": 0.4,
   "E1": 0.7,
   "E5": 0.3,
   "E6": 0.3,
@@ -39,11 +41,13 @@
   "A6": 0.2,
   "B4": 0.3,
   "B7": 0.3,
+  "Q1": 0.5,
   "C4": 0.3,
   "C6": 0.4,
   "D4": 0.7,
   "D5": 0.4,
   "D6": 0.3,
+  "Q2": 0.5,
   "E5": 0.3,
   "E6": 0.5,
   "F2": 0.7,
@@ -66,6 +70,11 @@
    "En tout cas, c'est ce que disent tous les journaux."
   ],
   [
+   "A6",
+   "n",
+   "Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?"
+  ],
+  [
    "A3",
    "n",
    "Alors, tout le pays te veut. Dans la soupe. Dans la confiture. Et même à la place des glaces."
@@ -79,11 +88,6 @@
    "A5",
    "n",
    "Mais toi, tu sais une chose. Tout ça, c'est un énorme mensonge."
-  ],
-  [
-   "A6",
-   "n",
-   "Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?"
   ],
   [
    "A7",
@@ -129,6 +133,11 @@
    "B7",
    "n",
    "Première chose bizarre : on tire sur tes cheveux. Et ça fait plaisir à tout le monde."
+  ],
+  [
+   "Q1",
+   "n",
+   "Alors, qui es-tu ?"
   ],
   [
    "C1",
@@ -194,6 +203,11 @@
    "D6",
    "pilote",
    "Moi ?"
+  ],
+  [
+   "Q2",
+   "n",
+   "Qui a menti ?"
   ],
   [
    "E1",

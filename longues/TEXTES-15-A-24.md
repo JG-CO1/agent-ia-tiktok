@@ -5,10 +5,10 @@
 
 Dans tout ce pays, des millions d'hommes vont payer. À cause de toi.  
 Pourtant, tu ne fais rien. Tu ne parles pas. Tu ne bouges presque pas.  
+Qu'est-ce que tu as de si terrible ? Et qui es-tu ?  
 Mais le grand chef du pays te déteste. Il te poursuit avec des ciseaux.  
 Des hommes pleurent pour te garder. D'autres te cachent sous leur manteau.  
 Et si on veut vivre avec toi, il faut une pièce spéciale dans la poche.  
-Qu'est-ce que tu as de si terrible ? Et qui es-tu ?  
 Pour le savoir, tu pars en Russie, en mille six cent quatre-vingt-dix-huit.  
 Et regarde bien où tu habites. Tu es au milieu de l'image depuis le début.  
 
@@ -20,6 +20,7 @@ Tu le suis partout. Au marché. À table. Même dans son lit.
 **BORIS :** Laisse, ma Katia. Je la garde pour ce soir.  
 Première chose bizarre : il te peigne tous les matins. Et il te parle.  
 Chez lui, on est sûr d'une chose. Un homme sans toi, ce n'est pas un vrai homme.  
+Alors, qui es-tu ?  
 
 ## Le retour du tsar
 
@@ -38,6 +39,7 @@ Boris rentre chez lui en courant. Il ferme la porte. Il ferme les volets.
 Et toi, cette nuit-là, tu fais une seule chose. Une toute petite chose.  
 Tu pousses.  
 Comme tous les jours. Un demi-millimètre. Et ça suffit pour avoir des ennuis.  
+Qu'est-ce que tu as de si terrible ?  
 
 ## Le garde
 
@@ -81,10 +83,6 @@ Mais ne t'inquiète pas. Demain matin, tu seras déjà revenue.
 ## La question
 
 Et toi, on mettrait un impôt sur quoi, chez toi ? Dis-le-moi en commentaire.  
-
-
----
-
 # La nuit en plein jour ! (épisode 16)
 
 
@@ -92,10 +90,10 @@ Et toi, on mettrait un impôt sur quoi, chez toi ? Dis-le-moi en commentaire.
 
 Deux armées se battent. Et d'un coup, il n'y a plus de soleil.  
 À cause de toi.  
+Qui peut éteindre le soleil sans le faire exprès ?  
 Les chevaux s'arrêtent. Les oiseaux vont se coucher. Et pourtant, la journée n'est pas finie.  
 Des milliers de soldats lâchent leurs armes. Parce que tu es passée.  
 Et le plus fou, c'est que tu n'as rien vu. Tu passais, c'est tout.  
-Qui peut éteindre le soleil sans le faire exprès ?  
 Pour le savoir, tu pars en Turquie, il y a plus de deux mille six cents ans.  
 Et écoute bien ce qu'un garçon te dit, le soir. C'est un gros indice.  
 
@@ -106,6 +104,7 @@ Tu es toute ronde. Parfois toute fine. Ça dépend des soirs.
 En bas, un garçon te fait signe. C'est Nino. Il a dix ans. Il garde les chevaux de l'armée.  
 **NINO :** Bonsoir ! Tu es bien maigre, aujourd'hui !  
 Première chose bizarre : tout le monde te connaît. Et personne ne t'a jamais touchée.  
+Alors, qui es-tu ?  
 
 ## La guerre
 
@@ -124,6 +123,7 @@ Le matin, il fait très beau. Les tambours sonnent. Les lances brillent.
 Et toi, là-haut, tu avances. Comme d'habitude. Un tout petit peu de travers.  
 Et là, tu fais une seule chose. Une toute petite chose.  
 Tu passes devant.  
+Qui peut éteindre le soleil sans le faire exprès ?  
 
 ## Le noir
 
@@ -164,10 +164,6 @@ Nino, je l'ai inventé. Mais le soir, je suis sûre que quelqu'un t'a regardée,
 ## La question
 
 Et toi, tu ferais quoi, si le soleil s'éteignait en pleine journée ? Dis-le-moi en commentaire.  
-
-
----
-
 # Guerre à la mer ?! (épisode 17)
 
 
@@ -175,10 +171,10 @@ Et toi, tu ferais quoi, si le soleil s'éteignait en pleine journée ? Dis-le-mo
 
 Cette armée attaque la mer. Avec des épées.  
 Et après, elle fait pire. Elle se met à quatre pattes. À cause de toi.  
+Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?  
 Des soldats qui font peur au monde entier fouillent le sable, comme des bébés.  
 Ils remplissent leurs casques. Ils remplissent leurs poches. Ils ont très honte.  
 Et depuis deux mille ans, personne ne sait vraiment pourquoi.  
-Qu'est-ce qu'ils cherchent ? Et qui es-tu, toi, dans ce sable ?  
 Pour le savoir, tu pars au bord de la mer, dans le nord de la Gaule, chez les Romains.  
 Et attention, il y a trois réponses possibles. À toi de choisir la bonne.  
 
@@ -188,6 +184,7 @@ Tu es bien. Il y a du soleil, du vent, et de l'eau salée. Tu ne fais rien de la
 Une vague te pousse. Une vague te reprend. Ça dure depuis des mois.  
 Tu as eu un locataire, avant. Il est parti. Maintenant, chez toi, c'est vide.  
 Première chose bizarre : quand on te colle à l'oreille, on croit entendre la mer.  
+Alors, qui es-tu ?  
 
 ## L'armée
 
@@ -209,6 +206,7 @@ Juste un peu. Au soleil.
 **L'EMPEREUR :** Soldats ! Ramassez !  
 **LUCIUS :** Ramassez quoi ?  
 **L'EMPEREUR :** Tout !  
+Qu'est-ce qu'ils cherchent ?  
 
 ## Le ramassage
 
@@ -254,10 +252,6 @@ Lucius t'a caché dans sa sandale. Le soir, il te colle à son oreille.
 ## La question
 
 Et toi, tu choisis quelle réponse ? La une, la deux, ou la trois ? Dis-le-moi en commentaire.  
-
-
----
-
 # Au tribunal ! (épisode 18)
 
 
@@ -265,10 +259,10 @@ Et toi, tu choisis quelle réponse ? La une, la deux, ou la trois ? Dis-le-moi e
 
 Tout ce village te fait un procès. Et tu mesures moins d'un centimètre.  
 Il y a un juge. Il y a des avocats. Il y a des papiers très sérieux.  
+Qu'est-ce que tu as fait ? Et comment ça s'est fini ?  
 On t'a appelé. On t'a attendu. Et tu n'es pas venu.  
 À cause de toi, tout le monde marche en rang, en demandant pardon.  
 Et le plus fou ? Tu as ton propre avocat. Et il est très fort.  
-Qu'est-ce que tu as fait ? Et comment ça s'est fini ?  
 Pour le savoir, tu pars en Savoie, dans les montagnes, en mille cinq cent quatre-vingt-sept.  
 Et fais attention à la dernière page de cette histoire. Il lui est arrivé quelque chose.  
 
@@ -280,6 +274,7 @@ Autour de toi, il y a ta famille. Des milliers de cousins. Et tout le monde a fa
 Alors tu fais une seule chose. Une toute petite chose.  
 Croc.  
 Première chose bizarre : tu manges ton lit. Et ta chambre. Et le plafond.  
+Qu'est-ce que tu as fait ?  
 
 ## La colère
 
@@ -307,6 +302,7 @@ Silence.
 Lui, c'est ton avocat. C'est le tribunal qui te l'a donné. Et il te défend pour de vrai.  
 **TON AVOCAT :** Ils mangent de l'herbe et des feuilles. C'est leur nature. On ne punit pas quelqu'un parce qu'il a faim !  
 **LOUISE :** Il est bon.  
+Qui a gagné ?  
 
 ## L'offre
 
@@ -344,10 +340,6 @@ Croc.
 ## La question
 
 Et toi, tu es le juge. Coupable, ou innocent ? Dis-le-moi en commentaire.  
-
-
----
-
 # La statue marche ?! (épisode 19)
 
 
@@ -355,10 +347,10 @@ Et toi, tu es le juge. Coupable, ou innocent ? Dis-le-moi en commentaire.
 
 Un géant de pierre traverse une île. Il n'a pas de jambes.  
 Des dizaines de personnes tirent, transpirent, et chantent. À cause de toi.  
+Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?  
 Et toi, tu vas faire une toute petite erreur. Et ils devront tout recommencer.  
 Pas une heure de travail. Pas un jour. Des mois.  
 Et pendant des siècles, les savants du monde entier vont se poser la même question.  
-Comment un géant peut marcher sans jambes ? Et qu'est-ce que tu as fait ?  
 Pour le savoir, tu pars au milieu de l'océan Pacifique. Sur l'île de Pâques.  
 Là-bas, l'île s'appelle Rapa Nui. Et regarde bien ta forme, en bas. Elle explique tout.  
 
@@ -370,6 +362,7 @@ Tac. Tac. Tac. Toute la journée. Tu n'as pas mal. On te fait un nez.
 **SON ONCLE :** Pas encore, Hina. Il n'a pas ses yeux.  
 Première chose bizarre : tu as un visage, des mains, un ventre. Mais pas encore d'yeux. On te les donnera à l'arrivée.  
 Il y a des centaines de frères autour de toi. Certains sont grands comme un immeuble.  
+Alors, qui es-tu ?  
 
 ## Le grand voyage
 
@@ -390,6 +383,7 @@ Tu penches d'un côté. Ton ventre tourne. Tu penches de l'autre. Ton ventre tou
 Tu te dandines. Comme un gros pingouin. Un pas. Encore un pas.  
 Deuxième chose bizarre : plus personne n'a besoin d'être fort. Il faut juste tirer tous ensemble, au bon moment.  
 Alors, ils chantent, pour tirer en même temps. Et toi, tu avances sur la route.  
+Comment un géant peut marcher sans jambes ?  
 
 ## La petite erreur
 
@@ -431,10 +425,6 @@ Et elle pose deux petits coquillages sur ton visage. À la place des yeux.
 ## La question
 
 Et toi, tu crois qu'elles ont marché ? Dis-le-moi en commentaire.  
-
-
----
-
 # Il voit dans le noir ?! (épisode 20)
 
 
@@ -442,10 +432,10 @@ Et toi, tu crois qu'elles ont marché ? Dis-le-moi en commentaire.
 
 Cet homme voit dans le noir. Et c'est grâce à toi.  
 En tout cas, c'est ce que disent tous les journaux.  
+Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?  
 Alors, tout le pays te veut. Dans la soupe. Dans la confiture. Et même à la place des glaces.  
 Les enfants n'en peuvent plus. À cause de toi.  
 Mais toi, tu sais une chose. Tout ça, c'est un énorme mensonge.  
-Qui a menti ? Et qu'est-ce qu'on cache derrière toi ?  
 Pour le savoir, tu pars en Angleterre, en mille neuf cent quarante.  
 Et méfie-toi des journaux. Même des sérieux.  
 
@@ -458,6 +448,7 @@ Enfin, si tu avais des oreilles.
 Peggy a neuf ans. Tim en a six. Et avec leur mère, ils font pousser à manger dans le jardin. Comme tout le monde.  
 Parce que c'est la guerre. Les bateaux n'apportent presque plus rien. Plus d'oranges. Presque plus de sucre.  
 Première chose bizarre : on tire sur tes cheveux. Et ça fait plaisir à tout le monde.  
+Alors, qui es-tu ?  
 
 ## La nuit
 
@@ -477,6 +468,7 @@ Il regarde la table. Et toi, à ce moment-là, tu fais une seule chose. Une tout
 Tu es dans son assiette.  
 **LE COLONEL :** Voilà ! Il en mange beaucoup !  
 **LE PILOTE :** Moi ?  
+Qui a menti ?  
 
 ## La punition
 
@@ -521,10 +513,6 @@ La guerre finit. Un jour, une vraie glace arrive enfin. À la vanille.
 ## La question
 
 Et toi, on t'a déjà dit que les carottes font voir la nuit ? Dis-le-moi en commentaire.  
-
-
----
-
 # Un nœud de trop (épisode 21)
 
 
@@ -532,10 +520,10 @@ Et toi, on t'a déjà dit que les carottes font voir la nuit ? Dis-le-moi en com
 
 Tout ce village doit porter une montagne de pommes de terre.  
 À cause de toi.  
+Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 Hier, il en fallait dix sacs. Ce matin, il en faut cent.  
 Personne n'a crié. Personne n'a volé. Toi, tu as juste glissé. De la largeur d'une main.  
 Et maintenant, les grands-mères portent. Les enfants portent. Même le lama fait la tête.  
-Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 Pour le savoir, tu pars dans les montagnes du Pérou, chez les Incas, il y a plus de cinq cents ans.  
 Et regarde bien tout ce qui pend. La réponse est accrochée quelque part.  
 
@@ -547,6 +535,7 @@ Ici vit Illa. Elle a neuf ans. Elle sait courir, elle sait filer la laine, et el
 **SON PÈRE :** Dix, comme d'habitude. Pour la maison de l'empereur.  
 Première chose bizarre : chez les Incas, il n'y a pas d'argent. L'impôt, on le paie en travaillant.  
 On construit des routes. On cultive. On tisse. Et on remplit les grandes réserves de l'empereur.  
+Alors, qui es-tu ?  
 
 ## Le maître des cordes
 
@@ -566,6 +555,7 @@ Un autre coureur attend déjà. Il t'attrape. Il repart. Puis un autre. Puis un 
 Tu voles de main en main. Tu descends. Tu montes. Tu sautes. Et on tire un peu sur toi.  
 Et là, tu fais une seule chose. Une toute petite chose.  
 Tu glisses vers le haut.  
+Comment quelqu'un d'aussi petit peut commander à tout un village ?  
 
 ## La punition
 
@@ -611,10 +601,6 @@ Il te défait. Il te refait. Un étage plus bas. Et cette fois, il serre très, 
 ## La question
 
 Et toi, à ton avis, qu'est-ce qu'elles racontent, ces cordes ? Dis-le-moi en commentaire.  
-
-
----
-
 # Fausse alerte ! (épisode 22)
 
 
@@ -622,10 +608,10 @@ Et toi, à ton avis, qu'est-ce qu'elles racontent, ces cordes ? Dis-le-moi en co
 
 Toute une armée court vers une guerre. Il n'y a pas de guerre.  
 À cause de toi.  
+Mais qu'est-ce que tu as fait ? Et pourquoi tout le monde t'a cru ?  
 Ils ont quitté leur lit. Ils ont couru toute la nuit. Et en arrivant, quelqu'un rigole.  
 Une fois, c'est drôle. Deux fois, c'est énervant. Trois fois, ça fait tomber un roi.  
 Et toi, tu n'as fait qu'une chose. Ce que tu fais toujours.  
-Qu'est-ce que c'est ? Et pourquoi tout le monde t'a cru ?  
 Pour le savoir, tu pars en Chine, il y a presque deux mille huit cents ans.  
 Et garde une question dans ta poche : qui raconte cette histoire ?  
 
@@ -637,6 +623,7 @@ Tu dors, tout en haut d'une tour. Il y a du vent. Tu n'es pas encore né, en fai
 **LE VIEUX GARDIEN :** Jamais, Mei. Jamais ! Si lui se réveille, c'est que l'ennemi arrive.  
 Première chose bizarre : ton travail, c'est de ne jamais travailler.  
 Et au loin, sur chaque colline, il y a une autre tour. Et dans chaque tour, un de tes frères.  
+Alors, qui es-tu ?  
 
 ## La reine triste
 
@@ -666,6 +653,7 @@ Tu t'allumes. Ils courent. Elle rit.
 Tu t'allumes. Ils marchent. Elle sourit.  
 Tu t'allumes. Et cette fois, à l'autre bout du pays, quelqu'un se retourne dans son lit.  
 **LE GÉNÉRAL :** Encore une blague. Dors.  
+Et pourquoi tout le monde t'a cru ?  
 
 ## Le vrai jour
 
@@ -702,10 +690,6 @@ Sur la tour, tout est calme. Mei pose une couverture sur le tas de bois.
 ## La question
 
 Et toi, tu as déjà fait une blague qui a mal tourné ? Dis-le-moi en commentaire.  
-
-
----
-
 # Hors de prix ! (épisode 23)
 
 
@@ -713,10 +697,10 @@ Et toi, tu as déjà fait une blague qui a mal tourné ? Dis-le-moi en commentai
 
 Tu vaux une maison entière. Et tu tiens dans une main.  
 On te protège. On t'admire. On se bat pour toi.  
+Qui es-tu ? Et pourquoi on te veut autant ?  
 Et demain matin, plus personne ne voudra de toi. Plus personne du tout.  
 Alors, des gens qui s'aimaient bien ne vont plus se parler. À cause de toi.  
 Pourtant, tu n'es ni en or, ni en argent. Et en plus, tu es malade.  
-Qui es-tu ? Et pourquoi on te voulait autant ?  
 Pour le savoir, tu pars aux Pays-Bas, pendant l'hiver mille six cent trente-sept.  
 Et retiens bien ce mot : malade. C'est lui, le vrai secret.  
 
@@ -728,6 +712,7 @@ Tu es petit, rond, marron. Franchement, tu ressembles à un oignon.
 **LA TANTE DE GRIET :** Surtout pas !  
 Première chose bizarre : on te vend, on te rachète, et toi, tu n'as pas bougé de ton trou.  
 Dans les auberges, les gens s'échangent des papiers. Dessus, il y a ton nom. Et une promesse : je paierai au printemps.  
+Alors, qui es-tu ?  
 
 ## Jan
 
@@ -754,6 +739,7 @@ Du blanc, avec des flammes rouges. Personne n'avait jamais rien vu d'aussi beau.
 **LA TANTE DE GRIET :** Une maison ? Contre ça ?  
 Deuxième chose bizarre : plus tu es malade, plus tu es beau. Et plus tu es cher.  
 Mais ça, personne ne le sait. On croit que c'est de la chance.  
+Et pourquoi on te veut autant ?  
 
 ## La chute
 
@@ -792,10 +778,6 @@ Le printemps revient. Jan n'a plus un sou. Mais il t'a gardée. Il te plante dev
 ## La question
 
 Et toi, quel objet vaut beaucoup trop cher, à ton avis ? Dis-le-moi en commentaire.  
-
-
----
-
 # Les chèvres dansent ! (épisode 24)
 
 
@@ -803,10 +785,10 @@ Et toi, quel objet vaut beaucoup trop cher, à ton avis ? Dis-le-moi en commenta
 
 Ces chèvres dansent debout. Et personne n'a mis de musique.  
 À cause de toi.  
+Qui peut empêcher le monde entier de dormir ?  
 Ce soir, tout un monastère ne va pas dormir. Demain, ce sera toute une ville.  
 Et plus tard, un roi voudra te faire interdire. Il tiendra à peine quelques jours.  
 Toi, tu n'es pas plus gros qu'un petit caillou.  
-Qui peut empêcher le monde entier de dormir ?  
 Pour le savoir, tu pars en Éthiopie, en Afrique, il y a très, très longtemps.  
 Et attention, dans cette histoire, le début est une légende. À toi de trouver où commence le vrai.  
 
@@ -818,6 +800,7 @@ En bas, il y a Kaldi. Il a onze ans. Il garde ses chèvres. Ou plutôt, il dort.
 Une chèvre s'approche. Elle te renifle. Elle a déjà mangé un chapeau, ce matin.  
 Et toi, tu fais une seule chose. Une toute petite chose.  
 Tu te laisses croquer.  
+Alors, qui es-tu ?  
 
 ## La danse
 
@@ -837,6 +820,7 @@ Et hop. Te voilà dans les flammes.
 Et là, il se passe quelque chose. Tu deviens brun. Tu craques. Et tu sens bon.  
 **LE JEUNE MOINE :** Oh. C'est quoi, cette odeur ?  
 Deuxième chose bizarre : on voulait te faire disparaître. Et c'est le feu qui t'a rendu célèbre.  
+Qui peut empêcher le monde entier de dormir ?  
 
 ## La nuit blanche
 
