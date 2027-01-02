@@ -133,7 +133,7 @@ Regarde bien jusqu'à la fin…
 
 **Titre :** IL A 5 ANS ET TOUTE LA VILLE LUI OBÉIT ?! 👑😳
 
-**Points forts :** On rit avec le slip géant, puis on comprend et on a la gorge serrée. Fin heureuse. Sujet sensible (hôpital), traité avec douceur.
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). On rit avec le slip géant posé sur l'immeuble, puis on comprend et on a la gorge serrée. Fin heureuse. Sujet sensible (hôpital), traité avec douceur.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/085_LE_ROI_DE_CINQ_ANS/LE_ROI_DE_CINQ_ANS.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/085_LE_ROI_DE_CINQ_ANS/miniature.jpg
