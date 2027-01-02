@@ -1,6 +1,6 @@
 # Épisode 6, « Le dernier prénom » (jour 100), la fin de la saison
 
-Scénario proposé à Gabriel, **pas encore validé**. Rien n'est publié sans son accord. 1 min 30 au plus, environ 40 plans, l'histoire dans l'ordre, 6 musiques fondues (règles validées avec l'épisode 5). Ni sang ni armes.
+**Scénario validé par Gabriel le 2 janvier 2027.** Rien n'est publié sans son accord. 1 min 30 au plus, environ 40 plans, l'histoire dans l'ordre, 6 musiques fondues (règles validées avec l'épisode 5). Ni sang ni armes.
 
 - **La question** (dite sur le premier plan) : « Il m'a pris mon ombre. Alors pourquoi j'ai plus peur ? »
 - **La réponse** (dernière scène) : « Non. T'es là. »
@@ -32,3 +32,7 @@ Scénario proposé à Gabriel, **pas encore validé**. Rien n'est publié sans s
 ## Voix
 - Cinq répliques déjà enregistrées resservent : Minuit (2), Elma (2), Maël (1).
 - Nouvelles, 7 répliques courtes plus la question du début : **les crédits ElevenLabs sont vides jusqu'au 14 janvier 2027**, aucun achat.
+
+## Avancement
+- **Le grand combat (32 s, en cours de contrôle)** : le duel validé « Exceptionnel » est transporté dans la tour. Toit sous la lune de sang, le sol cède sur le *ting*, chute, rouages, douze coups, le M, le A et le Ë s'arrachent, il reste le L. Minuit dit ses deux phrases de l'épisode 1. Code : `souple/final.ts`, `etages.ts` (grandToit, arene, puits), son `scripts/longue/audio_final.py`.
+- Reste : premier plan, arrivée sur le toit, Elma et l'oiseau, le coup sans ombre, la cascade d'ombres, le matin ; les voix après le 14 janvier.
