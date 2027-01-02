@@ -163,7 +163,7 @@ La raison va te toucher. ❤️
 
 **Titre :** IL CONSTRUIT UN BATEAU… EN HAUT D'UNE MONTAGNE ?! ⛵😳
 
-**Points forts :** Bateau géant sur la neige dès la première image, moqueries puis revanche, grosse émotion avec les prénoms sur les lits.
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Bateau immense sur la neige, moqueries puis revanche, grosse émotion avec les prénoms sur les lits.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/095_LE_BATEAU_PERCHE/LE_BATEAU_PERCHE.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/095_LE_BATEAU_PERCHE/miniature.jpg
