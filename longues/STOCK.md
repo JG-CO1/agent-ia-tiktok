@@ -38,7 +38,7 @@ Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits
 
 Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.
 
-**Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000.
+**Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000. Recharge faite et accord de Gabriel le 02/01/2027 : voix lancées, épisode 15 mesuré à 1 535 crédits.
 
 ## Règles ajoutées par Gabriel le 01/01/2027 (épisodes 4 et suivants)
 
