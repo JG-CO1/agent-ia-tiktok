@@ -103,7 +103,7 @@ Et toi, tu creuserais ?
 
 **Titre :** L'ENFANT DU TABLEAU SE RAPPROCHE CHAQUE NUIT ?! 🖼️😨
 
-**Points forts :** Tableau géant, angoisse douce qui monte, retournement total à la fin : on a envie de revoir le début. Bon créneau du soir.
+**Points forts :** Nouvelle version du 2 janvier. Tableau haut comme un immeuble, angoisse douce qui monte, retournement total à la fin : on a envie de revoir le début. Bon créneau du soir.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/096_IL_S_APPROCHE/IL_S_APPROCHE.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/096_IL_S_APPROCHE/miniature.jpg
