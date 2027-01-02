@@ -29,7 +29,7 @@ Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (
 | 19 | 79 | LA PIRE SOUPE | **86** | 30 | 19 | 15 | 14 | 8 |
 | 20 | 59 | MAMAN EN CLASSE | **86** | 28 | 18 | 17 | 14 | 9 |
 | 21 | 98 | ÉTEINS TOUT | **85** | 28 | 18 | 18 | 14 | 7 |
-| 22 | 82 | LE LAMPADAIRE PARLE | **80** | 27 | 17 | 16 | 13 | 7 |
+| 22 | 82 | LE LAMPADAIRE PARLE | **85** | 28 | 19 | 17 | 13 | 8 |
 | 23 | 60 | MILLE CLÉS | **80** | 25 | 18 | 16 | 13 | 8 |
 | 24 | 97 | TOUS AU SALON | **78** | 22 | 17 | 16 | 14 | 9 |
 | 25 | 92 | LE CORBEAU PAIE | **78** | 27 | 17 | 15 | 12 | 7 |
