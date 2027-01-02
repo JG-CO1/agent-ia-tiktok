@@ -39,7 +39,7 @@ def main():
         filtres.append(f"[{n + i}:v]format=rgba,fade=t=in:st=0.5:d=0.25:alpha=1,fade=t=out:st=3.3:d=0.35:alpha=1[t{i}]")
         filtres.append(f"[b{i}][t{i}]overlay=eof_action=pass[v{i}]")
         filtres.append(f"[{i}:a]aresample=48000,afade=t=in:st=0:d=0.12,afade=t=out:st={d - FONDU:.3f}:d={FONDU}[a{i}]"); fin += f"[v{i}][a{i}]"
-    filtres.append(f"{fin}concat=n={n}:v=1:a=1[v][a]")
+    filtres.append(f"{fin}concat=n={n}:v=1:a=1[v][a0]"); filtres.append("[a0]alimiter=limit=0.66:level=false[a]")   # la crête reste sous −3 dBFS, même après le passage en AAC
     cmd += ["-filter_complex", ";".join(filtres), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "6000k", "-bufsize", "12000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sortie]
     subprocess.run(cmd, check=True)
     # les chapitres, pour la description
