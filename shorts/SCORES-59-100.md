@@ -25,7 +25,7 @@ Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (
 | 15 | 61 | LA TREIZIÈME HEURE | **85** | 30 | 18 | 18 | 13 | 6 |
 | 16 | 80 | LE DEMI-PONT | **83** | 27 | 18 | 16 | 15 | 7 |
 | 17 | 99 | BRAVO ! | **82** | 28 | 18 | 15 | 13 | 8 |
-| 18 | 93 | IL A PEUR DU NOIR | **82** | 27 | 18 | 14 | 14 | 9 |
+| 18 | 93 | IL A PEUR DU NOIR | **87** | 30 | 19 | 15 | 14 | 9 |
 | 19 | 79 | LA PIRE SOUPE | **82** | 28 | 18 | 15 | 13 | 8 |
 | 20 | 59 | MAMAN EN CLASSE | **81** | 27 | 14 | 17 | 14 | 9 |
 | 21 | 98 | ÉTEINS TOUT | **80** | 25 | 18 | 18 | 13 | 6 |

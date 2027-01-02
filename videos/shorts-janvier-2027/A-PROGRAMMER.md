@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **15 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **16 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 2** : films 093. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 1** : films 081, 084, 085, 087, 095, 096. Films refaits en entier. Si une ancienne version est déjà programmée, remplacer la vidéo et la miniature. Sinon, les programmer en premier.
 
 ## Règles
@@ -224,7 +225,37 @@ Tu aurais fait quoi à sa place ?
 #histoire #emotion #papa #ecole #shorts
 ```
 
-## 8. Film 078 — 86/100
+## 8. Film 093 — 87/100
+
+**Titre :** CE GARDIEN DE NUIT A PEUR DU NOIR… ET QUELQU'UN LUI RÉPOND ?! 🦖🔦
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Dinosaure de 30 mètres qui se penche sur le gardien dès la première image, petit frisson puis fou rire. Plaît aux enfants et aux parents.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/093_IL_A_PEUR_DU_NOIR/IL_A_PEUR_DU_NOIR.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/093_IL_A_PEUR_DU_NOIR/miniature.jpg
+
+**Bio YouTube :**
+```
+Deux lampes, un casque, un doudou. Et une grosse voix dans le noir…
+Tu as peur du noir, toi ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#humour #drole #musee #dinosaure #shorts
+```
+**Bio TikTok et Instagram :**
+```
+CE GARDIEN DE NUIT A PEUR DU NOIR… ET QUELQU'UN LUI RÉPOND ?! 🦖🔦
+
+Deux lampes, un casque, un doudou. Et une grosse voix dans le noir…
+Tu as peur du noir, toi ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#humour #drole #musee #dinosaure #shorts
+```
+
+## 9. Film 078 — 86/100
 
 **Titre :** MAMIE MARCHE AU PLAFOND ?! 🙃😱
 
@@ -254,7 +285,7 @@ Tu avais deviné, toi ?
 #humour #drole #mamie #animation3d #shorts
 ```
 
-## 9. Film 086 — 86/100
+## 10. Film 086 — 86/100
 
 **Titre :** IL RÉTRÉCIT QUAND ON NE L'ÉCOUTE PAS ?! 🤏😱
 
@@ -284,7 +315,7 @@ Hier, il était aussi grand que toi. Ce matin, il tient dans une boîte à goût
 #histoire #emotion #ecole #amitie #shorts
 ```
 
-## 10. Film 094 — 86/100
+## 11. Film 094 — 86/100
 
 **Titre :** IL VEUT ARNAQUER MAMIE… ELLE LE PIÈGE ?! ☎️😂
 
@@ -314,7 +345,7 @@ Envoie cette vidéo à ta mamie. ❤️
 #histoire #emotion #mamie #humour #shorts
 ```
 
-## 11. Film 090 — 86/100
+## 12. Film 090 — 86/100
 
 **Titre :** LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂
 
@@ -344,7 +375,7 @@ Tu tiendrais combien de temps ?
 #humour #drole #silence #animation3d #shorts
 ```
 
-## 12. Film 061 — 85/100
+## 13. Film 061 — 85/100
 
 **Titre :** TOUTE LA VILLE S'EST FIGÉE… SAUF ELLE 😱
 
@@ -374,7 +405,7 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 13. Film 069 — 85/100
+## 14. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -404,7 +435,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 14. Film 077 — 85/100
+## 15. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -434,7 +465,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 15. Film 075 — 85/100
+## 16. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -466,4 +497,4 @@ Tu aurais deviné son prénom ?
 
 ## Pas à programmer (sous 85)
 
-080 (83), 079 (82), 093 (82), 099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+080 (83), 079 (82), 099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
