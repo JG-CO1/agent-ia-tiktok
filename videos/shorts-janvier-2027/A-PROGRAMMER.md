@@ -1,6 +1,6 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **38 films prêts : 59 à 89 et 91 à 97.** Le 90 est en cours de correction. Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Les films 90, 98, 99 et 100 seront ajoutés ici au fur et à mesure ; ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **Les 42 films sont prêts : 59 à 100.** La liste est complète. Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Règles
 - Vérifier d'abord file, envoyés et programmés : jamais de doublon (d'anciennes versions des mêmes histoires ont pu exister).
@@ -309,7 +309,37 @@ Envoie cette vidéo à ta mamie. ❤️
 #histoire #emotion #mamie #humour #shorts
 ```
 
-## 11. Film 061 — 85/100
+## 11. Film 090 — 86/100
+
+**Titre :** LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂
+
+**Points forts :** Stade géant tout silencieux, tension qui monte, chute très drôle. Question facile à commenter et vidéo à envoyer à son couple.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/090_CHUT/CHUT.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/090_CHUT/miniature.jpg
+
+**Bio YouTube :**
+```
+Quatre jours sans un mot. La finale du championnat du monde de silence. Et sa femme vient d'entrer…
+Tu tiendrais combien de temps ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#humour #drole #silence #animation3d #shorts
+```
+**Bio TikTok et Instagram :**
+```
+LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂
+
+Quatre jours sans un mot. La finale du championnat du monde de silence. Et sa femme vient d'entrer…
+Tu tiendrais combien de temps ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#humour #drole #silence #animation3d #shorts
+```
+
+## 12. Film 061 — 85/100
 
 **Titre :** TOUTE LA VILLE S'EST FIGÉE… SAUF ELLE 😱
 
@@ -339,7 +369,7 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 12. Film 069 — 85/100
+## 13. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -369,7 +399,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 13. Film 077 — 85/100
+## 14. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -399,7 +429,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 14. Film 075 — 85/100
+## 15. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -429,7 +459,7 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
-## 15. Film 080 — 83/100
+## 16. Film 080 — 83/100
 
 **Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
 
@@ -459,7 +489,7 @@ Puis le brouillard s'ouvre…
 #histoire #emotion #frere #animation3d #shorts
 ```
 
-## 16. Film 079 — 82/100
+## 17. Film 079 — 82/100
 
 **Titre :** ILS ADORENT LA PIRE SOUPE DU MONDE ?! 🤢🍲
 
@@ -489,7 +519,7 @@ Tu la goûterais ?
 #histoire #emotion #cuisine #animation3d #shorts
 ```
 
-## 17. Film 093 — 82/100
+## 18. Film 093 — 82/100
 
 **Titre :** CE GARDIEN DE NUIT A PEUR DU NOIR… ET QUELQU'UN LUI RÉPOND ?! 🦖🔦
 
@@ -519,7 +549,37 @@ Tu as peur du noir, toi ?
 #humour #drole #musee #dinosaure #shorts
 ```
 
-## 18. Film 059 — 81/100
+## 19. Film 099 — 82/100
+
+**Titre :** ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳
+
+**Points forts :** Mains géantes au-dessus de la ville, comportement bizarre qui intrigue, fin à pleurer. Donne envie de remercier quelqu'un en commentaire.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/099_BRAVO/BRAVO.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/099_BRAVO/miniature.jpg
+
+**Bio YouTube :**
+```
+Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la fenêtre reste fermée…
+À qui tu dirais bravo, toi ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #merci #voisins #shorts
+```
+**Bio TikTok et Instagram :**
+```
+ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳
+
+Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la fenêtre reste fermée…
+À qui tu dirais bravo, toi ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #merci #voisins #shorts
+```
+
+## 20. Film 059 — 81/100
 
 **Titre :** ELLE A 40 ANS ET ELLE EST EN CLASSE DE CP ?! 😳
 
@@ -549,7 +609,7 @@ Tu l'avais deviné ?
 #histoire #emotion #maman #ecole #shorts
 ```
 
-## 19. Film 060 — 80/100
+## 21. Film 060 — 80/100
 
 **Titre :** IL ESSAIE D'OUVRIR TOUTES LES PORTES LA NUIT 😨
 
@@ -579,7 +639,7 @@ Tu lui ouvrirais, toi ?
 #histoire #emotion #papi #memoire #shorts
 ```
 
-## 20. Film 082 — 80/100
+## 22. Film 082 — 80/100
 
 **Titre :** CE LAMPADAIRE LUI PARLE TOUS LES SOIRS ?! 💡😳
 
@@ -609,7 +669,37 @@ Tu connais le morse ?
 #histoire #emotion #papa #animation3d #shorts
 ```
 
-## 21. Film 091 — 78/100
+## 23. Film 098 — 80/100
+
+**Titre :** À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱
+
+**Points forts :** Lune immense sur le lac, mystère et frisson doux, fin magique. Images sombres : à mettre au créneau de 20 h.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/098_ETEINS_TOUT/ETEINS_TOUT.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/098_ETEINS_TOUT/miniature.jpg
+
+**Bio YouTube :**
+```
+Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.
+Et au fond de l'eau, une lumière s'allume…
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#mystere #emotion #lac #animation3d #shorts
+```
+**Bio TikTok et Instagram :**
+```
+À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱
+
+Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.
+Et au fond de l'eau, une lumière s'allume…
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#mystere #emotion #lac #animation3d #shorts
+```
+
+## 24. Film 091 — 78/100
 
 **Titre :** CE MUR LUI DONNE DES COURS DE PIANO ?! 🎹😱
 
@@ -639,7 +729,7 @@ Mais qui habite derrière ?
 #histoire #emotion #piano #voisins #shorts
 ```
 
-## 22. Film 092 — 78/100
+## 25. Film 092 — 78/100
 
 **Titre :** CE CORBEAU PAIE SON PAIN TOUS LES MATINS ?! 🐦‍⬛😳
 
@@ -669,7 +759,7 @@ Tu lui donnerais quel nom ?
 #histoire #emotion #oiseau #animation3d #shorts
 ```
 
-## 23. Film 097 — 78/100
+## 26. Film 097 — 78/100
 
 **Titre :** ILS ONT 4 CHAMBRES… ET ILS DORMENT TOUS PAR TERRE ?! 🐶😢
 
@@ -699,7 +789,7 @@ Tu l'aurais fait pour ton chien ?
 #histoire #emotion #chien #famille #shorts
 ```
 
-## 24. Film 063 — 77/100
+## 27. Film 063 — 77/100
 
 **Titre :** N'APPUIE JAMAIS SUR CE BOUTON 🛗😱
 
@@ -729,7 +819,37 @@ Et toi, tu appuierais ?
 #mystere #emotion #mamie #animation3d #shorts
 ```
 
-## 25. Film 076 — 76/100
+## 28. Film 100 — 77/100
+
+**Titre :** IL ARRACHE LA DERNIÈRE PAGE DE TOUS SES LIVRES ?! 📖😳
+
+**Points forts :** Livre géant qui s'envole, question forte, et une des plus belles fins de la série. Sujet sensible (hôpital), fin heureuse.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/100_IL_MANQUE_LA_FIN/IL_MANQUE_LA_FIN.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/100_IL_MANQUE_LA_FIN/miniature.jpg
+
+**Bio YouTube :**
+```
+Chaque soir, il raconte une histoire. Et il s'arrête toujours juste avant la fin.
+Quand tu sauras pourquoi… ❤️
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #papi #livre #shorts
+```
+**Bio TikTok et Instagram :**
+```
+IL ARRACHE LA DERNIÈRE PAGE DE TOUS SES LIVRES ?! 📖😳
+
+Chaque soir, il raconte une histoire. Et il s'arrête toujours juste avant la fin.
+Quand tu sauras pourquoi… ❤️
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #papi #livre #shorts
+```
+
+## 29. Film 076 — 76/100
 
 **Titre :** 40 POMPIERS DÉBARQUENT DANS SA CLASSE 🚒😳
 
@@ -757,7 +877,7 @@ Il n'y a pas de feu. Ils s'assoient sur des toutes petites chaises. Et ils sont 
 #histoire #emotion #papa #pompier #shorts
 ```
 
-## 26. Film 074 — 76/100
+## 30. Film 074 — 76/100
 
 **Titre :** IL A 0/20 PARTOUT… ET IL LE FAIT EXPRÈS ?! 📝😳
 
@@ -787,7 +907,7 @@ Tu aurais fait pareil ?
 #histoire #emotion #ecole #frere #shorts
 ```
 
-## 27. Film 072 — 76/100
+## 31. Film 072 — 76/100
 
 **Titre :** SON ASPIRATEUR S'EST ENFUI DE LA MAISON ?! 🤖😂
 
@@ -817,7 +937,7 @@ Tu lui donnerais quel nom ?
 #humour #drole #robot #animation3d #shorts
 ```
 
-## 28. Film 071 — 75/100
+## 32. Film 071 — 75/100
 
 **Titre :** IL CREUSE SON JARDIN DEPUIS UN MOIS ?! 🕳️😳
 
@@ -847,7 +967,7 @@ Tague ton meilleur ami d'enfance.
 #histoire #emotion #papi #amitie #shorts
 ```
 
-## 29. Film 066 — 75/100
+## 33. Film 066 — 75/100
 
 **Titre :** IL REFUSE D'OUVRIR SON SAC… 🎒😳
 
@@ -877,7 +997,7 @@ Tu aurais fait quoi, à leur place ?
 #histoire #emotion #ecole #solidarite #shorts
 ```
 
-## 30. Film 083 — 75/100
+## 34. Film 083 — 75/100
 
 **Titre :** IL A COMPTÉ 812 VOITURES ROUGES… AUCUNE NE S'ARRÊTE ?! 🚗😢
 
@@ -907,7 +1027,7 @@ Ce soir, des phares ralentissent… ❤️
 #histoire #emotion #famille #adoption #shorts
 ```
 
-## 31. Film 062 — 74/100
+## 35. Film 062 — 74/100
 
 **Titre :** 30 ANS QU'IL CHERCHE CE MOT DE PASSE 🔐😭
 
@@ -937,7 +1057,7 @@ Tu avais trouvé le mot ?
 #histoire #emotion #papa #cabane #shorts
 ```
 
-## 32. Film 070 — 74/100
+## 36. Film 070 — 74/100
 
 **Titre :** IL N'ENLÈVE JAMAIS SON CASQUE 👨‍🚀😱
 
@@ -967,7 +1087,7 @@ Le lendemain, toute l'école lui répond. ❤️
 #histoire #emotion #ecole #amitie #shorts
 ```
 
-## 33. Film 073 — 72/100
+## 37. Film 073 — 72/100
 
 **Titre :** QUI VIENT CHEZ LUI TOUTES LES NUITS ?! 👣😨
 
@@ -995,7 +1115,7 @@ Des traces de pas autour de la maison, chaque matin. Cette nuit, Théo a décid�
 #histoire #emotion #papa #neige #shorts
 ```
 
-## 34. Film 089 — 70/100
+## 38. Film 089 — 70/100
 
 **Titre :** IL A VU LE PIRE FILM DU MONDE 2000 FOIS ?! 🎞️😳
 
@@ -1025,7 +1145,7 @@ La raison est magnifique. ❤️
 #histoire #emotion #cinema #amour #shorts
 ```
 
-## 35. Film 065 — 68/100
+## 39. Film 065 — 68/100
 
 **Titre :** CE BUS ROULE TOUTE LA NUIT ET NE S'ARRÊTE JAMAIS ?! 🚌🌙
 
@@ -1055,7 +1175,7 @@ Vingt ans plus tard, un bus s'arrête devant lui…
 #histoire #emotion #bus #hiver #shorts
 ```
 
-## 36. Film 064 — 67/100
+## 40. Film 064 — 67/100
 
 **Titre :** SURTOUT, NE LE DIS PAS À MAMIE !! 🤫🌷
 
@@ -1085,7 +1205,7 @@ Envoie-la à ta mamie. ❤️
 #histoire #emotion #mamie #animation3d #shorts
 ```
 
-## 37. Film 067 — 65/100
+## 41. Film 067 — 65/100
 
 **Titre :** IL SE FAIT VOLER TOUS LES MATINS… ET IL L'AIDE ?! 🥖😳
 
@@ -1115,7 +1235,7 @@ La raison remonte à quarante ans.
 #histoire #emotion #boulanger #animation3d #shorts
 ```
 
-## 38. Film 068 — 64/100
+## 42. Film 068 — 64/100
 
 **Titre :** ELLE SE CROIT SEULE DANS LE NOIR… 💃😱
 
