@@ -11,3 +11,7 @@ Exigence : histoire comprise même sans le son, image 1 qui fait dire « hein ?!
 Limites : n'écris que dans tes dossiers sNNN (fichiers de travail compris) ; ne modifie ni moteur/ ni outils/ ni les textes ; ne lance jamais `faire.py … voix` ni `faire.py … film` ; ne touche pas aux fichiers `vu` (réservés au chef) ; pas de git ; pas de réseau ; ne lance pas de sous-assistant ; n'arrête aucun programme que tu n'as pas lancé. L'ordinateur est partagé par quatre personnes et un rendu : une seule vérification d'images à la fois. Économise les jetons : un fichier plans.ts écrit d'un coup, des corrections groupées, 3 à 4 planches par Short environ.
 
 Compte rendu final, court : pour chaque Short, prêt ou non, ce qui reste imparfait, et les bogues du moteur rencontrés qui ne sont pas déjà dans le guide.
+
+## Score et envoi (Gabriel, 2 janvier 2027)
+- Chaque Short est noté sur 100 (grille de `SCORES-59-100.md`). Viser 90, minimum 85. Sous 85 : l'améliorer avant de le donner.
+- À chaque lot fini : ajouter le lot dans `LOTS` de `outils/fiche.py`, lancer `python3 shorts/outils/fiche.py`, pousser, et donner à Gabriel le message pour son agent. L'agent programme.

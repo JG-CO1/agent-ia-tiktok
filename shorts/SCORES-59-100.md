@@ -3,14 +3,17 @@
 Avis éditorial, pas une prédiction : aucune statistique réelle ni outil payant derrière.
 Idée visible sans le son /35, première image /20, question qui retient /20, chute ou boucle /15, envie de partager /10.
 
+**Règle de Gabriel (2 janvier 2027) : viser 90, minimum 85.** Un film sous 85 n'est pas donné à programmer. Ne jamais gonfler une note : on améliore le film, puis on le renote.
+Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (idée lisible sans le son +1, panneau « MER : 3 JOURS »).
+
 | Rang | N° | Titre | Score | Idée | Image | Question | Chute | Partage |
 |--|--|--|--|--|--|--|--|--|
 | 1 | 87 | LE BOUTON ROUGE | **92** | 31 | 18 | 20 | 14 | 9 |
 | 2 | 96 | IL S'APPROCHE | **90** | 31 | 18 | 20 | 14 | 7 |
 | 3 | 84 | LE CHAT PARLE | **90** | 32 | 19 | 16 | 13 | 10 |
-| 4 | 81 | EN DESSOUS | **90** | 28 | 18 | 20 | 15 | 9 |
-| 5 | 95 | LE BATEAU PERCHÉ | **89** | 31 | 19 | 17 | 15 | 7 |
-| 6 | 85 | LE ROI DE CINQ ANS | **89** | 33 | 18 | 16 | 13 | 9 |
+| 4 | 81 | EN DESSOUS | **91** | 28 | 19 | 20 | 15 | 9 |
+| 5 | 95 | LE BATEAU PERCHÉ | **90** | 32 | 19 | 17 | 15 | 7 |
+| 6 | 85 | LE ROI DE CINQ ANS | **90** | 33 | 19 | 16 | 13 | 9 |
 | 7 | 88 | PAPA POULET | **88** | 32 | 18 | 15 | 13 | 10 |
 | 8 | 94 | L'ESCROC PIÉGÉ | **86** | 27 | 18 | 17 | 14 | 10 |
 | 9 | 90 | CHUT | **86** | 29 | 16 | 18 | 14 | 9 |
