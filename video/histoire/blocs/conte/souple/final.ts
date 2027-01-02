@@ -82,7 +82,7 @@ const EA = R.rouages + 2.1, EB = R.leve - 1.72, TT = trouJ.reperes.zero, XE = XK
 export const TROU6 = scene(EA, EB, { ...COMMUN, acteurs: ["elma"], tons: VERRE, donnees: trouJ, decor: cadranToit, aura: () => 0,
   eclaire: lumieres(["#0E0414", "#3A0C2A", "#B02A34"], ["#FFB4B4", "#FFB060", 1.1], ["#FFC8A8", 0.8], [[XE - 2.5, -1.5, Z0, "#FFC070", 60, 14], [XE + 1, 3, 3, "#FFD8C8", 30, 12], [-21, 3.4, -5, "#B03CFF", 60, 15]]),
   mine: (_q, n) => sanglot("elma", n, { ...PETITE(n, 1), regard: [0, 0.6] }),
-  plans: ({ P }) => [{ a: EA, b: EB, gros: true, c: (n) => { const e = P("elma", 1.5, "tete", [0, 1.8, 0]), k = va(n, EA, EB); return { pos: [e[0] - mel(2.1, 1.8, k), mel(0.3, 0.38, k), e[2] + mel(1.25, 1.1, k)], look: [e[0] - 0.05, e[1] - 0.1, e[2]], fov: 42 }; } }], ombres: () => [],
+  plans: ({ P }) => [{ a: EA, b: EB, gros: true, c: (n) => { const e = P("elma", 1.5, "tete", [0, 1.8, 0]), k = va(n, EA, EB); return { pos: [e[0] - mel(1.55, 1.3, k), mel(0.3, 0.38, k), e[2] + mel(1.95, 1.7, k)], look: [e[0] - 0.05, e[1] - 0.1, e[2]], fov: 42 }; } }], ombres: () => [],
   special: (L, _t, cam) => { briseCadran(L, 9, XK, cam.pos, true); } });
 export const ROUAGES6 = scene(TR, R.fin + 0.1, { ...COMMUN, tons: BOIS, donnees: rouagesJ, decor: arene6, eclaire: FEU((n) => (n < R.mega + 0.4 ? -16 : n < R.M - 0.5 ? mel(-14, -8, va(n, R.mega, R.mega + 1)) : -16)),
   gel: (c) => (c.force > 3.1 ? 0.36 : c.force >= 3 ? 0.28 : c.force >= 2.6 ? 0.17 : c.force >= 2.2 ? 0.12 : 0.09), bd: [[R.r[3], "BAM !", 1.0, "mael", 0.3, -1.0, 1.35, 0.25], [R.mega, "KABAM !", 1.4, "mael", 0.46, -0.8, 1.7, 1], [R.ko, "BOUM !!", 1.5, "minuit", 0.5, -1.5, 0.9, 1]], tings: [R.ting2],
