@@ -26,7 +26,7 @@ Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (
 | 16 | 80 | LE DEMI-PONT | **85** | 28 | 19 | 16 | 15 | 7 |
 | 17 | 99 | BRAVO ! | **82** | 28 | 18 | 15 | 13 | 8 |
 | 18 | 93 | IL A PEUR DU NOIR | **87** | 30 | 19 | 15 | 14 | 9 |
-| 19 | 79 | LA PIRE SOUPE | **82** | 28 | 18 | 15 | 13 | 8 |
+| 19 | 79 | LA PIRE SOUPE | **86** | 30 | 19 | 15 | 14 | 8 |
 | 20 | 59 | MAMAN EN CLASSE | **81** | 27 | 14 | 17 | 14 | 9 |
 | 21 | 98 | ÉTEINS TOUT | **80** | 25 | 18 | 18 | 13 | 6 |
 | 22 | 82 | LE LAMPADAIRE PARLE | **80** | 27 | 17 | 16 | 13 | 7 |

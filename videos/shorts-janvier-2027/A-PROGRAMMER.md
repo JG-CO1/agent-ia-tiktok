@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **17 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **18 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 4** : films 079. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 3** : films 080. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 2** : films 093. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 1** : films 081, 084, 085, 087, 095, 096. Films refaits en entier. Si une ancienne version est déjà programmée, remplacer la vidéo et la miniature. Sinon, les programmer en premier.
@@ -286,7 +287,37 @@ Tu avais deviné, toi ?
 #humour #drole #mamie #animation3d #shorts
 ```
 
-## 10. Film 086 — 86/100
+## 10. Film 079 — 86/100
+
+**Titre :** ILS ADORENT LA PIRE SOUPE DU MONDE ?! 🤢🍲
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Marmite haute comme une maison au milieu de la place, elle dégoûte et intrigue, secret touchant, puis un enfant dit tout haut la vérité. Mélange rire et émotion.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/079_LA_PIRE_SOUPE/LA_PIRE_SOUPE.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/079_LA_PIRE_SOUPE/miniature.jpg
+
+**Bio YouTube :**
+```
+Elle est grise, elle fait des bulles, une cuillère a fondu dedans. Et 200 personnes font la queue.
+Tu la goûterais ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #cuisine #animation3d #shorts
+```
+**Bio TikTok et Instagram :**
+```
+ILS ADORENT LA PIRE SOUPE DU MONDE ?! 🤢🍲
+
+Elle est grise, elle fait des bulles, une cuillère a fondu dedans. Et 200 personnes font la queue.
+Tu la goûterais ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #cuisine #animation3d #shorts
+```
+
+## 11. Film 086 — 86/100
 
 **Titre :** IL RÉTRÉCIT QUAND ON NE L'ÉCOUTE PAS ?! 🤏😱
 
@@ -316,7 +347,7 @@ Hier, il était aussi grand que toi. Ce matin, il tient dans une boîte à goût
 #histoire #emotion #ecole #amitie #shorts
 ```
 
-## 11. Film 094 — 86/100
+## 12. Film 094 — 86/100
 
 **Titre :** IL VEUT ARNAQUER MAMIE… ELLE LE PIÈGE ?! ☎️😂
 
@@ -346,7 +377,7 @@ Envoie cette vidéo à ta mamie. ❤️
 #histoire #emotion #mamie #humour #shorts
 ```
 
-## 12. Film 090 — 86/100
+## 13. Film 090 — 86/100
 
 **Titre :** LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂
 
@@ -376,7 +407,7 @@ Tu tiendrais combien de temps ?
 #humour #drole #silence #animation3d #shorts
 ```
 
-## 13. Film 061 — 85/100
+## 14. Film 061 — 85/100
 
 **Titre :** TOUTE LA VILLE S'EST FIGÉE… SAUF ELLE 😱
 
@@ -406,7 +437,7 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 14. Film 069 — 85/100
+## 15. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -436,7 +467,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 15. Film 077 — 85/100
+## 16. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -466,7 +497,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 16. Film 075 — 85/100
+## 17. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -496,7 +527,7 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
-## 17. Film 080 — 85/100
+## 18. Film 080 — 85/100
 
 **Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
 
@@ -528,4 +559,4 @@ Puis le brouillard s'ouvre…
 
 ## Pas à programmer (sous 85)
 
-079 (82), 099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
