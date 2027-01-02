@@ -16,7 +16,7 @@ import { bx, cy, type ListeO } from "../atelier/dessin";
 import { PI, alea, k01, mel, tr, type V3 } from "../fleurs/poses";
 import { gravats } from "../niveau99/combat";
 import { lueur } from "../prenom/neon";
-import { HORLOGE, XM, XP, YM, ZM, ZT, aiguilles, aiguillesMur, airDrone, arene6, autreTour, briseCadran, briseHorloge, cadranToit, fumee, geant, gouffre, lumieres, oiseauPlat, ombreGeante, panorama6, parvis, puits, roue, surEscalier, tourelle, tourne2, vide_ } from "./etages";
+import { HORLOGE, XM, XP, YM, ZM, ZT, aiguilles, aiguillesMur, airDrone, arene6, autreTour, briseCadran, briseHorloge, cadranToit, fumee, geant, gouffre, lumieres, oiseauPlat, ombreGeante, panorama6, puits, roue, rueMatin, surEscalier, tourelle, tourne2, vide_ } from "./etages";
 import { onoma } from "./Manga";
 import { cratere, type Config, type Outils, type SceneJouee } from "./moteur";
 import { lisse, outils } from "./outils";
@@ -198,24 +198,30 @@ export const AUBE6 = scene(V2, A2 + 0.05, { ...DEHORS, acteurs: ["mael"], donnee
 // ================================================================== LA PORTE DE LA TOUR, AU SOLEIL. Ils sortent. Une femme en couleurs se retourne. Puis l'oiseau s'envole, très loin : une autre tour
 const MT = matinJ.reperes, TFIN = A2 + MT.duree, mt = (k: keyof typeof MT): number => A2 + MT[k], LO = A2 + MT.loin, SOL2: V3 = [560, 62, -14];
 const rond = (L: ListeO, p: V3, d: number, c: string, lum: number): void => cy(L, p, [d, 2, d], c, "lum", [0, 0, PI / 2], null, lum, N);
-export const MATIN6 = scene(A2, LO + 0.05, { ...DEHORS, dedans: true, acteurs: ["mael", "elma", "maman"], donnees: matinJ, decor: parvis, look: (q: string) => (q === "mael" ? "maelF6" : q),
-  eclaire: lumieres(["#4A6AD8", "#FFA07A", "#FFE2A0"], ["#FFE8CC", "#B07858", 1.2], ["#FFE2B0", 1.7], [[27, 3.2, 1.5, "#FFE6C0", 40, 14], [24, 3, -5.5, "#FFC890", 24, 10], [31, 3.4, -1, "#FFD9A0", 30, 12]]),
-  mine: (q, n) => (q === "maman" ? (n < mt("tourne") + 0.7 ? { oeil: 0.8, sourcil: -0.2, regard: [0, 0], bouche: "ferme" } : { oeil: 1.15, sourcil: -0.6, regard: [0, 0], bouche: n > mt("court") ? "o" : "ferme", ouv: 0.45, larmes: n > mt("court") ? 0.8 : 0 } as Mine)
-    : q === "elma" ? sanglot0("elma", n, n < mt("tourne") + 0.5 ? { oeil: 0.95, sourcil: 0, regard: [0, 0], bouche: "coin" } : { oeil: 1.2, pupille: 0.8, sourcil: -0.6, regard: [0, 0], bouche: "o", ouv: 0.4, larmes: n > mt("maman") ? 0.9 : 0 } as Mine) : parle0("mael", n, { oeil: 0.8, sourcil: -0.15, regard: [0, 0], bouche: "coin", marques: 0.8 })),
+/** le soleil est bas, au bout de la rue : les ombres s'allongent vers la tour */
+const MATINEE: NonNullable<Config["eclaire"]> = (n, e) => { const b = lumieres(["#6A8AE8", "#FFB088", "#FFE6A8"], ["#FFE8CC", "#C89070", 1.25], ["#FFD9A0", 2.0], [[25.5, 2.6, 0.8, "#FFE6C0", 30, 12], [30.5, 2.4, -0.6, "#FFD9A0", 34, 12], [22.8, 3.0, -2.7, "#FFC890", 30, 9]])(n, e); return { ...b, soleil: { ...b.soleil, dir: [0.95, 0.3, 0.12] } }; };
+const LARME: Mine = { oeil: 1.2, pupille: 0.8, sourcil: -0.7, regard: [0, 0], bouche: "o", ouv: 0.4 };
+export const MATIN6 = scene(A2, LO + 0.05, { ...DEHORS, dedans: true, acteurs: ["mael", "elma", "maman"], donnees: matinJ, decor: rueMatin, look: (q: string) => (q === "mael" ? "maelF6" : q), eclaire: MATINEE,
+  mine: (q, n) => (q === "maman" ? (n < mt("tourne") + 0.8 ? { oeil: 0.8, sourcil: -0.2, regard: [0, 0], bouche: "ferme" } : n < mt("bras") ? LARME : { oeil: 0.5, sourcil: -0.5, regard: [0, 0], bouche: "coin", larmes: 0.9 } as Mine)
+    : q === "elma" ? sanglot0("elma", n, n < mt("tourne") + 0.6 ? { oeil: 0.95, sourcil: 0, regard: [0, 0], bouche: "coin" } : { ...LARME, larmes: n > mt("maman") + 0.4 ? 0.9 : 0 } as Mine) : parle0("mael", n, { oeil: n > mt("tourne") + 0.8 ? 1.05 : 0.8, sourcil: -0.15, regard: [0, 0], bouche: n > mt("tourne") + 0.8 && n < mt("bras") ? "ferme" : "coin", marques: 0.8 })),
   plans: ({ P }) => { const Pq = (q: string, n: number): V3 => P(q, Math.max(0.02, n - A2), "tete", [0, 1.8, 0]); return [
-    // ils sortent par la porte, face au soleil
-    { a: A2, b: mt("rentre") - 0.2, gros: true, large: true, c: (n) => { const k = va(n, A2, mt("rentre")); return { pos: [mel(29.6, 28.6, k), mel(1.0, 0.85, k), mel(0.4, -0.2, k)], look: [mel(23.0, 24.6, k), mel(1.9, 1.15, k), -2.7], fov: 54 }; } },
+    // la porte de la tour, au soleil : ils sortent de l'ombre
+    { a: A2, b: mt("bottes") + 0.55, gros: true, large: true, c: (n) => { const k = va(n, A2, mt("bottes") + 0.6); return { pos: [mel(33.5, 32.2, k), mel(0.6, 0.8, k), mel(1.4, 0.8, k)], look: [mel(23.0, 24.0, k), mel(4.6, 2.5, k), -2.7], fov: 58 }; } },
+    // tous les deux, de face : il regarde ses bottes
+    { a: mt("bottes") + 0.55, b: mt("rentre") - 0.15, c: (n) => { const k = va(n, mt("bottes") + 0.5, mt("rentre")); return { pos: [mel(29.0, 28.6, k), 1.0, mel(-0.9, -1.1, k)], look: [25.35, 1.0, -2.8], fov: 44 }; } },
     // elle lève la tête vers lui : « C'est pour quand maman, elle rentre. »
-    { a: mt("rentre") - 0.2, b: mt("tourne") + 0.25, gros: true, c: (n) => { const e = Pq("elma", mt("rentre")), k = va(n, mt("rentre"), mt("tourne")); return { pos: [e[0] + mel(2.0, 1.8, k), e[1] + 0.12, e[2] + mel(2.1, 1.9, k)], look: [e[0] - 0.1, e[1] + 0.12, e[2] + 0.3], fov: 44 }; } },
-    // une femme, de dos, en couleurs : elle se retourne
-    { a: mt("tourne") + 0.25, b: mt("court") + 0.05, gros: true, c: (n) => { const m = Pq("maman", mt("maman")), k = va(n, mt("tourne"), mt("court")); return { pos: [m[0] - mel(2.6, 2.2, k), m[1] - 0.15, m[2] + mel(1.5, 1.3, k)], look: [m[0], m[1] - 0.1, m[2]], fov: 44 }; } },
-    // elle court dans ses bras ; Maël regarde
-    { a: mt("court") + 0.05, b: mt("oiseau") - 0.1, mesure: [mt("court") + 0.3, mt("oiseau") - 0.3], c: (n) => { const k = va(n, mt("court"), mt("oiseau")); return { pos: [mel(26.7, 27.0, k), 1.0, mel(5.6, 5.0, k)], look: [mel(26.7, 27.0, k), 1.15, -2.9], fov: 56 }; } },
-    // par terre, l'ombre d'Elma fait un oiseau ; il s'envole, on le suit vers le ciel
-    { a: mt("oiseau") - 0.1, b: LO + 0.2, gros: true, c: (n) => { const k = va(n, mt("oiseau"), LO); return { pos: [mel(26.0, 26.3, k), mel(2.7, 2.4, k), mel(2.1, 1.8, k)], look: [27.6, 0.5, -1.0], fov: 52 }; } }]; },
-  ombres: (n, { P }) => (n < mt("court") ? [om(P, "elma", n - A2, 1.3, "ELMA", "#FFD34A", { e: 0.9 })] : []),
-  special: (L, _t, cam, n) => { const c = cam.pos; rond(L, SOL2, 150, "#FFF2C8", 1.7); lueur(L, SOL2, c, 210, 0.3, "#FFD9A0");
-    const b = n - mt("oiseau"); if (b > 0) { const v = Math.max(0, n - mt("vole")), bat = Math.sin(n * (v > 0 ? 13 : 6)); if (v <= 0) oiseauPlat(L, tr(null, [27.3, 0.03, -0.5], [-PI / 2, 0, 0.3], 0.7 * Math.min(1, b / 0.4)) as never, bat); else { const p: V3 = [27.3 + 4 * v + 6 * v * v, 0.3 + 7 * v + 9 * v * v, -0.5 - 1.8 * v]; oiseauPlat(L, tr(null, p, [0, -0.25, 0.35], 0.55 + 0.5 * v) as never, bat, "#1A0A2A"); lueur(L, p, c, 1.4 + v, 0.25, "#FFD9A0"); } } } }, ["mael", "elma", "maman"]);
+    { a: mt("rentre") - 0.15, b: mt("tourne") + 0.3, gros: true, c: (n) => { const e = Pq("elma", mt("rentre")), k = va(n, mt("rentre"), mt("tourne")); return { pos: [e[0] + mel(1.8, 1.6, k), e[1] + 0.1, e[2] + mel(1.6, 1.45, k)], look: [e[0] - 0.05, e[1] + 0.1, e[2] + 0.25], fov: 42 }; } },
+    // par-dessus leurs épaules : au bout de la rue, dans le soleil, une femme se retourne
+    { a: mt("tourne") + 0.3, b: mt("cest") + 0.1, gros: true, large: true, c: (n) => { const k = va(n, mt("tourne") + 0.3, mt("cest")); return { pos: [mel(23.2, 23.7, k), mel(1.05, 1.15, k), mel(-1.9, -2.0, k)], look: [31.5, 1.7, -3.0], fov: mel(48, 44, k) }; } },
+    // Elma court, en larmes : « Maman ! Maman, c'est moi ! »
+    { a: mt("cest") + 0.1, b: mt("bras") - 0.35, gros: true, c: (n) => { const e = Pq("elma", n); return { pos: [e[0] + 2.1, e[1] + 0.05, e[2] + 0.75], look: [e[0], e[1] + 0.02, e[2]], fov: 42 }; } },
+    // dans ses bras, de profil, le soleil derrière elles
+    { a: mt("bras") - 0.35, b: mt("oiseau") + 0.05, gros: true, c: (n) => { const k = va(n, mt("bras") - 0.35, mt("oiseau")), e = Pq("elma", mt("bras") + 0.2); return { pos: [e[0] - mel(1.5, 1.3, k), 0.8, e[2] + mel(2.5, 2.3, k)], look: [e[0] + 0.45, e[1] - 0.05, e[2]], fov: 44 }; } },
+    // Maël les regarde, sans ombre. L'ombre d'Elma fait un oiseau : il glisse jusqu'à lui, et il s'envole
+    { a: mt("oiseau") + 0.05, b: LO + 0.2, gros: true, large: true, c: (n) => { const k = va(n, mt("oiseau"), LO); return { pos: [mel(22.7, 23.0, k), mel(1.35, 1.25, k), mel(-1.5, -1.6, k)], look: [30.9, mel(1.0, 1.25, k), -3.0], fov: 46 }; } }]; },
+  ombres: (n, { P }) => (n > mt("sort") - 0.4 ? [om(P, "elma", n - A2, 3.0, "ELMA", "#FFD34A", { dx: -1, dz: 0.12, e: 0.9 }), om(P, "maman", n - A2, 4.2, "", "#FF9A6A", { dx: -1, dz: 0.12, e: 1.0 })] : []),
+  special: (L, _t, cam, n) => { const c = cam.pos; rond(L, SOL2, 150, "#FFF2C8", 1.7); lueur(L, SOL2, c, 210, 0.32, "#FFD9A0"); lueur(L, [60, 6, -3], c, 30, 0.1, "#FFE2B0");
+    const b = n - mt("oiseau"); if (b > 0) { const v = Math.max(0, n - mt("vole")), g = va(n, mt("oiseau"), mt("vole")), bat = Math.sin(n * (v > 0 ? 13 : 7)), x = mel(28.6, 26.2, g); if (v <= 0) oiseauPlat(L, tr(null, [x, 0.03, -2.6], [-PI / 2, 0, PI - 0.2], 0.9 * Math.min(1, b / 0.3)) as never, bat); else { const p: V3 = [26.2 - 0.8 * v, 0.2 + 2.6 * v + 3 * v * v, -2.6 + 0.5 * v]; oiseauPlat(L, tr(null, p, [0, PI / 2 + 0.3, 0.3], 0.8) as never, bat, "#1A0A2A"); lueur(L, p, c, 1.2, 0.25, "#FFD9A0"); } } } }, ["mael", "elma", "maman"]);
 // ================================================================== DERNIÈRE IMAGE : l'oiseau vole vers le soleil. Très loin, une autre ville, une autre tour : deux yeux s'y ouvrent
 const TOUR2: V3 = [330, 0, 6];
 export const LOIN6 = scene(LO, TFIN + 0.05, { ...DEHORS, acteurs: ["mael"], donnees: arriveJ, decor: vide_, cache: () => true, mine: () => HOMME(0, null, 0, false), eclaire: lumieres(["#4A5AC8", "#FF9A7A", "#FFE2A8"], ["#FFE6C8", "#C08060", 1.1], ["#FFE0B0", 1.4], [[20, 44, 6, "#FFE6C0", 60, 40]]),
