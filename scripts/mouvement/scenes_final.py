@@ -14,9 +14,9 @@ def fini(nom, A, reperes, baisse=0.0):
     json.dump(o, open(f, "w"))
 MAIN = dict(G=(.09, 1.16, .2), D=(-.09, 1.16, .2))
 if oui("arrive"):   # huit marches (36 cm, 20 cm) qui finissent au bord du cadran, en x = -26,4 ; il court jusqu'à sa place
-    D = 2.6; A = troupe(D, {"mael": [(0, dict(x=-28.5, z=-1, cap=90, dos=8, tete=-8), .01), (2.25, dict(x=-20.4), 2.25), (2.3, dict(dos=2, tete=2), .3)]}, marche=1., marches=Marches(-29.28, 1, .36, .2, 8)); fini("arrive", A, dict(duree=D), baisse=1.6)
+    D = 2.6; A = troupe(D, {"mael": [(0, dict(x=-28.1, z=-1, cap=90, dos=8, tete=-8), .01), (2.3, dict(x=-22.4), 2.3), (2.35, dict(dos=2, tete=2), .3)]}, marche=0., marches=Marches(-29.28, 1, .36, .2, 8)); fini("arrive", A, dict(duree=D), baisse=1.6)
 if oui("descend"):   # douze marches de fer, du palier (x = -25,9) au plancher (x = -21,6) ; elle s'arrête derrière Maël
-    D = 1.6; A = troupe(D, {"elma": [(0, dict(x=-25.3, z=-1, cap=90, dos=10, tete=-4), .01), (1.4, dict(x=-21.6), 1.4), (1.5, dict(dos=2), .2)]}, marche=1., marches=Marches(-21.6, -1, .36, .2, 12)); fini("descend", A, dict(duree=D))
+    D = 1.6; A = troupe(D, {"elma": [(0, dict(x=-24.6, z=-1, cap=90, dos=10, tete=-4), .01), (1.45, dict(x=-21.5), 1.45), (1.5, dict(dos=2), .2)]}, marche=0., marches=Marches(-21.6, -1, .36, .2, 12)); fini("descend", A, dict(duree=D))
 if oui("matin"):   # la porte est en x = 22,2, z = -2,7 ; la rue part vers +x
     M = dict(sort=2.3, bottes=1.4, rentre=4.0, tourne=5.2, maman=6.2, cest=7.0, court=7.25, bras=8.5, oiseau=9.7, vole=10.6, yeux=12.3, duree=13.2)
     A = troupe(M["duree"], {
