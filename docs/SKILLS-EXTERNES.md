@@ -17,6 +17,7 @@ commit précis (aucune mise à jour automatique) ; les licences (toutes MIT) son
 | `gamedev-skills/awesome-gamedev-agent-skills` (Apache-2.0) | `2edd54a` | 26 déc., demandé par le propriétaire pour l'animation des combats. Texte pur, relu : aucun script, aucune commande réseau. | `game-feel` |
 | `iart-ai/webgl-animation-skills` (MIT) | `e4430a8` | Idem, texte et exemples de code. | `particle-system` (section « Deliver & verify » retirée : commande `npx`, scripts non copiés) |
 | `dylantarre/animation-principles` (MIT) | `8359713` | Idem. Renommée. | `game-animation-principles` |
+| `laSenu/roblox-in-this-town` (MIT) | `b135266` | 2 janv. 2027, demandé par le propriétaire. Les 12 fichiers `.md` ont été lus en entier : aucun script, aucune lecture de secret, aucune consigne commerciale ou cachée. Point d'attention : elle décrit une production dans Roblox Studio (connexion locale, API publiques Roblox, modèles du Creator Store), que nous n'utilisons pas ; encadré d'adaptation ajouté en tête. | `roblox-in-this-town` |
 
 Skill maison ajoutée le même jour : `combat-anime`. Non installées : kits complets (`claude-animation-skills`,
 `ai-3d-animator-skill`), qui embarquent leurs propres moteurs et des scripts à exécuter.
