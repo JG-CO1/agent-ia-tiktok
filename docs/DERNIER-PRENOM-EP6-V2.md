@@ -23,8 +23,8 @@ Cette version remplace le tableau de `DERNIER-PRENOM-EP6-V1.md`. Rien n'est publ
 | Il se relève | La dernière lettre, le L, s'envole. Maël n'a plus d'ombre. Il se lève, entre Minuit et Elma. Minuit cherche son ombre par terre pour deviner le coup : il n'y en a pas | PLUME (souvenir) : Moi, c'est elle que je regarde. MAËL : Tant que j'suis là, personne te touche. |
 | Il gagne | Cinq coups que Minuit ne voit pas venir. Maël l'envoie en l'air, le rabat au sol comme Minuit l'avait fait, puis un dernier coup : Minuit traverse la grande horloge. Le jour entre | (la funk) PLUME (souvenir) : Ben voilà. Ça, c'était un vrai coup. |
 | La ville, le matin | Le soleil se lève pour la première fois. Par l'horloge cassée, des milliers d'ombres et de prénoms repartent vers la ville | (musique qui monte) |
-| La porte de la tour | Maël et Elma sortent. Une femme en couleurs se retourne | MAËL : Elma… t'as encore tes bottes. ELMA : C'est pour quand maman, elle rentre. … Maman ? Maman ! Maman, c'est moi ! |
-| Dernière image | Sur le mur, l'ombre d'Elma fait un oiseau. Il s'envole, très loin : une autre tour, deux yeux s'y allument | *Ting.* |
+| La rue, le matin | Plus de néons ni de nuit : une rue claire qui file vers le soleil. Maël et Elma sortent de la tour. Au bout de la rue, à contre-jour, une femme se retourne. Elma court dans ses bras. Maël les regarde depuis la porte, sans ombre | MAËL : Elma… t'as encore tes bottes. ELMA : C'est pour quand maman, elle rentre. … Maman ? Maman ! Maman, c'est moi ! |
+| Dernière image | L'ombre d'Elma fait un oiseau. Il glisse jusqu'à Maël et s'envole, très loin : une autre tour, deux yeux s'y allument | *Ting.* |
 
 ## Ce qui change par rapport à la version 1
 - Maël gagne en se battant : sept coups, pas un seul. Il rend à Minuit le coup qui l'avait mis par terre.
@@ -37,3 +37,14 @@ Cette version remplace le tableau de `DERNIER-PRENOM-EP6-V1.md`. Rien n'est publ
 - Corps : `scripts/mouvement/combats_final.py` (toit, air, trou, rouages, victoire) et `scripts/mouvement/scenes_final.py` (arrive, descend, matin).
 - Décors : `souple/etages.ts` (`panorama6`, `geant`, `cadranToit`, `arene6`, `briseHorloge`, `oiseauPlat`, `autreTour`).
 - Son : `scripts/longue/audio_final.py`, puis `scripts/longue/ambiance.py 6` ; répliques : `histoires/voix/longue-prenom-ep6` (prises déjà enregistrées).
+
+## Premier rendu complet (2 janvier 2027), envoyé à Gabriel pour avis
+- `output/dernier-prenom-ep6/EPISODE_6_LE_DERNIER_PRENOM.mp4` : 1 min 30 (89,9 s), 42 plans, 61 Mo. L'aperçu du combat seul est retiré (le combat est dans l'épisode).
+- Contrôles : scintillement 24,7 % (limite 25), 2 flashs par seconde au plus (limite 3), cadrage 0 plan fautif sur 42 et 19 % de gros plans (limite 25), bouche calée sur la voix, −17,6 LUFS, crête −4,3 dBFS, voix au moins 11 dB au-dessus de la musique, six morceaux de musique.
+- Pas encore fait : miniature, description, texte de publication. Rien n'est publié.
+
+## Deuxième rendu (2 janvier 2027) : la fin refaite
+Gabriel avait validé, puis : « j'avais validé trop vite. La fin, elle est pas bonne, regarde les plans, ils sont pas bons. » La scène du matin est refaite en entier :
+- décor neuf (`rueMatin` dans `souple/etages.ts`) : la porte de la tour, une rue pavée claire, des façades de couleur, des arbres, des passants en couleurs, le soleil au bout ;
+- sept plans composés : la porte au soleil ; tous les deux de face ; le visage d'Elma ; par-dessus leurs épaules, la mère à contre-jour qui se retourne ; Elma qui court en larmes ; le câlin de profil ; Maël de dos dans l'encadrement de la porte, et l'oiseau.
+- Contrôles : 44 plans, cadrage 0 plan fautif et 20 % de gros plans, scintillement 24,7 % (limite 25), 2 flashs par seconde au plus, bouche calée, −17,6 LUFS, crête −4,3 dBFS, 89,9 s. Envoyé à Gabriel pour avis. Rien n'est publié.
