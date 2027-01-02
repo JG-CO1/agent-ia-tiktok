@@ -21,7 +21,7 @@ Crédits : 23 388 dépensés pour toutes les voix des épisodes 3 à 14, sur 53 
 
 # Le deuxième stock : épisodes 15 à 24
 
-Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits restants, sans aucun achat. Textes écrits, minutés, faits vérifiés (`epNN/sources.md`). **Voix pas encore faites.** Solde voix lu le 1er janvier : 39 095, partagé avec les Shorts ; le relire avant chaque lot.
+Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits restants, sans aucun achat. Textes écrits, minutés, faits vérifiés (`epNN/sources.md`). **Voix faites le 02/01/2027 (16 425 crédits).** Solde voix lu le 1er janvier : 39 095, partagé avec les Shorts ; le relire avant chaque lot.
 
 | # | Titre | Où et quand | Toute première image | Ton action | Qui tu es (secret) | Phrase rouge | Durée prévue | Caractères |
 |---|---|---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Demandé par Gabriel le 1er janvier 2027 : une dizaine de plus avec les crédits
 
 Coût : 34 373 crédits au maximum, environ 16 200 au prix réel des épisodes 3 à 14.
 
-**Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000. Recharge faite et accord de Gabriel le 02/01/2027 : voix lancées, épisode 15 mesuré à 1 535 crédits.
+**Plafond fixé par Gabriel le 1er janvier 2027 : 20 000 crédits voix au plus pour les épisodes 15 à 24.** Solde lu le même jour vers 15 h 40 UTC : 9 crédits (39 095 le matin ; la différence n'a pas été dépensée par les épisodes longs). Voix impossibles jusqu'à la recharge du 14 janvier 2027, 18 h 08 UTC, sauf décision de Gabriel. Avant de lancer : relire le solde, et s'arrêter épisode par épisode avant 20 000. Recharge faite et accord de Gabriel le 02/01/2027 : les dix voix sont faites et contrôlées, 16 425 crédits dépensés sur 20 000. Ne pas relancer `outils/eleven.mjs`. Reste : les images (épisode 15 à adapter aux règles du 1er janvier, 16 à 24 à créer).
 
 ## Règles ajoutées par Gabriel le 01/01/2027 (épisodes 4 et suivants)
 
