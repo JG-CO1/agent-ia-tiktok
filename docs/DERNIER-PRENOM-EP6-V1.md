@@ -34,5 +34,5 @@
 - Nouvelles, 7 répliques courtes plus la question du début : **les crédits ElevenLabs sont vides jusqu'au 14 janvier 2027**, aucun achat.
 
 ## Avancement
-- **Le grand combat (32 s, en cours de contrôle)** : le duel validé « Exceptionnel » est transporté dans la tour. Toit sous la lune de sang, le sol cède sur le *ting*, chute, rouages, douze coups, le M, le A et le Ë s'arrachent, il reste le L. Minuit dit ses deux phrases de l'épisode 1. Code : `souple/final.ts`, `etages.ts` (grandToit, arene, puits), son `scripts/longue/audio_final.py`.
+- **Le grand combat (32 s, envoyé à Gabriel pour avis : `output/dernier-prenom-ep6/COMBAT_FINAL_APERCU.mp4`, scintillement 20,9 %)** : le duel validé « Exceptionnel » est transporté dans la tour. Toit sous la lune de sang, le sol cède sur le *ting*, chute, rouages, douze coups, le M, le A et le Ë s'arrachent, il reste le L. Minuit dit ses deux phrases de l'épisode 1. Code : `souple/final.ts`, `etages.ts` (grandToit, arene, puits), son `scripts/longue/audio_final.py`.
 - Reste : premier plan, arrivée sur le toit, Elma et l'oiseau, le coup sans ombre, la cascade d'ombres, le matin ; les voix après le 14 janvier.
