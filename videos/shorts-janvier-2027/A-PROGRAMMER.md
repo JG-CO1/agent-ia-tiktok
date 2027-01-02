@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **16 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **17 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 3** : films 080. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 2** : films 093. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 1** : films 081, 084, 085, 087, 095, 096. Films refaits en entier. Si une ancienne version est déjà programmée, remplacer la vidéo et la miniature. Sinon, les programmer en premier.
 
@@ -495,6 +496,36 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
+## 17. Film 080 — 85/100
+
+**Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Pont géant coupé net au-dessus des nuages dès la première seconde, question claire, grosse révélation quand le brouillard s'ouvre. Parle à tous ceux qui sont fâchés avec un proche.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/080_LE_DEMI_PONT/LE_DEMI_PONT.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/080_LE_DEMI_PONT/miniature.jpg
+
+**Bio YouTube :**
+```
+Une planche par jour, au-dessus du vide. Tout le monde le croit fou.
+Puis le brouillard s'ouvre…
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #frere #animation3d #shorts
+```
+**Bio TikTok et Instagram :**
+```
+20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
+
+Une planche par jour, au-dessus du vide. Tout le monde le croit fou.
+Puis le brouillard s'ouvre…
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #frere #animation3d #shorts
+```
+
 ## Pas à programmer (sous 85)
 
-080 (83), 079 (82), 099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+079 (82), 099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
