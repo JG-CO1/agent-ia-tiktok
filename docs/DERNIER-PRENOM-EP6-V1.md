@@ -34,5 +34,5 @@
 - Nouvelles, 7 répliques courtes plus la question du début : **les crédits ElevenLabs sont vides jusqu'au 14 janvier 2027**, aucun achat.
 
 ## Avancement
-- **Le grand combat (32 s, envoyé à Gabriel pour avis : `output/dernier-prenom-ep6/COMBAT_FINAL_APERCU.mp4`, scintillement 20,9 %)** : le duel validé « Exceptionnel » est transporté dans la tour. Toit sous la lune de sang, le sol cède sur le *ting*, chute, rouages, douze coups, le M, le A et le Ë s'arrachent, il reste le L. Minuit dit ses deux phrases de l'épisode 1. Code : `souple/final.ts`, `etages.ts` (grandToit, arene, puits), son `scripts/longue/audio_final.py`.
+- **Le grand combat, version 2** (Gabriel sur la version 1 : pas assez violent, on ne suit pas, la chute est molle, musique et bruits ; les quatre moments à refaire). Quatorze gros coups au lieu de trente-neuf, tous sur la musique, chacun casse quelque chose : une tour du toit s'écroule sur Maël, le toit cède, ils se battent en tombant à travers les poutres, un cratère dans les rouages, la grande roue décrochée. Le M, le A et le Ë s'arrachent. Corps : `combats_final.py` ; images : `souple/final.ts` ; son : `audio_final.py` (un trou de silence avant chaque coup, la basse de la funk tombe deux fois).
 - Reste : premier plan, arrivée sur le toit, Elma et l'oiseau, le coup sans ombre, la cascade d'ombres, le matin ; les voix après le 14 janvier.
