@@ -43,7 +43,7 @@ Et toi, tu aurais tenu combien de temps ?
 
 **Titre :** CE CHAT PARLE… ET IL N'ACCEPTE QU'UNE QUESTION ?! 🐱😱
 
-**Points forts :** Chat géant au-dessus de la ville dès la première image, question qui fait commenter, chute que tous ceux qui ont un chat vont partager.
+**Points forts :** Nouvelle version du 2 janvier. Chat géant pendant toute la vidéo, question qui fait commenter, chute que tous ceux qui ont un chat vont partager.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/084_LE_CHAT_PARLE/LE_CHAT_PARLE.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/084_LE_CHAT_PARLE/miniature.jpg
