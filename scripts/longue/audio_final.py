@@ -18,7 +18,7 @@ parle_(.25, "81_0", -16, pan=.15, jusque="jours"); parle_(1.5, "82_0", -13, pan=
 [pose(pas(600 + i), 1.6 + .2 * i * (1 - .012 * i), .2 + .04 * i, -.5 + .06 * i) for i in range(9)]; pose(balaye(1.5, 20, lambda x: 160 + 500 * x / 1.5, .5), 1.8, .5)
 for i, (u, f, s_, q) in enumerate(coups): impact(u, 1.7 if i == 0 else 1.5 if abs(u - R["doigt"]) < .05 else f, .3 * s_, i)
 pose(partiels(62, 1.6, [(1, 1, 1), (2.1, .5, .6), (3.3, .3, .4)], .5), R["coup0"], .7)   # un bruit sourd : il n'a rien senti
-[vide(u, .6, .2 - .2 * i) for i, u in enumerate(R["e"])]; pose(tinte(1568, 1.2), R["doigt"], .5, .1); parle_(R["doigt"] + .12, "83_0", -15, pan=.15, depuis="Entraîne", jusque="Entraîne")
+[(vide(u, .7, .2 - .2 * i), passe(u - .05, .7, -.3 + .3 * i)) for i, u in enumerate(R["e"])]; pose(tinte(1568, 1.2), R["doigt"], .5, .1); parle_(R["doigt"] + .12, "83_0", -15, pan=.15, depuis="Entraîne", jusque="Entraîne")
 casse(R["tour"] - .1, 1.1, -.4, 12); [pose(C.pierre((j * 2) % 9), R["tour"] + .9 + .17 * j, .3, -.5) for j in range(4)]; parle_(R["tour"] + .82, "84_0", -15, pan=.4, depuis="Maël")
 # --- il revient ; Minuit se bat : il disparaît trois fois ; le cadran casse
 pose(balaye(.9, 31, lambda x: 130 + 900 * x * x, .5), R["retour"] - 1.1, .7); ting(R["ting"], 1.0); [passe(R[k] - .42, .8, p) for k, p in (("k1", -.5), ("k2", .5), ("k3", 0))]

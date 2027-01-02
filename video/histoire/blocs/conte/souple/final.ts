@@ -35,7 +35,7 @@ const bouffees = (L: ListeO, J: { teles?: unknown }, P: Pp, t: number, cam: V3):
 const yeux = (L: ListeO, e: V3, y: number, cam: V3, r: V3 = [0, -0.5, 0]): void => { if (y <= 0) return; for (const s of [-1, 1]) bx(L, [e[0], e[1], e[2] + 0.17 * s], [0.02, 0.075 * y, 0.24], "#F4ECFF", "lum", [0.42 * s, r[1], 0], null, 2, N); lueur(L, e, cam, 1.5 * y, 0.4, "#8E3CFF"); };
 
 // ================================================================== 1. LE CADRAN. « Cent jours. » Il court ; rien ; trois coups dans le vide ; un doigt ; « Entraîne-toi. » ; un coup de pied. Puis il revient, il le touche, et Minuit se bat vraiment : le cadran casse
-const T = toitJ.reperes, [E1, , E3] = T.e, CASSE = T.k3 + 0.3;
+const T = toitJ.reperes, [E1] = T.e, CASSE = T.k3 + 0.3;
 export const TOIT6 = scene(0, T.air + 0.1, { ...COMMUN, acteurs: ["mael", "minuit", "elma"], tons: VERRE, donnees: toitJ, decor: cadranToit, eclaire: SANG, gel: (c) => (c.ou.startsWith("doigt") ? 0.3 : c.force >= 3 ? 0.3 : c.force > 2.6 ? 0.2 : c.force < 2.45 ? 0.24 : 0.15),
   bd: [[T.coup0, "TOC.", 0.8, "minuit", 0.4, -0.6, 1.3, 0.22], [T.gifle, "VLAN !", 1.25, "minuit", 0.3, -0.9, 1.35, 0.35], [T.monte, "KRAAK !", 1.35, "mael", 0.42, -1.15, 1.5, 1]], tings: [T.ting],
   aura: (q, n) => (q === "mael" ? (n < T.gifle ? 0.6 : n < T.tour ? 0.2 : 0.2 + 0.9 * k01(n, T.retour - 1.0, T.retour - 0.5) * (1 - 0.7 * k01(n, T.k1, T.k2))) : q === "minuit" ? 0.45 + 0.8 * k01(n, T.ting - 0.1, T.k1) : 0),
@@ -45,16 +45,16 @@ export const TOIT6 = scene(0, T.air + 0.1, { ...COMMUN, acteurs: ["mael", "minui
     { a: 0, b: 1.5, mesure: [0.1, 1.4], c: (n) => { const k = va(n, 0, 1.6); return { pos: [mel(-18.2, -17.1, k), mel(6.5, 1.15, k), mel(13.5, 9.8, k)], look: [-16.6, mel(0.6, 2.6, k), Z0], fov: 58 }; } },
     // il court : on le suit, de profil
     { a: 1.5, b: 3.0, c: (n) => { const m = S(n, 0.2); return { pos: [m[0] - 0.6, 0.8, 6.2], look: [m[0] + 1.3, 1.35, Z0], fov: 56 }; } },
-    // le même plan pour tout : le poing, rien ; trois coups dans le vide ; le doigt
-    { a: 3.0, b: T.doigt + 0.42, mesure: [3.1, T.doigt + 0.3], c: (n) => { const k = va(n, 3.0, T.doigt); return { pos: [mel(-15.6, -14.9, k), 0.85, mel(6.0, 5.4, k)], look: [mel(-14.9, -14.6, k), 1.55, Z0], fov: 54 }; } },
+    // le même plan pour tout : le poing, rien ; trois coups, trois fois il n'est plus là ; le doigt. La caméra reste entre eux deux
+    { a: 3.0, b: T.doigt + 0.42, mesure: [E1 + 0.1, T.doigt + 0.3], c: (n) => { const k = va(n, 3.0, T.doigt), x = (n < E1 ? -14.75 : mel(-14.75, (S(n, 0.5)[0] + suis(P, "minuit", 0, n, 0.5)[0]) / 2, va(n, E1 - 0.1, E1 + 0.25))); return { pos: [x - mel(0.7, 0.2, k), 0.85, mel(6.0, 5.8, k)], look: [x, 1.55, Z0], fov: 54 }; } },
     // « Entraîne-toi. » : son visage, le poing de Maël arrêté sur son doigt
     { a: T.doigt + 0.42, b: T.gifle - 0.3, gros: true, c: (n) => { const t = P("minuit", T.doigt + 0.5, "tete", [0, 1.8, 0]), k = va(n, T.doigt + 0.4, T.gifle); return { pos: [t[0] - mel(2.5, 2.2, k), t[1] - 0.42, t[2] + mel(1.9, 1.7, k)], look: [t[0] - 0.25, t[1] - 0.2, t[2]], fov: 44 }; } },
     // le coup de pied : on part avec Maël jusque dans la tour
-    { a: T.gifle - 0.3, b: T.tour + 0.78, gros: true, c: (n) => { const m = S(n, 0.2), k = va(n, T.gifle + 0.04, T.gifle + 0.62), h = va(n, T.tour + 0.3, T.tour + 0.8); return { pos: [mel(-14.9, m[0] + 2.4, k), mel(0.9, 0.75, k), mel(6.2, 6.8 - 0.8 * h, k)], look: [mel(-15.3, m[0] - 0.3, k), mel(1.6, 1.3 - 0.3 * h, k), mel(Z0, m[2], k)], fov: 58 }; } },
+    { a: T.gifle - 0.3, b: T.tour + 0.78, gros: true, c: (n) => { const m = S(n, 0.2), k = va(n, T.gifle + 0.04, T.gifle + 0.62), h = va(n, T.tour + 0.3, T.tour + 0.8); const x0 = P("minuit", T.gifle, "bassin")[0]; return { pos: [mel(x0 - 0.9, m[0] + 2.4, k), mel(0.9, 0.75, k), mel(6.2, 6.8 - 0.8 * h, k)], look: [mel(x0 - 1.3, m[0] - 0.3, k), mel(1.6, 1.3 - 0.3 * h, k), mel(Z0, m[2], k)], fov: 58 }; } },
     // Elma
     { a: T.tour + 0.78, b: T.retour - 0.66, gros: true, c: (n) => { const e = P("elma", T.tour + 1, "tete", [0, 1.8, 0]), k = va(n, T.tour + 0.7, T.retour - 0.6); return { pos: [e[0] - mel(2.0, 1.75, k), e[1] + 0.02, e[2] + mel(0.62, 0.5, k)], look: [e[0], e[1] - 0.06, e[2]], fov: 40 }; } },
     // il revient : le ventre, le menton, Minuit décolle
-    { a: T.retour - 0.66, b: T.ting - 0.35, mesure: [T.retour - 0.3, T.monte + 0.25], c: (n) => { const k = va(n, T.retour - 0.66, T.monte), h = va(n, T.monte, T.monte + 0.4), g = va(n, T.monte + 0.5, T.ting - 0.4); return { pos: [-13.9 + 1.2 * h + 0.5 * k, 0.6, Z0 + 5.6 + 1.2 * h], look: [-13.8 + 1.3 * h + 0.6 * g, 1.5 + 1.2 * Math.sin(PI * k01(n, T.monte, T.monte + 1.2)), Z0], fov: 56 }; } },
+    { a: T.retour - 0.66, b: T.ting - 0.35, mesure: [T.retour - 0.3, T.monte + 0.25], c: (n) => { const k = va(n, T.retour - 0.66, T.monte), h = va(n, T.monte, T.monte + 0.4), g = va(n, T.monte + 0.5, T.ting - 0.4); const x0 = P("minuit", T.retour - 0.2, "bassin")[0]; return { pos: [x0 + 0.1 + 1.2 * h + 0.5 * k, 0.6, Z0 + 5.6 + 1.2 * h], look: [x0 + 0.2 + 1.3 * h + 0.6 * g, 1.5 + 1.2 * Math.sin(PI * k01(n, T.monte, T.monte + 1.2)), Z0], fov: 56 }; } },
     // il cherche : deux yeux s'allument derrière lui
     { a: T.ting - 0.35, b: T.k1 - 0.46, gros: true, c: (n) => { const m = P("mael", T.ting, "tete", [0, 1.8, 0]), k = va(n, T.ting - 0.35, T.k1 - 0.4); return { pos: [m[0] + mel(2.3, 2.0, k), m[1] - 0.25, m[2] + mel(1.5, 1.3, k)], look: [m[0] - 0.55, m[1] + 0.05, m[2]], fov: 46 }; } },
     // un seul plan, large : le dos, le menton, d'en haut, et le cadran casse
@@ -92,7 +92,7 @@ export const ROUAGES6 = scene(TR, R.fin + 0.1, { ...COMMUN, tons: BOIS, donnees:
     // le cratère, d'en haut
     { a: TR, b: R.rouages + 1.15, gros: true, c: (n) => { const k = va(n, R.rouages + 0.2, R.rouages + 1.3); return { pos: [mel(-19.6, -20.2, k), mel(5.2, 2.6, k), mel(5.2, 4.2, k)], look: [mel(-17.9, -17.7, k), mel(0.3, 0.5, k), Z0], fov: 56 }; } },
     // Minuit descend sans toucher terre, devant la grande horloge ; Maël est par terre, devant nous
-    { a: R.rouages + 1.15, b: EA, gros: true, c: (n) => { const k = va(n, R.rouages + 1.1, EA); return { pos: [mel(-11.2, -11.6, k), mel(0.5, 0.42, k), mel(6.9, 6.3, k)], look: [-15.6, mel(4.9, 3.3, k), Z0], fov: 60 }; } },
+    { a: R.rouages + 1.15, b: EA, gros: true, c: (n) => { const k = va(n, R.rouages + 1.1, EA); return { pos: [mel(-13.2, -13.6, k), mel(0.5, 0.42, k), mel(7.1, 6.5, k)], look: [-15.7, mel(4.9, 3.3, k), Z0], fov: 60 }; } },
     // sa main se ferme ; il se relève, en feu
     { a: EB, b: R.leve + 0.35, gros: true, c: (n) => { const k = va(n, EB + 0.3, R.leve), m = P("mael", Math.max(0.02, n - TR), "tete", [0, 1.8, 0]); return { pos: [mel(-16.3, -15.4, k), mel(0.4, 1.0, k), mel(0.9, 2.6, k)], look: [m[0] + 0.1, m[1] - mel(0.1, 0.45, k), m[2]], fov: mel(44, 52, k) }; } },
     // un seul plan, de profil : Minuit frappe, Maël a lu son ombre ; quatre coups, un cinquième

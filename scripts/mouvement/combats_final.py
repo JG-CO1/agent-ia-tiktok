@@ -5,13 +5,16 @@
    b(n) : n demi-temps de la funk (176 à la minute) depuis le début du combat ; tous les coups tombent dessus. E : vers +x, O : vers −x."""
 from coups import *
 b = lambda n: n * 30 / 176
-REP = dict(coup0=b(20), e=[b(24), b(26), b(28)], doigt=b(31), gifle=b(39), tour=b(44), retour=b(58), monte=b(62), ting=b(68), k1=b(72), k2=b(76), k3=b(80), air=b(84), rouages=b(98), leve=b(127), atk=b(131), r=[b(135), b(139), b(143), b(147)], mega=b(153), roue=b(159), ting2=b(167), M=b(175), A=b(181), E=b(187), ko=b(191), fin=b(191) + 6.6)
+REP = dict(coup0=b(20), e=[b(24), b(26), b(28)], doigt=b(30), gifle=b(39), tour=b(44), retour=b(58), monte=b(62), ting=b(68), k1=b(72), k2=b(76), k3=b(80), air=b(84), rouages=b(98), leve=b(127), atk=b(131), r=[b(135), b(139), b(143), b(147)], mega=b(153), roue=b(159), ting2=b(167), M=b(175), A=b(181), E=b(187), ko=b(193), fin=b(193) + 6.6)
 duel.ECH["minuit"] = 1.32; duel.ECH["elma"] = .68; quoi = sys.argv[1]; P_ = {"D": ("poingD", "14_01", 37.41, .24), "G": ("poingG", "14_01", 37.09, .24), "g": ("poingG", "14_01", 24.21, .24), "d": ("poingD", "14_03", 12.02, .26), "pied": ("piedD", "135_07", .99, .36), "face_": ("piedD", "135_04", 3.12, .4), "ventre": ("poingD", "13_17", 18.53, .30), "menton": ("poingD", "17_10", 18.06, .28)}
 def donne(T, a, d, k, ou, v, f, suite=.45, fondu=.14, decale=(0, 0, 0)):
     m, cl, tc, av = P_[k]; return coup(T, a, d, m, ou, cl, [(T - av, tc - av), (T, tc), (T + .1, tc + .1), (T + suite, tc + .1 + .6 * (suite - .1))], dir=v, force=f, fondu=fondu, decale=decale)
 def manque(T, att, dfn, k, Tref, v):
     """un vrai coup, là où la tête était : elle n'y est plus"""
     m, cl, tc, av = P_[k]; u = u2(v); ou = lambda t: grand(dfn.nom, np.array([dfn.xz(t)[0], 0, dfn.xz(t)[1]]), cible(dfn, t, "face", u)); rate(T, att, dfn, m, cl, tc, v, av=.2, ap=.13, fondu=.1, d=tuple(ou(Tref) - ou(T)))
+def dans_le_vide(T, att, dfn, k, v, xt):
+    """un vrai coup, de tout son corps, dont le poing finit en x = xt : l'autre n'y est plus"""
+    m, cl, tc, av = P_[k]; u = u2(v); c = grand(dfn.nom, np.array([dfn.xz(T)[0], 0, dfn.xz(T)[1]]), cible(dfn, T, "face", u)); rate(T, att, dfn, m, cl, tc, v, av=.22, ap=.1, fondu=.1, d=(xt - c[0], 0, -c[2]))
 def garde(c, t0, t1, v, x=None, clip="14_02", tc=15.9, fondu=.35): c.joue(clip, [(t0, tc), (t1, tc + min(t1 - t0, 1.3))], vers=v, fondu=fondu, **(dict(ancre=(t0 + .3, "bassin", (x, 0))) if x is not None else {}))
 def soul(c, T, h, a=.3, l=.25): t = np.arange(c.N) * DT; k = lisse(1 - (T - t) / a) * (t <= T) + lisse(1 - (t - T) / l) * (t > T); c.H[:, 1] += h * k; c.pied[k > .03] = 0
 def flotte(c, t0, t1, h):
@@ -29,12 +32,13 @@ DG, DD = (.13, .97, -.2), (-.13, .97, -.2)   # les mains dans le dos
 if quoi == "toit":   # 1. il court ; rien ; trois coups dans le vide ; un doigt ; un coup de pied, il traverse une tour. 2. il revient : le ventre, le menton ; alors Minuit se bat : le dos, le menton, et d'en haut
     T0 = 0; FIN = REP["air"] + .3; c0, dg, gi, re, mo, k1, k2, k3 = [REP[k] for k in ("coup0", "doigt", "gifle", "retour", "monte", "k1", "k2", "k3")]; e1, e2, e3 = REP["e"]
     N = Combattant("minuit", (1.0, 0), O, FIN); L = Combattant("elma", (6.2, -3.6), O, FIN)
-    N.pose_cles([(-.5, dict(x=0), .01), (0, dict(G=DG, D=DD, tete=4), .3), (e1 - .03, dict(cote=26, x=.14, tete=-4), .13), (e2 - .03, dict(cote=-28, x=.3), .13), (e3 - .03, dict(cote=0, dos=-36, bas=.14, x=.55), .14), (dg - .03, dict(dos=0, bas=0, G=(.05, 1.18, .52), tour=16, tete=8), .17)], O)
+    # trois coups, trois fois il n'est plus là : un pas derrière, puis dans le dos de Maël, puis devant lui, le doigt levé
+    N.pose_cles([(-.5, dict(x=0), .01), (0, dict(G=DG, D=DD, tete=4), .3), (e1 - .02, dict(x=1.4), .03), (e2 - .02, dict(x=-.7, cap=180), .03), (e3 - .02, dict(x=1.5, cap=0), .03), (dg - .03, dict(G=(.05, 1.18, .52), tour=16, tete=8), .15)], O); TELES.extend([["minuit", round(e - .11, 4), round(e + .05, 4)] for e in (e1, e2, e3)])
     L.pose_cles([(0, dict(G=(.09, 1.16, .2), D=(-.09, 1.16, .2), tete=-4), .3), (gi + .3, dict(G=(.07, 1.5, .17), D=(-.07, 1.5, .17), dos=10, tete=-10), .25), (re - .2, dict(G=(.09, 1.2, .2), D=(-.09, 1.2, .2), dos=0), .5), (k3 + .1, dict(G=(.3, 1.5, .3), D=(-.3, 1.5, .3), dos=16, bas=.06), .2)], O)
     tr = c0 - .26 - 1.79; m_ = Combattant("mael", (0, 0), E, 5); m_.joue("127_03", [(tr, .95), (c0 - .26, 2.68)], vers=E, ancre=(c0 - .26, "bassin", (-.15, 0))); p0 = m_.xz(tr)
     M = Combattant("mael", p0, E, FIN); M.joue("14_01", [(0, 20.6), (tr, 20.6 + tr)], vers=E, ancre=(tr, "bassin", p0)); M.joue("127_03", [(tr, .95), (c0 - .26, 2.68)], vers=E, ancre=(c0 - .26, "bassin", (-.15, 0)))
     u = donne(c0, M, N, "d", "face", E, 2.4, .35); soul(M, c0, .62, .34, .3); tete(N, c0, u, .2, duree=.3)                     # il ne bouge pas
-    for T, k in ((e1, "G"), (e2, "D"), (e3, "g")): manque(T, M, N, k, c0 + .3, E)
+    for T, k, v, xt in ((e1, "d", E, .85), (e2, "D", E, 2.25), (e3, "g", O, .45)): dans_le_vide(T, M, N, k, v, xt)
     u = coup(dg, M, N, "poingD", "doigtG", "14_03", [(dg - .2, 11.82), (dg, 12.02), (gi - .1, 12.07)], dir=E, force=2.0, fondu=.1); M.choc(dg, {"torse": -u * 3, "crane": u * 5, "jambeG": -u * 5, "jambeD": -u * 4, "piedG": -u * 8, "piedD": -u * 6}, .7, .3)
     u = donne(gi, N, M, "face_", "ventre", O, 2.9, .7, .2); decolle(M, gi, gi + 1.05, np.array([-1., 0, 0]), 8.2, 3.9, .7); x1 = M.xz(gi + 1.05)[0]
     N.joue("105_26", [(gi + .75, 3.0), (re - .3, 3.25)], vers=O, fondu=.4); releve(M, gi + 1.15, re - .75, E); xn = N.xz(re)[0]
