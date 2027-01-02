@@ -8,4 +8,4 @@ Demandé par Gabriel le 2 janvier 2027 : « un condensé de tous les épisodes p
 - Le fichier pèse 386 Mo : trop lourd pour le dépôt (limite 100 Mo). Il se refabrique en 9 minutes :
   `python3 scripts/longue/film_prenom.py <sortie.mp4> output/dernier-prenom-film`
 - `chapitres.txt` : les chapitres à coller dans la description YouTube.
-- Attention : l'épisode 6 du film est le deuxième rendu (la fin refaite). Si l'épisode 6 change encore, refaire le film.
+- L'épisode 6 du film est la version validée par Gabriel le 2 janvier 2027.

@@ -23,8 +23,8 @@ M = {
     "4b": ("ep4/miniature_b", ["IL EST GRIS", "!!?"], 310, (361, 785, 160, 160), (800, 1010), -6, {"ep": 4, "t": 54.9, "qui": "petite", "pos": [-1, .35, .75], "vers": [.35, 1.1, -.2], "fov": 88}),   # image prise sur la version 1 de l\'épisode : ne pas la refaire à cet instant
     "5a": ("ep5/miniature", ["DERRIÈRE", "TOI !!?"], 330, (290, 1430, 215, 165), (610, 1090), 6, {"ep": 5, "t": 12.95, "qui": "mael", "pos": [.75, .2, -1.0], "vers": [-.1, 1.9, .6], "fov": 98}),   # image prise sur la version 2
     "5b": ("ep5/miniature_b", ["PARS", "!!?"], 400, (520, 985, 190, 170), (860, 1300), -6, {"ep": 5, "t": 4.0, "qui": "elma", "pos": [-.4, .45, 1.25], "vers": [.05, 1.4, 0], "fov": 92}),   # image prise sur la version 1 : ne pas la refaire à cet instant
-    "6a": ("ep6/miniature", ["UN SEUL", "DOIGT !!?"], 400, (540, 960, 150, 150), (880, 1300), 6, {"ep": 6, "t": 15.55, "qui": "minuit", "pos": [-1.0, .25, 2.5], "vers": [-.85, 1.7, 0], "fov": 95}),
-    "6b": ("ep6/miniature_b", ["C'EST SON", "OMBRE !!?"], 1500, (300, 700, 200, 120), (800, 1000), -6, {"ep": 6, "t": 2.6}),
+    "6a": ("ep6/miniature", ["UN SEUL", "DOIGT !!?"], 400, (565, 1000, 135, 125), (905, 1400), 6, {"ep": 6, "t": 15.55, "qui": "minuit", "pos": [-1.0, .25, 2.5], "vers": [-.85, 1.7, 0], "fov": 95}),
+    "6b": ("ep6/miniature_b", ["C'EST SON", "OMBRE !!?"], 420, (294, 1069, 175, 100), (800, 1440), -6, {"ep": 6, "t": 0.7}),
 }
 
 

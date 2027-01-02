@@ -47,4 +47,4 @@ Cette version remplace le tableau de `DERNIER-PRENOM-EP6-V1.md`. Rien n'est publ
 Gabriel avait validé, puis : « j'avais validé trop vite. La fin, elle est pas bonne, regarde les plans, ils sont pas bons. » La scène du matin est refaite en entier :
 - décor neuf (`rueMatin` dans `souple/etages.ts`) : la porte de la tour, une rue pavée claire, des façades de couleur, des arbres, des passants en couleurs, le soleil au bout ;
 - sept plans composés : la porte au soleil ; tous les deux de face ; le visage d'Elma ; par-dessus leurs épaules, la mère à contre-jour qui se retourne ; Elma qui court en larmes ; le câlin de profil ; Maël de dos dans l'encadrement de la porte, et l'oiseau.
-- Contrôles : 44 plans, cadrage 0 plan fautif et 20 % de gros plans, scintillement 24,7 % (limite 25), 2 flashs par seconde au plus, bouche calée, −17,6 LUFS, crête −4,3 dBFS, 89,9 s. Envoyé à Gabriel pour avis. Rien n'est publié.
+- Contrôles : 44 plans, cadrage 0 plan fautif et 20 % de gros plans, scintillement 24,7 % (limite 25), 2 flashs par seconde au plus, bouche calée, −17,6 LUFS, crête −4,3 dBFS, 89,9 s. Validé par Gabriel le 2 janvier 2027 (« Tout est ok »). Rien n'est publié.
