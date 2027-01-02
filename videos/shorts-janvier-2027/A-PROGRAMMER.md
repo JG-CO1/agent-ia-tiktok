@@ -13,7 +13,7 @@ Mis à jour le 2 janvier 2027. **Les 42 films sont prêts : 59 à 100.** La list
 
 **Titre :** IL GARDE CE BOUTON DEPUIS 30 ANS… ET IL APPUIE ?! 🔴😱
 
-**Points forts :** Bouton rouge géant en plein désert : on comprend tout sans le son. Question parfaite pour les commentaires, et une fin que personne ne voit venir.
+**Points forts :** Nouvelle version du 2 janvier (film et miniature refaits). Héros et bouton géant dès la première image, le bouton devient un personnage attachant (Bernard). Question parfaite pour les commentaires, et une fin que personne ne voit venir.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/087_LE_BOUTON_ROUGE/LE_BOUTON_ROUGE.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/087_LE_BOUTON_ROUGE/miniature.jpg
