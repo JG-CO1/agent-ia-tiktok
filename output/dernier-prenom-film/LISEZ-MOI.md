@@ -9,3 +9,4 @@ Demandé par Gabriel le 2 janvier 2027 : « un condensé de tous les épisodes p
   `python3 scripts/longue/film_prenom.py <sortie.mp4> output/dernier-prenom-film`
 - `chapitres.txt` : les chapitres à coller dans la description YouTube.
 - L'épisode 6 du film est la version validée par Gabriel le 2 janvier 2027.
+- Miniatures (demandées par Gabriel le 2 janvier 2027) : `miniature.jpg` (verticale, 1080 × 1920) et `miniature_large.jpg` (horizontale, 1920 × 1080, pour la vignette YouTube d'une vidéo longue). Texte « 100 JOURS !!? » : vrai, Minuit donne cent jours à Maël. Image : le face-à-face de l'épisode 6 sous la lune rouge. Elles se refont avec `scripts/miniatures/putaclic.py <dossier des images brutes> film`.

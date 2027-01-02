@@ -25,6 +25,7 @@ M = {
     "5b": ("ep5/miniature_b", ["PARS", "!!?"], 400, (520, 985, 190, 170), (860, 1300), -6, {"ep": 5, "t": 4.0, "qui": "elma", "pos": [-.4, .45, 1.25], "vers": [.05, 1.4, 0], "fov": 92}),   # image prise sur la version 1 : ne pas la refaire à cet instant
     "6a": ("ep6/miniature", ["UN SEUL", "DOIGT !!?"], 400, (565, 1000, 135, 125), (905, 1400), 6, {"ep": 6, "t": 15.55, "qui": "minuit", "pos": [-1.0, .25, 2.5], "vers": [-.85, 1.7, 0], "fov": 95}),
     "6b": ("ep6/miniature_b", ["C'EST SON", "OMBRE !!?"], 420, (294, 1069, 175, 100), (800, 1440), -6, {"ep": 6, "t": 0.7}),
+    "film": ("film/miniature", ["100 JOURS", "!!?"], 430, (218, 1160, 105, 165), (620, 1490), -6, {"ep": 6, "t": 10.85, "qui": "minuit", "pos": [-2.75, .22, 9.4], "vers": [-2.75, 2.5, 0], "fov": 80}),
 }
 
 
@@ -85,6 +86,19 @@ def fabriquer(nom, brut):
     s = Path("output/dernier-prenom-" + f + ".jpg"); print(s, f"{L.exporter(im, s):.2f} Mo")
 
 
+# la même image en 16:9, pour la vignette YouTube d'une vidéo longue : nom : (haut de la bande dans l'image verticale, rond (cx, cy, rx, ry), départ de la flèche, centre du texte (x, y), largeur du texte) en 1920 × 1080
+PAYSAGE = {"film": (700, (388, 800, 150, 215), (850, 995), (960, 235), 900)}
+
+
+def paysage(nom, brut):
+    """une bande de l'image verticale, agrandie en 1920 × 1080 et penchée ; le même texte rouge, le même rond, la même flèche"""
+    f, lignes, *_ = M[nom]; y0, (cx, cy, rx, ry), dep, (tx, ty), large = PAYSAGE[nom]
+    im = L.vignette(L.etalonner(Image.open(f"{brut}/{nom}.jpg").convert("RGB").resize((L.W, L.H)), contraste=1.12, saturation=1.2, luminosite=1.1), force=.3, rayon=.8, cy=.5).convert("RGB").crop((0, y0, L.W, y0 + 608)).resize((1920, 1080), Image.LANCZOS)
+    im, pt, z = penche(im, 3); c = pt(cx, cy); r = (rx * z, ry * z); fleche(im, pt(*dep), c, r); rond(im, *c, *r)
+    k = Image.new("RGBA", (L.W, L.H), (0, 0, 0, 0)); texte(k, lignes, 700, -6); k = k.crop(k.getbbox()); e = large / k.width; k = k.resize((round(k.width * e), round(k.height * e)), Image.LANCZOS); im.paste(k, (round(tx - k.width / 2), round(ty - k.height / 2)), k)
+    s = Path("output/dernier-prenom-" + f + "_large.jpg"); im.save(s, quality=92); print(s, f"{s.stat().st_size / 1e6:.2f} Mo")
+
+
 if __name__ == "__main__":
     if "--cams" in sys.argv: [print(k, json.dumps(v[-1], separators=(",", ":"))) for k, v in M.items()]; sys.exit()
-    [fabriquer(k, sys.argv[1]) for k in sys.argv[2:] or M]
+    [(fabriquer(k, sys.argv[1]), k in PAYSAGE and paysage(k, sys.argv[1])) for k in sys.argv[2:] or M]
