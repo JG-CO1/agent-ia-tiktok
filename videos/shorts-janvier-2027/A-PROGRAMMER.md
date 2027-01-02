@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **22 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **23 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 10** : films 060. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 9** : films 082. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 8** : films 098. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 7** : films 059. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
@@ -502,7 +503,37 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 17. Film 069 — 85/100
+## 17. Film 060 — 85/100
+
+**Titre :** IL ESSAIE D'OUVRIR TOUTES LES PORTES LA NUIT 😨
+
+**Points forts :** On le prend pour un voleur, c'est l'inverse : il cherche chez lui. Nouvelle version du 2 janvier (film et miniature). Porte géante et trousseau de mille clés dès la première image, grande rue la nuit, fin très émouvante où toute la ville l'accueille, retournement tendre, parle aux familles.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/060_MILLE_CLES/MILLE_CLES.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/060_MILLE_CLES/miniature.jpg
+
+**Bio YouTube :**
+```
+Mille clés. Toutes les maisons. Chaque nuit. Et personne n'appelle la police… Tu vas comprendre pourquoi. 🗝️
+Tu lui ouvrirais, toi ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #papi #memoire #shorts
+```
+**Bio TikTok et Instagram :**
+```
+IL ESSAIE D'OUVRIR TOUTES LES PORTES LA NUIT 😨
+
+Mille clés. Toutes les maisons. Chaque nuit. Et personne n'appelle la police… Tu vas comprendre pourquoi. 🗝️
+Tu lui ouvrirais, toi ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #papi #memoire #shorts
+```
+
+## 18. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -532,7 +563,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 18. Film 077 — 85/100
+## 19. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -562,7 +593,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 19. Film 075 — 85/100
+## 20. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -592,7 +623,7 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
-## 20. Film 080 — 85/100
+## 21. Film 080 — 85/100
 
 **Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
 
@@ -622,7 +653,7 @@ Puis le brouillard s'ouvre…
 #histoire #emotion #frere #animation3d #shorts
 ```
 
-## 21. Film 082 — 85/100
+## 22. Film 082 — 85/100
 
 **Titre :** CE LAMPADAIRE LUI PARLE TOUS LES SOIRS ?! 💡😳
 
@@ -652,7 +683,7 @@ Tu connais le morse ?
 #histoire #emotion #papa #animation3d #shorts
 ```
 
-## 22. Film 098 — 85/100
+## 23. Film 098 — 85/100
 
 **Titre :** À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱
 
@@ -684,4 +715,4 @@ Et au fond de l'eau, une lumière s'allume…
 
 ## Pas à programmer (sous 85)
 
-060 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)

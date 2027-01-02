@@ -30,7 +30,7 @@ Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (
 | 20 | 59 | MAMAN EN CLASSE | **86** | 28 | 18 | 17 | 14 | 9 |
 | 21 | 98 | ÉTEINS TOUT | **85** | 28 | 18 | 18 | 14 | 7 |
 | 22 | 82 | LE LAMPADAIRE PARLE | **85** | 28 | 19 | 17 | 13 | 8 |
-| 23 | 60 | MILLE CLÉS | **80** | 25 | 18 | 16 | 13 | 8 |
+| 23 | 60 | MILLE CLÉS | **85** | 27 | 19 | 17 | 14 | 8 |
 | 24 | 97 | TOUS AU SALON | **78** | 22 | 17 | 16 | 14 | 9 |
 | 25 | 92 | LE CORBEAU PAIE | **78** | 27 | 17 | 15 | 12 | 7 |
 | 26 | 91 | LE PIANO DU MUR | **78** | 26 | 16 | 17 | 12 | 7 |
