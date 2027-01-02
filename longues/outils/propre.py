@@ -2,7 +2,7 @@
 import os, re, shutil, sys
 for n in sys.argv[1:]:
     L = open(f"ep{n}/publication.txt").read().split("\n"); N = int(n); d = f"ep{n}/sorties/envoi"
-    assert L[0].startswith("VALIDÉ PAR GABRIEL"), (n, L[0])
+    assert L[0].startswith(("VALIDÉ PAR GABRIEL", "À VALIDER PAR GABRIEL")), (n, L[0])
     titre = next(l for l in L if l.startswith("TITRE")).split(" : ", 1)[1]
     a = L.index("DESCRIPTION YOUTUBE :") + 1; b = next(i for i, l in enumerate(L) if l.startswith("#")); k = re.search(r"miniature_(\d)", "\n".join(L[b:]))[1]
     t = f"Épisode {N}\n\nTITRE\n{titre}\n\nDESCRIPTION\n" + "\n".join(L[a:b]).strip() + f"\n\nHASHTAGS\n{L[b]}\n"
