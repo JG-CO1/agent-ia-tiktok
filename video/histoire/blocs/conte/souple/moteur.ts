@@ -21,7 +21,7 @@ import { J, REPOS, lire, point, qc, qv, type Coup, type Creux, type NomOs, type 
 import type { Mine } from "./visage";
 
 export const DEMI = 30 / 176;
-export type Plan = { a: number; b: number; gros?: true; /** le moment sur lequel le recadrage automatique se cale, au lieu de tout le plan */ mesure?: [number, number]; c: (T: number, k: number) => Cam3 };
+export type Plan = { a: number; b: number; gros?: true; /** un plan large tourné comme un gros plan (pas de recadrage automatique) : le contrôle de cadrage le compte comme un plan moyen et y veut les personnages entiers */ large?: true; /** le moment sur lequel le recadrage automatique se cale, au lieu de tout le plan */ mesure?: [number, number]; c: (T: number, k: number) => Cam3 };
 export type Outils = { B: (n: number) => number; P: (q: string, T: number, o: NomOs, p?: V3) => V3; C: (q: string, T: number, l?: number) => V3; moy: (f: (T: number) => V3, T: number, l?: number) => V3; vue: (c: V3, az: number, d0: number, y: number, h: number, fov?: number) => Cam3; entre: (a: Cam3, b: Cam3, k: number) => Cam3; doux: (k: number) => number; seconde: (n: number) => number; corpsA: (t: number) => number };
 export type OmbreVue = { x: number; z: number; l: number; dx: number; dz: number; e: number; mot: string; c: string };
 export type Config = {
