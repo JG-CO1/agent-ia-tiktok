@@ -1,11 +1,11 @@
 """Le Dernier Prénom, épisode 6 : LE GRAND COMBAT, version 3 (Gabriel : « on comprend rien », « plus d'émotions », « le boss final stylé », « des vrais coups », « des paroles »).
    Quatre temps : 1. il esquive les mains dans le dos, un doigt, un coup de pied ; 2. Maël le touche, alors il se bat vraiment : trois coups, le cadran casse ; 3. la chute, Elma crie, il se relève ;
    4. Minuit sort de la fumée et reprend le M, le A, le Ë. Moteur : duel.py, outils : coups.py.
-   BASE_CMU=<captures> python3 scripts/mouvement/combats_final.py toit|air|rouages|trou [--planche fichier.jpg]
+   BASE_CMU=<captures> python3 scripts/mouvement/combats_final.py toit|air|rouages|trou|victoire [--planche fichier.jpg]
    b(n) : n demi-temps de la funk (176 à la minute) depuis le début du combat ; tous les coups tombent dessus. E : vers +x, O : vers −x."""
 from coups import *
 b = lambda n: n * 30 / 176
-REP = dict(coup0=b(20), e=[b(24), b(26), b(28)], doigt=b(30), gifle=b(39), tour=b(44), retour=b(58), monte=b(62), ting=b(68), k1=b(72), k2=b(76), k3=b(80), air=b(84), rouages=b(98), leve=b(127), atk=b(131), r=[b(135), b(139), b(143), b(147)], mega=b(153), roue=b(159), ting2=b(167), M=b(175), A=b(181), E=b(187), ko=b(193), fin=b(193) + 6.6)
+REP = dict(coup0=b(20), e=[b(24), b(26), b(28)], doigt=b(30), gifle=b(39), tour=b(44), retour=b(58), monte=b(62), ting=b(68), k1=b(72), k2=b(76), k3=b(80), air=b(84), rouages=b(98), leve=b(127), atk=b(131), r=[b(135), b(139), b(143), b(147)], mega=b(153), roue=b(159), ting2=b(167), M=b(175), A=b(181), E=b(187), ko=b(193), fin=b(193) + 5.4)
 duel.ECH["minuit"] = 1.32; duel.ECH["elma"] = .68; quoi = sys.argv[1]; P_ = {"D": ("poingD", "14_01", 37.41, .24), "G": ("poingG", "14_01", 37.09, .24), "g": ("poingG", "14_01", 24.21, .24), "d": ("poingD", "14_03", 12.02, .26), "pied": ("piedD", "135_07", .99, .36), "face_": ("piedD", "135_04", 3.12, .4), "ventre": ("poingD", "13_17", 18.53, .30), "menton": ("poingD", "17_10", 18.06, .28)}
 def donne(T, a, d, k, ou, v, f, suite=.45, fondu=.14, decale=(0, 0, 0)):
     m, cl, tc, av = P_[k]; return coup(T, a, d, m, ou, cl, [(T - av, tc - av), (T, tc), (T + .1, tc + .1), (T + suite, tc + .1 + .6 * (suite - .1))], dir=v, force=f, fondu=fondu, decale=decale)
@@ -22,9 +22,9 @@ def flotte(c, t0, t1, h):
     t = np.arange(c.N) * DT; k = 1 - lisse((t - t0) / (t1 - t0)); c.H[:, 1] += h * k; c.pied[k > .02] = 0
 def releve(c, t0, t1, v): c.joue("140_08", [(t0, 1.7), (t0 + .15, 2.3), (t0 + .45 * (t1 - t0), 3.8), (t1, 5.25)], yaw=cap("140_08", 5.2, v), fondu=.25, dos=True)
 def marteau(N, M, T, v):
-    """il est déjà au-dessus : le poing sur la nuque, et l'autre s'écrase"""
-    xk, zk = M.xz(T); s = -1 if v == O else 1; TELES.append(["minuit", round(T - .48, 4), round(T - .33, 4)]); N.joue("14_03", [(T - .32, 11.70), (T, 12.02), (T + .3, 12.2)], vers=v, ancre=(T, "bassin", (xk - s * .8, zk)), coupe=True)
-    u = coup(T, N, M, "poingD", "nuque", "14_03", [(T - .30, 11.72), (T, 12.02), (T + .3, 12.2)], dir=v, force=3.2, fondu=.06); hk = float(M.H[int(T * FPS), 1]); soul(N, T, max(0., (hk - 1.9) / 1.32 + .22), .5, .28); decolle(M, T, T + .9, np.array([float(s), 0, 0]), .8, -8., .2); return xk
+    """il est déjà au-dessus : le poing sur la nuque, et l'autre s'écrase (N frappe M)"""
+    ea, ed = duel.ECH.get(N.nom, 1.), duel.ECH.get(M.nom, 1.); xk, zk = M.xz(T); s = -1 if v == O else 1; TELES.append([N.nom, round(T - .48, 4), round(T - .33, 4)]); N.joue("14_03", [(T - .32, 11.70), (T, 12.02), (T + .3, 12.2)], vers=v, ancre=(T, "bassin", (xk - s * .8, zk)), coupe=True)
+    u = coup(T, N, M, "poingD", "nuque", "14_03", [(T - .30, 11.72), (T, 12.02), (T + .3, 12.2)], dir=v, force=3.2, fondu=.06); hk = float(M.H[int(T * FPS), 1]); soul(N, T, max(0., ((hk + .9) * ed - 1.9 * ea) / ea + .22), .5, .28); decolle(M, T, T + .9, np.array([float(s), 0, 0]), .8, -8., .2); return xk
 def ecrit(noms, T0):
     """les repères (secondes du combat) et le zéro de la scène, lus par final.ts"""
     f = f"{ICI}final-{quoi}.json"; o = json.load(open(f)); o["reperes"] = {**{k: (v if isinstance(v, list) else round(v, 4)) for k, v in REP.items()}, "zero": T0, **noms}; json.dump(o, open(f, "w"))
@@ -71,6 +71,21 @@ if quoi == "rouages":   # 3. le cratère ; Minuit descend sans toucher terre ; E
     saute(N, le - .66, le - .48, "135_07", .52, O, (xa + 1.25, 0)); u = donne(le, N, M, "pied", "ventre", O, 2.8, .5, .08); decolle(M, le, le + 1.3, np.array([-1., 0, 0]), .25, 7.0, .3)
     xk = marteau(N, M, ko, O); N.joue("105_26", [(ko + .5, 3.0), (FIN, 3.3)], vers=O, fondu=.5)
     print("  repères : roue", np.round(xg, 2), "; M", round(xm, 2), "A", round(xa, 2), "KO", round(xk, 2)); cs, LIEU, noms = [M, N], (-18, 0, -1), dict(roue_=REP["roue"], roue=[round(float(xg[0]) - 18, 2), round(float(xg[1]) - 1, 2)])
+if quoi == "victoire":   # 5. Minuit tend la main vers l'ombre d'Elma ; l'oiseau ; son ombre géante se déchire ; Maël se relève, sans ombre ; et il gagne : cinq coups, d'en haut, et le dernier
+    T0 = 0; h0 = 13.0; H_ = [h0 + b(4) * i for i in range(5)]; h5 = h0 + b(22); h6 = h0 + b(32); FIN = h6 + 3.8; VIC = dict(tiens=.2, attends=2.5, mains=3.3, oiseau=4.5, baisse=5.0, plonge=7.1, dechire=7.6, leve=9.4, regarde=9.3, tant=10.9, h=[round(x, 4) for x in H_], h5=round(h5, 4), h6=round(h6, 4), casse=round(h6 + .8, 4), vfin=round(FIN - .2, 4))
+    M = Combattant("mael", (-.73, 0), E, FIN); N = Combattant("minuit", (.45, 0), O, FIN); L = Combattant("elma", (-3.6, 0), E, FIN); de = VIC["dechire"]; lv = VIC["leve"]
+    N.pose_cles([(-.5, dict(x=0), .01), (0, dict(G=DG, D=DD, tete=12), .3), (.9, dict(G=(.1, 1.22, .56), tete=4), .6), (de + .1, dict(G=(.14, 1.25, .2), D=(-.14, 1.2, .2), dos=-22, bas=.1, x=.55, tete=-14), .16), (lv - .6, dict(dos=6, bas=0, G=DG, D=DD, tete=18), .9), (h0 - .8, dict(G=(.3, 1.3, .36), D=(-.3, 1.2, .36), dos=2, tete=2), .35)], O)
+    L.pose_cles([(0, dict(G=(.09, 1.16, .2), D=(-.09, 1.16, .2), tete=-6), .3), (VIC["mains"], dict(G=(.13, 1.74, .3), D=(-.13, 1.74, .3), tete=-14, dos=-4), .45), (VIC["baisse"] + .4, dict(G=(.27, .86, .1), D=(-.27, .86, .1), tete=-12), .5), (de + .3, dict(G=(.09, 1.3, .2), D=(-.09, 1.3, .2), dos=4), .3), (h0 + .2, dict(G=(.2, 1.45, .3), D=(-.2, 1.45, .3), dos=8, tete=-4), .3), (VIC["casse"] + .3, dict(G=(.3, 1.8, .15), D=(-.3, 1.8, .15), dos=-4, tete=-10), .3)], E)
+    M.joue("140_08", [(0, 2.2), (lv - 1.5, 2.45), (lv - .55, 3.8), (lv, 5.25)], yaw=cap("140_08", 5.2, E), ancre=(0, "bassin", (-.73, 0))); garde(M, lv + .05, h0 - .5, E, clip="14_01", tc=20.6, fondu=.3); xn = N.xz(h0)[0]
+    saute(M, h0 - .52, h0 - .36, "13_17", 18.08, E, (xn - 1.0, 0))
+    for T, k, ou, f in zip(H_[:4], ("ventre", "g", "D", "pied"), ("ventre", "cotes", "face", "cotes"), (2.5, 2.1, 2.3, 2.6)):
+        u = donne(T, M, N, k, ou, E, f, .42, .06 if T == h0 else .12); N.recule(T, (.5, 0), .08, .2)
+        if ou == "face": soul(M, T, .62, .26, .24); tete(N, T, u, 1.5, v=-.7)
+        else: ventre(N, T, u, 1.6, v=.4 if k == "g" else 0); N.plie(T, 58 if k == "ventre" else 36, .1, .05, .3 if k == "ventre" else .14, .2)
+    T = H_[4]; u = donne(T, M, N, "menton", "menton", E, 3.0, .5, .16); soul(M, T, .45, .3, .4); decolle(N, T, T + 1.3, np.array([1., 0, 0]), .25, 7.0, -.3)
+    xk = marteau(M, N, h5, E); garde(M, h5 + .45, h6 - .5, E, clip="14_01", tc=20.6, fondu=.3); N.joue("140_08", [(h5 + .55, 2.6), (h6 - .3, 5.0), (h6 + .4, 5.3)], yaw=cap("140_08", 5.2, O), fondu=.25, dos=True)
+    u = donne(h6, M, N, "d", "face", E, 3.4, 1.0, .2); soul(M, h6, .62, .3, .5); w = np.array([.26, 0, -1.]); decolle(N, h6, h6 + 1.0, w / np.linalg.norm(w), 15.5, 5.6, -.6); garde(M, h6 + 1.1, FIN, E, clip="14_01", tc=20.6, fondu=.5)
+    print("  repères : il le rabat en x =", round(xk, 2), "; Minuit finit en", np.round(N.xz(h6 + 1.0), 2)); REP.update(VIC); cs, LIEU, noms = [M, N, L], (-18, 0, -1), dict(xsol=round(float(xk) - 18, 2))
 cuit(cs, LIEU, f"final-{quoi}", (), .17, FIN, dict(minuit=1.32, elma=.68)); ecrit(noms, T0)
 if quoi == "air":   # couché sur le dos dans le vide, la tête vers −x ; il roule un peu
     f = f"{ICI}final-air.json"; o = json.load(open(f)); p = o["pistes"]["mael"]; n = p["n"]; t = np.arange(n) * DT; th = np.radians(90 + 8 * np.sin(1.3 * t) + 42 * lisse((t - 1.45) / .45)); c0 = np.array([0, 1.0])
