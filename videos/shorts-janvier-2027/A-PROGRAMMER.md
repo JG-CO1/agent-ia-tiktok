@@ -1,9 +1,11 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **18 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **19 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 6** : films 079. Petite correction du film du lot 4 (sous-titres sur des visages). Si la vidéo du lot 4 est déjà programmée, la remplacer par celle-ci.
+- **2 janvier 2027, lot 5** : films 099. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 4** : films 079. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 3** : films 080. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 2** : films 093. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
@@ -407,7 +409,37 @@ Tu tiendrais combien de temps ?
 #humour #drole #silence #animation3d #shorts
 ```
 
-## 14. Film 061 — 85/100
+## 14. Film 099 — 86/100
+
+**Titre :** ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Tapis rouge, projecteurs et confettis pour un monsieur qui sort ses poubelles : absurde dès la première image, fin à pleurer. Donne envie de remercier quelqu'un en commentaire.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/099_BRAVO/BRAVO.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/099_BRAVO/miniature.jpg
+
+**Bio YouTube :**
+```
+Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la fenêtre reste fermée…
+À qui tu dirais bravo, toi ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #merci #voisins #shorts
+```
+**Bio TikTok et Instagram :**
+```
+ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳
+
+Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la fenêtre reste fermée…
+À qui tu dirais bravo, toi ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #merci #voisins #shorts
+```
+
+## 15. Film 061 — 85/100
 
 **Titre :** TOUTE LA VILLE S'EST FIGÉE… SAUF ELLE 😱
 
@@ -437,7 +469,7 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 15. Film 069 — 85/100
+## 16. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -467,7 +499,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 16. Film 077 — 85/100
+## 17. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -497,7 +529,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 17. Film 075 — 85/100
+## 18. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -527,7 +559,7 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
-## 18. Film 080 — 85/100
+## 19. Film 080 — 85/100
 
 **Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
 
@@ -559,4 +591,4 @@ Puis le brouillard s'ouvre…
 
 ## Pas à programmer (sous 85)
 
-099 (82), 059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
