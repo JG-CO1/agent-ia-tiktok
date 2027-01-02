@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **20 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **21 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 8** : films 098. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 7** : films 059. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 6** : films 079. Petite correction du film du lot 4 (sous-titres sur des visages). Si la vidéo du lot 4 est déjà programmée, la remplacer par celle-ci.
 - **2 janvier 2027, lot 5** : films 099. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
@@ -620,6 +621,36 @@ Puis le brouillard s'ouvre…
 #histoire #emotion #frere #animation3d #shorts
 ```
 
+## 21. Film 098 — 85/100
+
+**Titre :** À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Lune immense dès la première image, puis une vraie ville allumée au fond du lac, fin magique. Plutôt au créneau de 20 h.
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/098_ETEINS_TOUT/ETEINS_TOUT.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/098_ETEINS_TOUT/miniature.jpg
+
+**Bio YouTube :**
+```
+Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.
+Et au fond de l'eau, une lumière s'allume…
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#mystere #emotion #lac #animation3d #shorts
+```
+**Bio TikTok et Instagram :**
+```
+À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱
+
+Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.
+Et au fond de l'eau, une lumière s'allume…
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#mystere #emotion #lac #animation3d #shorts
+```
+
 ## Pas à programmer (sous 85)
 
-060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+060 (80), 082 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)

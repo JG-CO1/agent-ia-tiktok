@@ -3,7 +3,8 @@ Objectif 90/100, minimum 85 : en dessous, le film n'a ni lien ni texte dans la f
 import os
 MIN = 85
 # un lot par ligne, le plus récent en premier : (date, films, consigne)
-LOTS = [("2 janvier 2027, lot 7", "059", "Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer."),
+LOTS = [("2 janvier 2027, lot 8", "098", "Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer."),
+  ("2 janvier 2027, lot 7", "059", "Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer."),
   ("2 janvier 2027, lot 6", "079", "Petite correction du film du lot 4 (sous-titres sur des visages). Si la vidéo du lot 4 est déjà programmée, la remplacer par celle-ci."),
   ("2 janvier 2027, lot 5", "099", "Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer."),
   ("2 janvier 2027, lot 4", "079", "Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer."),
@@ -52,7 +53,7 @@ F=[
 ('089_TROIS_SECONDES',70,"IL A VU LE PIRE FILM DU MONDE 2000 FOIS ?! 🎞️😳","Il arrive en retard, il repart avant la fin. Il n'en regarde que trois secondes.\nLa raison est magnifique. ❤️","#histoire #emotion #cinema #amour #shorts","Écran de cinéma géant, mystère des trois secondes, très belle histoire d'amour. Plutôt pour un public un peu plus grand."),
 ('090_CHUT',86,"LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂","Quatre jours sans un mot. La finale du championnat du monde de silence. Et sa femme vient d'entrer…\nTu tiendrais combien de temps ?","#humour #drole #silence #animation3d #shorts","Stade géant tout silencieux, tension qui monte, chute très drôle. Question facile à commenter et vidéo à envoyer à son couple."),
 ('099_BRAVO',86,"ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳","Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la fenêtre reste fermée…\nÀ qui tu dirais bravo, toi ?","#histoire #emotion #merci #voisins #shorts","Nouvelle version du 2 janvier (film et miniature). Tapis rouge, projecteurs et confettis pour un monsieur qui sort ses poubelles : absurde dès la première image, fin à pleurer. Donne envie de remercier quelqu'un en commentaire."),
-('098_ETEINS_TOUT',80,"À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱","Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.\nEt au fond de l'eau, une lumière s'allume…","#mystere #emotion #lac #animation3d #shorts","Lune immense sur le lac, mystère et frisson doux, fin magique. Images sombres : à mettre au créneau de 20 h."),
+('098_ETEINS_TOUT',85,"À 22 H, TOUT LE VILLAGE ÉTEINT SES LUMIÈRES ?! 🌊😱","Pendant sept minutes, tout le monde marche vers le lac. Dans le noir complet.\nEt au fond de l'eau, une lumière s'allume…","#mystere #emotion #lac #animation3d #shorts","Nouvelle version du 2 janvier (film et miniature). Lune immense dès la première image, puis une vraie ville allumée au fond du lac, fin magique. Plutôt au créneau de 20 h."),
 ('100_IL_MANQUE_LA_FIN',77,"IL ARRACHE LA DERNIÈRE PAGE DE TOUS SES LIVRES ?! 📖😳","Chaque soir, il raconte une histoire. Et il s'arrête toujours juste avant la fin.\nQuand tu sauras pourquoi… ❤️","#histoire #emotion #papi #livre #shorts","Livre géant qui s'envole, question forte, et une des plus belles fins de la série. Sujet sensible (hôpital), fin heureuse."),
 ]
 F.sort(key=lambda x:-x[1]); BAS=[x for x in F if x[1]<MIN]; F=[x for x in F if x[1]>=MIN]

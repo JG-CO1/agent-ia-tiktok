@@ -28,7 +28,7 @@ Renotés après refonte : 81 (première image +1), 85 (première image +1), 95 (
 | 18 | 93 | IL A PEUR DU NOIR | **87** | 30 | 19 | 15 | 14 | 9 |
 | 19 | 79 | LA PIRE SOUPE | **86** | 30 | 19 | 15 | 14 | 8 |
 | 20 | 59 | MAMAN EN CLASSE | **86** | 28 | 18 | 17 | 14 | 9 |
-| 21 | 98 | ÉTEINS TOUT | **80** | 25 | 18 | 18 | 13 | 6 |
+| 21 | 98 | ÉTEINS TOUT | **85** | 28 | 18 | 18 | 14 | 7 |
 | 22 | 82 | LE LAMPADAIRE PARLE | **80** | 27 | 17 | 16 | 13 | 7 |
 | 23 | 60 | MILLE CLÉS | **80** | 25 | 18 | 16 | 13 | 8 |
 | 24 | 97 | TOUS AU SALON | **78** | 22 | 17 | 16 | 14 | 9 |
