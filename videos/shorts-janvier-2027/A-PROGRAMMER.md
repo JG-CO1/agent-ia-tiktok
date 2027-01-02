@@ -1,9 +1,10 @@
 # Shorts prêts à programmer (chaîne histoire-roblox)
 
-Mis à jour le 2 janvier 2027. **19 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
+Mis à jour le 2 janvier 2027. **20 films à programmer.** Classés du plus fort au plus faible : suivre cet ordre, les meilleurs aux meilleurs créneaux. Ne rien programmer qui n'est pas dans cette fiche.
 
 ## Nouveaux lots (à lire en premier)
 Chaque lot fini est ajouté ici, le plus récent en haut. Traiter les lots pas encore faits, puis noter lesquels sont faits.
+- **2 janvier 2027, lot 7** : films 059. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 6** : films 079. Petite correction du film du lot 4 (sous-titres sur des visages). Si la vidéo du lot 4 est déjà programmée, la remplacer par celle-ci.
 - **2 janvier 2027, lot 5** : films 099. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
 - **2 janvier 2027, lot 4** : films 079. Film refait en entier, il passe la barre. Ancienne version déjà programmée : remplacer la vidéo et la miniature. Sinon, le programmer.
@@ -259,7 +260,37 @@ Tu as peur du noir, toi ?
 #humour #drole #musee #dinosaure #shorts
 ```
 
-## 9. Film 078 — 86/100
+## 9. Film 059 — 86/100
+
+**Titre :** ELLE A 40 ANS ET ELLE EST EN CLASSE DE CP ?! 😳
+
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Maman beaucoup trop grande sur sa chaise d'enfant dès la première image, puis révélation très forte : toute la classe a appris à parler avec les mains. Fort potentiel de partage (parents, école).
+
+- Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/059_MAMAN_EN_CLASSE/MAMAN_EN_CLASSE.mp4
+- Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/059_MAMAN_EN_CLASSE/miniature.jpg
+
+**Bio YouTube :**
+```
+Cartable, trousse, cantine : cette dame de 40 ans va à l'école avec des enfants. La raison va te faire pleurer. ✋
+Tu l'avais deviné ?
+
+🎮 Joue à notre jeu Roblox Monstroville : https://www.roblox.com/games/83242774344227 (16 ans et +)
+
+#histoire #emotion #maman #ecole #shorts
+```
+**Bio TikTok et Instagram :**
+```
+ELLE A 40 ANS ET ELLE EST EN CLASSE DE CP ?! 😳
+
+Cartable, trousse, cantine : cette dame de 40 ans va à l'école avec des enfants. La raison va te faire pleurer. ✋
+Tu l'avais deviné ?
+
+🎮 Notre jeu Roblox : Monstroville (16 ans et +)
+
+#histoire #emotion #maman #ecole #shorts
+```
+
+## 10. Film 078 — 86/100
 
 **Titre :** MAMIE MARCHE AU PLAFOND ?! 🙃😱
 
@@ -289,7 +320,7 @@ Tu avais deviné, toi ?
 #humour #drole #mamie #animation3d #shorts
 ```
 
-## 10. Film 079 — 86/100
+## 11. Film 079 — 86/100
 
 **Titre :** ILS ADORENT LA PIRE SOUPE DU MONDE ?! 🤢🍲
 
@@ -319,7 +350,7 @@ Tu la goûterais ?
 #histoire #emotion #cuisine #animation3d #shorts
 ```
 
-## 11. Film 086 — 86/100
+## 12. Film 086 — 86/100
 
 **Titre :** IL RÉTRÉCIT QUAND ON NE L'ÉCOUTE PAS ?! 🤏😱
 
@@ -349,7 +380,7 @@ Hier, il était aussi grand que toi. Ce matin, il tient dans une boîte à goût
 #histoire #emotion #ecole #amitie #shorts
 ```
 
-## 12. Film 094 — 86/100
+## 13. Film 094 — 86/100
 
 **Titre :** IL VEUT ARNAQUER MAMIE… ELLE LE PIÈGE ?! ☎️😂
 
@@ -379,7 +410,7 @@ Envoie cette vidéo à ta mamie. ❤️
 #histoire #emotion #mamie #humour #shorts
 ```
 
-## 13. Film 090 — 86/100
+## 14. Film 090 — 86/100
 
 **Titre :** LE PREMIER QUI FAIT UN BRUIT A PERDU ?! 🤫😂
 
@@ -409,7 +440,7 @@ Tu tiendrais combien de temps ?
 #humour #drole #silence #animation3d #shorts
 ```
 
-## 14. Film 099 — 86/100
+## 15. Film 099 — 86/100
 
 **Titre :** ELLE APPLAUDIT CEUX QUI SORTENT LEURS POUBELLES ?! 👏😳
 
@@ -439,7 +470,7 @@ Le bus, le facteur, un pigeon : elle crie bravo à tout le monde. Un matin, la f
 #histoire #emotion #merci #voisins #shorts
 ```
 
-## 15. Film 061 — 85/100
+## 16. Film 061 — 85/100
 
 **Titre :** TOUTE LA VILLE S'EST FIGÉE… SAUF ELLE 😱
 
@@ -469,7 +500,7 @@ Et toi, tu ferais quoi si tu étais seul à bouger ?
 #mystere #intrigue #temps #animation3d #shorts
 ```
 
-## 16. Film 069 — 85/100
+## 17. Film 069 — 85/100
 
 **Titre :** SON REFLET NE SOURIT PAS… 🪞😱
 
@@ -499,7 +530,7 @@ Tu as compris qui est le vrai ?
 #mystere #intrigue #miroir #animation3d #shorts
 ```
 
-## 17. Film 077 — 85/100
+## 18. Film 077 — 85/100
 
 **Titre :** IL PORTE SA MAISON SUR SON DOS DEPUIS 9 ANS 🏠😳
 
@@ -529,7 +560,7 @@ La dernière phrase va te faire sourire et pleurer. 🌊
 #histoire #emotion #amour #animation3d #shorts
 ```
 
-## 18. Film 075 — 85/100
+## 19. Film 075 — 85/100
 
 **Titre :** ILS SONT 4… QUI MANGE DANS LA 5e ASSIETTE ?! 🍽️😱
 
@@ -559,7 +590,7 @@ Tu aurais deviné son prénom ?
 #mystere #intrigue #famille #animation3d #shorts
 ```
 
-## 19. Film 080 — 85/100
+## 20. Film 080 — 85/100
 
 **Titre :** 20 ANS À CONSTRUIRE UN PONT QUI MÈNE NULLE PART ?! 🌉😳
 
@@ -591,4 +622,4 @@ Puis le brouillard s'ouvre…
 
 ## Pas à programmer (sous 85)
 
-059 (81), 060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
+060 (80), 082 (80), 098 (80), 091 (78), 092 (78), 097 (78), 063 (77), 100 (77), 076 (76), 074 (76), 072 (76), 071 (75), 066 (75), 083 (75), 062 (74), 070 (74), 073 (72), 089 (70), 065 (68), 064 (67), 067 (65), 068 (64)
