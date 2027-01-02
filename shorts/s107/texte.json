@@ -1,0 +1,108 @@
+{
+ "titre": "LE REQUIN PREND DES COURS",
+ "genre": "drôle",
+ "desc": "Un aileron géant dans la piscine municipale. Il est inscrit au cours de dix heures. 🦈🏊",
+ "tags": "#humour #drole #requin #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "requin": "OKpKhTrwN6S16IfQTHzZ",
+  "prof": "t8BrjWUT5Z23DLLBzbuY",
+  "mere": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.13,
+  "4": 0.26,
+  "5": 0.2,
+  "6": 0.2,
+  "7": 0.2,
+  "10": 0.2,
+  "11": 0.2,
+  "12": 0.2,
+  "13": 0.2,
+  "14": 0.2,
+  "15": 0.26
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un aileron dans la piscine. Il est plus haut que le plongeoir."
+  ],
+  [
+   "2",
+   "n",
+   "Tout le monde sort de l'eau en hurlant. Le maître-nageur est déjà dans le bus."
+  ],
+  [
+   "3",
+   "n",
+   "Et le requin, lui, lève une nageoire. Tu sais ce qu'il demande ?"
+  ],
+  [
+   "4",
+   "requin",
+   "Bonjour. C'est bien ici, le cours pour débutants ?"
+  ],
+  [
+   "5",
+   "n",
+   "Il a trois cents dents. Et il ne sait pas nager."
+  ],
+  [
+   "6",
+   "requin",
+   "Chez moi, tout le monde se moque."
+  ],
+  [
+   "7",
+   "n",
+   "La monitrice soupire. Elle va chercher des brassards. Des géants."
+  ],
+  [
+   "8",
+   "n",
+   "Première leçon. Il casse le bord."
+  ],
+  [
+   "9",
+   "n",
+   "Deuxième leçon. Il met la tête sous l'eau. Il pleure."
+  ],
+  [
+   "10",
+   "requin",
+   "Ça pique les yeux !"
+  ],
+  [
+   "11",
+   "n",
+   "Troisième leçon, les enfants reviennent. Ils lui tiennent les nageoires."
+  ],
+  [
+   "12",
+   "prof",
+   "Allez ! Un, deux, souffle !"
+  ],
+  [
+   "13",
+   "n",
+   "Et il avance. Toute la longueur ! La piscine déborde."
+  ],
+  [
+   "14",
+   "n",
+   "On lui donne son diplôme. Il rentre à la mer, avec ses brassards."
+  ],
+  [
+   "15",
+   "n",
+   "Et dans le noir, deux yeux s'allument. Dix fois plus grands que lui."
+  ],
+  [
+   "16",
+   "mere",
+   "Tu as mis de la crème solaire, au moins ?"
+  ]
+ ]
+}

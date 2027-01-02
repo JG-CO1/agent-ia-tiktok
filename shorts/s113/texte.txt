@@ -1,0 +1,27 @@
+= QUI A MANGÉ LE GÂTEAU
+genre : drôle
+desc : Le plus grand gâteau du monde. Un gardien. Et chaque matin, il en manque un morceau. 🎂🕵️
+tags : #humour #drole #gateau #animation3d #shorts
+@ n jeanne
+@ gaston vieux
+@ jury femme
+@ petit garcon
+n Ce gâteau est plus haut qu'une tour. Et quelqu'un le mange, la nuit.
+n C'est le plus grand gâteau du monde. Le jury passe lundi.
+n Honnêtement, toi, tu aurais résisté ?|0.10
+n Gaston le garde. Une chaise, une lampe, un sifflet.
+n Mardi matin, il manque une fraise. Grande comme une voiture.|0.20
+n Mercredi, il manque un étage.|0.20
+gaston Un étage, quand même !|0.20
+n Il pose des pièges. Il met de la farine par terre.|0.20
+n Et le jeudi, à minuit, il entend un bruit.|0.20
+n Gling. Une petite cuillère.|0.26
+n Il allume sa lampe. C'est le boulanger. Et la maîtresse. Et le maire, en pyjama.|0.20
+n C'est toute la ville. Avec des bols.|0.26
+n Gaston gonfle ses joues. Il lève son sifflet.|0.33
+n Il sort une fourchette de sa poche.|0.26
+n Lundi. Le jury arrive. Il ne reste qu'une assiette.|0.26
+jury Et le record ?|0.26
+n Un petit garçon lève le doigt, du chocolat jusqu'aux oreilles.|0.13
+petit La plus grande assiette vide ?|0.26
+jury Validé.

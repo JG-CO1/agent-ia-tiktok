@@ -1,0 +1,127 @@
+{
+ "titre": "QUI A MANGÉ LE GÂTEAU",
+ "genre": "drôle",
+ "desc": "Le plus grand gâteau du monde. Un gardien. Et chaque matin, il en manque un morceau. 🎂🕵️",
+ "tags": "#humour #drole #gateau #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "gaston": "5Qfm4RqcAer0xoyWtoHC",
+  "jury": "t8BrjWUT5Z23DLLBzbuY",
+  "petit": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "5": 0.2,
+  "6": 0.2,
+  "7": 0.2,
+  "8": 0.2,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.2,
+  "12": 0.26,
+  "13": 0.33,
+  "14": 0.26,
+  "15": 0.26,
+  "16": 0.26,
+  "17": 0.13,
+  "18": 0.26
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce gâteau est plus haut qu'une tour. Et quelqu'un le mange, la nuit."
+  ],
+  [
+   "2",
+   "n",
+   "C'est le plus grand gâteau du monde. Le jury passe lundi."
+  ],
+  [
+   "3",
+   "n",
+   "Honnêtement, toi, tu aurais résisté ?"
+  ],
+  [
+   "4",
+   "n",
+   "Gaston le garde. Une chaise, une lampe, un sifflet."
+  ],
+  [
+   "5",
+   "n",
+   "Mardi matin, il manque une fraise. Grande comme une voiture."
+  ],
+  [
+   "6",
+   "n",
+   "Mercredi, il manque un étage."
+  ],
+  [
+   "7",
+   "gaston",
+   "Un étage, quand même !"
+  ],
+  [
+   "8",
+   "n",
+   "Il pose des pièges. Il met de la farine par terre."
+  ],
+  [
+   "9",
+   "n",
+   "Et le jeudi, à minuit, il entend un bruit."
+  ],
+  [
+   "10",
+   "n",
+   "Gling. Une petite cuillère."
+  ],
+  [
+   "11",
+   "n",
+   "Il allume sa lampe. C'est le boulanger. Et la maîtresse. Et le maire, en pyjama."
+  ],
+  [
+   "12",
+   "n",
+   "C'est toute la ville. Avec des bols."
+  ],
+  [
+   "13",
+   "n",
+   "Gaston gonfle ses joues. Il lève son sifflet."
+  ],
+  [
+   "14",
+   "n",
+   "Il sort une fourchette de sa poche."
+  ],
+  [
+   "15",
+   "n",
+   "Lundi. Le jury arrive. Il ne reste qu'une assiette."
+  ],
+  [
+   "16",
+   "jury",
+   "Et le record ?"
+  ],
+  [
+   "17",
+   "n",
+   "Un petit garçon lève le doigt, du chocolat jusqu'aux oreilles."
+  ],
+  [
+   "18",
+   "petit",
+   "La plus grande assiette vide ?"
+  ],
+  [
+   "19",
+   "jury",
+   "Validé."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+= L'AMPOULE DU SOLEIL
+genre : drôle
+desc : Le soleil est en panne. Il faut quelqu'un pour changer l'ampoule. ☀️🪜
+tags : #humour #drole #soleil #animation3d #shorts
+@ n hugo
+@ gigi femme
+@ chef papa
+@ petit garcon
+n Le soleil clignote depuis ce matin. Il faut changer l'ampoule.
+n On a une échelle. Elle est très, très longue. Il manque juste quelqu'un.
+n Toi, tu monterais ?|0.10
+n Gigi répare les lampes depuis vingt ans. Elle prend son tournevis, et un sandwich.
+n Elle grimpe trois jours. Elle croise un avion. Et une mamie en parachute.|0.20
+n Là-haut, il fait très chaud. Son sandwich est devenu un croque-monsieur.|0.20
+chef Coupez le courant avant ! C'est la règle !|0.20
+n Gigi cherche l'interrupteur. Elle appuie.|0.26
+n Clic. Plus rien. Le monde entier est tout noir.|0.33
+n Les gens crient. Puis ils se taisent. Un petit garçon lève le doigt.|0.20
+petit Oh. Regardez.|0.33
+n Des milliards d'étoiles. Plus personne ne parle.|0.26
+n Gigi les entend se taire. Elle s'assoit sur son échelle.|0.26
+n Enfin, elle visse l'ampoule neuve. Elle rallume.|0.26
+n Le monde entier est rose.|0.20
+chef Gigi ? Vous avez pris laquelle ?|0.20
+gigi Il n'y avait plus que celle-là.

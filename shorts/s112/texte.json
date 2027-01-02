@@ -1,0 +1,122 @@
+{
+ "titre": "IL LÈVE LE PIED",
+ "genre": "émotion",
+ "desc": "Ce robot géant a un pied en l'air depuis dix ans. Regarde bien ce qu'il y a dessous. 🤖🦶",
+ "tags": "#histoire #emotion #robot #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "lila": "FvmvwvObRqIHojkEGh5N",
+  "robot": "5Qfm4RqcAer0xoyWtoHC",
+  "maire": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "4": 0.2,
+  "5": 0.2,
+  "6": 0.26,
+  "7": 0.26,
+  "8": 0.26,
+  "9": 0.2,
+  "10": 0.33,
+  "11": 0.26,
+  "12": 0.2,
+  "13": 0.33,
+  "14": 0.2,
+  "15": 0.33,
+  "16": 0.2,
+  "17": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce robot géant a un pied en l'air. Depuis dix ans. Et il n'a jamais bougé."
+  ],
+  [
+   "2",
+   "n",
+   "Il est plus haut que les tours."
+  ],
+  [
+   "3",
+   "n",
+   "On dit qu'il est cassé. Et toi, tu passerais dessous ?"
+  ],
+  [
+   "4",
+   "n",
+   "Les gens font un détour. Il rouille. Des oiseaux dorment dans ses oreilles."
+  ],
+  [
+   "5",
+   "maire",
+   "On le démonte demain. C'est trop dangereux."
+  ],
+  [
+   "6",
+   "n",
+   "Cette nuit-là, Lila se glisse sous la barrière. Elle marche sous l'énorme pied."
+  ],
+  [
+   "7",
+   "n",
+   "Et elle voit."
+  ],
+  [
+   "8",
+   "n",
+   "Une fleur. Toute petite. Entre deux pavés."
+  ],
+  [
+   "9",
+   "n",
+   "Elle lève sa lampe. Là-haut, deux grands yeux s'allument."
+  ],
+  [
+   "10",
+   "robot",
+   "Attention où tu marches."
+  ],
+  [
+   "11",
+   "n",
+   "Il y a dix ans, il allait poser le pied. Il l'a vue. Alors il s'est arrêté."
+  ],
+  [
+   "12",
+   "lila",
+   "Mais tu n'as pas mal ?"
+  ],
+  [
+   "13",
+   "robot",
+   "Si."
+  ],
+  [
+   "14",
+   "n",
+   "Lila creuse avec ses mains. Elle met la fleur dans son bonnet."
+  ],
+  [
+   "15",
+   "lila",
+   "C'est bon. Tu peux."
+  ],
+  [
+   "16",
+   "n",
+   "Et le matin, toute la ville entend un pas. Le premier depuis dix ans."
+  ],
+  [
+   "17",
+   "n",
+   "Aujourd'hui, il regarde toujours où il met les pieds."
+  ],
+  [
+   "18",
+   "n",
+   "Et la fleur ? Elle est dans sa main."
+  ]
+ ]
+}

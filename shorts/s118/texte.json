@@ -1,0 +1,133 @@
+{
+ "titre": "L'ESCALATOR SANS FIN",
+ "genre": "intrigue",
+ "desc": "Il a pris l'escalator en regardant son téléphone. Il n'est jamais arrivé en haut. 📱🛗",
+ "tags": "#mystere #intrigue #papa #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "fille": "FvmvwvObRqIHojkEGh5N",
+  "grande": "t8BrjWUT5Z23DLLBzbuY",
+  "papa": "OKpKhTrwN6S16IfQTHzZ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.2,
+  "5": 0.26,
+  "6": 0.2,
+  "7": 0.26,
+  "8": 0.2,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.26,
+  "12": 0.33,
+  "13": 0.26,
+  "14": 0.39,
+  "15": 0.26,
+  "16": 0.26,
+  "17": 0.26,
+  "18": 0.33,
+  "19": 0.26
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cet escalator ne s'arrête jamais. Et cet homme ne l'a pas encore remarqué."
+  ],
+  [
+   "2",
+   "n",
+   "Il regarde son téléphone. En bas, sa fille lui tend les bras."
+  ],
+  [
+   "3",
+   "n",
+   "Et toi, tu regardes quoi, en ce moment ?"
+  ],
+  [
+   "4",
+   "fille",
+   "Papa, tu viens ?"
+  ],
+  [
+   "5",
+   "papa",
+   "Deux minutes."
+  ],
+  [
+   "6",
+   "n",
+   "Il monte. Il répond. Il y a des nuages autour de lui."
+  ],
+  [
+   "7",
+   "n",
+   "Quand il lève la tête, il n'y a plus de magasin. Juste des marches, dans le ciel."
+  ],
+  [
+   "8",
+   "n",
+   "Et à côté, l'autre escalator descend."
+  ],
+  [
+   "9",
+   "n",
+   "Il voit passer un gâteau. Sept bougies. Personne n'a soufflé."
+  ],
+  [
+   "10",
+   "n",
+   "Un vélo sans petites roues. Une chaise vide au premier rang."
+  ],
+  [
+   "11",
+   "n",
+   "Et puis une jeune femme, avec une valise. Elle a les yeux de sa fille."
+  ],
+  [
+   "12",
+   "grande",
+   "Je t'ai attendu, tu sais."
+  ],
+  [
+   "13",
+   "n",
+   "Il crie. Il court. L'escalator monte plus vite que lui."
+  ],
+  [
+   "14",
+   "n",
+   "Alors il lâche son téléphone. Et il saute."
+  ],
+  [
+   "15",
+   "n",
+   "Noir."
+  ],
+  [
+   "16",
+   "fille",
+   "Papa ? Tu viens ?"
+  ],
+  [
+   "17",
+   "n",
+   "Il est en bas. Elle a cinq ans. Elle tend les bras."
+  ],
+  [
+   "18",
+   "n",
+   "Dans sa poche, ça sonne."
+  ],
+  [
+   "19",
+   "papa",
+   "J'arrive."
+  ],
+  [
+   "20",
+   "n",
+   "Ils ont pris l'escalier."
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+= IL LÈVE LE PIED
+genre : émotion
+desc : Ce robot géant a un pied en l'air depuis dix ans. Regarde bien ce qu'il y a dessous. 🤖🦶
+tags : #histoire #emotion #robot #animation3d #shorts
+@ n hugo
+@ lila fille
+@ robot vieux
+@ maire papa
+n Ce robot géant a un pied en l'air. Depuis dix ans. Et il n'a jamais bougé.
+n Il est plus haut que les tours.
+n On dit qu'il est cassé. Et toi, tu passerais dessous ?|0.10
+n Les gens font un détour. Il rouille. Des oiseaux dorment dans ses oreilles.|0.20
+maire On le démonte demain. C'est trop dangereux.|0.20
+n Cette nuit-là, Lila se glisse sous la barrière. Elle marche sous l'énorme pied.|0.26
+n Et elle voit.|0.26
+n Une fleur. Toute petite. Entre deux pavés.|0.26
+n Elle lève sa lampe. Là-haut, deux grands yeux s'allument.|0.20
+robot Attention où tu marches.|0.33
+n Il y a dix ans, il allait poser le pied. Il l'a vue. Alors il s'est arrêté.|0.26
+lila Mais tu n'as pas mal ?|0.20
+robot Si.|0.33
+n Lila creuse avec ses mains. Elle met la fleur dans son bonnet.|0.20
+lila C'est bon. Tu peux.|0.33
+n Et le matin, toute la ville entend un pas. Le premier depuis dix ans.|0.20
+n Aujourd'hui, il regarde toujours où il met les pieds.|0.20
+n Et la fleur ? Elle est dans sa main.

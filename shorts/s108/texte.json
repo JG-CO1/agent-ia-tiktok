@@ -1,0 +1,115 @@
+{
+ "titre": "L'AMPOULE DU SOLEIL",
+ "genre": "drôle",
+ "desc": "Le soleil est en panne. Il faut quelqu'un pour changer l'ampoule. ☀️🪜",
+ "tags": "#humour #drole #soleil #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "gigi": "t8BrjWUT5Z23DLLBzbuY",
+  "chef": "OKpKhTrwN6S16IfQTHzZ",
+  "petit": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "5": 0.2,
+  "6": 0.2,
+  "7": 0.2,
+  "8": 0.26,
+  "9": 0.33,
+  "10": 0.2,
+  "11": 0.33,
+  "12": 0.26,
+  "13": 0.26,
+  "14": 0.26,
+  "15": 0.2,
+  "16": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Le soleil clignote depuis ce matin. Il faut changer l'ampoule."
+  ],
+  [
+   "2",
+   "n",
+   "On a une échelle. Elle est très, très longue. Il manque juste quelqu'un."
+  ],
+  [
+   "3",
+   "n",
+   "Toi, tu monterais ?"
+  ],
+  [
+   "4",
+   "n",
+   "Gigi répare les lampes depuis vingt ans. Elle prend son tournevis, et un sandwich."
+  ],
+  [
+   "5",
+   "n",
+   "Elle grimpe trois jours. Elle croise un avion. Et une mamie en parachute."
+  ],
+  [
+   "6",
+   "n",
+   "Là-haut, il fait très chaud. Son sandwich est devenu un croque-monsieur."
+  ],
+  [
+   "7",
+   "chef",
+   "Coupez le courant avant ! C'est la règle !"
+  ],
+  [
+   "8",
+   "n",
+   "Gigi cherche l'interrupteur. Elle appuie."
+  ],
+  [
+   "9",
+   "n",
+   "Clic. Plus rien. Le monde entier est tout noir."
+  ],
+  [
+   "10",
+   "n",
+   "Les gens crient. Puis ils se taisent. Un petit garçon lève le doigt."
+  ],
+  [
+   "11",
+   "petit",
+   "Oh. Regardez."
+  ],
+  [
+   "12",
+   "n",
+   "Des milliards d'étoiles. Plus personne ne parle."
+  ],
+  [
+   "13",
+   "n",
+   "Gigi les entend se taire. Elle s'assoit sur son échelle."
+  ],
+  [
+   "14",
+   "n",
+   "Enfin, elle visse l'ampoule neuve. Elle rallume."
+  ],
+  [
+   "15",
+   "n",
+   "Le monde entier est rose."
+  ],
+  [
+   "16",
+   "chef",
+   "Gigi ? Vous avez pris laquelle ?"
+  ],
+  [
+   "17",
+   "gigi",
+   "Il n'y avait plus que celle-là."
+  ]
+ ]
+}

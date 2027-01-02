@@ -1,0 +1,122 @@
+{
+ "titre": "L'ÉLÉPHANT DU SALON",
+ "genre": "émotion",
+ "desc": "Il y a un éléphant dans leur salon. Tout le monde le voit. Personne n'en parle. 🐘🛋️",
+ "tags": "#histoire #emotion #famille #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "papa": "OKpKhTrwN6S16IfQTHzZ",
+  "maman": "t8BrjWUT5Z23DLLBzbuY",
+  "jules": "R89ZQJowZAEgiPNyC3dQ"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.13,
+  "4": 0.2,
+  "5": 0.13,
+  "6": 0.26,
+  "7": 0.2,
+  "8": 0.2,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.26,
+  "12": 0.2,
+  "13": 0.39,
+  "14": 0.26,
+  "15": 0.26,
+  "16": 0.26,
+  "17": 0.26
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a un éléphant dans ce salon. Et tout le monde fait semblant de ne pas le voir."
+  ],
+  [
+   "2",
+   "n",
+   "Papa regarde la télé entre ses pattes. Maman passe l'aspirateur autour."
+  ],
+  [
+   "3",
+   "n",
+   "Chez toi aussi, il y a des choses dont on ne parle pas ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au début, il était petit. Il est arrivé un dimanche. Le jour où la chaise de papi est restée vide."
+  ],
+  [
+   "5",
+   "jules",
+   "Maman, pourquoi..."
+  ],
+  [
+   "6",
+   "maman",
+   "Mange, ça va être froid."
+  ],
+  [
+   "7",
+   "n",
+   "Et l'éléphant a grandi."
+  ],
+  [
+   "8",
+   "n",
+   "Chaque fois qu'on change de sujet, il grandit. Il touche le plafond."
+  ],
+  [
+   "9",
+   "papa",
+   "Il fait beau, non ?"
+  ],
+  [
+   "10",
+   "n",
+   "Crac. Un mur s'en va."
+  ],
+  [
+   "11",
+   "n",
+   "Maintenant, il n'y a plus de place. Ils mangent collés au mur, sans se regarder."
+  ],
+  [
+   "12",
+   "n",
+   "Alors Jules pose sa fourchette."
+  ],
+  [
+   "13",
+   "jules",
+   "Papi me manque."
+  ],
+  [
+   "14",
+   "n",
+   "Plus personne ne bouge. Papa pose son verre."
+  ],
+  [
+   "15",
+   "papa",
+   "À moi aussi."
+  ],
+  [
+   "16",
+   "n",
+   "Ils pleurent. Ils rient. Ils racontent papi jusqu'au matin."
+  ],
+  [
+   "17",
+   "n",
+   "Et quand le soleil se lève, l'éléphant est tout petit. Il tient dans une main."
+  ],
+  [
+   "18",
+   "n",
+   "Ils l'ont posé sur la chaise de papi."
+  ]
+ ]
+}

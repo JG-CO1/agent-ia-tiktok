@@ -1,0 +1,108 @@
+{
+ "titre": "LE TOBOGGAN DU CIEL",
+ "genre": "émotion",
+ "desc": "Un toboggan descend des nuages. En bas, on n'a plus le même âge qu'en haut. 🛝☁️",
+ "tags": "#histoire #emotion #papi #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "marcel": "5Qfm4RqcAer0xoyWtoHC",
+  "rose": "EMuO6fFLrXKOryHzij6K",
+  "petite": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "6": 0.2,
+  "7": 0.26,
+  "8": 0.2,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.33,
+  "12": 0.2,
+  "13": 0.33,
+  "14": 0.26,
+  "15": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce toboggan descend des nuages. Et personne n'en ressort avec le même âge."
+  ],
+  [
+   "2",
+   "n",
+   "Tu montes à quatre-vingts ans. Tu glisses. En bas, tu en as six."
+  ],
+  [
+   "3",
+   "n",
+   "Alors, toi, tu monterais ?"
+  ],
+  [
+   "4",
+   "n",
+   "Marcel a mal au dos. Il regarde l'échelle depuis un an."
+  ],
+  [
+   "5",
+   "n",
+   "Ce matin, il embrasse Rose, sa femme."
+  ],
+  [
+   "6",
+   "marcel",
+   "Je reviens vite."
+  ],
+  [
+   "7",
+   "n",
+   "Mille barreaux. Il monte toute la journée. Il ferme les yeux. Il se lance."
+  ],
+  [
+   "8",
+   "n",
+   "Il crie. Il rit. Son chapeau s'envole. Ses rides aussi."
+  ],
+  [
+   "9",
+   "n",
+   "Et dans le sable, il arrive un petit garçon, dans un costume beaucoup trop grand."
+  ],
+  [
+   "10",
+   "n",
+   "Il court partout. Il saute. Et puis il voit Rose, sur le banc. Et il ne rit plus."
+  ],
+  [
+   "11",
+   "n",
+   "Elle a quatre-vingts ans. Lui, il en a six."
+  ],
+  [
+   "12",
+   "n",
+   "Rose se lève. Elle pose sa canne. Elle regarde l'échelle."
+  ],
+  [
+   "13",
+   "rose",
+   "Garde-moi une place."
+  ],
+  [
+   "14",
+   "n",
+   "La nuit tombe. Il attend. Il a froid. Et tout à coup, là-haut, quelqu'un crie."
+  ],
+  [
+   "15",
+   "n",
+   "Une petite fille roule dans le sable. Elle lui tend la main."
+  ],
+  [
+   "16",
+   "petite",
+   "On recommence tout ?"
+  ]
+ ]
+}

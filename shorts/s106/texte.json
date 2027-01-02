@@ -1,0 +1,108 @@
+{
+ "titre": "BON CHIEN",
+ "genre": "drôle",
+ "desc": "Chaque fois qu'on lui dit deux mots, il double de taille. Devine lesquels. 🐶🏠",
+ "tags": "#humour #drole #chien #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "tom": "R89ZQJowZAEgiPNyC3dQ",
+  "dame": "EMuO6fFLrXKOryHzij6K"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "4": 0.2,
+  "6": 0.2,
+  "7": 0.2,
+  "8": 0.26,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.33,
+  "12": 0.2,
+  "13": 0.33,
+  "14": 0.2,
+  "15": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce chien est plus grand que sa maison. Et c'est la faute de deux petits mots."
+  ],
+  [
+   "2",
+   "n",
+   "Chaque fois qu'on lui dit : bon chien, il double de taille."
+  ],
+  [
+   "3",
+   "n",
+   "Toi, tu arriverais à ne jamais le lui dire ?"
+  ],
+  [
+   "4",
+   "n",
+   "Au début, il tenait dans une chaussure. Il a donné la patte. Tom a dit : bon chien."
+  ],
+  [
+   "5",
+   "n",
+   "Il est devenu grand comme un canapé. Il a rapporté la balle."
+  ],
+  [
+   "6",
+   "tom",
+   "Bon chien !"
+  ],
+  [
+   "7",
+   "n",
+   "Grand comme un camion."
+  ],
+  [
+   "8",
+   "n",
+   "La ville interdit les deux mots. Plus personne ne le félicite."
+  ],
+  [
+   "9",
+   "n",
+   "Et le chien ne comprend pas. Il donne la patte. Rien."
+  ],
+  [
+   "10",
+   "n",
+   "Il baisse les oreilles. Et il rétrécit. Chaque jour, un peu plus."
+  ],
+  [
+   "11",
+   "n",
+   "Un soir, il est si petit qu'il dort dans une cuillère."
+  ],
+  [
+   "12",
+   "n",
+   "Tom regarde le panneau. Il regarde son chien. Et il prend son élan."
+  ],
+  [
+   "13",
+   "tom",
+   "Bon chien ! Bon chien ! Bon chien ! Bon chien !"
+  ],
+  [
+   "14",
+   "n",
+   "Le matin, il fait nuit dans toute la rue."
+  ],
+  [
+   "15",
+   "dame",
+   "C'est quoi, cette grosse truffe ?"
+  ],
+  [
+   "16",
+   "n",
+   "Il n'a jamais été aussi heureux."
+  ]
+ ]
+}

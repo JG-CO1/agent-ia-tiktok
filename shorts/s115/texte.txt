@@ -1,0 +1,26 @@
+= L'ÉCHO EN AVANCE
+genre : intrigue
+desc : Dans cette montagne, l'écho répond avant que tu parles. Un jour, il a crié : recule. 🏔️🗣️
+tags : #mystere #intrigue #montagne #animation3d #shorts
+@ n hugo
+@ noe garcon
+@ enfant fille
+n Dans cette montagne, l'écho répond avant toi.
+n Tu arrives. Tu n'as rien dit. Et la montagne crie déjà ta phrase. Avec ta voix.
+n Tu oserais l'écouter, toi ?|0.10
+n Noé y va tous les jours. Il entend : bonjour. Alors il dit bonjour.|0.20
+n Mais ce matin, l'écho ne dit pas bonjour.|0.26
+noe Recule !|0.26
+n C'est sa voix. Et elle a peur. Noé fait trois pas en arrière.|0.20
+n Un rocher énorme s'écrase. Juste là.|0.33
+n Il tremble. Et puis il comprend. Cette phrase, il ne l'a pas encore dite.|0.26
+n Alors il prend son souffle, et il hurle.|0.13
+noe Recule !|0.33
+n Il vient de se sauver lui-même.|0.26
+n Pendant des semaines, il n'ose plus revenir. Et un soir, il remonte. Il tend l'oreille.|0.26
+n Le vent. Et puis une voix. Mais pas la sienne.|0.26
+n Une toute petite voix, qu'il ne connaît pas.|0.26
+enfant Papa, regarde ! C'est ici que tu as crié ?|0.33
+n Noé a dix ans.|0.26
+n Il s'assoit. Il sourit. Et tout doucement, il répond.|0.20
+noe À bientôt.

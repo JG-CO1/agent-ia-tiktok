@@ -1,0 +1,120 @@
+{
+ "titre": "LE CIEL A UNE FERMETURE",
+ "genre": "drôle",
+ "desc": "Il y a une fermeture éclair dans le ciel. Et il ne faut surtout pas tirer dessus. 🤐☁️",
+ "tags": "#humour #drole #ciel #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "savant": "5Qfm4RqcAer0xoyWtoHC",
+  "lola": "FvmvwvObRqIHojkEGh5N",
+  "geante": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.13,
+  "5": 0.2,
+  "6": 0.26,
+  "7": 0.33,
+  "8": 0.26,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.26,
+  "13": 0.26,
+  "14": 0.33,
+  "15": 0.2,
+  "16": 0.33,
+  "17": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Il y a une fermeture éclair dans le ciel. Et la tirette pend, juste au-dessus de la ville."
+  ],
+  [
+   "2",
+   "n",
+   "Elle est grande comme un camion."
+  ],
+  [
+   "3",
+   "n",
+   "Dis-moi que tu n'as pas envie de tirer dessus."
+  ],
+  [
+   "4",
+   "n",
+   "Les savants l'étudient depuis un an."
+  ],
+  [
+   "5",
+   "savant",
+   "Personne n'y touche ! Derrière, c'est peut-être la fin du monde !"
+  ],
+  [
+   "6",
+   "n",
+   "Lola a sept ans. Elle a un escabeau."
+  ],
+  [
+   "7",
+   "n",
+   "Zip."
+  ],
+  [
+   "8",
+   "n",
+   "Le ciel s'ouvre en deux. Tout le monde se jette par terre."
+  ],
+  [
+   "9",
+   "n",
+   "Derrière, il y a de l'herbe. Haute comme des immeubles. Et un feu de camp."
+  ],
+  [
+   "10",
+   "n",
+   "Un visage immense se penche. Avec des bigoudis."
+  ],
+  [
+   "11",
+   "geante",
+   "Dites donc ! On frappe, avant d'entrer !"
+  ],
+  [
+   "12",
+   "n",
+   "Les savants ne comprennent plus rien. Lola, si."
+  ],
+  [
+   "13",
+   "lola",
+   "On vit dans une tente ?"
+  ],
+  [
+   "14",
+   "geante",
+   "Ben oui. Et refermez vite, vous allez faire entrer les moustiques !"
+  ],
+  [
+   "15",
+   "n",
+   "Lola regarde les savants. Les savants regardent Lola."
+  ],
+  [
+   "16",
+   "savant",
+   "Les quoi ?"
+  ],
+  [
+   "17",
+   "n",
+   "Et derrière la géante, quelque chose fait : bzzz."
+  ],
+  [
+   "18",
+   "n",
+   "Lola n'a jamais refermé quelque chose aussi vite."
+  ]
+ ]
+}

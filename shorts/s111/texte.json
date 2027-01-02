@@ -1,0 +1,119 @@
+{
+ "titre": "LA GIRAFE DU DIXIÈME",
+ "genre": "émotion",
+ "desc": "Une girafe frappe à la fenêtre du dixième étage. Elle vient le chercher. 🦒🏢",
+ "tags": "#histoire #emotion #amitie #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "sacha": "R89ZQJowZAEgiPNyC3dQ",
+  "ines": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "4": 0.2,
+  "5": 0.2,
+  "6": 0.26,
+  "7": 0.2,
+  "9": 0.26,
+  "11": 0.33,
+  "12": 0.2,
+  "13": 0.26,
+  "14": 0.26,
+  "15": 0.26,
+  "16": 0.2,
+  "17": 0.26
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Une girafe frappe à la fenêtre. Au dixième étage."
+  ],
+  [
+   "2",
+   "n",
+   "Sacha n'en croit pas ses yeux. Elle a un petit mot autour du cou."
+  ],
+  [
+   "3",
+   "n",
+   "À ton avis, qui l'envoie ?"
+  ],
+  [
+   "4",
+   "n",
+   "Sacha est en fauteuil roulant. Et l'ascenseur est en panne. Depuis deux cents jours."
+  ],
+  [
+   "5",
+   "n",
+   "Deux cents jours à regarder les autres jouer, tout en bas."
+  ],
+  [
+   "6",
+   "n",
+   "Il leur faisait signe. Personne ne levait la tête."
+  ],
+  [
+   "7",
+   "n",
+   "Enfin, si. Une seule."
+  ],
+  [
+   "8",
+   "n",
+   "Inès a écrit au maire. Pas de réponse. Elle a écrit aux pompiers. Occupés."
+  ],
+  [
+   "9",
+   "n",
+   "Alors elle a écrit au zoo."
+  ],
+  [
+   "10",
+   "n",
+   "Sacha ouvre le mot."
+  ],
+  [
+   "11",
+   "ines",
+   "Monte. Elle sait descendre."
+  ],
+  [
+   "12",
+   "n",
+   "Il serre ses bras autour du cou. La girafe se baisse, tout doucement."
+  ],
+  [
+   "13",
+   "n",
+   "Neuf étages. Huit. Sept. Il ouvre un œil. Il rit."
+  ],
+  [
+   "14",
+   "n",
+   "Et il glisse, jusqu'en bas, comme sur un toboggan."
+  ],
+  [
+   "15",
+   "n",
+   "Inès l'attend. Derrière elle, il y a toute la rue."
+  ],
+  [
+   "16",
+   "sacha",
+   "Tu m'avais vu ?"
+  ],
+  [
+   "17",
+   "ines",
+   "Tous les jours."
+  ],
+  [
+   "18",
+   "n",
+   "Le lendemain, l'ascenseur était réparé. Mais Sacha prend toujours la girafe."
+  ]
+ ]
+}

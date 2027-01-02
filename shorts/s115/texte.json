@@ -1,0 +1,127 @@
+{
+ "titre": "L'ÉCHO EN AVANCE",
+ "genre": "intrigue",
+ "desc": "Dans cette montagne, l'écho répond avant que tu parles. Un jour, il a crié : recule. 🏔️🗣️",
+ "tags": "#mystere #intrigue #montagne #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "noe": "R89ZQJowZAEgiPNyC3dQ",
+  "enfant": "FvmvwvObRqIHojkEGh5N"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "4": 0.2,
+  "5": 0.26,
+  "6": 0.26,
+  "7": 0.2,
+  "8": 0.33,
+  "9": 0.26,
+  "10": 0.13,
+  "11": 0.33,
+  "12": 0.26,
+  "13": 0.26,
+  "14": 0.26,
+  "15": 0.26,
+  "16": 0.33,
+  "17": 0.26,
+  "18": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Dans cette montagne, l'écho répond avant toi."
+  ],
+  [
+   "2",
+   "n",
+   "Tu arrives. Tu n'as rien dit. Et la montagne crie déjà ta phrase. Avec ta voix."
+  ],
+  [
+   "3",
+   "n",
+   "Tu oserais l'écouter, toi ?"
+  ],
+  [
+   "4",
+   "n",
+   "Noé y va tous les jours. Il entend : bonjour. Alors il dit bonjour."
+  ],
+  [
+   "5",
+   "n",
+   "Mais ce matin, l'écho ne dit pas bonjour."
+  ],
+  [
+   "6",
+   "noe",
+   "Recule !"
+  ],
+  [
+   "7",
+   "n",
+   "C'est sa voix. Et elle a peur. Noé fait trois pas en arrière."
+  ],
+  [
+   "8",
+   "n",
+   "Un rocher énorme s'écrase. Juste là."
+  ],
+  [
+   "9",
+   "n",
+   "Il tremble. Et puis il comprend. Cette phrase, il ne l'a pas encore dite."
+  ],
+  [
+   "10",
+   "n",
+   "Alors il prend son souffle, et il hurle."
+  ],
+  [
+   "11",
+   "noe",
+   "Recule !"
+  ],
+  [
+   "12",
+   "n",
+   "Il vient de se sauver lui-même."
+  ],
+  [
+   "13",
+   "n",
+   "Pendant des semaines, il n'ose plus revenir. Et un soir, il remonte. Il tend l'oreille."
+  ],
+  [
+   "14",
+   "n",
+   "Le vent. Et puis une voix. Mais pas la sienne."
+  ],
+  [
+   "15",
+   "n",
+   "Une toute petite voix, qu'il ne connaît pas."
+  ],
+  [
+   "16",
+   "enfant",
+   "Papa, regarde ! C'est ici que tu as crié ?"
+  ],
+  [
+   "17",
+   "n",
+   "Noé a dix ans."
+  ],
+  [
+   "18",
+   "n",
+   "Il s'assoit. Il sourit. Et tout doucement, il répond."
+  ],
+  [
+   "19",
+   "noe",
+   "À bientôt."
+  ]
+ ]
+}

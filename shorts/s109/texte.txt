@@ -1,0 +1,24 @@
+= LA PLUS LONGUE FILE
+genre : drôle
+desc : Cette file fait le tour de la Terre. Et personne ne sait ce qu'il y a au bout. 🌍🚶
+tags : #humour #drole #attente #animation3d #shorts
+@ n jeanne
+@ bob papa
+@ dame mamie
+@ voisin jeune
+n Cette file fait le tour de la Terre. Et personne ne sait ce qu'il y a au bout.
+n Bob attend depuis douze ans. Il a vu du monde, il s'est mis derrière.
+n Avoue, tu aurais fait pareil.|0.10
+n Il a dormi debout. Il a appris le piano. Il s'est marié avec la dame de devant.
+n Il y a une école dans la file. Une boulangerie. Une file pour les toilettes.|0.20
+voisin Il paraît qu'au bout, c'est gratuit.|0.20
+n Il pleut. Un monsieur essaie de doubler.|0.20
+n Et un matin, Bob ne voit plus personne devant lui.|0.26
+n Juste un guichet. Tout petit. Avec une dame derrière.|0.20
+n Douze ans. Derrière lui, le monde entier retient son souffle.|0.26
+dame Bonjour. Ici, c'est le bureau des réclamations. Vous venez pour quoi ?|0.33
+n Bob réfléchit. Il regarde la file.|0.20
+bob Pour la file. Elle est trop longue.|0.26
+n La dame note. Elle tamponne. Elle lui tend un papier.|0.20
+dame Très bien. Pour ça, il faut le formulaire bleu.|0.20
+n Et elle montre une autre file.

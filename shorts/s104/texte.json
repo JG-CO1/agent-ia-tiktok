@@ -1,0 +1,102 @@
+{
+ "titre": "LE BÉBÉ GÉANT",
+ "genre": "drôle",
+ "desc": "Il a deux jours. Il est plus grand qu'un immeuble. Et il a faim. 👶🏢",
+ "tags": "#humour #drole #bebe #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "maire": "OKpKhTrwN6S16IfQTHzZ",
+  "zelie": "FvmvwvObRqIHojkEGh5N",
+  "maman": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "5": 0.13,
+  "6": 0.2,
+  "7": 0.2,
+  "9": 0.2,
+  "10": 0.2,
+  "11": 0.33,
+  "12": 0.2,
+  "13": 0.2,
+  "14": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Ce bébé est plus grand qu'un immeuble. Il a deux jours. Et il a faim."
+  ],
+  [
+   "2",
+   "n",
+   "Pour son biberon, il faut trois camions de pompiers. Pour sa couche, un parachute."
+  ],
+  [
+   "3",
+   "n",
+   "Et quand il pleure, tu fais quoi, toi ?"
+  ],
+  [
+   "4",
+   "n",
+   "Parce que quand il pleure, toute la ville est inondée. On va au travail en barque."
+  ],
+  [
+   "5",
+   "maire",
+   "Faites-le taire ! Vite !"
+  ],
+  [
+   "6",
+   "n",
+   "On lui agite une grue, en guise de hochet. Il la mange."
+  ],
+  [
+   "7",
+   "n",
+   "Cent musiciens arrivent. Il pleure encore plus fort."
+  ],
+  [
+   "8",
+   "n",
+   "L'eau monte jusqu'aux balcons. Et là, une petite fille arrive, sur un canard gonflable."
+  ],
+  [
+   "9",
+   "zelie",
+   "Poussez-vous. C'est mon frère."
+  ],
+  [
+   "10",
+   "n",
+   "Elle grimpe sur son pied. Sur son ventre. Jusqu'à son oreille."
+  ],
+  [
+   "11",
+   "n",
+   "Elle ne chante pas. Elle ne crie pas. Elle fait juste un énorme prout avec sa bouche."
+  ],
+  [
+   "12",
+   "n",
+   "Le bébé s'arrête. Il ouvre de grands yeux."
+  ],
+  [
+   "13",
+   "n",
+   "Et il rit. Toutes les vitres de la ville tremblent."
+  ],
+  [
+   "14",
+   "n",
+   "Il s'endort. Le maire pleure de joie."
+  ],
+  [
+   "15",
+   "maman",
+   "Zélie ? Viens m'aider. Les deux autres se réveillent."
+  ]
+ ]
+}

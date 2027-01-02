@@ -1,0 +1,121 @@
+{
+ "titre": "OÙ VONT LES CHAUSSETTES",
+ "genre": "drôle",
+ "desc": "Il est entré dans la machine à laver. Et il a trouvé toutes les chaussettes perdues du monde. 🧦",
+ "tags": "#humour #drole #chaussette #animation3d #shorts",
+ "voix": {
+  "n": "3Tp5mYhT9wrfnry9pzvV",
+  "milo": "R89ZQJowZAEgiPNyC3dQ",
+  "bete": "5Qfm4RqcAer0xoyWtoHC",
+  "maman": "t8BrjWUT5Z23DLLBzbuY"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "4": 0.2,
+  "5": 0.2,
+  "6": 0.26,
+  "7": 0.2,
+  "8": 0.2,
+  "10": 0.26,
+  "11": 0.2,
+  "12": 0.26,
+  "13": 0.2,
+  "14": 0.26,
+  "15": 0.33,
+  "16": 0.2,
+  "17": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Une montagne de chaussettes. Des millions. Et jamais la même deux fois."
+  ],
+  [
+   "2",
+   "n",
+   "Milo l'a trouvée au fond de sa machine à laver."
+  ],
+  [
+   "3",
+   "n",
+   "Tu t'es déjà demandé où elles partent, toi ?"
+  ],
+  [
+   "4",
+   "n",
+   "Tout à l'heure, il a perdu sa chaussette rouge. Alors il a plongé la tête. Puis les pieds."
+  ],
+  [
+   "5",
+   "n",
+   "Il glisse. Il tombe dans du mou."
+  ],
+  [
+   "6",
+   "n",
+   "Et la montagne bouge."
+  ],
+  [
+   "7",
+   "n",
+   "Une patte sort. Puis dix. Puis cent. C'est un mille-pattes, long comme un train."
+  ],
+  [
+   "8",
+   "bete",
+   "Qui va là ?"
+  ],
+  [
+   "9",
+   "n",
+   "Milo voudrait crier. Mais la bête tremble. Elle claque des dents."
+  ],
+  [
+   "10",
+   "bete",
+   "J'ai froid aux pieds."
+  ],
+  [
+   "11",
+   "n",
+   "Mille pieds. Il lui a fallu cent ans pour les habiller."
+  ],
+  [
+   "12",
+   "n",
+   "Il en reste un. Tout nu. Tout bleu."
+  ],
+  [
+   "13",
+   "n",
+   "Et Milo voit sa chaussette rouge, dans la patte de la bête."
+  ],
+  [
+   "14",
+   "n",
+   "Il pourrait la reprendre. Il s'assoit. Et il la lui enfile."
+  ],
+  [
+   "15",
+   "bete",
+   "Oh. Elle est encore chaude."
+  ],
+  [
+   "16",
+   "maman",
+   "Milo ! Où est encore passée ta chaussette ?"
+  ],
+  [
+   "17",
+   "milo",
+   "J'ai aidé quelqu'un."
+  ],
+  [
+   "18",
+   "n",
+   "Et le soir, dans la machine, il a trouvé une écharpe."
+  ]
+ ]
+}

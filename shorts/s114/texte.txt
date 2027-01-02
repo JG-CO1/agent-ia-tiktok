@@ -1,0 +1,25 @@
+= LA VILLE D'EN HAUT
+genre : intrigue
+desc : Chaque soir, une autre ville apparaît dans le ciel. À l'envers. Et quelqu'un lui fait signe. 🌆🙃
+tags : #mystere #intrigue #ciel #animation3d #shorts
+@ n jeanne
+@ alma fille
+@ papa papa
+@ autre garcon
+n Il y a une ville dans le ciel. À l'envers. Elle apparaît dix minutes, tous les soirs.
+n Les mêmes rues. Et sur le toit d'en face, un garçon fait signe à Alma.
+n Tu lui répondrais, toi ?|0.10
+n Alma lui lance sa balle. La balle monte. Et elle ne retombe pas.|0.26
+n Le lendemain, la balle revient. Il y a un mot dessus.|0.20
+autre Chez toi, il manque quelqu'un ?|0.33
+n Alma serre la balle. Chez elle, il manque papa. Depuis l'hiver.|0.26
+n Elle écrit sa réponse. Elle lance.|0.20
+n Le soir suivant, le garçon n'est pas seul. À côté de lui, il y a un homme. Avec une écharpe bleue.|0.33
+n Alma ne respire plus. Cette écharpe, c'est elle qui l'a tricotée.|0.26
+papa Alma !|0.33
+n Si près. Et si loin.|0.20
+n Et le garçon, lui, ne regarde pas Alma. Il regarde derrière elle.|0.26
+n Alma se retourne. Sur le toit, il y a sa voisine.|0.26
+autre Maman ?|0.33
+n Depuis, tous les soirs, ils sont quatre. Deux en bas. Deux en haut.|0.20
+n Et ils mangent ensemble. Dix minutes.

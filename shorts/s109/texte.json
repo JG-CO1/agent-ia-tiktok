@@ -1,0 +1,109 @@
+{
+ "titre": "LA PLUS LONGUE FILE",
+ "genre": "drôle",
+ "desc": "Cette file fait le tour de la Terre. Et personne ne sait ce qu'il y a au bout. 🌍🚶",
+ "tags": "#humour #drole #attente #animation3d #shorts",
+ "voix": {
+  "n": "txtf1EDouKke753vN8SL",
+  "bob": "OKpKhTrwN6S16IfQTHzZ",
+  "dame": "EMuO6fFLrXKOryHzij6K",
+  "voisin": "xclXfpLYbMIBNgiHTm8S"
+ },
+ "avant": {},
+ "apres": {
+  "3": 0.1,
+  "5": 0.2,
+  "6": 0.2,
+  "7": 0.2,
+  "8": 0.26,
+  "9": 0.2,
+  "10": 0.26,
+  "11": 0.33,
+  "12": 0.2,
+  "13": 0.26,
+  "14": 0.2,
+  "15": 0.2
+ },
+ "phrases": [
+  [
+   "1",
+   "n",
+   "Cette file fait le tour de la Terre. Et personne ne sait ce qu'il y a au bout."
+  ],
+  [
+   "2",
+   "n",
+   "Bob attend depuis douze ans. Il a vu du monde, il s'est mis derrière."
+  ],
+  [
+   "3",
+   "n",
+   "Avoue, tu aurais fait pareil."
+  ],
+  [
+   "4",
+   "n",
+   "Il a dormi debout. Il a appris le piano. Il s'est marié avec la dame de devant."
+  ],
+  [
+   "5",
+   "n",
+   "Il y a une école dans la file. Une boulangerie. Une file pour les toilettes."
+  ],
+  [
+   "6",
+   "voisin",
+   "Il paraît qu'au bout, c'est gratuit."
+  ],
+  [
+   "7",
+   "n",
+   "Il pleut. Un monsieur essaie de doubler."
+  ],
+  [
+   "8",
+   "n",
+   "Et un matin, Bob ne voit plus personne devant lui."
+  ],
+  [
+   "9",
+   "n",
+   "Juste un guichet. Tout petit. Avec une dame derrière."
+  ],
+  [
+   "10",
+   "n",
+   "Douze ans. Derrière lui, le monde entier retient son souffle."
+  ],
+  [
+   "11",
+   "dame",
+   "Bonjour. Ici, c'est le bureau des réclamations. Vous venez pour quoi ?"
+  ],
+  [
+   "12",
+   "n",
+   "Bob réfléchit. Il regarde la file."
+  ],
+  [
+   "13",
+   "bob",
+   "Pour la file. Elle est trop longue."
+  ],
+  [
+   "14",
+   "n",
+   "La dame note. Elle tamponne. Elle lui tend un papier."
+  ],
+  [
+   "15",
+   "dame",
+   "Très bien. Pour ça, il faut le formulaire bleu."
+  ],
+  [
+   "16",
+   "n",
+   "Et elle montre une autre file."
+  ]
+ ]
+}
