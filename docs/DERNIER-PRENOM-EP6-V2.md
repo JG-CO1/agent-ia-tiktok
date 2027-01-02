@@ -31,3 +31,9 @@ Cette version remplace le tableau de `DERNIER-PRENOM-EP6-V1.md`. Rien n'est publ
 - Elma ne donne pas son ombre : son oiseau ouvre celle de Minuit. C'est elle qui retourne le combat, et lui qui le finit.
 - La première et la dernière réplique de Maël viennent de l'épisode 1 (« Tant que j'suis là, personne te touche », « t'as encore tes bottes ») : la série se referme sur son début.
 - Musique : six morceaux au plus (combat, émotion, combat, espoir, combat, sommet). L'ouverture n'a que le tic-tac de l'horloge.
+
+## Fabrication
+- Scènes : `video/histoire/blocs/conte/souple/final.ts` (ouv, arrive, toit, air, rouages, trou, descend, victoire, aube, matin, loin) ; lecteur : `EpisodeFinal.tsx`.
+- Corps : `scripts/mouvement/combats_final.py` (toit, air, trou, rouages, victoire) et `scripts/mouvement/scenes_final.py` (arrive, descend, matin).
+- Décors : `souple/etages.ts` (`panorama6`, `geant`, `cadranToit`, `arene6`, `briseHorloge`, `oiseauPlat`, `autreTour`).
+- Son : `scripts/longue/audio_final.py`, puis `scripts/longue/ambiance.py 6` ; répliques : `histoires/voix/longue-prenom-ep6` (prises déjà enregistrées).

@@ -1,5 +1,7 @@
 # Épisode 6, « Le dernier prénom » (jour 100), la fin de la saison
 
+**Remplacé le 2 janvier 2027 par `DERNIER-PRENOM-EP6-V2.md`** (Gabriel : le début de l'épisode, une bonne fin, Maël doit gagner). Ce qui suit est la première version, gardée pour mémoire.
+
 **Scénario validé par Gabriel le 2 janvier 2027.** Rien n'est publié sans son accord. 1 min 30 au plus, environ 40 plans, l'histoire dans l'ordre, 6 musiques fondues (règles validées avec l'épisode 5). Ni sang ni armes.
 
 - **La question** (dite sur le premier plan) : « Il m'a pris mon ombre. Alors pourquoi j'ai plus peur ? »
