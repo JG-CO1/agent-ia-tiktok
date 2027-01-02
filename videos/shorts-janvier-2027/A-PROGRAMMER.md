@@ -73,7 +73,7 @@ Toi, tu lui demanderais quoi ?
 
 **Titre :** QUI TAPE SOUS LEUR MAISON ?! 🔨😱
 
-**Points forts :** Ville cachée sous la pelouse dès la première seconde, mystère simple à comprendre, et une fin qui donne envie de revoir le début.
+**Points forts :** Nouvelle version du 2 janvier (film et miniature). Famille paniquée dès la première image, puis des dizaines de voisins empilés sous la maison, mystère simple à comprendre, et une fin qui donne envie de revoir le début.
 
 - Vidéo : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/081_EN_DESSOUS/EN_DESSOUS.mp4
 - Miniature : https://raw.githubusercontent.com/jg-co1/agent-ia-tiktok/claude/shorts-films-59-100/videos/shorts-janvier-2027/081_EN_DESSOUS/miniature.jpg
