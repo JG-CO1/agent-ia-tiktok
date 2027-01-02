@@ -3,7 +3,7 @@
 python3 scripts/shorts/animatique.py <dossier de voix> <sortie.mp4> <image@début> <image@début> …"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
-COUL = {"hugo": "FFFFFF", "david": "3FD8FF", "jeunot": "9BFF7A", "adrien": "C6FF19", "adina": "4FD6FF", "clement": "4A4AFF"}  # bleu, vert, rouge : ordre du format ASS
+COUL = {"hugo": "FFFFFF", "david": "3FD8FF", "jeunot": "9BFF7A", "adrien": "C6FF19", "adina": "4FD6FF", "clement": "4A4AFF", "jeanne": "D9A6FF", "raphael": "3C8CFF"}  # bleu, vert, rouge : ordre du format ASS
 h = lambda t: "%d:%02d:%05.2f" % (t // 3600, t % 3600 // 60, t % 60)
 def sous_titres(J):
     """fichier ASS : trois mots au plus, le mot dit s'allume ; J["marges"] = [[début, fin, hauteur depuis le bas]] écarte le texte d'un objet à voir"""
