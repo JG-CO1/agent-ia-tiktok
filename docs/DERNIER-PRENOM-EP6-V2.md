@@ -37,3 +37,8 @@ Cette version remplace le tableau de `DERNIER-PRENOM-EP6-V1.md`. Rien n'est publ
 - Corps : `scripts/mouvement/combats_final.py` (toit, air, trou, rouages, victoire) et `scripts/mouvement/scenes_final.py` (arrive, descend, matin).
 - Décors : `souple/etages.ts` (`panorama6`, `geant`, `cadranToit`, `arene6`, `briseHorloge`, `oiseauPlat`, `autreTour`).
 - Son : `scripts/longue/audio_final.py`, puis `scripts/longue/ambiance.py 6` ; répliques : `histoires/voix/longue-prenom-ep6` (prises déjà enregistrées).
+
+## Premier rendu complet (2 janvier 2027), envoyé à Gabriel pour avis
+- `output/dernier-prenom-ep6/EPISODE_6_LE_DERNIER_PRENOM.mp4` : 1 min 30 (89,9 s), 42 plans, 61 Mo. L'aperçu du combat seul est retiré (le combat est dans l'épisode).
+- Contrôles : scintillement 24,7 % (limite 25), 2 flashs par seconde au plus (limite 3), cadrage 0 plan fautif sur 42 et 19 % de gros plans (limite 25), bouche calée sur la voix, −17,6 LUFS, crête −4,3 dBFS, voix au moins 11 dB au-dessus de la musique, six morceaux de musique.
+- Pas encore fait : miniature, description, texte de publication. Rien n'est publié.
